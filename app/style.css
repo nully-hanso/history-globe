@@ -283,6 +283,149 @@ button {
   word-break: keep-all;
 }
 
+/* 보기 바꾸기: 지구본 | 목록 */
+.view-switch {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 13px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.03);
+}
+.view-switch button {
+  min-height: 38px;
+  min-width: 64px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-faint);
+  font-size: 15px;
+  font-weight: 650;
+}
+.view-switch button[aria-pressed="true"] { background: rgba(255, 216, 160, 0.16); color: #fff; }
+
+/* 목록 보기: 지구본 자리(왼쪽 버튼 줄 ~ 오른쪽 패널 사이)를 채운다 */
+.app.mode-list .globe,
+.app.mode-list .cards { visibility: hidden; }
+
+.listview {
+  position: absolute;
+  left: 14px;
+  top: 10px;
+  bottom: 10px;
+  right: calc(clamp(280px, 27vw, 370px) + 28px);
+  overflow-y: auto;
+  z-index: 2;
+  touch-action: pan-y;
+  padding: 2px 4px 12px 0;
+}
+
+.list-head {
+  margin: 4px 4px 12px;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text-dim);
+}
+
+.list-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+
+.list-region {
+  padding: 12px 12px 10px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--glass);
+}
+
+.list-region-name {
+  margin: 0 2px 8px;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.list-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.list-item {
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: "dot title" "dot sub";
+  column-gap: 10px;
+  align-items: center;
+  min-height: 48px;
+  padding: 6px 10px;
+  border-radius: 11px;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.035);
+  text-align: left;
+}
+.list-item:active { background: rgba(255, 255, 255, 0.1); }
+.list-item.selected {
+  border-color: rgba(255, 216, 160, 0.72);
+  background: rgba(255, 216, 160, 0.1);
+}
+
+.list-dot {
+  grid-area: dot;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(220, 230, 248, 0.5);
+}
+.list-item.k-event .list-dot {
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  background: #ffd59a;
+}
+.list-item.k-korea .list-title::after { content: " · 한국사"; font-size: 13px; font-weight: 700; color: #ffdcaa; }
+
+.list-title {
+  grid-area: title;
+  font-size: 17px;
+  font-weight: 700;
+  color: #fff;
+  word-break: keep-all;
+}
+.list-sub {
+  grid-area: sub;
+  font-size: 13px;
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+}
+.list-item.k-event .list-title { color: #ffe7c2; }
+
+.list-more {
+  margin-top: 6px;
+  width: 100%;
+  min-height: 42px;
+  border-radius: 11px;
+  border: 1px dashed var(--line-strong);
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 15px;
+  font-weight: 650;
+}
+.list-more:active { background: rgba(255, 255, 255, 0.08); }
+
+.list-others, .list-empty {
+  margin: 8px 4px 0;
+  font-size: 13px;
+  color: var(--text-faint);
+}
+.list-empty { font-size: 18px; }
+
 /* 같은 때 다른 곳에서는: 누르면 그 나라·사건으로 간다 */
 .related {
   margin: 14px 0 0;
@@ -881,6 +1024,10 @@ button {
   .panel-title { margin-top: 8px; font-size: 27px; }
   .panel-text { font-size: 21px; margin-top: 10px; }
   .status { bottom: calc(40% + 20px); }
+  .brand { font-size: 0; gap: 0; } /* 세로에서는 동그라미만(위 줄 자리 아끼기) */
+  .view-switch button { min-width: 56px; padding: 0 10px; }
+  .listview { left: 12px; right: 12px; top: 10px; bottom: calc(40% + 20px); }
+  .list-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
 }
 
 /* ---------- 오류 ---------- */

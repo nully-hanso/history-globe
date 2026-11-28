@@ -13,6 +13,7 @@ import { checkVersion, preventPageGestures, setupAttribution, showFatal } from '
 import { pickLabels, labelAnchor, setAnchorHints } from './labels.js';
 import { createSearch } from './search.js';
 import { pickRelated, regionOf } from './related.js';
+import { createListView } from './listview.js';
 
 // index.html의 감시 타이머에게 "모듈이 제대로 실행됨"을 알린다(못 받으면 12초 뒤 오류 안내)
 window.__hgBooted = true;
@@ -146,6 +147,7 @@ function doUpdate() {
   if (committing) {
     commitPending = false;
     refreshRelated(); // 손을 뗀 해 기준으로 '같은 때 다른 곳' 다시 고르기
+    renderList();
     data.preloadNeighbor(year);
     announceYear(year);
     if (labelsStale) requestLabels(); // 끄는 동안 미뤄 둔 이름표를 한 번에
@@ -195,6 +197,7 @@ function keepSelection(force = false) {
   }
   if (next) {
     selection.item = next;
+    syncListSelection();
     globe.setSelected(next.id);
     showPolity(next, selection.coords, false);
     requestLabels();
@@ -217,7 +220,7 @@ function showIdle(animate = true) {
   panel.show({
     kicker: '세계사 지구본',
     title: '나라를 눌러 보세요',
-    text: '지구본에서 색칠된 나라를 누르면 이야기가 나와요.',
+    text: viewMode === 'list' ? '목록에서 나라나 사건을 누르면 이야기가 나와요.' : '지구본에서 색칠된 나라를 누르면 이야기가 나와요.',
     note: '아래 막대를 끌면 옛날로, 지금으로 갈 수 있어요.',
   }, animate);
   panel.setRelated([]);
@@ -338,6 +341,7 @@ function polityAt(coords) {
 
 function selectPolity(item, coords) {
   selection = { kind: 'polity', item, coords };
+  syncListSelection();
   globe.setSelected(item.id);
   globe.setSelectedEvent(null);
   showPolity(item, coords);
@@ -349,6 +353,7 @@ function selectEvent(id) {
   if (!ev) return;
   const hadPolity = selection && selection.kind === 'polity';
   selection = { kind: 'event', id };
+  syncListSelection();
   globe.setSelected(null);
   globe.setSelectedEvent(id);
   showEvent(ev);
@@ -358,6 +363,7 @@ function selectEvent(id) {
 function clearSelection(animate = true) {
   const hadPolity = selection && selection.kind === 'polity';
   selection = null;
+  syncListSelection();
   globe.setSelected(null);
   globe.setSelectedEvent(null);
   showIdle(animate);
@@ -556,6 +562,74 @@ async function applyDeepLink() {
   selectPolity(same[0], { lat: alat, lng: alng });
 }
 
+// ---- 목록 보기 ----
+const VIEW_KEY = 'hg-view';
+let viewMode = 'globe';
+let listView = null;
+
+function syncListSelection() {
+  if (!listView) return;
+  let key = null;
+  if (selection && selection.kind === 'polity' && selection.item) key = `p:${selection.item.qid || selection.item.id}`;
+  else if (selection && selection.kind === 'event') key = `e:${selection.id}`;
+  listView.setSelected(key);
+}
+
+/** 목록 다시 그리기: 목록을 켤 때와 막대에서 손을 뗄 때만 */
+function renderList() {
+  if (viewMode !== 'list' || !listView || !data || !visible.ready) return;
+  const year = timeline.year;
+  listView.render(visible.polities, data.eventsNear(year, eventWindow(timeline.span)), formatYear(year));
+  syncListSelection();
+}
+
+function setView(mode, save = true) {
+  viewMode = mode === 'list' ? 'list' : 'globe';
+  $('app').classList.toggle('mode-list', viewMode === 'list');
+  $('listview').hidden = viewMode !== 'list';
+  for (const b of $('viewSwitch').querySelectorAll('button')) {
+    b.setAttribute('aria-pressed', b.dataset.view === viewMode ? 'true' : 'false');
+  }
+  if (save) { try { localStorage.setItem(VIEW_KEY, viewMode); } catch (e) { /* 이번만 */ } }
+  if (!selection && panel) showIdle(false);
+  if (globe) { syncRunning(); if (viewMode === 'globe') { layout(); } }
+  renderList();
+}
+
+function setupViewSwitch() {
+  listView = createListView($('listview'), {
+    anchor: labelAnchor,
+    area: itemArea,
+    name: (p) => data.displayName(p),
+    curated: curatedQid,
+    period: (p) => periodLine(p, data.descFor(p.qid)),
+    eventSub: (ev) => `사건 · ${formatYear(ev.year)}`,
+    onPolity: (item, coords) => {
+      if (!visible.polities.includes(item)) { renderList(); return; }
+      flyToPoint(coords.lat, coords.lng, Math.max(1.4, Math.min(1.8, 1.2 + Math.sqrt(itemArea(item)) * 1.2)));
+      selectPolity(item, coords);
+    },
+    onEvent: (ev) => {
+      flyToPoint(ev.lat, ev.lng, 1.5);
+      selectEvent(ev.id);
+    },
+  });
+  $('viewSwitch').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-view]');
+    if (b) setView(b.dataset.view);
+  });
+  let saved = 'globe';
+  try { saved = localStorage.getItem(VIEW_KEY) || 'globe'; } catch (e) { /* 지구본으로 */ }
+  setView(saved, false);
+}
+
+/** 화면이 안 보이거나 목록 보기일 때는 지구본 그리기를 멈춘다(배터리) */
+function syncRunning() {
+  if (!globe) return;
+  if (document.hidden || viewMode === 'list') globe.pause();
+  else globe.resume();
+}
+
 // ---- 대륙 카드 ----
 function selectContinent(c, ms = GLOBE.cameraMs) {
   selectedContinent = c.id;
@@ -705,10 +779,7 @@ async function boot() {
   watchCamera();
 
   // 화면이 안 보일 때는 그리기를 멈춘다(배터리). 세로 화면도 이제 쓴다
-  const syncRunning = () => {
-    if (document.hidden) globe.pause();
-    else globe.resume();
-  };
+  setupViewSwitch();
   document.addEventListener('visibilitychange', () => { syncRunning(); if (!document.hidden) checkVersion(); });
   syncRunning();
 
