@@ -1960,5 +1960,185 @@
         "url": "https://www.wikidata.org/wiki/Q205466"
       }
     ]
+  },
+  {
+    "qid": "Q503585",
+    "name_ko": "일제 강점기",
+    "period": "1910년 ~ 1945년",
+    "kid_text": "1910년 일본에 나라를 빼앗겨 35년 동안 식민 지배를 받은 때예요. 그래도 1919년 3·1 운동 때 사람들이 다 함께 '대한 독립 만세'를 외쳤고, 중국 상하이에 대한민국 임시정부를 세웠어요. 나라 안팎에서 끝까지 독립운동을 이어 간 끝에 1945년 광복을 맞았어요.",
+    "wiki_ko": "https://ko.wikipedia.org/wiki/일제강점기",
+    "influence_note": "1945년 8월 15일 광복을 맞았지만, 38도선을 경계로 남북이 나뉘었어요",
+    "reviewed": true,
+    "more": [
+      {
+        "title": "일제강점기",
+        "url": "https://encykorea.aks.ac.kr/Article/E0047318",
+        "kind": "encyclopedia",
+        "note": "무단 통치·문화 통치·민족 말살 정책과 시기별 독립운동을 자세히 정리"
+      },
+      {
+        "title": "3·1운동",
+        "url": "https://encykorea.aks.ac.kr/Article/E0026772",
+        "kind": "encyclopedia",
+        "note": "3·1 운동이 어떻게 전국으로 퍼졌는지, 임시정부 수립으로 이어진 과정"
+      },
+      {
+        "title": "대한민국 임시정부",
+        "url": "https://encykorea.aks.ac.kr/Article/E0015017",
+        "kind": "encyclopedia",
+        "note": "상하이 시대~충칭 시대 27년 역사, 수립일을 2019년부터 4월 11일로 바로잡은 이유"
+      },
+      {
+        "title": "(4) 대한 민국 임시 정부의 수립과 활동 (4차 고등학교 국사)",
+        "url": "https://contents.history.go.kr/mobile/ta/view.do?levelId=ta_h42_0040_0030_0040",
+        "kind": "official",
+        "note": "역대 국사 교과서의 임시정부 서술"
+      }
+    ],
+    "review_note": "우리나라 기준으로 '나라를 빼앗김/식민 지배'로 적고, 아이 글의 중심을 독립운동에 두었어요. 광복은 교과서처럼 '연합국의 승리 + 우리 민족의 끈질긴 독립운동'의 결과로 설명하면 좋아요. 강제 동원·일본군 '위안부' 같은 무거운 이야기는 아이 글에 넣지 않았어요.",
+    "evidence": [
+      {
+        "title": "일제강점기",
+        "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+        "url": "https://encykorea.aks.ac.kr/Article/E0047318"
+      },
+      {
+        "title": "3·1운동",
+        "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+        "url": "https://encykorea.aks.ac.kr/Article/E0026772"
+      },
+      {
+        "title": "대한민국 임시정부",
+        "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+        "url": "https://encykorea.aks.ac.kr/Article/E0015017"
+      },
+      {
+        "title": "1. 대한 민국 정부의 수립 (4차 중학교 국사)",
+        "publisher": "국사편찬위원회 우리역사넷",
+        "url": "https://contents.history.go.kr/mobile/ta/view.do?levelId=ta_m42_0060_0010"
+      }
+    ]
+  },
+  {
+    "qid": "Q484104",
+    "name_ko": "미군정",
+    "period": "1945년 ~ 1948년",
+    "kid_text": "광복 뒤 우리나라는 38도선을 경계로 나뉘어, 남쪽은 미국 군대가 잠시 맡아 다스렸어요. 이때 새 나라를 어떻게 세울지를 두고 사람들의 생각이 갈려 많이 다투었어요. 1948년 8월 15일 대한민국 정부가 세워지면서 미군정은 끝났어요.",
+    "wiki_ko": "https://ko.wikipedia.org/wiki/재조선_미국_육군사령부_군정청",
+    "influence_note": null,
+    "reviewed": true,
+    "more": [
+      {
+        "title": "미소군정기",
+        "url": "https://encykorea.aks.ac.kr/Article/E0019962",
+        "kind": "encyclopedia",
+        "note": "남한의 미군정과 북한의 소군정을 함께 정리, 행정권 이양 과정"
+      },
+      {
+        "title": "미군정청",
+        "url": "https://encykorea.aks.ac.kr/Article/E0019891",
+        "kind": "encyclopedia",
+        "note": "군정청 조직, 총독부 기구를 그대로 인수한 점, 남조선 과도 정부"
+      },
+      {
+        "title": "모스크바 삼상회의",
+        "url": "https://encykorea.aks.ac.kr/Article/E0066402",
+        "kind": "encyclopedia",
+        "note": "회의 결정의 실제 내용(공동위원회 설치가 먼저)과 학계의 해석 차이"
+      },
+      {
+        "title": "신탁통치 반대운동",
+        "url": "https://encykorea.aks.ac.kr/Article/E0033478",
+        "kind": "encyclopedia",
+        "note": "첫 보도가 '소련이 신탁 통치 주장'으로 잘못 알려진 점, 찬탁·반탁 대립"
+      },
+      {
+        "title": "(1) 모스크바 결정과 국내의 파장 (신편 한국사 52)",
+        "url": "https://contents.history.go.kr/mobile/nh/view.do?levelId=nh_052_0030_0010_0020_0010",
+        "kind": "official",
+        "note": "신탁 통치 논쟁과 좌우 대립을 학술적으로 자세히"
+      },
+      {
+        "title": "제주4·3사건",
+        "url": "https://encykorea.aks.ac.kr/Article/E0051439",
+        "kind": "encyclopedia",
+        "note": "미군정기에 시작된 제주 4·3 사건(정부 진상조사보고서 기준 서술)"
+      }
+    ],
+    "review_note": "6살 글에는 '생각이 갈려 다투었다'까지만 넣었어요. 더 자세히: ① 모스크바 결정(1945.12)을 두고 우익은 신탁 통치 반대, 좌익은 결정 지지로 갈렸어요. ② 미·소 공동 위원회가 두 번(1946, 1947) 열렸지만 결렬되어 문제가 유엔으로 넘어갔어요. ③ 미군정이 총독부 관리·경찰을 그대로 쓴 것은 친일 세력이 다시 힘을 얻게 했다는 비판이 있어요(국사편찬위원회 초등역사에도 나와요). ④ 이 시기에 제주 4·3 사건도 시작되었어요.",
+    "evidence": [
+      {
+        "title": "미군정청",
+        "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+        "url": "https://encykorea.aks.ac.kr/Article/E0019891"
+      },
+      {
+        "title": "미소군정기",
+        "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+        "url": "https://encykorea.aks.ac.kr/Article/E0019962"
+      },
+      {
+        "title": "광복 직후의 국내 정세 (7차 고등학교 국사)",
+        "publisher": "국사편찬위원회 우리역사넷",
+        "url": "https://contents.history.go.kr/mobile/ta/view.do?levelId=ta_h71_0040_0050_0040_0010"
+      },
+      {
+        "title": "광복 후 대한민국 정부 수립 (재미있는 초등역사)",
+        "publisher": "국사편찬위원회 우리역사넷",
+        "url": "https://contents.history.go.kr/mobile/eh/view.do?levelId=eh_r0382_0010&code=ganada"
+      }
+    ]
+  },
+  {
+    "qid": "Q15242873",
+    "name_ko": "소련군정",
+    "period": "1945년 ~ 1948년",
+    "kid_text": "광복 뒤 38도선 북쪽에는 소련 군대가 들어와 다스렸어요. 미국과 소련의 생각이 달라 하나의 나라를 세우지 못했고, 1948년 9월 9일 북쪽에는 따로 정권이 세워졌어요. 그래서 우리나라는 남과 북, 둘로 나뉘게 되었어요.",
+    "wiki_ko": "https://ko.wikipedia.org/wiki/소비에트_민정청",
+    "influence_note": "1948년 북쪽에 조선민주주의인민공화국(북한)이 세워졌어요",
+    "reviewed": true,
+    "more": [
+      {
+        "title": "미소군정기",
+        "url": "https://encykorea.aks.ac.kr/Article/E0019962",
+        "kind": "encyclopedia",
+        "note": "북한에서의 소군정 체제 형성, 정당 활동, 북한 정권 수립 과정"
+      },
+      {
+        "title": "북한",
+        "url": "https://encykorea.aks.ac.kr/Article/E0024785",
+        "kind": "encyclopedia",
+        "note": "북한의 이름·정치·대외 관계 개관"
+      },
+      {
+        "title": "신탁 통치 문제 (7차 중학교 국사)",
+        "url": "https://contents.history.go.kr/mobile/ta/view.do?levelId=ta_m71_0110_0010_0020_0020",
+        "kind": "official",
+        "note": "북한에서는 반탁을 주장한 조만식이 연금되고 반탁 운동이 금지되었다는 교과서 서술"
+      }
+    ],
+    "review_note": "교과서처럼 평가 없이 사실만 적었어요. 북쪽 정권의 정식 이름은 influence_note에 넣었고, 본문은 '따로 정권이 세워졌다'로 짧게 했어요.",
+    "evidence": [
+      {
+        "title": "미소군정기",
+        "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+        "url": "https://encykorea.aks.ac.kr/Article/E0019962"
+      },
+      {
+        "title": "대한민국",
+        "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+        "url": "https://encykorea.aks.ac.kr/Article/E0015002"
+      },
+      {
+        "title": "1. 광복과 분단 (6차 중학교 국사)",
+        "publisher": "국사편찬위원회 우리역사넷",
+        "url": "https://contents.history.go.kr/mobile/ta/view.do?levelId=ta_m62_0080_0010"
+      },
+      {
+        "title": "광복 후 대한민국 정부 수립 (재미있는 초등역사)",
+        "publisher": "국사편찬위원회 우리역사넷",
+        "url": "https://contents.history.go.kr/mobile/eh/view.do?levelId=eh_r0382_0010&code=ganada"
+      }
+    ]
   }
 ]

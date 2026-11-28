@@ -15,7 +15,8 @@ import { colorFor, colorKey, rgba, strokeOf } from './colors.js';
 import { d3Geometry } from './geo.js';
 import { placeGreedy, textWidth } from './labels.js';
 
-const RELATION_COLOR = 'rgba(255, 240, 210, 0.85)';
+const RELATION_COLOR = 'rgba(255, 245, 220, 0.95)';
+const RELATION_STROKE = 2.4; // 굵은 선(1px 선은 나라 색 위에서 안 보였다)
 const RESAMPLE_STEP = 0.5; // 도
 const SHORT_RING = RESAMPLE_STEP * 12; // 이보다 짧은 링은 다시 찍지 않는다
 const PIN_LABELS_MAX = 6; // 핀이 이만큼 이하일 때만 이름을 늘 보인다
@@ -102,6 +103,7 @@ export function createGlobe(container, handlers) {
     rendererConfig: { antialias: dpr < 2, alpha: true, powerPreference: 'default' },
   });
   g.renderer().setPixelRatio(dpr);
+  if (DEV) window.__hgGlobe = g; // 개발용 살펴보기
 
   g.backgroundColor('rgba(0,0,0,0)')
     .showAtmosphere(true)
@@ -128,6 +130,7 @@ export function createGlobe(container, handlers) {
     .pathPointLng((p) => p[0])
     .pathPointAlt(GLOBE.relationAltitude)
     .pathResolution(2)
+    .pathStroke(RELATION_STROKE)
     .pathColor(() => RELATION_COLOR)
     .pathDashLength('dash')
     .pathDashGap('gap')

@@ -409,6 +409,11 @@ R["k-goryeo-1356"] = ring(seg(YALU, "YALU_MOUTH", "BYEOKDONG"), ["CHOSAN", "GANG
 R["k-joseon-1392"] = list(R["k-goryeo-1356"])
 R["k-joseon-1443"] = ring(YALU, TUMEN, seg(COAST, "TUMEN_MOUTH", "YALU_MOUTH"))
 R["k-korean-empire"] = list(R["k-joseon-1443"])
+# 일제 강점기·미소 군정: 땅의 테두리는 대한제국과 같다(빼앗긴 우리 땅). 군정은 38도선으로 자른다(clip)
+R["k-colonial"] = list(R["k-joseon-1443"])
+R["k-usamgi"] = list(R["k-joseon-1443"])
+R["k-sogun"] = list(R["k-joseon-1443"])
+PARALLEL_38 = 38.0
 
 # ---------------------------------------------------------------------------
 # 3. 속성
@@ -456,7 +461,32 @@ FEATURES = [
     ("k-joseon-1392", "Q28179", "조선", 1392, 1442, "medium", ["nh22", "gangyeok_goryeo"], ["JEJU", "ULLEUNG", "DOKDO"]),
     ("k-joseon-1443", "Q28179", "조선", 1443, 1896, "high", ["sagun", "yukjin", "nh22", "gangyeok_joseon"], ["JEJU", "ULLEUNG", "DOKDO"]),
     ("k-korean-empire", "Q28233", "대한제국", 1897, 1909, "high", ["gangyeok_joseon", "nh22"], ["JEJU", "ULLEUNG", "DOKDO"]),
+    # 1910~1945: 지도 자료(Cliopatria)는 이 땅을 일본 제국으로 칠하지만, 우리나라 기준으로 '일제 강점기의 우리 땅'으로 따로 보인다
+    ("k-colonial", "Q503585", "일제 강점기", 1910, 1945, "high", ["gangyeok_joseon", "colonial"], ["JEJU", "ULLEUNG", "DOKDO"]),
+    # 1946~1947: 38도선 남쪽 미군정, 북쪽 소련군정(지도 자료의 연 단위에 맞춤. 1945년 8월 광복은 사건 핀으로)
+    ("k-usamgi", "Q484104", "미군정", 1946, 1947, "high", ["parallel38", "usamgi"], ["JEJU", "ULLEUNG", "DOKDO"], "S"),
+    ("k-sogun", "Q15242873", "소련군정", 1946, 1947, "high", ["parallel38", "sogun"], [], "N"),
 ]
+
+
+def clip_lat(ring, lat0, keep):
+    """링을 위도 lat0 선으로 자른다(Sutherland-Hodgman). keep='N'이면 북쪽, 'S'면 남쪽을 남긴다"""
+    inside = (lambda p: p[1] >= lat0) if keep == "N" else (lambda p: p[1] <= lat0)
+    out = []
+    pts = ring[:-1] if ring[0] == ring[-1] else ring
+    for i in range(len(pts)):
+        cur, prev = pts[i], pts[i - 1]
+        if inside(cur):
+            if not inside(prev):
+                t = (lat0 - prev[1]) / (cur[1] - prev[1])
+                out.append([round(prev[0] + t * (cur[0] - prev[0]), 4), lat0])
+            out.append(list(cur))
+        elif inside(prev):
+            t = (lat0 - prev[1]) / (cur[1] - prev[1])
+            out.append([round(prev[0] + t * (cur[0] - prev[0]), 4), lat0])
+    # 같은 점이 이어지면 하나로
+    ded = [p for i, p in enumerate(out) if i == 0 or p != out[i - 1]]
+    return ded
 
 
 def signed_area(pts):
@@ -476,9 +506,14 @@ def ccw_closed(pts):
 
 def build():
     feats = []
-    for fid, qid, name, fr, to, conf, skeys, isl in FEATURES:
+    for row in FEATURES:
+        fid, qid, name, fr, to, conf, skeys, isl = row[:8]
+        clip = row[8] if len(row) > 8 else None
         names = R[fid]
-        outer = ccw_closed([A[n] for n in names])
+        pts = [A[n] for n in names]
+        if clip:
+            pts = clip_lat(pts, PARALLEL_38, clip)
+        outer = ccw_closed(pts)
         polys = [[outer]] + [[ccw_closed(ISLANDS[i])] for i in isl]
         geom = ({"type": "Polygon", "coordinates": polys[0]} if len(polys) == 1
                 else {"type": "MultiPolygon", "coordinates": polys})

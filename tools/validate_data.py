@@ -15,7 +15,7 @@ Checks:
   - every feature active in a chunk's range is present in that chunk (completeness)
   - ids unique per (id) across the dataset with consistent properties
   - names.json: keys are QIDs, values non-empty strings
-  - relief.webp: 2048x1024 (if Pillow is available)
+  - relief.webp: 4096x2048 (if Pillow is available)
 """
 
 import json
@@ -212,8 +212,8 @@ def main():
         try:
             from PIL import Image
             with Image.open(relief) as im:
-                if im.size != (2048, 1024):
-                    err("relief.webp is %s, expected 2048x1024" % (im.size,))
+                if im.size != (4096, 2048):
+                    err("relief.webp is %s, expected 4096x2048" % (im.size,))
                 print("relief.webp: %s %s, %.1f KB" % (im.size, im.format, os.path.getsize(relief) / 1024))
         except ImportError:
             print("relief.webp: %.1f KB (Pillow missing, size not checked)" % (os.path.getsize(relief) / 1024))

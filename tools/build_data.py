@@ -13,7 +13,7 @@ Steps (see tools/README.md for the Korean description):
   5. clean     drop tiny parts/holes, round to 0.01 deg
   6. chunk     data/chunks/*.json + data/manifest.json
   7. names     Wikidata Korean labels -> data/names.json (cached in raw/wikidata_cache/)
-  8. relief    NE1_50M_SR_W -> data/relief.webp (2048x1024)
+  8. relief    NE1_50M_SR_W -> data/relief.webp (4096x2048)
   9. stats     per-year vertex / size report
 
 Only Python stdlib + Pillow + local mapshaper (tools/node_modules) are used.
@@ -56,7 +56,7 @@ DATASET = "Cliopatria v0.2.2"
 MIN_YEAR, MAX_YEAR = -3400, 2024
 
 # --------------------------------------------------------------- tunables
-SIMPLIFY_INTERVAL_M = 15000    # mapshaper -simplify interval (meters)
+SIMPLIFY_INTERVAL_M = 8000  # 15000에서 낮춤(국경이 덜 각지게, 2026-11-29)    # mapshaper -simplify interval (meters)
 PRECISION = 2                  # decimal places in output coordinates (0.01 deg ~ 1.1 km)
 PART_MIN_KM2 = 150.0           # drop polygon parts smaller than this (largest part always kept)
 HOLE_MIN_KM2 = 300.0           # drop holes smaller than this
@@ -704,6 +704,8 @@ def step_names(features, offline):
 
 
 # ----------------------------------------------------------- relief
+RELIEF_W = 4096
+
 def step_relief(quality):
     log("[8] relief")
     try:
@@ -721,16 +723,16 @@ def step_relief(quality):
     with Image.open(NE1_TIF) as im:
         log("  source: %s %s %s" % (im.size, im.mode, im.info.get("compression")))
         im = im.convert("RGB")
-        # 10800x5400 -> integer box reduce to 2160x1080, then Lanczos to 2048x1024
-        f = max(1, im.width // 2048)
+        # 10800x5400 -> Lanczos to RELIEF_W x RELIEF_W/2 (4096: 확대해도 덜 흐리게. iPad GPU 한도 안)
+        f = max(1, im.width // RELIEF_W)
         if f > 1:
             im = im.reduce(f)
-        im = im.resize((2048, 1024), Image.LANCZOS)
+        im = im.resize((RELIEF_W, RELIEF_W // 2), Image.LANCZOS)
         out = os.path.join(DATA, "relief.webp")
         os.makedirs(DATA, exist_ok=True)
         im.save(out, "WEBP", quality=quality, method=6)
     sz = os.path.getsize(out)
-    log("  data/relief.webp 2048x1024 q=%d -> %.1f KB" % (quality, sz / 1024))
+    log("  data/relief.webp %dx%d q=%d -> %.1f KB" % (RELIEF_W, RELIEF_W // 2, quality, sz / 1024))
     return sz
 
 

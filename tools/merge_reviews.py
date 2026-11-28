@@ -12,6 +12,7 @@
 - more, review_note는 항목에 그대로 붙인다(빈 값이면 지움). evidence는 사건이면 sources가 비었을 때
   {title,url}로 채운다. 나라는 evidence를 'evidence' 필드로 남긴다(검토 화면에서 보임).
 - 설명에 없는 qid(desc)가 오면 새 항목으로 더한다(필수: name_ko, period, kid_text).
+- new_events: 새 사건 핀 목록. id가 이미 있으면 건너뛴다(덮어쓰지 않음). 필수: id(e-로 시작), name_ko, year, lat, lng, kid_text.
 - 원본은 content/.backup/에 백업하고, 바꾼 내용 요약을 출력한다.
 """
 import glob
@@ -140,6 +141,25 @@ def main():
             problems.append(f'{os.path.basename(path)}: 모양이 이상함(items 목록 없음)')
             continue
         before = len(problems)
+        for ne in rev.get('new_events') or []:
+            if not isinstance(ne, dict) or not isinstance(ne.get('id'), str) or not ne['id'].startswith('e-'):
+                problems.append(f'{os.path.basename(path)}: new_events 항목 id 이상'); continue
+            if ne['id'] in eby:
+                log.append(f'event {ne["id"]} 이미 있음 → 건너뜀'); continue
+            bad = [why for k in ('name_ko', 'year', 'lat', 'lng', 'kid_text') for why in [check_value(k, ne.get(k))] if why]
+            if 'sources' in ne:
+                why = check_value('sources', ne['sources'])
+                if why: bad.append(why)
+            if bad:
+                problems.extend(f'{ne["id"]}: {w}' for w in bad); continue
+            ev = {k: ne[k] for k in ('id', 'name_ko', 'year', 'lat', 'lng', 'kid_text', 'sources') if k in ne}
+            more = clean_more(ne.get('more'))
+            if more: ev['more'] = more
+            if isinstance(ne.get('review_note'), str) and ne['review_note'].strip(): ev['review_note'] = ne['review_note'].strip()
+            ev['reviewed'] = ne.get('reviewed', True) is True
+            events.append(ev); eby[ev['id']] = ev
+            counts['new'] += 1
+            log.append(f'event {ev["id"]} new')
         for it in rev.get('items', []):
             if not isinstance(it, dict):
                 problems.append(f'{os.path.basename(path)}: 항목이 객체가 아님')

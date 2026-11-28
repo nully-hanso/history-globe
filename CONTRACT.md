@@ -40,7 +40,7 @@ feature.properties:
 `{ "Q12544": "비잔티움 제국", ... }`. 위키데이터 한국어 라벨이고, 없는 QID는 넣지 않는다.
 
 ## data/relief.webp
-정거원통도법(가로:세로 = 2:1) 2048×1024, 음영 지형 컬러 그림. 지구본 텍스처로 쓴다.
+정거원통도법(가로:세로 = 2:1) 4096×2048, 음영 지형 컬러 그림. 지구본 텍스처로 쓴다.
 
 ## data/korea/korea.geojson
 feature.properties:
