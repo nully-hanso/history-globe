@@ -1,0 +1,323 @@
+{
+  "group": "B2",
+  "updated": "2026-11-29T06:30",
+  "items": [
+    {
+      "kind": "desc",
+      "key": "Q2431480",
+      "verdict": "fixed",
+      "changes": {
+        "period": "7세기 초 ~ 842년 무렵"
+      },
+      "evidence": [
+        {
+          "title": "舊唐書 토번전 — 태종이 문성공주를 농찬(弄讚)에게 시집보냄",
+          "publisher": "동북아역사재단 동북아역사넷(중국정사외국전 역주)",
+          "url": "https://contents.nahf.or.kr/item/level.do?levelId=jo.k_0016_0196_0050",
+          "note": "정관 15년(641) 당 태종이 문성공주를 토번 왕 농찬(=송첸감포)의 처로 보냄을 확인."
+        },
+        {
+          "title": "舊唐書 토번전 — 기종롱찬의 송주 공격(634~)과 역주",
+          "publisher": "동북아역사재단 동북아역사넷",
+          "url": "https://contents.nahf.or.kr/item/level.do?levelId=jo.k_0016_0196_0040",
+          "note": "역주: 기종롱찬=토번 건국자로 알려진 송첸감뽀(605~617~650), 사신 가르 동젠이 641년 봄 문성공주와 귀국."
+        },
+        {
+          "title": "舊唐書 토번전 — 토번의 기후 및 풍속",
+          "publisher": "동북아역사재단 동북아역사넷",
+          "url": "https://contents.nahf.or.kr/item/level.do?levelId=jo.k_0016_0196_0030",
+          "note": "기후가 매우 춥고, 기르는 짐승 중 리우(犛牛, 야크)가 많다는 기록. 도성 라사는 송첸감뽀가 건설 시작(역주)."
+        }
+      ],
+      "more": [
+        {
+          "title": "舊唐書 토번전 역주(동북아역사넷)",
+          "url": "https://contents.nahf.or.kr/item/level.do?levelId=jo.k_0016_0196_0040",
+          "kind": "official",
+          "note": "토번과 당의 전쟁·혼인 외교를 한문 사료 번역과 각주로 더 볼 수 있음"
+        }
+      ],
+      "review_note": "토번의 끝은 보통 랑다르마 왕이 죽은 842년으로 보지만 841년·846년으로 적는 자료도 있어 '무렵'을 붙였다. 842년 끝을 직접 적은 공식·학술 페이지는 이번에 열어 보지 못했다(브리태니커는 자동 접속이 막힘).",
+      "decisions": [
+        "본문(송첸감포·문성공주·야크·높은 고원)은 동북아역사재단 『구당서』 토번전 역주로 확인되어 그대로 둠",
+        "끝 연도는 학설 차이가 있어 period만 '842년 무렵'으로 고침"
+      ]
+    },
+    {
+      "kind": "desc",
+      "key": "Q430309",
+      "verdict": "ok",
+      "changes": {},
+      "evidence": [
+        {
+          "title": "Văn Miếu – Quốc Tử Giám: Biểu tượng văn hóa Việt Nam",
+          "publisher": "베트남 국립역사박물관(Bảo tàng Lịch sử Quốc gia)",
+          "url": "https://baotanglichsu.vn/vi/Articles/3096/17507/van-mieu-quoc-tu-giam-bieu-tuong-van-hoa-viet-nam.html",
+          "note": "『대월사기전서』 인용: 1070년(리 타인똥) 문묘를 지어 공자 등을 모심, 1076년(리 년똥) 국자감 설립."
+        },
+        {
+          "title": "Lịch sử di tích (유적의 역사)",
+          "publisher": "문묘-국자감 관리 기관 공식 누리집(vanmieu.gov.vn)",
+          "url": "https://vanmieu.gov.vn/vi/introduction/site-history",
+          "note": "연표: 1070 문묘 건립, 1075 첫 유학 과거, 1076 국자감 설립."
+        }
+      ],
+      "more": [],
+      "review_note": "'대월'이라는 나라 이름은 리·쩐·레 왕조가 이어 썼다. 1400~1407년 호 왕조의 '대우', 1407~1427년 명나라 점령기가 중간에 끼어 있어 1054~1804년이 끊김 없이 이어진 것은 아니다. 물 인형극은 오래된 전통이라는 일반 서술이라 연도를 넣지 않았다.",
+      "decisions": [
+        "문묘 1070년·국자감 1076년(본문 '몇 해 뒤 학교')이 베트남 국립역사박물관·문묘 공식 누리집과 일치해 그대로 둠",
+        "period 1054(국호 대월)~1804(국호 베트남)는 그대로 둠"
+      ]
+    },
+    {
+      "kind": "desc",
+      "key": "Q62943",
+      "verdict": "fixed",
+      "changes": {
+        "period": "기원전 322년 무렵 ~ 기원전 185년 무렵"
+      },
+      "evidence": [
+        {
+          "title": "인도의 통일(역대 세계사 교과서)",
+          "publisher": "국사편찬위원회 우리역사넷",
+          "url": "https://contents.history.go.kr/front/ta/print.do?levelId=ta_h32_0030_0020_0020_0050",
+          "note": "찬드라굽타의 마우리아 왕조로 '인도 역사상 처음으로 통일 왕국'이 나타남, 아소카 왕 때 남부를 뺀 전역으로 확대, 불교 포교."
+        },
+        {
+          "title": "Dhauligiri Hills",
+          "publisher": "인도 정부 관광부 Incredible India",
+          "url": "https://incredibleindia.gov.in/en/odisha/bhubaneswar/dhauligiri-hills",
+          "note": "칼링가 전투가 벌어진 곳으로 여겨지는 다울리에서 아소카가 전쟁을 버렸다는 설명."
+        },
+        {
+          "title": "Sarnath Museum",
+          "publisher": "인도 정부 관광부 Incredible India",
+          "url": "https://www.incredibleindia.gov.in/en/uttar-pradesh/varanasi/sarnath-museum",
+          "note": "사르나트 박물관의 아소카 사자 기둥머리를 '인도의 국장(national emblem)'으로 소개."
+        },
+        {
+          "title": "World Heritage Sites – Buddhist Monuments at Sanchi",
+          "publisher": "인도 고고학조사국(ASI)",
+          "url": "https://asi.nic.in/pages/WorldHeritageBuddhistMonumentsatSanchi",
+          "note": "산치에 마우리아 초기부터의 불교 유적과 아소카 돌기둥이 있음."
+        }
+      ],
+      "more": [],
+      "review_note": "아소카가 칼링가 전쟁 뒤 '다르마(법)'를 내세운 것이 곧 불교 귀의를 뜻하는지는 학자마다 해석이 조금 다르다. 교과서 수준의 일반 서술이라 본문은 그대로 두었다.",
+      "decisions": [
+        "본문 세 문장 모두 우리역사넷 세계사 교과서·인도 정부 자료와 맞아 그대로 둠",
+        "끝 연도는 기원전 187년·185년 등으로 갈려 '무렵'을 붙임"
+      ]
+    },
+    {
+      "kind": "desc",
+      "key": "Q11774",
+      "verdict": "fixed",
+      "changes": {
+        "kid_text": "인도 북쪽에 있던 나라로, 과학과 예술이 활짝 꽃펴서 '인도의 황금시대'라고도 불러요. 아리아바타라는 학자는 지구가 스스로 빙글빙글 돈다고 생각했어요. 숫자 0과 자리에 따라 값이 달라지는 셈법도 이 무렵부터 인도에서 자라나기 시작했다고 여겨져요."
+      },
+      "evidence": [
+        {
+          "title": "Aryabhata I — Biography",
+          "publisher": "MacTutor History of Mathematics (세인트앤드루스 대학교)",
+          "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Aryabhata_I/",
+          "note": "아리아바타(476~550)는 굽타 제국 수도 파탈리푸트라 근처에서 활동, 하늘이 도는 것처럼 보이는 까닭을 지구의 자전으로 봄. 0과 자릿값을 알았을 가능성이 크다는 견해 소개."
+        },
+        {
+          "title": "A history of Zero",
+          "publisher": "MacTutor History of Mathematics (세인트앤드루스 대학교)",
+          "url": "https://mathshistory.st-andrews.ac.uk/HistTopics/Zero/",
+          "note": "연대가 확실한 인도의 0 표기는 876년 괄리오르 비문, 0의 셈 규칙은 7세기 브라마굽타 — 굽타 시대보다 뒤라서 본문을 '자라나기 시작했다'로 낮춤."
+        },
+        {
+          "title": "인도의 문화(역대 세계사 교과서)",
+          "publisher": "국사편찬위원회 우리역사넷",
+          "url": "https://contents.history.go.kr/front/ta/print.do?levelId=ta_h32_0050_0040_0010_0020",
+          "note": "6세기경 인도 천문학이 크게 발달해 지구의 회전에 관한 이론을 폄, 굽타 왕조는 6세기에 붕괴."
+        },
+        {
+          "title": "고대 인도와 중앙 아시아(역대 국사교과서)",
+          "publisher": "국사편찬위원회 우리역사넷",
+          "url": "https://contents.history.go.kr/front/ta/print.do?levelId=ta_m21_0030_0020_0010",
+          "note": "굽타 왕조가 갠지스강 일대를 다스림(인도 북쪽)."
+        }
+      ],
+      "more": [
+        {
+          "title": "A history of Zero (MacTutor)",
+          "url": "https://mathshistory.st-andrews.ac.uk/HistTopics/Zero/",
+          "kind": "paper",
+          "note": "0이 언제부터 숫자로 쓰였는지 — 연대가 확실한 기록은 9세기"
+        }
+      ],
+      "review_note": "기존 문장 '숫자 0을 쓰는 셈법도 이 무렵 인도에서 자라났다'는 연대가 확실한 0 기록(876년)이 굽타 시대 뒤라서 조금 앞서 나간 표현이었다. '자라나기 시작했다고 여겨져요'로 낮췄다.",
+      "decisions": [
+        "period 320년 무렵~550년 무렵은 우리역사넷 교과서 서술(6세기 멸망)과 맞아 그대로 둠",
+        "0에 관한 셋째 문장만 고침"
+      ]
+    },
+    {
+      "kind": "desc",
+      "key": "Q33296",
+      "verdict": "ok",
+      "changes": {},
+      "evidence": [
+        {
+          "title": "World Heritage Sites – Agra – Taj Mahal",
+          "publisher": "인도 고고학조사국(ASI)",
+          "url": "https://asi.nic.in/pages/WorldHeritageAgra",
+          "note": "샤자한(재위 1628~1658)이 왕비 뭄타즈 마할(1631년 사망)을 기려 지음, 겉면은 마크라나산 흰 대리석, 17년 걸려 1648년 완성."
+        },
+        {
+          "title": "무굴 제국과 인도(역대 세계사 교과서)",
+          "publisher": "국사편찬위원회 우리역사넷",
+          "url": "https://contents.history.go.kr/front/ta/print.do?levelId=ta_h32_0070_0010_0020_0040",
+          "note": "바부르가 1526년 건국, 악바르 때 데칸 고원을 뺀 인도 대부분 정복, 타지마할은 한 왕비를 추모하려 지은 인도-이슬람 건축 걸작."
+        }
+      ],
+      "more": [],
+      "review_note": "끝 1857년은 세포이 항쟁 때 마지막 황제가 물러난 해(공식 폐위는 1858년). 코끼리를 탄 황제 그림은 무굴 세밀화에 흔한 소재라는 일반 서술이라 따로 근거를 달지 않았다.",
+      "decisions": [
+        "타지마할 문장은 ASI 공식 설명과 일치, '인도 땅 대부분'은 교과서(악바르 때 데칸 제외 대부분)와 일치해 그대로 둠"
+      ]
+    },
+    {
+      "kind": "desc",
+      "key": "Q201705",
+      "verdict": "ok",
+      "changes": {},
+      "evidence": [
+        {
+          "title": "The Angkor/Khmer Empire (802–1431)",
+          "publisher": "오스트레일리아 국립도서관(NLA) Digital Classroom",
+          "url": "https://library.gov.au/learn/digital-classroom/angkorkhmer-empire-802-1431/rise-angkor-and-khmer-empire",
+          "note": "802년 자야바르만 2세의 즉위 의식을 크메르 제국의 시작으로 봄, 제국은 802~1431년."
+        },
+        {
+          "title": "Building Angkor",
+          "publisher": "오스트레일리아 국립도서관(NLA) Digital Classroom",
+          "url": "https://library.gov.au/learn/digital-classroom/angkorkhmer-empire-802-1431/building-angkor",
+          "note": "앙코르 와트는 12세기 초 수리야바르만 2세가 지음, 처음엔 힌두교 비슈누 사원, 뒤에 불교 사원. 왕실 행렬·코끼리 부조 사진."
+        },
+        {
+          "title": "Largest religious structure",
+          "publisher": "Guinness World Records",
+          "url": "https://www.guinnessworldrecords.com/world-records/largest-religious-structure",
+          "note": "가장 큰 종교 건축물은 앙코르 와트(162.6ha)로 기록."
+        },
+        {
+          "title": "동남 아시아의 발전(역대 세계사 교과서)",
+          "publisher": "국사편찬위원회 우리역사넷",
+          "url": "https://contents.history.go.kr/front/ta/print.do?levelId=ta_h32_0050_0040_0020_0010",
+          "note": "진랍(크메르)이 인도차이나 대부분을 차지한 강대국으로 성장, 앙코르 와트는 동남아 인도계 문화를 대표."
+        }
+      ],
+      "more": [],
+      "review_note": "옛 세계사 교과서(우리역사넷)는 앙코르 와트를 '불교 유적'으로 적었지만, 처음엔 힌두교(비슈누) 사원으로 지었고 나중에 불교 사원이 되었다. 본문은 종교를 밝히지 않아 고칠 것이 없다.",
+      "decisions": [
+        "802~1431년, '가장 큰 종교 건축물', 코끼리 부조가 공식·기관 자료와 일치해 그대로 둠"
+      ]
+    },
+    {
+      "kind": "desc",
+      "key": "Q234197",
+      "verdict": "ok",
+      "changes": {},
+      "evidence": [
+        {
+          "title": "동남 아시아의 발전(역대 세계사 교과서)",
+          "publisher": "국사편찬위원회 우리역사넷",
+          "url": "https://contents.history.go.kr/front/ta/print.do?levelId=ta_h32_0050_0040_0020_0010",
+          "note": "7세기 중엽 수마트라 팔렘방을 중심으로 일어난 스리비자야가 동서 교통의 관문 말라카 지역을 장악해 빠르게 성장."
+        },
+        {
+          "title": "중국문헌을 통해본 중세 동남아의 불교문화(I): 법현과 의정의 저술을 중심으로 (주수완, 『수완나부미』 2-1, 2010)",
+          "publisher": "부산외대 아세안연구원 / KoreaScience(KISTI)",
+          "url": "https://koreascience.or.kr/article/JAKO201014436757867.page",
+          "note": "의정이 『남해기귀내법전』에 동남아의 높은 불교 문화를 직접 보고 기록했다는 학술 논문(초록 확인)."
+        }
+      ],
+      "more": [
+        {
+          "title": "주수완(2010), 법현과 의정의 저술로 본 중세 동남아 불교문화",
+          "url": "https://koreascience.or.kr/article/JAKO201014436757867.page",
+          "kind": "paper",
+          "note": "의정이 본 7세기 동남아 불교 — 더 깊이 읽을거리"
+        }
+      ],
+      "review_note": "교과서는 '스리비자야'로 많이 적고, 인도네시아어 표기(Sriwijaya)를 따르면 '스리위자야'다. 끝은 13세기 무렵으로 흐리게 사라져 '무렵'이 맞다.",
+      "decisions": [
+        "name_ko '스리위자야'는 외래어 표기(인도네시아어) 기준이라 그대로 두고, 교과서 표기 '스리비자야'는 review_note에 적음",
+        "본문 세 문장 모두 교과서·학술 논문과 맞아 그대로 둠"
+      ]
+    }
+  ],
+  "new_events": [
+    {
+      "id": "e-yungwan-9seong-1107",
+      "name_ko": "윤관의 동북 9성",
+      "year": 1107,
+      "lat": 39.92,
+      "lng": 127.54,
+      "kid_text": "고려의 윤관 장군이 말 탄 군사, 걷는 군사, 스님 군사로 이루어진 '별무반'을 이끌고 여진을 물리쳤어요. 그리고 동북쪽 땅에 성 아홉 개를 쌓았는데, 이것을 '동북 9성'이라고 해요. 하지만 지키기 어렵고 여진이 돌려 달라고 간절히 청해서, 1109년에 다시 돌려주었어요.",
+      "sources": [
+        {
+          "title": "우리역사넷 교과서 용어해설 「9성」(국사편찬위원회)",
+          "url": "https://contents.history.go.kr/front/tg/view.do?treeId=0100&levelId=tg_002_1050"
+        },
+        {
+          "title": "우리역사넷 「윤관의 9성 설치」 1107년(국사편찬위원회)",
+          "url": "https://contents.history.go.kr/mobile/kc/view.do?levelId=kc_i201250&code=kc_age_20"
+        },
+        {
+          "title": "한국민족문화대백과사전 「구성(九城)」(송용덕 집필)",
+          "url": "https://encykorea.aks.ac.kr/Article/E0005847"
+        },
+        {
+          "title": "우리역사넷 7차 중학교 국사 「동북 9성의 축조」",
+          "url": "https://contents.history.go.kr/mobile/mid/ta_m71_0050_0010_0030_0030"
+        }
+      ],
+      "reviewed": true,
+      "more": [
+        {
+          "title": "구성(九城) — 9성의 범위(함흥평야설·길주설·두만강 이북설)",
+          "url": "https://encykorea.aks.ac.kr/Article/E0005847",
+          "kind": "encyclopedia",
+          "note": "9성 위치는 세 학설로 갈림. 이 항목은 고려 당시 기록(허재 묘지명·영주청벽기)을 근거로 길주설이 유력하다고 봄"
+        },
+        {
+          "title": "공험진(公嶮鎭)",
+          "url": "https://encykorea.aks.ac.kr/Article/E0004551",
+          "kind": "encyclopedia",
+          "note": "윤관이 비를 세워 경계로 삼은 공험진 — 『세종실록』 지리지는 두만강 북쪽 700리라고 적어 두만강 이북설의 근거가 됨"
+        },
+        {
+          "title": "윤관의 9성 설치 — '윤관의 9성은 어디에 있었나?'",
+          "url": "https://contents.history.go.kr/mobile/kc/view.do?levelId=kc_i201250&code=kc_age_20",
+          "kind": "official",
+          "note": "함흥평야설(일제강점기 일본 학자)·두만강 이북설(1970년대 이후)·길주 이남설(근래 설득력)을 정리"
+        },
+        {
+          "title": "별무반(別武班)",
+          "url": "https://encykorea.aks.ac.kr/Article/E0023022",
+          "kind": "encyclopedia",
+          "note": "1104년 윤관의 건의로 만든 신기군·신보군·항마군"
+        }
+      ],
+      "review_note": "핀은 9성 가운데 함주(지금의 함흥) 자리에 두었다. 9성의 북쪽 끝은 함흥평야·길주·두만강 너머로 학설이 갈리지만, 함흥 일대는 어느 학설에서도 9성 범위 안이라 가장 보수적인 자리다. 함흥평야에 '한정'하는 설은 일제강점기 일본 학자들의 견해라는 비판이 있어, 핀 위치가 그 설을 따른다는 뜻은 아니다. 지도(data/korea)는 2년이 안 되는 점령이고 범위가 갈려 9성을 경계로 그리지 않았고(천리장성 선만 보임), 이 핀이 그 빈자리를 사건으로 보여 준다. 정벌 출발은 1107년 12월, 9성 완성은 1108년 3월, 반환은 1109년 7월이다.",
+      "decisions": [
+        "연도는 교과서·우리역사넷 용어해설·연표가 9성 설치 해로 쓰는 1107년(출정·첫 4성 축성)으로 함. 9성이 다 갖춰진 1108년은 review_note에만 적음",
+        "핀 위치: 함주=함흥(39.92, 127.54). 정평 도련포(천리장성 끝, 39.78/127.50) 바로 북쪽이라 지도의 고려 경계 밖에 찍히며, data/korea/NOTES.md '2차 결정 2'(9성은 그리지 않고 사건 점으로 보여 줌)와 맞음",
+        "본문에 위치 학설을 넣지 않고 more로 돌림(교과서처럼 '동북쪽 땅에 쌓았다가 돌려준 성'으로만 서술)",
+        "반환 사유는 교과서(여진의 간청, 방비 어려움) 그대로"
+      ]
+    }
+  ],
+  "summary": "위키백과로만 확인했던 아시아 나라 7곳을 국사편찬위원회 우리역사넷(역대 세계사 교과서), 동북아역사재단(『구당서』 토번전 역주), 인도 고고학조사국·인도 관광부, 베트남 국립역사박물관·문묘 공식 누리집, 오스트레일리아 국립도서관, 세인트앤드루스 대학 MacTutor, KCI급 학술지 논문으로 다시 확인했다. 사실 오류는 없었고, 굽타의 '숫자 0' 문장을 연대에 맞게 낮췄으며(0의 확실한 기록은 876년), 토번·마우리아 끝 연도에 '무렵'을 붙였다. 나머지 4곳(대월·무굴·크메르·스리위자야)은 그대로 공개해도 된다. 새 사건 '윤관의 동북 9성'(1107년)을 함주(함흥)에 핀으로 만들었고, 위치 학설(함흥평야·길주·두만강 이북)은 more와 review_note로 돌렸다. 브리태니커·UNESCO 누리집은 자동 접속이 막혀(403) 열지 못해 인용하지 않았다.",
+  "decisions": [
+    "브리태니커와 whc.unesco.org는 일반 User-Agent 요청이 403으로 막혀 인용하지 않음(열어 본 페이지만 인용 원칙)",
+    "세계사 항목은 우리역사넷 '역대 국사교과서'에 실린 옛 세계사 교과서를 1순위 공식 근거로 씀. 옛 교과서의 낡은 서술(앙코르 와트='불교 유적')은 따르지 않고 review_note에 적음",
+    "윤관 9성 핀은 1107년, 함흥(함주)에 둠 — 모든 학설에 공통으로 들어가는 보수적 위치"
+  ]
+}

@@ -933,23 +933,37 @@
   {
     "qid": "Q2431480",
     "name_ko": "토번",
-    "period": "7세기 초 ~ 842년",
+    "period": "7세기 초 ~ 842년 무렵",
     "kid_text": "세계에서 가장 높은 땅인 티베트 고원에 있던 나라예요. 송첸 감포 왕 때 당나라의 문성 공주가 이 나라로 시집을 왔어요. 사람들은 털이 북슬북슬한 야크를 기르며 높은 산에서 살았어요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/토번",
     "influence_note": null,
     "reviewed": true,
     "evidence": [
       {
-        "title": "Princess Wencheng",
-        "publisher": "영어 위키백과(보조 근거)",
-        "url": "https://en.wikipedia.org/wiki/Princess_Wencheng"
+        "title": "舊唐書 토번전 — 태종이 문성공주를 농찬(弄讚)에게 시집보냄",
+        "publisher": "동북아역사재단 동북아역사넷(중국정사외국전 역주)",
+        "url": "https://contents.nahf.or.kr/item/level.do?levelId=jo.k_0016_0196_0050"
       },
       {
-        "title": "토번",
-        "publisher": "한국어 위키백과(보조 근거)",
-        "url": "https://ko.wikipedia.org/wiki/토번"
+        "title": "舊唐書 토번전 — 기종롱찬의 송주 공격(634~)과 역주",
+        "publisher": "동북아역사재단 동북아역사넷",
+        "url": "https://contents.nahf.or.kr/item/level.do?levelId=jo.k_0016_0196_0040"
+      },
+      {
+        "title": "舊唐書 토번전 — 토번의 기후 및 풍속",
+        "publisher": "동북아역사재단 동북아역사넷",
+        "url": "https://contents.nahf.or.kr/item/level.do?levelId=jo.k_0016_0196_0030"
       }
-    ]
+    ],
+    "more": [
+      {
+        "title": "舊唐書 토번전 역주(동북아역사넷)",
+        "url": "https://contents.nahf.or.kr/item/level.do?levelId=jo.k_0016_0196_0040",
+        "kind": "official",
+        "note": "토번과 당의 전쟁·혼인 외교를 한문 사료 번역과 각주로 더 볼 수 있음"
+      }
+    ],
+    "review_note": "토번의 끝은 보통 랑다르마 왕이 죽은 842년으로 보지만 841년·846년으로 적는 자료도 있어 '무렵'을 붙였다. 842년 끝을 직접 적은 공식·학술 페이지는 이번에 열어 보지 못했다(브리태니커는 자동 접속이 막힘)."
   },
   {
     "qid": "Q4958",
@@ -1033,16 +1047,17 @@
     "reviewed": true,
     "evidence": [
       {
-        "title": "Temple of Literature, Hanoi",
-        "publisher": "영어 위키백과(보조 근거)",
-        "url": "https://en.wikipedia.org/wiki/Temple_of_Literature,_Hanoi"
+        "title": "Văn Miếu – Quốc Tử Giám: Biểu tượng văn hóa Việt Nam",
+        "publisher": "베트남 국립역사박물관(Bảo tàng Lịch sử Quốc gia)",
+        "url": "https://baotanglichsu.vn/vi/Articles/3096/17507/van-mieu-quoc-tu-giam-bieu-tuong-van-hoa-viet-nam.html"
       },
       {
-        "title": "대월",
-        "publisher": "한국어 위키백과(보조 근거)",
-        "url": "https://ko.wikipedia.org/wiki/대월"
+        "title": "Lịch sử di tích (유적의 역사)",
+        "publisher": "문묘-국자감 관리 기관 공식 누리집(vanmieu.gov.vn)",
+        "url": "https://vanmieu.gov.vn/vi/introduction/site-history"
       }
-    ]
+    ],
+    "review_note": "'대월'이라는 나라 이름은 리·쩐·레 왕조가 이어 썼다. 1400~1407년 호 왕조의 '대우', 1407~1427년 명나라 점령기가 중간에 끼어 있어 1054~1804년이 끊김 없이 이어진 것은 아니다. 물 인형극은 오래된 전통이라는 일반 서술이라 연도를 넣지 않았다."
   },
   {
     "qid": "Q1154406",
@@ -1151,44 +1166,74 @@
   {
     "qid": "Q62943",
     "name_ko": "마우리아 제국",
-    "period": "기원전 322년 무렵 ~ 기원전 185년",
+    "period": "기원전 322년 무렵 ~ 기원전 185년 무렵",
     "kid_text": "인도 땅 대부분을 처음으로 하나로 묶은 나라예요. 아소카 왕은 전쟁의 슬픔을 깨닫고 불교를 믿으며, 나라 곳곳에 좋은 말을 새긴 돌기둥을 세웠어요. 사자 네 마리가 등을 맞대고 앉은 기둥 머리는 지금 인도의 상징이 되었어요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/마우리아_제국",
     "influence_note": null,
     "reviewed": true,
     "evidence": [
       {
-        "title": "Lion Capital of Ashoka",
-        "publisher": "영어 위키백과(보조 근거)",
-        "url": "https://en.wikipedia.org/wiki/Lion_Capital_of_Ashoka"
+        "title": "인도의 통일(역대 세계사 교과서)",
+        "publisher": "국사편찬위원회 우리역사넷",
+        "url": "https://contents.history.go.kr/front/ta/print.do?levelId=ta_h32_0030_0020_0020_0050"
       },
       {
-        "title": "마우리아 제국",
-        "publisher": "한국어 위키백과(보조 근거)",
-        "url": "https://ko.wikipedia.org/wiki/마우리아_제국"
+        "title": "Dhauligiri Hills",
+        "publisher": "인도 정부 관광부 Incredible India",
+        "url": "https://incredibleindia.gov.in/en/odisha/bhubaneswar/dhauligiri-hills"
+      },
+      {
+        "title": "Sarnath Museum",
+        "publisher": "인도 정부 관광부 Incredible India",
+        "url": "https://www.incredibleindia.gov.in/en/uttar-pradesh/varanasi/sarnath-museum"
+      },
+      {
+        "title": "World Heritage Sites – Buddhist Monuments at Sanchi",
+        "publisher": "인도 고고학조사국(ASI)",
+        "url": "https://asi.nic.in/pages/WorldHeritageBuddhistMonumentsatSanchi"
       }
-    ]
+    ],
+    "review_note": "아소카가 칼링가 전쟁 뒤 '다르마(법)'를 내세운 것이 곧 불교 귀의를 뜻하는지는 학자마다 해석이 조금 다르다. 교과서 수준의 일반 서술이라 본문은 그대로 두었다."
   },
   {
     "qid": "Q11774",
     "name_ko": "굽타 왕조",
     "period": "320년 무렵 ~ 550년 무렵",
-    "kid_text": "인도 북쪽에 있던 나라로, 과학과 예술이 활짝 꽃펴서 '인도의 황금시대'라고도 불러요. 아리아바타라는 학자는 지구가 스스로 빙글빙글 돈다고 생각했어요. 숫자 0을 쓰는 셈법도 이 무렵 인도에서 자라났다고 알려져 있어요.",
+    "kid_text": "인도 북쪽에 있던 나라로, 과학과 예술이 활짝 꽃펴서 '인도의 황금시대'라고도 불러요. 아리아바타라는 학자는 지구가 스스로 빙글빙글 돈다고 생각했어요. 숫자 0과 자리에 따라 값이 달라지는 셈법도 이 무렵부터 인도에서 자라나기 시작했다고 여겨져요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/굽타_제국",
     "influence_note": null,
     "reviewed": true,
     "evidence": [
       {
-        "title": "Aryabhata",
-        "publisher": "영어 위키백과(보조 근거)",
-        "url": "https://en.wikipedia.org/wiki/Aryabhata"
+        "title": "Aryabhata I — Biography",
+        "publisher": "MacTutor History of Mathematics (세인트앤드루스 대학교)",
+        "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Aryabhata_I/"
       },
       {
-        "title": "굽타 제국",
-        "publisher": "한국어 위키백과(보조 근거)",
-        "url": "https://ko.wikipedia.org/wiki/굽타_제국"
+        "title": "A history of Zero",
+        "publisher": "MacTutor History of Mathematics (세인트앤드루스 대학교)",
+        "url": "https://mathshistory.st-andrews.ac.uk/HistTopics/Zero/"
+      },
+      {
+        "title": "인도의 문화(역대 세계사 교과서)",
+        "publisher": "국사편찬위원회 우리역사넷",
+        "url": "https://contents.history.go.kr/front/ta/print.do?levelId=ta_h32_0050_0040_0010_0020"
+      },
+      {
+        "title": "고대 인도와 중앙 아시아(역대 국사교과서)",
+        "publisher": "국사편찬위원회 우리역사넷",
+        "url": "https://contents.history.go.kr/front/ta/print.do?levelId=ta_m21_0030_0020_0010"
       }
-    ]
+    ],
+    "more": [
+      {
+        "title": "A history of Zero (MacTutor)",
+        "url": "https://mathshistory.st-andrews.ac.uk/HistTopics/Zero/",
+        "kind": "paper",
+        "note": "0이 언제부터 숫자로 쓰였는지 — 연대가 확실한 기록은 9세기"
+      }
+    ],
+    "review_note": "기존 문장 '숫자 0을 쓰는 셈법도 이 무렵 인도에서 자라났다'는 연대가 확실한 0 기록(876년)이 굽타 시대 뒤라서 조금 앞서 나간 표현이었다. '자라나기 시작했다고 여겨져요'로 낮췄다."
   },
   {
     "qid": "Q33296",
@@ -1200,11 +1245,17 @@
     "reviewed": true,
     "evidence": [
       {
-        "title": "무굴 제국",
-        "publisher": "한국어 위키백과(보조 근거)",
-        "url": "https://ko.wikipedia.org/wiki/무굴_제국"
+        "title": "World Heritage Sites – Agra – Taj Mahal",
+        "publisher": "인도 고고학조사국(ASI)",
+        "url": "https://asi.nic.in/pages/WorldHeritageAgra"
+      },
+      {
+        "title": "무굴 제국과 인도(역대 세계사 교과서)",
+        "publisher": "국사편찬위원회 우리역사넷",
+        "url": "https://contents.history.go.kr/front/ta/print.do?levelId=ta_h32_0070_0010_0020_0040"
       }
-    ]
+    ],
+    "review_note": "끝 1857년은 세포이 항쟁 때 마지막 황제가 물러난 해(공식 폐위는 1858년). 코끼리를 탄 황제 그림은 무굴 세밀화에 흔한 소재라는 일반 서술이라 따로 근거를 달지 않았다."
   },
   {
     "qid": "Q201705",
@@ -1216,16 +1267,27 @@
     "reviewed": true,
     "evidence": [
       {
-        "title": "Angkor Wat",
-        "publisher": "영어 위키백과(보조 근거)",
-        "url": "https://en.wikipedia.org/wiki/Angkor_Wat"
+        "title": "The Angkor/Khmer Empire (802–1431)",
+        "publisher": "오스트레일리아 국립도서관(NLA) Digital Classroom",
+        "url": "https://library.gov.au/learn/digital-classroom/angkorkhmer-empire-802-1431/rise-angkor-and-khmer-empire"
       },
       {
-        "title": "크메르 제국",
-        "publisher": "한국어 위키백과(보조 근거)",
-        "url": "https://ko.wikipedia.org/wiki/크메르_제국"
+        "title": "Building Angkor",
+        "publisher": "오스트레일리아 국립도서관(NLA) Digital Classroom",
+        "url": "https://library.gov.au/learn/digital-classroom/angkorkhmer-empire-802-1431/building-angkor"
+      },
+      {
+        "title": "Largest religious structure",
+        "publisher": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/largest-religious-structure"
+      },
+      {
+        "title": "동남 아시아의 발전(역대 세계사 교과서)",
+        "publisher": "국사편찬위원회 우리역사넷",
+        "url": "https://contents.history.go.kr/front/ta/print.do?levelId=ta_h32_0050_0040_0020_0010"
       }
-    ]
+    ],
+    "review_note": "옛 세계사 교과서(우리역사넷)는 앙코르 와트를 '불교 유적'으로 적었지만, 처음엔 힌두교(비슈누) 사원으로 지었고 나중에 불교 사원이 되었다. 본문은 종교를 밝히지 않아 고칠 것이 없다."
   },
   {
     "qid": "Q234197",
@@ -1237,16 +1299,25 @@
     "reviewed": true,
     "evidence": [
       {
-        "title": "Yijing (monk)",
-        "publisher": "영어 위키백과(보조 근거)",
-        "url": "https://en.wikipedia.org/wiki/Yijing_(monk)"
+        "title": "동남 아시아의 발전(역대 세계사 교과서)",
+        "publisher": "국사편찬위원회 우리역사넷",
+        "url": "https://contents.history.go.kr/front/ta/print.do?levelId=ta_h32_0050_0040_0020_0010"
       },
       {
-        "title": "스리위자야",
-        "publisher": "한국어 위키백과(보조 근거)",
-        "url": "https://ko.wikipedia.org/wiki/스리위자야"
+        "title": "중국문헌을 통해본 중세 동남아의 불교문화(I): 법현과 의정의 저술을 중심으로 (주수완, 『수완나부미』 2-1, 2010)",
+        "publisher": "부산외대 아세안연구원 / KoreaScience(KISTI)",
+        "url": "https://koreascience.or.kr/article/JAKO201014436757867.page"
       }
-    ]
+    ],
+    "more": [
+      {
+        "title": "주수완(2010), 법현과 의정의 저술로 본 중세 동남아 불교문화",
+        "url": "https://koreascience.or.kr/article/JAKO201014436757867.page",
+        "kind": "paper",
+        "note": "의정이 본 7세기 동남아 불교 — 더 깊이 읽을거리"
+      }
+    ],
+    "review_note": "교과서는 '스리비자야'로 많이 적고, 인도네시아어 표기(Sriwijaya)를 따르면 '스리위자야'다. 끝은 13세기 무렵으로 흐리게 사라져 '무렵'이 맞다."
   },
   {
     "qid": "Q35355",
