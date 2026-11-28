@@ -1,0 +1,1568 @@
+{
+  "group": "C",
+  "updated": "2026-11-29T02:02",
+  "items": [
+    {
+      "kind": "desc",
+      "key": "Q177819",
+      "verdict": "ok",
+      "changes": {},
+      "more": [
+        {
+          "title": "Old Kingdom (Egyptian history)",
+          "url": "https://www.britannica.com/topic/Old-Kingdom-Egyptian-history",
+          "kind": "encyclopedia",
+          "note": "브리태니커 안에서도 고왕국 연대를 '기원전 2686~2160년 무렵', '2575~2130년 무렵'으로 다르게 적어요. 학자마다 수십 년씩 차이가 나요."
+        }
+      ],
+      "evidence": [
+        {
+          "title": "Old Kingdom | Egyptian history",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/topic/Old-Kingdom-Egyptian-history",
+          "note": "고왕국 c. 2686–c. 2160 BCE(다른 항목 c. 2575–c. 2130 BCE) 확인. 제4왕조 피라미드 시기."
+        },
+        {
+          "title": "이집트 고왕국",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/이집트_고왕국",
+          "note": "wiki_ko 주소 HTTP 200, 위키데이터 kowiki 연결과 같음"
+        }
+      ],
+      "review_note": "연도는 학설마다 달라서 '무렵'을 붙인 그대로가 맞아요.",
+      "decisions": [
+        "⚠️ 이집트 고왕국 연도: 기원전 2686년 무렵 ~ 2181년 무렵 유지. 브리태니커도 두 가지 연대를 쓰므로 '무렵'으로 충분하다고 판단."
+      ]
+    },
+    {
+      "kind": "desc",
+      "key": "Q389688",
+      "verdict": "ok",
+      "changes": {},
+      "more": [
+        {
+          "title": "Achaemenid Empire",
+          "url": "https://www.britannica.com/topic/Achaemenian-Empire",
+          "kind": "encyclopedia",
+          "note": "브리태니커는 키루스 2세가 왕이 된 기원전 559년부터 셈해요(우리 교과서는 메디아를 이긴 기원전 550년을 많이 써요)."
+        }
+      ],
+      "evidence": [
+        {
+          "title": "Achaemenid Empire",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/topic/Achaemenian-Empire",
+          "note": "기원전 550년 메디아를 꺾고 첫 페르시아 제국이 됨, 330년 끝. '왕의 길'(Royal Road) 체계로 소식 전달이 빨랐다는 서술 확인."
+        },
+        {
+          "title": "아케메네스 제국",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/아케메네스_제국",
+          "note": "wiki_ko HTTP 200, kowiki 연결과 같음"
+        }
+      ],
+      "review_note": null,
+      "decisions": [
+        "기간 기원전 550~330년 유지(교과서 관례). 559년설은 more로.",
+        "이름 '아케메네스 왕조 페르시아'는 교과서 표기 그대로."
+      ]
+    },
+    {
+      "kind": "desc",
+      "key": "Q2277",
+      "verdict": "ok",
+      "changes": {},
+      "more": [
+        {
+          "title": "비잔티움 제국(동로마 제국)",
+          "url": "https://ko.wikipedia.org/wiki/동로마_제국",
+          "kind": "encyclopedia",
+          "note": "로마 제국의 동쪽 절반은 1453년까지 이어졌어요. 이 앱에서는 '비잔티움 제국'으로 따로 설명해요."
+        }
+      ],
+      "evidence": [
+        {
+          "title": "Roman Empire",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/place/Roman-Empire",
+          "note": "제목 아래 'ancient state [27 BCE–476 CE]' 확인"
+        },
+        {
+          "title": "로마 제국",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/로마_제국",
+          "note": "wiki_ko HTTP 200, kowiki 연결과 같음"
+        }
+      ],
+      "review_note": null,
+      "decisions": [
+        "기간 '기원전 27년 ~ 476년(서로마)' 유지. 동로마(1453)는 비잔티움 제국 항목에서 다루므로 겹쳐 적지 않음."
+      ]
+    },
+    {
+      "kind": "desc",
+      "key": "Q12544",
+      "verdict": "ok",
+      "changes": {},
+      "more": [
+        {
+          "title": "Byzantine Empire",
+          "url": "https://www.britannica.com/place/Byzantine-Empire",
+          "kind": "encyclopedia",
+          "note": "'비잔티움'은 뒷날 학자들이 붙인 이름이고, 그곳 사람들은 스스로를 '로마인'이라고 불렀어요."
+        }
+      ],
+      "evidence": [
+        {
+          "title": "Byzantine Empire",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/place/Byzantine-Empire",
+          "note": "별칭 Eastern Roman Empire, 서쪽이 무너진 뒤 1천 년 이어져 1453년 오스만에 무너짐, 395년 상황 서술 확인"
+        },
+        {
+          "title": "동로마 제국",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/동로마_제국",
+          "note": "wiki_ko HTTP 200, kowiki 문서 제목이 '동로마 제국'임"
+        }
+      ],
+      "review_note": "교과서는 '비잔티움 제국'을 주로 쓰고 '동로마 제국'을 함께 적어요. 설명에 두 이름이 다 있어요.",
+      "decisions": [
+        "표기: name_ko '비잔티움 제국' 유지(고교 세계사 교과서 주 표기), 본문에 '동로마 제국' 병기 유지. wiki_ko는 kowiki 제목(동로마_제국) 그대로.",
+        "기간 395~1453년 유지."
+      ]
+    },
+    {
+      "kind": "desc",
+      "key": "Q12560",
+      "verdict": "ok",
+      "changes": {},
+      "more": [],
+      "evidence": [
+        {
+          "title": "Ottoman Empire",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/place/Ottoman-Empire",
+          "note": "약 1300년부터, 600년 넘게 이어져 1922년 끝남 확인"
+        },
+        {
+          "title": "오스만 제국",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/오스만_제국",
+          "note": "wiki_ko HTTP 200, 위키데이터 P571 1299년·P576 1922년"
+        }
+      ],
+      "review_note": "튤립 무늬 타일·그릇(이즈니크 도자기)과 18세기 초 '튤립 시대'가 있어 튤립 이야기는 사실에 맞아요.",
+      "decisions": [
+        "기간 1299~1922년 유지(교과서 관례)."
+      ]
+    },
+    {
+      "kind": "desc",
+      "key": "Q28573",
+      "verdict": "fixed",
+      "changes": {
+        "kid_text": "남아메리카 안데스산맥의 높은 산 위에 세운 나라예요. 돌을 레고 블록처럼 빈틈없이 맞춰 쌓아 '마추픽추' 같은 도시를 만들었고, 글자 대신 매듭을 지은 끈 '키푸'로 숫자를 기록했어요. 바다 건너온 스페인 사람들이 옮긴 낯선 병이 먼저 퍼졌고, 1533년 스페인 군대에게 무너졌어요."
+      },
+      "more": [
+        {
+          "title": "Inca Empire",
+          "url": "https://en.wikipedia.org/wiki/Inca_Empire",
+          "kind": "encyclopedia",
+          "note": "잉카 사람들은 케추아어를 썼고 그 말은 지금도 안데스에서 쓰여요. 스페인 정복 뒤에도 마지막 잉카 세력이 1572년까지 버텨서 끝을 1572년으로 적기도 해요."
+        }
+      ],
+      "evidence": [
+        {
+          "title": "Inca",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/topic/Inca",
+          "note": "확실한 첫 연대 1438년(파차쿠티), 1532년 스페인 정복 시작 확인"
+        },
+        {
+          "title": "Tahuantinsuyu",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/place/Tahuantinsuyu",
+          "note": "키푸(quipu) 기록, 라마·알파카 기르기 확인"
+        },
+        {
+          "title": "잉카 제국",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/잉카_제국",
+          "note": "wiki_ko HTTP 200, P576 1533년"
+        },
+        {
+          "title": "Inca Empire",
+          "publisher": "English Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Inca_Empire",
+          "note": "1438–1533/1572, 공용어 케추아어 확인(보조)"
+        }
+      ],
+      "review_note": "정복과 전염병을 교과서처럼 한 문장으로 넣었어요(잔인한 장면 없이). 라마 이야기는 문장 수를 맞추려고 뺐어요. 원하면 '라마에게 짐을 싣고 다녔어요'를 되살려도 돼요.",
+      "decisions": [
+        "정복·질병 서술 추가(작업 지침: 교과서 수준으로 정복의 영향 포함, 6살에게 맞게 순화).",
+        "기간 '1438년 무렵 ~ 1533년' 유지. 1572년 빌카밤바는 more로."
+      ]
+    },
+    {
+      "kind": "desc",
+      "key": "Q35355",
+      "verdict": "ok",
+      "changes": {},
+      "more": [
+        {
+          "title": "Sumer",
+          "url": "https://www.britannica.com/place/Sumer",
+          "kind": "encyclopedia",
+          "note": "수메르는 한 나라가 아니라 우르·우루크 같은 여러 도시 국가가 모인 문명이에요."
+        }
+      ],
+      "evidence": [
+        {
+          "title": "Sumer",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/place/Sumer",
+          "note": "첫 바퀴 달린 수레, 첫 문자 체계 쐐기 문자, 첫 법전·도시 서술 확인"
+        },
+        {
+          "title": "수메르",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/수메르",
+          "note": "wiki_ko HTTP 200. 위키데이터는 기원전 5500~1900년"
+        }
+      ],
+      "review_note": "이 QID는 '나라'가 아니라 '문명' 항목이지만, 본문이 '여러 도시들'이라고 정확히 써서 그대로 둬도 돼요.",
+      "decisions": [
+        "⚠️ 시대·문명 QID(수메르 Q35355): 지구본 데이터가 이 QID로 칠하므로 그대로 사용. name_ko는 교과서 표기 '수메르'(문명/국가 단어를 붙이지 않음), 본문에 '여러 도시들'로 나라 하나가 아님을 밝힌 것을 유지.",
+        "⚠️ 수메르 기간: 기원전 3500년 무렵 ~ 2000년 무렵 유지(도시·문자 중심)."
+      ]
+    },
+    {
+      "kind": "desc",
+      "key": "Q10914393",
+      "verdict": "ok",
+      "changes": {},
+      "more": [],
+      "evidence": [
+        {
+          "title": "Neo-Assyrian empire",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/place/Neo-Assyrian-Empire",
+          "note": "시작 911년(관례), 끝 609년 하란 패배, 아슈르바니팔의 니네베 도서관, 사람 얼굴 날개 달린 황소(라마수) 확인"
+        },
+        {
+          "title": "신아시리아 제국",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/신아시리아_제국",
+          "note": "wiki_ko HTTP 200"
+        }
+      ],
+      "review_note": null,
+      "decisions": [
+        "⚠️ 아시리아 QID: 데이터 기원전 900~601년을 칠하는 신아시리아(Q10914393)에 설명을 두는 것 유지. 기간 911~609년은 브리태니커와 같음."
+      ]
+    },
+    {
+      "kind": "desc",
+      "key": "Q47690",
+      "verdict": "fixed",
+      "changes": {
+        "kid_text": "메소포타미아 남쪽 도시 바빌론을 중심으로 한 나라예요. 함무라비 왕은 나라의 법을 커다란 돌기둥에 새겨 모두가 볼 수 있게 했어요. 나중에는 파란 벽돌에 용과 황소 모양을 도드라지게 새긴 '이슈타르의 문'도 세웠어요."
+      },
+      "more": [
+        {
+          "title": "이슈타르의 문",
+          "url": "https://ko.wikipedia.org/wiki/이슈타르의_문",
+          "kind": "encyclopedia",
+          "note": "문은 네부카드네자르 2세(신바빌로니아) 때 지었고, 지금 독일 베를린 박물관에 다시 세워져 있어요. 사자 무늬는 문으로 가는 길 벽에 있어요."
+        }
+      ],
+      "evidence": [
+        {
+          "title": "Babylonia",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/place/Babylonia",
+          "note": "아모리인이 기원전 1900년 무렵 메소포타미아를 차지, 함무라비, 539년 키루스에게 함락 확인"
+        },
+        {
+          "title": "이슈타르의 문",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/이슈타르의_문",
+          "note": "기원전 575년 네부카드네자르 2세가 지음, 푸른 벽돌, 갤러리에 '용과 오록스'(문), '대로에 있는 사자'(행렬 길) 확인. 영어 위키백과(https://en.wikipedia.org/wiki/Ishtar_Gate)는 문 벽돌에 사자도 있다고 적어 서술이 엇갈림(보조 근거)."
+        },
+        {
+          "title": "바빌로니아",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/바빌로니아",
+          "note": "wiki_ko HTTP 200"
+        }
+      ],
+      "review_note": "'용과 사자'를 '용과 황소'로 고쳤어요. 사자는 주로 문으로 가는 길(행렬 길) 벽에 있어요. 자료에 따라 문에도 사자가 있었다고 적기도 해서, 원래 글이 틀렸다고까지 하긴 어려워요.",
+      "decisions": [
+        "기간 기원전 1900년 무렵 ~ 539년 유지(브리태니커와 같음).",
+        "⚠️ 이슈타르의 문은 신바빌로니아 때 것이라 '나중에는'으로 시간 차를 밝힌 원문 유지."
+      ]
+    },
+    {
+      "kind": "desc",
+      "key": "Q180568",
+      "verdict": "ok",
+      "changes": {},
+      "more": [
+        {
+          "title": "New Kingdom (Egyptian history)",
+          "url": "https://www.britannica.com/topic/New-Kingdom-Egyptian-history",
+          "kind": "encyclopedia",
+          "note": "브리태니커는 기원전 1539~1077년 무렵으로 적어요. 학자마다 수십 년 차이가 나요."
+        }
+      ],
+      "evidence": [
+        {
+          "title": "New Kingdom | Egyptian history",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/topic/New-Kingdom-Egyptian-history",
+          "note": "약 1539~1077 BCE, 큰 영토 확장, 왕묘가 피라미드에서 '왕들의 계곡' 바위 무덤으로 바뀜, 투탕카멘 확인"
+        },
+        {
+          "title": "이집트 신왕국",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/이집트_신왕국",
+          "note": "wiki_ko HTTP 200"
+        }
+      ],
+      "review_note": null,
+      "decisions": [
+        "기간 '기원전 1550년 무렵 ~ 1070년 무렵' 유지('무렵'이 학설 차이를 덮음)."
+      ]
+    },
+    {
+      "kind": "desc",
+      "key": "Q241790",
+      "verdict": "ok",
+      "changes": {},
+      "more": [
+        {
+          "title": "Kingdom of Kush",
+          "url": "https://en.wikipedia.org/wiki/Kingdom_of_Kush",
+          "kind": "encyclopedia",
+          "note": "쿠시 왕들이 이집트를 다스린 때를 이집트 제25왕조라고 해요. 쿠시보다 앞서 같은 땅에 케르마 문화가 있었어요."
+        }
+      ],
+      "evidence": [
+        {
+          "title": "Kingdom of Kush",
+          "publisher": "English Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Kingdom_of_Kush",
+          "note": "형성 c.1070 BC, 이집트 지배 754~656 BC(제25왕조), 메로에 시기 c.270 BC~4세기 확인(보조 근거)"
+        },
+        {
+          "title": "쿠시 왕국",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/쿠시_왕국",
+          "note": "wiki_ko HTTP 200"
+        }
+      ],
+      "review_note": "브리태니커 쿠시 문서는 자동 접속에서 내용이 제대로 열리지 않아 영어 위키백과로 확인했어요.",
+      "decisions": [
+        "⚠️ 쿠시 기간 '기원전 1070년 무렵 ~ 350년 무렵' 유지(케르마 문화 제외)."
+      ]
+    },
+    {
+      "kind": "desc",
+      "key": "Q139377",
+      "verdict": "fixed",
+      "changes": {
+        "kid_text": "지금의 에티오피아 북쪽에 있던 나라로, 홍해를 통해 인도·로마와 장사를 했어요. 금·은·청동으로 자기 나라 돈을 만들어 썼어요. 돌 하나를 통째로 깎아 세운 키 큰 돌기둥(오벨리스크)들이 지금도 남아 있어요."
+      },
+      "more": [
+        {
+          "title": "Aksum",
+          "url": "https://www.britannica.com/place/Aksum-ancient-kingdom-Africa",
+          "kind": "encyclopedia",
+          "note": "악숨은 4세기에 크리스트교를 받아들였고, 에티오피아 정교회의 뿌리가 되었어요."
+        }
+      ],
+      "evidence": [
+        {
+          "title": "Aksum",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/place/Aksum-ancient-kingdom-Africa",
+          "note": "1세기 무렵 일어남, 3~6세기 전성기, 알렉산드리아 등과 교역, 오벨리스크 확인"
+        },
+        {
+          "title": "Aksumite currency",
+          "publisher": "English Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Aksumite_currency",
+          "note": "주화는 금·은·청동(bronze) 세 가지라고 적음 → '구리'를 '청동'으로 고침(보조 근거)"
+        },
+        {
+          "title": "악숨 왕국",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/악숨_왕국",
+          "note": "wiki_ko HTTP 200"
+        }
+      ],
+      "review_note": "동전 재료 '구리'를 '청동'으로 고쳤어요.",
+      "decisions": [
+        "⚠️ 악숨 기간 '100년 무렵 ~ 940년 무렵' 유지(영어 위키백과는 1세기~960년, '무렵'으로 덮음)."
+      ]
+    },
+    {
+      "kind": "desc",
+      "key": "Q184536",
+      "verdict": "fixed",
+      "changes": {
+        "period": "1235년 무렵 ~ 1600년 무렵"
+      },
+      "more": [
+        {
+          "title": "Mali (historical empire)",
+          "url": "https://www.britannica.com/place/Mali-historical-empire-Africa",
+          "kind": "encyclopedia",
+          "note": "말리는 16세기에 송가이 제국에 밀려 작아졌고, 작은 나라로는 17세기(위키데이터 1670년)까지 남아 있었어요."
+        }
+      ],
+      "evidence": [
+        {
+          "title": "Mali | Empire",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/place/Mali-historical-empire-Africa",
+          "note": "13~16세기 서아프리카 무역 제국, 순디아타 c.1235 건국, 금·소금 사하라 무역, 만사 무사 1324년 메카 순례와 막대한 금, 팀북투 확인"
+        },
+        {
+          "title": "말리 제국",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/말리_제국",
+          "note": "wiki_ko HTTP 200, P576 1670년"
+        }
+      ],
+      "review_note": "끝 연도를 위키데이터의 1670년에서 브리태니커의 '16세기까지'에 맞춰 1600년 무렵으로 고쳤어요.",
+      "decisions": [
+        "⚠️ 말리 제국 끝: 1670년 → '1600년 무렵'(브리태니커 13~16세기, 근거 우선순위상 위키데이터보다 앞섬). 1670년은 more로."
+      ]
+    },
+    {
+      "kind": "desc",
+      "key": "Q12536",
+      "verdict": "ok",
+      "changes": {},
+      "more": [],
+      "evidence": [
+        {
+          "title": "Abbasid caliphate",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/topic/Abbasid-caliphate",
+          "note": "750년 우마이야를 무너뜨림, 1258년 몽골 침입으로 끝남 확인"
+        },
+        {
+          "title": "아바스 칼리파국",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/아바스_칼리파국",
+          "note": "wiki_ko HTTP 200. 원형 도시 바그다드·지혜의 집 서술(보조)"
+        }
+      ],
+      "review_note": null,
+      "decisions": [
+        "name_ko '아바스 왕조' 유지(교과서 표기). wiki_ko는 kowiki 제목 '아바스 칼리파국' 그대로.",
+        "하룬 알 라시드는 『천일야화』에 등장하는 실존 칼리프라 사실에 맞음."
+      ]
+    },
+    {
+      "kind": "desc",
+      "key": "Q8575586",
+      "verdict": "ok",
+      "changes": {},
+      "more": [],
+      "evidence": [
+        {
+          "title": "Umayyad dynasty",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/topic/Umayyad-dynasty-Islamic-history",
+          "note": "661~750년, 다마스쿠스 대모스크(가장 오래 남은 돌 모스크), 아랍어 공용어화, 새 아랍 주화 확인"
+        },
+        {
+          "title": "우마이야 칼리파국",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/우마이야_칼리파국",
+          "note": "wiki_ko HTTP 200"
+        }
+      ],
+      "review_note": null,
+      "decisions": [
+        "name_ko '우마이야 왕조' 유지(교과서 표기). 기간 661~750년 유지."
+      ]
+    },
+    {
+      "kind": "desc",
+      "key": "Q161205",
+      "verdict": "ok",
+      "changes": {},
+      "more": [],
+      "evidence": [
+        {
+          "title": "Safavid dynasty",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/topic/Safavid-dynasty",
+          "note": "1501~1736년 이란 왕조 확인"
+        },
+        {
+          "title": "Naqsh-e Jahan Square",
+          "publisher": "English Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Naqsh-e_Jahan_Square",
+          "note": "이스파한 광장에서 폴로 경기를 했고 샤가 위층에서 구경했다는 서술(보조)"
+        },
+        {
+          "title": "사파비 왕조",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/사파비_왕조",
+          "note": "wiki_ko HTTP 200"
+        }
+      ],
+      "review_note": null,
+      "decisions": [
+        "기간 1501~1736년 유지."
+      ]
+    },
+    {
+      "kind": "desc",
+      "key": "Q83958",
+      "verdict": "ok",
+      "changes": {},
+      "more": [],
+      "evidence": [
+        {
+          "title": "Macedonia (ancient kingdom)",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/place/Macedonia-ancient-kingdom-Europe",
+          "note": "안티고노스 왕조가 168년까지 다스렸고 로마에 짐 확인"
+        },
+        {
+          "title": "Bucephalus",
+          "publisher": "English Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Bucephalus",
+          "note": "말이 자기 그림자에 놀라자 머리를 해 쪽으로 돌려 길들였다는 플루타르코스 일화(보조)"
+        },
+        {
+          "title": "마케도니아 왕국",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/마케도니아_왕국",
+          "note": "wiki_ko HTTP 200"
+        }
+      ],
+      "review_note": null,
+      "decisions": [
+        "⚠️ 마케도니아: 끝 기원전 168년(피드나 전투) 유지, 부케팔로스는 '이야기가 전해져요'로 둔 것 유지."
+      ]
+    },
+    {
+      "kind": "desc",
+      "key": "Q17167",
+      "verdict": "ok",
+      "changes": {},
+      "more": [],
+      "evidence": [
+        {
+          "title": "Roman Republic",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/place/Roman-Republic",
+          "note": "'ancient state [509 BCE–27 BCE]', 왕 대신 해마다 뽑는 집정관 두 명 확인"
+        },
+        {
+          "title": "로마 공화국",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/로마_공화국",
+          "note": "wiki_ko HTTP 200"
+        }
+      ],
+      "review_note": null,
+      "decisions": [
+        "기간 기원전 509~27년 유지."
+      ]
+    },
+    {
+      "kind": "desc",
+      "key": "Q146246",
+      "verdict": "ok",
+      "changes": {},
+      "more": [],
+      "evidence": [
+        {
+          "title": "Carolingian minuscule",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/art/Carolingian-minuscule",
+          "note": "샤를마뉴의 교육 개혁으로 생긴 글씨체가 오늘날 로마자 대·소문자 활자의 바탕이라는 서술 확인"
+        },
+        {
+          "title": "Francia",
+          "publisher": "English Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Francia",
+          "note": "c. 481–843 확인(보조)"
+        },
+        {
+          "title": "프랑크 왕국",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/프랑크_왕국",
+          "note": "wiki_ko HTTP 200"
+        }
+      ],
+      "review_note": null,
+      "decisions": [
+        "⚠️ 프랑크 왕국 481~843년 유지. 카롤링거 소문자 서술은 브리태니커로 확인."
+      ]
+    },
+    {
+      "kind": "desc",
+      "key": "Q12548",
+      "verdict": "ok",
+      "changes": {},
+      "more": [
+        {
+          "title": "Holy Roman Empire",
+          "url": "https://www.britannica.com/place/Holy-Roman-Empire",
+          "kind": "encyclopedia",
+          "note": "브리태니커는 카롤루스 대제가 황제가 된 800년부터 셈하기도 해요. 우리 교과서는 오토 1세가 황제가 된 962년을 시작으로 봐요."
+        }
+      ],
+      "evidence": [
+        {
+          "title": "Holy Roman Empire",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/place/Holy-Roman-Empire",
+          "note": "1806년에 끝남 확인(시작은 800년으로 셈하는 서술)"
+        },
+        {
+          "title": "신성 로마 제국",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/신성_로마_제국",
+          "note": "wiki_ko HTTP 200, 위키데이터 P571 962년·P576 1806년"
+        }
+      ],
+      "review_note": null,
+      "decisions": [
+        "기간 962~1806년 유지(교과서: 오토 1세 대관). 800년설은 more로.",
+        "마인츠가 신성 로마 제국 안에 있었으므로 구텐베르크 서술 맞음."
+      ]
+    },
+    {
+      "kind": "desc",
+      "key": "Q179876",
+      "verdict": "ok",
+      "changes": {},
+      "more": [],
+      "evidence": [
+        {
+          "title": "Tower of London",
+          "publisher": "English Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Tower_of_London",
+          "note": "1066년 말 노르만 정복 때 세우기 시작, 화이트 타워 1078년 윌리엄 1세 확인(보조)"
+        },
+        {
+          "title": "잉글랜드 왕국",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/잉글랜드_왕국",
+          "note": "wiki_ko HTTP 200, 위키데이터 P571 927년·P576 1707년"
+        }
+      ],
+      "review_note": null,
+      "decisions": [
+        "⚠️ 잉글랜드 왕국 927~1707년 유지."
+      ]
+    },
+    {
+      "kind": "desc",
+      "key": "Q174193",
+      "verdict": "fixed",
+      "changes": {
+        "kid_text": "증기 기관과 공장이 빠르게 늘어난 '산업 혁명'의 나라예요. 1825년에 증기 기관차가 끄는 기차가 처음으로 여러 사람이 쓰는 철도 위를 달렸고, 1863년 런던에는 세계 최초의 지하철이 생겼어요. 바다 건너 여러 땅을 식민지로 다스리기도 했어요."
+      },
+      "more": [
+        {
+          "title": "Stockton and Darlington Railway",
+          "url": "https://en.wikipedia.org/wiki/Stockton_and_Darlington_Railway",
+          "kind": "encyclopedia",
+          "note": "처음엔 석탄 차를 증기 기관차가 끌고, 손님 차는 말이 끌었어요. 손님도 증기 기관차로만 실어 나른 첫 철도는 1830년 리버풀~맨체스터 철도예요."
+        }
+      ],
+      "evidence": [
+        {
+          "title": "Stockton and Darlington Railway",
+          "publisher": "English Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Stockton_and_Darlington_Railway",
+          "note": "증기 기관차를 쓴 세계 첫 공공 철도(1825). 손님은 1833년까지 말이 끄는 객차로 실었음 → '처음으로 손님과 짐을 싣고' 표현 수정(보조)"
+        },
+        {
+          "title": "그레이트브리튼 아일랜드 연합왕국",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/그레이트브리튼_아일랜드_연합왕국",
+          "note": "wiki_ko HTTP 200, P571 1801년·P576 1927년"
+        }
+      ],
+      "review_note": "'처음으로 손님과 짐을 싣고 달렸다'는 반쯤만 맞아서(손님은 처음에 말이 끄는 차) '공공 철도 위를 처음 달렸다'로 고쳤어요.",
+      "decisions": [
+        "⚠️ 영국(연합왕국) 1801~1922년 유지(아일랜드 자유국 독립). 1927년(이름 변경)은 위키데이터 값.",
+        "식민지 서술은 가치 판단 없이 사실 한 줄로 유지."
+      ]
+    },
+    {
+      "kind": "desc",
+      "key": "Q70972",
+      "verdict": "fixed",
+      "changes": {
+        "kid_text": "위그 카페가 왕이 된 뒤 800년 넘게 이어진 왕국이에요. 파리의 노트르담 대성당은 이 시대에 짓기 시작해 거의 200년 동안 쌓아 올렸어요. '태양왕' 루이 14세는 거울이 가득한 방이 있는 베르사유 궁전을 지었어요."
+      },
+      "more": [],
+      "evidence": [
+        {
+          "title": "Kingdom of France",
+          "publisher": "English Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Kingdom_of_France",
+          "note": "왕국 ~1792년(1814~1830 복고) 확인. 987~1792년은 805년이라 '800년 가까이'가 아니라 '800년 넘게'(보조)"
+        },
+        {
+          "title": "Notre-Dame de Paris",
+          "publisher": "English Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Notre-Dame_de_Paris",
+          "note": "1163~1345년 건축(약 180년) → '거의 200년' 맞음(보조)"
+        },
+        {
+          "title": "프랑스 왕국",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/프랑스_왕국",
+          "note": "wiki_ko HTTP 200, P571 987년"
+        }
+      ],
+      "review_note": "987~1792년은 805년이라 '800년 가까이'를 '800년 넘게'로 고쳤어요.",
+      "decisions": [
+        "기간 987~1792년 유지(왕정 폐지 1792년; 위키데이터 1791년은 입헌 왕정 전환)."
+      ]
+    },
+    {
+      "kind": "desc",
+      "key": "Q80702",
+      "verdict": "fixed",
+      "changes": {
+        "kid_text": "콜럼버스의 항해 뒤 아메리카와 필리핀까지 넓은 땅을 다스렸고, 커다란 범선 '갈레온'이 은과 비단을 싣고 바다를 오갔어요. 원래 그곳에 살던 사람들의 나라를 무너뜨렸고, 바다 건너 옮겨 간 낯선 병 때문에 많은 원주민이 세상을 떠났어요. 아메리카의 초콜릿·토마토·감자는 이 무렵 유럽에 널리 퍼졌어요."
+      },
+      "more": [
+        {
+          "title": "콜럼버스의 교환",
+          "url": "https://ko.wikipedia.org/wiki/콜럼버스의_교환",
+          "kind": "encyclopedia",
+          "note": "작물·가축이 오간 것과 함께 천연두 같은 병이 옮겨져 아메리카 인구가 크게 줄었어요."
+        },
+        {
+          "title": "Spanish Empire",
+          "url": "https://en.wikipedia.org/wiki/Spanish_Empire",
+          "kind": "view",
+          "note": "끝을 1898년(쿠바·필리핀 상실)으로 보기도 하고, 아프리카 땅에서 물러난 1976년으로 보기도 해요."
+        }
+      ],
+      "evidence": [
+        {
+          "title": "Spanish Empire",
+          "publisher": "English Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Spanish_Empire",
+          "note": "1492년 시작, 1898년 쿠바·푸에르토리코·필리핀·괌 상실, 1976년 스페인령 사하라 철수 확인(보조)"
+        },
+        {
+          "title": "Columbian exchange",
+          "publisher": "English Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Columbian_exchange",
+          "note": "1518년 천연두 첫 기록, 원주민 인구 급감 서술(보조)"
+        },
+        {
+          "title": "콜럼버스의 교환",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/콜럼버스의_교환",
+          "note": "감염병으로 신대륙 인구 급감, 감자·토마토·카카오가 구대륙으로 전해짐(보조)"
+        },
+        {
+          "title": "스페인 제국",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/스페인_제국",
+          "note": "wiki_ko HTTP 200"
+        }
+      ],
+      "review_note": "정복과 전염병을 교과서 수준으로 한 문장에 넣었어요('세상을 떠났어요'로 순화).",
+      "decisions": [
+        "⚠️ 스페인 제국 기간 '1492년 ~ 1898년 무렵' 유지.",
+        "정복·질병 영향을 교과서 수준으로 추가(지침). 칭찬·비난 형용사는 넣지 않음."
+      ]
+    },
+    {
+      "kind": "desc",
+      "key": "Q34266",
+      "verdict": "ok",
+      "changes": {},
+      "more": [],
+      "evidence": [
+        {
+          "title": "Russian Empire",
+          "publisher": "English Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Russian_Empire",
+          "note": "1721~1917년 확인(보조)"
+        },
+        {
+          "title": "Trans-Siberian Railway",
+          "publisher": "English Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Trans-Siberian_Railway",
+          "note": "모스크바~블라디보스토크 9,289km, 1891~1916년 건설 확인(보조)"
+        },
+        {
+          "title": "러시아 제국",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/러시아_제국",
+          "note": "wiki_ko HTTP 200, P571 1721년·P576 1917년"
+        }
+      ],
+      "review_note": "상트페테르부르크는 1703년에 세워져 '제국'이 선포된 1721년보다 앞서지만, 둘 다 표트르 대제가 한 일이라 문장은 맞아요.",
+      "decisions": [
+        "기간 1721~1917년 유지."
+      ]
+    },
+    {
+      "kind": "desc",
+      "key": "Q15180",
+      "verdict": "ok",
+      "changes": {},
+      "more": [],
+      "evidence": [
+        {
+          "title": "Soviet Union",
+          "publisher": "English Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Soviet_Union",
+          "note": "1922~1991년 나라 확인(보조)"
+        },
+        {
+          "title": "소련",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/소련",
+          "note": "wiki_ko HTTP 200, P571 1922-12-30·P576 1991-12-26"
+        },
+        {
+          "title": "Sputnik and the Origins of the Space Age",
+          "publisher": "NASA History",
+          "url": "https://www.nasa.gov/history/sputnik/sputorig.html",
+          "note": "스푸트니크 1호 1957년 10월 4일 발사 확인"
+        }
+      ],
+      "review_note": null,
+      "decisions": [
+        "⚠️ 소련 1922~1991년 유지. 15개 공화국은 1956년 이후 기준이며 해체 때 15개 나라가 됨. 분단 관련 평가는 넣지 않음(교과서 중립)."
+      ]
+    },
+    {
+      "kind": "desc",
+      "key": "Q28567",
+      "verdict": "fixed",
+      "changes": {
+        "period": "기원전 2000년 무렵 ~ 1697년"
+      },
+      "more": [
+        {
+          "title": "Maya civilization",
+          "url": "https://en.wikipedia.org/wiki/Maya_civilization",
+          "kind": "view",
+          "note": "마야 사람들과 마야어는 지금도 멕시코·과테말라 등에 이어지고 있어요. '사라진 문명'이 아니라 후손이 살아 있는 문화예요."
+        }
+      ],
+      "evidence": [
+        {
+          "title": "Maya civilization",
+          "publisher": "English Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Maya_civilization",
+          "note": "c. 2000 BC – 1697 AD, 마지막 도시 노헤펫엔 1697년 함락 확인(보조)"
+        },
+        {
+          "title": "마야 문명",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/마야_문명",
+          "note": "wiki_ko HTTP 200, 위키데이터는 문명 항목(P576 1521)"
+        }
+      ],
+      "review_note": "끝 연도 '16세기'를 마지막 마야 도시가 무너진 1697년으로 바꿨어요. '16세기'로 두고 싶으면 그대로 둬도 큰 오류는 아니에요.",
+      "decisions": [
+        "⚠️ 시대·문명 QID(마야 Q28567): name_ko '마야 문명' 유지(교과서 표기, 하나의 나라가 아니라 여러 도시 국가). 본문도 '여러 도시 나라'라고 정확함.",
+        "⚠️ 마야 끝: '16세기' → '1697년'(노헤펫엔 함락). 마야 후손이 지금도 산다는 점은 more로."
+      ]
+    },
+    {
+      "kind": "desc",
+      "key": "Q2608489",
+      "verdict": "fixed",
+      "changes": {
+        "kid_text": "멕시코의 호수 위 섬에 수도 테노치티틀란을 세운 나라예요. 독수리가 선인장 위에 앉은 곳에 도시를 세웠다는 이야기가 전해지는데, 그 모습이 지금 멕시코 국기에 그려져 있어요. 호수 위 밭 '치남파'에서 옥수수와 콩을 길렀는데, 1521년 스페인 군대와 그들이 옮겨 온 병 때문에 무너졌어요."
+      },
+      "more": [
+        {
+          "title": "Spanish conquest of the Aztec Empire",
+          "url": "https://en.wikipedia.org/wiki/Spanish_conquest_of_the_Aztec_Empire",
+          "kind": "view",
+          "note": "테노치티틀란을 무너뜨린 군대에는 스페인 사람보다 아즈텍과 싸우던 틀락스칼라 등 원주민 동맹군이 훨씬 많았어요."
+        }
+      ],
+      "evidence": [
+        {
+          "title": "Aztec Empire",
+          "publisher": "English Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Aztec_Empire",
+          "note": "세 도시 동맹 1428~1521년(8월 13일) 확인(보조)"
+        },
+        {
+          "title": "Chinampa",
+          "publisher": "English Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Chinampa",
+          "note": "치남파 작물: 옥수수·콩·호박 등 확인(보조)"
+        },
+        {
+          "title": "Coat of arms of Mexico",
+          "publisher": "English Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Coat_of_arms_of_Mexico",
+          "note": "선인장 위 독수리 문장, 아즈텍 도시 건설 전설에서 유래 확인(보조)"
+        },
+        {
+          "title": "Columbian exchange",
+          "publisher": "English Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Columbian_exchange",
+          "note": "1520년 테노치티틀란 인구 상당수가 천연두로 숨짐(보조)"
+        },
+        {
+          "title": "아즈텍 제국",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/아즈텍_제국",
+          "note": "wiki_ko HTTP 200"
+        }
+      ],
+      "review_note": "정복과 전염병을 마지막 문장에 짧게 넣었어요. 국기 그림에서 독수리가 뱀을 물고 있다는 점은 아이가 물으면 덧붙여 주세요.",
+      "decisions": [
+        "⚠️ 아즈텍 시작 1428년(삼각 동맹) 유지. 정복·질병을 교과서 수준으로 추가, 원주민 동맹군 관점은 more로."
+      ]
+    },
+    {
+      "kind": "desc",
+      "key": "Q30",
+      "verdict": "ok",
+      "changes": {},
+      "more": [
+        {
+          "title": "아메리카 원주민",
+          "url": "https://ko.wikipedia.org/wiki/아메리카_원주민",
+          "kind": "view",
+          "note": "미국이 세워지기 훨씬 전부터 그 땅에는 여러 원주민 부족이 살고 있었어요."
+        }
+      ],
+      "evidence": [
+        {
+          "title": "미국",
+          "publisher": "한국민족문화대백과사전(한국학중앙연구원)",
+          "url": "https://encykorea.aks.ac.kr/Article/E0019890",
+          "note": "1776년 7월 4일 독립 선언 채택 확인"
+        },
+        {
+          "title": "Statue of Liberty",
+          "publisher": "English Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Statue_of_Liberty",
+          "note": "프랑스 국민이 미국에 준 선물 확인(보조)"
+        },
+        {
+          "title": "미국",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/미국",
+          "note": "wiki_ko HTTP 200"
+        }
+      ],
+      "review_note": null,
+      "decisions": [
+        "기간 '1776년 ~ 현재' 유지(독립 선언). 현대 정치 평가는 넣지 않음.",
+        "원주민 관점은 본문 대신 more로."
+      ]
+    },
+    {
+      "kind": "event",
+      "key": "e-giza-pyramid-2560",
+      "verdict": "ok",
+      "changes": {},
+      "more": [],
+      "evidence": [
+        {
+          "title": "Pyramids of Giza",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/topic/Pyramids-of-Giza",
+          "note": "제4왕조(c.2575~2465 BCE), 쿠푸의 대피라미드 돌 약 230만 개, 원래 높이 481.4피트(약 147m), 7대 불가사의 가운데 가장 오래됨 확인"
+        },
+        {
+          "title": "기자의 대피라미드",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/기자의_대피라미드",
+          "note": "기존 출처 HTTP 200. 좌표: 위키데이터 Q37200 P625 (29.979, 31.134)와 핀(29.98, 31.13) 일치"
+        }
+      ],
+      "review_note": null,
+      "decisions": [
+        "⚠️ 대피라미드 연도 기원전 2560년 '무렵' 유지(쿠푸 재위 연대 학설 차이). 핀은 대피라미드 좌표 그대로.",
+        "Cliopatria가 이 시기를 '초기 왕조'로 칠하는 문제는 데이터 쪽 사안이라 글은 고치지 않음."
+      ]
+    },
+    {
+      "kind": "event",
+      "key": "e-colosseum-80",
+      "verdict": "ok",
+      "changes": {},
+      "more": [],
+      "evidence": [
+        {
+          "title": "Colosseum",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/topic/Colosseum",
+          "note": "80년 티투스가 공식 봉헌(개장), 약 5만 명, 접었다 펴는 천막(velarium) 확인. 맨 위층은 82년 도미티아누스가 완성."
+        },
+        {
+          "title": "콜로세움",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/콜로세움",
+          "note": "기존 출처 HTTP 200. 좌표 위키데이터 Q10285 (41.89, 12.492)와 일치"
+        }
+      ],
+      "review_note": "이름이 '콜로세움 완공'인데 엄밀히는 80년에 문을 열고 82년에 맨 위층을 마저 지었어요. 본문은 '문을 열었어요'라서 정확해요.",
+      "decisions": [
+        "연도 80년(개장) 유지. name_ko '콜로세움 완공'은 교과서·사전 관례상 80년 완공 서술이 흔해 유지하되, 바꾸려면 '콜로세움 개장'."
+      ]
+    },
+    {
+      "kind": "event",
+      "key": "e-gutenberg-bible-1455",
+      "verdict": "ok",
+      "changes": {},
+      "more": [
+        {
+          "title": "직지심체요절 권하",
+          "url": "https://encykorea.aks.ac.kr/Article/E0071845",
+          "kind": "official",
+          "note": "고려 우왕 3년(1377) 청주 흥덕사에서 금속 활자로 찍은 책으로, 지금 프랑스 국립도서관에 있어요."
+        }
+      ],
+      "evidence": [
+        {
+          "title": "Gutenberg Bible",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/topic/Gutenberg-Bible",
+          "note": "'printed in Mainz, Germany, 1455' 확인"
+        },
+        {
+          "title": "직지심체요절 권하",
+          "publisher": "한국민족문화대백과사전(한국학중앙연구원)",
+          "url": "https://encykorea.aks.ac.kr/Article/E0071845",
+          "note": "기존 출처 HTTP 200. 1377년 간행 → 1455년보다 78년 앞섬"
+        },
+        {
+          "title": "구텐베르크 성경",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/구텐베르크_성경",
+          "note": "HTTP 200. 핀 마인츠(50.0, 8.27) = 위키데이터 Q1720 (49.999, 8.274)"
+        }
+      ],
+      "review_note": null,
+      "decisions": [
+        "⚠️ 구텐베르크 성경 1455년 유지(브리태니커 1455, 1454~1455 무렵). 직지와의 78년 차이도 맞음(우리나라 기준 서술)."
+      ]
+    },
+    {
+      "kind": "event",
+      "key": "e-columbus-1492",
+      "verdict": "ok",
+      "changes": {},
+      "more": [
+        {
+          "title": "Christopher Columbus",
+          "url": "https://www.britannica.com/biography/Christopher-Columbus",
+          "kind": "view",
+          "note": "섬에 살던 원주민(타이노 사람들)은 그 섬을 '과나하니'라고 불렀어요. 콜럼버스는 죽을 때까지 그곳을 아시아(인도) 근처라고 생각했고, 그 뒤 원주민들은 정복과 병으로 큰 고통을 겪었어요."
+        },
+        {
+          "title": "콜럼버스의 교환",
+          "url": "https://ko.wikipedia.org/wiki/콜럼버스의_교환",
+          "kind": "encyclopedia",
+          "note": "두 대륙 사이에 작물·동물·병이 오간 일을 이렇게 불러요."
+        }
+      ],
+      "evidence": [
+        {
+          "title": "Christopher Columbus",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/biography/Christopher-Columbus",
+          "note": "첫 상륙지 과나하니는 논쟁이 있으나 바하마 산살바도르(와틀링)섬이 일반적, 배 세 척(니냐·핀타·산타마리아) 스페인 팔로스 출발, 원주민 타이노 확인"
+        },
+        {
+          "title": "크리스토퍼 콜럼버스",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/크리스토퍼_콜럼버스",
+          "note": "HTTP 200"
+        },
+        {
+          "title": "산살바도르섬",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/산살바도르섬",
+          "note": "HTTP 200. 핀(24.04, −74.5) = 위키데이터 Q845540 (24.035, −74.498)"
+        }
+      ],
+      "review_note": "'발견' 대신 '닿다'를 쓰고 원주민이 이미 살았다고 적은 글이 교과서 최신 서술 방향과 맞아요.",
+      "decisions": [
+        "⚠️ 콜럼버스 핀: 산살바도르섬 유지(브리태니커도 '일반적으로 선호'). '도착/닿다' 표현 유지, '발견' 쓰지 않음.",
+        "원주민 관점(과나하니, 타이노, 정복의 고통)은 more로."
+      ]
+    },
+    {
+      "kind": "event",
+      "key": "e-apollo11-1969",
+      "verdict": "ok",
+      "changes": {},
+      "more": [],
+      "evidence": [
+        {
+          "title": "Apollo 11",
+          "publisher": "NASA",
+          "url": "https://www.nasa.gov/mission/apollo-11/",
+          "note": "1969년 7월 16일 케네디 우주 센터 발사, 7월 20일 달 착륙, 암스트롱·올드린·콜린스 확인 → '나흘 뒤' 맞음"
+        },
+        {
+          "title": "아폴로 11호",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/아폴로_11호",
+          "note": "HTTP 200. 핀(28.61, −80.6) = 39A 발사대 위키데이터 Q24256513 (28.608, −80.604)"
+        }
+      ],
+      "review_note": "마이클 콜린스는 달 궤도에 남아 사령선을 지켰어요. 아이가 '세 명 아니야?'라고 물으면 알려 주세요.",
+      "decisions": [
+        "⚠️ 달 착륙 핀: 39A 발사대 유지."
+      ]
+    },
+    {
+      "kind": "event",
+      "key": "e-cuneiform-3200",
+      "verdict": "fixed",
+      "changes": {
+        "kid_text": "수메르 사람들은 물렁한 점토판에 갈대 펜을 꾹꾹 눌러 글자를 썼어요. 자국이 쐐기처럼 생겨서 '쐐기 문자'라고 불러요. 지금까지 발견된 것 가운데 가장 오래된 글자 가운데 하나로 알려져 있어요."
+      },
+      "more": [
+        {
+          "title": "Cuneiform",
+          "url": "https://www.britannica.com/topic/cuneiform",
+          "kind": "encyclopedia",
+          "note": "이집트 상형 문자도 거의 같은 무렵에 생겨나서, 어느 쪽이 더 먼저인지는 학자마다 의견이 달라요."
+        }
+      ],
+      "evidence": [
+        {
+          "title": "Cuneiform",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/topic/cuneiform",
+          "note": "기원전 4천년기 말 무렵 시작, 처음 확인된 흔적은 수메르인, 점토에 첨필을 눌러 쐐기 모양이 됨 확인"
+        },
+        {
+          "title": "Sumer",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/place/Sumer",
+          "note": "우루크 점토판 c.3100~2900 BCE 사진 설명"
+        },
+        {
+          "title": "쐐기 문자",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/쐐기_문자",
+          "note": "HTTP 200. 핀(31.33, 45.64) = 우루크 위키데이터 Q168518 (31.326, 45.637)"
+        }
+      ],
+      "review_note": "'가장 오래된 글자'를 '가장 오래된 글자 가운데 하나'로 고쳤어요. 이집트 상형 문자와 비슷한 때라서예요.",
+      "decisions": [
+        "⚠️ 쐐기 문자 연도: 기원전 3200년 무렵 유지(브리태니커 '4천년기 말'과 맞음, 막대 시작 3400 제약). 본문에 연도를 쓰지 않은 것 유지.",
+        "'가장 오래된' 단정 → '가장 오래된 … 가운데 하나'(상형 문자와 선후 논쟁)."
+      ]
+    },
+    {
+      "kind": "event",
+      "key": "e-hammurabi-code-1754",
+      "verdict": "ok",
+      "changes": {},
+      "more": [
+        {
+          "title": "Code of Hammurabi",
+          "url": "https://www.britannica.com/topic/Code-of-Hammurabi",
+          "kind": "encyclopedia",
+          "note": "함무라비는 기원전 1792~1750년에 다스렸고, 법전은 다스린 기간 끝 무렵에 만들었어요. 비석은 1901~1902년 이란의 수사에서 발견되었어요."
+        }
+      ],
+      "evidence": [
+        {
+          "title": "Code of Hammurabi",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/topic/Code-of-Hammurabi",
+          "note": "함무라비 재위 1792~1750 BCE, 재위 말기에 돌기둥(섬록암 비석)에 새김, 수사에서 발견되어 루브르에 보관 확인"
+        },
+        {
+          "title": "Code de Hammurabi",
+          "publisher": "Musée du Louvre (collections)",
+          "url": "https://collections.louvre.fr/en/ark:/53355/cl010174436",
+          "note": "루브르 소장품 페이지: 기원전 1792~1750년, 발견지 수사 확인"
+        },
+        {
+          "title": "함무라비 법전",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/함무라비_법전",
+          "note": "HTTP 200. 핀(32.54, 44.42) = 바빌론 위키데이터 Q5684 (32.542, 44.421)"
+        }
+      ],
+      "review_note": null,
+      "decisions": [
+        "⚠️ 함무라비 법전 연도 기원전 1754년 유지(재위 말기, 흔히 쓰는 해). 핀은 법전을 세운 바빌론(발견지 수사는 more)."
+      ]
+    },
+    {
+      "kind": "event",
+      "key": "e-olympia-776",
+      "verdict": "ok",
+      "changes": {},
+      "more": [],
+      "evidence": [
+        {
+          "title": "Olympic Games",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/sports/Olympic-Games",
+          "note": "기록상 첫 우승자 코로이보스, 기원전 776년 달리기, 처음엔 달리기 한 종목, 4년마다, 제우스를 기리는 축제 확인. 더 이른 시작설은 신화라고 적음."
+        },
+        {
+          "title": "고대 올림픽",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/고대_올림픽",
+          "note": "HTTP 200. 핀(37.64, 21.63) = 올림피아 위키데이터 Q38888 (37.638, 21.63)"
+        }
+      ],
+      "review_note": null,
+      "decisions": [
+        "⚠️ 고대 올림픽 776년 유지('기록이 남아 있다고 전해지고' 표현 적절)."
+      ]
+    },
+    {
+      "kind": "event",
+      "key": "e-parthenon-432",
+      "verdict": "ok",
+      "changes": {},
+      "more": [],
+      "evidence": [
+        {
+          "title": "Parthenon",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/topic/Parthenon",
+          "note": "447 BCE 착공, 438년 건물 완성·아테나 상 봉헌, 바깥 장식 432년까지 확인 → '15년쯤 걸려 완성' 맞음"
+        },
+        {
+          "title": "파르테논 신전",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/파르테논_신전",
+          "note": "HTTP 200. 핀(37.97, 23.73) = 위키데이터 Q10288 (37.972, 23.727)"
+        }
+      ],
+      "review_note": null,
+      "decisions": [
+        "⚠️ 파르테논 연도: 432년(장식까지 완공) 유지, 본문에 447년 착공 병기."
+      ]
+    },
+    {
+      "kind": "event",
+      "key": "e-alexandria-331",
+      "verdict": "ok",
+      "changes": {},
+      "more": [],
+      "evidence": [
+        {
+          "title": "알렉산드리아",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/알렉산드리아",
+          "note": "HTTP 200. '정확하지 않지만 대체로 기원전 331년', 카이로 다음 두 번째로 큰 도시 확인. 핀(31.2, 29.92) = 문서 좌표(31.2, 29.9167)"
+        },
+        {
+          "title": "Alexandria",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/place/Alexandria-Egypt",
+          "note": "무세이온과 알렉산드리아 대도서관, 파로스 등대 관련 서술 확인"
+        }
+      ],
+      "review_note": null,
+      "decisions": [
+        "⚠️ 알렉산드리아 331년 유지(정확한 해는 불확실, 통설)."
+      ]
+    },
+    {
+      "kind": "event",
+      "key": "e-magellan-voyage-1522",
+      "verdict": "fixed",
+      "changes": {
+        "kid_text": "1519년 스페인을 떠난 마젤란의 배 다섯 척이 대서양과 태평양을 건넜어요. 마젤란은 도중에 필리핀에서 세상을 떠났지만, 엘카노가 이끈 빅토리아호 한 척이 1522년에 돌아와 처음으로 배로 지구를 한 바퀴 돌았어요. 바다가 모두 이어져 있다는 것을 배로 직접 보여 주었어요."
+      },
+      "more": [
+        {
+          "title": "Ferdinand Magellan",
+          "url": "https://www.britannica.com/biography/Ferdinand-Magellan",
+          "kind": "view",
+          "note": "마젤란은 필리핀 막탄섬에서 그곳 지도자 라푸라푸의 군사와 싸우다 세상을 떠났어요. 필리핀에서는 라푸라푸를 나라를 지킨 영웅으로 기려요."
+        }
+      ],
+      "evidence": [
+        {
+          "title": "Ferdinand Magellan",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/biography/Ferdinand-Magellan",
+          "note": "배 다섯 척 1519년 9월 20일 스페인 출발, 1521년 4월 27일 막탄에서 사망, 항해는 델 카노(엘카노)가 마침 확인"
+        },
+        {
+          "title": "페르디난드 마젤란",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/페르디난드_마젤란",
+          "note": "HTTP 200. 5척 출발, 빅토리아호 1척만 1522년 9월 6일 산루카르 도착 확인. 핀(36.78, −6.35) = 산루카르데바라메다 위키데이터 Q210887 (36.779, −6.354)"
+        }
+      ],
+      "review_note": "원래 글은 '배 다섯 척이 지구를 한 바퀴 돌았다'로 읽혀서, 돌아온 배는 빅토리아호 한 척이고 엘카노가 이끌었다는 사실을 넣었어요.",
+      "decisions": [
+        "⚠️ 마젤란: 항해 중 사망, 엘카노가 완수 → 본문에 반영(사실 정확성).",
+        "필리핀(라푸라푸) 관점은 more로."
+      ]
+    },
+    {
+      "kind": "event",
+      "key": "e-galileo-telescope-1609",
+      "verdict": "ok",
+      "changes": {},
+      "more": [],
+      "evidence": [
+        {
+          "title": "Galileo",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/biography/Galileo-Galilei",
+          "note": "1609년 망원경 제작·관측 시작, 달의 산·목성의 위성 4개·금성의 위상 발견(1609~10), 1592~1610 파도바 대학 교수 확인"
+        },
+        {
+          "title": "갈릴레오 갈릴레이",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/갈릴레오_갈릴레이",
+          "note": "HTTP 200. 핀(45.41, 11.87) = 파도바 위키데이터 Q617 (45.408, 11.873)"
+        }
+      ],
+      "review_note": null,
+      "decisions": [
+        "⚠️ 갈릴레이 1609년(망원경 개량·관측 시작) 유지, 목성 위성(1610년 1월)을 한 핀에 묶은 것 유지. 망원경을 '발명'이 아니라 '더 좋게 고쳐'로 쓴 것 정확."
+      ]
+    },
+    {
+      "kind": "event",
+      "key": "e-watt-steam-engine-1769",
+      "verdict": "ok",
+      "changes": {},
+      "more": [],
+      "evidence": [
+        {
+          "title": "James Watt",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/biography/James-Watt",
+          "note": "1764년 뉴커먼 기관 모형을 고치다 증기 낭비를 보고 1765년 별도 응축기를 고안 확인(발명이 아니라 개량)"
+        },
+        {
+          "title": "제임스 와트",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/제임스_와트",
+          "note": "HTTP 200. 1769년 1월 5일 특허, 별도 응축기, 석탄 소모 감소 확인. 핀(55.86, −4.25) = 글래스고 위키데이터 Q4093"
+        }
+      ],
+      "review_note": null,
+      "decisions": [
+        "⚠️ 와트: '발명'이 아니라 '고쳐'(개량)로 쓴 것 정확, 1769년 특허 유지, 핀 글래스고 유지."
+      ]
+    },
+    {
+      "kind": "event",
+      "key": "e-otis-elevator-1854",
+      "verdict": "ok",
+      "changes": {},
+      "more": [],
+      "evidence": [
+        {
+          "title": "Elisha Otis",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/biography/Elisha-Otis",
+          "note": "1854년 5월 뉴욕 크리스털 팰리스에서 직접 올라타 줄을 끊게 한 시연, 1857년 첫 승객용 안전 엘리베이터 확인"
+        },
+        {
+          "title": "엘리샤 오티스",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/엘리샤_오티스",
+          "note": "HTTP 200. 핀(40.75, −73.98) = New York Crystal Palace 위키데이터 Q1983045 (40.754, −73.984)"
+        }
+      ],
+      "review_note": null,
+      "decisions": [
+        "⚠️ 오티스 1854년 '안전 엘리베이터 시연'으로 유지(엘리베이터 발명이 아님, 이름도 '보여 주다')."
+      ]
+    },
+    {
+      "kind": "event",
+      "key": "e-eiffel-tower-1889",
+      "verdict": "fixed",
+      "changes": {
+        "kid_text": "프랑스 혁명 100주년을 맞아 열린 파리 만국 박람회를 기념해 세운 철탑이에요. 처음 높이가 약 312미터로, 1930년까지 세계에서 가장 높은 건축물이었어요. 처음엔 보기 싫다는 사람도 많았지만 지금은 파리의 상징이에요."
+      },
+      "more": [],
+      "evidence": [
+        {
+          "title": "Eiffel Tower key figures",
+          "publisher": "Société d'Exploitation de la Tour Eiffel (공식 누리집)",
+          "url": "https://www.toureiffel.paris/en/the-monument/key-figures",
+          "note": "안테나 없는 처음 높이 1,024피트(약 312m), 지금 높이 1,083피트(약 330m) 확인 → 324m는 한때 안테나를 포함한 값"
+        },
+        {
+          "title": "에펠탑",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/에펠탑",
+          "note": "HTTP 200. 1930년 크라이슬러 빌딩 전까지 가장 높은 건축물 확인(높이는 324m로 적음). 핀(48.86, 2.29) = 위키데이터 Q243 (48.858, 2.294)"
+        }
+      ],
+      "review_note": "높이 324미터는 안테나를 더한 한때의 값이라, 1889년 완공 때 높이(공식 누리집 약 312미터)로 고쳤어요. 지금은 안테나까지 약 330미터예요.",
+      "decisions": [
+        "높이: 공식 누리집 근거로 완공 당시 약 312m 사용(사건 연도 1889년에 맞춤).",
+        "'박람회를 기념해' → '열린 파리 만국 박람회를 기념해'로 다듬음(박람회 자체가 혁명 100주년 행사)."
+      ]
+    },
+    {
+      "kind": "event",
+      "key": "e-wright-flyer-1903",
+      "verdict": "ok",
+      "changes": {},
+      "more": [
+        {
+          "title": "Alberto Santos-Dumont",
+          "url": "https://en.wikipedia.org/wiki/Alberto_Santos-Dumont",
+          "kind": "view",
+          "note": "브라질의 산투스두몽은 1906년 파리에서 공식 심판 앞에서 비행기를 도움 없이 스스로 이륙시켜, 브라질에서는 그를 비행기의 아버지로 기려요."
+        }
+      ],
+      "evidence": [
+        {
+          "title": "1903 Wright Flyer",
+          "publisher": "Smithsonian National Air and Space Museum",
+          "url": "https://airandspace.si.edu/collection-objects/1903-wright-flyer/nasm_A19610048000",
+          "note": "1903년 12월 17일 키티호크, 오빌 조종 12초·36m 첫 동력 비행 확인"
+        },
+        {
+          "title": "Wright brothers",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/biography/Wright-brothers",
+          "note": "인쇄·자전거 가게를 했고, 킬데빌힐스에 캠프 확인"
+        },
+        {
+          "title": "라이트 형제",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/라이트_형제",
+          "note": "HTTP 200. 1903년 12월 17일 조종 가능한 동력 비행 첫 성공. 핀(36.01, −75.67) = 기념관 위키데이터 Q2038747 (36.014, −75.668)"
+        }
+      ],
+      "review_note": "스미스소니언 자료에서 첫 비행 12초를 확인했어요. 원하면 '12초 동안 날았어요'를 넣어도 돼요.",
+      "decisions": [
+        "⚠️ 라이트 형제 1903-12-17 유지. 산투스두몽 관점(브라질)은 more로. 핀은 킬데빌힐스 기념관(키티호크 근처) 유지."
+      ]
+    },
+    {
+      "kind": "event",
+      "key": "e-panama-canal-1914",
+      "verdict": "ok",
+      "changes": {},
+      "more": [
+        {
+          "title": "Panama Canal",
+          "url": "https://www.britannica.com/topic/Panama-Canal",
+          "kind": "encyclopedia",
+          "note": "운하는 미국이 지어 오래 관리했고, 1999년 12월 31일 파나마가 모든 관리권을 돌려받았어요."
+        }
+      ],
+      "evidence": [
+        {
+          "title": "Panama Canal",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/topic/Panama-Canal",
+          "note": "1914년 8월 완공, 갑문 방식, 남아메리카 끝(혼곶)을 도는 뱃길보다 크게 짧아짐, 1999년 파나마에 이관 확인"
+        },
+        {
+          "title": "파나마 운하",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/파나마_운하",
+          "note": "HTTP 200. 핀(9.08, −79.68)은 문서 좌표, 운하 구간 안(위키데이터 Q7350은 9.12, −79.75)"
+        }
+      ],
+      "review_note": null,
+      "decisions": [
+        "연도 1914년(8월 개통) 유지. 파나마 반환(1999)은 more로."
+      ]
+    },
+    {
+      "kind": "event",
+      "key": "e-sputnik-1957",
+      "verdict": "ok",
+      "changes": {},
+      "more": [],
+      "evidence": [
+        {
+          "title": "Sputnik and the Origins of the Space Age",
+          "publisher": "NASA History",
+          "url": "https://www.nasa.gov/history/sputnik/sputorig.html",
+          "note": "1957년 10월 4일 튜라탐(바이코누르) 발사, 지름 22인치 알루미늄 공 + 안테나 4개, 96분마다 지구 한 바퀴, 신호음 확인"
+        },
+        {
+          "title": "스푸트니크 1호",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/스푸트니크_1호",
+          "note": "HTTP 200. 핀(45.97, 63.31) = 바이코누르 위키데이터 Q177477 (45.965, 63.305)"
+        }
+      ],
+      "review_note": null,
+      "decisions": [
+        "연도 1957년 유지. 96분은 NASA 자료와 일치."
+      ]
+    },
+    {
+      "kind": "event",
+      "key": "e-www-1991",
+      "verdict": "fixed",
+      "changes": {
+        "kid_text": "스위스와 프랑스 국경에 있는 연구소 CERN에서 팀 버너스리가 '월드 와이드 웹'을 만들었어요. 1990년 말 첫 웹 서버와 브라우저를 움직였고, 1991년 8월에 인터넷으로 널리 알려 온 세상 사람들이 쓰기 시작했어요. 덕분에 지금 우리는 컴퓨터와 태블릿으로 전 세계의 글과 그림을 볼 수 있어요."
+      },
+      "more": [
+        {
+          "title": "A short history of the Web",
+          "url": "https://home.cern/science/computing/the-birth-of-the-web/short-history-web/",
+          "kind": "official",
+          "note": "1989년 3월 첫 제안, 벨기에의 로베르 카이유가 함께 계획을 다듬었어요. 1993년 CERN이 웹 기술을 누구나 공짜로 쓰게 풀었어요."
+        }
+      ],
+      "evidence": [
+        {
+          "title": "A short history of the Web",
+          "publisher": "CERN",
+          "url": "https://home.cern/science/computing/the-birth-of-the-web/short-history-web/",
+          "note": "1989년 3월 제안, 1990년 말 첫 웹 서버·브라우저 가동, 1991년 3월 CERN 안 공개, 1991년 8월 인터넷 뉴스그룹에 발표 확인"
+        },
+        {
+          "title": "월드 와이드 웹",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/월드_와이드_웹",
+          "note": "HTTP 200"
+        },
+        {
+          "title": "팀 버너스리",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/팀_버너스리",
+          "note": "HTTP 200. 핀(46.23, 6.05) = CERN 위키데이터 Q42944 (46.234, 6.049)"
+        }
+      ],
+      "review_note": "'1991년 8월 세계 최초의 웹사이트가 문을 열었다'는 CERN 공식 설명과 조금 달라요. 첫 웹 서버는 1990년 말에 이미 돌았고, 1991년 8월은 세상에 널리 알린 때예요. 그래서 그렇게 고쳤어요.",
+      "decisions": [
+        "⚠️ 월드 와이드 웹: 연도 1991년(8월 세상에 공개) 유지, 본문을 CERN 공식 연표에 맞춰 고침."
+      ]
+    }
+  ],
+  "summary": "그룹 C(중동·아프리카·유럽·아메리카) 48개 항목 검토 완료 — 나라 설명 29, 사건 19. 결과: ok 35, fixed 13(나라 9·사건 4), hold 0.\n주요 고침: (1) 사실 정확성 — 마젤란(돌아온 배는 엘카노가 이끈 빅토리아호 한 척), 에펠탑 높이(완공 때 약 312m, 공식 누리집), 월드 와이드 웹(첫 서버 1990년 말·1991년 8월 공개, CERN 연표), 쐐기 문자('가장 오래된 글자 가운데 하나'), 영국 1825년 철도(손님은 처음에 말이 끄는 차), 프랑스 왕국('800년 넘게'), 악숨 동전(청동), 이슈타르의 문(용과 황소). (2) 기간 — 말리 제국 끝 1600년 무렵(브리태니커), 마야 문명 끝 1697년. (3) 식민지·원주민 관점 — 잉카·아즈텍·스페인 제국에 정복과 전염병을 교과서 수준으로 한 문장씩 넣었고(순화), 콜럼버스는 '닿다' 표현 유지. 원주민·필리핀(라푸라푸)·브라질(산투스두몽)·틀락스칼라 동맹군 관점은 more로.\n유지한 판단: 비잔티움 제국(동로마 병기), 로마 제국 기원전 27~476(서로마), 오스만 1299~1922, 아케메네스 기원전 550~330, 신성 로마 제국 962~1806, 소련 1922~1991, 미국 1776, 수메르·마야의 문명 QID 사용. 모든 wiki_ko·기존 출처 주소 HTTP 200, 사건 좌표 19개 모두 위키데이터 P625와 일치.\n참고: 브리태니커·UNESCO는 자동 요청을 막아(403) 브리태니커는 브라우저로 열어 확인했고, UNESCO는 열지 못해 쓰지 않았다. 한국민족문화대백과사전에는 세계사 항목이 거의 없어 미국(E0019890)·직지(E0071845)만 근거로 썼다."
+}

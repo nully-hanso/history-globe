@@ -1,0 +1,1016 @@
+{
+ "group": "B",
+ "updated": "2026-11-29T05:00",
+ "items": [
+  {
+   "kind": "desc",
+   "key": "Q7183",
+   "verdict": "ok",
+   "changes": {},
+   "more": [],
+   "evidence": [
+    {
+     "title": "만리장성",
+     "publisher": "한국어 위키백과(보조 근거)",
+     "url": "https://ko.wikipedia.org/wiki/만리장성",
+     "note": "시황제가 통일 뒤 흉노를 막으려 북쪽 성들을 이어 쌓았다는 서술 확인"
+    },
+    {
+     "title": "Terracotta Army",
+     "publisher": "영어 위키백과(보조 근거)",
+     "url": "https://en.wikipedia.org/wiki/Terracotta_Army",
+     "note": "병마용이 기원전 200년대 말 것이고 1974년 발견, 계급에 따라 키·모습이 다름 확인"
+    },
+    {
+     "title": "진나라",
+     "publisher": "한국어 위키백과(보조 근거)",
+     "url": "https://ko.wikipedia.org/wiki/진나라",
+     "note": "wiki_ko 주소가 진(秦) 문서로 열리는 것 확인(HTTP 200)"
+    }
+   ],
+   "review_note": null,
+   "decisions": [
+    "기간 기원전 221~206년(통일~멸망)은 교과서 통설과 같아 그대로 둔다.",
+    "README ⚠️ 진(秦)/진(晉) 표기: 기간·설명으로 구분되므로 '진나라' 유지. 통일 이전 제후국 진(Q34756)은 별도 항목이 필요하면 리드가 추가."
+   ]
+  },
+  {
+   "kind": "desc",
+   "key": "Q7209",
+   "verdict": "ok",
+   "changes": {},
+   "more": [
+    {
+     "title": "한나라",
+     "url": "https://ko.wikipedia.org/wiki/한나라",
+     "kind": "encyclopedia",
+     "note": "유방이 한왕에 봉해진 기원전 206년을 시작으로 보는 책도 있음(위키백과 연표에 206년·202년 함께 나옴)"
+    }
+   ],
+   "evidence": [
+    {
+     "title": "종이",
+     "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+     "url": "https://encykorea.aks.ac.kr/Article/E0052996",
+     "note": "종이는 전한 때 발명되고 105년 무렵 후한 채륜이 품질을 크게 높였다는 서술 → '더 좋게 고쳐서' 표현이 정확함"
+    },
+    {
+     "title": "한나라",
+     "publisher": "한국어 위키백과(보조 근거)",
+     "url": "https://ko.wikipedia.org/wiki/한나라",
+     "note": "기원전 202년~서기 220년(중간에 신 8~23년) 확인"
+    }
+   ],
+   "review_note": "한 무제가 고조선을 무너뜨린 일(기원전 108년)은 고조선 설명에 들어 있어 여기에는 넣지 않았다.",
+   "decisions": [
+    "README ⚠️ 한나라 시작: 해하 전투 뒤 황제 즉위한 기원전 202년 유지(우리 교과서 연표도 대개 202년). 206년설은 more로."
+   ]
+  },
+  {
+   "kind": "desc",
+   "key": "Q7405",
+   "verdict": "ok",
+   "changes": {},
+   "more": [],
+   "evidence": [
+    {
+     "title": "살수대첩",
+     "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+     "url": "https://encykorea.aks.ac.kr/Article/E0026415",
+     "note": "612년 7월 을지문덕이 살수(지금의 청천강)에서 수 군대를 크게 물리침 확인"
+    }
+   ],
+   "review_note": null,
+   "decisions": [
+    "'고구려에 여러 번 쳐들어왔지만'은 교과서의 '수의 고구려 침략'(598·612·613·614년) 서술과 맞다."
+   ]
+  },
+  {
+   "kind": "desc",
+   "key": "Q9683",
+   "verdict": "fixed",
+   "changes": {
+    "kid_text": "수나라 다음에 세워진 큰 나라로, 수도 장안에는 세계 여러 나라 사람들이 모여들었어요. 고구려에 쳐들어왔다가 안시성에서 막히기도 했고, 뒤에 신라와 손잡고 백제와 고구려를 무너뜨렸어요. 그 뒤 한반도까지 차지하려 했지만 신라가 싸워서 몰아냈어요."
+   },
+   "more": [],
+   "evidence": [
+    {
+     "title": "안시성 전투",
+     "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+     "url": "https://encykorea.aks.ac.kr/Article/E0034848",
+     "note": "645년 고구려가 안시성에서 당 군대를 막아 낸 공방전 확인"
+    },
+    {
+     "title": "나당전쟁",
+     "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+     "url": "https://encykorea.aks.ac.kr/Article/E0011307",
+     "note": "나당연합군이 백제·고구려를 멸망시킨 뒤 당이 한반도를 독점하려 하자 670~676년 신라가 싸워 물리침 확인"
+    }
+   ],
+   "review_note": "이백 이야기는 빼고, 교과서의 '당의 고구려 침략(안시성 싸움)'을 넣었다. 이백을 살리고 싶으면 첫 문장 뒤에 짧게 붙여도 된다.",
+   "decisions": [
+    "우리나라 기준: 교과서 흐름(당의 고구려 침략 → 나당 연합 → 나당 전쟁으로 신라가 당을 몰아냄)을 따른다.",
+    "'쫓겨났어요'를 신라가 주체가 되는 '신라가 싸워서 몰아냈어요'로 바꿨다."
+   ]
+  },
+  {
+   "kind": "desc",
+   "key": "Q7462",
+   "verdict": "ok",
+   "changes": {},
+   "more": [],
+   "evidence": [
+    {
+     "title": "Jiaozi (currency)",
+     "publisher": "영어 위키백과(보조 근거)",
+     "url": "https://en.wikipedia.org/wiki/Jiaozi_(currency)",
+     "note": "11세기 송나라 쓰촨의 교자가 역사상 첫 지폐로 여겨진다는 서술 확인"
+    },
+    {
+     "title": "서희",
+     "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+     "url": "https://encykorea.aks.ac.kr/Article/E0028321",
+     "note": "고려가 송과 사신을 주고받으며 외교 관계를 맺었던 사실(972년 등) 확인"
+    }
+   ],
+   "review_note": null,
+   "decisions": [
+    "'세계에서 처음으로 종이돈을 널리 썼고'는 교과서 통설과 같아 유지."
+   ]
+  },
+  {
+   "kind": "desc",
+   "key": "Q12557",
+   "verdict": "fixed",
+   "changes": {
+    "kid_text": "칭기즈 칸이 초원의 여러 부족을 하나로 모아 세운 나라예요. 세계 역사에서 가장 넓게 이어진 땅을 다스렸고, 곳곳에 말을 갈아타는 '역참'을 두어 소식을 빨리 전했어요. 고려에도 여러 번 쳐들어왔는데, 고려 사람들은 서울을 강화도로 옮기고 오랫동안 맞서 싸웠어요."
+   },
+   "more": [
+    {
+     "title": "유목제국",
+     "url": "https://ko.wikipedia.org/wiki/유목_제국",
+     "kind": "encyclopedia",
+     "note": "흉노·돌궐·몽골처럼 초원에 세워진 여러 유목 국가를 한눈에 볼 수 있음"
+    },
+    {
+     "title": "몽고",
+     "url": "https://encykorea.aks.ac.kr/Article/E0018774",
+     "kind": "encyclopedia",
+     "note": "고려와 몽골의 전쟁·강화·원 간섭기까지 우리 쪽에서 본 자세한 흐름"
+    }
+   ],
+   "evidence": [
+    {
+     "title": "몽고",
+     "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+     "url": "https://encykorea.aks.ac.kr/Article/E0018774",
+     "note": "1206년 테무친이 부족을 통합해 칭기즈칸이 됨, 1231년부터 고려 침입, 1259년 강화 확인. 몽골은 14세기 말(15세기 초)까지 존속했다고 적음"
+    },
+    {
+     "title": "강화천도",
+     "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+     "url": "https://encykorea.aks.ac.kr/Article/E0001532",
+     "note": "1232년 몽골 침략에 맞서 강화도로 서울을 옮김 확인"
+    }
+   ],
+   "review_note": "'말을 아주 잘 타서 가장 넓은 땅을 다스렸다'는 인과가 지나치게 단순하고 유목민을 한 가지 모습으로만 그려서 고쳤다.",
+   "decisions": [
+    "README ⚠️ 몽골 제국 끝 연도: 원나라가 대도에서 물러난 1368년 유지(위키백과 기준). 한국민족문화대백과사전은 몽골이 그 뒤에도 이어졌다고 적으므로 '이때 끝났다'는 말은 본문에 넣지 않는다.",
+    "우리나라 기준: 교과서의 '몽골의 침입과 고려의 항쟁(강화도 천도)'을 한 문장 넣었다."
+   ]
+  },
+  {
+   "kind": "desc",
+   "key": "Q7313",
+   "verdict": "ok",
+   "changes": {},
+   "more": [],
+   "evidence": [
+    {
+     "title": "몽고",
+     "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+     "url": "https://encykorea.aks.ac.kr/Article/E0018774",
+     "note": "원나라가 고려 내정에 간섭한 일, 1368년 주원장이 대도를 점령하고 명을 세운 일 확인"
+    },
+    {
+     "title": "원나라",
+     "publisher": "한국어 위키백과(보조 근거)",
+     "url": "https://ko.wikipedia.org/wiki/원나라",
+     "note": "1271~1368년, 수도 대도(지금의 베이징) 확인"
+    }
+   ],
+   "review_note": "마르코 폴로가 정말 중국에 갔는지는 학계에 의심하는 견해도 있어 '책에 남겼다고 해요'로 쓴 지금 표현이 알맞다.",
+   "decisions": [
+    "교과서 용어 '원 간섭기'에 맞게 '원나라의 간섭을 받았지만, 나라와 왕실은 계속 이어졌어요'를 유지한다."
+   ]
+  },
+  {
+   "kind": "desc",
+   "key": "Q9903",
+   "verdict": "ok",
+   "changes": {},
+   "more": [],
+   "evidence": [
+    {
+     "title": "몽고",
+     "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+     "url": "https://encykorea.aks.ac.kr/Article/E0018774",
+     "note": "1368년 주원장이 대도를 점령하고 국호를 명이라 함 확인"
+    },
+    {
+     "title": "정화의 원정",
+     "publisher": "한국어 위키백과(보조 근거)",
+     "url": "https://ko.wikipedia.org/wiki/정화의_원정",
+     "note": "정화 함대의 원정 확인"
+    }
+   ],
+   "review_note": null,
+   "decisions": [
+    "1368~1644년 유지."
+   ]
+  },
+  {
+   "kind": "desc",
+   "key": "Q8733",
+   "verdict": "ok",
+   "changes": {},
+   "more": [
+    {
+     "title": "청나라",
+     "url": "https://ko.wikipedia.org/wiki/청나라",
+     "kind": "encyclopedia",
+     "note": "누르하치가 후금을 세운 1616년을 시작으로 보는 연표도 있음"
+    }
+   ],
+   "evidence": [
+    {
+     "title": "병자호란",
+     "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+     "url": "https://encykorea.aks.ac.kr/Article/E0023151",
+     "note": "1636년 4월 후금이 나라 이름을 '청'으로 고침 확인"
+    },
+    {
+     "title": "Puyi",
+     "publisher": "영어 위키백과(보조 근거)",
+     "url": "https://en.wikipedia.org/wiki/Puyi",
+     "note": "1906년생, 1908년 즉위(만 2세) 확인"
+    }
+   ],
+   "review_note": "같은 해(1636년) 겨울 청이 조선에 쳐들어온 병자호란과 이어서 이야기해 줄 수 있다.",
+   "decisions": [
+    "README ⚠️ 청 시작: 국호를 청으로 바꾼 1636년 유지(우리 교과서도 후금 1616 → 청 1636으로 구분). 1616년은 more로."
+   ]
+  },
+  {
+   "kind": "desc",
+   "key": "Q736839",
+   "verdict": "fixed",
+   "changes": {
+    "period": "1192년 ~ 1333년"
+   },
+   "more": [
+    {
+     "title": "Kamakura shogunate",
+     "url": "https://en.wikipedia.org/wiki/Kamakura_shogunate",
+     "kind": "encyclopedia",
+     "note": "요즘 일본 학계·교과서는 수호·지두 설치를 허락받은 1185년을 막부 성립으로 보는 견해가 많음"
+    },
+    {
+     "title": "가마쿠라 막부",
+     "url": "https://ko.wikipedia.org/wiki/가마쿠라_막부",
+     "kind": "encyclopedia",
+     "note": "1185년(실질 성립)과 1192년(요리토모 정이대장군 임명)이 함께 소개됨"
+    }
+   ],
+   "evidence": [
+    {
+     "title": "안용복(주석: 막부)",
+     "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+     "url": "https://encykorea.aks.ac.kr/Article/E0034915",
+     "note": "우리말샘 인용 주석: 1192년 미나모토 요리토모가 가마쿠라에 최초의 막부를 설치"
+    },
+    {
+     "title": "가마쿠라 막부",
+     "publisher": "한국어 위키백과(보조 근거)",
+     "url": "https://ko.wikipedia.org/wiki/가마쿠라_막부",
+     "note": "일본사 연표에 '가마쿠라 막부 1192년~1333년', 본문에 1192년 정이대장군 임명 확인"
+    },
+    {
+     "title": "Kōtoku-in",
+     "publisher": "영어 위키백과(보조 근거)",
+     "url": "https://en.wikipedia.org/wiki/Kamakura_Daibutsu",
+     "note": "가마쿠라 대불 높이 받침 포함 13.35m(불상만 약 11.3m) → '11미터가 넘는' 맞음"
+    }
+   ],
+   "review_note": null,
+   "decisions": [
+    "README ⚠️ 가마쿠라 시작: 1차는 1185년이었으나, 지시대로 우리나라 기준을 따라 국내 사전(우리말샘·한국민족문화대백과 주석)과 한국어 위키 연표가 쓰는 1192년으로 바꾼다. 1185년설은 more로. 리드가 일본 최신 학설(1185)을 택하려면 period만 되돌리면 된다.",
+    "여몽 연합군의 일본 원정(1274·1281)은 3문장 제한 때문에 넣지 않았다."
+   ]
+  },
+  {
+   "kind": "desc",
+   "key": "Q205662",
+   "verdict": "ok",
+   "changes": {},
+   "more": [],
+   "evidence": [
+    {
+     "title": "통신사",
+     "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+     "url": "https://encykorea.aks.ac.kr/Article/E0059354",
+     "note": "1607년부터 조선이 도쿠가와 막부에 사절을 보냄(처음 세 번은 '회답겸쇄환사'), 1811년까지 12차례 확인"
+    }
+   ],
+   "review_note": "임진왜란(1592~1598) 뒤 끊겼던 관계를 다시 이은 것이 통신사다. 처음 세 번은 이름이 '회답겸쇄환사'였다.",
+   "decisions": [
+    "1603~1867년(대정봉환) 유지.",
+    "'조선 통신사' 표현은 교과서와 같다. 임진왜란은 우리 교과서 용어로만 부르고, 일본 쪽 이름(분로쿠·게이초의 역)은 본문에 쓰지 않는다(이 그룹 설명에는 임진왜란 언급이 없음)."
+   ]
+  },
+  {
+   "kind": "desc",
+   "key": "Q188836",
+   "verdict": "fixed",
+   "changes": {
+    "kid_text": "몽골 초원에서 말과 양을 기르며 옮겨 다니던 여러 부족이 모여 세운 나라예요. 진나라·한나라와 때로는 싸우고, 때로는 혼인과 선물을 주고받으며 사이좋게 지내기도 했어요. 펠트(양털을 눌러 만든 천)로 만든 둥근 천막집에서 살았어요."
+   },
+   "more": [
+    {
+     "title": "유목제국",
+     "url": "https://ko.wikipedia.org/wiki/유목_제국",
+     "kind": "encyclopedia",
+     "note": "흉노를 '침략자'로만 보지 않고 여러 부족이 모인 큰 나라(유목 제국)로 보는 시각"
+    },
+    {
+     "title": "Xiongnu",
+     "url": "https://en.wikipedia.org/wiki/Xiongnu",
+     "kind": "encyclopedia",
+     "note": "흉노의 정치 조직·고고학 발굴(몽골 노인울라 무덤 등)과 기원에 대한 여러 학설"
+    }
+   ],
+   "evidence": [
+    {
+     "title": "위만조선(주석: 흉노)",
+     "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+     "url": "https://encykorea.aks.ac.kr/Article/E0041138",
+     "note": "기원전 3세기 말 묵돌 선우가 부족을 통일해 북아시아 최초의 유목 국가를 세웠고 1세기경 남북으로 나뉨 확인"
+    },
+    {
+     "title": "흉노",
+     "publisher": "한국어 위키백과(보조 근거)",
+     "url": "https://ko.wikipedia.org/wiki/흉노",
+     "note": "다민족 연맹체로 된 유목 제국, 백등산 포위 뒤 한과 화친 확인"
+    }
+   ],
+   "review_note": "본문에서 진나라가 흉노를 막으려 성을 이었다는 문장은 만리장성 사건 핀에 이미 있어서, 여기서는 싸움과 교류를 함께 보여 주는 문장으로 바꿨다.",
+   "decisions": [
+    "유목민 고정관념을 피하려고 '말을 아주 잘 타서 자주 겨루었다'를 '때로는 싸우고 때로는 사이좋게 지냈다'(화친)로 바꿨다.",
+    "README ⚠️ 흉노 기간 '기원전 3세기 무렵 ~ 2세기 무렵' 유지(남북 분열 1세기, 북흉노가 물러난 2세기)."
+   ]
+  },
+  {
+   "kind": "desc",
+   "key": "Q15146034",
+   "verdict": "ok",
+   "changes": {},
+   "more": [
+    {
+     "title": "동돌궐",
+     "url": "https://ko.wikipedia.org/wiki/동돌궐",
+     "kind": "encyclopedia",
+     "note": "동서 분열(583년/603년) 뒤 동돌궐(630년 당에 멸망)"
+    },
+    {
+     "title": "서돌궐",
+     "url": "https://ko.wikipedia.org/wiki/서돌궐",
+     "kind": "encyclopedia",
+     "note": "서돌궐(657년 당에 복속)"
+    }
+   ],
+   "evidence": [
+    {
+     "title": "고구려",
+     "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+     "url": "https://encykorea.aks.ac.kr/Article/E0003323",
+     "note": "유연에 속해 야철업(쇠 다루기)에 종사하던 돌궐이 알타이 쪽에서 일어나 552년 유연을 격파 확인"
+    },
+    {
+     "title": "돌궐 제국",
+     "publisher": "한국어 위키백과(보조 근거)",
+     "url": "https://ko.wikipedia.org/wiki/돌궐_제국",
+     "note": "552년 성립, 마지막 카간 599~603년 확인"
+    }
+   ],
+   "review_note": "551년 돌궐이 고구려 신성·백암성을 공격했다가 물러난 일, 고구려 사신이 그려진 사마르칸트 아프라시아브 벽화 등 고구려와의 관계도 있다.",
+   "decisions": [
+    "README ⚠️ 돌궐 분리: period 552~603년 유지(우리 교과서는 583년 동서 분열로도 씀 → more). Q205466(587~660년 데이터) 설명은 별도 항목 Q205466으로 새로 만들어 제안한다."
+   ]
+  },
+  {
+   "kind": "desc",
+   "key": "Q205466",
+   "verdict": "fixed",
+   "changes": {
+    "name_ko": "돌궐(동·서돌궐)",
+    "period": "6세기 말 ~ 7세기 중반",
+    "kid_text": "초원의 큰 나라 돌궐이 동쪽과 서쪽 두 나라로 갈라진 뒤의 모습이에요. 동돌궐은 몽골 초원에서, 서돌궐은 중앙아시아에서 비단길을 오가는 장사를 이어 주었어요. 7세기에 두 나라 모두 당나라에 무너졌지만, 돌궐 사람들은 뒤에 다시 나라를 세웠어요.",
+    "wiki_ko": "https://ko.wikipedia.org/wiki/돌궐_제국",
+    "influence_note": null
+   },
+   "more": [
+    {
+     "title": "동돌궐",
+     "url": "https://ko.wikipedia.org/wiki/동돌궐",
+     "kind": "encyclopedia",
+     "note": "603년 동서 분열, 630년 당에 정복, 682년 돌궐 제2제국 성립"
+    },
+    {
+     "title": "서돌궐",
+     "url": "https://ko.wikipedia.org/wiki/서돌궐",
+     "kind": "encyclopedia",
+     "note": "603~657년 독립, 657년 당의 봉신국"
+    },
+    {
+     "title": "괵튀르크족",
+     "url": "https://ko.wikipedia.org/wiki/괵튀르크족",
+     "kind": "encyclopedia",
+     "note": "Q205466의 위키백과 문서(돌궐족)"
+    }
+   ],
+   "evidence": [
+    {
+     "title": "동돌궐",
+     "publisher": "한국어 위키백과(보조 근거)",
+     "url": "https://ko.wikipedia.org/wiki/동돌궐",
+     "note": "581년 성립, 603년 동서 분열, 630년 당의 정복, 돌궐 제2제국 성립 확인"
+    },
+    {
+     "title": "서돌궐",
+     "publisher": "한국어 위키백과(보조 근거)",
+     "url": "https://ko.wikipedia.org/wiki/서돌궐",
+     "note": "603~657년 독립 제국, 657년 당의 봉신국 확인"
+    },
+    {
+     "title": "Eastern Turkic Khaganate",
+     "publisher": "영어 위키백과(보조 근거)",
+     "url": "https://en.wikipedia.org/wiki/Eastern_Turkic_Khaganate",
+     "note": "동서 분열(581~603), 독립(603~630) 시기 구분 확인"
+    },
+    {
+     "title": "위키데이터 Q205466",
+     "publisher": "Wikidata",
+     "url": "https://www.wikidata.org/wiki/Q205466",
+     "note": "한국어 이름 '괵튀르크족', 한국어 위키 문서 '괵튀르크족' 확인"
+    }
+   ],
+   "review_note": "리드가 descriptions.json에 새 항목(qid Q205466)으로 넣으면 데이터의 587~660년 조각을 눌러도 설명이 뜬다. 끝 연도는 서돌궐이 당에 복속한 657년(데이터는 660년)이다.",
+   "decisions": [
+    "README ⚠️ 돌궐 QID 분리 결정: Q15146034 글을 그대로 복사하지 않고, 데이터가 칠하는 시기(동·서로 나뉜 뒤)에 맞춘 글을 Q205466 키로 새로 제안한다.",
+    "wiki_ko는 Q205466의 연결 문서 '괵튀르크족'(민족 문서)보다 나라 설명이 있는 '돌궐_제국'을 쓴다."
+   ]
+  },
+  {
+   "kind": "desc",
+   "key": "Q2431480",
+   "verdict": "ok",
+   "changes": {},
+   "more": [],
+   "evidence": [
+    {
+     "title": "Princess Wencheng",
+     "publisher": "영어 위키백과(보조 근거)",
+     "url": "https://en.wikipedia.org/wiki/Princess_Wencheng",
+     "note": "문성 공주가 641년부터 토번 왕비였음 확인"
+    },
+    {
+     "title": "토번",
+     "publisher": "한국어 위키백과(보조 근거)",
+     "url": "https://ko.wikipedia.org/wiki/토번",
+     "note": "wiki_ko 주소 확인(HTTP 200)"
+    }
+   ],
+   "review_note": null,
+   "decisions": [
+    "README ⚠️ 토번 시작 '7세기 초' 유지."
+   ]
+  },
+  {
+   "kind": "desc",
+   "key": "Q4958",
+   "verdict": "fixed",
+   "changes": {
+    "kid_text": "초원의 거란 사람들이 세운 나라로, 926년에 발해를 무너뜨렸어요. 고려에 쳐들어왔을 때 서희가 담판을 지어 군대를 물러가게 하고 압록강 동쪽 땅(강동 6주)까지 얻었으며, 나중에 강감찬 장군은 귀주에서 크게 이겼어요. 임금도 계절마다 천막을 치고 옮겨 다니며 나라를 다스렸어요."
+   },
+   "more": [
+    {
+     "title": "거란",
+     "url": "https://encykorea.aks.ac.kr/Article/E0001805",
+     "kind": "encyclopedia",
+     "note": "거란과 고려의 관계(발해 멸망 뒤 왕건의 만부교 사건 등)를 우리 쪽에서 자세히 설명"
+    }
+   ],
+   "evidence": [
+    {
+     "title": "거란",
+     "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+     "url": "https://encykorea.aks.ac.kr/Article/E0001805",
+     "note": "916년 야율아보기 황제 칭함, 926년 발해 멸망, 그 뒤 고려와 관계 악화 확인"
+    },
+    {
+     "title": "서희",
+     "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+     "url": "https://encykorea.aks.ac.kr/Article/E0028321",
+     "note": "993년 소손녕과 담판해 물리치고 강동 6주의 기초가 되는 성을 쌓아 압록강까지 넓힘 확인"
+    },
+    {
+     "title": "구주대첩(귀주 대첩)",
+     "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+     "url": "https://encykorea.aks.ac.kr/Article/E0006043",
+     "note": "1019년 강감찬이 거란의 3차 침입군을 귀주에서 격파 확인"
+    }
+   ],
+   "review_note": null,
+   "decisions": [
+    "우리나라 기준: 교과서의 '거란의 침입과 격퇴'(1차 서희 담판·강동 6주, 3차 귀주 대첩)를 정확히 쓰고, 발해 멸망(926)을 넣어 고려가 거란을 멀리한 까닭과 이어지게 했다.",
+    "README ⚠️ 요나라 시작 916년 유지(국호 '요'는 947년)."
+   ]
+  },
+  {
+   "kind": "desc",
+   "key": "Q5066",
+   "verdict": "ok",
+   "changes": {},
+   "more": [],
+   "evidence": [
+    {
+     "title": "여진",
+     "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+     "url": "https://encykorea.aks.ac.kr/Article/E0036518",
+     "note": "1115년 아구타가 여진을 통일해 금 건국, 1125년 요 멸망 뒤 고려에 사대 요구, 1234년 몽골에 멸망, 뒤에 만주족으로 불림 확인"
+    }
+   ],
+   "review_note": "고려와의 관계: 1107년 윤관이 동북 9성을 쌓았다가 돌려주었고, 금이 세워진 뒤 고려에 사대를 요구했다(한국민족문화대백과사전 '여진'). 아이에게 덧붙여 이야기해 줄 수 있다.",
+   "decisions": [
+    "사실 오류가 없어 그대로 둔다. 1115~1234년 유지."
+   ]
+  },
+  {
+   "kind": "desc",
+   "key": "Q7427",
+   "verdict": "fixed",
+   "changes": {
+    "kid_text": "비단길이 지나는 사막과 초원에 탕구트 사람들이 세운 나라예요. 한자를 닮았지만 훨씬 복잡한 자기들만의 글자 '서하 문자'를 6천 자 가까이 만들었어요. 낙타를 탄 상인들이 이 나라를 지나 동쪽과 서쪽을 오갔어요."
+   },
+   "more": [],
+   "evidence": [
+    {
+     "title": "Tangut script",
+     "publisher": "영어 위키백과(보조 근거)",
+     "url": "https://en.wikipedia.org/wiki/Tangut_script",
+     "note": "2004년 집계로 이체자를 빼고 5,863자가 알려짐 → '6천 자 넘게'는 과장, '6천 자 가까이'로 고침"
+    },
+    {
+     "title": "서하",
+     "publisher": "한국어 위키백과(보조 근거)",
+     "url": "https://ko.wikipedia.org/wiki/서하",
+     "note": "1038~1227년 확인(한국어 위키 중국사 연표)"
+    }
+   ],
+   "review_note": null,
+   "decisions": [
+    "글자 수만 고쳤다."
+   ]
+  },
+  {
+   "kind": "desc",
+   "key": "Q430309",
+   "verdict": "ok",
+   "changes": {},
+   "more": [],
+   "evidence": [
+    {
+     "title": "Temple of Literature, Hanoi",
+     "publisher": "영어 위키백과(보조 근거)",
+     "url": "https://en.wikipedia.org/wiki/Temple_of_Literature,_Hanoi",
+     "note": "문묘 1070년 건립, 1076년 국자감(베트남 첫 국립 학교) 설치 확인"
+    },
+    {
+     "title": "대월",
+     "publisher": "한국어 위키백과(보조 근거)",
+     "url": "https://ko.wikipedia.org/wiki/대월",
+     "note": "wiki_ko 주소와 나라 이름 사용 기간 확인"
+    }
+   ],
+   "review_note": null,
+   "decisions": [
+    "README ⚠️ 대월 기간 1054~1804년 유지(호 왕조·명 지배 기간 포함 사실은 README대로)."
+   ]
+  },
+  {
+   "kind": "desc",
+   "key": "Q1154406",
+   "verdict": "ok",
+   "changes": {},
+   "more": [
+    {
+     "title": "Ashikaga shogunate",
+     "url": "https://en.wikipedia.org/wiki/Ashikaga_shogunate",
+     "kind": "encyclopedia",
+     "note": "겐무 식목을 낸 1336년 대신 다카우지가 정이대장군이 된 1338년을 시작으로 보기도 함"
+    }
+   ],
+   "evidence": [
+    {
+     "title": "일본",
+     "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+     "url": "https://encykorea.aks.ac.kr/Article/E0047193",
+     "note": "1404년 아시카가 요시미쓰가 조선에 사신을 보내 관계가 다시 열렸고 무로마치 막부가 망할 때까지 60여 회 일본국사가 옴 확인"
+    },
+    {
+     "title": "통신사",
+     "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+     "url": "https://encykorea.aks.ac.kr/Article/E0059354",
+     "note": "조선 통신사가 무로마치 막부 때는 교토까지 갔음 확인"
+    },
+    {
+     "title": "Kinkaku-ji",
+     "publisher": "영어 위키백과(보조 근거)",
+     "url": "https://en.wikipedia.org/wiki/Kinkaku-ji",
+     "note": "금각 1399년 무렵 건립, 1950년 불타 다시 지음 확인"
+    }
+   ],
+   "review_note": "지금의 금각은 1950년 불탄 뒤 다시 지은 건물이다.",
+   "decisions": [
+    "1336~1573년 유지(한국어 위키 연표 기준). 1338년설은 more로."
+   ]
+  },
+  {
+   "kind": "desc",
+   "key": "Q188712",
+   "verdict": "fixed",
+   "changes": {
+    "period": "1868년 ~ 1945년",
+    "kid_text": "메이지 유신으로 서양의 기계와 제도를 빠르게 들여온 일본의 나라예요. 1872년에 도쿄 신바시와 요코하마 사이에 일본의 첫 기차가 달렸어요. 그러나 이웃 나라들을 침략했고, 1910년에는 우리나라의 국권을 강제로 빼앗아 1945년까지 식민지로 다스렸어요.",
+    "influence_note": "1910~1945년 일제 강점기: 우리나라의 국권을 강제로 빼앗고 식민 지배를 했어요."
+   },
+   "more": [
+    {
+     "title": "한일합병(국권 피탈)",
+     "url": "https://encykorea.aks.ac.kr/Article/E0061925",
+     "kind": "encyclopedia",
+     "note": "1910년 국권을 잃은 일(경술국치·국권 피탈)을 우리 사전에서 설명"
+    },
+    {
+     "title": "일본 제국",
+     "url": "https://ko.wikipedia.org/wiki/일본_제국",
+     "kind": "encyclopedia",
+     "note": "1947년 새 헌법 시행까지를 일본 제국으로 보는 견해(위키데이터 기준)"
+    }
+   ],
+   "evidence": [
+    {
+     "title": "한일합병",
+     "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+     "url": "https://encykorea.aks.ac.kr/Article/E0061925",
+     "note": "1910년 일제의 침략으로 국권을 상실, 이칭 경술국치·국권 피탈 확인"
+    },
+    {
+     "title": "일본",
+     "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+     "url": "https://encykorea.aks.ac.kr/Article/E0047193",
+     "note": "1945년 8월 15일 무조건 항복, 1947년 5월 3일 새 헌법 공포 확인"
+    },
+    {
+     "title": "Shimbashi Station",
+     "publisher": "영어 위키백과(보조 근거)",
+     "url": "https://en.wikipedia.org/wiki/Shimbashi_Station",
+     "note": "옛 신바시역 1872년 개업(신바시~요코하마 첫 철도) 확인"
+    }
+   ],
+   "review_note": null,
+   "decisions": [
+    "README ⚠️ 일본 제국 끝: 우리 교과서·사전이 패망(광복)의 해로 보는 1945년으로 바꿨다. 1947년(새 헌법)은 more로.",
+    "우리나라 기준 용어: '강제로 차지해 다스렸어요'를 교과서 용어 '국권 피탈'·'식민 지배'에 맞춰 '국권을 강제로 빼앗아 식민지로 다스렸어요'로 바꿨다. '전쟁을 벌였고'도 교과서 서술대로 '침략했고'로 바꿨다.",
+    "influence_note는 1차 고려 '원 간섭기'와 같은 방식으로 유지하되 표현만 고쳤다."
+   ]
+  },
+  {
+   "kind": "desc",
+   "key": "Q128938",
+   "verdict": "ok",
+   "changes": {},
+   "more": [
+    {
+     "title": "Shang dynasty",
+     "url": "https://en.wikipedia.org/wiki/Shang_dynasty",
+     "kind": "encyclopedia",
+     "note": "시작·끝 연도(약 기원전 1600~1046년)는 중국 '하상주 단대공정' 등에서 나온 추정이라 학자마다 다름"
+    }
+   ],
+   "evidence": [
+    {
+     "title": "Shang dynasty",
+     "publisher": "영어 위키백과(보조 근거)",
+     "url": "https://en.wikipedia.org/wiki/Shang_dynasty",
+     "note": "약 기원전 1600~1046년 확인"
+    },
+    {
+     "title": "상나라",
+     "publisher": "한국어 위키백과(보조 근거)",
+     "url": "https://ko.wikipedia.org/wiki/상나라",
+     "note": "wiki_ko 주소 확인"
+    }
+   ],
+   "review_note": null,
+   "decisions": [
+    "'무렵'이 붙어 있어 유지. README ⚠️ 시대·문화 QID 문제는 데이터 연결용이라 그대로 둔다."
+   ]
+  },
+  {
+   "kind": "desc",
+   "key": "Q62943",
+   "verdict": "ok",
+   "changes": {},
+   "more": [],
+   "evidence": [
+    {
+     "title": "Lion Capital of Ashoka",
+     "publisher": "영어 위키백과(보조 근거)",
+     "url": "https://en.wikipedia.org/wiki/Lion_Capital_of_Ashoka",
+     "note": "사르나트 사자 기둥머리가 인도 국장의 본이 됨(1947년 채택) 확인"
+    },
+    {
+     "title": "마우리아 제국",
+     "publisher": "한국어 위키백과(보조 근거)",
+     "url": "https://ko.wikipedia.org/wiki/마우리아_제국",
+     "note": "wiki_ko 주소 확인"
+    }
+   ],
+   "review_note": null,
+   "decisions": [
+    "기원전 322년 무렵 ~ 185년 유지."
+   ]
+  },
+  {
+   "kind": "desc",
+   "key": "Q11774",
+   "verdict": "ok",
+   "changes": {},
+   "more": [],
+   "evidence": [
+    {
+     "title": "Aryabhata",
+     "publisher": "영어 위키백과(보조 근거)",
+     "url": "https://en.wikipedia.org/wiki/Aryabhata",
+     "note": "아리아바타가 지구 자전을 설명함 확인"
+    },
+    {
+     "title": "굽타 제국",
+     "publisher": "한국어 위키백과(보조 근거)",
+     "url": "https://ko.wikipedia.org/wiki/굽타_제국",
+     "note": "wiki_ko 주소 확인"
+    }
+   ],
+   "review_note": null,
+   "decisions": [
+    "README ⚠️ 숫자 0은 '알려져 있어요'로 이미 조심스럽게 써서 유지."
+   ]
+  },
+  {
+   "kind": "desc",
+   "key": "Q33296",
+   "verdict": "ok",
+   "changes": {},
+   "more": [],
+   "evidence": [
+    {
+     "title": "무굴 제국",
+     "publisher": "한국어 위키백과(보조 근거)",
+     "url": "https://ko.wikipedia.org/wiki/무굴_제국",
+     "note": "1526~1857년, 샤자한과 타지마할 확인"
+    }
+   ],
+   "review_note": null,
+   "decisions": [
+    "사실 오류 없음."
+   ]
+  },
+  {
+   "kind": "desc",
+   "key": "Q201705",
+   "verdict": "ok",
+   "changes": {},
+   "more": [],
+   "evidence": [
+    {
+     "title": "Angkor Wat",
+     "publisher": "영어 위키백과(보조 근거)",
+     "url": "https://en.wikipedia.org/wiki/Angkor_Wat",
+     "note": "세계에서 가장 큰 종교 건축물(복합 사원)로 소개됨 확인"
+    },
+    {
+     "title": "크메르 제국",
+     "publisher": "한국어 위키백과(보조 근거)",
+     "url": "https://ko.wikipedia.org/wiki/크메르_제국",
+     "note": "802~1431년 확인"
+    }
+   ],
+   "review_note": null,
+   "decisions": [
+    "README ⚠️ '알려져 있어요' 표현 유지."
+   ]
+  },
+  {
+   "kind": "desc",
+   "key": "Q234197",
+   "verdict": "ok",
+   "changes": {},
+   "more": [],
+   "evidence": [
+    {
+     "title": "Yijing (monk)",
+     "publisher": "영어 위키백과(보조 근거)",
+     "url": "https://en.wikipedia.org/wiki/Yijing_(monk)",
+     "note": "의정의 기록이 스리위자야 역사의 중요한 자료이며 그곳에서 불교를 공부했음 확인"
+    },
+    {
+     "title": "스리위자야",
+     "publisher": "한국어 위키백과(보조 근거)",
+     "url": "https://ko.wikipedia.org/wiki/스리위자야",
+     "note": "wiki_ko 주소 확인"
+    }
+   ],
+   "review_note": null,
+   "decisions": [
+    "사실 오류 없음."
+   ]
+  },
+  {
+   "kind": "event",
+   "key": "e-great-wall-qin-214",
+   "verdict": "fixed",
+   "changes": {
+    "kid_text": "진시황은 북쪽의 흉노를 막으려고, 여러 나라가 따로 쌓았던 성벽들을 길게 이어 붙였어요. 그래서 '만 리(아주 먼 거리)나 되는 긴 성'이라는 뜻의 만리장성이 되었어요. 지금 사진에서 많이 보는 벽돌 성벽은 훨씬 뒤 명나라 때 다시 쌓은 거예요.",
+    "sources": [
+     "한국어 위키백과 「만리장성」 https://ko.wikipedia.org/wiki/만리장성",
+     "영어 위키백과 「Badaling」(핀 좌표) https://en.wikipedia.org/wiki/Badaling"
+    ]
+   },
+   "more": [],
+   "evidence": [
+    {
+     "title": "만리장성",
+     "publisher": "한국어 위키백과(보조 근거)",
+     "url": "https://ko.wikipedia.org/wiki/만리장성",
+     "note": "시황제가 통일 뒤 흉노를 막으려 북쪽 성들을 보수·연결, 몽염에게 쌓게 함, 가장 인기 있는 곳은 베이징 근처 팔달령 확인"
+    },
+    {
+     "title": "Badaling",
+     "publisher": "영어 위키백과(보조 근거)",
+     "url": "https://en.wikipedia.org/wiki/Badaling",
+     "note": "팔달령 좌표 40.354N 116.007E → 핀 40.35/116.01 일치"
+    }
+   ],
+   "review_note": "핀은 명나라 때 성벽인 바다링(팔달령)에 있고, 설명 셋째 문장이 '명나라 때 다시 쌓은 것'이라고 밝혀서 README ⚠️ 우려는 해결된다.",
+   "decisions": [
+    "README ⚠️ 만리장성 핀: 바다링 유지. kid_text가 명나라 성벽임을 정확히 밝힘을 확인했다.",
+    "'북쪽 유목 민족'을 흉노 설명과 이어지도록 교과서 용어 '흉노'로 구체화했다.",
+    "연도 기원전 214년(몽염의 흉노 공격 직후 축성) 유지."
+   ]
+  },
+  {
+   "kind": "event",
+   "key": "e-zhang-qian-silkroad-139",
+   "verdict": "ok",
+   "changes": {},
+   "more": [
+    {
+     "title": "Zhang Qian",
+     "url": "https://en.wikipedia.org/wiki/Zhang_Qian",
+     "kind": "encyclopedia",
+     "note": "출발 해를 기원전 138년으로 적는 자료도 있음(영어 위키백과)"
+    }
+   ],
+   "evidence": [
+    {
+     "title": "장건",
+     "publisher": "한국어 위키백과(보조 근거)",
+     "url": "https://ko.wikipedia.org/wiki/장건",
+     "note": "기원전 139년 출발, 서역의 포도·석류 등을 가져왔다는 '전설' 확인 → '전해졌다고 해요' 표현 알맞음"
+    },
+    {
+     "title": "Zhang Qian",
+     "publisher": "영어 위키백과(보조 근거)",
+     "url": "https://en.wikipedia.org/wiki/Zhang_Qian",
+     "note": "138년 출발로 적음(다른 연도 확인)"
+    },
+    {
+     "title": "후추",
+     "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+     "url": "https://encykorea.aks.ac.kr/Article/E0065777",
+     "note": "한나라 때 서역에 사신으로 간 장건이 비단길로 물건을 들여왔다는 설 확인"
+    }
+   ],
+   "review_note": "장건은 가는 길에 흉노에게 붙잡혀 10년 넘게 지내다 돌아왔다.",
+   "decisions": [
+    "README ⚠️ 장건 출발: 한국어 자료 기준 기원전 139년 유지, 138년은 more로.",
+    "좌표 34.26/108.94(지금의 시안 시내)는 한나라 장안성 터(시안 북서쪽)와 몇 km 차이라 허용."
+   ]
+  },
+  {
+   "kind": "event",
+   "key": "e-terracotta-army-210",
+   "verdict": "fixed",
+   "changes": {
+    "kid_text": "진나라 시황제의 무덤 곁에 흙으로 구운 병사와 말 인형 수천 개를 줄 맞춰 묻었어요. 병사마다 얼굴과 머리 모양이 조금씩 달라요. 2천 년 넘게 땅속에 있다가 1974년 우물을 파던 농부들이 우연히 발견했어요."
+   },
+   "more": [],
+   "evidence": [
+    {
+     "title": "Terracotta Army",
+     "publisher": "영어 위키백과(보조 근거)",
+     "url": "https://en.wikipedia.org/wiki/Terracotta_Army",
+     "note": "1974년 3월 29일 우물을 파던 농부 여러 명(양즈파 형제와 이웃)이 발견, 좌표 34.385N 109.273E → 핀 34.39/109.27 일치"
+    },
+    {
+     "title": "병마용",
+     "publisher": "한국어 위키백과(보조 근거)",
+     "url": "https://ko.wikipedia.org/wiki/병마용",
+     "note": "진시황릉에서 약 1km 떨어진 유적 확인"
+    }
+   ],
+   "review_note": null,
+   "decisions": [
+    "README ⚠️ 병마용 연도: 정확한 매장 해를 알 수 없어 시황제가 죽은 기원전 210년에 둔 처리 유지(설명에 연도를 단정하지 않음).",
+    "발견자가 한 사람이 아니라 '농부들'이어서 고쳤다."
+   ]
+  },
+  {
+   "kind": "event",
+   "key": "e-cai-lun-paper-105",
+   "verdict": "fixed",
+   "changes": {
+    "kid_text": "후한의 채륜이 나무껍질, 낡은 헝겊, 헌 그물로 글을 쓰기 좋은 종이를 만들어 황제에게 바쳤어요. 그보다 앞서 거친 종이도 있었지만, 사람들은 주로 무거운 대나무 조각이나 비싼 비단에 글을 썼어요. 종이 만드는 법은 그 뒤 우리나라와 일본, 서쪽 나라들로 퍼져 나갔어요.",
+    "sources": [
+     "한국어 위키백과 「채륜」 https://ko.wikipedia.org/wiki/채륜",
+     "한국민족문화대백과사전 「종이」 https://encykorea.aks.ac.kr/Article/E0052996"
+    ]
+   },
+   "more": [],
+   "evidence": [
+    {
+     "title": "종이",
+     "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+     "url": "https://encykorea.aks.ac.kr/Article/E0052996",
+     "note": "종이는 기원전 전한 때 발명, 105년 무렵 채륜이 품질 좋은 종이를 만들어 보급을 크게 넓힘 확인"
+    },
+    {
+     "title": "채륜",
+     "publisher": "한국어 위키백과(보조 근거)",
+     "url": "https://ko.wikipedia.org/wiki/채륜",
+     "note": "나무껍질·삼베 조각·헌 헝겊·낡은 그물로 종이를 만들어 105년에 바침 확인"
+    }
+   ],
+   "review_note": null,
+   "decisions": [
+    "README ⚠️ 채륜: '발명'이 아니라 '개량'임을 아이도 알 수 있게 '그보다 앞서 거친 종이도 있었지만'을 넣었다.",
+    "핀(뤄양 34.66/112.42)은 후한의 서울 뤄양 시내라 유지."
+   ]
+  },
+  {
+   "kind": "event",
+   "key": "e-zheng-he-1405",
+   "verdict": "ok",
+   "changes": {},
+   "more": [
+    {
+     "title": "Ming treasure voyages",
+     "url": "https://en.wikipedia.org/wiki/Ming_treasure_voyages",
+     "kind": "encyclopedia",
+     "note": "함대는 난징 룽장 조선소에서 출발해 류자강에서 진용을 갖추고 바다로 나감(핀은 난징)"
+    }
+   ],
+   "evidence": [
+    {
+     "title": "정화의 원정",
+     "publisher": "한국어 위키백과(보조 근거)",
+     "url": "https://ko.wikipedia.org/wiki/정화의_원정",
+     "note": "1405~1433년 일곱 차례 원정 확인"
+    },
+    {
+     "title": "Ming treasure voyages",
+     "publisher": "영어 위키백과(보조 근거)",
+     "url": "https://en.wikipedia.org/wiki/Ming_treasure_voyages",
+     "note": "난징 룽장 조선소 출발 → 류자강 집결 확인"
+    }
+   ],
+   "review_note": null,
+   "decisions": [
+    "README ⚠️ 정화 핀: 아이가 알아보기 쉬운 난징(32.06/118.78) 유지, 류자강은 more로.",
+    "배 크기·인원 숫자는 자료마다 달라 넣지 않은 처리 유지."
+   ]
+  }
+ ],
+ "summary": "B 그룹(한국 밖 아시아) 나라 26 + 돌궐 추가 1(Q205466) + 사건 5 = 32항목 검토. ok 21, fixed 11, hold 0. 우리나라 기준으로 정한 것: 가마쿠라 막부 시작을 국내 사전·한국어 위키 연표의 1192년으로(1185년은 더 볼거리), 일본 제국 끝을 1945년으로(1947년은 더 볼거리), 일본 제국 서술을 '국권을 강제로 빼앗아 식민지로 다스렸다'(국권 피탈·식민 지배)로, 당나라에 안시성 싸움·나당 전쟁을, 몽골 제국에 고려의 강화도 항쟁을, 요나라에 발해 멸망·서희 담판(강동 6주)·귀주 대첩을 정확히 넣음. 유목민 고정관념을 줄이려고 몽골('말을 잘 타서' 인과 삭제)·흉노(싸움과 화친 함께)를 고침. 사실 고침: 서하 문자 '6천 자 넘게'→'6천 자 가까이'(약 5,863자), 병마용 발견자 '농부'→'농부들', 채륜에 '그보다 앞서 거친 종이도 있었지만' 추가. 한·청·무로마치·장건 연도는 기존(기원전 202년, 1636년, 1336년, 기원전 139년) 유지하고 다른 연도는 더 볼거리로. 돌궐 데이터 분리는 Q205466 키로 새 설명을 제안(리드가 descriptions.json에 추가 필요). 모든 wiki_ko 주소와 근거 주소는 직접 열어 확인(HTTP 200). 브리태니커·유네스코는 자동 접속이 막혀(403) 근거로 쓰지 않았다."
+}

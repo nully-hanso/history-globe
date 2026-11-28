@@ -3,10 +3,42 @@
     "qid": "Q28405",
     "name_ko": "고조선",
     "period": "기원전 2333년(전해지는 해) ~ 기원전 108년",
-    "kid_text": "우리 역사에서 처음 세워진 나라예요. 곰이 쑥과 마늘을 먹고 사람이 되어 단군왕검을 낳았다는 건국 이야기가 전해져요. 커다란 돌로 만든 무덤인 고인돌도 이 무렵 사람들이 많이 남겼어요.",
+    "kid_text": "우리 역사에서 처음 세워진 나라예요. 곰이 쑥과 마늘을 먹고 사람이 되어 단군왕검을 낳았다는 건국 이야기가 전해져요. 고조선이 있던 곳에서는 청동으로 만든 칼과 커다란 돌무덤인 고인돌이 많이 발견돼요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/고조선",
     "influence_note": null,
-    "reviewed": false
+    "reviewed": true,
+    "more": [
+      {
+        "title": "단군 신화 (한국민족문화대백과사전)",
+        "url": "https://encykorea.aks.ac.kr/Article/E0013553",
+        "kind": "encyclopedia",
+        "note": "환인·환웅·웅녀·단군으로 이어지는 건국 이야기의 7개 토막을 자세히 볼 수 있어요"
+      },
+      {
+        "title": "고조선 — 연구 및 학설 (한국민족문화대백과사전)",
+        "url": "https://encykorea.aks.ac.kr/Article/E0003937",
+        "kind": "encyclopedia",
+        "note": "중심지를 대동강(평양)으로 보는 설, 요동으로 보는 설, 옮겨 갔다고 보는 설이 있어요"
+      }
+    ],
+    "review_note": "기원전 2333년은 『삼국유사』가 인용한 『고기』의 연대를 『동국통감』 등이 서기로 환산해 전하는 해예요. 고고학으로 확인된 해가 아니라서 '(전해지는 해)'를 그대로 둡니다.",
+    "evidence": [
+      {
+        "title": "고조선",
+        "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+        "url": "https://encykorea.aks.ac.kr/Article/E0003937"
+      },
+      {
+        "title": "단군 신화",
+        "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+        "url": "https://encykorea.aks.ac.kr/Article/E0013553"
+      },
+      {
+        "title": "주요사업 소개 — 한국 고중세사 연구",
+        "publisher": "동북아역사재단",
+        "url": "https://www.nahf.or.kr/web/portal/contents/AA010101"
+      }
+    ]
   },
   {
     "qid": "Q28511",
@@ -15,7 +47,27 @@
     "kid_text": "만주의 넓은 들판에 있던 나라로, 좋은 말을 잘 길렀어요. 높은 사람들의 이름이 마가·우가·저가·구가였는데, 말·소·돼지·개를 뜻하는 글자가 들어 있어요. 고구려를 세운 주몽도 부여에서 왔다고 전해져요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/부여",
     "influence_note": null,
-    "reviewed": false
+    "reviewed": true,
+    "more": [
+      {
+        "title": "부여 (한국민족문화대백과사전)",
+        "url": "https://encykorea.aks.ac.kr/Article/E0024368",
+        "kind": "encyclopedia",
+        "note": "부여는 기원전 1세기 중국 기록에 이미 나와서 그 전부터 있었다고 봐요. 시작을 더 이르게(기원전 4~3세기) 보는 책도 있어요"
+      }
+    ],
+    "evidence": [
+      {
+        "title": "부여",
+        "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+        "url": "https://encykorea.aks.ac.kr/Article/E0024368"
+      },
+      {
+        "title": "주요사업 소개 — 한국 고중세사 연구",
+        "publisher": "동북아역사재단",
+        "url": "https://www.nahf.or.kr/web/portal/contents/AA010101"
+      }
+    ]
   },
   {
     "qid": "Q28370",
@@ -24,7 +76,34 @@
     "kid_text": "활을 아주 잘 쏜 주몽이 세운 나라예요. 광개토대왕 때 땅을 크게 넓혀 만주 벌판까지 말을 달렸어요. 무덤 벽에는 사냥하고 춤추는 모습을 알록달록하게 그린 벽화가 남아 있어요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/고구려",
     "influence_note": null,
-    "reviewed": false
+    "reviewed": true,
+    "more": [
+      {
+        "title": "동북공정 (한국민족문화대백과사전)",
+        "url": "https://encykorea.aks.ac.kr/Article/E0066377",
+        "kind": "encyclopedia",
+        "note": "중국 사회과학원이 2002년부터 벌인 동북 변경 역사 연구 사업. 고구려·발해를 중국 지방 정권으로 보는 중국 측 시각과 한국의 비판을 볼 수 있어요"
+      },
+      {
+        "title": "고구려 (한국민족문화대백과사전)",
+        "url": "https://encykorea.aks.ac.kr/Article/E0003323",
+        "kind": "encyclopedia",
+        "note": "고구려의 기원·시기 구분·벽화 고분 등을 더 자세히 볼 수 있어요"
+      }
+    ],
+    "review_note": "중국의 동북공정은 고구려를 '중국 고대 소수민족 지방 정권'으로 봅니다. 우리나라(정부·동북아역사재단)는 고구려를 한국사로 봅니다. 본문은 우리나라 기준이고, 다른 시각은 '더 볼거리'에만 두었어요.",
+    "evidence": [
+      {
+        "title": "고구려",
+        "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+        "url": "https://encykorea.aks.ac.kr/Article/E0003323"
+      },
+      {
+        "title": "주요사업 소개 — 한국 고중세사 연구",
+        "publisher": "동북아역사재단",
+        "url": "https://www.nahf.or.kr/web/portal/contents/AA010101"
+      }
+    ]
   },
   {
     "qid": "Q28428",
@@ -33,7 +112,14 @@
     "kid_text": "한강 근처에서 시작해 바다 건너 여러 나라와 활발하게 사귄 나라예요. 왕인 박사는 일본에 가서 글과 책을 가르쳐 주었다고 전해져요. 용과 봉황, 산과 동물들이 새겨진 반짝이는 '백제 금동대향로'가 유명해요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/백제",
     "influence_note": null,
-    "reviewed": false
+    "reviewed": true,
+    "evidence": [
+      {
+        "title": "백제",
+        "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+        "url": "https://encykorea.aks.ac.kr/Article/E0022355"
+      }
+    ]
   },
   {
     "qid": "Q28456",
@@ -42,7 +128,14 @@
     "kid_text": "박혁거세가 커다란 알에서 태어나 경주에 세웠다는 이야기가 전해지는 나라예요. 별을 살펴보던 곳으로 알려진 '첨성대'와 반짝이는 금관이 유명해요. 천 년 가까이 이어진, 아주 오래 간 나라예요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/신라",
     "influence_note": null,
-    "reviewed": false
+    "reviewed": true,
+    "evidence": [
+      {
+        "title": "신라",
+        "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+        "url": "https://encykorea.aks.ac.kr/Article/E0032800"
+      }
+    ]
   },
   {
     "qid": "Q28084",
@@ -51,7 +144,22 @@
     "kid_text": "낙동강 근처의 여러 작은 나라들이 힘을 모은 연맹이에요. 쇠(철)를 아주 잘 다뤄서 튼튼한 갑옷과 도구를 만들었고, 쇠로 만든 덩이를 다른 나라와 바꾸기도 했어요. 김수로왕이 황금빛 알에서 태어났다는 이야기도 전해져요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/가야",
     "influence_note": null,
-    "reviewed": false
+    "reviewed": true,
+    "more": [
+      {
+        "title": "가야 (한국민족문화대백과사전)",
+        "url": "https://encykorea.aks.ac.kr/Article/E0000257",
+        "kind": "encyclopedia",
+        "note": "가야의 시작을 기원전 1세기로 보는 서술과, 가야를 '제4의 나라'로 보는 견해를 볼 수 있어요"
+      }
+    ],
+    "evidence": [
+      {
+        "title": "가야",
+        "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+        "url": "https://encykorea.aks.ac.kr/Article/E0000257"
+      }
+    ]
   },
   {
     "qid": "Q28322",
@@ -60,16 +168,63 @@
     "kid_text": "고구려가 무너진 뒤, 대조영이 고구려 사람들과 말갈 사람들을 모아 세운 나라예요. 아주 크고 힘이 세서 '바다 동쪽의 번성한 나라'라는 뜻으로 '해동성국'이라고 불렸어요. 발해는 고구려를 이은 우리 역사의 나라예요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/발해",
     "influence_note": null,
-    "reviewed": false
+    "reviewed": true,
+    "more": [
+      {
+        "title": "동북공정 (한국민족문화대백과사전)",
+        "url": "https://encykorea.aks.ac.kr/Article/E0066377",
+        "kind": "encyclopedia",
+        "note": "중국 사회과학원이 2002년부터 벌인 동북 변경 역사 연구 사업. 고구려·발해를 중국 지방 정권으로 보는 중국 측 시각과 한국의 비판을 볼 수 있어요"
+      },
+      {
+        "title": "발해 (한국민족문화대백과사전)",
+        "url": "https://encykorea.aks.ac.kr/Article/E0021626",
+        "kind": "encyclopedia",
+        "note": "발해가 통일신라와 함께 '남북국'을 이루었다는 서술과 건국·멸망 과정을 볼 수 있어요"
+      }
+    ],
+    "review_note": "중국은 발해를 당나라의 지방 정권으로 보고, 우리나라는 고구려를 이은 한국사로 봅니다. 본문은 우리나라 기준이에요.",
+    "evidence": [
+      {
+        "title": "발해",
+        "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+        "url": "https://encykorea.aks.ac.kr/Article/E0021626"
+      },
+      {
+        "title": "주요사업 소개 — 한국 고중세사 연구",
+        "publisher": "동북아역사재단",
+        "url": "https://www.nahf.or.kr/web/portal/contents/AA010101"
+      }
+    ]
   },
   {
     "qid": "Q715257",
     "name_ko": "통일신라",
     "period": "676년 ~ 935년",
-    "kid_text": "신라가 당나라 군대까지 물리치고 삼국을 하나로 모은 뒤의 시기예요. 이때 돌을 정성껏 다듬어 불국사와 석굴암을 지었어요. 장보고는 바닷가에 청해진을 두고 배로 여러 나라와 물건을 사고팔았어요.",
+    "kid_text": "신라가 당나라 군대까지 몰아내고 삼국 통일을 이룬 뒤의 신라예요. 북쪽의 발해와 함께 '남북국 시대'를 이루었어요. 이때 돌을 정성껏 다듬어 불국사와 석굴암을 지었고, 장보고는 청해진을 두고 배로 여러 나라와 장사를 했어요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/통일신라",
     "influence_note": null,
-    "reviewed": false
+    "reviewed": true,
+    "more": [
+      {
+        "title": "삼국통일 (한국민족문화대백과사전)",
+        "url": "https://encykorea.aks.ac.kr/Article/E0026483",
+        "kind": "encyclopedia",
+        "note": "대동강 이남만 합쳐 '불완전한 통일'이라는 평가와, 그래도 민족 문화의 바탕을 마련했다는 평가를 함께 볼 수 있어요"
+      }
+    ],
+    "evidence": [
+      {
+        "title": "나당전쟁",
+        "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+        "url": "https://encykorea.aks.ac.kr/Article/E0011307"
+      },
+      {
+        "title": "발해",
+        "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+        "url": "https://encykorea.aks.ac.kr/Article/E0021626"
+      }
+    ]
   },
   {
     "qid": "Q28208",
@@ -78,7 +233,27 @@
     "kid_text": "왕건이 세운 나라로, 영어 이름 '코리아(Korea)'가 바로 '고려'에서 나왔어요. 맑은 하늘빛의 고려청자와, 나무판에 글자를 새긴 팔만대장경이 유명해요. 쇠로 만든 활자로 책을 찍는 기술도 아주 일찍 발전했어요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/고려",
     "influence_note": "13세기 후반~14세기 중반에는 원나라의 간섭을 받았어요",
-    "reviewed": false
+    "reviewed": true,
+    "more": [
+      {
+        "title": "원간섭기 (한국민족문화대백과사전)",
+        "url": "https://encykorea.aks.ac.kr/Article/E0070275",
+        "kind": "encyclopedia",
+        "note": "원 간섭의 시작을 1259년(강화)으로 볼지 1270년(개경 환도)으로 볼지 견해가 나뉘어요. 끝은 1356년 공민왕의 반원 개혁"
+      }
+    ],
+    "evidence": [
+      {
+        "title": "고려",
+        "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+        "url": "https://encykorea.aks.ac.kr/Article/E0003424"
+      },
+      {
+        "title": "원간섭기",
+        "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+        "url": "https://encykorea.aks.ac.kr/Article/E0070275"
+      }
+    ]
   },
   {
     "qid": "Q28179",
@@ -87,7 +262,27 @@
     "kid_text": "이성계가 세운 나라로, 500년 넘게 이어졌어요. 세종대왕은 누구나 쉽게 배우는 글자 훈민정음(한글)을 만들었고, 장영실은 스스로 시각을 알려 주는 물시계 '자격루'를 만들었어요. 이순신 장군은 거북선과 함께 바다를 지켰어요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/조선",
     "influence_note": null,
-    "reviewed": false
+    "reviewed": true,
+    "more": [
+      {
+        "title": "조선 (한국민족문화대백과사전)",
+        "url": "https://encykorea.aks.ac.kr/Article/E0051904",
+        "kind": "encyclopedia",
+        "note": "대한제국까지 포함해 '1392년부터 1910년까지 518년'으로 보는 서술도 있어요"
+      }
+    ],
+    "evidence": [
+      {
+        "title": "조선",
+        "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+        "url": "https://encykorea.aks.ac.kr/Article/E0051904"
+      },
+      {
+        "title": "세종실록 23년 8월 18일 임오 4번째 기사(호조, 서운관에 측우기 설치 건의)",
+        "publisher": "국사편찬위원회 조선왕조실록",
+        "url": "https://sillok.history.go.kr/id/kda_12308018_004"
+      }
+    ]
   },
   {
     "qid": "Q28233",
@@ -95,8 +290,16 @@
     "period": "1897년 ~ 1910년",
     "kid_text": "고종이 '우리도 당당한 황제의 나라'라고 세상에 알리며 나라 이름을 바꾸었어요. 이 무렵 서울에 전기로 달리는 전차가 처음 다니기 시작했어요. 덕수궁에는 서양식 돌 건물인 석조전도 지어졌어요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/대한제국",
-    "influence_note": null,
-    "reviewed": false
+    "influence_note": "1910년 일본에 나라를 빼앗겨, 1945년 광복 때까지 식민 지배를 받았어요",
+    "reviewed": true,
+    "review_note": "일제 강점(1910~1945)은 우리나라 기준으로 '나라를 빼앗겼다/식민 지배'로 적었어요. 6살 아이에게는 이 한 줄로 충분하고, 자세한 이야기는 부모가 판단해 들려주면 좋아요.",
+    "evidence": [
+      {
+        "title": "대한제국",
+        "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+        "url": "https://encykorea.aks.ac.kr/Article/E0015187"
+      }
+    ]
   },
   {
     "qid": "Q884",
@@ -105,16 +308,53 @@
     "kid_text": "1948년에 정부가 세워진, 지금 우리가 살고 있는 나라예요. 국기는 태극기이고, 수도는 서울이에요. 1988년에는 서울에서 올림픽이 열려 전 세계 사람들이 모였어요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/대한민국",
     "influence_note": null,
-    "reviewed": false
+    "reviewed": true,
+    "more": [
+      {
+        "title": "대한민국 (한국민족문화대백과사전)",
+        "url": "https://encykorea.aks.ac.kr/Article/E0015002",
+        "kind": "encyclopedia",
+        "note": "1919년 대한민국 임시정부와 1948년 정부 수립, 6·25 전쟁 등 현대사를 더 볼 수 있어요"
+      }
+    ],
+    "review_note": "헌법 전문은 1919년 대한민국 임시정부의 법통을 잇는다고 밝혀요. 이 앱은 교과서처럼 '1948년 정부 수립'을 period로 씁니다.",
+    "evidence": [
+      {
+        "title": "대한민국",
+        "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+        "url": "https://encykorea.aks.ac.kr/Article/E0015002"
+      }
+    ]
   },
   {
     "qid": "Q423",
     "name_ko": "북한",
     "period": "1948년 ~ 현재",
-    "kid_text": "1948년에 한반도 북쪽에 세워진 나라예요. 정식 이름은 '조선민주주의인민공화국'이고, 수도는 평양이에요. 남쪽의 대한민국과 같은 우리말을 쓰지만, 지금은 휴전선을 사이에 두고 나뉘어 있어요.",
+    "kid_text": "1948년에 한반도 북쪽에 대한민국과 다른 정부가 따로 세워졌어요. 스스로 쓰는 정식 이름은 '조선민주주의인민공화국'이고, 수도는 평양이에요. 남쪽과 같은 우리말을 쓰지만, 6·25 전쟁 뒤로 휴전선을 사이에 두고 나뉘어 있어요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/조선민주주의인민공화국",
     "influence_note": null,
-    "reviewed": false
+    "reviewed": true,
+    "more": [
+      {
+        "title": "북한 (한국민족문화대백과사전)",
+        "url": "https://encykorea.aks.ac.kr/Article/E0024785",
+        "kind": "encyclopedia",
+        "note": "우리나라 백과사전이 북한을 어떻게 정의하는지(정전협정 군사분계선 이북 지역과 그 정권), 정치 체제를 볼 수 있어요"
+      }
+    ],
+    "review_note": "우리나라는 남북 관계를 '나라와 나라의 관계가 아닌, 통일을 향하는 과정의 특수한 관계'로 봐요(남북기본합의서). 그래서 '나라예요' 대신 '정부가 따로 세워졌어요'로 고쳤어요. name_ko는 교과서처럼 '북한' 그대로입니다.",
+    "evidence": [
+      {
+        "title": "남북기본합의서와 비핵화공동선언",
+        "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+        "url": "https://encykorea.aks.ac.kr/Article/E0011928"
+      },
+      {
+        "title": "북한",
+        "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+        "url": "https://encykorea.aks.ac.kr/Article/E0024785"
+      }
+    ]
   },
   {
     "qid": "Q7183",
@@ -123,7 +363,24 @@
     "kid_text": "중국을 처음으로 하나로 합친 나라예요. 왕은 스스로를 '첫 번째 황제'라는 뜻의 '시황제'라고 불렀어요. 진시황 무덤 근처 땅속에서는 흙으로 빚은 병사 인형(병마용)이 수천 개나 나왔는데, 얼굴이 모두 조금씩 달라요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/진나라",
     "influence_note": null,
-    "reviewed": false
+    "reviewed": true,
+    "evidence": [
+      {
+        "title": "만리장성",
+        "publisher": "한국어 위키백과(보조 근거)",
+        "url": "https://ko.wikipedia.org/wiki/만리장성"
+      },
+      {
+        "title": "Terracotta Army",
+        "publisher": "영어 위키백과(보조 근거)",
+        "url": "https://en.wikipedia.org/wiki/Terracotta_Army"
+      },
+      {
+        "title": "진나라",
+        "publisher": "한국어 위키백과(보조 근거)",
+        "url": "https://ko.wikipedia.org/wiki/진나라"
+      }
+    ]
   },
   {
     "qid": "Q7209",
@@ -132,7 +389,28 @@
     "kid_text": "진나라 다음에 중국을 오랫동안 다스린 나라예요. 이 무렵 채륜이 종이 만드는 방법을 더 좋게 고쳐서 글을 쓰기가 훨씬 쉬워졌어요. 비단을 싣고 서쪽 먼 나라까지 오가는 '비단길(실크로드)'도 이때 열렸어요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/한나라",
     "influence_note": null,
-    "reviewed": false
+    "reviewed": true,
+    "more": [
+      {
+        "title": "한나라",
+        "url": "https://ko.wikipedia.org/wiki/한나라",
+        "kind": "encyclopedia",
+        "note": "유방이 한왕에 봉해진 기원전 206년을 시작으로 보는 책도 있음(위키백과 연표에 206년·202년 함께 나옴)"
+      }
+    ],
+    "review_note": "한 무제가 고조선을 무너뜨린 일(기원전 108년)은 고조선 설명에 들어 있어 여기에는 넣지 않았다.",
+    "evidence": [
+      {
+        "title": "종이",
+        "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+        "url": "https://encykorea.aks.ac.kr/Article/E0052996"
+      },
+      {
+        "title": "한나라",
+        "publisher": "한국어 위키백과(보조 근거)",
+        "url": "https://ko.wikipedia.org/wiki/한나라"
+      }
+    ]
   },
   {
     "qid": "Q7405",
@@ -141,16 +419,36 @@
     "kid_text": "오랫동안 여러 나라로 나뉘어 있던 중국을 다시 하나로 합친 나라예요. 남쪽과 북쪽을 잇는 아주 긴 물길 '대운하'를 만들었어요. 고구려에 여러 번 쳐들어왔지만, 을지문덕 장군이 살수에서 크게 물리쳤어요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/수나라",
     "influence_note": null,
-    "reviewed": false
+    "reviewed": true,
+    "evidence": [
+      {
+        "title": "살수대첩",
+        "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+        "url": "https://encykorea.aks.ac.kr/Article/E0026415"
+      }
+    ]
   },
   {
     "qid": "Q9683",
     "name_ko": "당나라",
     "period": "618년 ~ 907년",
-    "kid_text": "수나라 다음에 세워진 큰 나라로, 수도 장안은 세계 여러 나라 사람들이 모이는 아주 큰 도시였어요. 신라와 손잡고 백제와 고구려를 무너뜨렸지만, 그 뒤 한반도까지 차지하려다 신라에게 쫓겨났어요. 이백 같은 유명한 시인도 이때 살았어요.",
+    "kid_text": "수나라 다음에 세워진 큰 나라로, 수도 장안에는 세계 여러 나라 사람들이 모여들었어요. 고구려에 쳐들어왔다가 안시성에서 막히기도 했고, 뒤에 신라와 손잡고 백제와 고구려를 무너뜨렸어요. 그 뒤 한반도까지 차지하려 했지만 신라가 싸워서 몰아냈어요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/당나라",
     "influence_note": null,
-    "reviewed": false
+    "reviewed": true,
+    "review_note": "이백 이야기는 빼고, 교과서의 '당의 고구려 침략(안시성 싸움)'을 넣었다. 이백을 살리고 싶으면 첫 문장 뒤에 짧게 붙여도 된다.",
+    "evidence": [
+      {
+        "title": "안시성 전투",
+        "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+        "url": "https://encykorea.aks.ac.kr/Article/E0034848"
+      },
+      {
+        "title": "나당전쟁",
+        "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+        "url": "https://encykorea.aks.ac.kr/Article/E0011307"
+      }
+    ]
   },
   {
     "qid": "Q7462",
@@ -159,16 +457,55 @@
     "kid_text": "물건을 사고파는 시장이 아주 북적였던 나라예요. 세계에서 처음으로 종이돈(지폐)을 널리 썼고, 늘 남북 방향을 가리키는 나침반을 배에 싣고 바다를 건넜어요. 고려와도 배를 타고 오가며 책과 물건을 주고받았어요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/송나라",
     "influence_note": null,
-    "reviewed": false
+    "reviewed": true,
+    "evidence": [
+      {
+        "title": "Jiaozi (currency)",
+        "publisher": "영어 위키백과(보조 근거)",
+        "url": "https://en.wikipedia.org/wiki/Jiaozi_(currency)"
+      },
+      {
+        "title": "서희",
+        "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+        "url": "https://encykorea.aks.ac.kr/Article/E0028321"
+      }
+    ]
   },
   {
     "qid": "Q12557",
     "name_ko": "몽골 제국",
     "period": "1206년 ~ 1368년",
-    "kid_text": "칭기즈 칸이 초원의 여러 부족을 하나로 모아 세운 나라예요. 말을 아주 잘 타서, 세계 역사에서 가장 넓게 이어진 땅을 다스렸어요. 곳곳에 말을 갈아타는 '역참'을 두어 소식을 아주 빨리 전했어요.",
+    "kid_text": "칭기즈 칸이 초원의 여러 부족을 하나로 모아 세운 나라예요. 세계 역사에서 가장 넓게 이어진 땅을 다스렸고, 곳곳에 말을 갈아타는 '역참'을 두어 소식을 빨리 전했어요. 고려에도 여러 번 쳐들어왔는데, 고려 사람들은 서울을 강화도로 옮기고 오랫동안 맞서 싸웠어요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/몽골_제국",
     "influence_note": null,
-    "reviewed": false
+    "reviewed": true,
+    "more": [
+      {
+        "title": "유목제국",
+        "url": "https://ko.wikipedia.org/wiki/유목_제국",
+        "kind": "encyclopedia",
+        "note": "흉노·돌궐·몽골처럼 초원에 세워진 여러 유목 국가를 한눈에 볼 수 있음"
+      },
+      {
+        "title": "몽고",
+        "url": "https://encykorea.aks.ac.kr/Article/E0018774",
+        "kind": "encyclopedia",
+        "note": "고려와 몽골의 전쟁·강화·원 간섭기까지 우리 쪽에서 본 자세한 흐름"
+      }
+    ],
+    "review_note": "'말을 아주 잘 타서 가장 넓은 땅을 다스렸다'는 인과가 지나치게 단순하고 유목민을 한 가지 모습으로만 그려서 고쳤다.",
+    "evidence": [
+      {
+        "title": "몽고",
+        "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+        "url": "https://encykorea.aks.ac.kr/Article/E0018774"
+      },
+      {
+        "title": "강화천도",
+        "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+        "url": "https://encykorea.aks.ac.kr/Article/E0001532"
+      }
+    ]
   },
   {
     "qid": "Q7313",
@@ -177,7 +514,20 @@
     "kid_text": "몽골의 쿠빌라이 칸이 중국 땅에 세운 나라예요. 수도 대도는 지금의 베이징이고, 이탈리아에서 온 마르코 폴로가 이곳을 구경하고 책에 남겼다고 해요. 고려는 이 무렵 원나라의 간섭을 받았지만, 나라와 왕실은 계속 이어졌어요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/원나라",
     "influence_note": null,
-    "reviewed": false
+    "reviewed": true,
+    "review_note": "마르코 폴로가 정말 중국에 갔는지는 학계에 의심하는 견해도 있어 '책에 남겼다고 해요'로 쓴 지금 표현이 알맞다.",
+    "evidence": [
+      {
+        "title": "몽고",
+        "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+        "url": "https://encykorea.aks.ac.kr/Article/E0018774"
+      },
+      {
+        "title": "원나라",
+        "publisher": "한국어 위키백과(보조 근거)",
+        "url": "https://ko.wikipedia.org/wiki/원나라"
+      }
+    ]
   },
   {
     "qid": "Q9903",
@@ -186,7 +536,19 @@
     "kid_text": "원나라를 북쪽으로 몰아내고 세워진 나라예요. 황제가 살던 아주 큰 궁궐 '자금성'이 지금도 베이징에 남아 있어요. 정화는 커다란 배들을 이끌고 멀리 아프리카 바닷가까지 항해했어요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/명나라",
     "influence_note": null,
-    "reviewed": false
+    "reviewed": true,
+    "evidence": [
+      {
+        "title": "몽고",
+        "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+        "url": "https://encykorea.aks.ac.kr/Article/E0018774"
+      },
+      {
+        "title": "정화의 원정",
+        "publisher": "한국어 위키백과(보조 근거)",
+        "url": "https://ko.wikipedia.org/wiki/정화의_원정"
+      }
+    ]
   },
   {
     "qid": "Q8733",
@@ -195,16 +557,68 @@
     "kid_text": "만주에서 일어난 만주족이 세운, 중국의 마지막 왕조예요. 명나라가 지은 자금성을 이어받아 궁궐로 썼어요. 마지막 황제 푸이는 겨우 두 살 때 황제가 되었어요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/청나라",
     "influence_note": null,
-    "reviewed": false
+    "reviewed": true,
+    "more": [
+      {
+        "title": "청나라",
+        "url": "https://ko.wikipedia.org/wiki/청나라",
+        "kind": "encyclopedia",
+        "note": "누르하치가 후금을 세운 1616년을 시작으로 보는 연표도 있음"
+      }
+    ],
+    "review_note": "같은 해(1636년) 겨울 청이 조선에 쳐들어온 병자호란과 이어서 이야기해 줄 수 있다.",
+    "evidence": [
+      {
+        "title": "병자호란",
+        "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+        "url": "https://encykorea.aks.ac.kr/Article/E0023151"
+      },
+      {
+        "title": "Puyi",
+        "publisher": "영어 위키백과(보조 근거)",
+        "url": "https://en.wikipedia.org/wiki/Puyi"
+      }
+    ]
   },
   {
     "qid": "Q736839",
     "name_ko": "가마쿠라 막부",
-    "period": "1185년 ~ 1333년",
+    "period": "1192년 ~ 1333년",
     "kid_text": "일본에서 칼을 찬 무사(사무라이)들이 처음으로 나라를 이끈 정부예요. 무사들은 갑옷과 투구를 쓰고 말을 탔어요. 가마쿠라에는 높이가 11미터가 넘는 커다란 청동 불상이 지금도 앉아 있어요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/가마쿠라_막부",
     "influence_note": null,
-    "reviewed": false
+    "reviewed": true,
+    "more": [
+      {
+        "title": "Kamakura shogunate",
+        "url": "https://en.wikipedia.org/wiki/Kamakura_shogunate",
+        "kind": "encyclopedia",
+        "note": "요즘 일본 학계·교과서는 수호·지두 설치를 허락받은 1185년을 막부 성립으로 보는 견해가 많음"
+      },
+      {
+        "title": "가마쿠라 막부",
+        "url": "https://ko.wikipedia.org/wiki/가마쿠라_막부",
+        "kind": "encyclopedia",
+        "note": "1185년(실질 성립)과 1192년(요리토모 정이대장군 임명)이 함께 소개됨"
+      }
+    ],
+    "evidence": [
+      {
+        "title": "안용복(주석: 막부)",
+        "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+        "url": "https://encykorea.aks.ac.kr/Article/E0034915"
+      },
+      {
+        "title": "가마쿠라 막부",
+        "publisher": "한국어 위키백과(보조 근거)",
+        "url": "https://ko.wikipedia.org/wiki/가마쿠라_막부"
+      },
+      {
+        "title": "Kōtoku-in",
+        "publisher": "영어 위키백과(보조 근거)",
+        "url": "https://en.wikipedia.org/wiki/Kamakura_Daibutsu"
+      }
+    ]
   },
   {
     "qid": "Q205662",
@@ -213,7 +627,15 @@
     "kid_text": "도쿠가와 이에야스가 에도(지금의 도쿄)에 세운 무사 정부예요. 260년 넘게 큰 전쟁 없이 이어졌어요. 조선에서는 '조선 통신사'가 여러 번 찾아가 글과 그림, 음식 문화를 나누었어요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/에도_막부",
     "influence_note": null,
-    "reviewed": false
+    "reviewed": true,
+    "review_note": "임진왜란(1592~1598) 뒤 끊겼던 관계를 다시 이은 것이 통신사다. 처음 세 번은 이름이 '회답겸쇄환사'였다.",
+    "evidence": [
+      {
+        "title": "통신사",
+        "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+        "url": "https://encykorea.aks.ac.kr/Article/E0059354"
+      }
+    ]
   },
   {
     "qid": "Q177819",
@@ -222,7 +644,28 @@
     "kid_text": "나일강 덕분에 농사가 잘된 이집트의 아주 오래된 왕국이에요. 왕들은 돌을 높이 쌓아 거대한 피라미드를 무덤으로 만들었어요. 그림처럼 생긴 글자인 상형 문자도 썼어요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/이집트_고왕국",
     "influence_note": null,
-    "reviewed": false
+    "reviewed": true,
+    "more": [
+      {
+        "title": "Old Kingdom (Egyptian history)",
+        "url": "https://www.britannica.com/topic/Old-Kingdom-Egyptian-history",
+        "kind": "encyclopedia",
+        "note": "브리태니커 안에서도 고왕국 연대를 '기원전 2686~2160년 무렵', '2575~2130년 무렵'으로 다르게 적어요. 학자마다 수십 년씩 차이가 나요."
+      }
+    ],
+    "review_note": "연도는 학설마다 달라서 '무렵'을 붙인 그대로가 맞아요.",
+    "evidence": [
+      {
+        "title": "Old Kingdom | Egyptian history",
+        "publisher": "Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/topic/Old-Kingdom-Egyptian-history"
+      },
+      {
+        "title": "이집트 고왕국",
+        "publisher": "한국어 위키백과",
+        "url": "https://ko.wikipedia.org/wiki/이집트_고왕국"
+      }
+    ]
   },
   {
     "qid": "Q389688",
@@ -231,7 +674,27 @@
     "kid_text": "지금의 이란 땅에서 일어나 아주 넓은 땅을 다스린 페르시아 제국이에요. 2,000킬로미터가 넘는 '왕의 길'을 닦고, 중간중간 말을 갈아타는 곳을 두어 소식을 빠르게 전했어요. 페르세폴리스라는 멋진 궁전 도시도 지었어요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/아케메네스_제국",
     "influence_note": null,
-    "reviewed": false
+    "reviewed": true,
+    "more": [
+      {
+        "title": "Achaemenid Empire",
+        "url": "https://www.britannica.com/topic/Achaemenian-Empire",
+        "kind": "encyclopedia",
+        "note": "브리태니커는 키루스 2세가 왕이 된 기원전 559년부터 셈해요(우리 교과서는 메디아를 이긴 기원전 550년을 많이 써요)."
+      }
+    ],
+    "evidence": [
+      {
+        "title": "Achaemenid Empire",
+        "publisher": "Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/topic/Achaemenian-Empire"
+      },
+      {
+        "title": "아케메네스 제국",
+        "publisher": "한국어 위키백과",
+        "url": "https://ko.wikipedia.org/wiki/아케메네스_제국"
+      }
+    ]
   },
   {
     "qid": "Q2277",
@@ -240,7 +703,27 @@
     "kid_text": "이탈리아의 로마에서 시작해 지중해를 빙 둘러 넓은 땅을 다스린 나라예요. 돌로 튼튼한 길을 사방으로 깔았고, 멀리서 물을 끌어오는 돌다리 '수도교'도 만들었어요. 수만 명이 들어가는 큰 경기장 콜로세움이 지금도 남아 있어요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/로마_제국",
     "influence_note": null,
-    "reviewed": false
+    "reviewed": true,
+    "more": [
+      {
+        "title": "비잔티움 제국(동로마 제국)",
+        "url": "https://ko.wikipedia.org/wiki/동로마_제국",
+        "kind": "encyclopedia",
+        "note": "로마 제국의 동쪽 절반은 1453년까지 이어졌어요. 이 앱에서는 '비잔티움 제국'으로 따로 설명해요."
+      }
+    ],
+    "evidence": [
+      {
+        "title": "Roman Empire",
+        "publisher": "Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/place/Roman-Empire"
+      },
+      {
+        "title": "로마 제국",
+        "publisher": "한국어 위키백과",
+        "url": "https://ko.wikipedia.org/wiki/로마_제국"
+      }
+    ]
   },
   {
     "qid": "Q12544",
@@ -249,7 +732,28 @@
     "kid_text": "로마 제국의 동쪽 절반이 1,000년 넘게 이어진 나라로, '동로마 제국'이라고도 해요. 수도 콘스탄티노폴리스는 지금의 튀르키예 이스탄불이에요. 커다란 둥근 지붕을 얹은 성당 '하기아 소피아'가 유명해요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/동로마_제국",
     "influence_note": null,
-    "reviewed": false
+    "reviewed": true,
+    "more": [
+      {
+        "title": "Byzantine Empire",
+        "url": "https://www.britannica.com/place/Byzantine-Empire",
+        "kind": "encyclopedia",
+        "note": "'비잔티움'은 뒷날 학자들이 붙인 이름이고, 그곳 사람들은 스스로를 '로마인'이라고 불렀어요."
+      }
+    ],
+    "review_note": "교과서는 '비잔티움 제국'을 주로 쓰고 '동로마 제국'을 함께 적어요. 설명에 두 이름이 다 있어요.",
+    "evidence": [
+      {
+        "title": "Byzantine Empire",
+        "publisher": "Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/place/Byzantine-Empire"
+      },
+      {
+        "title": "동로마 제국",
+        "publisher": "한국어 위키백과",
+        "url": "https://ko.wikipedia.org/wiki/동로마_제국"
+      }
+    ]
   },
   {
     "qid": "Q12560",
@@ -258,16 +762,60 @@
     "kid_text": "지금의 튀르키예 땅에서 시작해 600년 넘게 이어진 큰 나라예요. 1453년에 콘스탄티노폴리스를 차지해 수도로 삼았는데, 그 도시가 지금의 이스탄불이에요. 튤립 꽃을 무척 좋아해서 그릇과 타일을 튤립 무늬로 꾸몄어요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/오스만_제국",
     "influence_note": null,
-    "reviewed": false
+    "reviewed": true,
+    "review_note": "튤립 무늬 타일·그릇(이즈니크 도자기)과 18세기 초 '튤립 시대'가 있어 튤립 이야기는 사실에 맞아요.",
+    "evidence": [
+      {
+        "title": "Ottoman Empire",
+        "publisher": "Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/place/Ottoman-Empire"
+      },
+      {
+        "title": "오스만 제국",
+        "publisher": "한국어 위키백과",
+        "url": "https://ko.wikipedia.org/wiki/오스만_제국"
+      }
+    ]
   },
   {
     "qid": "Q28573",
     "name_ko": "잉카 제국",
     "period": "1438년 무렵 ~ 1533년",
-    "kid_text": "남아메리카 안데스산맥의 높은 산 위에 세운 나라예요. 돌을 레고 블록처럼 빈틈없이 딱 맞게 쌓아서 '마추픽추' 같은 도시를 만들었어요. 글자 대신 매듭을 지은 끈 '키푸'로 숫자를 기록했고, 라마에게 짐을 싣고 다녔어요.",
+    "kid_text": "남아메리카 안데스산맥의 높은 산 위에 세운 나라예요. 돌을 레고 블록처럼 빈틈없이 맞춰 쌓아 '마추픽추' 같은 도시를 만들었고, 글자 대신 매듭을 지은 끈 '키푸'로 숫자를 기록했어요. 바다 건너온 스페인 사람들이 옮긴 낯선 병이 먼저 퍼졌고, 1533년 스페인 군대에게 무너졌어요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/잉카_제국",
     "influence_note": null,
-    "reviewed": false
+    "reviewed": true,
+    "more": [
+      {
+        "title": "Inca Empire",
+        "url": "https://en.wikipedia.org/wiki/Inca_Empire",
+        "kind": "encyclopedia",
+        "note": "잉카 사람들은 케추아어를 썼고 그 말은 지금도 안데스에서 쓰여요. 스페인 정복 뒤에도 마지막 잉카 세력이 1572년까지 버텨서 끝을 1572년으로 적기도 해요."
+      }
+    ],
+    "review_note": "정복과 전염병을 교과서처럼 한 문장으로 넣었어요(잔인한 장면 없이). 라마 이야기는 문장 수를 맞추려고 뺐어요. 원하면 '라마에게 짐을 싣고 다녔어요'를 되살려도 돼요.",
+    "evidence": [
+      {
+        "title": "Inca",
+        "publisher": "Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/topic/Inca"
+      },
+      {
+        "title": "Tahuantinsuyu",
+        "publisher": "Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/place/Tahuantinsuyu"
+      },
+      {
+        "title": "잉카 제국",
+        "publisher": "한국어 위키백과",
+        "url": "https://ko.wikipedia.org/wiki/잉카_제국"
+      },
+      {
+        "title": "Inca Empire",
+        "publisher": "English Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Inca_Empire"
+      }
+    ]
   },
   {
     "qid": "Q698239",
@@ -276,7 +824,23 @@
     "kid_text": "견훤이 지금의 전주(완산주)에 도읍을 정하고 세운 나라예요. 옛 백제를 다시 일으키겠다며 나라 이름을 '백제'라고 했는데, 앞의 백제와 구별하려고 '후백제'라고 불러요. 고려, 신라와 함께 후삼국을 이루다가 936년에 고려에 합쳐졌어요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/후백제",
     "influence_note": null,
-    "reviewed": false
+    "reviewed": true,
+    "more": [
+      {
+        "title": "후백제 (한국민족문화대백과사전)",
+        "url": "https://encykorea.aks.ac.kr/Article/E0065738",
+        "kind": "encyclopedia",
+        "note": "견훤이 892년 무진주(광주)에서 먼저 일어섰고 900년 완산주(전주)로 도읍을 옮겼어요. 사료에 따라 건국을 892년으로도, 900년으로도 봐요"
+      }
+    ],
+    "review_note": "후백제 시작은 892년(무진주 자립)과 900년(완산주 도읍·국호 선포) 두 가지로 써요. kid_text가 '전주에 도읍을 정하고 세운 나라'라고 하므로 900년이 글과 맞아요.",
+    "evidence": [
+      {
+        "title": "후백제",
+        "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+        "url": "https://encykorea.aks.ac.kr/Article/E0065738"
+      }
+    ]
   },
   {
     "qid": "Q699871",
@@ -285,16 +849,50 @@
     "kid_text": "궁예가 세운 나라로, 처음 이름은 '후고구려'였어요. 나라 이름을 '마진'으로, 다시 '태봉'으로 두 번이나 바꾸었어요. 궁예의 신하였던 왕건이 918년에 새 나라 고려를 세웠어요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/태봉",
     "influence_note": null,
-    "reviewed": false
+    "reviewed": true,
+    "evidence": [
+      {
+        "title": "태봉",
+        "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+        "url": "https://encykorea.aks.ac.kr/Article/E0058942"
+      }
+    ]
   },
   {
     "qid": "Q188836",
     "name_ko": "흉노",
     "period": "기원전 3세기 무렵 ~ 2세기 무렵",
-    "kid_text": "몽골 초원에서 말과 양을 기르며 옮겨 다니던 사람들이 세운 나라예요. 말을 아주 잘 타서 진나라·한나라와 자주 겨루었고, 진나라는 흉노를 막으려고 성벽을 길게 이었어요. 펠트(양털을 눌러 만든 천)로 만든 둥근 천막집에서 살았어요.",
+    "kid_text": "몽골 초원에서 말과 양을 기르며 옮겨 다니던 여러 부족이 모여 세운 나라예요. 진나라·한나라와 때로는 싸우고, 때로는 혼인과 선물을 주고받으며 사이좋게 지내기도 했어요. 펠트(양털을 눌러 만든 천)로 만든 둥근 천막집에서 살았어요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/흉노",
     "influence_note": null,
-    "reviewed": false
+    "reviewed": true,
+    "more": [
+      {
+        "title": "유목제국",
+        "url": "https://ko.wikipedia.org/wiki/유목_제국",
+        "kind": "encyclopedia",
+        "note": "흉노를 '침략자'로만 보지 않고 여러 부족이 모인 큰 나라(유목 제국)로 보는 시각"
+      },
+      {
+        "title": "Xiongnu",
+        "url": "https://en.wikipedia.org/wiki/Xiongnu",
+        "kind": "encyclopedia",
+        "note": "흉노의 정치 조직·고고학 발굴(몽골 노인울라 무덤 등)과 기원에 대한 여러 학설"
+      }
+    ],
+    "review_note": "본문에서 진나라가 흉노를 막으려 성을 이었다는 문장은 만리장성 사건 핀에 이미 있어서, 여기서는 싸움과 교류를 함께 보여 주는 문장으로 바꿨다.",
+    "evidence": [
+      {
+        "title": "위만조선(주석: 흉노)",
+        "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+        "url": "https://encykorea.aks.ac.kr/Article/E0041138"
+      },
+      {
+        "title": "흉노",
+        "publisher": "한국어 위키백과(보조 근거)",
+        "url": "https://ko.wikipedia.org/wiki/흉노"
+      }
+    ]
   },
   {
     "qid": "Q15146034",
@@ -303,7 +901,34 @@
     "kid_text": "알타이산맥 근처에서 쇠를 잘 다루던 튀르크 사람들이 세운 초원의 나라예요. '돌궐'은 '튀르크'라는 이름을 한자로 적은 말이에요. 말을 타고 비단길을 오가며 동쪽의 중국과 서쪽의 페르시아 사이에서 장사를 이어 주었어요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/돌궐_제국",
     "influence_note": null,
-    "reviewed": false
+    "reviewed": true,
+    "more": [
+      {
+        "title": "동돌궐",
+        "url": "https://ko.wikipedia.org/wiki/동돌궐",
+        "kind": "encyclopedia",
+        "note": "동서 분열(583년/603년) 뒤 동돌궐(630년 당에 멸망)"
+      },
+      {
+        "title": "서돌궐",
+        "url": "https://ko.wikipedia.org/wiki/서돌궐",
+        "kind": "encyclopedia",
+        "note": "서돌궐(657년 당에 복속)"
+      }
+    ],
+    "review_note": "551년 돌궐이 고구려 신성·백암성을 공격했다가 물러난 일, 고구려 사신이 그려진 사마르칸트 아프라시아브 벽화 등 고구려와의 관계도 있다.",
+    "evidence": [
+      {
+        "title": "고구려",
+        "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+        "url": "https://encykorea.aks.ac.kr/Article/E0003323"
+      },
+      {
+        "title": "돌궐 제국",
+        "publisher": "한국어 위키백과(보조 근거)",
+        "url": "https://ko.wikipedia.org/wiki/돌궐_제국"
+      }
+    ]
   },
   {
     "qid": "Q2431480",
@@ -312,16 +937,53 @@
     "kid_text": "세계에서 가장 높은 땅인 티베트 고원에 있던 나라예요. 송첸 감포 왕 때 당나라의 문성 공주가 이 나라로 시집을 왔어요. 사람들은 털이 북슬북슬한 야크를 기르며 높은 산에서 살았어요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/토번",
     "influence_note": null,
-    "reviewed": false
+    "reviewed": true,
+    "evidence": [
+      {
+        "title": "Princess Wencheng",
+        "publisher": "영어 위키백과(보조 근거)",
+        "url": "https://en.wikipedia.org/wiki/Princess_Wencheng"
+      },
+      {
+        "title": "토번",
+        "publisher": "한국어 위키백과(보조 근거)",
+        "url": "https://ko.wikipedia.org/wiki/토번"
+      }
+    ]
   },
   {
     "qid": "Q4958",
     "name_ko": "요나라(거란)",
     "period": "916년 ~ 1125년",
-    "kid_text": "초원의 거란 사람들이 세운 나라예요. 고려에 쳐들어왔을 때 서희가 지혜로운 말로 담판을 지어 돌려보냈고, 나중에 강감찬 장군은 귀주에서 크게 이겼어요. 임금도 계절마다 천막을 치고 옮겨 다니며 나라를 다스렸어요.",
+    "kid_text": "초원의 거란 사람들이 세운 나라로, 926년에 발해를 무너뜨렸어요. 고려에 쳐들어왔을 때 서희가 담판을 지어 군대를 물러가게 하고 압록강 동쪽 땅(강동 6주)까지 얻었으며, 나중에 강감찬 장군은 귀주에서 크게 이겼어요. 임금도 계절마다 천막을 치고 옮겨 다니며 나라를 다스렸어요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/요나라",
     "influence_note": null,
-    "reviewed": false
+    "reviewed": true,
+    "more": [
+      {
+        "title": "거란",
+        "url": "https://encykorea.aks.ac.kr/Article/E0001805",
+        "kind": "encyclopedia",
+        "note": "거란과 고려의 관계(발해 멸망 뒤 왕건의 만부교 사건 등)를 우리 쪽에서 자세히 설명"
+      }
+    ],
+    "evidence": [
+      {
+        "title": "거란",
+        "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+        "url": "https://encykorea.aks.ac.kr/Article/E0001805"
+      },
+      {
+        "title": "서희",
+        "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+        "url": "https://encykorea.aks.ac.kr/Article/E0028321"
+      },
+      {
+        "title": "구주대첩(귀주 대첩)",
+        "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+        "url": "https://encykorea.aks.ac.kr/Article/E0006043"
+      }
+    ]
   },
   {
     "qid": "Q5066",
@@ -330,16 +992,36 @@
     "kid_text": "만주의 숲과 강가에서 사냥하던 여진 사람들이 세운 나라예요. 아구다가 나라를 세운 뒤 요나라를 무너뜨리고, 송나라를 남쪽으로 밀어냈어요. 수백 년 뒤 청나라를 세운 사람들도 여진의 후손이에요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/금나라",
     "influence_note": null,
-    "reviewed": false
+    "reviewed": true,
+    "review_note": "고려와의 관계: 1107년 윤관이 동북 9성을 쌓았다가 돌려주었고, 금이 세워진 뒤 고려에 사대를 요구했다(한국민족문화대백과사전 '여진'). 아이에게 덧붙여 이야기해 줄 수 있다.",
+    "evidence": [
+      {
+        "title": "여진",
+        "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+        "url": "https://encykorea.aks.ac.kr/Article/E0036518"
+      }
+    ]
   },
   {
     "qid": "Q7427",
     "name_ko": "서하",
     "period": "1038년 ~ 1227년",
-    "kid_text": "비단길이 지나는 사막과 초원에 탕구트 사람들이 세운 나라예요. 한자를 닮았지만 훨씬 복잡한 자기들만의 글자 '서하 문자'를 6천 자 넘게 만들었어요. 낙타를 탄 상인들이 이 나라를 지나 동쪽과 서쪽을 오갔어요.",
+    "kid_text": "비단길이 지나는 사막과 초원에 탕구트 사람들이 세운 나라예요. 한자를 닮았지만 훨씬 복잡한 자기들만의 글자 '서하 문자'를 6천 자 가까이 만들었어요. 낙타를 탄 상인들이 이 나라를 지나 동쪽과 서쪽을 오갔어요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/서하",
     "influence_note": null,
-    "reviewed": false
+    "reviewed": true,
+    "evidence": [
+      {
+        "title": "Tangut script",
+        "publisher": "영어 위키백과(보조 근거)",
+        "url": "https://en.wikipedia.org/wiki/Tangut_script"
+      },
+      {
+        "title": "서하",
+        "publisher": "한국어 위키백과(보조 근거)",
+        "url": "https://ko.wikipedia.org/wiki/서하"
+      }
+    ]
   },
   {
     "qid": "Q430309",
@@ -348,7 +1030,19 @@
     "kid_text": "지금의 베트남 북쪽에 있던 나라로, 수도 탕롱은 지금의 하노이예요. 1070년에 공자를 모시는 사당 '문묘'를 세웠고, 몇 해 뒤 그 곁에 나라의 학교도 열었어요. 물 위에서 나무 인형이 춤추는 '물 인형극'이 이 땅에서 오래전부터 전해 와요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/대월",
     "influence_note": null,
-    "reviewed": false
+    "reviewed": true,
+    "evidence": [
+      {
+        "title": "Temple of Literature, Hanoi",
+        "publisher": "영어 위키백과(보조 근거)",
+        "url": "https://en.wikipedia.org/wiki/Temple_of_Literature,_Hanoi"
+      },
+      {
+        "title": "대월",
+        "publisher": "한국어 위키백과(보조 근거)",
+        "url": "https://ko.wikipedia.org/wiki/대월"
+      }
+    ]
   },
   {
     "qid": "Q1154406",
@@ -357,16 +1051,73 @@
     "kid_text": "아시카가 가문의 쇼군이 교토의 무로마치에서 나라를 다스린 무사 정부예요. 쇼군 아시카가 요시미쓰가 지은 별장 '금각'은 금박을 입혀 햇빛에 반짝반짝 빛나요. 이 무렵 조선과도 사신을 주고받았어요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/무로마치_막부",
     "influence_note": null,
-    "reviewed": false
+    "reviewed": true,
+    "more": [
+      {
+        "title": "Ashikaga shogunate",
+        "url": "https://en.wikipedia.org/wiki/Ashikaga_shogunate",
+        "kind": "encyclopedia",
+        "note": "겐무 식목을 낸 1336년 대신 다카우지가 정이대장군이 된 1338년을 시작으로 보기도 함"
+      }
+    ],
+    "review_note": "지금의 금각은 1950년 불탄 뒤 다시 지은 건물이다.",
+    "evidence": [
+      {
+        "title": "일본",
+        "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+        "url": "https://encykorea.aks.ac.kr/Article/E0047193"
+      },
+      {
+        "title": "통신사",
+        "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+        "url": "https://encykorea.aks.ac.kr/Article/E0059354"
+      },
+      {
+        "title": "Kinkaku-ji",
+        "publisher": "영어 위키백과(보조 근거)",
+        "url": "https://en.wikipedia.org/wiki/Kinkaku-ji"
+      }
+    ]
   },
   {
     "qid": "Q188712",
     "name_ko": "일본 제국",
-    "period": "1868년 ~ 1947년",
-    "kid_text": "메이지 유신으로 서양의 기계와 제도를 빠르게 들여온 일본의 나라예요. 1872년에 도쿄 신바시와 요코하마 사이에 일본의 첫 기차가 달렸어요. 그러나 이웃 나라들과 전쟁을 벌였고, 1910년부터 1945년까지 우리나라를 강제로 차지해 다스렸어요.",
+    "period": "1868년 ~ 1945년",
+    "kid_text": "메이지 유신으로 서양의 기계와 제도를 빠르게 들여온 일본의 나라예요. 1872년에 도쿄 신바시와 요코하마 사이에 일본의 첫 기차가 달렸어요. 그러나 이웃 나라들을 침략했고, 1910년에는 우리나라의 국권을 강제로 빼앗아 1945년까지 식민지로 다스렸어요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/일본_제국",
-    "influence_note": "1910~1945년 일제 강점기: 우리나라를 강제로 차지해 다스린 나라예요.",
-    "reviewed": false
+    "influence_note": "1910~1945년 일제 강점기: 우리나라의 국권을 강제로 빼앗고 식민 지배를 했어요.",
+    "reviewed": true,
+    "more": [
+      {
+        "title": "한일합병(국권 피탈)",
+        "url": "https://encykorea.aks.ac.kr/Article/E0061925",
+        "kind": "encyclopedia",
+        "note": "1910년 국권을 잃은 일(경술국치·국권 피탈)을 우리 사전에서 설명"
+      },
+      {
+        "title": "일본 제국",
+        "url": "https://ko.wikipedia.org/wiki/일본_제국",
+        "kind": "encyclopedia",
+        "note": "1947년 새 헌법 시행까지를 일본 제국으로 보는 견해(위키데이터 기준)"
+      }
+    ],
+    "evidence": [
+      {
+        "title": "한일합병",
+        "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+        "url": "https://encykorea.aks.ac.kr/Article/E0061925"
+      },
+      {
+        "title": "일본",
+        "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+        "url": "https://encykorea.aks.ac.kr/Article/E0047193"
+      },
+      {
+        "title": "Shimbashi Station",
+        "publisher": "영어 위키백과(보조 근거)",
+        "url": "https://en.wikipedia.org/wiki/Shimbashi_Station"
+      }
+    ]
   },
   {
     "qid": "Q128938",
@@ -375,7 +1126,27 @@
     "kid_text": "유물로 확인된 중국의 아주 오래된 왕조예요. 거북 껍데기와 소뼈에 점친 내용을 새긴 '갑골문'은 한자의 할아버지예요. 청동으로 커다란 솥과 그릇을 멋지게 만들었어요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/상나라",
     "influence_note": null,
-    "reviewed": false
+    "reviewed": true,
+    "more": [
+      {
+        "title": "Shang dynasty",
+        "url": "https://en.wikipedia.org/wiki/Shang_dynasty",
+        "kind": "encyclopedia",
+        "note": "시작·끝 연도(약 기원전 1600~1046년)는 중국 '하상주 단대공정' 등에서 나온 추정이라 학자마다 다름"
+      }
+    ],
+    "evidence": [
+      {
+        "title": "Shang dynasty",
+        "publisher": "영어 위키백과(보조 근거)",
+        "url": "https://en.wikipedia.org/wiki/Shang_dynasty"
+      },
+      {
+        "title": "상나라",
+        "publisher": "한국어 위키백과(보조 근거)",
+        "url": "https://ko.wikipedia.org/wiki/상나라"
+      }
+    ]
   },
   {
     "qid": "Q62943",
@@ -384,7 +1155,19 @@
     "kid_text": "인도 땅 대부분을 처음으로 하나로 묶은 나라예요. 아소카 왕은 전쟁의 슬픔을 깨닫고 불교를 믿으며, 나라 곳곳에 좋은 말을 새긴 돌기둥을 세웠어요. 사자 네 마리가 등을 맞대고 앉은 기둥 머리는 지금 인도의 상징이 되었어요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/마우리아_제국",
     "influence_note": null,
-    "reviewed": false
+    "reviewed": true,
+    "evidence": [
+      {
+        "title": "Lion Capital of Ashoka",
+        "publisher": "영어 위키백과(보조 근거)",
+        "url": "https://en.wikipedia.org/wiki/Lion_Capital_of_Ashoka"
+      },
+      {
+        "title": "마우리아 제국",
+        "publisher": "한국어 위키백과(보조 근거)",
+        "url": "https://ko.wikipedia.org/wiki/마우리아_제국"
+      }
+    ]
   },
   {
     "qid": "Q11774",
@@ -393,7 +1176,19 @@
     "kid_text": "인도 북쪽에 있던 나라로, 과학과 예술이 활짝 꽃펴서 '인도의 황금시대'라고도 불러요. 아리아바타라는 학자는 지구가 스스로 빙글빙글 돈다고 생각했어요. 숫자 0을 쓰는 셈법도 이 무렵 인도에서 자라났다고 알려져 있어요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/굽타_제국",
     "influence_note": null,
-    "reviewed": false
+    "reviewed": true,
+    "evidence": [
+      {
+        "title": "Aryabhata",
+        "publisher": "영어 위키백과(보조 근거)",
+        "url": "https://en.wikipedia.org/wiki/Aryabhata"
+      },
+      {
+        "title": "굽타 제국",
+        "publisher": "한국어 위키백과(보조 근거)",
+        "url": "https://ko.wikipedia.org/wiki/굽타_제국"
+      }
+    ]
   },
   {
     "qid": "Q33296",
@@ -402,7 +1197,14 @@
     "kid_text": "인도 땅 대부분을 다스린 큰 나라예요. 샤자한 황제는 세상을 떠난 왕비를 그리워하며 하얀 대리석으로 '타지마할'을 지었어요. 코끼리를 타고 행차하는 황제의 모습이 그림으로 많이 남아 있어요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/무굴_제국",
     "influence_note": null,
-    "reviewed": false
+    "reviewed": true,
+    "evidence": [
+      {
+        "title": "무굴 제국",
+        "publisher": "한국어 위키백과(보조 근거)",
+        "url": "https://ko.wikipedia.org/wiki/무굴_제국"
+      }
+    ]
   },
   {
     "qid": "Q201705",
@@ -411,7 +1213,19 @@
     "kid_text": "지금의 캄보디아를 중심으로 동남아시아에서 크게 번성한 나라예요. 돌로 지은 거대한 사원 '앙코르 와트'는 세계에서 가장 큰 종교 건축물로 알려져 있어요. 사원 벽에는 코끼리와 춤추는 사람들이 빼곡히 새겨져 있어요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/크메르_제국",
     "influence_note": null,
-    "reviewed": false
+    "reviewed": true,
+    "evidence": [
+      {
+        "title": "Angkor Wat",
+        "publisher": "영어 위키백과(보조 근거)",
+        "url": "https://en.wikipedia.org/wiki/Angkor_Wat"
+      },
+      {
+        "title": "크메르 제국",
+        "publisher": "한국어 위키백과(보조 근거)",
+        "url": "https://ko.wikipedia.org/wiki/크메르_제국"
+      }
+    ]
   },
   {
     "qid": "Q234197",
@@ -420,7 +1234,19 @@
     "kid_text": "지금의 인도네시아 수마트라섬에 있던 바다의 나라예요. 인도와 중국을 오가는 배들이 이곳 항구에 들러 쉬고 물건을 바꾸었어요. 당나라 스님 의정도 인도로 가는 길에 이곳에 머물며 불교 공부를 했어요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/스리위자야",
     "influence_note": null,
-    "reviewed": false
+    "reviewed": true,
+    "evidence": [
+      {
+        "title": "Yijing (monk)",
+        "publisher": "영어 위키백과(보조 근거)",
+        "url": "https://en.wikipedia.org/wiki/Yijing_(monk)"
+      },
+      {
+        "title": "스리위자야",
+        "publisher": "한국어 위키백과(보조 근거)",
+        "url": "https://ko.wikipedia.org/wiki/스리위자야"
+      }
+    ]
   },
   {
     "qid": "Q35355",
@@ -429,7 +1255,28 @@
     "kid_text": "두 강 사이의 땅 메소포타미아에 있던 여러 도시들이에요. 갈대 펜으로 점토판에 꾹꾹 눌러 쓴 '쐐기 문자'는 세상에서 가장 오래된 글자 가운데 하나예요. 수레바퀴도 아주 일찍 썼고, 계단처럼 높이 쌓은 신전 '지구라트'도 지었어요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/수메르",
     "influence_note": null,
-    "reviewed": false
+    "reviewed": true,
+    "more": [
+      {
+        "title": "Sumer",
+        "url": "https://www.britannica.com/place/Sumer",
+        "kind": "encyclopedia",
+        "note": "수메르는 한 나라가 아니라 우르·우루크 같은 여러 도시 국가가 모인 문명이에요."
+      }
+    ],
+    "review_note": "이 QID는 '나라'가 아니라 '문명' 항목이지만, 본문이 '여러 도시들'이라고 정확히 써서 그대로 둬도 돼요.",
+    "evidence": [
+      {
+        "title": "Sumer",
+        "publisher": "Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/place/Sumer"
+      },
+      {
+        "title": "수메르",
+        "publisher": "한국어 위키백과",
+        "url": "https://ko.wikipedia.org/wiki/수메르"
+      }
+    ]
   },
   {
     "qid": "Q10914393",
@@ -438,16 +1285,54 @@
     "kid_text": "메소포타미아 북쪽에서 일어나 서아시아의 넓은 땅을 다스린 나라예요. 아슈르바니팔 왕은 수도 니네베에 점토판 책을 수만 장이나 모은 도서관을 만들었어요. 궁궐 문 앞에는 날개 달린 황소 몸에 사람 얼굴을 한 커다란 돌조각을 세웠어요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/신아시리아_제국",
     "influence_note": null,
-    "reviewed": false
+    "reviewed": true,
+    "evidence": [
+      {
+        "title": "Neo-Assyrian empire",
+        "publisher": "Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/place/Neo-Assyrian-Empire"
+      },
+      {
+        "title": "신아시리아 제국",
+        "publisher": "한국어 위키백과",
+        "url": "https://ko.wikipedia.org/wiki/신아시리아_제국"
+      }
+    ]
   },
   {
     "qid": "Q47690",
     "name_ko": "바빌로니아",
     "period": "기원전 1900년 무렵 ~ 기원전 539년",
-    "kid_text": "메소포타미아 남쪽 도시 바빌론을 중심으로 한 나라예요. 함무라비 왕은 나라의 법을 커다란 돌기둥에 새겨 모두가 볼 수 있게 했어요. 나중에는 파란 벽돌에 용과 사자를 새겨 넣은 '이슈타르의 문'도 세웠어요.",
+    "kid_text": "메소포타미아 남쪽 도시 바빌론을 중심으로 한 나라예요. 함무라비 왕은 나라의 법을 커다란 돌기둥에 새겨 모두가 볼 수 있게 했어요. 나중에는 파란 벽돌에 용과 황소 모양을 도드라지게 새긴 '이슈타르의 문'도 세웠어요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/바빌로니아",
     "influence_note": null,
-    "reviewed": false
+    "reviewed": true,
+    "more": [
+      {
+        "title": "이슈타르의 문",
+        "url": "https://ko.wikipedia.org/wiki/이슈타르의_문",
+        "kind": "encyclopedia",
+        "note": "문은 네부카드네자르 2세(신바빌로니아) 때 지었고, 지금 독일 베를린 박물관에 다시 세워져 있어요. 사자 무늬는 문으로 가는 길 벽에 있어요."
+      }
+    ],
+    "review_note": "'용과 사자'를 '용과 황소'로 고쳤어요. 사자는 주로 문으로 가는 길(행렬 길) 벽에 있어요. 자료에 따라 문에도 사자가 있었다고 적기도 해서, 원래 글이 틀렸다고까지 하긴 어려워요.",
+    "evidence": [
+      {
+        "title": "Babylonia",
+        "publisher": "Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/place/Babylonia"
+      },
+      {
+        "title": "이슈타르의 문",
+        "publisher": "한국어 위키백과",
+        "url": "https://ko.wikipedia.org/wiki/이슈타르의_문"
+      },
+      {
+        "title": "바빌로니아",
+        "publisher": "한국어 위키백과",
+        "url": "https://ko.wikipedia.org/wiki/바빌로니아"
+      }
+    ]
   },
   {
     "qid": "Q180568",
@@ -456,7 +1341,27 @@
     "kid_text": "이집트가 가장 넓은 땅을 다스린 때예요. 왕들은 피라미드 대신 '왕들의 계곡' 바위 속에 무덤을 팠는데, 소년 왕 투탕카멘의 무덤에서 반짝이는 황금 가면이 나왔어요. 람세스 2세는 바위산을 깎아 커다란 아부심벨 신전을 지었어요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/이집트_신왕국",
     "influence_note": null,
-    "reviewed": false
+    "reviewed": true,
+    "more": [
+      {
+        "title": "New Kingdom (Egyptian history)",
+        "url": "https://www.britannica.com/topic/New-Kingdom-Egyptian-history",
+        "kind": "encyclopedia",
+        "note": "브리태니커는 기원전 1539~1077년 무렵으로 적어요. 학자마다 수십 년 차이가 나요."
+      }
+    ],
+    "evidence": [
+      {
+        "title": "New Kingdom | Egyptian history",
+        "publisher": "Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/topic/New-Kingdom-Egyptian-history"
+      },
+      {
+        "title": "이집트 신왕국",
+        "publisher": "한국어 위키백과",
+        "url": "https://ko.wikipedia.org/wiki/이집트_신왕국"
+      }
+    ]
   },
   {
     "qid": "Q241790",
@@ -465,25 +1370,93 @@
     "kid_text": "나일강 남쪽, 지금의 수단 땅에 있던 나라예요. 한때는 이집트까지 다스려서 쿠시의 왕이 이집트의 파라오가 되기도 했어요. 수도 메로에에는 뾰족하고 날씬한 피라미드들과 쇠를 녹이던 곳의 흔적이 남아 있어요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/쿠시_왕국",
     "influence_note": null,
-    "reviewed": false
+    "reviewed": true,
+    "more": [
+      {
+        "title": "Kingdom of Kush",
+        "url": "https://en.wikipedia.org/wiki/Kingdom_of_Kush",
+        "kind": "encyclopedia",
+        "note": "쿠시 왕들이 이집트를 다스린 때를 이집트 제25왕조라고 해요. 쿠시보다 앞서 같은 땅에 케르마 문화가 있었어요."
+      }
+    ],
+    "review_note": "브리태니커 쿠시 문서는 자동 접속에서 내용이 제대로 열리지 않아 영어 위키백과로 확인했어요.",
+    "evidence": [
+      {
+        "title": "Kingdom of Kush",
+        "publisher": "English Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Kingdom_of_Kush"
+      },
+      {
+        "title": "쿠시 왕국",
+        "publisher": "한국어 위키백과",
+        "url": "https://ko.wikipedia.org/wiki/쿠시_왕국"
+      }
+    ]
   },
   {
     "qid": "Q139377",
     "name_ko": "악숨 왕국",
     "period": "100년 무렵 ~ 940년 무렵",
-    "kid_text": "지금의 에티오피아 북쪽에 있던 나라로, 홍해를 통해 인도·로마와 장사를 했어요. 금·은·구리로 자기 나라 돈을 만들어 썼어요. 돌 하나를 통째로 깎아 세운 키 큰 돌기둥(오벨리스크)들이 지금도 남아 있어요.",
+    "kid_text": "지금의 에티오피아 북쪽에 있던 나라로, 홍해를 통해 인도·로마와 장사를 했어요. 금·은·청동으로 자기 나라 돈을 만들어 썼어요. 돌 하나를 통째로 깎아 세운 키 큰 돌기둥(오벨리스크)들이 지금도 남아 있어요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/악숨_왕국",
     "influence_note": null,
-    "reviewed": false
+    "reviewed": true,
+    "more": [
+      {
+        "title": "Aksum",
+        "url": "https://www.britannica.com/place/Aksum-ancient-kingdom-Africa",
+        "kind": "encyclopedia",
+        "note": "악숨은 4세기에 크리스트교를 받아들였고, 에티오피아 정교회의 뿌리가 되었어요."
+      }
+    ],
+    "review_note": "동전 재료 '구리'를 '청동'으로 고쳤어요.",
+    "evidence": [
+      {
+        "title": "Aksum",
+        "publisher": "Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/place/Aksum-ancient-kingdom-Africa"
+      },
+      {
+        "title": "Aksumite currency",
+        "publisher": "English Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Aksumite_currency"
+      },
+      {
+        "title": "악숨 왕국",
+        "publisher": "한국어 위키백과",
+        "url": "https://ko.wikipedia.org/wiki/악숨_왕국"
+      }
+    ]
   },
   {
     "qid": "Q184536",
     "name_ko": "말리 제국",
-    "period": "1235년 무렵 ~ 1670년 무렵",
+    "period": "1235년 무렵 ~ 1600년 무렵",
     "kid_text": "서아프리카 니제르강 근처에서 금과 소금 장사로 부자가 된 나라예요. 만사 무사 왕은 1324년 메카로 순례를 떠나며 금을 아주 많이 가져가 나눠 주었다고 해요. 팀북투에는 진흙으로 지은 커다란 모스크와 책이 가득한 학교가 있었어요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/말리_제국",
     "influence_note": null,
-    "reviewed": false
+    "reviewed": true,
+    "more": [
+      {
+        "title": "Mali (historical empire)",
+        "url": "https://www.britannica.com/place/Mali-historical-empire-Africa",
+        "kind": "encyclopedia",
+        "note": "말리는 16세기에 송가이 제국에 밀려 작아졌고, 작은 나라로는 17세기(위키데이터 1670년)까지 남아 있었어요."
+      }
+    ],
+    "review_note": "끝 연도를 위키데이터의 1670년에서 브리태니커의 '16세기까지'에 맞춰 1600년 무렵으로 고쳤어요.",
+    "evidence": [
+      {
+        "title": "Mali | Empire",
+        "publisher": "Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/place/Mali-historical-empire-Africa"
+      },
+      {
+        "title": "말리 제국",
+        "publisher": "한국어 위키백과",
+        "url": "https://ko.wikipedia.org/wiki/말리_제국"
+      }
+    ]
   },
   {
     "qid": "Q12536",
@@ -492,7 +1465,19 @@
     "kid_text": "새 수도 바그다드를 둥근 모양으로 세운 이슬람 나라예요. '지혜의 집'에서는 그리스와 인도의 책을 아랍어로 옮겨 수학과 과학을 열심히 공부했어요. 『천일야화』 이야기에 나오는 하룬 알 라시드도 이 나라의 칼리프였어요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/아바스_칼리파국",
     "influence_note": null,
-    "reviewed": false
+    "reviewed": true,
+    "evidence": [
+      {
+        "title": "Abbasid caliphate",
+        "publisher": "Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/topic/Abbasid-caliphate"
+      },
+      {
+        "title": "아바스 칼리파국",
+        "publisher": "한국어 위키백과",
+        "url": "https://ko.wikipedia.org/wiki/아바스_칼리파국"
+      }
+    ]
   },
   {
     "qid": "Q8575586",
@@ -501,7 +1486,19 @@
     "kid_text": "다마스쿠스를 수도로 한 이슬람 나라로, 서쪽 에스파냐에서 동쪽 인도 근처까지 땅이 아주 넓었어요. 다마스쿠스에 반짝이는 모자이크로 꾸민 '우마이야 모스크'를 지었어요. 아랍어를 나라의 공식 글로 쓰고, 아랍어가 새겨진 동전도 만들었어요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/우마이야_칼리파국",
     "influence_note": null,
-    "reviewed": false
+    "reviewed": true,
+    "evidence": [
+      {
+        "title": "Umayyad dynasty",
+        "publisher": "Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/topic/Umayyad-dynasty-Islamic-history"
+      },
+      {
+        "title": "우마이야 칼리파국",
+        "publisher": "한국어 위키백과",
+        "url": "https://ko.wikipedia.org/wiki/우마이야_칼리파국"
+      }
+    ]
   },
   {
     "qid": "Q161205",
@@ -510,7 +1507,24 @@
     "kid_text": "지금의 이란 땅에 있던 나라예요. 아바스 1세는 수도 이스파한에 아주 넓은 광장을 만들었는데, 말을 타고 공을 치는 '폴로' 경기를 하던 곳이었어요. 무늬가 정교한 페르시아 양탄자도 유명해요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/사파비_왕조",
     "influence_note": null,
-    "reviewed": false
+    "reviewed": true,
+    "evidence": [
+      {
+        "title": "Safavid dynasty",
+        "publisher": "Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/topic/Safavid-dynasty"
+      },
+      {
+        "title": "Naqsh-e Jahan Square",
+        "publisher": "English Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Naqsh-e_Jahan_Square"
+      },
+      {
+        "title": "사파비 왕조",
+        "publisher": "한국어 위키백과",
+        "url": "https://ko.wikipedia.org/wiki/사파비_왕조"
+      }
+    ]
   },
   {
     "qid": "Q83958",
@@ -519,7 +1533,24 @@
     "kid_text": "그리스 북쪽에 있던 왕국으로, 알렉산드로스 대왕이 이곳에서 이집트와 페르시아를 지나 인도 근처까지 원정을 떠났어요. 어린 알렉산드로스가 자기 그림자를 무서워하던 사나운 말 부케팔로스를 해 쪽으로 돌려세워 길들였다는 이야기가 전해져요. 그가 세운 도시 가운데 가장 유명한 곳이 이집트의 알렉산드리아예요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/마케도니아_왕국",
     "influence_note": null,
-    "reviewed": false
+    "reviewed": true,
+    "evidence": [
+      {
+        "title": "Macedonia (ancient kingdom)",
+        "publisher": "Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/place/Macedonia-ancient-kingdom-Europe"
+      },
+      {
+        "title": "Bucephalus",
+        "publisher": "English Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Bucephalus"
+      },
+      {
+        "title": "마케도니아 왕국",
+        "publisher": "한국어 위키백과",
+        "url": "https://ko.wikipedia.org/wiki/마케도니아_왕국"
+      }
+    ]
   },
   {
     "qid": "Q17167",
@@ -528,7 +1559,19 @@
     "kid_text": "로마 사람들이 왕을 두지 않고, 해마다 '집정관' 두 명을 뽑아 나라를 이끈 때예요. 돌을 촘촘히 깐 튼튼한 길 '아피아 가도'를 놓아 사람과 짐수레가 빨리 오갈 수 있었어요. 율리우스 카이사르도 이 시대의 사람이에요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/로마_공화국",
     "influence_note": null,
-    "reviewed": false
+    "reviewed": true,
+    "evidence": [
+      {
+        "title": "Roman Republic",
+        "publisher": "Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/place/Roman-Republic"
+      },
+      {
+        "title": "로마 공화국",
+        "publisher": "한국어 위키백과",
+        "url": "https://ko.wikipedia.org/wiki/로마_공화국"
+      }
+    ]
   },
   {
     "qid": "Q146246",
@@ -537,7 +1580,24 @@
     "kid_text": "지금의 프랑스와 독일 땅에 걸쳐 있던 나라예요. 카롤루스 대제(샤를마뉴)는 800년에 황제의 관을 썼고, 학교를 세우고 책을 많이 베껴 쓰게 했어요. 이때 쓰던 또박또박한 글씨체가 오늘날 알파벳 소문자의 바탕이 되었어요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/프랑크_왕국",
     "influence_note": null,
-    "reviewed": false
+    "reviewed": true,
+    "evidence": [
+      {
+        "title": "Carolingian minuscule",
+        "publisher": "Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/art/Carolingian-minuscule"
+      },
+      {
+        "title": "Francia",
+        "publisher": "English Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Francia"
+      },
+      {
+        "title": "프랑크 왕국",
+        "publisher": "한국어 위키백과",
+        "url": "https://ko.wikipedia.org/wiki/프랑크_왕국"
+      }
+    ]
   },
   {
     "qid": "Q12548",
@@ -546,7 +1606,27 @@
     "kid_text": "지금의 독일을 중심으로 크고 작은 나라 수백 개가 황제 한 명 아래 모여 있던 나라예요. 이 나라의 도시 마인츠에서 구텐베르크가 금속 활자로 책을 찍었어요. 언덕 위의 성과 기사 이야기가 많이 남아 있어요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/신성_로마_제국",
     "influence_note": null,
-    "reviewed": false
+    "reviewed": true,
+    "more": [
+      {
+        "title": "Holy Roman Empire",
+        "url": "https://www.britannica.com/place/Holy-Roman-Empire",
+        "kind": "encyclopedia",
+        "note": "브리태니커는 카롤루스 대제가 황제가 된 800년부터 셈하기도 해요. 우리 교과서는 오토 1세가 황제가 된 962년을 시작으로 봐요."
+      }
+    ],
+    "evidence": [
+      {
+        "title": "Holy Roman Empire",
+        "publisher": "Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/place/Holy-Roman-Empire"
+      },
+      {
+        "title": "신성 로마 제국",
+        "publisher": "한국어 위키백과",
+        "url": "https://ko.wikipedia.org/wiki/신성_로마_제국"
+      }
+    ]
   },
   {
     "qid": "Q179876",
@@ -555,34 +1635,122 @@
     "kid_text": "영국 섬의 남쪽 땅에 있던 왕국이에요. 1066년 바다를 건너온 윌리엄 왕 때 런던에 튼튼한 돌성 '런던탑'을 짓기 시작했어요. 연극 작가 셰익스피어도 이 나라 사람이에요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/잉글랜드_왕국",
     "influence_note": null,
-    "reviewed": false
+    "reviewed": true,
+    "evidence": [
+      {
+        "title": "Tower of London",
+        "publisher": "English Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Tower_of_London"
+      },
+      {
+        "title": "잉글랜드 왕국",
+        "publisher": "한국어 위키백과",
+        "url": "https://ko.wikipedia.org/wiki/잉글랜드_왕국"
+      }
+    ]
   },
   {
     "qid": "Q174193",
     "name_ko": "영국(연합왕국)",
     "period": "1801년 ~ 1922년",
-    "kid_text": "증기 기관과 공장이 빠르게 늘어난 '산업 혁명'의 나라예요. 1825년에 증기 기관차가 끄는 기차가 처음으로 손님과 짐을 싣고 달렸고, 1863년 런던에는 세계 최초의 지하철이 생겼어요. 바다 건너 여러 땅을 식민지로 다스리기도 했어요.",
+    "kid_text": "증기 기관과 공장이 빠르게 늘어난 '산업 혁명'의 나라예요. 1825년에 증기 기관차가 끄는 기차가 처음으로 여러 사람이 쓰는 철도 위를 달렸고, 1863년 런던에는 세계 최초의 지하철이 생겼어요. 바다 건너 여러 땅을 식민지로 다스리기도 했어요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/그레이트브리튼_아일랜드_연합왕국",
     "influence_note": null,
-    "reviewed": false
+    "reviewed": true,
+    "more": [
+      {
+        "title": "Stockton and Darlington Railway",
+        "url": "https://en.wikipedia.org/wiki/Stockton_and_Darlington_Railway",
+        "kind": "encyclopedia",
+        "note": "처음엔 석탄 차를 증기 기관차가 끌고, 손님 차는 말이 끌었어요. 손님도 증기 기관차로만 실어 나른 첫 철도는 1830년 리버풀~맨체스터 철도예요."
+      }
+    ],
+    "review_note": "'처음으로 손님과 짐을 싣고 달렸다'는 반쯤만 맞아서(손님은 처음에 말이 끄는 차) '공공 철도 위를 처음 달렸다'로 고쳤어요.",
+    "evidence": [
+      {
+        "title": "Stockton and Darlington Railway",
+        "publisher": "English Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Stockton_and_Darlington_Railway"
+      },
+      {
+        "title": "그레이트브리튼 아일랜드 연합왕국",
+        "publisher": "한국어 위키백과",
+        "url": "https://ko.wikipedia.org/wiki/그레이트브리튼_아일랜드_연합왕국"
+      }
+    ]
   },
   {
     "qid": "Q70972",
     "name_ko": "프랑스 왕국",
     "period": "987년 ~ 1792년",
-    "kid_text": "위그 카페가 왕이 된 뒤 800년 가까이 이어진 왕국이에요. 파리의 노트르담 대성당은 이 시대에 짓기 시작해 거의 200년 동안 쌓아 올렸어요. '태양왕' 루이 14세는 거울이 가득한 방이 있는 베르사유 궁전을 지었어요.",
+    "kid_text": "위그 카페가 왕이 된 뒤 800년 넘게 이어진 왕국이에요. 파리의 노트르담 대성당은 이 시대에 짓기 시작해 거의 200년 동안 쌓아 올렸어요. '태양왕' 루이 14세는 거울이 가득한 방이 있는 베르사유 궁전을 지었어요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/프랑스_왕국",
     "influence_note": null,
-    "reviewed": false
+    "reviewed": true,
+    "review_note": "987~1792년은 805년이라 '800년 가까이'를 '800년 넘게'로 고쳤어요.",
+    "evidence": [
+      {
+        "title": "Kingdom of France",
+        "publisher": "English Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Kingdom_of_France"
+      },
+      {
+        "title": "Notre-Dame de Paris",
+        "publisher": "English Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Notre-Dame_de_Paris"
+      },
+      {
+        "title": "프랑스 왕국",
+        "publisher": "한국어 위키백과",
+        "url": "https://ko.wikipedia.org/wiki/프랑스_왕국"
+      }
+    ]
   },
   {
     "qid": "Q80702",
     "name_ko": "스페인 제국",
     "period": "1492년 ~ 1898년 무렵",
-    "kid_text": "콜럼버스의 항해 뒤 바다 건너 아메리카와 필리핀까지 넓은 땅을 다스린 나라예요. 커다란 범선 '갈레온'이 은과 비단을 싣고 태평양과 대서양을 오갔어요. 원래 그곳에 살던 사람들의 나라를 무너뜨리기도 했고, 아메리카의 초콜릿·토마토·감자가 이 무렵 유럽에 널리 퍼졌어요.",
+    "kid_text": "콜럼버스의 항해 뒤 아메리카와 필리핀까지 넓은 땅을 다스렸고, 커다란 범선 '갈레온'이 은과 비단을 싣고 바다를 오갔어요. 원래 그곳에 살던 사람들의 나라를 무너뜨렸고, 바다 건너 옮겨 간 낯선 병 때문에 많은 원주민이 세상을 떠났어요. 아메리카의 초콜릿·토마토·감자는 이 무렵 유럽에 널리 퍼졌어요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/스페인_제국",
     "influence_note": null,
-    "reviewed": false
+    "reviewed": true,
+    "more": [
+      {
+        "title": "콜럼버스의 교환",
+        "url": "https://ko.wikipedia.org/wiki/콜럼버스의_교환",
+        "kind": "encyclopedia",
+        "note": "작물·가축이 오간 것과 함께 천연두 같은 병이 옮겨져 아메리카 인구가 크게 줄었어요."
+      },
+      {
+        "title": "Spanish Empire",
+        "url": "https://en.wikipedia.org/wiki/Spanish_Empire",
+        "kind": "view",
+        "note": "끝을 1898년(쿠바·필리핀 상실)으로 보기도 하고, 아프리카 땅에서 물러난 1976년으로 보기도 해요."
+      }
+    ],
+    "review_note": "정복과 전염병을 교과서 수준으로 한 문장에 넣었어요('세상을 떠났어요'로 순화).",
+    "evidence": [
+      {
+        "title": "Spanish Empire",
+        "publisher": "English Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Spanish_Empire"
+      },
+      {
+        "title": "Columbian exchange",
+        "publisher": "English Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Columbian_exchange"
+      },
+      {
+        "title": "콜럼버스의 교환",
+        "publisher": "한국어 위키백과",
+        "url": "https://ko.wikipedia.org/wiki/콜럼버스의_교환"
+      },
+      {
+        "title": "스페인 제국",
+        "publisher": "한국어 위키백과",
+        "url": "https://ko.wikipedia.org/wiki/스페인_제국"
+      }
+    ]
   },
   {
     "qid": "Q34266",
@@ -591,7 +1759,25 @@
     "kid_text": "유럽 동쪽에서 태평양까지 이어진 아주 넓은 나라예요. 표트르 대제는 바닷가 늪지에 새 수도 상트페테르부르크를 세웠어요. 모스크바에서 블라디보스토크까지 9천 킬로미터가 넘는 '시베리아 횡단 철도'도 이때 놓았어요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/러시아_제국",
     "influence_note": null,
-    "reviewed": false
+    "reviewed": true,
+    "review_note": "상트페테르부르크는 1703년에 세워져 '제국'이 선포된 1721년보다 앞서지만, 둘 다 표트르 대제가 한 일이라 문장은 맞아요.",
+    "evidence": [
+      {
+        "title": "Russian Empire",
+        "publisher": "English Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Russian_Empire"
+      },
+      {
+        "title": "Trans-Siberian Railway",
+        "publisher": "English Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Trans-Siberian_Railway"
+      },
+      {
+        "title": "러시아 제국",
+        "publisher": "한국어 위키백과",
+        "url": "https://ko.wikipedia.org/wiki/러시아_제국"
+      }
+    ]
   },
   {
     "qid": "Q15180",
@@ -600,25 +1786,94 @@
     "kid_text": "러시아를 중심으로 여러 공화국이 모인 나라였어요. 1957년 세계 최초의 인공위성 '스푸트니크 1호'를 쏘아 올렸고, 1961년에는 유리 가가린이 사람으로는 처음 우주에 다녀왔어요. 1991년에 열다섯 나라로 나뉘었어요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/소련",
     "influence_note": null,
-    "reviewed": false
+    "reviewed": true,
+    "evidence": [
+      {
+        "title": "Soviet Union",
+        "publisher": "English Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Soviet_Union"
+      },
+      {
+        "title": "소련",
+        "publisher": "한국어 위키백과",
+        "url": "https://ko.wikipedia.org/wiki/소련"
+      },
+      {
+        "title": "Sputnik and the Origins of the Space Age",
+        "publisher": "NASA History",
+        "url": "https://www.nasa.gov/history/sputnik/sputorig.html"
+      }
+    ]
   },
   {
     "qid": "Q28567",
     "name_ko": "마야 문명",
-    "period": "기원전 2000년 무렵 ~ 16세기",
+    "period": "기원전 2000년 무렵 ~ 1697년",
     "kid_text": "멕시코 남쪽과 과테말라의 밀림에 여러 도시 나라를 세운 사람들이에요. 돌로 계단식 피라미드를 쌓고, 해와 별을 살펴 정확한 달력을 만들었어요. 카카오 열매로 거품 나는 음료를 만들어 마셨는데, 초콜릿 음료의 조상이에요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/마야_문명",
     "influence_note": null,
-    "reviewed": false
+    "reviewed": true,
+    "more": [
+      {
+        "title": "Maya civilization",
+        "url": "https://en.wikipedia.org/wiki/Maya_civilization",
+        "kind": "view",
+        "note": "마야 사람들과 마야어는 지금도 멕시코·과테말라 등에 이어지고 있어요. '사라진 문명'이 아니라 후손이 살아 있는 문화예요."
+      }
+    ],
+    "review_note": "끝 연도 '16세기'를 마지막 마야 도시가 무너진 1697년으로 바꿨어요. '16세기'로 두고 싶으면 그대로 둬도 큰 오류는 아니에요.",
+    "evidence": [
+      {
+        "title": "Maya civilization",
+        "publisher": "English Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Maya_civilization"
+      },
+      {
+        "title": "마야 문명",
+        "publisher": "한국어 위키백과",
+        "url": "https://ko.wikipedia.org/wiki/마야_문명"
+      }
+    ]
   },
   {
     "qid": "Q2608489",
     "name_ko": "아즈텍 제국",
     "period": "1428년 ~ 1521년",
-    "kid_text": "멕시코의 호수 위 섬에 수도 테노치티틀란을 세운 나라예요. 독수리가 선인장 위에 앉은 곳에 도시를 세웠다는 이야기가 전해지고, 그 모습이 지금 멕시코 국기에 그려져 있어요. 호수에 흙과 풀을 쌓아 만든 밭 '치남파'에서 옥수수와 콩을 길렀어요.",
+    "kid_text": "멕시코의 호수 위 섬에 수도 테노치티틀란을 세운 나라예요. 독수리가 선인장 위에 앉은 곳에 도시를 세웠다는 이야기가 전해지는데, 그 모습이 지금 멕시코 국기에 그려져 있어요. 호수 위 밭 '치남파'에서 옥수수와 콩을 길렀는데, 1521년 스페인 군대와 그들이 옮겨 온 병 때문에 무너졌어요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/아즈텍_제국",
     "influence_note": null,
-    "reviewed": false
+    "reviewed": true,
+    "more": [
+      {
+        "title": "Spanish conquest of the Aztec Empire",
+        "url": "https://en.wikipedia.org/wiki/Spanish_conquest_of_the_Aztec_Empire",
+        "kind": "view",
+        "note": "테노치티틀란을 무너뜨린 군대에는 스페인 사람보다 아즈텍과 싸우던 틀락스칼라 등 원주민 동맹군이 훨씬 많았어요."
+      }
+    ],
+    "review_note": "정복과 전염병을 마지막 문장에 짧게 넣었어요. 국기 그림에서 독수리가 뱀을 물고 있다는 점은 아이가 물으면 덧붙여 주세요.",
+    "evidence": [
+      {
+        "title": "Aztec Empire",
+        "publisher": "English Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Aztec_Empire"
+      },
+      {
+        "title": "Chinampa",
+        "publisher": "English Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Chinampa"
+      },
+      {
+        "title": "Coat of arms of Mexico",
+        "publisher": "English Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Coat_of_arms_of_Mexico"
+      },
+      {
+        "title": "Columbian exchange",
+        "publisher": "English Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Columbian_exchange"
+      }
+    ]
   },
   {
     "qid": "Q30",
@@ -627,6 +1882,83 @@
     "kid_text": "1776년 7월 4일 독립을 선언하며 세워진 나라예요. 뉴욕 항구에 서 있는 '자유의 여신상'은 프랑스가 선물한 거예요. 라이트 형제의 첫 비행도, 달에 간 아폴로 11호의 출발도 이 나라에서 있었어요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/미국",
     "influence_note": null,
-    "reviewed": false
+    "reviewed": true,
+    "more": [
+      {
+        "title": "아메리카 원주민",
+        "url": "https://ko.wikipedia.org/wiki/아메리카_원주민",
+        "kind": "view",
+        "note": "미국이 세워지기 훨씬 전부터 그 땅에는 여러 원주민 부족이 살고 있었어요."
+      }
+    ],
+    "evidence": [
+      {
+        "title": "미국",
+        "publisher": "한국민족문화대백과사전(한국학중앙연구원)",
+        "url": "https://encykorea.aks.ac.kr/Article/E0019890"
+      },
+      {
+        "title": "Statue of Liberty",
+        "publisher": "English Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Statue_of_Liberty"
+      },
+      {
+        "title": "미국",
+        "publisher": "한국어 위키백과",
+        "url": "https://ko.wikipedia.org/wiki/미국"
+      }
+    ]
+  },
+  {
+    "qid": "Q205466",
+    "name_ko": "돌궐(동·서돌궐)",
+    "period": "6세기 말 ~ 7세기 중반",
+    "kid_text": "초원의 큰 나라 돌궐이 동쪽과 서쪽 두 나라로 갈라진 뒤의 모습이에요. 동돌궐은 몽골 초원에서, 서돌궐은 중앙아시아에서 비단길을 오가는 장사를 이어 주었어요. 7세기에 두 나라 모두 당나라에 무너졌지만, 돌궐 사람들은 뒤에 다시 나라를 세웠어요.",
+    "wiki_ko": "https://ko.wikipedia.org/wiki/돌궐_제국",
+    "influence_note": null,
+    "reviewed": true,
+    "more": [
+      {
+        "title": "동돌궐",
+        "url": "https://ko.wikipedia.org/wiki/동돌궐",
+        "kind": "encyclopedia",
+        "note": "603년 동서 분열, 630년 당에 정복, 682년 돌궐 제2제국 성립"
+      },
+      {
+        "title": "서돌궐",
+        "url": "https://ko.wikipedia.org/wiki/서돌궐",
+        "kind": "encyclopedia",
+        "note": "603~657년 독립, 657년 당의 봉신국"
+      },
+      {
+        "title": "괵튀르크족",
+        "url": "https://ko.wikipedia.org/wiki/괵튀르크족",
+        "kind": "encyclopedia",
+        "note": "Q205466의 위키백과 문서(돌궐족)"
+      }
+    ],
+    "review_note": "리드가 descriptions.json에 새 항목(qid Q205466)으로 넣으면 데이터의 587~660년 조각을 눌러도 설명이 뜬다. 끝 연도는 서돌궐이 당에 복속한 657년(데이터는 660년)이다.",
+    "evidence": [
+      {
+        "title": "동돌궐",
+        "publisher": "한국어 위키백과(보조 근거)",
+        "url": "https://ko.wikipedia.org/wiki/동돌궐"
+      },
+      {
+        "title": "서돌궐",
+        "publisher": "한국어 위키백과(보조 근거)",
+        "url": "https://ko.wikipedia.org/wiki/서돌궐"
+      },
+      {
+        "title": "Eastern Turkic Khaganate",
+        "publisher": "영어 위키백과(보조 근거)",
+        "url": "https://en.wikipedia.org/wiki/Eastern_Turkic_Khaganate"
+      },
+      {
+        "title": "위키데이터 Q205466",
+        "publisher": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q205466"
+      }
+    ]
   }
 ]

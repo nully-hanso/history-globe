@@ -146,6 +146,7 @@ A = {
     "YESEONG_UP": (126.45, 38.20),   # 예성강 중류
     "MYEORAK": (125.85, 38.25),      # 멸악산맥
     "CHEOLLYEONG": (127.40, 38.85),  # 철령
+    "JABI": (125.95, 38.58),         # 자비령(황주 남쪽, 봉산·서흥 사이) — 1270~1290 고려·원 경계
     "HOEYANG": (127.62, 38.72),      # 회양
     "IMJIN_MOUTH": (126.68, 37.77),  # 임진강·한강 합류(오두산)
     "YEONCHEON": (127.07, 38.10),    # 연천
@@ -344,6 +345,8 @@ R["k-goguryeo-551"] = ring(["LIAO_R1"], L_BY_S, _g_north, seg(COAST, "TUMEN_MOUT
 R["k-goguryeo-562"] = ring(["LIAO_R1"], L_BY_S, _g_north, seg(COAST, "TUMEN_MOUTH", "IWON_C"),
                            list(reversed(L_SILLA562_NE)), list(reversed(L_SILLA551_N)),
                            seg(COAST, "HAN_MOUTH", "LIAO_MOUTH"), ["LIAO_R3", "LIAO_R2"])
+# 2차 결정: 568년 신라가 비열홀주(안변)를 폐하고 달홀주(고성)로 물러남 → 고구려 568~668은 551 모양(안변·철령)
+R["k-goguryeo-568"] = list(R["k-goguryeo-551"])
 # 백제
 _bj_south = seg(COAST, "ASAN_C", "SEOMJIN_MOUTH")
 _bj_east = ["HADONG", "JIRISAN", "HAMYANG_W", "DEOKYU", "CHUPUNG", "SONGNI", "JORYEONG", "CHUNGJU",
@@ -364,6 +367,10 @@ R["k-silla-475"] = ring(seg(COAST, "NAKDONG_MOUTH", "PYEONGHAE_C"),
 R["k-silla-551"] = ring(seg(COAST, "NAKDONG_MOUTH", "ANBYEON_C"), ["CHEOLLYEONG"], list(reversed(L_SILLA551_N)),
                         seg(COAST, "HAN_MOUTH", "ASAN_C"), L_BJ475_NE[1:], ["GEOCHANG_N"], L_NAKDONG)
 R["k-silla-562"] = ring(seg(COAST, "SEOMJIN_MOUTH", "IWON_C"), list(reversed(L_SILLA562_NE)),
+                        list(reversed(L_SILLA551_N)), seg(COAST, "HAN_MOUTH", "ASAN_C"), L_BJ475_NE[1:],
+                        ["HAMYANG_W", "JIRISAN", "HADONG"])
+# 신라 568~675: 함흥~이원을 빼고 북쪽은 안변·철령(551선)
+R["k-silla-568"] = ring(seg(COAST, "SEOMJIN_MOUTH", "ANBYEON_C"), ["CHEOLLYEONG"],
                         list(reversed(L_SILLA551_N)), seg(COAST, "HAN_MOUTH", "ASAN_C"), L_BJ475_NE[1:],
                         ["HAMYANG_W", "JIRISAN", "HADONG"])
 R["k-silla-676"] = ring(seg(COAST, "DAEDONG_MOUTH", "YONGHEUNG_MOUTH"), list(reversed(L_NAMBUK)))
@@ -390,6 +397,12 @@ R["k-goryeo-936"] = ring(L_GR936, seg(COAST, "YONGHEUNG_MOUTH", "CHEONGCHEON_MOU
 R["k-goryeo-993"] = ring(L_CHEOLLI, seg(COAST, "JEONGPYEONG_C", "YALU_MOUTH"))
 R["k-goryeo-1258"] = ring(seg(L_CHEOLLI, "YALU_MOUTH", "NYEONGWON"), ["YANGDEOK", "CHEOLLYEONG"],
                           seg(COAST, "HEUPGOK_C", "YALU_MOUTH"))
+# 2차 결정: 동녕부(1270~1289) — 자비령 이북 서북면을 뺀 고려. 서쪽은 대동강 하구 남안에서 자비령, 동쪽은 곡산~철령
+R["k-goryeo-1270"] = ring(["DAEDONG_MOUTH", "JABI", "GOKSAN", "CHEOLLYEONG"],
+                          seg(COAST, "HEUPGOK_C", "DAEDONG_MOUTH"))
+R["k-goryeo-1273"] = list(R["k-goryeo-1270"])   # + 탐라총관부(1273~1293): 제주 뺌
+R["k-goryeo-1290"] = list(R["k-goryeo-1258"])   # 동녕부 반환, 제주는 아직 원
+R["k-goryeo-1294"] = list(R["k-goryeo-1258"])   # 탐라 반환(1294)
 R["k-goryeo-1356"] = ring(seg(YALU, "YALU_MOUTH", "BYEOKDONG"), ["CHOSAN", "GANGGYE", "JANGJIN", "GAPSAN",
                           "GILJU"], seg(COAST, "EORANG_C", "YALU_MOUTH"))
 # 조선·대한제국
@@ -413,7 +426,8 @@ FEATURES = [
     ("k-goguryeo-396", "Q28370", "고구려", 396, 474, "medium", ["gwanggaeto", "gangyeok_goguryeo", "nh5_silla"], []),
     ("k-goguryeo-475", "Q28370", "고구려", 475, 550, "medium", ["gangyeok_goguryeo", "nh5_baekje", "nh5_silla", "gwanggaeto"], []),
     ("k-goguryeo-551", "Q28370", "고구려", 551, 561, "medium", ["nh5_late", "jinheung", "gwanggaeto"], []),
-    ("k-goguryeo-562", "Q28370", "고구려", 562, 668, "medium", ["nh5_late", "jinheung", "sunsu", "gwanggaeto"], []),
+    ("k-goguryeo-562", "Q28370", "고구려", 562, 567, "medium", ["nh5_late", "jinheung", "sunsu", "gwanggaeto"], []),
+    ("k-goguryeo-568", "Q28370", "고구려", 568, 668, "medium", ["nh5_late", "biyeolhol", "biriseong", "jang2018", "gwanggaeto"], []),
     ("k-baekje-346", "Q28428", "백제", 346, 395, "medium", ["geunchogo", "baekje", "gangyeok_baekje"], []),
     ("k-baekje-396", "Q28428", "백제", 396, 474, "medium", ["geunchogo", "baekje", "gwanggaeto"], []),
     ("k-baekje-475", "Q28428", "백제", 475, 660, "medium", ["baekje", "gangyeok_goguryeo", "gaya"], []),
@@ -421,7 +435,8 @@ FEATURES = [
     ("k-silla-356", "Q28456", "신라", 356, 474, "low", ["gangyeok_silla", "gaya"], []),
     ("k-silla-475", "Q28456", "신라", 475, 550, "medium", ["gangyeok_silla", "gangyeok_goguryeo", "nh5_silla", "gaya"], []),
     ("k-silla-551", "Q28456", "신라", 551, 561, "medium", ["jinheung", "nh5_late", "gangyeok_silla"], []),
-    ("k-silla-562", "Q28456", "신라", 562, 675, "medium", ["jinheung", "sunsu", "gangyeok_silla", "gaya"], []),
+    ("k-silla-562", "Q28456", "신라", 562, 567, "medium", ["jinheung", "sunsu", "gangyeok_silla", "gaya"], []),
+    ("k-silla-568", "Q28456", "신라", 568, 675, "medium", ["biyeolhol", "biriseong", "jang2018", "jinheung", "gaya"], []),
     ("k-silla-676", "Q715257", "통일신라", 676, 899, "high", ["gangyeok_unified", "balhae", "nh10"], []),
     ("k-silla-900", "Q715257", "통일신라", 900, 935, "low", ["hubaekje", "taebong"], []),
     ("k-balhae-698", "Q28322", "발해", 698, 718, "low", ["balhae"], []),
@@ -432,11 +447,15 @@ FEATURES = [
     ("k-goryeo-918", "Q28208", "고려", 918, 935, "low", ["taebong", "hubaekje"], []),
     ("k-goryeo-936", "Q28208", "고려", 936, 992, "medium", ["bukjin", "textbook3_goryeo"], []),
     ("k-goryeo-993", "Q28208", "고려", 993, 1257, "high", ["cheolli", "bukjin", "gangyeok_goryeo"], ["JEJU", "ULLEUNG"]),
-    ("k-goryeo-1258", "Q28208", "고려", 1258, 1355, "medium", ["ssangseong", "cheolli"], ["JEJU", "ULLEUNG"]),
+    ("k-goryeo-1258", "Q28208", "고려", 1258, 1269, "medium", ["ssangseong", "cheolli"], ["JEJU", "ULLEUNG"]),
+    ("k-goryeo-1270", "Q28208", "고려", 1270, 1272, "medium", ["dongnyeong", "jabiryeong", "ssangseong"], ["JEJU", "ULLEUNG"]),
+    ("k-goryeo-1273", "Q28208", "고려", 1273, 1289, "medium", ["dongnyeong", "jabiryeong", "tamna_chonggwan", "ssangseong"], ["ULLEUNG"]),
+    ("k-goryeo-1290", "Q28208", "고려", 1290, 1293, "medium", ["dongnyeong", "tamna_manho", "ssangseong", "cheolli"], ["ULLEUNG"]),
+    ("k-goryeo-1294", "Q28208", "고려", 1294, 1355, "medium", ["tamna_manho", "ssangseong", "cheolli"], ["JEJU", "ULLEUNG"]),
     ("k-goryeo-1356", "Q28208", "고려", 1356, 1391, "medium", ["gangyeok_goryeo", "ssangseong", "bukjin", "nh22"], ["JEJU", "ULLEUNG"]),
     ("k-joseon-1392", "Q28179", "조선", 1392, 1442, "medium", ["nh22", "gangyeok_goryeo"], ["JEJU", "ULLEUNG", "DOKDO"]),
     ("k-joseon-1443", "Q28179", "조선", 1443, 1896, "high", ["sagun", "yukjin", "nh22", "gangyeok_joseon"], ["JEJU", "ULLEUNG", "DOKDO"]),
-    ("k-korean-empire", "Q28233", "대한제국", 1897, 1910, "high", ["gangyeok_joseon", "nh22"], ["JEJU", "ULLEUNG", "DOKDO"]),
+    ("k-korean-empire", "Q28233", "대한제국", 1897, 1909, "high", ["gangyeok_joseon", "nh22"], ["JEJU", "ULLEUNG", "DOKDO"]),
 ]
 
 
@@ -536,7 +555,7 @@ def validate(fc):
                 print(f"시기 불연속/겹침: {n} {a['id']}({a['to']}) → {b['id']}({b['from']})"); ok = False
     # 같은 해, 서로 다른 나라 겹침 (0.05° 격자 표본)
     years = sorted({y for f in feats for y in (f["properties"]["from"], f["properties"]["to"])} |
-                   {-200, 400, 500, 600, 700, 800, 1000, 1100, 1400, 1500, 1900})
+                   {-200, 400, 500, 565, 600, 700, 800, 1000, 1100, 1108, 1260, 1280, 1291, 1295, 1360, 1400, 1500, 1900})
     for y in years:
         act = [f for f in feats if f["properties"]["from"] <= y <= f["properties"]["to"]]
         for i in range(len(act)):
@@ -562,7 +581,7 @@ def validate(fc):
 
 def summary(fc):
     print("\n연도별 활성 feature")
-    for y in [-200, 400, 500, 600, 700, 800, 1000, 1100, 1400, 1500, 1900]:
+    for y in [-200, 400, 500, 565, 600, 700, 800, 1000, 1100, 1108, 1260, 1280, 1291, 1295, 1360, 1391, 1392, 1400, 1500, 1900, 1910]:
         act = [f["properties"] for f in fc["features"] if f["properties"]["from"] <= y <= f["properties"]["to"]]
         names = [p["name_ko"] for p in act]
         dup = {n for n in names if names.count(n) > 1}

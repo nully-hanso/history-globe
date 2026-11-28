@@ -205,7 +205,12 @@ export function createPanel(root) {
     root.classList.remove('fade');
     void root.offsetWidth; // 부드럽게 다시 나타나기
     root.classList.add('fade');
+    // 앱이 뒤로 가 있으면 애니메이션이 멈춰 흐린 채 남을 수 있다 → 끝나면(또는 0.5초 뒤) 반드시 뗀다
+    clearTimeout(fadeTimer);
+    fadeTimer = setTimeout(() => root.classList.remove('fade'), 500);
   }
+  let fadeTimer = 0;
+  root.addEventListener('animationend', () => root.classList.remove('fade'));
 
   const press = bindLongPress(el.link, () => url);
   function resetPress() { press.reset(); }
