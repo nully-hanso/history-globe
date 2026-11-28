@@ -112,7 +112,9 @@ export function createGlobe(container, handlers) {
     .polygonSideColor(() => null) // 옆면 없음: 낮은 고도라 필요 없고 가볍다
     .polygonStrokeColor(strokeColor)
     .polygonAltitude(altitude)
-    .polygonCapCurvatureResolution(10) // 기본 5°보다 거칠게: 삼각형 수를 줄인다(낮은 고도라 티가 덜 남)
+    // 면 삼각형 간격(도). 10°로 거칠게 하면 큰 나라(원나라 등)에서 평평한 삼각형이 지구 표면 아래로
+    // 파고들어 지형이 둥근 무늬로 비친다(늘어짐 ≈ R·θ²/8). 5°면 늘어짐이 고도보다 충분히 작다.
+    .polygonCapCurvatureResolution(GLOBE.capCurvatureDeg)
     .polygonLabel(() => '') // 기본 툴팁(HTML 문자열)을 쓰지 않는다
     // 탭 판정은 아래 직접 처리한다(globe.gl의 클릭은 빠른 탭을 끌기로 오인하거나 hover가 늦어 빈 바다로 올 때가 있음)
     // RELATION 점선

@@ -42,8 +42,9 @@ export const START_CONTINENT = 'east-asia';
 
 // 지구본 표현
 export const GLOBE = {
-  polityAltitude: 0.004,
-  koreaAltitude: 0.005,
+  polityAltitude: 0.005,
+  koreaAltitude: 0.006,
+  capCurvatureDeg: 5,
   selectedAltitude: 0.008,
   relationAltitude: 0.007, // 점선은 나라 색 위로
   capAlpha: 0.5,
