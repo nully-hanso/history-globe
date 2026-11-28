@@ -121,3 +121,32 @@ python3 -I tools/build_search.py   # 조각·한국사·names·설명·사건이
   - `en`: ko와 같거나 없으면 뺍니다.
 - 사건: 모두 넣습니다 `{"id", "ko", "year", "lat", "lng"}`. 화면이 events.json과 id로 맞춰 보고, 배포 화면에서는 `reviewed: true`만, `?dev=1`이면 모두 보여 줍니다.
 - 파일이 없거나 못 읽으면 찾기 창에 "찾기 목록을 불러오지 못했어요"가 나오고 나머지는 그대로 돌아갑니다.
+
+## 부모 검토 서버 (`review_server.py` → `review.html`)
+
+부모가 아이용 글을 읽어 보고 `reviewed`를 켜거나 글을 고치는 화면(`review.html`)을 **맥에서 저장까지** 하려고 쓰는 작은 서버입니다.
+
+```bash
+python3 -I tools/review_server.py              # http://127.0.0.1:8771/review.html
+python3 -I tools/review_server.py --port 8772  # 포트를 바꿀 때
+python3 -I tools/review_server.py --selftest   # 임시 폴더에서 검사만(진짜 content/는 건드리지 않음)
+```
+
+- 표준 라이브러리만 씁니다. `127.0.0.1`에만 묶여서 같은 와이파이의 iPad에서는 열리지 않습니다.
+  iPad(또는 GitHub Pages)에서 `review.html`을 열면 **보기 전용**이 되고, 확인·고친 내용은 "내려받기"로 JSON 파일을 받아 보냅니다.
+- 프로젝트 폴더를 정적으로 보여 줍니다(모든 응답 `Cache-Control: no-store`). 폴더 밖·숨김 경로(`.git`, `.claude`, `content/.backup` 등)는 404.
+- API
+  - `GET /api/ping` → `{"ok": true, "app": "history-globe-review"}` (화면이 이것으로 저장 가능 여부를 정함)
+  - `POST /api/save?file=descriptions|events[&base=<sha256>]` — 본문은 그 파일 **전체** JSON 목록.
+    검사(목록·객체·`qid`/`id` 있음·중복 없음·`reviewed`는 true/false·글 칸은 빈칸 아님·기존 항목이 빠지지 않음)
+    → 예전 파일을 `content/.backup/<file>-<시각>.json`으로 복사 → 같은 폴더 임시 파일에 쓰고 `os.replace`.
+    `base`(화면이 읽었을 때의 sha256)가 지금 파일과 다르면 409(그새 다른 사람이 바꿈).
+  - 쓸 수 있는 파일은 `content/descriptions.json`, `content/events.json` 두 개뿐입니다(`eras.json`은 보기만).
+- 다른 웹사이트가 브라우저를 통해 저장하지 못하게 `Host`(127.0.0.1/localhost:포트)와 `Origin`을 검사합니다.
+- 저장하면 JSON을 `indent=2`, UTF-8 그대로(`ensure_ascii=False`), 끝 줄바꿈으로 다시 씁니다.
+- `content/.backup/`은 `.gitignore`에 들어 있습니다. 가끔 지워도 됩니다.
+- `.claude/launch.json`에 넣을 때(리드가 추가):
+  ```json
+  { "name": "history-globe-review", "runtimeExecutable": "python3",
+    "runtimeArgs": ["-I", "tools/review_server.py"], "port": 8771 }
+  ```

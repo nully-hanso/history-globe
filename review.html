@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>부모 검토 · 세계사 지구본</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#081226">
+  <meta name="color-scheme" content="dark">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" type="image/png" sizes="192x192" href="app/icons/icon-192.png">
+
+  <!-- import map을 모르는 Safari(iOS 16.4 미만)용 보충 스크립트. index.html과 같은 판. -->
+  <script async src="https://cdn.jsdelivr.net/npm/es-module-shims@1.10.1/dist/es-module-shims.js"></script>
+  <script>
+    // 검토 화면은 부모만 가끔 여는 작은 화면이라, BUILD 대신 열 때마다 새 주소로 모듈을 읽는다
+    // (index.html의 BUILD와 맞출 필요가 없다). 새 모듈 파일을 쓰면 아래 목록에 더한다.
+    window.HG_BUILD = 'review';
+    (function () {
+      var v = '?t=' + Date.now();
+      var mods = ['review', 'config', 'years', 'panel'];
+      var map = { imports: { 'hg/review': './app/review.js' + v } };
+      mods.forEach(function (m) { map.imports['./app/' + m + '.js'] = './app/' + m + '.js' + v; });
+      var s = document.createElement('script');
+      s.type = 'importmap';
+      s.textContent = JSON.stringify(map);
+      document.head.appendChild(s);
+      var css = document.createElement('link');
+      css.rel = 'stylesheet';
+      css.href = 'app/review.css' + v;
+      document.head.appendChild(css);
+    })();
+  </script>
+</head>
+<body>
+  <header class="rv-top">
+    <div class="rv-brand">
+      <span class="rv-dot" aria-hidden="true"></span>
+      <h1>부모 검토</h1>
+      <span class="rv-counts" id="counts"></span>
+    </div>
+    <div class="rv-actions">
+      <span class="rv-dirty" id="dirty" hidden></span>
+      <button type="button" class="rv-btn primary" id="saveBtn" hidden disabled>저장</button>
+      <button type="button" class="rv-btn" id="dlDesc" hidden>나라 설명 내려받기</button>
+      <button type="button" class="rv-btn" id="dlEvents" hidden>사건 내려받기</button>
+      <a class="rv-btn ghost" href="index.html">앱으로</a>
+    </div>
+  </header>
+
+  <div class="rv-banner" id="banner" hidden></div>
+  <div class="rv-msg" id="msg" role="status" aria-live="polite" hidden></div>
+
+  <section class="rv-filters" aria-label="거르기">
+    <div class="rv-seg" role="group" aria-label="검토 상태" id="fStatus">
+      <button type="button" data-v="all">전체</button>
+      <button type="button" data-v="todo">검토 전</button>
+      <button type="button" data-v="done">검토 완료</button>
+      <button type="button" data-v="dirty">바뀐 것</button>
+    </div>
+    <div class="rv-seg" role="group" aria-label="종류" id="fKind">
+      <button type="button" data-v="all">모두</button>
+      <button type="button" data-v="desc">나라</button>
+      <button type="button" data-v="event">사건</button>
+    </div>
+    <input type="search" class="rv-search" id="fText" placeholder="이름·글·QID 찾기" aria-label="이름·글·QID 찾기"
+      autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+    <span class="rv-shown" id="shown"></span>
+  </section>
+
+  <main class="rv-list" id="list" aria-live="polite">
+    <p class="rv-loading">불러오는 중…</p>
+  </main>
+
+  <details class="rv-eras" id="eras" hidden>
+    <summary>시대 띠 (보기만)</summary>
+    <ul class="rv-era-list" id="eraList"></ul>
+    <p class="rv-foot">시대 띠는 이 화면에서 고칠 수 없어요. content/eras.json을 직접 고쳐 주세요.</p>
+  </details>
+
+  <script type="module">
+    import 'hg/review';
+  </script>
+  <noscript>이 화면은 자바스크립트가 필요해요.</noscript>
+</body>
+</html>

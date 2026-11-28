@@ -70,6 +70,40 @@ function validEvent(e) {
     Number.isFinite(e.lat) && Number.isFinite(e.lng) && Math.abs(e.lat) <= 90 && Math.abs(e.lng) <= 180;
 }
 
+/**
+ * content/name_overrides.json 정리: { "Q123": "이름", "name:English Name": "이름" } → Map.
+ * 키는 QID 또는 "name:영어 이름", 값은 빈칸이 아닌 글(80자까지)만 남긴다. 파일이 없거나 틀리면 빈 Map.
+ */
+export function readOverrides(raw) {
+  const out = new Map();
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return out;
+  for (const [k, v] of Object.entries(raw)) {
+    if (typeof v !== 'string') continue;
+    const name = v.trim();
+    if (!name || name.length > 80) continue;
+    if (QID_RE.test(k)) out.set(k, name);
+    else if (k.startsWith('name:') && k.length > 5) out.set(`name:${k.slice(5).trim()}`, name);
+  }
+  return out;
+}
+
+/**
+ * 화면 이름 고르기(순수 함수, 시험용으로 따로 둔다).
+ * 보이는 설명 name_ko → 고침표(QID) → 고침표("name:영어") → 한국사 name_ko → names.json → 영어 이름 → fallback
+ * @param o { curated, qid, en, koreaName, names, overrides(Map), fallback }
+ */
+export function resolveName(o) {
+  const ok = (v) => typeof v === 'string' && v.trim() !== '';
+  if (ok(o.curated)) return o.curated;
+  const ov = o.overrides;
+  if (ov && o.qid && ov.has(o.qid)) return ov.get(o.qid);
+  if (ov && ok(o.en) && ov.has(`name:${o.en.trim()}`)) return ov.get(`name:${o.en.trim()}`);
+  if (ok(o.koreaName)) return o.koreaName;
+  if (o.qid && o.names && ok(o.names[o.qid])) return o.names[o.qid];
+  if (ok(o.en)) return o.en;
+  return o.fallback == null ? '' : o.fallback;
+}
+
 function validEra(e) {
   return e && typeof e.name === 'string' && isValidYear(e.from) && isValidYear(e.to) && e.from <= e.to;
 }
@@ -102,15 +136,16 @@ export async function loadData() {
     manifest = m;
   }
   const koreaPath = safeRelPath(manifest.korea) ? manifest.korea : 'korea/korea.geojson';
-  const [names, spans, korea, desc, events, eras] = await Promise.all([
+  const [names, spans, korea, desc, events, eras, overrides] = await Promise.all([
     fetchJSON(`${base}names.json`),
     fetchJSON(`${base}spans.json`), // 없어도 된다(tools/build_spans.py가 만든다)
     fetchJSON(`${base}${koreaPath}`),
     loadContentFile('descriptions.json', source),
     loadContentFile('events.json', source),
     loadContentFile('eras.json', source),
+    FORCE_FIXTURES ? null : fetchJSON(`${PATHS.real.content}name_overrides.json`), // 없어도 된다
   ]);
-  return new DataStore({ source, base, manifest, names, spans, korea, desc, events, eras });
+  return new DataStore({ source, base, manifest, names, spans, korea, desc, events, eras, overrides });
 }
 
 /** spans.json → Map(qid → [from, to]). 잘못된 줄은 버린다 */
@@ -124,12 +159,13 @@ function readSpans(spans) {
 }
 
 class DataStore {
-  constructor({ source, base, manifest, names, spans, korea, desc, events, eras }) {
+  constructor({ source, base, manifest, names, spans, korea, desc, events, eras, overrides }) {
     this.source = source;
     this.base = base;
     this.dataset = typeof manifest.dataset === 'string' ? manifest.dataset : '';
     this.chunks = manifest.chunks.slice().sort((a, b) => a.from - b.from);
     this.names = names && typeof names === 'object' && !Array.isArray(names) ? names : {};
+    this.overrides = readOverrides(overrides); // 이름 고침표(content/name_overrides.json)
     this.items = new Map(); // id → 항목 (조각 사이 중복 제거)
     this.cache = new Map(); // 조각 번호 → { status, promise, ids }
     this.lru = [];
@@ -270,13 +306,32 @@ class DataStore {
     return d.reviewed === true || DEV ? d : null;
   }
 
-  /** 이름 순서: 설명 name_ko → 한국사 name_ko → names.json → 영어 이름 */
+  /** 이름 순서: 보이는 설명 name_ko → 고침표(QID) → 고침표(영어 이름) → 한국사 name_ko → names.json → 영어 이름 */
   displayName(item) {
     const d = this.descFor(item.qid);
-    if (d && typeof d.name_ko === 'string' && d.name_ko) return d.name_ko;
-    if (item.nameKo) return item.nameKo;
-    if (item.qid && typeof this.names[item.qid] === 'string') return this.names[item.qid];
-    return item.name || '이름 모를 나라';
+    return resolveName({
+      curated: d ? d.name_ko : null,
+      qid: item.qid,
+      en: item.name,
+      koreaName: item.nameKo,
+      names: this.names,
+      overrides: this.overrides,
+      fallback: '이름 모를 나라',
+    });
+  }
+
+  /** 고침표 이름만: QID → "name:영어" 순. 없으면 null (찾기 결과처럼 따로 이름이 있는 곳에서 쓴다) */
+  overrideName(qid, en) {
+    if (qid && this.overrides.has(qid)) return this.overrides.get(qid);
+    if (typeof en === 'string' && en.trim() && this.overrides.has(`name:${en.trim()}`)) return this.overrides.get(`name:${en.trim()}`);
+    return null;
+  }
+
+  /** QID(와 영어 이름)만 아는 나라의 이름: 고침표 → names.json. 없으면 null */
+  nameForQid(qid, en) {
+    const ov = this.overrideName(qid, en);
+    if (ov) return ov;
+    return qid && typeof this.names[qid] === 'string' && this.names[qid].trim() ? this.names[qid] : null;
   }
 
   /**
@@ -294,10 +349,12 @@ class DataStore {
   nameFromEnglish(en, visible) {
     const hit = visible.polities.find((p) => p.name === en);
     if (hit) return this.displayName(hit);
-    const rel = visible.relations.find((r) => r.name === `(${en})` && r.qid && typeof this.names[r.qid] === 'string');
-    if (rel) return this.names[rel.qid];
+    const byName = this.overrideName(null, en); // 고침표에 영어 이름이 있으면 그것
+    if (byName) return byName;
+    const rel = visible.relations.find((r) => r.name === `(${en})` && r.qid && this.nameForQid(r.qid));
+    if (rel) return this.nameForQid(rel.qid);
     for (const it of this.items.values()) {
-      if (it.name === en && it.qid && typeof this.names[it.qid] === 'string') return this.names[it.qid];
+      if (it.name === en && it.qid && this.nameForQid(it.qid)) return this.nameForQid(it.qid);
     }
     return en;
   }
@@ -328,8 +385,8 @@ class DataStore {
         if (selfArea >= itemArea(r)) continue; // 묶음보다 크면 그 안의 나라가 아니다
       }
       // 묶음 RELATION은 자기 QID의 한국어 이름을 먼저 쓴다
-      const ko = (en) => (rel.kind === 'member' && en === rel.group && r.qid && typeof this.names[r.qid] === 'string')
-        ? this.names[r.qid]
+      const ko = (en) => (rel.kind === 'member' && en === rel.group && r.qid && this.nameForQid(r.qid, en))
+        ? this.nameForQid(r.qid, en)
         : this.nameFromEnglish(en, visible);
       const line = relationLine(rel, item.name, ko, selfKo);
       if (line) return line;

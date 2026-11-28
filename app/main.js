@@ -3,7 +3,7 @@
 import { d3Geometry, itemBBox, itemArea, bboxContainsPoint, bboxIntersects } from './geo.js';
 import { makeGate } from './gate.js';
 import { BUILD, DEV, PATHS, START, CONTINENTS, START_CONTINENT, GLOBE, versioned, eventWindow } from './config.js';
-import { formatYear, formatRange } from './years.js';
+import { formatYear, formatRange, isValidYear } from './years.js';
 import { loadData } from './data.js';
 import { createGlobe } from './globe.js';
 import { createTimeline } from './timeline.js';
@@ -250,21 +250,33 @@ function showPolity(item, coords, animate = true) {
     influence: data.influenceFor(item, coords, visible),
     text: curated ? d.kid_text : '',
     note: curated ? '' : '아직 준비된 이야기가 없어요. 지도에 보이는 땅은 이 기간의 모습이에요.',
+    more: d ? d.more : null, // 보이는 설명일 때만(검토 전이면 d가 null)
     link: (d && d.wiki_ko) || wikiSearch(name),
     sources: sourcesLine(item),
     dev: DEV ? `${item.id} · ${item.qid || 'QID 없음'} · ${item.name}` : '',
   }, animate);
 }
 
+/** 사건 근거 한 줄: 글자 그대로 또는 { title, url }의 제목. 앞의 두 개까지 */
+function eventSourcesLine(ev) {
+  if (!Array.isArray(ev.sources)) return '';
+  return ev.sources.map((s) => {
+    if (typeof s === 'string') return s.trim();
+    if (s && typeof s === 'object' && typeof s.title === 'string') return s.title.trim();
+    return '';
+  }).filter(Boolean).slice(0, 2).join(' / ');
+}
+
 function showEvent(ev) {
   const shown = ev.reviewed === true || DEV;
-  const src = Array.isArray(ev.sources) ? ev.sources.filter((s) => typeof s === 'string').slice(0, 2).join(' / ') : '';
+  const src = eventSourcesLine(ev);
   panel.show({
     kicker: '사건',
     badge: ev.reviewed !== true ? '검토 전' : '',
     title: ev.name_ko,
     period: formatYear(ev.year),
     text: shown && typeof ev.kid_text === 'string' ? ev.kid_text : '',
+    more: shown ? ev.more : null,
     link: ev.wiki_ko || wikiSearch(ev.name_ko),
     sources: src ? `근거: ${src}` : null,
     dev: DEV ? ev.id : '',
@@ -351,10 +363,12 @@ function setupLabelToggle() {
 // ---- 찾기 ----
 let jumpSeq = 0;
 
-/** 찾기 결과의 화면 이름: 검토된(또는 ?dev=1) 설명 이름 → 색인 이름 */
+/** 찾기 결과의 화면 이름: 검토된(또는 ?dev=1) 설명 이름 → 고침표(QID → 영어 이름) → 색인 이름 */
 function searchName(entry) {
   const d = data && entry.qid ? data.descFor(entry.qid) : null;
-  return d && typeof d.name_ko === 'string' && d.name_ko ? d.name_ko : entry.ko;
+  if (d && typeof d.name_ko === 'string' && d.name_ko) return d.name_ko;
+  const ov = data ? data.overrideName(entry.qid, entry.en) : null;
+  return ov || entry.ko;
 }
 
 /** 점이 들어 있는 대륙 카드(있으면)를 강조한다 */
@@ -434,6 +448,52 @@ async function goToResult(r) {
   flyToPoint(ev.lat, ev.lng, 1.5);
   // 핀이 보이는 범위(eventsNear) 안이면 고른다. 범위 밖이면 그 자리로만 옮긴다
   if (data.eventsNear(timeline.year, eventWindow(timeline.span)).some((e) => e.id === ev.id)) selectEvent(ev.id);
+}
+
+// ---- 주소로 바로 가기 (부모 검토 화면의 '앱에서 보기') ----
+// ?year=Y&lat=..&lng=..&qid=Q.. 또는 ?event=id. 값은 모두 검사하고, 틀린 값은 무시한다.
+const DEEP_QID_RE = /^Q\d+$/;
+
+function numParam(p, key) {
+  const raw = p.get(key);
+  if (raw == null || raw.trim() === '') return null;
+  const n = Number(raw);
+  return Number.isFinite(n) ? n : null;
+}
+
+async function applyDeepLink() {
+  const p = new URLSearchParams(location.search);
+  const evId = p.get('event');
+  if (evId) {
+    const ev = data.eventById(evId);
+    if (ev) await goToResult({ kind: 'event', id: ev.id });
+    return;
+  }
+  const yRaw = numParam(p, 'year');
+  const year = yRaw != null && Number.isInteger(yRaw) && isValidYear(yRaw) ? yRaw : null;
+  const lat = numParam(p, 'lat');
+  const lng = numParam(p, 'lng');
+  const hasPt = lat != null && lng != null && Math.abs(lat) <= 90 && Math.abs(lng) <= 180;
+  const qidRaw = p.get('qid');
+  const qid = qidRaw && DEEP_QID_RE.test(qidRaw) ? qidRaw : null;
+  if (year == null && !hasPt && !qid) return;
+  const y = year != null ? year : timeline.year;
+  const ko = (qid && (data.descFor(qid)?.name_ko || data.nameForQid(qid))) || '이 자리';
+  if (hasPt) {
+    // 찾기 결과와 같은 길: 그해로 옮기고 → 그 자리(같은 QID 우선)의 나라를 고른다
+    await goToResult({ kind: 'polity', qid, en: undefined, ko, from: y, to: y, best: y, lat, lng });
+    return;
+  }
+  // 자리 없이 연도(와 QID)만: 그해로 옮기고, 같은 QID 나라가 보이면 가장 넓은 것을 고른다
+  const seq = ++jumpSeq;
+  if (y !== timeline.year) timeline.jumpTo(y);
+  await settleYear();
+  if (seq !== jumpSeq || !qid) return;
+  const same = visible.polities.filter((it) => it.qid === qid).sort((a, b) => itemArea(b) - itemArea(a));
+  if (!same.length) return;
+  const [alng, alat] = labelAnchor(same[0]);
+  flyToPoint(alat, alng, 1.6);
+  selectPolity(same[0], { lat: alat, lng: alng });
 }
 
 // ---- 대륙 카드 ----
@@ -604,6 +664,7 @@ async function boot() {
   timeline.setEras(data.eras);
   search.invalidate(); // 사건까지 넣어 다시 만든다
   commit();
+  applyDeepLink().catch(() => { /* 주소 값이 틀려도 앱은 그대로 */ });
 }
 
 boot();

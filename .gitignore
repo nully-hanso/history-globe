@@ -5,3 +5,8 @@ tools/node_modules/
 # 기획 메모(가족 정보가 들어 있어 공개 저장소에 올리지 않음)
 spec-history-globe.md
 .spec-history-globe.interview.json
+WORKPLAN.md
+DECISIONS-overnight.md
+
+# 검토 서버(tools/review_server.py)가 남기는 예전 내용 백업
+content/.backup/

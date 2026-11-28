@@ -59,7 +59,9 @@ export function createSearch(els, opts) {
       for (const p of raw.polities) {
         if (!validPolity(p)) continue;
         const names = [{ text: p.ko, lang: 'ko' }];
-        if (typeof p.alt === 'string' && p.alt) names.push({ text: p.alt, lang: 'ko' });
+        // alt: 다른 한국어 이름(문자열 하나 또는 여러 개)
+        const alts = Array.isArray(p.alt) ? p.alt : [p.alt];
+        for (const a of alts) if (typeof a === 'string' && a) names.push({ text: a, lang: 'ko' });
         if (typeof p.en === 'string' && p.en) names.push({ text: p.en, lang: 'en' });
         entries.push({
           kind: 'polity', qid: p.qid, ko: p.ko, en: typeof p.en === 'string' ? p.en : '',

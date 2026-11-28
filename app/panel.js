@@ -2,7 +2,11 @@
 // 부모용 링크: 길게 눌러(600ms) 막대가 다 차면 '손을 떼면 열려요' → 손을 뗄 때 연다.
 // (손을 떼는 순간이 사용자 동작이라 iPad Safari에서 새 창이 막히지 않는다.)
 
-import { LONG_PRESS_MS, ALLOWED_LINK_PREFIX } from './config.js';
+import { LONG_PRESS_MS, ALLOWED_LINK_PREFIX, MORE_LINK_HOSTS } from './config.js';
+
+const MORE_HOSTS = new Set(MORE_LINK_HOSTS);
+const MORE_KINDS = { official: '공식', paper: '논문', encyclopedia: '사전', view: '다른 관점' };
+const MORE_MAX = 8;
 
 export function safeLink(url) {
   if (typeof url !== 'string' || !url.startsWith(ALLOWED_LINK_PREFIX)) return null;
@@ -12,6 +16,42 @@ export function safeLink(url) {
   } catch (e) {
     return null;
   }
+}
+
+/**
+ * '더 볼거리'·근거 링크 주소 검사: https, 허용 목록(config.js MORE_LINK_HOSTS)의 사이트 이름과 정확히 같을 때만.
+ * 아이디·비밀번호·다른 포트가 붙은 주소는 막는다. 통과하면 정리된 주소, 아니면 null.
+ */
+export function allowedLink(url) {
+  if (typeof url !== 'string' || !url.startsWith('https://')) return null;
+  try {
+    const u = new URL(url);
+    if (u.protocol !== 'https:' || u.username || u.password || u.port) return null;
+    return MORE_HOSTS.has(u.hostname) ? u.href : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+/**
+ * more 칸 정리: [{ title, url, kind, note }] 중 제목이 있는 것만, 최대 8개.
+ * 돌려주는 항목의 href는 허용된 주소일 때만 있다(없으면 링크 없이 제목·설명만).
+ */
+export function normalizeMore(list) {
+  if (!Array.isArray(list)) return [];
+  const out = [];
+  for (const m of list) {
+    if (!m || typeof m !== 'object' || typeof m.title !== 'string' || !m.title.trim()) continue;
+    out.push({
+      title: m.title.trim(),
+      note: typeof m.note === 'string' ? m.note.trim() : '',
+      kind: Object.prototype.hasOwnProperty.call(MORE_KINDS, m.kind) ? m.kind : null,
+      kindLabel: Object.prototype.hasOwnProperty.call(MORE_KINDS, m.kind) ? MORE_KINDS[m.kind] : '',
+      href: allowedLink(m.url),
+    });
+    if (out.length >= MORE_MAX) break;
+  }
+  return out;
 }
 
 /**
@@ -75,6 +115,8 @@ export function createPanel(root) {
     title: $('.panel-title'),
     period: $('.panel-period'),
     influence: $('.panel-influence'),
+    more: $('.more'),
+    moreList: $('.more-list'),
     text: $('.panel-text'),
     note: $('.panel-note'),
     parent: $('.parent'),
@@ -90,8 +132,58 @@ export function createPanel(root) {
     node.hidden = v === '';
   }
 
+  /** 더 볼거리: 늘 접힌 채로 시작한다. 링크는 허용된 주소만, 길게 눌러야 열린다 */
+  function renderMore(list) {
+    const items = normalizeMore(list);
+    el.moreList.textContent = '';
+    el.more.open = false;
+    el.more.hidden = items.length === 0;
+    for (const m of items) {
+      const li = document.createElement('li');
+      li.className = 'more-item';
+      const head = document.createElement('div');
+      head.className = 'more-head';
+      if (m.kindLabel) {
+        const tag = document.createElement('span');
+        tag.className = `more-kind k-${m.kind}`;
+        tag.textContent = m.kindLabel;
+        head.appendChild(tag);
+      }
+      const title = document.createElement('span');
+      title.className = 'more-title';
+      title.textContent = m.title;
+      head.appendChild(title);
+      li.appendChild(head);
+      if (m.note) {
+        const note = document.createElement('p');
+        note.className = 'more-note';
+        note.textContent = m.note;
+        li.appendChild(note);
+      }
+      if (m.href) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'parent-link more-link';
+        const prog = document.createElement('span');
+        prog.className = 'parent-progress';
+        prog.setAttribute('aria-hidden', 'true');
+        const label = document.createElement('span');
+        label.className = 'parent-label';
+        label.textContent = '자료 보기';
+        const hint = document.createElement('span');
+        hint.className = 'parent-hint';
+        hint.textContent = '길게 누르세요';
+        btn.append(prog, label, hint);
+        const href = m.href;
+        bindLongPress(btn, () => href);
+        li.appendChild(btn);
+      }
+      el.moreList.appendChild(li);
+    }
+  }
+
   /**
-   * @param c { kicker, badge, title, period, influence, text, note, link, sources, dev }
+   * @param c { kicker, badge, title, period, influence, text, note, more, link, sources, dev }
    * @param animate false면 살짝 깜빡이는 효과 없이 바꾼다(연도를 끄는 동안)
    */
   function show(c, animate = true) {
@@ -102,6 +194,7 @@ export function createPanel(root) {
     setText(el.influence, c.influence);
     setText(el.text, c.text);
     setText(el.note, c.note);
+    renderMore(c.more);
     setText(el.sources, c.sources);
     setText(el.dev, c.dev);
     url = safeLink(c.link);

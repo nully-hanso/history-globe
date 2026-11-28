@@ -60,3 +60,24 @@ export function eventWindow(spanYears) {
 
 export const LONG_PRESS_MS = 600;
 export const ALLOWED_LINK_PREFIX = 'https://ko.wikipedia.org/';
+
+/**
+ * '더 볼거리'(more)·사건 근거 링크로 열어도 되는 사이트(https, 정확히 이 이름만. 하위 주소는 따로 적는다).
+ * 여기 없는 주소는 제목·한 줄 설명만 보이고 링크는 만들지 않는다.
+ */
+export const MORE_LINK_HOSTS = [
+  'ko.wikipedia.org', 'en.wikipedia.org',
+  'encykorea.aks.ac.kr',
+  'contents.history.go.kr', 'db.history.go.kr', 'www.history.go.kr',
+  'nahf.or.kr', 'www.nahf.or.kr',
+  'kci.go.kr', 'www.kci.go.kr',
+  'scienceon.kisti.re.kr',
+  'dbpia.co.kr', 'www.dbpia.co.kr',
+  'riss.kr', 'www.riss.kr',
+  'doi.org',
+  'www.britannica.com',
+  'nasa.gov', 'www.nasa.gov',
+  'unesco.org', 'whc.unesco.org',
+  'heritage.go.kr', 'www.heritage.go.kr', 'www.khs.go.kr',
+  'emuseum.go.kr', 'www.museum.go.kr',
+];
