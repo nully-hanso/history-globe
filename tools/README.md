@@ -137,7 +137,7 @@ python3 -I tools/review_server.py --selftest   # 임시 폴더에서 검사만(�
 - 프로젝트 폴더를 정적으로 보여 줍니다(모든 응답 `Cache-Control: no-store`). 폴더 밖·숨김 경로(`.git`, `.claude`, `content/.backup` 등)는 404.
 - API
   - `GET /api/ping` → `{"ok": true, "app": "history-globe-review"}` (화면이 이것으로 저장 가능 여부를 정함)
-  - `POST /api/save?file=descriptions|events[&base=<sha256>]` — 본문은 그 파일 **전체** JSON 목록.
+  - `POST /api/save?file=descriptions|events&base=<sha256>` (base 필수, 없으면 428) — 본문은 그 파일 **전체** JSON 목록.
     검사(목록·객체·`qid`/`id` 있음·중복 없음·`reviewed`는 true/false·글 칸은 빈칸 아님·기존 항목이 빠지지 않음)
     → 예전 파일을 `content/.backup/<file>-<시각>.json`으로 복사 → 같은 폴더 임시 파일에 쓰고 `os.replace`.
     `base`(화면이 읽었을 때의 sha256)가 지금 파일과 다르면 409(그새 다른 사람이 바꿈).
@@ -150,3 +150,33 @@ python3 -I tools/review_server.py --selftest   # 임시 폴더에서 검사만(�
   { "name": "history-globe-review", "runtimeExecutable": "python3",
     "runtimeArgs": ["-I", "tools/review_server.py"], "port": 8771 }
   ```
+
+### 2026.11.29-4 바뀐 점 (검토 서버·검토 화면·합치기)
+
+- `POST /api/save`는 이제 `base`가 **꼭** 있어야 합니다. 없으면 `428`(화면을 새로 고친 뒤 다시).
+- 백업은 파일마다 **새것 30개**만 남깁니다(`<file>-YYYYmmdd-HHMMSS-ffffff.json` 모양만 정리, `*-merge-*` 백업은 그대로).
+- 검토 화면 저장: 보내기 직전의 항목별 내용을 기준으로 삼아, 저장하는 동안 또 고친 항목은 계속 '바뀜'으로 남습니다.
+  저장 중에는 버튼이 막힙니다. 고치는 칸에 '고친 글 넣기'를 안 누른 글이 있으면 저장을 거절하고, 창을 닫을 때도 묻습니다.
+- 저장 실패 시(서버 모드) 그 파일의 **내려받기** 버튼이 나타납니다. `409`(그새 파일이 바뀜)이면 **다시 맞추기**가 나타나서
+  서버 파일을 새로 읽고, 내가 바꾼 항목의 바뀐 칸만 키(`qid`/`id`)로 찾아 다시 얹습니다(다시 '바뀜'이 됨 → 확인 후 저장).
+
+## 검증 결과 합치기 (`merge_reviews.py`)
+
+```bash
+python3 -I tools/merge_reviews.py --dry-run   # 무엇이 바뀔지 보기만
+python3 -I tools/merge_reviews.py             # 적용 + content/.backup/에 *-merge-* 백업
+python3 -I tools/merge_reviews.py --reapply   # applied/ 안의 파일까지 일부러 다시 적용(부모가 고친 글을 덮어쓸 수 있음)
+```
+
+- **한 번만 적용**: 문제 없이 적용한 `content/review/*.json`은 `content/review/applied/<이름>-<시각>.json`으로 옮겨집니다.
+  다시 실행해도 예전 검증 결과가 부모 결정(검토 화면에서 고친 글, `reviewed`)을 덮어쓰지 않습니다.
+  A/B/C 검증 파일은 이미 반영되어 2026.11.29-4에서 `applied/`로 옮겼습니다.
+- 바꿀 값 검사: `year`/`from`/`to`는 0이 아닌 정수, `lat` -90~90, `lng` -180~180, `name_ko`·`period`·`kid_text`는 빈칸 아닌 글자,
+  `influence_note`·`wiki_ko`는 글자 또는 null. 틀린 값은 건너뛰고 '문제'로 알리며, 문제가 있던 파일은 `applied/`로 옮기지 않습니다
+  (고친 뒤 다시 실행. 그 파일의 문제없는 항목은 다시 적용됩니다).
+
+## 링크 허용 목록 메모: `doi.org` (받아들인 위험)
+
+- `config.js MORE_LINK_HOSTS`의 `doi.org`는 DOI 해석기라서 **다른 사이트(논문 출판사)로 넘겨 줍니다**.
+  넘어가는 곳을 미리 알 수 없지만, 부모용 '더 볼거리'·근거에서 논문을 여는 데 꼭 필요하고
+  링크는 길게 눌러야만 열리며(아이가 실수로 열기 어렵다) 새 창(noopener)으로 열리므로 그대로 둡니다(검토에서 받아들임).

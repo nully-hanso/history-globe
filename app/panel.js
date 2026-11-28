@@ -54,6 +54,65 @@ export function normalizeMore(list) {
   return out;
 }
 
+const URL_RE = /https?:\/\/\S+/g;
+
+/** 글 속 주소의 끝에 붙은 문장 부호를 뗀다. 닫는 괄호는 여는 괄호보다 많을 때만(위키 주소의 '(왕조)' 등은 지킨다) */
+function trimUrl(u) {
+  let out = u.replace(/[.,;:!?」』>"'\]]+$/, '');
+  while (out.endsWith(')') && (out.match(/\)/g) || []).length > (out.match(/\(/g) || []).length) out = out.slice(0, -1);
+  return out;
+}
+
+/**
+ * 근거(evidence)·사건 근거(sources) 정리: 글자 하나 또는 { title, url, publisher } 를 같은 모양으로.
+ * 글자면 그 안의 https?:// 주소를 화면 글에서 빼고, 첫 주소가 허용 목록을 지나면 링크(href)로 쓴다.
+ * @returns [{ title, publisher, href(허용된 주소 또는 null), url(원래 주소) }] 최대 max개
+ */
+export function normalizeSources(list, max = 4) {
+  if (!Array.isArray(list)) return [];
+  const out = [];
+  for (const s of list) {
+    let title = '';
+    let publisher = '';
+    let url = '';
+    if (typeof s === 'string') {
+      const m = s.match(URL_RE);
+      url = m ? trimUrl(m[0]) : '';
+      title = s.replace(URL_RE, ' ').replace(/\s+/g, ' ').trim().replace(/[\s:·(\-—]+$/, '').trim();
+    } else if (s && typeof s === 'object') {
+      title = typeof s.title === 'string' ? s.title.trim() : '';
+      publisher = typeof s.publisher === 'string' ? s.publisher.trim() : '';
+      url = typeof s.url === 'string' ? s.url.trim() : '';
+    } else continue;
+    if (!title) { title = publisher; publisher = ''; }
+    if (publisher === title) publisher = '';
+    const href = allowedLink(url) || safeLink(url);
+    if (!title && !href) continue;
+    out.push({ title: title || '자료', publisher, href, url });
+    if (out.length >= max) break;
+  }
+  return out;
+}
+
+/** 길게 눌러 여는 '자료 보기' 버튼 하나(더 볼거리·근거 목록이 같이 쓴다). href는 검사를 지난 주소만 */
+export function makeLongPressLink(href, labelText = '자료 보기', cls = 'parent-link more-link') {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = cls;
+  const prog = document.createElement('span');
+  prog.className = 'parent-progress';
+  prog.setAttribute('aria-hidden', 'true');
+  const label = document.createElement('span');
+  label.className = 'parent-label';
+  label.textContent = labelText;
+  const hint = document.createElement('span');
+  hint.className = 'parent-hint';
+  hint.textContent = '길게 누르세요';
+  btn.append(prog, label, hint);
+  bindLongPress(btn, () => href);
+  return btn;
+}
+
 /**
  * 길게 눌러 여는 링크 버튼 (부모용 링크, 출처 시트 링크가 같이 쓴다).
  * 버튼 안에 .parent-progress / .parent-hint 가 있으면 진행 막대와 안내 글을 바꾼다.
@@ -122,9 +181,12 @@ export function createPanel(root) {
     parent: $('.parent'),
     link: $('.parent-link'),
     sources: $('.parent-sources'),
+    evidence: $('.evidence'),
+    evidenceList: $('.evidence-list'),
     dev: $('.panel-dev'),
   };
   let url = null;
+  let lastKey = null; // 같은 나라·사건을 다시 보일 때는 더 볼거리·근거 목록을 다시 그리지 않는다(펼친 채로 둔다)
 
   function setText(node, value) {
     const v = value == null ? '' : String(value);
@@ -160,30 +222,43 @@ export function createPanel(root) {
         note.textContent = m.note;
         li.appendChild(note);
       }
-      if (m.href) {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'parent-link more-link';
-        const prog = document.createElement('span');
-        prog.className = 'parent-progress';
-        prog.setAttribute('aria-hidden', 'true');
-        const label = document.createElement('span');
-        label.className = 'parent-label';
-        label.textContent = '자료 보기';
-        const hint = document.createElement('span');
-        hint.className = 'parent-hint';
-        hint.textContent = '길게 누르세요';
-        btn.append(prog, label, hint);
-        const href = m.href;
-        bindLongPress(btn, () => href);
-        li.appendChild(btn);
-      }
+      if (m.href) li.appendChild(makeLongPressLink(m.href));
       el.moreList.appendChild(li);
     }
   }
 
+  /** 근거 자료(부모용, 작은 글씨): 늘 접힌 채로 시작. 제목 · 펴낸 곳, 허용된 주소면 길게 눌러 '자료 보기' */
+  function renderEvidence(list) {
+    const items = normalizeSources(list, 4);
+    if (!el.evidence) return 0;
+    el.evidenceList.textContent = '';
+    el.evidence.open = false;
+    el.evidence.hidden = items.length === 0;
+    for (const s of items) {
+      const li = document.createElement('li');
+      li.className = 'more-item';
+      const head = document.createElement('div');
+      head.className = 'more-head';
+      const title = document.createElement('span');
+      title.className = 'more-title';
+      title.textContent = s.title;
+      head.appendChild(title);
+      li.appendChild(head);
+      if (s.publisher) {
+        const pub = document.createElement('p');
+        pub.className = 'more-note';
+        pub.textContent = s.publisher;
+        li.appendChild(pub);
+      }
+      if (s.href) li.appendChild(makeLongPressLink(s.href));
+      el.evidenceList.appendChild(li);
+    }
+    return items.length;
+  }
+
   /**
-   * @param c { kicker, badge, title, period, influence, text, note, more, link, sources, dev }
+   * @param c { key, kicker, badge, title, period, influence, text, note, more, evidence, link, sources, dev }
+   *   key: 같은 key로 다시 부르면 더 볼거리·근거 목록은 그대로 둔다(펼친 상태 유지). 없으면 늘 새로 그린다.
    * @param animate false면 살짝 깜빡이는 효과 없이 바꾼다(연도를 끄는 동안)
    */
   function show(c, animate = true) {
@@ -194,12 +269,18 @@ export function createPanel(root) {
     setText(el.influence, c.influence);
     setText(el.text, c.text);
     setText(el.note, c.note);
-    renderMore(c.more);
+    const same = c.key != null && c.key === lastKey;
+    lastKey = c.key != null ? c.key : null;
+    if (!same) {
+      renderMore(c.more);
+      renderEvidence(c.evidence);
+    }
     setText(el.sources, c.sources);
     setText(el.dev, c.dev);
     url = safeLink(c.link);
     el.link.hidden = !url;
-    el.parent.hidden = !url && !c.sources;
+    const hasEvidence = !!el.evidence && !el.evidence.hidden;
+    el.parent.hidden = !url && !c.sources && !hasEvidence;
     resetPress();
     if (!animate) return;
     root.classList.remove('fade');

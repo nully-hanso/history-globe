@@ -7,7 +7,7 @@
 //   그 밖(GitHub Pages 등)은 보기 전용: 바뀐 파일을 내려받아 보낸다.
 
 import { formatYear, formatRange } from './years.js';
-import { allowedLink, safeLink } from './panel.js';
+import { allowedLink, safeLink, normalizeSources } from './panel.js';
 
 const FILES = ['descriptions', 'events'];
 const QID_RE = /^Q\d+$/;
@@ -24,6 +24,9 @@ const S = {
   spans: new Map(), // qid → search.json 나라 줄
   filter: { status: 'todo', kind: 'all', q: '' },
   edits: new Map(), // key → { name_ko, period, kid_text, error }
+  saving: false, // 저장 중(버튼을 막는다)
+  failed: new Set(), // 저장이 실패한 파일 이름: 서버 모드에서도 내려받기 버튼을 보인다
+  conflict: false, // 409(다른 곳에서 파일이 바뀜): '다시 맞추기'를 보인다
 };
 
 // ---------- 작은 도구 ----------
@@ -73,6 +76,20 @@ function fileOf(kind) {
 function isDirty(it) {
   const f = S.files[fileOf(it.kind)];
   return f.snap.get(it.key) !== JSON.stringify(it.obj);
+}
+
+/** 고치는 칸이 열려 있고, 아직 '고친 글 넣기'를 안 누른 글이 있는가 */
+function editPending(key, ed) {
+  const it = S.items.find((x) => x.key === key);
+  if (!it || !ed) return false;
+  const o = it.obj;
+  return ed.name_ko !== str(o.name_ko) || ed.kid_text !== str(o.kid_text) || (it.kind === 'desc' && ed.period !== str(o.period));
+}
+
+function pendingEdits() {
+  let n = 0;
+  for (const [key, ed] of S.edits) if (editPending(key, ed)) n++;
+  return n;
 }
 
 function fileDirty(name) {
@@ -178,14 +195,26 @@ function renderStatus() {
   const done = S.items.filter((it) => it.obj.reviewed === true).length;
   $('counts').textContent = `검토 전 ${total - done} · 검토 완료 ${done}`;
   const dirtyN = S.items.filter(isDirty).length;
+  const pend = pendingEdits();
   const dirty = $('dirty');
-  dirty.hidden = dirtyN === 0;
-  dirty.textContent = `바뀐 항목 ${dirtyN}개 · 아직 저장 안 됨`;
+  dirty.hidden = dirtyN === 0 && pend === 0;
+  const parts = [];
+  if (dirtyN) parts.push(`바뀐 항목 ${dirtyN}개 · 아직 저장 안 됨`);
+  if (pend) parts.push(`고치는 중 ${pend}개`);
+  dirty.textContent = parts.join(' · ');
   const save = $('saveBtn');
   save.hidden = !S.server;
-  save.disabled = dirtyN === 0;
-  $('dlDesc').hidden = S.server || !fileDirty('descriptions');
-  $('dlEvents').hidden = S.server || !fileDirty('events');
+  save.disabled = S.saving || dirtyN === 0;
+  save.textContent = S.saving ? '저장하는 중…' : '저장';
+  // 보기 전용이면 늘, 서버 모드에서도 저장이 실패한 파일은 내려받아 살릴 수 있게
+  const dl = (name) => !fileDirty(name) || (S.server && !S.failed.has(name));
+  $('dlDesc').hidden = dl('descriptions');
+  $('dlEvents').hidden = dl('events');
+  const rb = $('rebaseBtn');
+  if (rb) {
+    rb.hidden = !(S.server && S.conflict);
+    rb.disabled = S.saving;
+  }
 }
 
 /** 링크 하나: 허용된 주소면 새 창 링크, 아니면 글자로만 + 안내 */
@@ -280,20 +309,9 @@ function renderCard(it) {
     card.appendChild(inf);
   }
 
-  // 근거
-  if (Array.isArray(o.sources) && o.sources.length) {
-    const sec = section('근거');
-    const ul = el('ul', 'rv-sources');
-    for (const s of o.sources) {
-      const li = el('li');
-      if (typeof s === 'string') li.textContent = s;
-      else if (s && typeof s === 'object') li.appendChild(linkOrText('rv-src', str(s.title) || str(s.publisher), str(s.url)));
-      else continue;
-      ul.appendChild(li);
-    }
-    sec.appendChild(ul);
-    card.appendChild(sec);
-  }
+  // 근거: 사건은 sources, 나라는 evidence. 글자 하나 또는 { title, url, publisher } 모두 받는다
+  appendSources(card, '근거 (sources)', o.sources);
+  appendSources(card, '근거 자료 (evidence)', o.evidence);
 
   // 더 볼거리
   if (Array.isArray(o.more) && o.more.length) {
@@ -361,6 +379,27 @@ function renderCard(it) {
   return card;
 }
 
+/**
+ * 근거 목록 한 칸: 제목, 펴낸 곳(작게), 주소. 글자 근거는 그 안의 주소를 글에서 빼고 따로 링크로 보인다.
+ * 허용 목록 밖 주소는 링크 없이 글자로 + 안내(앱에서는 링크 없이 보인다).
+ */
+function appendSources(card, label, list) {
+  if (!Array.isArray(list) || !list.length) return;
+  const items = normalizeSources(list, 50);
+  const sec = section(label);
+  const ul = el('ul', 'rv-sources');
+  for (const s of items) {
+    const li = el('li');
+    const check = (u) => allowedLink(u) || safeLink(u);
+    li.appendChild(linkOrText('rv-src', s.title, s.url, check));
+    if (s.publisher) li.appendChild(el('span', 'rv-sub', ` · ${s.publisher}`));
+    ul.appendChild(li);
+  }
+  if (items.length < list.length) ul.appendChild(el('li', 'rv-warn-inline', `앱에 안 보이는 항목 ${list.length - items.length}개(글 없이 허용 목록 밖 주소만 있거나 모양이 틀림)`));
+  sec.appendChild(ul);
+  card.appendChild(sec);
+}
+
 function decodeSafe(url) {
   try { return decodeURI(url); } catch (e) { return url; }
 }
@@ -390,9 +429,9 @@ function field(label, value, multiline, onInput) {
 
 function renderEditor(it, ed) {
   const box = el('div', 'rv-editor');
-  box.appendChild(field('이름 (name_ko)', ed.name_ko, false, (v) => { ed.name_ko = v; }));
-  if (it.kind === 'desc') box.appendChild(field('기간 (period)', ed.period, false, (v) => { ed.period = v; }));
-  box.appendChild(field('아이가 듣는 글 (kid_text)', ed.kid_text, true, (v) => { ed.kid_text = v; }));
+  box.appendChild(field('이름 (name_ko)', ed.name_ko, false, (v) => { ed.name_ko = v; renderStatus(); }));
+  if (it.kind === 'desc') box.appendChild(field('기간 (period)', ed.period, false, (v) => { ed.period = v; renderStatus(); }));
+  box.appendChild(field('아이가 듣는 글 (kid_text)', ed.kid_text, true, (v) => { ed.kid_text = v; renderStatus(); }));
   const err = el('p', 'rv-error', ed.error || '');
   err.hidden = !ed.error;
   box.appendChild(err);
@@ -446,40 +485,117 @@ function renderEras(eras) {
 }
 
 // ---------- 저장 / 내려받기 ----------
+/**
+ * 저장: 보내기 직전에 항목마다 JSON을 찍어 두고(snapshot), 성공하면 '그 찍은 내용'을 새 기준으로 삼는다.
+ * (저장하는 동안 또 고친 항목은 기준과 달라서 계속 '바뀜'으로 남는다.)
+ */
 async function save() {
-  if (!S.server) return;
-  const btn = $('saveBtn');
-  btn.disabled = true;
+  if (!S.server || S.saving) return;
+  const pend = pendingEdits();
+  if (pend) {
+    setMsg(`고치는 중인 글이 ${pend}개 있어요. 그 카드에서 "고친 글 넣기"나 "그만두기"를 먼저 눌러 주세요.`, 'error');
+    return;
+  }
+  S.saving = true;
+  renderStatus();
   setMsg('저장하는 중…');
+  let savedAny = false;
   try {
     for (const name of FILES) {
       if (!fileDirty(name)) continue;
       const f = S.files[name];
+      const kind = name === 'descriptions' ? 'desc' : 'event';
+      // 보내는 내용과 같은 순간의 항목별 JSON
+      const snaps = new Map();
+      for (const it of S.items) if (it.kind === kind) snaps.set(it.key, JSON.stringify(it.obj));
+      const body = JSON.stringify(f.list);
       const q = new URLSearchParams({ file: name });
       if (f.base) q.set('base', f.base);
       const res = await fetch(`api/save?${q.toString()}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(f.list),
+        body,
       });
       let j = null;
       try { j = await res.json(); } catch (e) { /* 아래에서 안내 */ }
       if (!res.ok || !j || j.ok !== true) {
         const why = j && typeof j.error === 'string' ? j.error : `서버 응답 ${res.status}`;
-        setMsg(`${name}.json 저장 못 함: ${why}`, 'error');
-        renderStatus();
+        S.failed.add(name);
+        if (res.status === 409) {
+          S.conflict = true;
+          setMsg(`${name}.json 저장 못 함: 그사이 다른 곳에서 파일이 바뀌었어요. "다시 맞추기"를 누르면 새 파일 위에 내가 바꾼 항목을 다시 얹어요. 아니면 내려받기로 지금 내용을 살려 두세요.`, 'error');
+        } else {
+          setMsg(`${name}.json 저장 못 함: ${why} · 내려받기로 지금 내용을 살려 둘 수 있어요.`, 'error');
+        }
         return;
       }
       f.base = typeof j.hash === 'string' ? j.hash : null;
-      // 저장한 내용을 새 기준으로
-      const kind = name === 'descriptions' ? 'desc' : 'event';
-      for (const it of S.items) if (it.kind === kind) f.snap.set(it.key, JSON.stringify(it.obj));
+      for (const [key, snap] of snaps) f.snap.set(key, snap);
+      S.failed.delete(name);
+      savedAny = true;
     }
-    setMsg('저장했어요. 예전 파일은 content/.backup/에 남아 있어요.', 'ok');
-    renderList();
+    S.conflict = false;
+    setMsg(savedAny ? '저장했어요. 예전 파일은 content/.backup/에 남아 있어요.' : '저장할 것이 없어요.', 'ok');
   } catch (e) {
-    setMsg('저장 못 함: 검토 서버(tools/review_server.py)가 켜져 있는지 확인해 주세요.', 'error');
-    renderStatus();
+    for (const name of FILES) if (fileDirty(name)) S.failed.add(name);
+    setMsg('저장 못 함: 검토 서버(tools/review_server.py)가 켜져 있는지 확인해 주세요. 내려받기로 지금 내용을 살려 둘 수 있어요.', 'error');
+  } finally {
+    S.saving = false;
+    renderList();
+  }
+}
+
+/** 항목 하나에서 처음 읽은 내용(orig)과 지금(cur) 사이에 바뀐 칸만 { 이름: 값 | undefined(지움) } */
+function fieldChanges(orig, cur) {
+  const out = {};
+  for (const k of new Set([...Object.keys(orig), ...Object.keys(cur)])) {
+    if (JSON.stringify(orig[k]) !== JSON.stringify(cur[k])) out[k] = cur[k];
+  }
+  return out;
+}
+
+/**
+ * 다시 맞추기(저장 충돌 뒤): 두 파일을 서버에서 새로 읽고, 내가 바꾼 항목의 '바뀐 칸만' 키로 찾아 다시 얹는다.
+ * 얹은 항목은 새 기준과 다르므로 다시 '바뀜'이 된다. 새 파일에 없는 키는 알려 준다.
+ */
+async function rebase() {
+  if (!S.server || S.saving) return;
+  S.saving = true;
+  renderStatus();
+  setMsg('서버 파일을 다시 읽는 중…');
+  try {
+    const local = new Map(); // key → 바뀐 칸
+    for (const it of S.items) {
+      if (!isDirty(it)) continue;
+      const snap = S.files[fileOf(it.kind)].snap.get(it.key);
+      local.set(it.key, fieldChanges(snap ? JSON.parse(snap) : {}, it.obj));
+    }
+    const [desc, events] = await Promise.all([loadFile('descriptions'), loadFile('events')]);
+    S.files.descriptions = desc;
+    S.files.events = events;
+    rebuildItems();
+    const byKey = new Map(S.items.map((it) => [it.key, it]));
+    const lost = [];
+    let applied = 0;
+    for (const [key, ch] of local) {
+      const it = byKey.get(key);
+      if (!it) { lost.push(key.slice(2)); continue; }
+      for (const [k, v] of Object.entries(ch)) {
+        if (v === undefined) delete it.obj[k];
+        else it.obj[k] = JSON.parse(JSON.stringify(v));
+      }
+      applied++;
+    }
+    S.failed.clear();
+    S.conflict = false;
+    let msg = `서버 파일을 다시 읽고 내가 바꾼 항목 ${applied}개를 다시 얹었어요. 확인한 뒤 "저장"을 눌러 주세요.`;
+    if (lost.length) msg += ` 새 파일에 없어서 못 얹은 항목: ${lost.join(', ')}`;
+    setMsg(msg, lost.length ? 'error' : 'ok');
+  } catch (e) {
+    setMsg(`다시 읽지 못했어요: ${e && e.message ? e.message : e} · 내려받기로 지금 내용을 살려 두세요.`, 'error');
+  } finally {
+    S.saving = false;
+    renderList();
   }
 }
 
@@ -527,10 +643,12 @@ async function boot() {
     t = setTimeout(() => { S.filter.q = text.value; renderList(); }, 150);
   });
   $('saveBtn').addEventListener('click', save);
+  $('rebaseBtn').addEventListener('click', rebase);
   $('dlDesc').addEventListener('click', () => download('descriptions'));
   $('dlEvents').addEventListener('click', () => download('events'));
   window.addEventListener('beforeunload', (e) => {
-    if (S.items.some(isDirty)) { e.preventDefault(); e.returnValue = ''; }
+    // 저장 안 한 항목, 또는 '고친 글 넣기'를 안 누른 고치는 칸이 있으면 묻는다
+    if (S.items.some(isDirty) || pendingEdits() > 0) { e.preventDefault(); e.returnValue = ''; }
   });
 
   try {

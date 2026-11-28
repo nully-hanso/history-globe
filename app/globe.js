@@ -24,6 +24,10 @@ const LABEL_ALT = 0.01;
 const LABEL_FONT = '600 14px "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif';
 const LABEL_FONT_SEL = '700 16px "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif';
 const PIN_BOX = 30; // 핀 점 둘레(px): 이름표가 이 자리를 덮지 않게
+// 핀 이름(.pin-label) 자리: 핀(44px) 위쪽 끝에서 36px 아래 = 점 가운데에서 14px 아래부터. style.css와 맞춘다
+const PIN_LABEL_TOP = 14;
+const PIN_LABEL_FONT = '600 12.5px "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif';
+const PIN_LABEL_FONT_SEL = '700 14px "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif';
 
 function sameIds(prev, next) {
   if (prev.size !== next.size) return false;
@@ -221,7 +225,7 @@ export function createGlobe(container, handlers) {
     const labeled = events.length <= PIN_LABELS_MAX;
     pinList = events.map((ev) => {
       let pin = pins.get(ev.id);
-      if (!pin) { pin = { kind: 'pin', id: ev.id, lat: ev.lat, lng: ev.lng, alt: PIN_ALT, el: makePin(ev) }; pins.set(ev.id, pin); }
+      if (!pin) { pin = { kind: 'pin', id: ev.id, name: ev.name_ko, lat: ev.lat, lng: ev.lng, alt: PIN_ALT, el: makePin(ev) }; pins.set(ev.id, pin); }
       pin.el.classList.toggle('labeled', labeled);
       return pin;
     });
@@ -292,6 +296,14 @@ export function createGlobe(container, handlers) {
       if (!front(pin)) continue;
       const p = g.getScreenCoords(pin.lat, pin.lng, PIN_ALT);
       obstacles.push({ x: p.x, y: p.y, w: PIN_BOX, h: PIN_BOX });
+      // 이름이 보이는 핀(이름을 늘 보이는 때·고른 핀)은 그 이름 자리도 막아 둔다
+      const sel = pin.el.classList.contains('selected');
+      if (sel || pin.el.classList.contains('labeled')) {
+        const size = sel ? 14 : 12.5;
+        const w = textWidth(pin.name || '', sel ? PIN_LABEL_FONT_SEL : PIN_LABEL_FONT, size) + (sel ? 18 : 14);
+        const h = sel ? 22 : 19;
+        obstacles.push({ x: p.x, y: p.y + PIN_LABEL_TOP + h / 2, w, h });
+      }
     }
     const boxes = labelList.map((o) => {
       if (!front(o)) return null;
@@ -311,6 +323,7 @@ export function createGlobe(container, handlers) {
 
   function setSelectedEvent(id) {
     for (const [eid, pin] of pins) pin.el.classList.toggle('selected', eid === id);
+    if (labelList.length) scheduleLayout(0); // 고른 핀의 이름 자리가 바뀌었다
   }
 
   function setTexture(url) {

@@ -16,7 +16,7 @@
 - lat/lng: 그 행의 가장 큰 조각 안쪽 점(무게중심 → 안에 없으면 격자 표본 → 꼭짓점 평균).
 - area: 그 행의 넓이(천 km², 대략). 같은 점수일 때 큰 나라를 먼저 보이는 데만 쓴다.
 - en은 ko와 같거나 없으면 뺀다.
-- ko: 한국사 name_ko → content/name_overrides.json → names.json → 설명 name_ko → 영어 이름.
+- ko: 한국사 name_ko → content/name_overrides.json → names.json → 설명 name_ko(reviewed:true만) → 영어 이름.
   alt: 설명 name_ko, 고치기 전 names.json 이름 중 ko와 다른 것(하나면 문자열, 여럿이면 목록).
   (설명 이름은 검토 전이면 화면 이름으로 쓰지 않으므로 ko에는 마지막에 넣고, 찾기 낱말로만 alt에 둔다)
 - 사건은 모두 넣는다(reviewed 여부는 화면이 events.json과 맞춰 보고 정한다).
@@ -221,8 +221,10 @@ def main():
     korea_path = manifest.get('korea') or 'korea/korea.geojson'
     korea = load(os.path.join(DATA, korea_path), {'features': []}) or {'features': []}
 
+    # 부모가 검토한(reviewed:true) 설명의 이름만 쓴다(검토 전 이름이 찾기 목록에 새지 않게)
     curated = {d['qid']: d['name_ko'] for d in descs
-               if isinstance(d, dict) and isinstance(d.get('qid'), str) and isinstance(d.get('name_ko'), str) and d['name_ko'].strip()}
+               if isinstance(d, dict) and d.get('reviewed') is True and isinstance(d.get('qid'), str)
+               and isinstance(d.get('name_ko'), str) and d['name_ko'].strip()}
 
     # ---- Cliopatria 행 (조각 사이 중복 id는 한 번만) ----
     rows = {}

@@ -1,6 +1,12 @@
 """검증 결과 합치기: content/review/*.json → content/descriptions.json, events.json, eras.json
 
-실행: python3 -I tools/merge_reviews.py [--dry-run]
+실행: python3 -I tools/merge_reviews.py [--dry-run] [--reapply]
+
+- 한 번만 적용한다: 적용을 마친 검증 파일은 content/review/applied/<이름>-<시각>.json으로 옮긴다.
+  그래서 다시 실행해도 부모가 검토 화면에서 고친 내용을 예전 검증 결과로 덮어쓰지 않는다.
+  --reapply: applied/ 안의 파일까지 다시 적용한다(일부러 덮어쓸 때만).
+- 바꿀 값의 모양을 검사한다: year는 0이 아닌 정수, lat은 -90~90, lng는 -180~180, 글 필드는 빈칸이 아닌 글자.
+  틀린 값은 적용하지 않고 '문제'로 알린다(그 파일은 applied/로 옮기지 않는다).
 
 - verdict ok/fixed: changes를 적용하고 reviewed:true로 공개한다. hold는 reviewed:false로 둔다.
 - more, review_note는 항목에 그대로 붙인다(빈 값이면 지움). evidence는 사건이면 sources가 비었을 때
@@ -20,6 +26,44 @@ CONTENT = os.path.join(ROOT, 'content')
 DESC_FIELDS = {'name_ko', 'period', 'kid_text', 'influence_note', 'wiki_ko'}
 EVENT_FIELDS = {'name_ko', 'year', 'lat', 'lng', 'kid_text', 'sources'}
 ERA_FIELDS = {'name', 'from', 'to', 'color'}
+TEXT_FIELDS = {'name_ko', 'period', 'kid_text', 'name'}  # 빈칸이 아닌 글자여야 한다
+NULLABLE_TEXT = {'influence_note', 'wiki_ko'}  # 글자 또는 null
+REVIEW_DIR = os.path.join(CONTENT, 'review')
+APPLIED_DIR = os.path.join(REVIEW_DIR, 'applied')
+
+
+def is_int(v):
+    return isinstance(v, int) and not isinstance(v, bool)
+
+
+def is_num(v):
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and v == v  # NaN 빼기
+
+
+def check_value(k, v):
+    """바꿀 값 검사. 틀리면 이유(글자), 맞으면 None"""
+    if k in ('year', 'from', 'to'):
+        if not is_int(v) or v == 0:
+            return f'{k}는 0이 아닌 정수여야 해요({v!r})'
+    elif k == 'lat':
+        if not is_num(v) or not -90 <= v <= 90:
+            return f'lat은 -90~90 숫자여야 해요({v!r})'
+    elif k == 'lng':
+        if not is_num(v) or not -180 <= v <= 180:
+            return f'lng는 -180~180 숫자여야 해요({v!r})'
+    elif k in TEXT_FIELDS:
+        if not isinstance(v, str) or not v.strip():
+            return f'{k}는 빈칸이 아닌 글자여야 해요'
+    elif k in NULLABLE_TEXT:
+        if v is not None and not (isinstance(v, str) and v.strip()):
+            return f'{k}는 글자 또는 null이어야 해요'
+    elif k == 'sources':
+        if not isinstance(v, list) or not all(isinstance(x, str) and x.strip() or isinstance(x, dict) and (x.get('title') or x.get('url')) for x in v):
+            return 'sources는 글자 또는 {title,url} 목록이어야 해요'
+    elif k == 'color':
+        if not isinstance(v, str) or not v.startswith('#'):
+            return 'color는 #으로 시작하는 색이어야 해요'
+    return None
 
 
 def load(name):
@@ -44,24 +88,71 @@ def clean_more(more):
     return out
 
 
+def review_files(reapply):
+    """적용할 검증 파일 목록: content/review/*.json (+ --reapply면 applied/*.json)"""
+    files = sorted(glob.glob(os.path.join(REVIEW_DIR, '*.json')))
+    if reapply:
+        files += sorted(glob.glob(os.path.join(APPLIED_DIR, '*.json')))
+    return files
+
+
+def move_applied(path, stamp):
+    """적용을 마친 파일을 applied/<이름>-<시각>.json으로 옮긴다(이미 applied/ 안이면 그대로)"""
+    if os.path.dirname(os.path.abspath(path)) == os.path.abspath(APPLIED_DIR):
+        return None
+    os.makedirs(APPLIED_DIR, exist_ok=True)
+    base = os.path.splitext(os.path.basename(path))[0]
+    dst = os.path.join(APPLIED_DIR, f'{base}-{stamp}.json')
+    n = 1
+    while os.path.exists(dst):
+        n += 1
+        dst = os.path.join(APPLIED_DIR, f'{base}-{stamp}-{n}.json')
+    shutil.move(path, dst)
+    return dst
+
+
 def main():
     dry = '--dry-run' in sys.argv
+    reapply = '--reapply' in sys.argv
     descs, events, eras = load('descriptions.json'), load('events.json'), load('eras.json')
     dby = {d['qid']: d for d in descs}
     eby = {e['id']: e for e in events}
     rby = {r['name']: r for r in eras}
     log, problems = [], []
     counts = {'ok': 0, 'fixed': 0, 'hold': 0, 'new': 0}
+    applied_ok = []  # 문제 없이 적용한 파일(저장 뒤 applied/로 옮긴다)
 
-    for path in sorted(glob.glob(os.path.join(CONTENT, 'review', '*.json'))):
+    files = review_files(reapply)
+    if not files:
+        print('적용할 검증 파일이 없어요 (content/review/*.json). 이미 적용한 파일은 content/review/applied/에 있어요.')
+        if not reapply and glob.glob(os.path.join(APPLIED_DIR, '*.json')):
+            print('일부러 다시 적용하려면 --reapply 를 붙이세요(부모가 고친 내용을 덮어쓸 수 있어요).')
+        return 0
+
+    for path in files:
         try:
-            rev = json.load(open(path, encoding='utf-8'))
+            with open(path, encoding='utf-8') as f:
+                rev = json.load(f)
         except Exception as e:  # 쓰다 만 파일 등
             problems.append(f'{os.path.basename(path)}: 읽기 실패 {e}')
             continue
+        if not isinstance(rev, dict) or not isinstance(rev.get('items', []), list):
+            problems.append(f'{os.path.basename(path)}: 모양이 이상함(items 목록 없음)')
+            continue
+        before = len(problems)
         for it in rev.get('items', []):
+            if not isinstance(it, dict):
+                problems.append(f'{os.path.basename(path)}: 항목이 객체가 아님')
+                continue
             kind, key, verdict = it.get('kind'), it.get('key'), it.get('verdict')
             ch = it.get('changes') or {}
+            if not isinstance(ch, dict):
+                problems.append(f'{key}: changes가 객체가 아님')
+                continue
+            bad = [(k, why) for k, v in ch.items() for why in [check_value(k, v)] if why]
+            if bad:
+                problems.extend(f'{key}: {why}' for _, why in bad)
+                ch = {k: v for k, v in ch.items() if k not in {b[0] for b in bad}}
             if verdict not in ('ok', 'fixed', 'hold'):
                 problems.append(f'{key}: verdict 이상 {verdict}')
                 continue
@@ -69,6 +160,7 @@ def main():
                 tgt = dby.get(key)
                 if tgt is None:
                     if not all(isinstance(ch.get(k), str) and ch[k].strip() for k in ('name_ko', 'period', 'kid_text')):
+                        # (틀린 값은 위에서 이미 빠졌다)
                         problems.append(f'{key}: 새 설명인데 필수 필드가 없음')
                         continue
                     tgt = {'qid': key, 'name_ko': '', 'period': '', 'kid_text': '', 'wiki_ko': None,
@@ -100,9 +192,6 @@ def main():
                 if k not in allowed:
                     problems.append(f'{key}: 바꿀 수 없는 필드 {k}')
                     continue
-                if k == 'year' and v == 0:
-                    problems.append(f'{key}: 0년')
-                    continue
                 tgt[k] = v
             more = clean_more(it.get('more'))
             if more:
@@ -120,6 +209,8 @@ def main():
             tgt['reviewed'] = verdict != 'hold'
             counts[verdict] += 1
             log.append(f'{kind} {key} {verdict} {sorted(ch)}{" +more" if more else ""}')
+        if len(problems) == before:
+            applied_ok.append(path)
 
     for line in log:
         print(line)
@@ -140,6 +231,14 @@ def main():
     save('events.json', events)
     save('eras.json', eras)
     print('저장함. 백업:', bdir)
+    # 문제 없이 적용한 파일만 applied/로 옮긴다(다음 실행에서 다시 적용하지 않게). 문제 있던 파일은 고친 뒤 다시.
+    for path in applied_ok:
+        dst = move_applied(path, stamp)
+        if dst:
+            print('적용 끝 → 옮김:', os.path.relpath(dst, ROOT))
+    left = [p for p in files if p not in applied_ok and os.path.dirname(os.path.abspath(p)) != os.path.abspath(APPLIED_DIR)]
+    if left:
+        print('문제가 있어 옮기지 않은 파일(고친 뒤 다시 실행):', *[os.path.basename(p) for p in left])
     return 0
 
 

@@ -1,5 +1,5 @@
 // 지구본 위 나라 이름표 고르기 (globe.gl HTML 층에 사건 핀과 함께 넣는다. 그리기는 globe.js).
-//  - 이름표 자리(labelAnchor): 가장 큰 조각의 무게중심 → 그 조각 밖이면 격자 표본 → 꼭짓점 평균. 항목마다 한 번만 계산(item._anchor).
+//  - 이름표 자리(labelAnchor): search.json의 QID 자리(가장 큰 조각 안이면) → 가장 큰 조각의 무게중심 → 그 조각 밖이면 격자 표본 → 꼭짓점 평균. 항목마다 한 번만 계산(item._anchor).
 //  - 고르기(pickLabels): 지구 앞쪽에 있고 화면에서 너무 작지 않은 나라를 넓이 순으로 최대 24개.
 //    고른 나라와 한국사 나라는 넓이가 조금 작아도 넣는다.
 //  - 겹침(placeGreedy): 화면 좌표로 앞 순서부터 놓고 겹치면 숨긴다(사건 핀 자리는 먼저 막아 둔다).
@@ -46,9 +46,26 @@ function gridInterior(d3, part, ref) {
   return best ? best.p : null;
 }
 
-/** 이름표 자리 [경도, 위도]. 처음 한 번만 계산해 item._anchor에 둔다 */
+// ---- 미리 정해 둔 자리(data/search.json의 QID별 lat/lng: 가장 넓었던 해의 가장 큰 조각 안쪽 점) ----
+// 이 점이 지금 항목의 가장 큰 조각 안에 들면(geoContains 한 번) 그대로 쓰고, 아니면 아래 계산으로 돌아간다.
+const anchorHints = new Map(); // qid → [경도, 위도]
+let hintGen = 0; // 힌트가 들어오면 올라간다: 그 전에 계산한 자리는 한 번만 다시 본다
+
+/** search.json polities 목록을 받아 QID별 자리를 기억한다 */
+export function setAnchorHints(polities) {
+  if (!Array.isArray(polities)) return;
+  for (const p of polities) {
+    if (!p || typeof p.qid !== 'string' || !/^Q\d+$/.test(p.qid)) continue;
+    if (!Number.isFinite(p.lat) || !Number.isFinite(p.lng) || Math.abs(p.lat) > 90 || Math.abs(p.lng) > 180) continue;
+    anchorHints.set(p.qid, [p.lng, p.lat]);
+  }
+  hintGen++;
+}
+
+/** 이름표 자리 [경도, 위도]. 처음 한 번만 계산해 item._anchor에 둔다(힌트가 새로 들어오면 한 번 더) */
 export function labelAnchor(item) {
-  if (item._anchor) return item._anchor;
+  if (item._anchor && item._anchorGen === hintGen) return item._anchor;
+  if (item._anchor && !(item.qid && anchorHints.has(item.qid))) { item._anchorGen = hintGen; return item._anchor; }
   const d3 = globalThis.d3;
   const g = d3Geometry(item);
   const polys = g.type === 'Polygon' ? [g.coordinates] : g.coordinates;
@@ -60,7 +77,10 @@ export function labelAnchor(item) {
     if (a > max) { max = a; part = poly; }
   }
   let pt = null;
-  if (part) {
+  const hint = item.qid ? anchorHints.get(item.qid) : null;
+  if (part && hint && d3.geoContains({ type: 'Polygon', coordinates: part }, hint)) pt = hint;
+  else if (item._anchor) pt = item._anchor; // 힌트가 맞지 않으면 전에 계산한 자리 그대로
+  else if (part) {
     const geo = { type: 'Polygon', coordinates: part };
     const c = d3.geoCentroid(geo);
     if (Number.isFinite(c[0]) && Number.isFinite(c[1]) && d3.geoContains(geo, c)) pt = c;
@@ -74,6 +94,7 @@ export function labelAnchor(item) {
     }
   } else pt = [0, 0];
   item._anchor = pt;
+  item._anchorGen = hintGen;
   return pt;
 }
 

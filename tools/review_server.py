@@ -9,9 +9,11 @@
 - 프로젝트 폴더를 정적으로 보여 준다. 폴더 밖 경로, 숨김 경로(.git, .claude, content/.backup 등)는 거절한다.
 - API
     GET  /api/ping                          → {"ok": true, "app": "history-globe-review"}
-    POST /api/save?file=descriptions|events[&base=<sha256>]
+    POST /api/save?file=descriptions|events&base=<sha256>
          본문 = 그 파일 전체(JSON 목록). 모양을 검사하고, 예전 파일을 content/.backup/에 남긴 뒤
-         임시 파일 → os.replace 로 한 번에 바꾼다. base가 지금 파일의 sha256과 다르면 409(그새 바뀜).
+         임시 파일 → os.replace 로 한 번에 바꾼다. base는 꼭 있어야 한다(없으면 428).
+         base가 지금 파일의 sha256과 다르면 409(그새 바뀜).
+         백업은 파일마다 새것 30개만 남기고 오래된 것부터 지운다(merge_reviews.py 백업은 건드리지 않음).
   쓸 수 있는 파일은 content/descriptions.json, content/events.json 두 개뿐이다.
 - 다른 웹사이트가 브라우저를 통해 몰래 저장하지 못하게 Host·Origin을 검사한다.
 """
@@ -35,6 +37,8 @@ MAX_BODY = 5 * 1024 * 1024
 WRITABLE = {"descriptions": "qid", "events": "id"}  # 파일 이름 → 항목 키
 QID_RE = re.compile(r"^Q\d+$")
 ROOT_DEFAULT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+BACKUP_KEEP = 30  # 파일마다 남길 백업 수
 
 _write_lock = threading.Lock()
 
@@ -91,10 +95,29 @@ def validate_list(name, items, current=None):
     return True
 
 
+def prune_backups(backup_dir, name, keep=BACKUP_KEEP):
+    """이 서버가 만든 백업(<name>-YYYYmmdd-HHMMSS-ffffff.json) 중 새것 keep개만 남긴다. 지운 개수를 돌려준다."""
+    pat = re.compile(r"^" + re.escape(name) + r"-\d{8}-\d{6}-\d{6}\.json$")
+    try:
+        mine = sorted(n for n in os.listdir(backup_dir) if pat.match(n))  # 이름 = 시각 순
+    except FileNotFoundError:
+        return 0
+    removed = 0
+    for n in mine[:-keep] if keep > 0 else mine:
+        try:
+            os.unlink(os.path.join(backup_dir, n))
+            removed += 1
+        except OSError:
+            pass
+    return removed
+
+
 def save_file(root, name, body: bytes, base=None, now=None):
-    """검사 → 백업 → 원자적 쓰기. 새 파일의 sha256을 돌려준다."""
+    """검사 → 백업 → 원자적 쓰기. 새 파일의 sha256을 돌려준다. base(읽었을 때의 sha256)는 꼭 있어야 한다."""
     if name not in WRITABLE:
         raise Refused(400, "쓸 수 없는 파일이에요")
+    if not base:
+        raise Refused(428, "처음 읽은 파일 정보(base)가 없어요. 화면을 새로 고친 뒤 다시 해 주세요(고친 내용은 내려받아 두세요)")
     if len(body) > MAX_BODY:
         raise Refused(413, "내용이 너무 커요")
     try:
@@ -109,7 +132,7 @@ def save_file(root, name, body: bytes, base=None, now=None):
                 old_bytes = f.read()
         except FileNotFoundError:
             raise Refused(404, f"content/{name}.json이 없어요")
-        if base and base != file_hash(old_bytes):
+        if base != file_hash(old_bytes):
             raise Refused(409, "파일이 그사이 바뀌었어요. 화면을 새로 고친 뒤 다시 해 주세요(고친 내용은 내려받아 두세요)")
         try:
             current = json.loads(old_bytes.decode("utf-8-sig"))
@@ -123,6 +146,7 @@ def save_file(root, name, body: bytes, base=None, now=None):
         os.makedirs(backup_dir, exist_ok=True)
         stamp = (now or datetime.datetime.now()).strftime("%Y%m%d-%H%M%S-%f")
         shutil.copy2(path, os.path.join(backup_dir, f"{name}-{stamp}.json"))
+        prune_backups(backup_dir, name)
         # 같은 폴더의 임시 파일에 쓰고 한 번에 바꾼다
         fd, tmp = tempfile.mkstemp(prefix=f".{name}.", suffix=".tmp", dir=content_dir)
         try:
@@ -344,11 +368,14 @@ def selftest():
         with open(path, "rb") as f:
             check(f.read() == after, "409 뒤 파일 그대로")
         # 틀린 JSON·틀린 파일 이름·너무 큰 내용
-        check(refused(lambda: save_file(tmp, "descriptions", b"{not json"), 400), "깨진 JSON 거절")
-        check(refused(lambda: save_file(tmp, "eras", b"[]"), 400), "eras 쓰기 거절")
-        check(refused(lambda: save_file(tmp, "../x", b"[]"), 400), "경로 이름 거절")
-        check(refused(lambda: save_file(tmp, "descriptions", b"[" + b" " * MAX_BODY + b"]"), 413), "큰 내용 거절")
-        check(refused(lambda: save_file(tmp, "descriptions", b"[]"), 400), "모두 지우기 거절")
+        hb = file_hash(after)
+        check(refused(lambda: save_file(tmp, "descriptions", body), 428), "base 없으면 428")
+        check(refused(lambda: save_file(tmp, "descriptions", body, base=""), 428), "base 빈칸이면 428")
+        check(refused(lambda: save_file(tmp, "descriptions", b"{not json", base=hb), 400), "깨진 JSON 거절")
+        check(refused(lambda: save_file(tmp, "eras", b"[]", base=hb), 400), "eras 쓰기 거절")
+        check(refused(lambda: save_file(tmp, "../x", b"[]", base=hb), 400), "경로 이름 거절")
+        check(refused(lambda: save_file(tmp, "descriptions", b"[" + b" " * MAX_BODY + b"]", base=hb), 413), "큰 내용 거절")
+        check(refused(lambda: save_file(tmp, "descriptions", b"[]", base=hb), 400), "모두 지우기 거절")
         with open(path, "rb") as f:
             check(f.read() == after, "거절 뒤 파일 그대로")
         # 쓰는 중 실패하면 임시 파일을 지우고 원래 파일은 그대로
@@ -360,12 +387,30 @@ def selftest():
         os.replace = boom
         try:
             with contextlib.suppress(OSError):
-                save_file(tmp, "descriptions", body)
+                save_file(tmp, "descriptions", body, base=hb)
         finally:
             os.replace = real_replace
         with open(path, "rb") as f:
             check(f.read() == after, "쓰기 실패해도 원래 파일 그대로")
         check(not [n for n in os.listdir(content) if n.endswith(".tmp")], "실패 뒤 임시 파일 정리")
+
+        # 3b) 백업 정리: 여러 번 저장해도 파일마다 새것 BACKUP_KEEP개만 남고, 다른 이름(merge 백업)은 그대로
+        bdir = os.path.join(content, ".backup")
+        merge_bak = os.path.join(bdir, "descriptions-merge-20000101-000000.json")
+        with open(merge_bak, "w") as f:
+            f.write("[]")
+        cur = hb
+        base_time = datetime.datetime(2030, 1, 1)
+        for n in range(BACKUP_KEEP + 5):
+            items[0]["kid_text"] = f"고친 글 {n}"
+            b = json.dumps(items, ensure_ascii=False).encode("utf-8")
+            cur = save_file(tmp, "descriptions", b, base=cur, now=base_time + datetime.timedelta(seconds=n))
+        pat = re.compile(r"^descriptions-\d{8}-\d{6}-\d{6}\.json$")
+        mine = sorted(n for n in os.listdir(bdir) if pat.match(n))
+        check(len(mine) == BACKUP_KEEP, f"백업은 {BACKUP_KEEP}개만 남음")
+        check(mine[-1].startswith("descriptions-20300101-000034"), "가장 새 백업이 남음")
+        check(os.path.exists(merge_bak), "merge 백업은 지우지 않음")
+        check(not any(n.startswith("events-") for n in os.listdir(bdir)), "다른 파일 백업은 건드리지 않음")
 
         # 4) 정적 경로 막기
         check(safe_static_path(tmp, "/review.html") == os.path.realpath(os.path.join(tmp, "review.html")), "정상 경로")

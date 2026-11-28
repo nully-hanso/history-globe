@@ -8,9 +8,9 @@ import { loadData } from './data.js';
 import { createGlobe } from './globe.js';
 import { createTimeline } from './timeline.js';
 import { createCards } from './cards.js';
-import { createPanel } from './panel.js';
+import { createPanel, normalizeSources } from './panel.js';
 import { checkVersion, preventPageGestures, setupAttribution, showFatal } from './shell.js';
-import { pickLabels, labelAnchor } from './labels.js';
+import { pickLabels, labelAnchor, setAnchorHints } from './labels.js';
 import { createSearch } from './search.js';
 
 // index.html의 감시 타이머에게 "모듈이 제대로 실행됨"을 알린다(못 받으면 12초 뒤 오류 안내)
@@ -99,9 +99,10 @@ function computeSparse(v) {
   return !v.polities.some((p) => bboxIntersects(itemBBox(p), c.bbox));
 }
 
+/** @returns 지금 해의 나라 목록이 준비됐는가(조각을 다 읽었고 실패하지 않음) */
 function doUpdate() {
   updRaf = 0;
-  if (!data) return;
+  if (!data) return false;
   const year = timeline.year;
   const dragging = timeline.dragging;
   const committing = commitPending && !dragging; // 다시 끌기 시작했으면 카드 등은 다음 손 뗄 때로 미룬다
@@ -109,7 +110,7 @@ function doUpdate() {
   if (!v.ready) {
     setStatus('지도를 불러오는 중…');
     requestChunk(data.chunkIndexOf(year), committing);
-    return;
+    return false;
   }
   visible = v;
 
@@ -123,7 +124,7 @@ function doUpdate() {
       featGate.mark(now);
       globe.setFeatures(v.polities, v.relations);
       shownPolities = v.polities;
-      requestLabels(); // 나라 목록이 바뀐 때만(끄는 동안에도 180ms 문을 지난 뒤에만 온다)
+      requestLabels(); // 나라 목록이 바뀐 때만. 끄는 동안에는 requestLabels가 미뤄 두고 손을 뗄 때 한 번 한다
     } else if (!featTimer) {
       featTimer = setTimeout(() => { featTimer = 0; requestUpdate(); }, wait);
     }
@@ -146,8 +147,10 @@ function doUpdate() {
     cards.requestRedraw(v.polities.concat(v.relations));
     data.preloadNeighbor(year);
     announceYear(year);
+    if (labelsStale) requestLabels(); // 끄는 동안 미뤄 둔 이름표를 한 번에
   }
   if (DEV) devLine();
+  return !v.failed;
 }
 
 /** 화면 읽기 프로그램: 연도는 손을 뗄 때만 알린다(끄는 동안 계속 읽지 않게) */
@@ -208,13 +211,13 @@ function keepSelection(force = false) {
 }
 
 // ---- 패널 ----
-function showIdle() {
+function showIdle(animate = true) {
   panel.show({
     kicker: '세계사 지구본',
     title: '나라를 눌러 보세요',
     text: '지구본에서 색칠된 나라를 누르면 이야기가 나와요.',
     note: '아래 막대를 끌면 옛날로, 지금으로 갈 수 있어요.',
-  });
+  }, animate);
 }
 
 function wikiSearch(name) {
@@ -223,11 +226,8 @@ function wikiSearch(name) {
 
 function sourcesLine(item) {
   if (!item.korea || !Array.isArray(item.sources) || !item.sources.length) return null;
-  const parts = item.sources.slice(0, 2).map((s) => {
-    if (typeof s === 'string') return s;
-    if (s && typeof s === 'object') return [s.publisher, s.title].filter((x) => typeof x === 'string' && x).join(' · ');
-    return '';
-  }).filter(Boolean);
+  // 글 속 주소(https://…)는 화면에 그대로 쓰지 않는다(normalizeSources가 뺀다)
+  const parts = normalizeSources(item.sources, 2).map((s) => [s.publisher, s.title].filter(Boolean).join(' · ')).filter(Boolean);
   return parts.length ? `영토 근거: ${parts.join(' / ')}` : null;
 }
 
@@ -243,6 +243,7 @@ function showPolity(item, coords, animate = true) {
   const d = data.descFor(item.qid); // 검토 전(reviewed:false)이면 null (?dev=1 제외)
   const curated = d && typeof d.kid_text === 'string' && d.kid_text.trim();
   panel.show({
+    key: `p:${item.qid || item.id}`, // 같은 나라면 더 볼거리·근거 목록을 접지 않는다
     kicker: item.korea ? '한국사' : '나라',
     badge: d && d.reviewed !== true ? '검토 전' : '',
     title: name,
@@ -251,34 +252,26 @@ function showPolity(item, coords, animate = true) {
     text: curated ? d.kid_text : '',
     note: curated ? '' : '아직 준비된 이야기가 없어요. 지도에 보이는 땅은 이 기간의 모습이에요.',
     more: d ? d.more : null, // 보이는 설명일 때만(검토 전이면 d가 null)
+    evidence: d ? d.evidence : null, // 근거 자료(부모용, 접힌 목록)
     link: (d && d.wiki_ko) || wikiSearch(name),
     sources: sourcesLine(item),
     dev: DEV ? `${item.id} · ${item.qid || 'QID 없음'} · ${item.name}` : '',
   }, animate);
 }
 
-/** 사건 근거 한 줄: 글자 그대로 또는 { title, url }의 제목. 앞의 두 개까지 */
-function eventSourcesLine(ev) {
-  if (!Array.isArray(ev.sources)) return '';
-  return ev.sources.map((s) => {
-    if (typeof s === 'string') return s.trim();
-    if (s && typeof s === 'object' && typeof s.title === 'string') return s.title.trim();
-    return '';
-  }).filter(Boolean).slice(0, 2).join(' / ');
-}
-
 function showEvent(ev) {
   const shown = ev.reviewed === true || DEV;
-  const src = eventSourcesLine(ev);
   panel.show({
+    key: `e:${ev.id}`,
     kicker: '사건',
     badge: ev.reviewed !== true ? '검토 전' : '',
     title: ev.name_ko,
     period: formatYear(ev.year),
     text: shown && typeof ev.kid_text === 'string' ? ev.kid_text : '',
     more: shown ? ev.more : null,
+    // 사건 근거(sources): 글자면 주소를 빼고 보이고, 허용된 주소면 길게 눌러 '자료 보기'
+    evidence: ev.sources,
     link: ev.wiki_ko || wikiSearch(ev.name_ko),
-    sources: src ? `근거: ${src}` : null,
     dev: DEV ? ev.id : '',
   });
 }
@@ -313,12 +306,12 @@ function selectEvent(id) {
   if (hadPolity) requestLabels();
 }
 
-function clearSelection() {
+function clearSelection(animate = true) {
   const hadPolity = selection && selection.kind === 'polity';
   selection = null;
   globe.setSelected(null);
   globe.setSelectedEvent(null);
-  showIdle();
+  showIdle(animate);
   if (hadPolity) requestLabels();
 }
 
@@ -329,8 +322,12 @@ const LABELS_KEY = 'hg-labels';
 let labelsOn = true;
 try { labelsOn = localStorage.getItem(LABELS_KEY) !== '0'; } catch (e) { /* 저장소를 못 쓰면 켜 둔다 */ }
 let labelTimer = 0;
+let labelsStale = false; // 막대를 끄는 동안 미뤄 둔 이름표 다시 고르기
 
 function requestLabels(delay = 0) {
+  // 연도 막대를 끄는 동안에는 고르지 않는다(무겁다). 손을 뗄 때(doUpdate의 commit) 한 번 한다
+  if (timeline && timeline.dragging) { labelsStale = true; return; }
+  labelsStale = false;
   clearTimeout(labelTimer);
   labelTimer = setTimeout(() => { labelTimer = 0; refreshLabels(); }, delay);
 }
@@ -348,7 +345,7 @@ function refreshLabels() {
 function setupLabelToggle() {
   const btn = $('labelsBtn');
   const sync = () => {
-    btn.textContent = labelsOn ? '이름 끄기' : '이름 켜기';
+    // 글은 '나라 이름' 그대로, 켜짐·꺼짐은 aria-pressed로만(꺼지면 CSS가 줄을 긋는다)
     btn.setAttribute('aria-pressed', labelsOn ? 'true' : 'false');
   };
   sync();
@@ -387,10 +384,14 @@ function flyToPoint(lat, lng, altitude) {
 
 /** 그해 조각을 읽고 visible을 지금 해로 맞춘다(rAF를 기다리지 않고 바로 한 번 갱신) */
 async function settleYear() {
-  const i = data.chunkIndexOf(timeline.year);
-  if (i >= 0) await data.ensureChunk(i);
-  if (updRaf) { cancelAnimationFrame(updRaf); updRaf = 0; }
-  doUpdate();
+  // 조각 읽기가 실패하면 두 번까지 바로 다시 읽는다. 돌려주는 값: 그해 나라 목록이 준비됐는가
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const i = data.chunkIndexOf(timeline.year);
+    if (i >= 0) await data.ensureChunk(i, attempt > 0);
+    if (updRaf) { cancelAnimationFrame(updRaf); updRaf = 0; }
+    if (doUpdate()) return true;
+  }
+  return false;
 }
 
 /** 고른 결과의 나라 찾기: 그 자리(polityAt)가 같은 나라면 그것 → 같은 QID의 보이는 나라(가장 넓은 것) → QID 없으면 그 자리 나라 */
@@ -411,21 +412,30 @@ function findPolity(r, coords) {
   return hit ? { item: hit, coords } : null;
 }
 
+/** 찾은 해의 지도 조각을 끝내 못 읽었을 때 */
+function showLoadFail(title) {
+  panel.show({ kicker: '찾기', title, text: '이 해의 지도를 불러오지 못했어요. 잠시 뒤 다시 찾아 주세요.' });
+}
+
 async function goToResult(r) {
   if (!data || !globe) return;
   const seq = ++jumpSeq;
+  // 앞에 고른 것을 먼저 푼다(깜빡임 없이): 옮기는 동안 예전 나라·핀이 강조된 채 남지 않게
+  if (selection) clearSelection(false);
   if (r.kind === 'polity') {
     const y = timeline.year;
     const jumped = y < r.from || y > r.to;
     if (jumped) timeline.jumpTo(r.best);
-    await settleYear();
+    const ok = await settleYear();
     if (seq !== jumpSeq) return; // 그새 다른 것을 골랐다
+    if (!ok) { showLoadFail(searchName(r)); return; }
     let found = findPolity(r, { lat: r.lat, lng: r.lng });
     if (!found && !jumped && timeline.year !== r.best) {
       // 기간 안이지만 이 해 지도에는 없다(자료의 빈 해 등): 가장 넓었던 해로 옮겨 다시 찾는다
       timeline.jumpTo(r.best);
-      await settleYear();
+      const ok2 = await settleYear();
       if (seq !== jumpSeq) return;
+      if (!ok2) { showLoadFail(searchName(r)); return; }
       found = findPolity(r, { lat: r.lat, lng: r.lng });
     }
     const target = found ? found.coords : { lat: r.lat, lng: r.lng };
@@ -443,8 +453,9 @@ async function goToResult(r) {
   const ev = data.eventById(r.id);
   if (!ev || !(ev.reviewed === true || DEV)) return;
   if (ev.year !== timeline.year) timeline.jumpTo(ev.year);
-  await settleYear();
+  const ok = await settleYear();
   if (seq !== jumpSeq) return;
+  if (!ok) { showLoadFail(ev.name_ko); return; }
   flyToPoint(ev.lat, ev.lng, 1.5);
   // 핀이 보이는 범위(eventsNear) 안이면 고른다. 범위 밖이면 그 자리로만 옮긴다
   if (data.eventsNear(timeline.year, eventWindow(timeline.span)).some((e) => e.id === ev.id)) selectEvent(ev.id);
@@ -663,6 +674,10 @@ async function boot() {
   }
   timeline.setEras(data.eras);
   search.invalidate(); // 사건까지 넣어 다시 만든다
+  // 찾기 목록(search.json)을 미리 읽어 나라 이름표 자리 힌트로도 쓴다(QID별 한 점)
+  search.preload().then((raw) => {
+    if (raw && Array.isArray(raw.polities)) { setAnchorHints(raw.polities); requestLabels(); }
+  }).catch(() => { /* 힌트 없이도 이름표는 그대로 */ });
   commit();
   applyDeepLink().catch(() => { /* 주소 값이 틀려도 앱은 그대로 */ });
 }

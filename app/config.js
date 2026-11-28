@@ -68,7 +68,7 @@ export const ALLOWED_LINK_PREFIX = 'https://ko.wikipedia.org/';
 export const MORE_LINK_HOSTS = [
   'ko.wikipedia.org', 'en.wikipedia.org',
   'encykorea.aks.ac.kr',
-  'contents.history.go.kr', 'db.history.go.kr', 'www.history.go.kr',
+  'contents.history.go.kr', 'db.history.go.kr', 'www.history.go.kr', 'sillok.history.go.kr', 'www.wikidata.org',
   'nahf.or.kr', 'www.nahf.or.kr',
   'kci.go.kr', 'www.kci.go.kr',
   'scienceon.kisti.re.kr',

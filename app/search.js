@@ -177,7 +177,12 @@ export function createSearch(els, opts) {
     open: () => setOpen(true),
     close: () => setOpen(false),
     get isOpen() { return isOpen; },
-    /** 데이터를 다 읽으면 사건까지 넣어 색인을 다시 만든다 */
-    invalidate() { index = null; },
+    /** 데이터를 다 읽으면 사건까지 넣어 색인을 다시 만든다. 열려 있으면 결과도 바로 다시 그린다 */
+    invalidate() {
+      index = null;
+      if (isOpen) render();
+    },
+    /** search.json을 미리 읽는다(이름표 자리 힌트 등). 읽은 내용 또는 null */
+    preload() { return load(); },
   };
 }
