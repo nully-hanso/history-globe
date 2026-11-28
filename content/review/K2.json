@@ -1,0 +1,721 @@
+{
+ "group": "K2",
+ "items": [
+  {
+   "kind": "era",
+   "id": "goryeo",
+   "kid_text": "고려는 왕건 임금이 918년에 세운 나라예요. 936년에 갈라져 있던 나라들을 하나로 합치고, 400년 넘게 이어졌어요. 불교가 널리 퍼지고 팔만대장경 같은 멋진 문화를 남겼으며, 거란과 몽골이 쳐들어와도 힘을 모아 나라를 지켜 냈어요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「태조」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0059032"
+    },
+    {
+     "title": "한국민족문화대백과사전 「공민왕」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0004295"
+    }
+   ]
+  },
+  {
+   "kind": "person",
+   "id": "p-wang-geon",
+   "name_ko": "왕건",
+   "hanja": "王建",
+   "born": 877,
+   "died": 943,
+   "life": "877~943",
+   "era": "goryeo",
+   "role": "임금",
+   "songs": [],
+   "kid_text": "왕건은 고려를 세운 첫 임금, 태조예요. 갈라져 있던 나라들을 하나로 합쳐 936년에 다시 한 나라로 만들었어요. 세금을 줄여 백성의 마음을 편하게 해 주고, 불교를 소중히 여겼어요.",
+   "events": [
+    "e-goryeo-unification-936"
+   ],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「태조」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0059032"
+    }
+   ],
+   "more": [],
+   "review_note": "대백과 항목 제목은 「태조」(묘호). 이름은 왕건.",
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-seohui",
+   "name_ko": "서희",
+   "hanja": "徐熙",
+   "born": 942,
+   "died": 998,
+   "life": "942~998",
+   "era": "goryeo",
+   "role": "신하·관리",
+   "songs": [
+    "100"
+   ],
+   "kid_text": "서희는 거란이 쳐들어왔을 때, 싸우는 대신 말로 이야기를 나누어 물리친 신하예요. 거란 장수와 슬기롭게 이야기한 덕분에 압록강 가까이까지 우리 땅을 넓혔어요.",
+   "events": [
+    "e-seohui-talk-993"
+   ],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「서희」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0028321"
+    }
+   ],
+   "more": [],
+   "review_note": null,
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-gang-gamchan",
+   "name_ko": "강감찬",
+   "hanja": "姜邯贊",
+   "born": 948,
+   "died": 1031,
+   "life": "948~1031",
+   "era": "goryeo",
+   "role": "장군",
+   "songs": [
+    "100"
+   ],
+   "kid_text": "강감찬은 거란이 10만 군사를 이끌고 다시 쳐들어왔을 때 귀주에서 크게 물리친 장군이에요. 이 승리 뒤로 거란과 평화롭게 지내게 되었어요. 학문도 뛰어난 신하였어요.",
+   "events": [
+    "e-gwiju-1019"
+   ],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「강감찬」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0000954"
+    }
+   ],
+   "more": [],
+   "review_note": "대백과는 1018년 침공과 귀주에서의 큰 승리를 함께 서술. 귀주 대첩을 1019년으로 가르치는 책도 있어 연도 확인 권장.",
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-choe-chung",
+   "name_ko": "최충",
+   "hanja": "崔沖",
+   "born": 984,
+   "died": 1068,
+   "life": "984~1068",
+   "era": "goryeo",
+   "role": "학자",
+   "songs": [
+    "100"
+   ],
+   "kid_text": "최충은 나이가 들어 벼슬에서 물러난 뒤 구재학당이라는 학교를 세워 제자를 가르친 학자예요. 우리나라 사립 학교의 시작이라고 해요. 사람들은 최충을 '바다 동쪽의 공자'라고 불렀어요.",
+   "events": [],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「최충」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0057700"
+    }
+   ],
+   "more": [],
+   "review_note": null,
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-yun-gwan",
+   "name_ko": "윤관",
+   "hanja": "尹瓘",
+   "born": null,
+   "died": 1111,
+   "life": "?~1111",
+   "era": "goryeo",
+   "role": "장군",
+   "songs": [],
+   "kid_text": "윤관은 북쪽의 여진족을 막으려고 말 탄 군사가 있는 별무반을 만든 장군이에요. 군사를 이끌고 나가 아홉 개의 성을 쌓아 북쪽 땅을 지켰어요.",
+   "events": [
+    "e-yungwan-9seong-1107"
+   ],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「윤관」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0042215"
+    }
+   ],
+   "more": [],
+   "review_note": "출생 연도는 대백과에 '미상'. 9성을 곧 돌려주게 되어 관직에서 물러난 일은 본문에 넣지 않음.",
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-jeong-jungbu",
+   "name_ko": "정중부",
+   "hanja": "鄭仲夫",
+   "born": null,
+   "died": 1179,
+   "life": "?~1179",
+   "era": "goryeo",
+   "role": "장군",
+   "songs": [
+    "100"
+   ],
+   "kid_text": "정중부는 고려의 무신이에요. 1170년에 무신들과 함께 나라의 일을 맡고 있던 문신들을 물러나게 하고 정권을 잡았어요. 이때부터 무신들이 오랫동안 나라를 이끌었어요.",
+   "events": [
+    "e-mushin-1170"
+   ],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「정중부」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0050935"
+    }
+   ],
+   "more": [],
+   "review_note": "대백과 정중부 항목 본문 페이지가 서버 오류로 열리지 않아, 검색 결과의 항목 요약문으로 확인함. 출생 연도 미확인(null). 평가가 엇갈리는 인물이라 사실만 간단히 씀.",
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-gim-busik",
+   "name_ko": "김부식",
+   "hanja": "金富軾",
+   "born": 1075,
+   "died": 1151,
+   "life": "1075~1151",
+   "era": "goryeo",
+   "role": "학자",
+   "songs": [
+    "100"
+   ],
+   "kid_text": "김부식은 우리나라에 남아 있는 오래된 역사책인 삼국사기를 쓴 학자예요. 임금의 명을 받아 신라, 고구려, 백제의 이야기를 정리했어요.",
+   "events": [
+    "e-samguk-sagi-1145"
+   ],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「김부식」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0009275"
+    }
+   ],
+   "more": [],
+   "review_note": "대백과 김부식 항목 본문이 서버 오류로 열리지 않아 검색 결과 요약문으로 확인. 요약문에는 '인종의 명으로 50권 삼국사기 편찬'까지만 있고 편찬 해(1145년)는 확인 못 함(통설). 묘청의 난 진압 등 평가가 엇갈리는 점은 본문에서 뺌.",
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-i-gyubo",
+   "name_ko": "이규보",
+   "hanja": "李奎報",
+   "born": 1168,
+   "died": 1241,
+   "life": "1168~1241",
+   "era": "goryeo",
+   "role": "학자",
+   "songs": [],
+   "kid_text": "이규보는 글을 아주 잘 짓는 고려의 시인이에요. 고구려를 세운 동명왕 이야기를 긴 시로 쓴 동명왕편으로 유명해요. 호는 백운거사였어요.",
+   "events": [],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「이규보」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0043772"
+    }
+   ],
+   "more": [],
+   "review_note": "대백과는 무신 정권에 봉사한 입신출세주의자·보신주의자라는 평가도 소개함. 본문에는 넣지 않음.",
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-gangjwa-chilhyeon",
+   "name_ko": "강좌칠현",
+   "hanja": "江左七賢",
+   "born": null,
+   "died": null,
+   "life": "고려 후기",
+   "era": "goryeo",
+   "role": "모둠",
+   "songs": [
+    "100"
+   ],
+   "kid_text": "강좌칠현은 고려 시대에 모여서 함께 시를 짓던 일곱 명의 글쓰는 벗을 부르는 이름이에요. 이인로, 오세재, 임춘, 조통, 황보항, 함순, 이담지가 그 일곱 사람이고, 죽림칠현이나 죽림고회라고도 불렀어요.",
+   "events": [],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「이규보」(강좌칠현 구성원과 별칭 설명)",
+     "url": "https://encykorea.aks.ac.kr/Article/E0043772"
+    },
+    {
+     "title": "한국민족문화대백과사전 「함순」(죽림고회 일원)",
+     "url": "https://encykorea.aks.ac.kr/Article/E0062157"
+    }
+   ],
+   "more": [],
+   "review_note": "일곱 명의 생몰년은 열어 보지 못해 생략. 이인로·임춘 항목 본문은 서버 오류로 못 열었고 검색 결과 요약만 확인. 시대는 '고려 후기'로만 표기.",
+   "decisions": [],
+   "members": [
+    "이인로",
+    "오세재",
+    "임춘",
+    "조통",
+    "황보항",
+    "함순",
+    "이담지"
+   ]
+  },
+  {
+   "kind": "person",
+   "id": "p-jinul",
+   "name_ko": "지눌",
+   "hanja": "知訥",
+   "born": 1158,
+   "died": 1210,
+   "life": "1158~1210",
+   "era": "goryeo",
+   "role": "스님",
+   "songs": [
+    "100"
+   ],
+   "kid_text": "지눌은 고려의 스님이에요. 스님들이 마음을 닦는 일에 힘쓰자고 모임을 열고, 조계산 송광사에서 가르침을 펼쳤어요. 고려 불교를 새롭게 이끈 스님으로 기억돼요.",
+   "events": [],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「지눌」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0054108"
+    }
+   ],
+   "more": [],
+   "review_note": null,
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-uicheon",
+   "name_ko": "의천",
+   "hanja": "義天",
+   "born": 1055,
+   "died": 1101,
+   "life": "1055~1101",
+   "era": "goryeo",
+   "role": "스님",
+   "songs": [
+    "100"
+   ],
+   "kid_text": "의천은 고려 문종 임금의 아들로 태어나 열한 살에 스님이 되었어요. 송나라에 가서 공부하고 불교 책 3000여 권을 가지고 돌아왔고, 천태종이라는 불교 종파를 세웠어요.",
+   "events": [
+    "e-cheontae-1097"
+   ],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「의천」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0043423"
+    }
+   ],
+   "more": [],
+   "review_note": null,
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-gim-yunhu",
+   "name_ko": "김윤후",
+   "hanja": "金允侯",
+   "born": null,
+   "died": null,
+   "life": "고려 후기",
+   "era": "goryeo",
+   "role": "스님",
+   "songs": [],
+   "kid_text": "김윤후는 스님이었다가 장군이 된 분이에요. 몽골이 쳐들어왔을 때 처인성에서 몽골 장군을 물리쳤고, 충주성에서는 백성과 함께 힘을 모아 성을 지켜 냈어요.",
+   "events": [
+    "e-cheoinseong-1232"
+   ],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「김윤후」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0010122"
+    }
+   ],
+   "more": [],
+   "review_note": "대백과 본문에서 출생·사망 연도 확인 못 함(null).",
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-ilyeon",
+   "name_ko": "일연",
+   "hanja": "一然",
+   "born": 1206,
+   "died": 1289,
+   "life": "1206~1289",
+   "era": "goryeo",
+   "role": "스님",
+   "songs": [
+    "100"
+   ],
+   "kid_text": "일연은 삼국유사를 쓴 스님이에요. 삼국유사에는 고조선과 단군 이야기를 비롯해 옛날 우리 조상들의 재미있는 이야기가 담겨 있어요. 일연은 나중에 나라의 스승인 국사가 되었어요.",
+   "events": [],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「일연」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0047280"
+    }
+   ],
+   "more": [],
+   "review_note": "삼국유사 집필 시작은 1277년 즈음(청도 운문사 시기)이라 대백과 요약에 있으나 완성 연도는 확인 못 해 사건 카드는 만들지 않음.",
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-choe-museon",
+   "name_ko": "최무선",
+   "hanja": "崔茂宣",
+   "born": 1326,
+   "died": 1395,
+   "life": "1326~1395",
+   "era": "goryeo",
+   "role": "과학자·발명가",
+   "songs": [
+    "100"
+   ],
+   "kid_text": "최무선은 우리나라에서 처음으로 화약을 만들어 낸 발명가예요. 바다를 어지럽히던 왜구를 막으려고 화통도감을 세워 대포 같은 무기를 만들었고, 그 무기로 왜구의 배를 물리쳤어요.",
+   "events": [
+    "e-hwatong-1377",
+    "e-jinpo-1380"
+   ],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「최무선」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0057297"
+    }
+   ],
+   "more": [],
+   "review_note": null,
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-gongmin",
+   "name_ko": "공민왕",
+   "hanja": "恭愍王",
+   "born": 1330,
+   "died": 1374,
+   "life": "1330~1374",
+   "era": "goryeo",
+   "role": "임금",
+   "songs": [],
+   "kid_text": "공민왕은 고려의 서른한 번째 임금이에요. 원나라의 간섭에서 벗어나 고려의 힘으로 나라를 다스리려고 여러 가지 개혁을 했어요. 백성의 어려움을 덜어 주려고도 애썼어요.",
+   "events": [
+    "e-gongmin-reform-1356"
+   ],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「공민왕」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0004295"
+    }
+   ],
+   "more": [],
+   "review_note": null,
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-mun-ikjeom",
+   "name_ko": "문익점",
+   "hanja": "文益漸",
+   "born": 1329,
+   "died": 1398,
+   "life": "1329~1398",
+   "era": "goryeo",
+   "role": "학자",
+   "songs": [
+    "100"
+   ],
+   "kid_text": "문익점은 원나라에 다녀오면서 목화씨를 붓대 속에 넣어 가지고 온 학자예요. 그 씨앗을 정성껏 키워 전국에 퍼뜨린 덕분에 사람들이 따뜻한 무명옷을 입을 수 있게 되었어요.",
+   "events": [
+    "e-cotton-1363"
+   ],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「문익점」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0019627"
+    }
+   ],
+   "more": [],
+   "review_note": null,
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-choe-yeong",
+   "name_ko": "최영",
+   "hanja": "崔瑩",
+   "born": 1316,
+   "died": 1388,
+   "life": "1316~1388",
+   "era": "goryeo",
+   "role": "장군",
+   "songs": [
+    "100"
+   ],
+   "kid_text": "최영은 고려 말에 왜구와 홍건적이 쳐들어올 때마다 앞장서서 물리친 장군이에요. 홍산에서 왜구를 크게 무찔렀고, 오랫동안 나라를 지키는 데 힘썼어요.",
+   "events": [
+    "e-hongsan-1376",
+    "e-wihwado-1388"
+   ],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「최영」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0057469"
+    }
+   ],
+   "more": [],
+   "review_note": "대백과 요약: 1388년 요동 정벌을 추진했으나 위화도 회군으로 중단되고 최영은 처형됨. 본문에는 넣지 않음.",
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-jeong-mongju",
+   "name_ko": "정몽주",
+   "hanja": "鄭夢周",
+   "born": 1337,
+   "died": 1392,
+   "life": "1337~1392",
+   "era": "goryeo",
+   "role": "신하·관리",
+   "songs": [
+    "100"
+   ],
+   "kid_text": "정몽주는 고려 말의 학자이자 신하예요. 명나라와 일본에 사신으로 가서 외교를 잘 해냈고, 성균관에서 후배 학자들을 가르쳤어요. 기울어 가는 고려를 끝까지 지키려고 애썼어요.",
+   "events": [],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「정몽주」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0050190"
+    }
+   ],
+   "more": [],
+   "review_note": "고려를 지키려다 세상을 떠난 일(선죽교 일화 등)은 본문에 넣지 않음. 조선 건국과 얽혀 평가가 엇갈리는 부분은 필요하면 more로.",
+   "decisions": []
+  },
+  {
+   "kind": "event",
+   "id": "e-goryeo-unification-936",
+   "name_ko": "후삼국 통일",
+   "year": 936,
+   "lat": 36.12,
+   "lng": 128.34,
+   "kid_text": "왕건 임금은 936년에 지금의 구미 근처 일리천에서 후백제와 마지막으로 겨루어 이겼어요. 이렇게 갈라져 있던 나라들이 하나가 되었어요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「태조」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0059032"
+    }
+   ],
+   "review_note": "일리천 전투는 지금의 경북 구미 일대(일선군). 정확한 지점은 대략 위치.",
+   "decisions": []
+  },
+  {
+   "kind": "event",
+   "id": "e-seohui-talk-993",
+   "name_ko": "서희의 담판",
+   "year": 993,
+   "lat": 39.6,
+   "lng": 125.6,
+   "kid_text": "거란 장수 소손녕이 쳐들어오자 서희가 찾아가 이야기를 나누었어요. 서희의 말솜씨 덕분에 싸우지 않고 거란이 물러갔고, 고려는 압록강 가까이까지 땅을 얻었어요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「서희」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0028321"
+    }
+   ],
+   "review_note": "담판이 이루어진 곳은 청천강 북쪽 안북부 일대로 알려져 있으나 대략 위치(직접 확인한 페이지에는 좌표 없음).",
+   "decisions": []
+  },
+  {
+   "kind": "event",
+   "id": "e-gwiju-1019",
+   "name_ko": "귀주 대첩",
+   "year": 1019,
+   "lat": 40.03,
+   "lng": 125.25,
+   "kid_text": "거란이 10만 군사로 다시 쳐들어왔을 때 강감찬 장군이 귀주에서 크게 이겼어요. 이 싸움 뒤로 고려와 거란은 평화롭게 지냈어요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「강감찬」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0000954"
+    }
+   ],
+   "review_note": "거란의 3차 침입은 1018년 12월, 귀주에서 이긴 것은 1019년 2월이라 교과서 표기(1019년)를 따름. 대백과 「강감찬」은 1018년 침공과 귀주 승리를 함께 서술. 귀주는 지금의 평안북도 구성 일대(대략 위치).",
+   "decisions": []
+  },
+  {
+   "kind": "event",
+   "id": "e-mushin-1170",
+   "name_ko": "무신 정변",
+   "year": 1170,
+   "lat": 37.97,
+   "lng": 126.56,
+   "kid_text": "1170년에 정중부 같은 무신들이 문신들 대신 나라의 일을 맡게 되었어요. 이때부터 무신들이 이끄는 시대가 오래 이어졌어요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「정중부」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0050935"
+    }
+   ],
+   "review_note": "개경(지금의 개성) 일대, 대략 위치.",
+   "decisions": []
+  },
+  {
+   "kind": "event",
+   "id": "e-samguk-sagi-1145",
+   "name_ko": "삼국사기",
+   "year": 1145,
+   "lat": 37.97,
+   "lng": 126.56,
+   "kid_text": "김부식이 임금의 명을 받아 신라, 고구려, 백제의 이야기를 모아 삼국사기를 썼어요. 우리나라에 남아 있는 오래된 역사책이에요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「김부식」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0009275"
+    }
+   ],
+   "review_note": "1145년은 열어 본 페이지(검색 요약)에서 확인하지 못함. 일반 통설이라 부모 확인 권장. 편찬 장소는 개경으로 추정(대략 위치).",
+   "decisions": []
+  },
+  {
+   "kind": "event",
+   "id": "e-cheoinseong-1232",
+   "name_ko": "처인성 전투",
+   "year": 1232,
+   "lat": 37.17,
+   "lng": 127.19,
+   "kid_text": "몽골이 쳐들어왔을 때 스님 김윤후가 처인성에서 몽골 장군을 물리쳤어요. 성 안의 백성들이 함께 힘을 모아 이겨 냈어요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「김윤후」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0010122"
+    }
+   ],
+   "review_note": "처인성은 지금의 경기도 용인 일대(대략 위치).",
+   "decisions": []
+  },
+  {
+   "kind": "event",
+   "id": "e-cheontae-1097",
+   "name_ko": "천태종의 시작",
+   "year": 1097,
+   "lat": 37.97,
+   "lng": 126.56,
+   "kid_text": "의천 스님은 1097년에 국청사에서 천태종이라는 불교 종파를 열었어요. 서로 달랐던 불교 모임들을 하나로 모으려는 뜻이었어요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「의천」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0043423"
+    }
+   ],
+   "review_note": "국청사 위치는 개경 부근으로 짐작되나 확인 못 함(대략 위치).",
+   "decisions": []
+  },
+  {
+   "kind": "event",
+   "id": "e-hwatong-1377",
+   "name_ko": "화통도감",
+   "year": 1377,
+   "lat": 37.97,
+   "lng": 126.56,
+   "kid_text": "최무선은 1377년에 화약과 화약 무기를 만드는 관청인 화통도감을 세웠어요. 여기서 대포 같은 무기를 열여덟 가지나 만들었어요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「최무선」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0057297"
+    }
+   ],
+   "review_note": "설치 장소는 개경으로 추정(대략 위치).",
+   "decisions": []
+  },
+  {
+   "kind": "event",
+   "id": "e-jinpo-1380",
+   "name_ko": "진포 대첩",
+   "year": 1380,
+   "lat": 36.0,
+   "lng": 126.7,
+   "kid_text": "1380년에 왜구가 많은 배를 이끌고 금강 어귀 진포로 쳐들어왔어요. 최무선이 화약 무기를 실은 배로 나가 왜구의 배를 물리쳤어요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「최무선」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0057297"
+    }
+   ],
+   "review_note": "금강 하구(지금의 군산·서천 사이) 대략 위치.",
+   "decisions": []
+  },
+  {
+   "kind": "event",
+   "id": "e-cotton-1363",
+   "name_ko": "목화씨 도입",
+   "year": 1363,
+   "lat": 35.42,
+   "lng": 127.87,
+   "kid_text": "문익점이 원나라에서 목화씨를 가지고 돌아와 고향에서 정성껏 키웠어요. 그 뒤 목화가 전국으로 퍼져 따뜻한 옷감을 얻게 되었어요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「문익점」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0019627"
+    }
+   ],
+   "review_note": "1363년은 대백과 요약의 '1363년 서장관으로 원나라에 갔다가 귀국 때 목화씨를 가져왔다' 서술을 따름(귀국 해 세부는 확인 못 함). 좌표는 경남 산청(고향·재배지) 대략 위치.",
+   "decisions": []
+  },
+  {
+   "kind": "event",
+   "id": "e-gongmin-reform-1356",
+   "name_ko": "공민왕의 개혁",
+   "year": 1356,
+   "lat": 37.97,
+   "lng": 126.56,
+   "kid_text": "공민왕은 1356년에 원나라의 간섭을 줄이려고 개혁을 시작했어요. 원나라에 기대던 사람들을 물러나게 하고 고려의 힘을 되찾으려 했어요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「공민왕」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0004295"
+    }
+   ],
+   "review_note": "개경 일대 대략 위치.",
+   "decisions": []
+  },
+  {
+   "kind": "event",
+   "id": "e-hongsan-1376",
+   "name_ko": "홍산 대첩",
+   "year": 1376,
+   "lat": 36.2,
+   "lng": 126.8,
+   "kid_text": "1376년에 최영 장군이 홍산에서 쳐들어온 왜구를 크게 무찔렀어요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「최영」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0057469"
+    }
+   ],
+   "review_note": "홍산은 지금의 충남 부여 지역(대략 위치).",
+   "decisions": []
+  },
+  {
+   "kind": "event",
+   "id": "e-wihwado-1388",
+   "name_ko": "위화도 회군",
+   "year": 1388,
+   "lat": 40.08,
+   "lng": 124.4,
+   "kid_text": "1388년에 고려 군사가 요동으로 가다가 압록강의 위화도에서 되돌아왔어요. 이 일로 고려는 큰 변화를 맞게 되었어요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「최영」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0057469"
+    }
+   ],
+   "review_note": "이성계의 회군으로 정벌이 중단되고 정권이 바뀐 사건(대백과 최영 항목 설명). 위화도는 압록강 하류, 대략 위치.",
+   "decisions": []
+  }
+ ],
+ "summary": "K2 고려 인물 18건(강좌칠현 모둠 포함)과 고려 시대 소개 1건, 새 사건 13건. 기존 사건 id는 e-yungwan-9seong-1107만 사용. 정중부·김부식·강좌칠현은 항목 본문이 서버 오류로 열리지 않아 검색 결과 요약과 이규보·함순 항목으로 근거를 삼음."
+}

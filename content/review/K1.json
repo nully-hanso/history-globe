@@ -1,0 +1,1039 @@
+{
+ "group": "K1",
+ "items": [
+  {
+   "kind": "era",
+   "id": "gojoseon",
+   "kid_text": "아주 옛날, 우리나라에서 맨 처음 나라가 생겼어요. 그 나라가 고조선이고, 단군이 세웠다고 전해져요. 고조선은 오랫동안 이어지다 힘이 약해져 사라졌어요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「단군」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0013538"
+    }
+   ]
+  },
+  {
+   "kind": "era",
+   "id": "yeoreo",
+   "kid_text": "고조선 뒤에는 한반도와 만주 곳곳에 작은 나라들이 생겼어요. 부여, 옥저, 마한 같은 나라들이 있었고, 사로국처럼 훗날 큰 나라가 되는 곳도 있었어요. 이 나라들이 자라서 고구려, 백제, 신라가 되었어요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「동명성왕」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0016431"
+    },
+    {
+     "title": "한국민족문화대백과사전 「혁거세거서간」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0063242"
+    }
+   ]
+  },
+  {
+   "kind": "era",
+   "id": "samguk",
+   "kid_text": "고구려, 백제, 신라 세 나라와 가야가 서로 겨루며 함께 자랐어요. 세 나라는 번갈아 가장 강해지며 땅을 넓혔고, 불교를 받아들이고 문화를 꽃피웠어요. 마침내 신라가 당나라와 손잡고 백제와 고구려를 무너뜨려요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「광개토왕」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0005057"
+    },
+    {
+     "title": "한국민족문화대백과사전 「근초고왕」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0007465"
+    },
+    {
+     "title": "한국민족문화대백과사전 「진흥왕」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0055013"
+    }
+   ]
+  },
+  {
+   "kind": "era",
+   "id": "nambuk",
+   "kid_text": "신라가 삼국을 하나로 합친 뒤, 북쪽에는 대조영이 세운 발해가 있었어요. 남쪽의 신라와 북쪽의 발해를 합쳐 남북국 시대라고 불러요. 신라에서는 불국사 같은 훌륭한 문화가 꽃피었고, 장보고는 바다를 누볐어요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「문무왕」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0019473"
+    },
+    {
+     "title": "한국민족문화대백과사전 「고왕」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0003841"
+    },
+    {
+     "title": "한국민족문화대백과사전 「장보고」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0048474"
+    }
+   ]
+  },
+  {
+   "kind": "person",
+   "id": "p-dangun",
+   "name_ko": "단군",
+   "hanja": "檀君",
+   "born": null,
+   "died": null,
+   "life": "기원전 2333년 고조선을 세웠다고 전해져요",
+   "era": "gojoseon",
+   "role": "임금",
+   "songs": [
+    "100"
+   ],
+   "kid_text": "단군은 우리나라 첫 나라인 고조선을 세운 임금이라고 전해져요. 하늘님의 손자인 환웅의 아들로, 아사달이라는 곳에 도읍을 정했대요. 단군 이야기는 『삼국유사』라는 옛 책에 실려 있어요.",
+   "events": [
+    "e-gojoseon-founding-2333"
+   ],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「단군」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0013538"
+    }
+   ],
+   "more": [],
+   "review_note": "단군 이야기는 건국 신화예요. 실제 인물인지, 건국 연대가 정확한지는 학계에서 달리 보는 의견이 있어 본문은 모두 '전해져요'로 썼어요. 아사달의 위치도 정확히 알려져 있지 않아요.",
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-jumong",
+   "name_ko": "주몽",
+   "hanja": "朱蒙",
+   "born": -58,
+   "died": -19,
+   "life": "기원전 58~기원전 19",
+   "era": "yeoreo",
+   "role": "임금",
+   "songs": [
+    "100"
+   ],
+   "kid_text": "주몽은 고구려를 세운 임금이라고 전해져요. 활을 아주 잘 쏘아서 '주몽'이라는 이름을 얻었대요. 부여를 떠나 졸본 땅에서 나라를 열었다고 해요. 시호는 동명성왕이에요.",
+   "events": [
+    "e-goguryeo-founding-37bc"
+   ],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「동명성왕」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0016431"
+    }
+   ],
+   "more": [],
+   "review_note": "대백과 항목은 「동명성왕」이에요. 주몽 이야기는 건국 설화(알에서 태어났다는 이야기 등)가 중심이고 생몰년·건국 연대에 불확실한 점이 있어 '전해져요'로 썼어요. 노래의 '주몽'은 이 인물이에요.",
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-onjo",
+   "name_ko": "온조",
+   "hanja": "溫祚",
+   "born": null,
+   "died": 28,
+   "life": "?~서기 28년",
+   "era": "yeoreo",
+   "role": "임금",
+   "songs": [
+    "100"
+   ],
+   "kid_text": "온조는 백제를 세운 첫 임금이에요. 한강 가까이 위례성에 도읍을 정하고 나라의 기틀을 닦았다고 전해져요. 백제는 이때부터 점점 커졌어요.",
+   "events": [
+    "e-baekje-founding-18bc"
+   ],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「온조왕」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0038871"
+    }
+   ],
+   "more": [],
+   "review_note": "대백과 항목은 「온조왕」이에요. 백제 건국 시기는 기원전 18년 또는 3세기 후반으로 보는 등 견해가 갈리고, 온조의 아버지가 누구인지도 기록마다 달라서 본문에 넣지 않았어요. 위례성의 정확한 위치도 대략으로만 표시했어요.",
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-bak-hyeokgeose",
+   "name_ko": "박혁거세",
+   "hanja": "朴赫居世",
+   "born": -69,
+   "died": 4,
+   "life": "기원전 69~서기 4",
+   "era": "yeoreo",
+   "role": "임금",
+   "songs": [
+    "100"
+   ],
+   "kid_text": "박혁거세는 신라를 세운 첫 임금이라고 전해져요. 커다란 알에서 태어났다는 이야기가 『삼국사기』와 『삼국유사』에 나와요. 여섯 마을의 어른들이 임금으로 모시고, 지금의 경주에서 나라를 열었대요.",
+   "events": [
+    "e-silla-founding-57bc"
+   ],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「혁거세거서간」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0063242"
+    }
+   ],
+   "more": [],
+   "review_note": "대백과 항목은 「혁거세거서간」이에요. 알에서 태어났다는 건국 신화가 있어 '전해져요'로 썼어요. 생몰년도 신화의 기록을 따른 것이에요.",
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-geunchogo",
+   "name_ko": "근초고왕",
+   "hanja": "近肖古王",
+   "born": null,
+   "died": 375,
+   "life": "?~375년",
+   "era": "samguk",
+   "role": "임금",
+   "songs": [],
+   "kid_text": "근초고왕은 백제의 열세 번째 임금으로, 백제를 가장 크고 강한 나라로 키웠어요. 남쪽으로는 마한의 남은 땅까지 아울렀고, 북쪽으로는 평양성까지 나아가 고구려와 겨뤘어요. 백제의 힘이 가장 컸던 때가 이 무렵이에요.",
+   "events": [
+    "e-pyeongyang-371"
+   ],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「근초고왕」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0007465"
+    }
+   ],
+   "more": [],
+   "review_note": "고구려 고국원왕이 전사했다는 서술은 본문에서 뺐어요(전쟁 장면).",
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-gimsuro",
+   "name_ko": "김수로왕",
+   "hanja": "金首露王",
+   "born": null,
+   "died": 199,
+   "life": "?~199년 (전해짐)",
+   "era": "samguk",
+   "role": "임금",
+   "songs": [],
+   "kid_text": "김수로왕은 금관가야를 세운 첫 임금이라고 전해져요. 하늘에서 내려온 금빛 상자 속 알에서 태어났다는 이야기가 『삼국유사』에 있어요. 바다 건너 아유타국에서 온 허황옥을 왕비로 맞았다고도 해요.",
+   "events": [
+    "e-gaya-founding-42"
+   ],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「수로왕」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0031325"
+    }
+   ],
+   "more": [],
+   "review_note": "대백과 항목은 「수로왕」이에요. 건국 설화(알 이야기, 허황옥 이야기)에 바탕한 서술이라 '전해져요'로 썼고, 건국 해 42년도 설화 속 기록이에요.",
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-jangsu",
+   "name_ko": "장수왕",
+   "hanja": "長壽王",
+   "born": 394,
+   "died": 491,
+   "life": "394~491년",
+   "era": "samguk",
+   "role": "임금",
+   "songs": [],
+   "kid_text": "장수왕은 광개토 대왕의 아들로, 아주 오래 임금 자리에 있었어요. 도읍을 국내성에서 넓은 평양으로 옮기고 남쪽으로 땅을 넓혔어요. 아버지의 업적을 기리는 광개토 대왕릉비도 세웠어요.",
+   "events": [
+    "e-pyeongyang-move-427",
+    "e-gwanggaeto-stele-414"
+   ],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「장수왕」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0048605"
+    }
+   ],
+   "more": [],
+   "review_note": "대백과는 재위를 413~491년, 같은 항목 첫머리는 413~490년으로 적어요. 사망 연도는 491년으로 썼어요. 백제 개로왕 사망 등 전쟁 장면은 뺐어요.",
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-gwanggaeto",
+   "name_ko": "광개토 대왕",
+   "hanja": "廣開土王",
+   "born": 374,
+   "died": 412,
+   "life": "374~412년",
+   "era": "samguk",
+   "role": "임금",
+   "songs": [
+    "100"
+   ],
+   "kid_text": "광개토 대왕은 고구려의 열아홉 번째 임금으로, 고구려의 땅을 크게 넓혔어요. 아들 장수왕이 큰 비석을 세워 그 업적을 기록했어요. 이 비석이 광개토 대왕릉비예요.",
+   "events": [
+    "e-gwanggaeto-stele-414"
+   ],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「광개토왕」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0005057"
+    }
+   ],
+   "more": [],
+   "review_note": "사망 연도가 비석 기록은 412년, 『삼국사기』는 413년이라 412년으로 쓰고 여기에 적어 둬요. 대백과 항목은 「광개토왕」이에요.",
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-isabu",
+   "name_ko": "이사부",
+   "hanja": "異斯夫",
+   "born": null,
+   "died": null,
+   "life": "생몰년을 알 수 없어요",
+   "era": "samguk",
+   "role": "장군",
+   "songs": [
+    "100"
+   ],
+   "kid_text": "이사부는 신라의 장군이에요. 512년에 바다 건너 우산국을 신라 땅으로 만들었어요. 한강 위쪽 땅을 넓히고 가야를 신라에 아우르는 데도 큰 몫을 했어요.",
+   "events": [
+    "e-usanguk-512",
+    "e-daegaya-562"
+   ],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「이사부」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0044524"
+    }
+   ],
+   "more": [],
+   "review_note": "전해 오는 '나무 사자' 이야기는 이번 근거에서 확인하지 않아 쓰지 않았어요.",
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-baekgyeol",
+   "name_ko": "백결 선생",
+   "hanja": "百結先生",
+   "born": null,
+   "died": null,
+   "life": "생몰년을 알 수 없어요",
+   "era": "samguk",
+   "role": "예술가",
+   "songs": [
+    "100"
+   ],
+   "kid_text": "백결 선생은 신라의 음악가예요. 옷을 백 번이나 기워 입을 만큼 가난했지만 악기 연주를 즐겼어요. 설날이 가까워 떡방아 소리가 들리자, 방아 찧는 소리를 연주해 아내를 달래 주었다고 전해져요. 그 음악이 '방아악'이라는 이름으로 전해져요.",
+   "events": [],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「백결선생」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0021971"
+    }
+   ],
+   "more": [],
+   "review_note": "이름·생몰년이 알려지지 않았고 영해 박씨 족보는 박문량이라 적는 등 기록이 갈려요. 대백과가 악기를 '가야금'과 '거문고'로 섞어 적어서 본문에는 '악기'라고만 썼어요. 방아악(대악)은 후대에 그렇게 불렸다고 '전해져요'.",
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-eulji-mundeok",
+   "name_ko": "을지문덕",
+   "hanja": "乙支文德",
+   "born": null,
+   "died": null,
+   "life": "생몰년을 알 수 없어요",
+   "era": "samguk",
+   "role": "장군",
+   "songs": [],
+   "kid_text": "을지문덕은 고구려의 장군이에요. 612년에 수나라의 큰 군대가 쳐들어왔을 때 지혜로운 작전으로 물리쳤어요. 이 싸움을 살수 대첩이라고 해요.",
+   "events": [
+    "e-salsu-612"
+   ],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「을지문덕」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0042969"
+    }
+   ],
+   "more": [],
+   "review_note": null,
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-jinheung",
+   "name_ko": "진흥왕",
+   "hanja": "眞興王",
+   "born": 534,
+   "died": 576,
+   "life": "534~576년",
+   "era": "samguk",
+   "role": "임금",
+   "songs": [],
+   "kid_text": "진흥왕은 신라의 스물네 번째 임금이에요. 한강 둘레 땅을 차지해 신라의 땅을 이전보다 훨씬 넓혔어요. 불교를 널리 퍼뜨리고 화랑도를 만들어 훌륭한 젊은이를 길렀어요.",
+   "events": [
+    "e-hangang-553",
+    "e-daegaya-562"
+   ],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「진흥왕」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0055013"
+    }
+   ],
+   "more": [],
+   "review_note": "태어난 해가 534년(또는 526년)으로 기록이 달라요. 대백과 첫 숫자인 534년을 썼어요.",
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-ureuk",
+   "name_ko": "우륵",
+   "hanja": "于勒",
+   "born": null,
+   "died": null,
+   "life": "생몰년을 알 수 없어요",
+   "era": "samguk",
+   "role": "예술가",
+   "songs": [],
+   "kid_text": "우륵은 가야의 음악가예요. 가야의 임금이 부탁해서 가야금 곡 열두 곡을 지었어요. 가야가 어지러워지자 가야금을 들고 신라로 가서 제자들에게 음악을 가르쳤어요.",
+   "events": [
+    "e-daegaya-562"
+   ],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「우륵」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0039864"
+    }
+   ],
+   "more": [],
+   "review_note": "우륵이 속한 가야는 대가야로 추정된다고 해요(대백과). 생몰년은 알려지지 않았어요.",
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-muryeong",
+   "name_ko": "무령왕",
+   "hanja": "武寧王",
+   "born": 462,
+   "died": 523,
+   "life": "462~523년",
+   "era": "samguk",
+   "role": "임금",
+   "songs": [],
+   "kid_text": "무령왕은 백제의 스물다섯 번째 임금이에요. 어지러웠던 백제를 안정시키고 백성들의 살림을 돌보았어요. 중국 남쪽 나라 양과도 사이좋게 지냈어요.",
+   "events": [],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「무령왕」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0019017"
+    }
+   ],
+   "more": [],
+   "review_note": "무령왕릉(공주 송산리 고분군) 발굴은 이번 근거에서 열어 보지 않아 본문과 사건에 넣지 않았어요. 필요하면 추가 조사해요.",
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-seondeok",
+   "name_ko": "선덕 여왕",
+   "hanja": "善德女王",
+   "born": null,
+   "died": 647,
+   "life": "?~647년",
+   "era": "samguk",
+   "role": "임금",
+   "songs": [],
+   "kid_text": "선덕 여왕은 신라의 첫 여왕이에요. 황룡사에 커다란 아홉 층 나무탑을 세우는 등 나라의 힘을 모으려고 애썼어요. 별을 관측하던 첨성대가 이 무렵 세워졌어요.",
+   "events": [
+    "e-cheomseongdae-632"
+   ],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「선덕여왕」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0028652"
+    }
+   ],
+   "more": [],
+   "review_note": "첨성대가 선덕 여왕 때 세워졌다는 점은 기존 사건 목록(632년)을 따랐고, 대백과 선덕여왕 항목 요약에는 첨성대가 나오지 않아요. 첫 여왕이라는 표현도 이 항목에서 직접 확인하지 못했어요.",
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-taejong-muyeol",
+   "name_ko": "태종 무열왕",
+   "hanja": "太宗武烈王",
+   "born": 603,
+   "died": 661,
+   "life": "603~661년",
+   "era": "samguk",
+   "role": "임금",
+   "songs": [],
+   "kid_text": "태종 무열왕은 이름이 김춘추이고 신라의 스물아홉 번째 임금이에요. 처남 김유신과 힘을 합쳐 나라를 이끌었어요. 당나라와 손잡고 백제를 물리쳐 삼국 통일의 길을 열었어요.",
+   "events": [
+    "e-baekje-fall-660"
+   ],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「태종무열왕」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0059042"
+    }
+   ],
+   "more": [],
+   "review_note": "대백과 개설·가계 위주로 확인했고, 백제 정벌은 의자왕 항목(나당연합군)과 문무왕 항목(660년 소정방과 연합)으로 교차 확인했어요.",
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-uija",
+   "name_ko": "의자왕",
+   "hanja": "義慈王",
+   "born": null,
+   "died": 660,
+   "life": "?~660년",
+   "era": "samguk",
+   "role": "임금",
+   "songs": [
+    "100"
+   ],
+   "kid_text": "의자왕은 백제의 마지막 임금이에요. 부모를 잘 모시고 형제와 사이가 좋아 '해동증자'라고 불렸어요. 660년에 신라와 당나라 연합군에게 져서 백제는 문을 닫게 되었어요.",
+   "events": [
+    "e-baekje-fall-660",
+    "e-hwangsanbeol-660"
+   ],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「의자왕」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0043357"
+    }
+   ],
+   "more": [],
+   "review_note": "평가가 엇갈릴 수 있는 일화(마지막 모습 등)는 이번 근거에서 확인하지 못해 본문에 넣지 않았어요.",
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-gyebaek",
+   "name_ko": "계백",
+   "hanja": "階伯",
+   "born": null,
+   "died": 660,
+   "life": "?~660년",
+   "era": "samguk",
+   "role": "장군",
+   "songs": [
+    "100"
+   ],
+   "kid_text": "계백은 백제의 장군이에요. 660년에 신라와 당나라의 큰 군대가 쳐들어오자 오천 명의 결사대를 이끌고 황산벌에서 맞섰어요. 나라를 지키려는 마음이 아주 굳센 장군으로 기억돼요.",
+   "events": [
+    "e-hwangsanbeol-660"
+   ],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「계백」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0003142"
+    }
+   ],
+   "more": [],
+   "review_note": "대백과가 전하는 처자를 직접 죽였다는 대목은 폭력 장면이라 본문에 넣지 않았어요.",
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-gwanchang",
+   "name_ko": "관창",
+   "hanja": "官昌",
+   "born": 645,
+   "died": 660,
+   "life": "645~660년",
+   "era": "samguk",
+   "role": "장군",
+   "songs": [
+    "100"
+   ],
+   "kid_text": "관창은 신라의 어린 화랑이에요. 열여섯 살쯤 어린 나이에 아버지를 따라 황산벌 싸움에 나갔어요. 두려워하지 않는 용기로 신라 군사들의 마음을 북돋웠다고 전해져요.",
+   "events": [
+    "e-hwangsanbeol-660"
+   ],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「관창」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0005015"
+    }
+   ],
+   "more": [],
+   "review_note": "결말(붙잡혔다가 돌려보내진 뒤의 일)은 폭력 장면이라 본문에서 뺐어요. 나이는 대백과 생몰년(645~660)에서 계산한 값이에요.",
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-gim-yusin",
+   "name_ko": "김유신",
+   "hanja": "金庾信",
+   "born": 595,
+   "died": 673,
+   "life": "595~673년",
+   "era": "samguk",
+   "role": "장군",
+   "songs": [
+    "100"
+   ],
+   "kid_text": "김유신은 신라의 장군이에요. 가야 왕족의 후손이었고, 태종 무열왕과 문무왕을 도와 삼국을 하나로 만드는 데 앞장섰어요. 나라가 가장 어려울 때마다 군대를 이끈 믿음직한 장군이었어요.",
+   "events": [
+    "e-samguk-unification-676",
+    "e-hwangsanbeol-660"
+   ],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「김유신」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0010086"
+    }
+   ],
+   "more": [],
+   "review_note": null,
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-munmu",
+   "name_ko": "문무왕",
+   "hanja": "文武王",
+   "born": null,
+   "died": 681,
+   "life": "?~681년",
+   "era": "nambuk",
+   "role": "임금",
+   "songs": [
+    "100"
+   ],
+   "kid_text": "문무왕은 태종 무열왕의 맏아들이에요. 고구려와 백제를 무너뜨리고 당나라 군대까지 몰아내 삼국 통일을 이루었어요. 이름은 법민이에요.",
+   "events": [
+    "e-samguk-unification-676"
+   ],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「문무왕」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0019473"
+    }
+   ],
+   "more": [],
+   "review_note": "'죽어서 바다의 용이 되어 나라를 지키겠다' 이야기는 이번 근거에서 확인하지 않아 쓰지 않았어요.  시대(남북국)는 프로젝트 시대 구분(676년~)을 따랐어요.",
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-wonhyo",
+   "name_ko": "원효",
+   "hanja": "元曉",
+   "born": 617,
+   "died": 686,
+   "life": "617~686년",
+   "era": "nambuk",
+   "role": "스님",
+   "songs": [
+    "100"
+   ],
+   "kid_text": "원효는 신라의 스님이에요. 책을 많이 써서 불교의 어려운 뜻을 쉽게 풀어 주었어요. 절 밖으로 나가 '누구나 부처님을 따를 수 있다'며 백성들에게 불교를 알렸어요.",
+   "events": [],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「원효」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0040908"
+    }
+   ],
+   "more": [],
+   "review_note": "대백과 '원효' 항목은 검색 목록에 안 잡혀서 주소를 직접 찾아 확인했어요(E0040908). 해골 물 이야기 등 설화는 쓰지 않았어요.",
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-hyecho",
+   "name_ko": "혜초",
+   "hanja": "慧超",
+   "born": null,
+   "died": null,
+   "life": "700년 무렵~?",
+   "era": "nambuk",
+   "role": "스님",
+   "songs": [
+    "100"
+   ],
+   "kid_text": "혜초는 신라의 스님이에요. 당나라로 건너가 공부한 뒤 인도까지 먼 여행을 했어요. 보고 들은 것을 『왕오천축국전』이라는 책에 남겼어요.",
+   "events": [],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「혜초」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0063646"
+    }
+   ],
+   "more": [],
+   "review_note": "여행 경로와 책 발견 경위는 이번 근거에서 자세히 확인하지 않아 간단히만 썼어요.",
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-uisang",
+   "name_ko": "의상",
+   "hanja": "義湘",
+   "born": 625,
+   "died": 702,
+   "life": "625~702년",
+   "era": "nambuk",
+   "role": "스님",
+   "songs": [],
+   "kid_text": "의상은 신라의 스님이에요. 당나라에 가서 화엄이라는 불교 공부를 하고 돌아와 우리나라에 퍼뜨렸어요. 그래서 '해동 화엄의 첫 스님'으로 모셔져요.",
+   "events": [],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「의상」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0043250"
+    }
+   ],
+   "more": [],
+   "review_note": "대백과에 같은 이름의 잡지 항목(E0043251)이 있어 인물 항목(E0043250)으로 확인했어요.",
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-seolchong",
+   "name_ko": "설총",
+   "hanja": "薛聰",
+   "born": 655,
+   "died": null,
+   "life": "655년?~",
+   "era": "nambuk",
+   "role": "학자",
+   "songs": [],
+   "kid_text": "설총은 원효 스님의 아들로, 신라의 유명한 학자예요. 우리말을 한자로 적는 방법인 이두를 모아 정리했다고 알려져 있어요. 임금님께 꽃 이야기로 깨우침을 드린 「화왕계」가 전해져요.",
+   "events": [],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「설총」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0029102"
+    }
+   ],
+   "more": [],
+   "review_note": "'설총이 이두를 만들었다'는 설은 틀린 것으로 대백과가 설명해요. 그래서 '정리했다'로 썼어요. 출생은 654~660년 사이로 보며 655년은 대백과 기본정보 값이에요.",
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-gim-daeseong",
+   "name_ko": "김대성",
+   "hanja": "金大城",
+   "born": 700,
+   "died": 774,
+   "life": "700~774년",
+   "era": "nambuk",
+   "role": "신하·관리",
+   "songs": [],
+   "kid_text": "김대성은 신라의 높은 벼슬을 지낸 사람이에요. 불국사를 짓는 일을 맡았다고 전해져요. 가난한 집에서 태어났다는 이야기도 옛 책에 남아 있어요.",
+   "events": [
+    "e-bulguksa-751"
+   ],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「김대성」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0008915"
+    }
+   ],
+   "more": [],
+   "review_note": "불국사·석굴암 창건 설화(전생 이야기)가 있어 '전해져요'로 썼어요. 석굴암은 이번 근거에서 확인하지 못했어요.",
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-dae-joyeong",
+   "name_ko": "대조영",
+   "hanja": "大祚榮",
+   "born": null,
+   "died": 719,
+   "life": "?~719년",
+   "era": "nambuk",
+   "role": "임금",
+   "songs": [
+    "100"
+   ],
+   "kid_text": "대조영은 발해를 세운 첫 임금이에요. 고구려가 무너진 뒤 고구려 사람들과 말갈 사람들을 이끌고 동쪽으로 옮겨 갔어요. 698년에 동모산에서 나라를 열어 발해의 기틀을 세웠어요.",
+   "events": [
+    "e-balhae-698"
+   ],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「고왕」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0003841"
+    }
+   ],
+   "more": [],
+   "review_note": "대백과 항목은 「고왕」(발해 제1대)이에요. 아버지·건국 과정에 대해 『구당서』와 『오대회요』 기록이 달라요. 발해 건국 위치는 동모산(지금의 중국 지린성 돈화 일대) 대략 위치로 표시했어요.",
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-jang-bogo",
+   "name_ko": "장보고",
+   "hanja": "張保皐",
+   "born": null,
+   "died": 846,
+   "life": "?~846년",
+   "era": "nambuk",
+   "role": "상인·기업가",
+   "songs": [
+    "100"
+   ],
+   "kid_text": "장보고는 바다에서 크게 활약한 사람이에요. 완도에 청해진이라는 바다 기지를 만들어 신라와 당나라, 일본을 오가는 배 무역을 이끌었어요. 신라 사람들이 바다에서 안전하게 다닐 수 있게 지켜 주었어요.",
+   "events": [
+    "e-cheonghaejin-828"
+   ],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「장보고」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0048474"
+    }
+   ],
+   "more": [],
+   "review_note": "청해진 설치(828년)는 기존 사건을 따랐어요. 해적 소탕과 정치 참여, 죽음에 이른 경위는 본문에서 뺐어요.",
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-choe-chiwon",
+   "name_ko": "최치원",
+   "hanja": "崔致遠",
+   "born": 857,
+   "died": null,
+   "life": "857년~",
+   "era": "nambuk",
+   "role": "학자",
+   "songs": [],
+   "kid_text": "최치원은 신라의 큰 학자예요. 어려서 당나라에 유학해 그곳에서 글솜씨로 이름을 날렸어요. 신라로 돌아와 나라를 바로잡으려 애썼고 훌륭한 글을 많이 남겼어요.",
+   "events": [],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「최치원」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0057711"
+    }
+   ],
+   "more": [],
+   "review_note": "대백과가 쓰는 시대 표기가 '통일신라'라 남북국시대 안에 두었어요. 사망 연도는 알려져 있지 않아요(대백과 요약에는 없음).",
+   "decisions": []
+  },
+  {
+   "kind": "event",
+   "id": "e-gojoseon-founding-2333",
+   "name_ko": "고조선 건국",
+   "year": -2333,
+   "lat": 39.02,
+   "lng": 125.75,
+   "kid_text": "단군이 아사달에 도읍을 정하고 우리나라 첫 나라 고조선을 세웠다고 전해져요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「단군」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0013538"
+    }
+   ],
+   "review_note": "건국 신화입니다. 연대는 『삼국유사』가 인용한 기록에 따른 것이고, 아사달 위치는 '대략 위치'(평양 부근)예요.",
+   "decisions": []
+  },
+  {
+   "kind": "event",
+   "id": "e-goguryeo-founding-37bc",
+   "name_ko": "고구려 건국",
+   "year": -37,
+   "lat": 41.27,
+   "lng": 125.35,
+   "kid_text": "주몽이 졸본 땅에서 고구려를 세웠다고 전해져요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「동명성왕」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0016431"
+    }
+   ],
+   "review_note": "'대략 위치': 졸본은 지금의 중국 랴오닝성 환런 일대로 보며 정확한 지점은 알 수 없어요(위치는 이번 근거에서 직접 확인하지 못해 일반 지식을 따랐어요).",
+   "decisions": []
+  },
+  {
+   "kind": "event",
+   "id": "e-baekje-founding-18bc",
+   "name_ko": "백제 건국",
+   "year": -18,
+   "lat": 37.54,
+   "lng": 127.12,
+   "kid_text": "온조가 한강 가까이 위례성에서 백제를 세웠어요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「온조왕」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0038871"
+    }
+   ],
+   "review_note": "건국 시기는 견해 차이(기원전 18년 vs 3세기 후반). 위례성은 '대략 위치'(지금의 서울 동남쪽 한강 일대)예요.",
+   "decisions": []
+  },
+  {
+   "kind": "event",
+   "id": "e-silla-founding-57bc",
+   "name_ko": "신라 건국",
+   "year": -57,
+   "lat": 35.84,
+   "lng": 129.21,
+   "kid_text": "여섯 마을의 어른들이 박혁거세를 임금으로 모시고 사로국, 곧 신라의 시작을 열었어요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「혁거세거서간」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0063242"
+    }
+   ],
+   "review_note": "'대략 위치': 경주 시내.",
+   "decisions": []
+  },
+  {
+   "kind": "event",
+   "id": "e-gaya-founding-42",
+   "name_ko": "금관가야 건국",
+   "year": 42,
+   "lat": 35.23,
+   "lng": 128.88,
+   "kid_text": "김수로왕이 가락 땅에서 금관가야를 세웠다고 전해져요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「수로왕」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0031325"
+    }
+   ],
+   "review_note": "건국 설화 속 연대(42년). '대략 위치': 지금의 김해.",
+   "decisions": []
+  },
+  {
+   "kind": "event",
+   "id": "e-pyeongyang-371",
+   "name_ko": "평양성 전투",
+   "year": 371,
+   "lat": 39.02,
+   "lng": 125.76,
+   "kid_text": "백제 근초고왕이 군사를 이끌고 평양성까지 나아가 고구려와 겨뤘어요. 백제의 힘이 가장 컸던 때예요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「근초고왕」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0007465"
+    }
+   ],
+   "review_note": "'대략 위치': 평양 시가지. 고국원왕 전사 서술은 뺐어요.",
+   "decisions": []
+  },
+  {
+   "kind": "event",
+   "id": "e-pyeongyang-move-427",
+   "name_ko": "고구려 평양 천도",
+   "year": 427,
+   "lat": 39.07,
+   "lng": 125.85,
+   "kid_text": "장수왕은 나라의 중심을 국내성에서 넓은 평양성으로 옮겼어요. 남쪽으로 땅을 넓히려는 뜻이었어요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「장수왕」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0048605"
+    }
+   ],
+   "review_note": "대백과는 평양성을 평양 시가지 동북쪽 6~7km 대성산성 일대로 설명해요. 좌표는 대략 위치예요.",
+   "decisions": []
+  },
+  {
+   "kind": "event",
+   "id": "e-usanguk-512",
+   "name_ko": "우산국 복속",
+   "year": 512,
+   "lat": 37.48,
+   "lng": 130.9,
+   "kid_text": "신라 장군 이사부가 바다 건너 우산국을 신라 땅으로 만들었어요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「이사부」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0044524"
+    }
+   ],
+   "review_note": "'대략 위치': 울릉도(우산국의 중심)로 봤어요. 이 연결은 대백과 이사부 항목에 우산국 정벌이 있다는 점만 확인했어요.",
+   "decisions": []
+  },
+  {
+   "kind": "event",
+   "id": "e-hangang-553",
+   "name_ko": "신라의 한강 하류 차지",
+   "year": 553,
+   "lat": 37.55,
+   "lng": 126.99,
+   "kid_text": "진흥왕 때 신라가 한강 아래쪽 땅을 차지하고 신주를 두었어요. 이곳에서 바닷길로 중국과 직접 오갈 수 있게 되었어요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「진흥왕」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0055013"
+    }
+   ],
+   "review_note": "'대략 위치': 한강 하류 일대.",
+   "decisions": []
+  },
+  {
+   "kind": "event",
+   "id": "e-daegaya-562",
+   "name_ko": "대가야 합병",
+   "year": 562,
+   "lat": 35.73,
+   "lng": 128.26,
+   "kid_text": "이사부가 신라 군대를 이끌고 나가 대가야를 신라에 아우르고, 가야 땅이 모두 신라 땅이 되었어요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「진흥왕」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0055013"
+    }
+   ],
+   "review_note": "'대략 위치': 지금의 경북 고령. 이사부 항목에도 같은 내용이 있어요.",
+   "decisions": []
+  },
+  {
+   "kind": "event",
+   "id": "e-hwangsanbeol-660",
+   "name_ko": "황산벌 싸움",
+   "year": 660,
+   "lat": 36.2,
+   "lng": 127.09,
+   "kid_text": "신라 군대와 백제 군대가 황산벌에서 만났어요. 백제의 계백 장군과 신라의 화랑 관창의 이야기가 전해져요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「계백」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0003142"
+    }
+   ],
+   "review_note": "'대략 위치': 지금의 충남 논산 연산 일대(대백과: 황산은 지금의 충청남도 연산).",
+   "decisions": []
+  },
+  {
+   "kind": "event",
+   "id": "e-baekje-fall-660",
+   "name_ko": "백제의 마지막",
+   "year": 660,
+   "lat": 36.28,
+   "lng": 126.91,
+   "kid_text": "660년에 신라와 당나라 연합군에 져서 백제의 마지막 임금 의자왕 때 나라가 끝났어요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「의자왕」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0043357"
+    }
+   ],
+   "review_note": "'대략 위치': 사비(지금의 충남 부여).",
+   "decisions": []
+  },
+  {
+   "kind": "event",
+   "id": "e-balhae-698",
+   "name_ko": "발해 건국",
+   "year": 698,
+   "lat": 43.37,
+   "lng": 128.23,
+   "kid_text": "대조영이 고구려 사람들과 말갈 사람들을 이끌고 동모산에서 진(발해)이라는 나라를 열었어요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「고왕」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0003841"
+    }
+   ],
+   "review_note": "'대략 위치': 동모산(지금의 중국 지린성 둔화 일대). 건국 해 698년 외에 이설이 있고 국호는 처음에 진(震)이었어요.",
+   "decisions": []
+  }
+ ],
+ "summary": "K1: 사람 29명(고조선·여러 나라·삼국과 가야·남북국 초중기), 시대 소개 4개, 새 사건 13개. 각 인물은 한국민족문화대백과 인물 항목을 직접 열어 확인했어요."
+}

@@ -1,0 +1,20 @@
+{
+ "wide": {
+  "file": "wide.webp",
+  "w": 1186,
+  "h": 960,
+  "west": 112,
+  "east": 138,
+  "south": 32.5,
+  "north": 48.5
+ },
+ "near": {
+  "file": "near.webp",
+  "w": 1416,
+  "h": 1236,
+  "west": 120.5,
+  "east": 135.5,
+  "south": 33,
+  "north": 43.3
+ }
+}

@@ -1,0 +1,1320 @@
+{
+ "song100_source": "https://ko.wikipedia.org/wiki/한국을_빛낸_100명의_위인들",
+ "song40": {
+  "title": null,
+  "source": "웹 검색 2회(40위인 노래/동요 위인 40명)로도 해당 곡을 찾지 못함",
+  "found": false
+ },
+ "notes": "[100명 노래] ko.wikipedia 문서의 인물 표(이름만)를 1회 확인. 표 이름 100개 중 사람으로 넣은 것 95명 중 강좌칠현 7명 포함(노래에서는 한 묶음처럼 나오지만 각각 넣음). 절 구분은 문서에 표시가 없어 시대순으로만 확인했고, 원곡과 개사판의 차이를 알려 주는 자료는 문서에 없어 확인 못함(개사판은 원곡 기준에서 제외). 빠진 이름: 홍길동(허균의 소설 속 가공 인물), 이수일·심순애(소설 장한몽 속 가공 인물)는 사람이 아니라 제외. 이완용(친일 행적으로 평가가 부정적이라 아이 페이지에서 제외, 부모용 노트로만 다룰지 담당이 결정), 김두한(1948년 이후 정치인 활동, 지침상 제외)도 제외. 노래에서 사람 이름이 아닌 책·사물은 없었음. 노래 이름과 교과서 이름 차이: 동명성왕=주몽, 혁거세=박혁거세, 고왕=대조영, 한호=한석봉, 김병연=김삿갓, 이이=율곡, 이황=퇴계, 태조=이성계. '태정태세문단세'에서 정종·태종·문종·단종·세조를 넣었고, 사육신·생육신·삼학사는 각각 개인으로 풀어 넣음. 이 목록은 요약 도구를 거친 1회 확인이라, 담당이 원문과 한 번 더 대조하면 좋음. [40위인] 확인 못함. 후보: 확실한 후보를 찾지 못했고, 아이가 아는 40위인 노래의 정확한 제목·가수를 부모님께 물어보는 것이 가장 빠름. 노래에서 40명이면 100명 노래의 인물과 대부분 겹칠 것으로 보이나 추측이라 songs에는 '40'을 넣지 않음. [추가 인물] 노래에 없는 68명은 교과서 수준 중요 인물로, why에 이유를 적음. 시대 분포가 고르도록 조선 후기·개항기·일제 강점기·여성·과학·예술 인물을 보강. 6·25 전쟁(war) 시대는 인물 없음(사건 중심으로 다룰 것). 총 163명으로 150 안팎보다 조금 많음(강좌칠현 등 노래 속 이름 때문). 시대 경계가 애매한 사람은 era를 주 활동기로 정함: 원효·문무왕은 nambuk, 김유신은 samguk, 최제우·흥선 대원군은 joseon2, 안중근은 gaehang, 이중섭은 daehan. 인물 어긋남 점검: 김원봉·이범석·안익태 등 평가가 크게 엇갈리는 인물은 일부러 넣지 않음.",
+ "people": [
+  {
+   "name_ko": "단군",
+   "id": "p-dangun",
+   "era": "gojoseon",
+   "songs": [
+    "100"
+   ],
+   "group": "K1"
+  },
+  {
+   "name_ko": "주몽",
+   "id": "p-jumong",
+   "era": "yeoreo",
+   "songs": [
+    "100"
+   ],
+   "group": "K1"
+  },
+  {
+   "name_ko": "온조",
+   "id": "p-onjo",
+   "era": "yeoreo",
+   "songs": [
+    "100"
+   ],
+   "group": "K1"
+  },
+  {
+   "name_ko": "박혁거세",
+   "id": "p-bak-hyeokgeose",
+   "era": "yeoreo",
+   "songs": [
+    "100"
+   ],
+   "group": "K1"
+  },
+  {
+   "name_ko": "근초고왕",
+   "id": "p-geunchogo",
+   "era": "samguk",
+   "songs": [],
+   "why": "백제 전성기를 연 임금, 교과서 핵심",
+   "group": "K1"
+  },
+  {
+   "name_ko": "김수로왕",
+   "id": "p-gimsuro",
+   "era": "samguk",
+   "songs": [],
+   "why": "가야 건국 설화의 주인공, 가야를 대표",
+   "group": "K1"
+  },
+  {
+   "name_ko": "장수왕",
+   "id": "p-jangsu",
+   "era": "samguk",
+   "songs": [],
+   "why": "고구려 평양 천도·남진, 광개토 대왕의 아들",
+   "group": "K1"
+  },
+  {
+   "name_ko": "광개토 대왕",
+   "id": "p-gwanggaeto",
+   "era": "samguk",
+   "songs": [
+    "100"
+   ],
+   "group": "K1"
+  },
+  {
+   "name_ko": "이사부",
+   "id": "p-isabu",
+   "era": "samguk",
+   "songs": [
+    "100"
+   ],
+   "group": "K1"
+  },
+  {
+   "name_ko": "백결 선생",
+   "id": "p-baekgyeol",
+   "era": "samguk",
+   "songs": [
+    "100"
+   ],
+   "group": "K1"
+  },
+  {
+   "name_ko": "을지문덕",
+   "id": "p-eulji-mundeok",
+   "era": "samguk",
+   "songs": [],
+   "why": "살수 대첩 영웅, 교과서 핵심",
+   "group": "K1"
+  },
+  {
+   "name_ko": "진흥왕",
+   "id": "p-jinheung",
+   "era": "samguk",
+   "songs": [],
+   "why": "신라 영토를 넓히고 화랑도를 정비한 임금",
+   "group": "K1"
+  },
+  {
+   "name_ko": "우륵",
+   "id": "p-ureuk",
+   "era": "samguk",
+   "songs": [],
+   "why": "가야금을 신라에 전한 음악가",
+   "group": "K1"
+  },
+  {
+   "name_ko": "무령왕",
+   "id": "p-muryeong",
+   "era": "samguk",
+   "songs": [],
+   "why": "무령왕릉으로 유명한 백제 임금",
+   "group": "K1"
+  },
+  {
+   "name_ko": "선덕 여왕",
+   "id": "p-seondeok",
+   "era": "samguk",
+   "songs": [],
+   "why": "신라 첫 여왕, 첨성대 관련, 여성 인물",
+   "group": "K1"
+  },
+  {
+   "name_ko": "태종 무열왕",
+   "id": "p-taejong-muyeol",
+   "era": "samguk",
+   "songs": [],
+   "why": "삼국 통일의 기반을 놓은 임금, 교과서 핵심",
+   "group": "K1"
+  },
+  {
+   "name_ko": "의자왕",
+   "id": "p-uija",
+   "era": "samguk",
+   "songs": [
+    "100"
+   ],
+   "group": "K1"
+  },
+  {
+   "name_ko": "계백",
+   "id": "p-gyebaek",
+   "era": "samguk",
+   "songs": [
+    "100"
+   ],
+   "group": "K1"
+  },
+  {
+   "name_ko": "관창",
+   "id": "p-gwanchang",
+   "era": "samguk",
+   "songs": [
+    "100"
+   ],
+   "group": "K1"
+  },
+  {
+   "name_ko": "김유신",
+   "id": "p-gim-yusin",
+   "era": "samguk",
+   "songs": [
+    "100"
+   ],
+   "group": "K1"
+  },
+  {
+   "name_ko": "문무왕",
+   "id": "p-munmu",
+   "era": "nambuk",
+   "songs": [
+    "100"
+   ],
+   "group": "K1"
+  },
+  {
+   "name_ko": "원효",
+   "id": "p-wonhyo",
+   "era": "nambuk",
+   "songs": [
+    "100"
+   ],
+   "group": "K1"
+  },
+  {
+   "name_ko": "혜초",
+   "id": "p-hyecho",
+   "era": "nambuk",
+   "songs": [
+    "100"
+   ],
+   "group": "K1"
+  },
+  {
+   "name_ko": "의상",
+   "id": "p-uisang",
+   "era": "nambuk",
+   "songs": [],
+   "why": "화엄종을 연 신라 스님, 원효와 함께 교과서에 나옴",
+   "group": "K1"
+  },
+  {
+   "name_ko": "설총",
+   "id": "p-seolchong",
+   "era": "nambuk",
+   "songs": [],
+   "why": "이두를 정리했다고 전해지는 학자",
+   "group": "K1"
+  },
+  {
+   "name_ko": "김대성",
+   "id": "p-gim-daeseong",
+   "era": "nambuk",
+   "songs": [],
+   "why": "불국사·석굴암을 지었다고 전해지는 사람",
+   "group": "K1"
+  },
+  {
+   "name_ko": "대조영",
+   "id": "p-dae-joyeong",
+   "era": "nambuk",
+   "songs": [
+    "100"
+   ],
+   "group": "K1"
+  },
+  {
+   "name_ko": "장보고",
+   "id": "p-jang-bogo",
+   "era": "nambuk",
+   "songs": [
+    "100"
+   ],
+   "group": "K1"
+  },
+  {
+   "name_ko": "최치원",
+   "id": "p-choe-chiwon",
+   "era": "nambuk",
+   "songs": [],
+   "why": "신라 말 대학자, 교과서 핵심",
+   "group": "K1"
+  },
+  {
+   "name_ko": "왕건",
+   "id": "p-wang-geon",
+   "era": "goryeo",
+   "songs": [],
+   "why": "고려를 세운 태조, 교과서 핵심",
+   "group": "K2"
+  },
+  {
+   "name_ko": "서희",
+   "id": "p-seohui",
+   "era": "goryeo",
+   "songs": [
+    "100"
+   ],
+   "group": "K2"
+  },
+  {
+   "name_ko": "강감찬",
+   "id": "p-gang-gamchan",
+   "era": "goryeo",
+   "songs": [
+    "100"
+   ],
+   "group": "K2"
+  },
+  {
+   "name_ko": "최충",
+   "id": "p-choe-chung",
+   "era": "goryeo",
+   "songs": [
+    "100"
+   ],
+   "group": "K2"
+  },
+  {
+   "name_ko": "윤관",
+   "id": "p-yun-gwan",
+   "era": "goryeo",
+   "songs": [],
+   "why": "동북 9성을 쌓은 장군, 기존 사건과 연결",
+   "group": "K2"
+  },
+  {
+   "name_ko": "정중부",
+   "id": "p-jeong-jungbu",
+   "era": "goryeo",
+   "songs": [
+    "100"
+   ],
+   "group": "K2"
+  },
+  {
+   "name_ko": "김부식",
+   "id": "p-gim-busik",
+   "era": "goryeo",
+   "songs": [
+    "100"
+   ],
+   "group": "K2"
+  },
+  {
+   "name_ko": "이규보",
+   "id": "p-i-gyubo",
+   "era": "goryeo",
+   "songs": [],
+   "why": "동명왕편을 쓴 시인, 고려 문학",
+   "group": "K2"
+  },
+  {
+   "name_ko": "강좌칠현",
+   "id": "p-gangjwa-chilhyeon",
+   "era": "goryeo",
+   "songs": [
+    "100"
+   ],
+   "members": [
+    "이인로",
+    "오세재",
+    "임춘",
+    "조통",
+    "황보항",
+    "함순",
+    "이담지"
+   ],
+   "why": "노래에서 한 묶음으로 부름: 모둠 카드 하나로",
+   "group": "K2"
+  },
+  {
+   "name_ko": "지눌",
+   "id": "p-jinul",
+   "era": "goryeo",
+   "songs": [
+    "100"
+   ],
+   "group": "K2"
+  },
+  {
+   "name_ko": "의천",
+   "id": "p-uicheon",
+   "era": "goryeo",
+   "songs": [
+    "100"
+   ],
+   "group": "K2"
+  },
+  {
+   "name_ko": "김윤후",
+   "id": "p-gim-yunhu",
+   "era": "goryeo",
+   "songs": [],
+   "why": "처인성 승리를 이끈 스님, 몽골과의 싸움",
+   "group": "K2"
+  },
+  {
+   "name_ko": "일연",
+   "id": "p-ilyeon",
+   "era": "goryeo",
+   "songs": [
+    "100"
+   ],
+   "group": "K2"
+  },
+  {
+   "name_ko": "최무선",
+   "id": "p-choe-museon",
+   "era": "goryeo",
+   "songs": [
+    "100"
+   ],
+   "group": "K2"
+  },
+  {
+   "name_ko": "공민왕",
+   "id": "p-gongmin",
+   "era": "goryeo",
+   "songs": [],
+   "why": "고려 개혁을 시도한 임금, 교과서 핵심",
+   "group": "K2"
+  },
+  {
+   "name_ko": "문익점",
+   "id": "p-mun-ikjeom",
+   "era": "goryeo",
+   "songs": [
+    "100"
+   ],
+   "group": "K2"
+  },
+  {
+   "name_ko": "최영",
+   "id": "p-choe-yeong",
+   "era": "goryeo",
+   "songs": [
+    "100"
+   ],
+   "group": "K2"
+  },
+  {
+   "name_ko": "정몽주",
+   "id": "p-jeong-mongju",
+   "era": "goryeo",
+   "songs": [
+    "100"
+   ],
+   "group": "K2"
+  },
+  {
+   "name_ko": "태조 이성계",
+   "id": "p-taejo",
+   "era": "joseon1",
+   "songs": [
+    "100"
+   ],
+   "group": "K3"
+  },
+  {
+   "name_ko": "정도전",
+   "id": "p-jeong-dojeon",
+   "era": "joseon1",
+   "songs": [],
+   "why": "한양 도읍과 경복궁 설계에 참여, 교과서 핵심",
+   "group": "K3"
+  },
+  {
+   "name_ko": "정종",
+   "id": "p-jeongjong",
+   "era": "joseon1",
+   "songs": [
+    "100"
+   ],
+   "group": "K3"
+  },
+  {
+   "name_ko": "태종",
+   "id": "p-taejong",
+   "era": "joseon1",
+   "songs": [
+    "100"
+   ],
+   "group": "K3"
+  },
+  {
+   "name_ko": "세종 대왕",
+   "id": "p-sejong",
+   "era": "joseon1",
+   "songs": [
+    "100"
+   ],
+   "group": "K3"
+  },
+  {
+   "name_ko": "이종무",
+   "id": "p-i-jongmu",
+   "era": "joseon1",
+   "songs": [
+    "100"
+   ],
+   "group": "K3"
+  },
+  {
+   "name_ko": "황희",
+   "id": "p-hwang-hui",
+   "era": "joseon1",
+   "songs": [
+    "100"
+   ],
+   "group": "K3"
+  },
+  {
+   "name_ko": "맹사성",
+   "id": "p-maeng-sasaeng",
+   "era": "joseon1",
+   "songs": [
+    "100"
+   ],
+   "group": "K3"
+  },
+  {
+   "name_ko": "장영실",
+   "id": "p-jang-yeongsil",
+   "era": "joseon1",
+   "songs": [
+    "100"
+   ],
+   "group": "K3"
+  },
+  {
+   "name_ko": "이천",
+   "id": "p-i-cheon",
+   "era": "joseon1",
+   "songs": [],
+   "why": "측우기·금속활자 제작을 이끈 과학 기술자",
+   "group": "K3"
+  },
+  {
+   "name_ko": "안견",
+   "id": "p-an-gyeon",
+   "era": "joseon1",
+   "songs": [],
+   "why": "몽유도원도를 그린 화가, 조선 전기 예술",
+   "group": "K3"
+  },
+  {
+   "name_ko": "문종",
+   "id": "p-munjong",
+   "era": "joseon1",
+   "songs": [
+    "100"
+   ],
+   "group": "K3"
+  },
+  {
+   "name_ko": "단종",
+   "id": "p-danjong",
+   "era": "joseon1",
+   "songs": [
+    "100"
+   ],
+   "group": "K3"
+  },
+  {
+   "name_ko": "세조",
+   "id": "p-sejo",
+   "era": "joseon1",
+   "songs": [
+    "100"
+   ],
+   "group": "K3"
+  },
+  {
+   "name_ko": "사육신",
+   "id": "p-sayuksin",
+   "era": "joseon1",
+   "songs": [
+    "100"
+   ],
+   "members": [
+    "성삼문",
+    "박팽년",
+    "이개",
+    "하위지",
+    "유성원",
+    "유응부"
+   ],
+   "why": "노래에서 한 묶음으로 부름: 모둠 카드 하나로",
+   "group": "K3"
+  },
+  {
+   "name_ko": "생육신",
+   "id": "p-saengyuksin",
+   "era": "joseon1",
+   "songs": [
+    "100"
+   ],
+   "members": [
+    "김시습",
+    "성담수",
+    "원호",
+    "이맹전",
+    "조려",
+    "남효온"
+   ],
+   "why": "노래에서 한 묶음으로 부름: 모둠 카드 하나로",
+   "group": "K3"
+  },
+  {
+   "name_ko": "신숙주",
+   "id": "p-sin-sukju",
+   "era": "joseon1",
+   "songs": [
+    "100"
+   ],
+   "group": "K3"
+  },
+  {
+   "name_ko": "한명회",
+   "id": "p-han-myeonghoe",
+   "era": "joseon1",
+   "songs": [
+    "100"
+   ],
+   "group": "K3"
+  },
+  {
+   "name_ko": "한석봉",
+   "id": "p-han-seokbong",
+   "era": "joseon1",
+   "songs": [
+    "100"
+   ],
+   "group": "K3"
+  },
+  {
+   "name_ko": "이황",
+   "id": "p-i-hwang",
+   "era": "joseon1",
+   "songs": [
+    "100"
+   ],
+   "group": "K3"
+  },
+  {
+   "name_ko": "이이",
+   "id": "p-i-i",
+   "era": "joseon1",
+   "songs": [
+    "100"
+   ],
+   "group": "K3"
+  },
+  {
+   "name_ko": "신사임당",
+   "id": "p-sin-saimdang",
+   "era": "joseon1",
+   "songs": [
+    "100"
+   ],
+   "group": "K3"
+  },
+  {
+   "name_ko": "허난설헌",
+   "id": "p-heo-nanseolheon",
+   "era": "joseon1",
+   "songs": [],
+   "why": "조선 여성 시인, 여성 인물",
+   "group": "K3"
+  },
+  {
+   "name_ko": "임꺽정",
+   "id": "p-im-kkeokjeong",
+   "era": "joseon1",
+   "songs": [
+    "100"
+   ],
+   "group": "K3"
+  },
+  {
+   "name_ko": "홍길동",
+   "id": "p-honggildong",
+   "era": "joseon2",
+   "songs": [
+    "100"
+   ],
+   "role_hint": "이야기 속 인물",
+   "why": "노래에 나옴. 허균의 소설 「홍길동전」 주인공(실제 인물 아님)으로 설명",
+   "group": "K4"
+  },
+  {
+   "name_ko": "황진이",
+   "id": "p-hwang-jini",
+   "era": "joseon1",
+   "songs": [
+    "100"
+   ],
+   "group": "K3"
+  },
+  {
+   "name_ko": "곽재우",
+   "id": "p-gwak-jaeu",
+   "era": "joseon2",
+   "songs": [
+    "100"
+   ],
+   "group": "K4"
+  },
+  {
+   "name_ko": "조헌",
+   "id": "p-jo-heon",
+   "era": "joseon2",
+   "songs": [
+    "100"
+   ],
+   "group": "K4"
+  },
+  {
+   "name_ko": "김시민",
+   "id": "p-gim-simin",
+   "era": "joseon2",
+   "songs": [
+    "100"
+   ],
+   "group": "K4"
+  },
+  {
+   "name_ko": "이순신",
+   "id": "p-i-sunsin",
+   "era": "joseon2",
+   "songs": [
+    "100"
+   ],
+   "group": "K4"
+  },
+  {
+   "name_ko": "권율",
+   "id": "p-gwon-yul",
+   "era": "joseon2",
+   "songs": [
+    "100"
+   ],
+   "group": "K4"
+  },
+  {
+   "name_ko": "논개",
+   "id": "p-nongae",
+   "era": "joseon2",
+   "songs": [
+    "100"
+   ],
+   "group": "K4"
+  },
+  {
+   "name_ko": "삼학사",
+   "id": "p-samhaksa",
+   "era": "joseon2",
+   "songs": [
+    "100"
+   ],
+   "members": [
+    "홍익한",
+    "윤집",
+    "오달제"
+   ],
+   "why": "노래에서 한 묶음으로 부름: 모둠 카드 하나로",
+   "group": "K4"
+  },
+  {
+   "name_ko": "허준",
+   "id": "p-heo-jun",
+   "era": "joseon2",
+   "songs": [],
+   "why": "동의보감 편찬, 과학·의학 인물, 교과서 핵심",
+   "group": "K4"
+  },
+  {
+   "name_ko": "안용복",
+   "id": "p-an-yongbok",
+   "era": "joseon2",
+   "songs": [],
+   "why": "독도를 지킨 어부, 교과서에 나옴",
+   "group": "K4"
+  },
+  {
+   "name_ko": "김만덕",
+   "id": "p-gim-mandeok",
+   "era": "joseon2",
+   "songs": [],
+   "why": "제주 흉년에 백성을 도운 상인, 여성 인물",
+   "group": "K4"
+  },
+  {
+   "name_ko": "박문수",
+   "id": "p-bak-munsu",
+   "era": "joseon2",
+   "songs": [
+    "100"
+   ],
+   "group": "K4"
+  },
+  {
+   "name_ko": "영조",
+   "id": "p-yeongjo",
+   "era": "joseon2",
+   "songs": [
+    "100"
+   ],
+   "group": "K4"
+  },
+  {
+   "name_ko": "정조",
+   "id": "p-jeongjo",
+   "era": "joseon2",
+   "songs": [
+    "100"
+   ],
+   "group": "K4"
+  },
+  {
+   "name_ko": "정선",
+   "id": "p-jeong-seon",
+   "era": "joseon2",
+   "songs": [],
+   "why": "진경산수화를 그린 화가, 조선 후기 예술",
+   "group": "K4"
+  },
+  {
+   "name_ko": "김홍도",
+   "id": "p-gim-hongdo",
+   "era": "joseon2",
+   "songs": [
+    "100"
+   ],
+   "group": "K4"
+  },
+  {
+   "name_ko": "신윤복",
+   "id": "p-sin-yunbok",
+   "era": "joseon2",
+   "songs": [],
+   "why": "풍속화로 유명한 화가, 김홍도와 함께 교과서에 나옴",
+   "group": "K4"
+  },
+  {
+   "name_ko": "박지원",
+   "id": "p-bak-jiwon",
+   "era": "joseon2",
+   "songs": [],
+   "why": "실학자, 열하일기, 교과서 핵심",
+   "group": "K4"
+  },
+  {
+   "name_ko": "박제가",
+   "id": "p-bak-jega",
+   "era": "joseon2",
+   "songs": [],
+   "why": "실학자, 북학의, 교과서 핵심",
+   "group": "K4"
+  },
+  {
+   "name_ko": "정약용",
+   "id": "p-jeong-yakyong",
+   "era": "joseon2",
+   "songs": [
+    "100"
+   ],
+   "group": "K4"
+  },
+  {
+   "name_ko": "김정희",
+   "id": "p-gim-jeonghui",
+   "era": "joseon2",
+   "songs": [],
+   "why": "추사체·세한도, 조선 후기 학자·서예가",
+   "group": "K4"
+  },
+  {
+   "name_ko": "김정호",
+   "id": "p-gim-jeongho",
+   "era": "joseon2",
+   "songs": [
+    "100"
+   ],
+   "group": "K4"
+  },
+  {
+   "name_ko": "김병연(김삿갓)",
+   "id": "p-gim-byeongyeon",
+   "era": "joseon2",
+   "songs": [
+    "100"
+   ],
+   "group": "K4"
+  },
+  {
+   "name_ko": "홍경래",
+   "id": "p-hong-gyeongnae",
+   "era": "joseon2",
+   "songs": [
+    "100"
+   ],
+   "group": "K4"
+  },
+  {
+   "name_ko": "김대건",
+   "id": "p-gim-daegeon",
+   "era": "joseon2",
+   "songs": [
+    "100"
+   ],
+   "group": "K4"
+  },
+  {
+   "name_ko": "최제우",
+   "id": "p-choe-jeu",
+   "era": "joseon2",
+   "songs": [],
+   "why": "동학을 만든 사람, 전봉준과 이어짐",
+   "group": "K4"
+  },
+  {
+   "name_ko": "흥선 대원군",
+   "id": "p-heungseon-daewongun",
+   "era": "joseon2",
+   "songs": [],
+   "why": "개항 직전 조선을 이끈 사람, 교과서 핵심",
+   "group": "K4"
+  },
+  {
+   "name_ko": "고종",
+   "id": "p-gojong",
+   "era": "gaehang",
+   "songs": [],
+   "why": "대한제국 황제, 교과서 핵심",
+   "group": "K5"
+  },
+  {
+   "name_ko": "명성 황후",
+   "id": "p-myeongseong-hwanghu",
+   "era": "gaehang",
+   "songs": [],
+   "why": "개항기 왕비, 여성 인물",
+   "group": "K5"
+  },
+  {
+   "name_ko": "최익현",
+   "id": "p-choe-ikhyeon",
+   "era": "gaehang",
+   "songs": [],
+   "why": "개항기 의병장·유학자, 교과서에 나옴",
+   "group": "K5"
+  },
+  {
+   "name_ko": "전봉준",
+   "id": "p-jeon-bongjun",
+   "era": "gaehang",
+   "songs": [
+    "100"
+   ],
+   "group": "K5"
+  },
+  {
+   "name_ko": "김옥균",
+   "id": "p-gim-okgyun",
+   "era": "gaehang",
+   "songs": [
+    "100"
+   ],
+   "group": "K5"
+  },
+  {
+   "name_ko": "유길준",
+   "id": "p-yu-gilgyun",
+   "era": "gaehang",
+   "songs": [],
+   "why": "서유견문을 쓴 개화 사상가",
+   "group": "K5"
+  },
+  {
+   "name_ko": "서재필",
+   "id": "p-seo-jaepil",
+   "era": "gaehang",
+   "songs": [],
+   "why": "독립신문·독립 협회, 교과서 핵심",
+   "group": "K5"
+  },
+  {
+   "name_ko": "주시경",
+   "id": "p-ju-sigyeong",
+   "era": "gaehang",
+   "songs": [],
+   "why": "한글 연구와 보급, 교과서 핵심",
+   "group": "K5"
+  },
+  {
+   "name_ko": "지석영",
+   "id": "p-ji-seogyeong",
+   "era": "gaehang",
+   "songs": [
+    "100"
+   ],
+   "group": "K5"
+  },
+  {
+   "name_ko": "박에스더",
+   "id": "p-bak-eseuteo",
+   "era": "gaehang",
+   "songs": [],
+   "why": "우리나라 첫 여성 서양 의사, 여성·과학 인물",
+   "group": "K5"
+  },
+  {
+   "name_ko": "헐버트",
+   "id": "p-heobeoteu",
+   "era": "gaehang",
+   "songs": [],
+   "why": "한글과 대한제국을 도운 외국인, 교과서에 나옴",
+   "group": "K5"
+  },
+  {
+   "name_ko": "이준",
+   "id": "p-i-jun",
+   "era": "gaehang",
+   "songs": [],
+   "why": "헤이그 특사, 교과서 핵심",
+   "group": "K5"
+  },
+  {
+   "name_ko": "이상설",
+   "id": "p-i-sangseol",
+   "era": "gaehang",
+   "songs": [],
+   "why": "헤이그 특사, 독립운동 기반을 닦음",
+   "group": "K5"
+  },
+  {
+   "name_ko": "안중근",
+   "id": "p-an-junggeun",
+   "era": "gaehang",
+   "songs": [
+    "100"
+   ],
+   "group": "K5"
+  },
+  {
+   "name_ko": "이완용",
+   "id": "p-iwanyong",
+   "era": "gaehang",
+   "songs": [
+    "100"
+   ],
+   "why": "노래에 나옴. 교과서 서술대로 을사늑약·국권 피탈에 앞장선 매국 행위를 담백하게",
+   "group": "K5"
+  },
+  {
+   "name_ko": "손병희",
+   "id": "p-son-byeonghui",
+   "era": "ilje",
+   "songs": [
+    "100"
+   ],
+   "group": "K6"
+  },
+  {
+   "name_ko": "유관순",
+   "id": "p-yu-gwansun",
+   "era": "ilje",
+   "songs": [
+    "100"
+   ],
+   "group": "K6"
+  },
+  {
+   "name_ko": "안창호",
+   "id": "p-an-changho",
+   "era": "ilje",
+   "songs": [
+    "100"
+   ],
+   "group": "K6"
+  },
+  {
+   "name_ko": "방정환",
+   "id": "p-bang-jeonghwan",
+   "era": "ilje",
+   "songs": [
+    "100"
+   ],
+   "group": "K6"
+  },
+  {
+   "name_ko": "한용운",
+   "id": "p-han-yongun",
+   "era": "ilje",
+   "songs": [],
+   "why": "3·1 운동 민족 대표, 시인, 교과서 핵심",
+   "group": "K6"
+  },
+  {
+   "name_ko": "박은식",
+   "id": "p-bak-eunsik",
+   "era": "ilje",
+   "songs": [],
+   "why": "역사학자이자 임시 정부 대통령, 교과서에 나옴",
+   "group": "K6"
+  },
+  {
+   "name_ko": "신채호",
+   "id": "p-sin-chaeho",
+   "era": "ilje",
+   "songs": [],
+   "why": "역사학자·독립운동가, 교과서 핵심",
+   "group": "K6"
+  },
+  {
+   "name_ko": "이회영",
+   "id": "p-i-hoeyeong",
+   "era": "ilje",
+   "songs": [],
+   "why": "가족과 재산을 바쳐 독립운동, 교과서에 나옴",
+   "group": "K6"
+  },
+  {
+   "name_ko": "홍범도",
+   "id": "p-hong-beomdo",
+   "era": "ilje",
+   "songs": [],
+   "why": "봉오동·청산리 대첩 장군, 기존 사건과 연결",
+   "group": "K6"
+  },
+  {
+   "name_ko": "김좌진",
+   "id": "p-gim-jwajin",
+   "era": "ilje",
+   "songs": [],
+   "why": "청산리 대첩 장군, 기존 사건과 연결",
+   "group": "K6"
+  },
+  {
+   "name_ko": "지청천",
+   "id": "p-ji-cheongcheon",
+   "era": "ilje",
+   "songs": [],
+   "why": "한국광복군 총사령관, 기존 사건과 연결",
+   "group": "K6"
+  },
+  {
+   "name_ko": "김구",
+   "id": "p-gim-gu",
+   "era": "ilje",
+   "songs": [],
+   "why": "임시 정부 주석, 교과서 핵심",
+   "group": "K6"
+  },
+  {
+   "name_ko": "이봉창",
+   "id": "p-i-bongchang",
+   "era": "ilje",
+   "songs": [],
+   "why": "한인 애국단 의거, 교과서 핵심",
+   "group": "K6"
+  },
+  {
+   "name_ko": "윤봉길",
+   "id": "p-yun-bonggil",
+   "era": "ilje",
+   "songs": [],
+   "why": "윤봉길 의거, 기존 사건과 연결",
+   "group": "K6"
+  },
+  {
+   "name_ko": "나석주",
+   "id": "p-na-seokju",
+   "era": "ilje",
+   "songs": [],
+   "why": "동양척식회사 의거, 교과서에 나옴",
+   "group": "K6"
+  },
+  {
+   "name_ko": "이육사",
+   "id": "p-i-yuksa",
+   "era": "ilje",
+   "songs": [],
+   "why": "저항 시인이자 독립운동가",
+   "group": "K6"
+  },
+  {
+   "name_ko": "윤동주",
+   "id": "p-yun-dongju",
+   "era": "ilje",
+   "songs": [
+    "100"
+   ],
+   "group": "K6"
+  },
+  {
+   "name_ko": "이상",
+   "id": "p-i-sang",
+   "era": "ilje",
+   "songs": [
+    "100"
+   ],
+   "group": "K6"
+  },
+  {
+   "name_ko": "이수일과 심순애",
+   "id": "p-isuil-simsunae",
+   "era": "ilje",
+   "songs": [
+    "100"
+   ],
+   "role_hint": "이야기 속 인물",
+   "why": "노래에 나옴. 신소설 「장한몽」 속 인물(실제 인물 아님)로 설명",
+   "group": "K6"
+  },
+  {
+   "name_ko": "남자현",
+   "id": "p-nam-jahyeon",
+   "era": "ilje",
+   "songs": [],
+   "why": "여성 독립운동가, 여성 인물",
+   "group": "K6"
+  },
+  {
+   "name_ko": "김마리아",
+   "id": "p-gim-maria",
+   "era": "ilje",
+   "songs": [],
+   "why": "여성 독립운동가·교육자, 여성 인물",
+   "group": "K6"
+  },
+  {
+   "name_ko": "윤희순",
+   "id": "p-yun-huisun",
+   "era": "ilje",
+   "songs": [],
+   "why": "여성 의병 지도자, 여성 인물",
+   "group": "K6"
+  },
+  {
+   "name_ko": "조마리아",
+   "id": "p-jo-maria",
+   "era": "ilje",
+   "songs": [],
+   "why": "안중근 의사의 어머니, 여성 인물",
+   "group": "K6"
+  },
+  {
+   "name_ko": "권기옥",
+   "id": "p-gwon-giok",
+   "era": "ilje",
+   "songs": [],
+   "why": "우리나라 첫 여성 비행사, 여성 인물",
+   "group": "K6"
+  },
+  {
+   "name_ko": "나혜석",
+   "id": "p-na-hyeseok",
+   "era": "ilje",
+   "songs": [],
+   "why": "여성 화가·작가, 여성 예술 인물",
+   "group": "K6"
+  },
+  {
+   "name_ko": "정정화",
+   "id": "p-jeong-jeonghwa",
+   "era": "ilje",
+   "songs": [],
+   "why": "임시 정부를 도운 여성 독립운동가, 여성 인물",
+   "group": "K6"
+  },
+  {
+   "name_ko": "나운규",
+   "id": "p-na-un-gyu",
+   "era": "ilje",
+   "songs": [],
+   "why": "영화 아리랑, 예술 인물",
+   "group": "K6"
+  },
+  {
+   "name_ko": "손기정",
+   "id": "p-son-gijeong",
+   "era": "ilje",
+   "songs": [],
+   "why": "베를린 올림픽 마라톤 우승, 체육 인물",
+   "group": "K6"
+  },
+  {
+   "name_ko": "여운형",
+   "id": "p-yeo-unhyeong",
+   "era": "gwangbok",
+   "songs": [],
+   "why": "광복 직후 건국 준비에 힘쓴 사람, 1947년 사망, 교과서에 나옴",
+   "group": "K5"
+  },
+  {
+   "name_ko": "우장춘",
+   "id": "p-u-jangchun",
+   "era": "daehan",
+   "songs": [],
+   "why": "씨 없는 수박 등 농업 과학자, 과학 인물",
+   "group": "K5"
+  },
+  {
+   "name_ko": "장기려",
+   "id": "p-jang-gi-ryeo",
+   "era": "daehan",
+   "songs": [],
+   "why": "가난한 이를 도운 의사, 교과서·공식 평가 정리됨",
+   "group": "K5"
+  },
+  {
+   "name_ko": "유일한",
+   "id": "p-yu-ilhan",
+   "era": "daehan",
+   "songs": [],
+   "why": "유한양행 설립, 재산을 사회에 환원한 기업가",
+   "group": "K5"
+  },
+  {
+   "name_ko": "백남준",
+   "id": "p-baek-namjun",
+   "era": "daehan",
+   "songs": [],
+   "why": "비디오 아트 선구자, 예술 인물",
+   "group": "K5"
+  },
+  {
+   "name_ko": "이중섭",
+   "id": "p-i-jungseop",
+   "era": "daehan",
+   "songs": [
+    "100"
+   ],
+   "group": "K5"
+  }
+ ],
+ "decisions": [
+  "노래 속 묶음(강좌칠현·사육신·생육신·삼학사)은 모둠 카드 하나씩",
+  "이완용은 노래에 나오고 교과서도 다루므로 사실만 담백하게 넣음",
+  "홍길동·이수일과 심순애는 이야기 속 인물임을 밝히고 넣음",
+  "김두한은 1948년 이후 정치인이라 넣지 않음"
+ ]
+}

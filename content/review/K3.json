@@ -1,0 +1,841 @@
+{
+ "group": "K3",
+ "updated": "2026-11-29",
+ "items": [
+  {
+   "kind": "era",
+   "id": "joseon1",
+   "kid_text": "1392년에 이성계가 새 나라 조선을 세우고 한양을 도읍으로 삼았어요. 세종 대왕 때는 훈민정음과 여러 과학 기구가 나와 나라가 크게 꽃피었어요. 그 뒤에도 법과 책을 정리하며 나라의 틀을 다져 갔어요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「태조」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0059033"
+    },
+    {
+     "title": "한국민족문화대백과사전 「세종」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0029857"
+    },
+    {
+     "title": "한국민족문화대백과사전 「세조」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0029849"
+    }
+   ]
+  },
+  {
+   "kind": "person",
+   "id": "p-taejo",
+   "name_ko": "태조 이성계",
+   "hanja": "太祖",
+   "born": 1335,
+   "died": 1408,
+   "life": "1335~1408",
+   "era": "joseon1",
+   "role": "임금",
+   "songs": [
+    "100"
+   ],
+   "kid_text": "이성계는 활을 아주 잘 쏘는 장군이었어요. 왜구를 물리쳐 이름을 떨친 뒤, 새 나라 조선을 세우고 첫 번째 임금이 되었어요. 도읍을 한양으로 옮겨 새 시대를 열었어요.",
+   "events": [
+    "e-wihwado-1388",
+    "e-joseon-founding-1392",
+    "e-gyeongbokgung-1395"
+   ],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「태조」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0059033"
+    }
+   ],
+   "more": [],
+   "review_note": null,
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-jeong-dojeon",
+   "name_ko": "정도전",
+   "hanja": "鄭道傳",
+   "born": 1342,
+   "died": 1398,
+   "life": "1342~1398",
+   "era": "joseon1",
+   "role": "신하·관리",
+   "songs": [],
+   "kid_text": "정도전은 이성계를 도와 조선이라는 나라를 계획한 학자예요. 나라를 어떻게 꾸려 갈지 책으로 정리했어요. 한양을 새 도읍으로 정하는 일에도 앞장섰어요.",
+   "events": [
+    "e-joseon-founding-1392",
+    "e-gyeongbokgung-1395",
+    "e-first-princes-1398"
+   ],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「정도전」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0050093"
+    }
+   ],
+   "more": [],
+   "review_note": "경복궁 설계 참여는 대백과 항목에서 확인되지 않아 한양 천도 계획(항목에 있음)만 씀.",
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-jeongjong",
+   "name_ko": "정종",
+   "hanja": "定宗",
+   "born": 1357,
+   "died": 1419,
+   "life": "1357~1419",
+   "era": "joseon1",
+   "role": "임금",
+   "songs": [
+    "100"
+   ],
+   "kid_text": "정종은 조선의 두 번째 임금이에요. 아버지 태조와 함께 왜구를 물리친 적이 있어요. 왕위에 오른 지 2년 만에 동생 방원에게 임금 자리를 물려주었어요.",
+   "events": [
+    "e-first-princes-1398"
+   ],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「정종」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0050884"
+    }
+   ],
+   "more": [],
+   "review_note": null,
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-taejong",
+   "name_ko": "태종",
+   "hanja": "太宗",
+   "born": 1367,
+   "died": 1422,
+   "life": "1367~1422",
+   "era": "joseon1",
+   "role": "임금",
+   "songs": [
+    "100"
+   ],
+   "kid_text": "태종은 태조의 다섯째 아들 방원이에요. 조선의 세 번째 임금이 되어 나라의 힘을 단단히 키웠어요. 이때 닦아 둔 터 위에서 아들 세종 때 나라가 크게 꽃피었어요.",
+   "events": [
+    "e-first-princes-1398"
+   ],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「태종」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0059039"
+    }
+   ],
+   "more": [],
+   "review_note": "공신과 외척을 많이 제거한 일 등은 어린이 글에 넣지 않음(왕권 강화로만 요약).",
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-sejong",
+   "name_ko": "세종 대왕",
+   "hanja": "世宗",
+   "born": 1397,
+   "died": 1450,
+   "life": "1397~1450",
+   "era": "joseon1",
+   "role": "임금",
+   "songs": [
+    "100"
+   ],
+   "kid_text": "세종 대왕은 조선의 네 번째 임금이에요. 집현전 학자들과 함께 훌륭한 책과 제도를 많이 만들었고, 농사와 과학도 크게 발전했어요. 무엇보다 우리 글자 훈민정음을 만든 일이 가장 빛나요.",
+   "events": [
+    "e-hunminjeongeum-1446",
+    "e-jagyeongnu-1434",
+    "e-daemado-1419"
+   ],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「세종」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0029857"
+    }
+   ],
+   "more": [],
+   "review_note": null,
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-i-jongmu",
+   "name_ko": "이종무",
+   "hanja": "李從茂",
+   "born": 1360,
+   "died": 1425,
+   "life": "1360~1425",
+   "era": "joseon1",
+   "role": "장군",
+   "songs": [
+    "100"
+   ],
+   "kid_text": "이종무는 바다 건너 왜구를 막으려고 나선 장군이에요. 세종 임금 때 많은 배를 이끌고 왜구의 근거지 대마도에 가서 왜구를 물리쳤어요. 그 뒤로 왜구의 침입이 크게 줄었다고 해요.",
+   "events": [
+    "e-daemado-1419"
+   ],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「이종무」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0045917"
+    }
+   ],
+   "more": [],
+   "review_note": "대마도 정벌 연도는 '대마도 정벌' 항목(E0014343)의 1419년(세종 1)을 따름. 이종무 항목에는 '세종 즉위년'으로 적혀 연호 표기가 다름.",
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-hwang-hui",
+   "name_ko": "황희",
+   "hanja": "黃喜",
+   "born": 1363,
+   "died": 1452,
+   "life": "1363~1452",
+   "era": "joseon1",
+   "role": "신하·관리",
+   "songs": [
+    "100"
+   ],
+   "kid_text": "황희는 세종 임금을 도와 오랫동안 나라 살림을 맡은 정승이에요. 가장 이름난 재상으로 오래도록 칭찬받아요. 일을 차분하고 공평하게 해냈다고 전해져요.",
+   "events": [],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「황희」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0065420"
+    }
+   ],
+   "more": [],
+   "review_note": "두문동 은거 이야기 등 일화는 백과에서도 사실 여부를 판단할 수 없다고 하여 본문에 넣지 않음.",
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-maeng-sasaeng",
+   "name_ko": "맹사성",
+   "hanja": "孟思誠",
+   "born": 1360,
+   "died": 1438,
+   "life": "1360~1438",
+   "era": "joseon1",
+   "role": "신하·관리",
+   "songs": [
+    "100"
+   ],
+   "kid_text": "맹사성은 세종 임금 때 높은 벼슬에 오른 신하예요. 정승이 된 뒤에도 소박하게 지냈고 음악을 좋아해 악기도 직접 만들어 즐겼다고 전해져요.",
+   "events": [],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「맹사성」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0018065"
+    }
+   ],
+   "more": [],
+   "review_note": "대백과: 청백하여 살림을 돌보지 않았고 소 타기를 좋아했으며, 스스로 악기를 만들어 즐겼다고 전해진다(항목에서 확인).",
+   "decisions": [
+    "일화 표현은 약하게 쓰고 note에 표시"
+   ]
+  },
+  {
+   "kind": "person",
+   "id": "p-jang-yeongsil",
+   "name_ko": "장영실",
+   "hanja": "蔣英實",
+   "born": null,
+   "died": null,
+   "life": "생몰년 미상",
+   "era": "joseon1",
+   "role": "과학자·발명가",
+   "songs": [
+    "100"
+   ],
+   "kid_text": "장영실은 원래 관청의 노비였지만 솜씨를 인정받아 세종 임금을 도운 과학자예요. 스스로 시간을 알려 주는 물시계 자격루와 하늘을 관찰하는 기계들을 만들었어요.",
+   "events": [
+    "e-jagyeongnu-1434"
+   ],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「장영실」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0048697"
+    }
+   ],
+   "more": [],
+   "review_note": "백과에는 생몰년이 적혀 있지 않음. 노비 출신 표현은 '동래현의 관노'를 쉽게 풀어 쓴 것.",
+   "decisions": [
+    "생몰년 null"
+   ]
+  },
+  {
+   "kind": "person",
+   "id": "p-i-cheon",
+   "name_ko": "이천",
+   "hanja": "李蕆",
+   "born": 1376,
+   "died": 1451,
+   "life": "1376~1451",
+   "era": "joseon1",
+   "role": "과학자·발명가",
+   "songs": [],
+   "kid_text": "이천은 무예도 닦고 기계 원리도 연구한 장군이자 과학자예요. 장영실과 함께 해시계와 하늘을 보는 기계를 만들었고, 활자를 만드는 일에도 힘을 보탰어요.",
+   "events": [
+    "e-jagyeongnu-1434"
+   ],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「이천」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0046202"
+    }
+   ],
+   "more": [],
+   "review_note": "목록의 선정 이유(측우기 제작)는 열어 본 이천 항목에서 확인되지 않아 측우기 사건과는 잇지 않음. 자격루는 장영실 항목 근거(이천과 천문기기 제작 협업)로 연결.",
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-an-gyeon",
+   "name_ko": "안견",
+   "hanja": "安堅",
+   "born": null,
+   "died": null,
+   "life": "생몰년 미상",
+   "era": "joseon1",
+   "role": "예술가",
+   "songs": [],
+   "kid_text": "안견은 세종 임금 때 나라에서 그림을 그리던 화가예요. 산과 물을 그린 그림이 특히 뛰어나서, 뒷날 많은 화가들이 안견의 그림을 따라 그렸어요. 몽유도원도가 이름난 작품이에요.",
+   "events": [],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「안견」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0034491"
+    }
+   ],
+   "more": [],
+   "review_note": null,
+   "decisions": [
+    "생몰년 null; 몽유도원도는 작품명만 쓰고 연도 사건은 만들지 않음"
+   ]
+  },
+  {
+   "kind": "person",
+   "id": "p-munjong",
+   "name_ko": "문종",
+   "hanja": "文宗",
+   "born": 1414,
+   "died": 1452,
+   "life": "1414~1452",
+   "era": "joseon1",
+   "role": "임금",
+   "songs": [
+    "100"
+   ],
+   "kid_text": "문종은 세종 대왕의 맏아들이에요. 책 읽기를 좋아했고 학자들을 아꼈어요. 하늘의 움직임을 읽고 셈하는 일에도 밝았지만 몸이 약해서 임금 자리에 오래 있지 못했어요.",
+   "events": [],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「문종」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0019665"
+    }
+   ],
+   "more": [],
+   "review_note": null,
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-danjong",
+   "name_ko": "단종",
+   "hanja": "端宗",
+   "born": 1441,
+   "died": 1457,
+   "life": "1441~1457",
+   "era": "joseon1",
+   "role": "임금",
+   "songs": [
+    "100"
+   ],
+   "kid_text": "단종은 열두 살에 조선의 여섯 번째 임금이 된 어린 임금이에요. 삼촌 수양대군에게 임금 자리를 넘겨주고 강원도 영월로 가게 되었어요. 먼 뒷날 다시 임금으로 인정받았어요.",
+   "events": [
+    "e-gyeyu-1453",
+    "e-danjong-yeongwol-1457"
+   ],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「단종」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0013661"
+    }
+   ],
+   "more": [],
+   "review_note": null,
+   "decisions": [
+    "사망 장면은 쓰지 않음"
+   ]
+  },
+  {
+   "kind": "person",
+   "id": "p-sejo",
+   "name_ko": "세조",
+   "hanja": "世祖",
+   "born": 1417,
+   "died": 1468,
+   "life": "1417~1468",
+   "era": "joseon1",
+   "role": "임금",
+   "songs": [
+    "100"
+   ],
+   "kid_text": "세조는 단종의 삼촌 수양대군이에요. 조카에게서 임금 자리를 넘겨받아 일곱 번째 임금이 되었어요. 나라의 법을 정리하는 책을 만드는 일을 시작했어요.",
+   "events": [
+    "e-gyeyu-1453",
+    "e-danjong-yeongwol-1457"
+   ],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「세조」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0029849"
+    }
+   ],
+   "more": [],
+   "review_note": "왕위를 빼앗았다는 평가(백과: 계유정난, 단종 핍박)는 본문에 '조카에게서 넘겨받아'로 완곡 처리. 부모가 아이에게 설명할 때 참고.",
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-sayuksin",
+   "name_ko": "사육신",
+   "hanja": "死六臣",
+   "born": null,
+   "died": null,
+   "life": "1456년 단종 복위 시도",
+   "era": "joseon1",
+   "role": "모둠",
+   "songs": [
+    "100"
+   ],
+   "kid_text": "사육신은 박팽년, 성삼문, 이개, 하위지, 유성원, 유응부 여섯 사람이에요. 어린 단종 임금을 다시 임금 자리에 모시려다 뜻을 이루지 못했어요. 끝까지 임금에 대한 믿음을 지킨 신하들이라고 해서 '여섯 신하'로 불러요.",
+   "events": [
+    "e-danjong-restoration-1456"
+   ],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「사육신」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0025865"
+    }
+   ],
+   "more": [],
+   "review_note": "이름이 '사육신'으로 굳어진 것은 남효온의 「육신전」 영향이라고 백과에 설명됨. 처형 장면은 쓰지 않음.",
+   "decisions": [
+    "연대는 개인 생몰이 아닌 사건 연도로 표기"
+   ],
+   "members": [
+    "성삼문",
+    "박팽년",
+    "이개",
+    "하위지",
+    "유성원",
+    "유응부"
+   ]
+  },
+  {
+   "kind": "person",
+   "id": "p-saengyuksin",
+   "name_ko": "생육신",
+   "hanja": "生六臣",
+   "born": null,
+   "died": null,
+   "life": "1456년 이후",
+   "era": "joseon1",
+   "role": "모둠",
+   "songs": [
+    "100"
+   ],
+   "kid_text": "생육신은 김시습, 원호, 이맹전, 조려, 성담수, 남효온 여섯 사람이에요. 세조가 임금이 된 뒤 벼슬을 하지 않고 단종에 대한 마음을 지켰어요. 사육신과 짝을 이루어 '살아서 뜻을 지킨 여섯 신하'라고 불러요.",
+   "events": [
+    "e-danjong-restoration-1456"
+   ],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「생육신」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0027525"
+    }
+   ],
+   "more": [],
+   "review_note": "백과 항목의 명단은 원호(元昊)로, 목록의 '원호'와 같은 사람으로 봄. 인물마다 다른 설이 있는지는 열어 보지 않음.",
+   "decisions": [],
+   "members": [
+    "김시습",
+    "성담수",
+    "원호",
+    "이맹전",
+    "조려",
+    "남효온"
+   ]
+  },
+  {
+   "kind": "person",
+   "id": "p-sin-sukju",
+   "name_ko": "신숙주",
+   "hanja": "申叔舟",
+   "born": 1417,
+   "died": 1475,
+   "life": "1417~1475",
+   "era": "joseon1",
+   "role": "신하·관리",
+   "songs": [
+    "100"
+   ],
+   "kid_text": "신숙주는 세종 임금 때 성삼문과 함께 훈민정음을 만드는 데 큰 힘을 보탠 학자예요. 외국과 주고받는 글을 잘 다듬고, 일본에 대한 책 『해동제국기』도 썼어요.",
+   "events": [
+    "e-hunminjeongeum-1446"
+   ],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「신숙주」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0033134"
+    }
+   ],
+   "more": [],
+   "review_note": "단종 폐위 뒤 세조를 섬긴 일로 평가가 엇갈림(절의 문제). 본문 미포함. 열어 본 항목의 '해동제국기' 서술에 따름.",
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-han-myeonghoe",
+   "name_ko": "한명회",
+   "hanja": "韓明澮",
+   "born": 1415,
+   "died": 1487,
+   "life": "1415~1487",
+   "era": "joseon1",
+   "role": "신하·관리",
+   "songs": [
+    "100"
+   ],
+   "kid_text": "한명회는 세조가 임금이 되도록 도운 신하예요. 높은 벼슬에 올라 나라 일을 맡았고, 딸들이 왕비가 되기도 했어요.",
+   "events": [
+    "e-gyeyu-1453"
+   ],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「한명회」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0061599"
+    }
+   ],
+   "more": [],
+   "review_note": "평가가 엇갈림(계유정난 협력, 사육신 처형 협조, 권세와 부, 사후 부관참시 뒤 신원). 본문은 사실 요약만.",
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-han-seokbong",
+   "name_ko": "한석봉",
+   "hanja": "韓石峯",
+   "born": 1543,
+   "died": 1605,
+   "life": "1543~1605",
+   "era": "joseon1",
+   "role": "예술가",
+   "songs": [
+    "100"
+   ],
+   "kid_text": "한석봉은 글씨를 아주 잘 쓰기로 이름난 사람이에요. 나라의 여러 문서와 명나라에 보내는 글을 도맡아 썼고, 사신으로 중국에도 갔어요.",
+   "events": [],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「한호(한석봉)」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0062065"
+    }
+   ],
+   "more": [],
+   "review_note": "백과 표제어는 '한호'(석봉은 호). 백과는 서풍을 낮게 평한 대목도 있으나 영향력은 크다고 서술함. 어머니와 떡 썰기 일화는 근거 미확인이라 쓰지 않음.",
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-i-hwang",
+   "name_ko": "이황",
+   "hanja": "李滉",
+   "born": 1501,
+   "died": 1570,
+   "life": "1501~1570",
+   "era": "joseon1",
+   "role": "학자",
+   "songs": [
+    "100"
+   ],
+   "kid_text": "이황은 호가 퇴계예요. 벼슬에서 물러나 고향에서 공부하고 제자를 가르쳤어요. 임금에게 올바른 정치를 하라고 『성학십도』를 지어 바쳤고, 돌아가신 뒤에는 도산 서원에서 기려요.",
+   "events": [],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「이황」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0046626"
+    }
+   ],
+   "more": [],
+   "review_note": null,
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-i-i",
+   "name_ko": "이이",
+   "hanja": "李珥",
+   "born": 1536,
+   "died": 1584,
+   "life": "1536~1584",
+   "era": "joseon1",
+   "role": "학자",
+   "songs": [
+    "100"
+   ],
+   "kid_text": "이이는 호가 율곡이에요. 과거 시험에서 아홉 번이나 으뜸을 했다고 해서 '구도장원공'이라고 불렸어요. 나라를 좋게 바꾸는 방법을 임금에게 올리고 제자도 길렀어요.",
+   "events": [],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「이이」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0045546"
+    }
+   ],
+   "more": [],
+   "review_note": "십만양병설은 백과에 개혁안으로 소개되나 사실 여부에 학계 논쟁이 있는 것으로 알려져 본문에 쓰지 않음(이 부분 논쟁 자체는 이번에 열어 보지 않음).",
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-sin-saimdang",
+   "name_ko": "신사임당",
+   "hanja": "申師任堂",
+   "born": 1504,
+   "died": 1551,
+   "life": "1504~1551",
+   "era": "joseon1",
+   "role": "예술가",
+   "songs": [
+    "100"
+   ],
+   "kid_text": "신사임당은 그림과 글씨, 시를 잘한 예술가예요. 풀과 벌레를 살아 있는 것처럼 섬세하게 그렸어요. 학자 이이의 어머니이기도 해요.",
+   "events": [],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「신사임당」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0033037"
+    }
+   ],
+   "more": [],
+   "review_note": null,
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-heo-nanseolheon",
+   "name_ko": "허난설헌",
+   "hanja": "許蘭雪軒",
+   "born": 1563,
+   "died": 1589,
+   "life": "1563~1589",
+   "era": "joseon1",
+   "role": "예술가",
+   "songs": [],
+   "kid_text": "허난설헌은 허균의 누나로, 어릴 때부터 글을 잘 쓴 시인이에요. 스물일곱 살에 세상을 떠났지만 남긴 시가 중국에서도 책으로 만들어져 지금까지 전해져요.",
+   "events": [],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「허난설헌」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0063034"
+    }
+   ],
+   "more": [],
+   "review_note": null,
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-im-kkeokjeong",
+   "name_ko": "임꺽정",
+   "hanja": "林巨正",
+   "born": null,
+   "died": 1562,
+   "life": "?~1562",
+   "era": "joseon1",
+   "role": "그 밖",
+   "songs": [
+    "100"
+   ],
+   "kid_text": "임꺽정은 흉년이 이어져 백성이 힘들던 때 황해도를 중심으로 무리를 이끈 사람이에요. 가난한 사람들 편이라는 뜻의 '의적'으로 이야기되기도 해요. 나라에서는 오랫동안 군사를 보낸 끝에 무리를 잡았어요.",
+   "events": [],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「임꺽정」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0047411"
+    }
+   ],
+   "more": [],
+   "review_note": "백과는 '농민무장대 반란의 주모자'로 서술하며 약탈 행위도 기록함. 소설 『임꺽정』의 의적 이미지와 역사 기록의 차이를 부모가 알고 설명하면 좋음. 폭력 장면은 쓰지 않음.",
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-hwang-jini",
+   "name_ko": "황진이",
+   "hanja": "黃眞伊",
+   "born": null,
+   "died": null,
+   "life": "생몰년 미상",
+   "era": "joseon1",
+   "role": "예술가",
+   "songs": [
+    "100"
+   ],
+   "kid_text": "황진이는 개성에서 살았다고 전해지는 시와 음악에 뛰어난 사람이에요. 지은 시조 여섯 수가 지금도 전해져요. 학자 서경덕을 존경해서 자주 찾아갔다고 해요.",
+   "events": [],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「황진이」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0065346"
+    }
+   ],
+   "more": [],
+   "review_note": "직접 기록이 거의 없고 일화로 전해지는 인물. 지족선사 일화 등은 본문에 쓰지 않음.",
+   "decisions": []
+  },
+  {
+   "kind": "event",
+   "id": "e-wihwado-1388",
+   "name_ko": "위화도 회군",
+   "year": 1388,
+   "lat": 40.08,
+   "lng": 124.4,
+   "kid_text": "이성계가 군사를 이끌고 압록강 가운데 위화도까지 갔다가 돌아와 나랏일을 맡게 된 일이에요. 이 일이 새 나라를 세우는 길을 열었어요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「태조」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0059033"
+    }
+   ],
+   "review_note": "위치는 압록강 위화도의 대략 위치. 연도는 열어 본 태조 항목이 언급하는 회군 시기(1388)를 따름.",
+   "decisions": []
+  },
+  {
+   "kind": "event",
+   "id": "e-joseon-founding-1392",
+   "name_ko": "조선 건국",
+   "year": 1392,
+   "lat": 37.97,
+   "lng": 126.55,
+   "kid_text": "1392년에 이성계가 고려를 이어 새 나라 조선을 세웠어요. 나라 이름을 조선으로 바꾸고 한양을 도읍으로 삼았어요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「태조」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0059033"
+    }
+   ],
+   "review_note": "위치는 당시 도읍 개경(개성)의 대략 위치.",
+   "decisions": []
+  },
+  {
+   "kind": "event",
+   "id": "e-first-princes-1398",
+   "name_ko": "제1차 왕자의 난",
+   "year": 1398,
+   "lat": 37.57,
+   "lng": 126.98,
+   "kid_text": "태조의 아들들 사이에 다음 임금 자리를 두고 다툼이 일어났어요. 이 일로 태조는 임금 자리를 물려주게 되었어요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「정도전」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0050093"
+    }
+   ],
+   "review_note": "위치는 한양(서울) 대략 위치. 사망 장면은 쓰지 않음.",
+   "decisions": []
+  },
+  {
+   "kind": "event",
+   "id": "e-daemado-1419",
+   "name_ko": "대마도 정벌",
+   "year": 1419,
+   "lat": 34.35,
+   "lng": 129.3,
+   "kid_text": "왜구가 자꾸 쳐들어오자 세종 임금 때 이종무가 많은 배를 이끌고 왜구의 근거지 대마도로 갔어요. 이 일 뒤로 왜구가 크게 줄었어요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「대마도 정벌」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0014343"
+    }
+   ],
+   "review_note": "위치는 대마도(쓰시마)의 대략 위치.",
+   "decisions": []
+  },
+  {
+   "kind": "event",
+   "id": "e-jagyeongnu-1434",
+   "name_ko": "자격루",
+   "year": 1434,
+   "lat": 37.58,
+   "lng": 126.98,
+   "kid_text": "장영실이 스스로 종을 쳐서 시간을 알려 주는 물시계 자격루를 완성한 해예요. 세종 임금이 크게 기뻐했다고 해요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「장영실」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0048697"
+    }
+   ],
+   "review_note": "위치는 궁궐(경복궁 일대) 대략 위치. 임금이 기뻐했다는 부분은 백과의 '그 공로로 승진'을 쉽게 풀어 쓴 것.",
+   "decisions": []
+  },
+  {
+   "kind": "event",
+   "id": "e-gyeyu-1453",
+   "name_ko": "계유정난",
+   "year": 1453,
+   "lat": 37.57,
+   "lng": 126.98,
+   "kid_text": "단종이 어릴 때 삼촌 수양대군이 힘을 모아 나랏일을 쥐게 된 일이에요. 뒤에 수양대군은 세조가 되었어요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「세조」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0029849"
+    }
+   ],
+   "review_note": "위치는 한양 대략 위치. 평가가 엇갈리는 사건(왕위 찬탈 서술)이며 폭력 장면은 쓰지 않음.",
+   "decisions": []
+  },
+  {
+   "kind": "event",
+   "id": "e-danjong-restoration-1456",
+   "name_ko": "단종 복위 시도",
+   "year": 1456,
+   "lat": 37.57,
+   "lng": 126.98,
+   "kid_text": "어린 단종을 다시 임금으로 모시려던 일이에요. 사육신과 같은 신하들이 나섰지만 뜻을 이루지 못했어요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「생육신」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0027525"
+    }
+   ],
+   "review_note": "연도 1456은 생육신 항목의 서술을 따름. 위치는 한양 대략 위치.",
+   "decisions": []
+  },
+  {
+   "kind": "event",
+   "id": "e-danjong-yeongwol-1457",
+   "name_ko": "단종의 영월 유배",
+   "year": 1457,
+   "lat": 37.18,
+   "lng": 128.46,
+   "kid_text": "단종은 임금 자리에서 물러난 뒤 강원도 영월로 가게 되었어요. 영월에는 단종의 무덤 장릉이 있어요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「단종」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0013661"
+    }
+   ],
+   "review_note": "연도 1457은 단종 항목의 사망 연도에 맞춘 표기이며, 유배 시작 연도는 열어 본 항목에서 확인 못 함(대략 1457). 위치는 영월 대략 위치.",
+   "decisions": []
+  }
+ ],
+ "summary": "K3: 시대 1(joseon1), 인물 25(모둠 2 포함), 새 사건 8. 근거는 한국민족문화대백과사전 항목을 직접 열어 확인."
+}

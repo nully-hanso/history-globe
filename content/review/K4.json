@@ -1,0 +1,981 @@
+{
+  "group": "K4",
+  "items": [
+    {
+      "kind": "era",
+      "id": "joseon2",
+      "kid_text": "조선 후기는 임진왜란이 일어난 1592년부터 문을 열기 전인 1875년까지예요. 전쟁으로 어려워진 나라를 영조 임금님과 정조 임금님이 다시 일으키려 애썼고, 새로운 학문과 우리 모습을 담은 그림이 꽃피었어요. 하지만 뒤로 갈수록 백성들의 살림이 힘들어지고, 새로운 종교와 생각이 퍼지기 시작했어요.",
+      "sources": [
+        {
+          "title": "한국민족문화대백과사전 「영조」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0037669"
+        },
+        {
+          "title": "한국민족문화대백과사전 「정조」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0050867"
+        },
+        {
+          "title": "한국민족문화대백과사전 「이하응」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0046384"
+        }
+      ],
+      "review_note": "시대 구분(1592~1875)은 GUIDE의 시대 정의를 따랐고, 소개글의 내용은 열어 본 영조·정조·이하응 항목에서 확인한 흐름만 정리했어요(우리역사넷 단원 첫머리는 열지 못함).",
+      "decisions": []
+    },
+    {
+      "kind": "person",
+      "id": "p-honggildong",
+      "name_ko": "홍길동",
+      "hanja": "洪吉童",
+      "born": null,
+      "died": null,
+      "life": "이야기 속 인물",
+      "era": "joseon2",
+      "role": "이야기 속 인물",
+      "songs": [
+        "100"
+      ],
+      "kid_text": "홍길동은 실제 사람이 아니라, 「홍길동전」이라는 옛이야기의 주인공이에요. 신분 때문에 아버지를 아버지라고 부르지 못해 속상했던 길동이 도술을 익히고, 가난한 백성을 돕는 무리를 만든다는 이야기예요. 옛날 신분 차별을 생각해 보게 하는 이야기로 오래 사랑받았어요.",
+      "events": [],
+      "sources": [
+        {
+          "title": "한국민족문화대백과사전 「홍길동전」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0063994"
+        }
+      ],
+      "more": [],
+      "review_note": "소설 속 인물이라 생몰년이 없어요. 작자를 허균으로 전하지만 백과사전도 확실하지 않다는 의문이 있다고 적고 있어요(본문에는 '허균이 지었다고 전해져요' 수준으로만 쓰는 것을 권해요). 책은 조선 중기 작품이나 목록의 시대를 따라 joseon2로 두었어요.",
+      "decisions": [
+        "실제 인물이 아니므로 role을 '이야기 속 인물'로, 첫 문장에 밝힘"
+      ]
+    },
+    {
+      "kind": "person",
+      "id": "p-gwak-jaeu",
+      "name_ko": "곽재우",
+      "hanja": "郭再祐",
+      "born": 1552,
+      "died": 1617,
+      "life": "1552~1617",
+      "era": "joseon2",
+      "role": "의병·독립운동가",
+      "songs": [
+        "100"
+      ],
+      "kid_text": "곽재우는 임진왜란이 일어나자 고향 경상도 의령에서 스스로 의병을 일으킨 사람이에요. 붉은 옷을 입고 군사를 이끌어서 '홍의 장군'이라고 불렸어요. 진주성을 지키는 일도 도왔고, 나라에서 벼슬을 주어도 여러 번 사양했다고 해요.",
+      "events": [
+        "e-jinju-1592"
+      ],
+      "sources": [
+        {
+          "title": "한국민족문화대백과사전 「곽재우」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0004695"
+        }
+      ],
+      "more": [],
+      "review_note": null,
+      "decisions": []
+    },
+    {
+      "kind": "person",
+      "id": "p-jo-heon",
+      "name_ko": "조헌",
+      "hanja": "趙憲",
+      "born": 1544,
+      "died": 1592,
+      "life": "1544~1592",
+      "era": "joseon2",
+      "role": "의병·독립운동가",
+      "songs": [
+        "100"
+      ],
+      "kid_text": "조헌은 학문이 깊고 나라 걱정을 많이 하던 학자예요. 임진왜란이 일어나자 의병을 모아 스님 군사들과 함께 청주성을 되찾았고, 금산에서 끝까지 맞서 싸웠어요. 그 용기를 오래도록 기억하고 있어요.",
+      "events": [
+        "e-geumsan-1592"
+      ],
+      "sources": [
+        {
+          "title": "한국민족문화대백과사전 「조헌」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0052754"
+        }
+      ],
+      "more": [],
+      "review_note": "백과사전은 '문신·학자·의병장'으로 소개해요. 금산 전투의 결말은 지침에 따라 본문에 쓰지 않았어요.",
+      "decisions": []
+    },
+    {
+      "kind": "person",
+      "id": "p-gim-simin",
+      "name_ko": "김시민",
+      "hanja": "金時敏",
+      "born": 1554,
+      "died": 1592,
+      "life": "1554~1592",
+      "era": "joseon2",
+      "role": "장군",
+      "songs": [
+        "100"
+      ],
+      "kid_text": "김시민은 진주성을 맡아 지킨 장군이에요. 임진왜란이 일어나자 성을 튼튼히 고치고 군사를 가다듬어 두었어요. 적이 크게 몰려왔지만 7일 동안 성을 지켜 내서 물리쳤고, 이 싸움을 '진주 대첩'이라고 불러요.",
+      "events": [
+        "e-jinju-1592"
+      ],
+      "sources": [
+        {
+          "title": "한국민족문화대백과사전 「김시민」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0009658"
+        }
+      ],
+      "more": [],
+      "review_note": "같은 이름의 문신(E0009659)이 따로 있어요. 무신 김시민 항목을 열었어요.",
+      "decisions": []
+    },
+    {
+      "kind": "person",
+      "id": "p-i-sunsin",
+      "name_ko": "이순신",
+      "hanja": "李舜臣",
+      "born": 1545,
+      "died": 1598,
+      "life": "1545~1598",
+      "era": "joseon2",
+      "role": "장군",
+      "songs": [
+        "100"
+      ],
+      "kid_text": "이순신은 임진왜란 때 바다에서 나라를 지킨 장군이에요. 거북선을 앞세워 싸웠고, 한산도 앞바다에서 크게 이겼어요. 배가 몇 척 남지 않았을 때도 명량에서 용기를 잃지 않고 끝까지 싸웠어요. 지금도 '충무공'이라는 이름으로 불러요.",
+      "events": [
+        "e-hansando-1592",
+        "e-myeongnyang-1597"
+      ],
+      "sources": [
+        {
+          "title": "한국민족문화대백과사전 「이순신」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0044900"
+        }
+      ],
+      "more": [],
+      "review_note": null,
+      "decisions": []
+    },
+    {
+      "kind": "person",
+      "id": "p-gwon-yul",
+      "name_ko": "권율",
+      "hanja": "權慄",
+      "born": 1537,
+      "died": 1599,
+      "life": "1537~1599",
+      "era": "joseon2",
+      "role": "장군",
+      "songs": [
+        "100"
+      ],
+      "kid_text": "권율은 임진왜란 때 군대를 이끈 장군이에요. 전라도 이치에서 적을 막아 호남 지방을 지켰고, 행주산성에서는 백성들과 힘을 모아 크게 이겼어요. 이 싸움을 '행주 대첩'이라고 불러요.",
+      "events": [
+        "e-haengju-1593"
+      ],
+      "sources": [
+        {
+          "title": "한국민족문화대백과사전 「권율」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0007022"
+        }
+      ],
+      "more": [],
+      "review_note": "백과사전 분류는 문신이나 장군으로 활약해 role을 '장군'으로 했어요.",
+      "decisions": []
+    },
+    {
+      "kind": "person",
+      "id": "p-nongae",
+      "name_ko": "논개",
+      "hanja": "論介",
+      "born": null,
+      "died": 1593,
+      "life": "?~1593",
+      "era": "joseon2",
+      "role": "그 밖",
+      "songs": [
+        "100"
+      ],
+      "kid_text": "논개는 임진왜란 때 진주에 살았던 의로운 여인으로 알려져 있어요. 진주성이 어려움에 빠졌을 때 나라를 위해 용감한 일을 했다고 전해져요. 진주 사람들은 논개를 '의기'라고 부르며 지금까지 기리고 있어요.",
+      "events": [
+        "e-jinju-1593"
+      ],
+      "sources": [
+        {
+          "title": "한국민족문화대백과사전 「논개」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0013009"
+        }
+      ],
+      "more": [],
+      "review_note": "백과사전에 따르면 논개의 이야기는 구전되다 1620년경부터 기록되기 시작해요. 순국 방식 등 자세한 장면은 아이용 글에서 뺐어요. 신분이 기생이어서 한동안 공식 표창에서 빠졌다가 18세기에 나라가 공식 인정했다는 내용은 더 볼거리로 활용할 수 있어요.",
+      "decisions": []
+    },
+    {
+      "kind": "person",
+      "id": "p-samhaksa",
+      "name_ko": "삼학사",
+      "hanja": null,
+      "born": null,
+      "died": 1637,
+      "life": "1637년 무렵",
+      "era": "joseon2",
+      "role": "모둠",
+      "songs": [
+        "100"
+      ],
+      "kid_text": "삼학사는 병자호란 때 청나라와 화해하는 것을 끝까지 반대한 세 학자 홍익한, 윤집, 오달제를 함께 부르는 이름이에요. 세 사람은 자기 뜻을 굽히지 않고 나라를 생각하는 마음을 지켰어요. 그래서 '척화 삼학사'라고 부르며 기려요.",
+      "events": [
+        "e-byeongja-1636"
+      ],
+      "sources": [
+        {
+          "title": "한국민족문화대백과사전 「척화 삼학사」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0026919"
+        }
+      ],
+      "more": [],
+      "review_note": "처형 장면은 쓰지 않았어요. 홍익한이 언제 어떻게 처형되었는지는 설이 갈려요(백과사전). 척화(화해 반대) 입장은 당시에도 최명길 등 주화파와 의견이 갈렸던 만큼, 평가가 궁금하면 '더 볼거리'로 다룰 수 있어요.",
+      "decisions": [],
+      "members": [
+        "홍익한",
+        "윤집",
+        "오달제"
+      ]
+    },
+    {
+      "kind": "person",
+      "id": "p-heo-jun",
+      "name_ko": "허준",
+      "hanja": "許浚",
+      "born": 1539,
+      "died": 1615,
+      "life": "1539~1615",
+      "era": "joseon2",
+      "role": "과학자·발명가",
+      "songs": [],
+      "kid_text": "허준은 임금님의 병을 돌보던 의원이에요. 오랜 세월 의학책을 쓰고 모으다가 『동의보감』이라는 큰 의학책을 완성했어요. 이 책은 아픈 사람을 고치는 방법을 우리나라와 중국의 의학책에서 모아 정리한 책이에요.",
+      "events": [
+        "e-donguibogam-1610"
+      ],
+      "sources": [
+        {
+          "title": "한국민족문화대백과사전 「허준」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0063152"
+        }
+      ],
+      "more": [],
+      "review_note": "생년이 자료마다 달라요(허준 항목은 1539년, 같은 사전의 다른 항목은 1546년으로 적음). 항목 첫머리의 1539년을 따랐어요. 『동의보감』은 1610년 완성, 1613년 출간이에요.",
+      "decisions": []
+    },
+    {
+      "kind": "person",
+      "id": "p-an-yongbok",
+      "name_ko": "안용복",
+      "hanja": "安龍福",
+      "born": null,
+      "died": null,
+      "life": "생몰년 미상",
+      "era": "joseon2",
+      "role": "탐험가·외교관",
+      "songs": [],
+      "kid_text": "안용복은 부산 동래 출신의 어부예요. 울릉도와 독도 근처에서 일본 어부들이 몰래 고기를 잡자 일본까지 건너가 따졌어요. 그 결과 일본의 막부가 울릉도가 조선 땅임을 확인해 주었다고 전해져요.",
+      "events": [
+        "e-ulleungdo-1693"
+      ],
+      "sources": [
+        {
+          "title": "한국민족문화대백과사전 「안용복」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0034915"
+        }
+      ],
+      "more": [],
+      "review_note": "백과사전은 안용복이 조정에서는 외교 분쟁을 일으킨 죄인으로 비난받았다가 18세기 이후 다시 평가되었다고 적어요. 독도 문제는 지금도 일본이 주장하는 외교 현안이라, 아이용 글은 사실만 짧게 썼어요. 일본에서 받았다는 문서의 해석은 연구자마다 달라요.",
+      "decisions": []
+    },
+    {
+      "kind": "person",
+      "id": "p-gim-mandeok",
+      "name_ko": "김만덕",
+      "hanja": "金萬德",
+      "born": 1739,
+      "died": 1812,
+      "life": "1739~1812",
+      "era": "joseon2",
+      "role": "상인·기업가",
+      "songs": [],
+      "kid_text": "김만덕은 제주도에서 장사를 해서 큰 상인이 된 여성이에요. 제주에 큰 흉년이 들자 자기 재산으로 육지에서 곡식을 사 와 굶주리는 사람들을 도왔어요. 정조 임금님은 그 마음에 감동해서 소원을 들어주었고, 만덕은 금강산 구경을 하고 돌아왔어요.",
+      "events": [
+        "e-jeju-famine-1795"
+      ],
+      "sources": [
+        {
+          "title": "한국민족문화대백과사전 「김만덕」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0076304"
+        }
+      ],
+      "more": [],
+      "review_note": "기녀 신분에서 상인이 된 이력은 본문에서 뺐어요. 흉년의 해가 1790년부터라는 서술과 1795년이라는 서술이 함께 있어 사건 연도는 1795년으로 했어요.",
+      "decisions": []
+    },
+    {
+      "kind": "person",
+      "id": "p-bak-munsu",
+      "name_ko": "박문수",
+      "hanja": "朴文秀",
+      "born": 1691,
+      "died": 1756,
+      "life": "1691~1756",
+      "era": "joseon2",
+      "role": "신하·관리",
+      "songs": [
+        "100"
+      ],
+      "kid_text": "박문수는 영조 임금님을 도운 신하예요. 백성들의 어려움을 살피러 다니면서 '암행어사'로 이름이 났고, 그에 관한 이야기도 많이 전해져요. 높은 벼슬에 올라 나라 살림과 군사 일도 맡았어요.",
+      "events": [],
+      "sources": [
+        {
+          "title": "한국민족문화대백과사전 「박문수」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0020693"
+        }
+      ],
+      "more": [],
+      "review_note": "우리가 아는 '암행어사 박문수' 이야기 가운데 상당수는 설화예요. 백과사전은 별도로 「박문수 설화」 항목을 두어요. 동명이인(E0020692)이 따로 있어요.",
+      "decisions": []
+    },
+    {
+      "kind": "person",
+      "id": "p-yeongjo",
+      "name_ko": "영조",
+      "hanja": "英祖",
+      "born": 1694,
+      "died": 1776,
+      "life": "1694~1776",
+      "era": "joseon2",
+      "role": "임금",
+      "songs": [
+        "100"
+      ],
+      "kid_text": "영조는 조선의 제21대 임금님으로, 가장 오랫동안 나라를 다스렸어요. 신하들이 편을 갈라 다투는 것을 줄이려고 여러 편의 사람을 고르게 썼어요. 백성들이 내는 군역 부담을 덜어 주는 '균역법'도 만들었고, 청계천을 깨끗이 치우는 일도 했어요.",
+      "events": [],
+      "sources": [
+        {
+          "title": "한국민족문화대백과사전 「영조」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0037669"
+        }
+      ],
+      "more": [],
+      "review_note": "영조 때 사도세자 관련 일은 아이용 글에서 뺐어요. 탕평책의 효과와 한계는 평가가 엇갈려요.",
+      "decisions": []
+    },
+    {
+      "kind": "person",
+      "id": "p-jeongjo",
+      "name_ko": "정조",
+      "hanja": "正祖",
+      "born": 1752,
+      "died": 1800,
+      "life": "1752~1800",
+      "era": "joseon2",
+      "role": "임금",
+      "songs": [
+        "100"
+      ],
+      "kid_text": "정조는 조선의 제22대 임금님이에요. 규장각이라는 도서관 겸 학문 기관을 만들어 훌륭한 학자들을 길렀어요. 아버지를 생각하는 마음을 담아 수원에 새로운 도시, 화성을 짓기도 했어요.",
+      "events": [
+        "e-gyujanggak-1776",
+        "e-hwaseong-1796"
+      ],
+      "sources": [
+        {
+          "title": "한국민족문화대백과사전 「정조」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0050867"
+        }
+      ],
+      "more": [],
+      "review_note": "백과사전은 정조가 아버지 장헌세자의 묘를 수원으로 옮기고 신도시를 건설한 뜻을 효도로 설명해요. 사도세자의 일은 아이용 글에서 뺐어요.",
+      "decisions": []
+    },
+    {
+      "kind": "person",
+      "id": "p-jeong-seon",
+      "name_ko": "정선",
+      "hanja": "鄭敾",
+      "born": 1676,
+      "died": 1759,
+      "life": "1676~1759",
+      "era": "joseon2",
+      "role": "예술가",
+      "songs": [],
+      "kid_text": "정선은 우리나라의 진짜 산과 강을 직접 보고 그린 화가예요. 금강산이나 서울 인왕산 같은 곳을 우리 눈에 보이는 대로 그려서, 이런 그림을 '진경산수화'라고 불러요. 「인왕제색도」가 가장 유명해요.",
+      "events": [
+        "e-ingwangjesaekdo-1751"
+      ],
+      "sources": [
+        {
+          "title": "한국민족문화대백과사전 「정선」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0050379"
+        }
+      ],
+      "more": [],
+      "review_note": "도화서 화원이었다는 주장도 있으나 백과사전은 집안이 사대부 출신이라고 설명해요(본문에서는 신분 언급 안 함).",
+      "decisions": []
+    },
+    {
+      "kind": "person",
+      "id": "p-gim-hongdo",
+      "name_ko": "김홍도",
+      "hanja": "金弘道",
+      "born": 1745,
+      "died": 1806,
+      "life": "1745~1806 무렵",
+      "era": "joseon2",
+      "role": "예술가",
+      "songs": [
+        "100"
+      ],
+      "kid_text": "김홍도는 정조 임금님이 아끼던 화가예요. 산과 강, 신선, 사람들의 생활 모습까지 무엇이든 잘 그렸어요. 「군선도」 같은 그림이 이름이 높고, 우리 이웃의 모습을 그린 풍속화로도 사랑받아요.",
+      "events": [
+        "e-gyujanggak-1776"
+      ],
+      "sources": [
+        {
+          "title": "한국민족문화대백과사전 「김홍도」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0011079"
+        }
+      ],
+      "more": [],
+      "review_note": "사망 연도는 백과사전이 '1806년 추정'으로 적어서 life에 '무렵'을 붙였어요. 동명이인 문신(E0011078)이 따로 있어요. 씨름·서당 같은 구체적인 풍속화 제목은 열어 본 항목에서 확인하지 못해 쓰지 않았어요.",
+      "decisions": []
+    },
+    {
+      "kind": "person",
+      "id": "p-sin-yunbok",
+      "name_ko": "신윤복",
+      "hanja": "申潤福",
+      "born": null,
+      "died": null,
+      "life": "생몰년 미상",
+      "era": "joseon2",
+      "role": "예술가",
+      "songs": [],
+      "kid_text": "신윤복은 나라의 그림 기관인 도화서에서 일한 화가예요. 옛날 사람들, 특히 여인들의 생활 모습과 멋을 섬세하게 그렸어요. 『혜원전신첩』과 「미인도」가 대표 작품이에요.",
+      "events": [],
+      "sources": [
+        {
+          "title": "한국민족문화대백과사전 「신윤복」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0033258"
+        }
+      ],
+      "more": [],
+      "review_note": "백과사전은 생몰년을 '미상'으로 적어요. 「미인도」 소장처와 서명 문제 등 작품 평가는 더 볼거리로 열 수 있어요.",
+      "decisions": []
+    },
+    {
+      "kind": "person",
+      "id": "p-bak-jiwon",
+      "name_ko": "박지원",
+      "hanja": "朴趾源",
+      "born": 1737,
+      "died": 1805,
+      "life": "1737~1805",
+      "era": "joseon2",
+      "role": "학자",
+      "songs": [],
+      "kid_text": "박지원은 호가 연암인 학자이자 글쓴이예요. 중국 청나라에 다녀와서 『열하일기』라는 여행기를 썼어요. 그 책에는 이웃 나라의 좋은 점을 배워 우리나라를 더 살기 좋게 만들자는 생각이 담겨 있어요.",
+      "events": [],
+      "sources": [
+        {
+          "title": "한국민족문화대백과사전 「박지원」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0021216"
+        }
+      ],
+      "more": [],
+      "review_note": "동명이인 독립운동가(E0021217)가 따로 있어요. 『열하일기』의 한 해(1780)는 열어 본 항목에서 확인하지 못해 사건 카드를 만들지 않았어요.",
+      "decisions": []
+    },
+    {
+      "kind": "person",
+      "id": "p-bak-jega",
+      "name_ko": "박제가",
+      "hanja": "朴齊家",
+      "born": 1750,
+      "died": 1805,
+      "life": "1750~1805",
+      "era": "joseon2",
+      "role": "학자",
+      "songs": [],
+      "kid_text": "박제가는 청나라에 네 번이나 다녀온 학자예요. 그곳의 수레, 집, 물건 만드는 방법을 눈여겨보고 『북학의』라는 책을 썼어요. 정조 임금님이 만든 규장각에서 책을 바로잡고 펴내는 일도 했어요.",
+      "events": [
+        "e-gyujanggak-1776"
+      ],
+      "sources": [
+        {
+          "title": "한국민족문화대백과사전 「박제가」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0021136"
+        }
+      ],
+      "more": [],
+      "review_note": null,
+      "decisions": []
+    },
+    {
+      "kind": "person",
+      "id": "p-jeong-yakyong",
+      "name_ko": "정약용",
+      "hanja": "丁若鏞",
+      "born": 1762,
+      "died": 1836,
+      "life": "1762~1836",
+      "era": "joseon2",
+      "role": "학자",
+      "songs": [
+        "100"
+      ],
+      "kid_text": "정약용은 호가 다산인 실학자예요. 정조 임금님 때 관리로 일했고, 먼 곳에서 지내야 했던 오랜 시간 동안 『목민심서』 같은 책을 많이 썼어요. 백성들이 더 잘 살도록 나라를 어떻게 바꿀지 깊이 생각한 사람이에요.",
+      "events": [],
+      "sources": [
+        {
+          "title": "한국민족문화대백과사전 「정약용」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0050549"
+        }
+      ],
+      "more": [],
+      "review_note": "흔히 알려진 '거중기·수원 화성 설계'는 열어 본 항목에서 확인하지 못해 쓰지 않고 사건에도 잇지 않았어요. 천주교(서학)와 관련된 유배 사정은 아이용 글에서 간단히 '먼 곳에서 지내야 했다'로만 표현했어요.",
+      "decisions": []
+    },
+    {
+      "kind": "person",
+      "id": "p-gim-jeonghui",
+      "name_ko": "김정희",
+      "hanja": "金正喜",
+      "born": 1786,
+      "died": 1856,
+      "life": "1786~1856",
+      "era": "joseon2",
+      "role": "학자",
+      "songs": [],
+      "kid_text": "김정희는 호가 추사인 학자이자 글씨와 그림의 대가예요. 자기만의 힘 있는 글씨체인 '추사체'를 완성했어요. 먼 제주도에서 지낼 때 고마운 제자에게 「세한도」라는 그림을 선물했는데, 지금은 나라의 보물이에요.",
+      "events": [],
+      "sources": [
+        {
+          "title": "한국민족문화대백과사전 「김정희」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0010428"
+        },
+        {
+          "title": "한국민족문화대백과사전 「김정희 필 세한도」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0038956"
+        }
+      ],
+      "more": [],
+      "review_note": "세한도는 국보로 지정되어 있어요(1974년, 대백과사전 세한도 항목). 제주 유배 기간(9년)은 본문에서 간단히 처리했어요.",
+      "decisions": []
+    },
+    {
+      "kind": "person",
+      "id": "p-gim-jeongho",
+      "name_ko": "김정호",
+      "hanja": "金正浩",
+      "born": 1804,
+      "died": 1866,
+      "life": "1804년 무렵~1866년 무렵",
+      "era": "joseon2",
+      "role": "학자",
+      "songs": [
+        "100"
+      ],
+      "kid_text": "김정호는 우리나라 땅 모양을 정성껏 지도로 그린 지리학자예요. 『청구도』를 거쳐 1861년에 전국 지도 『대동여지도』를 만들었어요. 나무판에 새겨서 찍어 내어 여러 사람이 지도를 볼 수 있게 했어요.",
+      "events": [
+        "e-daedongyeojido-1861"
+      ],
+      "sources": [
+        {
+          "title": "한국민족문화대백과사전 「김정호」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0010423"
+        }
+      ],
+      "more": [],
+      "review_note": "출생·사망 연도는 백과사전이 '1804년경~1866년 추정'으로 적어요(born/died는 그대로 두고 life에 '무렵' 표기). 생애 기록이 거의 없어 유명한 '옥에 갇혀 죽었다'는 이야기는 쓰지 않았어요. 동명이인 기업인(E0010424)이 따로 있어요.",
+      "decisions": []
+    },
+    {
+      "kind": "person",
+      "id": "p-gim-byeongyeon",
+      "name_ko": "김병연(김삿갓)",
+      "hanja": "金炳淵",
+      "born": 1807,
+      "died": 1863,
+      "life": "1807~1863",
+      "era": "joseon2",
+      "role": "예술가",
+      "songs": [
+        "100"
+      ],
+      "kid_text": "김병연은 '김삿갓'으로 더 잘 알려진 시인이에요. 삿갓을 쓰고 전국 곳곳을 떠돌며 시를 지었어요. 그의 시에는 재치 있는 웃음과 세상 이야기가 담겨 있어요.",
+      "events": [
+        "e-hongkyeongnae-1811"
+      ],
+      "sources": [
+        {
+          "title": "한국민족문화대백과사전 「김병연」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0009211"
+        }
+      ],
+      "more": [],
+      "review_note": "집안이 홍경래의 난(1811) 때 조부 김익순의 일로 폐족이 되었다는 배경은 아이용 글에 쓰지 않고 사건 연결로만 두었어요. 방랑 이유에 관한 이야기는 설화가 섞여 있어요(백과사전에 「김삿갓 설화」 항목이 따로 있음).",
+      "decisions": []
+    },
+    {
+      "kind": "person",
+      "id": "p-hong-gyeongnae",
+      "name_ko": "홍경래",
+      "hanja": "洪景來",
+      "born": 1771,
+      "died": 1812,
+      "life": "1771~1812",
+      "era": "joseon2",
+      "role": "그 밖",
+      "songs": [
+        "100"
+      ],
+      "kid_text": "홍경래는 평안도에서 난을 일으킨 사람이에요. 흉년이 들고 백성들 살림이 어려워진 때, 많은 사람들의 불만을 모아 1811년에 난을 일으켰어요. 난은 끝내 관군에게 막혔지만, 그때 사회가 얼마나 힘들었는지 알려 주는 사건이에요.",
+      "events": [
+        "e-hongkyeongnae-1811"
+      ],
+      "sources": [
+        {
+          "title": "한국민족문화대백과사전 「홍경래」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0063945"
+        }
+      ],
+      "more": [],
+      "review_note": "교과서는 이 사건을 농민 봉기로 가르치지만, 백과사전은 '반란'으로 적어요. 지역 차별·세도 정치 등 배경을 부모님이 보충해 주세요. 사망 부분은 아이용 글에서 뺐어요.",
+      "decisions": []
+    },
+    {
+      "kind": "person",
+      "id": "p-gim-daegeon",
+      "name_ko": "김대건",
+      "hanja": "金大建",
+      "born": 1821,
+      "died": 1846,
+      "life": "1821~1846",
+      "era": "joseon2",
+      "role": "그 밖",
+      "songs": [
+        "100"
+      ],
+      "kid_text": "김대건은 우리나라 사람으로는 처음으로 천주교 신부님이 된 사람이에요. 먼 중국에서 공부하고 돌아와 사람들을 만나고 가르쳤어요. 그때는 나라에서 천주교를 금하던 때라 어려움이 많았고, 스물다섯 살의 젊은 나이에 세상을 떠났어요.",
+      "events": [
+        "e-byeongo-1846"
+      ],
+      "sources": [
+        {
+          "title": "한국민족문화대백과사전 「김대건」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0008902"
+        }
+      ],
+      "more": [],
+      "review_note": "처형(군문효수형) 장면은 쓰지 않았어요. 종교인이므로 role을 '그 밖'으로 했어요. 2021년 유네스코 기념 인물 선정은 열어 본 자료에서 확인 못해 쓰지 않았어요.",
+      "decisions": []
+    },
+    {
+      "kind": "person",
+      "id": "p-choe-jeu",
+      "name_ko": "최제우",
+      "hanja": "崔濟愚",
+      "born": 1824,
+      "died": 1864,
+      "life": "1824~1864",
+      "era": "joseon2",
+      "role": "그 밖",
+      "songs": [],
+      "kid_text": "최제우는 동학을 처음 만든 사람이에요. 세상이 어지럽고 사람들이 힘들던 때, 하늘님을 모신다는 뜻의 '시천주'를 가르쳤어요. 동학은 곧 많은 사람들에게 퍼져 나갔어요.",
+      "events": [
+        "e-donghak-1860"
+      ],
+      "sources": [
+        {
+          "title": "한국민족문화대백과사전 「최제우」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0057640"
+        }
+      ],
+      "more": [],
+      "review_note": "처형 사실은 아이용 글에서 뺐어요. 전봉준·동학 농민 운동(다음 시대)과 이어지는 인물이에요.",
+      "decisions": []
+    },
+    {
+      "kind": "person",
+      "id": "p-heungseon-daewongun",
+      "name_ko": "흥선 대원군",
+      "hanja": "興宣大院君",
+      "born": 1820,
+      "died": 1898,
+      "life": "1820~1898",
+      "era": "joseon2",
+      "role": "왕비·왕족",
+      "songs": [],
+      "kid_text": "흥선 대원군은 고종 임금님의 아버지로, 본래 이름은 이하응이에요. 아들이 어린 나이에 임금이 되자 나라 일을 이끌며 임금의 힘을 키우려 했어요. 경복궁을 다시 짓고 서원을 정리했지만, 다른 나라에 문을 여는 것은 반대했어요.",
+      "events": [
+        "e-gyeongbokgung-1395"
+      ],
+      "sources": [
+        {
+          "title": "한국민족문화대백과사전 「이하응」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0046384"
+        }
+      ],
+      "more": [],
+      "review_note": "백과사전 항목명은 「이하응」이에요. 경복궁 중건 과정의 원납전·강제 징발, 천주교 박해와 쇄국 정책은 평가가 엇갈려요(아이용 글에서는 한 줄로만). 1395년 사건 카드는 경복궁 창건이라 '다시 지었다'는 설명이 필요해요. 경복궁 중건 연도는 열어 본 자료에서 확인하지 못해 별도 사건을 만들지 않았어요.",
+      "decisions": []
+    },
+    {
+      "kind": "event",
+      "id": "e-jinju-1592",
+      "name_ko": "진주 대첩",
+      "year": 1592,
+      "lat": 35.192,
+      "lng": 128.084,
+      "kid_text": "임진왜란 때 진주성을 맡은 김시민 장군과 군사들, 의병들이 힘을 모아 적의 큰 공격을 막아 냈어요. 7일 동안 성을 지켜 낸 이 싸움을 진주 대첩이라고 해요.",
+      "sources": [
+        {
+          "title": "한국민족문화대백과사전 「김시민」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0009658"
+        },
+        {
+          "title": "한국민족문화대백과사전 「곽재우」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0004695"
+        }
+      ],
+      "review_note": "진주성 위치(대략). 같은 해 10월이에요.",
+      "decisions": []
+    },
+    {
+      "kind": "event",
+      "id": "e-jinju-1593",
+      "name_ko": "2차 진주성 전투",
+      "year": 1593,
+      "lat": 35.192,
+      "lng": 128.084,
+      "kid_text": "이듬해 진주성은 다시 큰 어려움을 겪었어요. 이때 논개가 나라를 위해 용감한 일을 했다고 전해져요.",
+      "sources": [
+        {
+          "title": "한국민족문화대백과사전 「논개」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0013009"
+        }
+      ],
+      "review_note": "위치는 진주성(대략). 전투 결과·논개의 구체적 행적은 아이용 글에서 뺐어요.",
+      "decisions": []
+    },
+    {
+      "kind": "event",
+      "id": "e-haengju-1593",
+      "name_ko": "행주 대첩",
+      "year": 1593,
+      "lat": 37.601,
+      "lng": 126.826,
+      "kid_text": "권율 장군과 군사들, 백성들이 행주산성에서 힘을 모아 적을 크게 물리쳤어요. 1593년 2월의 일이에요.",
+      "sources": [
+        {
+          "title": "한국민족문화대백과사전 「권율」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0007022"
+        }
+      ],
+      "review_note": "행주산성(경기 고양) 대략 좌표.",
+      "decisions": []
+    },
+    {
+      "kind": "event",
+      "id": "e-geumsan-1592",
+      "name_ko": "금산 전투",
+      "year": 1592,
+      "lat": 36.101,
+      "lng": 127.488,
+      "kid_text": "조헌과 영규 스님이 이끄는 의병과 승군이 충청도 금산에서 끝까지 나라를 지키려고 싸웠어요. 이 싸움은 호남으로 가려는 적을 막는 데 큰 뜻이 있었어요.",
+      "sources": [
+        {
+          "title": "한국민족문화대백과사전 「조헌」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0052754"
+        }
+      ],
+      "review_note": "금산 읍내 대략 좌표. 전투 결과는 쓰지 않았어요.",
+      "decisions": []
+    },
+    {
+      "kind": "event",
+      "id": "e-myeongnyang-1597",
+      "name_ko": "명량 해전",
+      "year": 1597,
+      "lat": 34.599,
+      "lng": 126.31,
+      "kid_text": "이순신 장군은 겨우 남은 배들로 울돌목 바다에서 많은 적의 배를 맞아 싸워 크게 이겼어요. 좁고 물살이 빠른 바다를 잘 이용했어요.",
+      "sources": [
+        {
+          "title": "한국민족문화대백과사전 「이순신」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0044900"
+        }
+      ],
+      "review_note": "울돌목(전남 진도·해남 사이) 대략 좌표. 배 숫자는 자료마다 달라 본문에 쓰지 않았어요. 물살 이용 설명은 일반 지식이에요.",
+      "decisions": []
+    },
+    {
+      "kind": "event",
+      "id": "e-byeongja-1636",
+      "name_ko": "병자호란",
+      "year": 1636,
+      "lat": 37.478,
+      "lng": 127.183,
+      "kid_text": "청나라가 조선에 쳐들어온 전쟁이에요. 어려운 때에도 화해에 반대하며 뜻을 지킨 삼학사 같은 사람들이 있었어요.",
+      "sources": [
+        {
+          "title": "한국민족문화대백과사전 「척화 삼학사」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0026919"
+        }
+      ],
+      "review_note": "전쟁 전체가 한 곳이 아니라 대표 장소로 남한산성(대략)을 찍었어요. 삼학사 항목에서 연도(1636~1637)를 확인했어요.",
+      "decisions": []
+    },
+    {
+      "kind": "event",
+      "id": "e-donguibogam-1610",
+      "name_ko": "동의보감 완성",
+      "year": 1610,
+      "lat": 37.57,
+      "lng": 126.983,
+      "kid_text": "허준이 오랜 시간 동안 의학책을 모으고 정리해 『동의보감』을 완성했어요. 책은 3년 뒤인 1613년에 나왔어요.",
+      "sources": [
+        {
+          "title": "한국민족문화대백과사전 「허준」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0063152"
+        }
+      ],
+      "review_note": "서울(한양) 대략 좌표. 집필 장소가 특정되지 않아요.",
+      "decisions": []
+    },
+    {
+      "kind": "event",
+      "id": "e-ulleungdo-1693",
+      "name_ko": "안용복의 울릉도·독도 지킴",
+      "year": 1693,
+      "lat": 37.2414,
+      "lng": 131.8647,
+      "kid_text": "안용복은 울릉도와 독도 바다에서 일본 어부들이 몰래 고기 잡는 것을 보고 일본에 따졌어요. 울릉도가 조선 땅임을 확인받으려는 노력이었어요.",
+      "sources": [
+        {
+          "title": "한국민족문화대백과사전 「안용복」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0034915"
+        }
+      ],
+      "review_note": "독도 좌표를 찍었으나 사건은 울릉도·독도와 일본 오키 지방 등에 걸쳐 있어 대략 위치예요. 일본 측 주장이 있는 현안이라 서술은 사실 중심으로 짧게 했어요.",
+      "decisions": []
+    },
+    {
+      "kind": "event",
+      "id": "e-jeju-famine-1795",
+      "name_ko": "제주 흉년과 김만덕의 구호",
+      "year": 1795,
+      "lat": 33.51,
+      "lng": 126.53,
+      "kid_text": "제주도에 큰 흉년이 들자 김만덕이 자기 재산으로 육지의 곡식을 사 와 굶주린 사람들을 도왔어요. 이 소식을 들은 정조 임금님이 소원을 들어주었어요.",
+      "sources": [
+        {
+          "title": "한국민족문화대백과사전 「김만덕」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0076304"
+        }
+      ],
+      "review_note": "제주 시내 대략 좌표. 흉년 시작은 1790년이라는 서술도 있어요.",
+      "decisions": []
+    },
+    {
+      "kind": "event",
+      "id": "e-gyujanggak-1776",
+      "name_ko": "규장각 설치",
+      "year": 1776,
+      "lat": 37.579,
+      "lng": 126.991,
+      "kid_text": "정조 임금님이 즉위하자마자 규장각을 만들어 책을 모으고 훌륭한 젊은 학자들을 길렀어요. 박제가와 김홍도 같은 사람들도 이곳에서 일했어요.",
+      "sources": [
+        {
+          "title": "한국민족문화대백과사전 「정조」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0050867"
+        },
+        {
+          "title": "한국민족문화대백과사전 「박제가」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0021136"
+        }
+      ],
+      "review_note": "창덕궁 후원 대략 좌표(규장각이 있던 곳). 열어 본 정조 항목은 '즉위하자 곧 설치'라고만 적어 1776년으로 했어요.",
+      "decisions": []
+    },
+    {
+      "kind": "event",
+      "id": "e-hongkyeongnae-1811",
+      "name_ko": "홍경래의 난",
+      "year": 1811,
+      "lat": 39.7,
+      "lng": 125.19,
+      "kid_text": "큰 흉년이 들어 살기 힘들어진 평안도에서 홍경래를 중심으로 많은 사람들이 일어났어요. 난은 결국 관군에게 막혔지만, 그때 백성들의 어려움을 알려 주는 사건이에요.",
+      "sources": [
+        {
+          "title": "한국민족문화대백과사전 「홍경래」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0063945"
+        }
+      ],
+      "review_note": "정주성(평안북도) 대략 좌표. 난이 평안도 일대에 걸쳐 있어요.",
+      "decisions": []
+    },
+    {
+      "kind": "event",
+      "id": "e-byeongo-1846",
+      "name_ko": "김대건과 병오박해",
+      "year": 1846,
+      "lat": 37.516,
+      "lng": 126.945,
+      "kid_text": "우리나라 최초의 신부 김대건이 천주교를 전하다가 어려움을 겪은 때예요. 이 일을 병오박해라고 불러요.",
+      "sources": [
+        {
+          "title": "한국민족문화대백과사전 「김대건」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0008902"
+        }
+      ],
+      "review_note": "서울 새남터(지금의 용산구 근처) 대략 좌표. 처형 장면은 쓰지 않았어요.",
+      "decisions": []
+    },
+    {
+      "kind": "event",
+      "id": "e-donghak-1860",
+      "name_ko": "동학의 시작",
+      "year": 1860,
+      "lat": 35.84,
+      "lng": 129.21,
+      "kid_text": "최제우가 경주에서 동학을 만들고 가르치기 시작했어요. 동학은 힘든 세상 속 많은 사람들에게 희망이 되었어요.",
+      "sources": [
+        {
+          "title": "한국민족문화대백과사전 「최제우」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0057640"
+        }
+      ],
+      "review_note": "경주 대략 좌표(정확한 수련 장소는 열어 본 자료에서 확인 못함). 1860년은 종교 체험, 포교 시작은 1861년이에요.",
+      "decisions": []
+    },
+    {
+      "kind": "event",
+      "id": "e-ingwangjesaekdo-1751",
+      "name_ko": "정선의 「인왕제색도」",
+      "year": 1751,
+      "lat": 37.583,
+      "lng": 126.964,
+      "kid_text": "정선이 비 갠 뒤 안개가 피어오르는 서울 인왕산을 그린 그림이에요. 76세에 그린 걸작으로, 우리 산의 진짜 모습을 담았어요.",
+      "sources": [
+        {
+          "title": "한국민족문화대백과사전 「정선」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0050379"
+        }
+      ],
+      "review_note": "그림 속 인왕산(서울 종로구) 대략 좌표. 1751년은 대백과사전 도판 설명에 나온 제작 연도예요.",
+      "decisions": []
+    }
+  ],
+  "summary": "K4 그룹: 인물 27명(모둠 삼학사 1, 이야기 속 인물 홍길동 1 포함), 시대 소개 1개(joseon2), 새 사건 14개. 인물마다 한국민족문화대백과사전 항목을 직접 열어 근거로 삼았고, 열지 못한 근거(우리역사넷 단원 소개, 정약용과 수원 화성의 관계, 경복궁 중건 연도 등)는 쓰지 않았어요."
+}

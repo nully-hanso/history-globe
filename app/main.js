@@ -780,6 +780,11 @@ async function boot() {
 
   // 화면이 안 보일 때는 그리기를 멈춘다(배터리). 세로 화면도 이제 쓴다
   setupViewSwitch();
+  // 우리나라 역사 페이지로: 지금 보고 있는 해를 들고 간다
+  $('koreaBtn').addEventListener('click', (e) => {
+    e.preventDefault();
+    location.href = `korea.html?year=${timeline.year}`;
+  });
   document.addEventListener('visibilitychange', () => { syncRunning(); if (!document.hidden) checkVersion(); });
   syncRunning();
 

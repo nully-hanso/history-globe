@@ -1,0 +1,285 @@
+{
+ "eras": [
+  {
+   "id": "gojoseon",
+   "name": "고조선",
+   "from": -2333,
+   "to": -108,
+   "color": "#8C7B5E",
+   "year": -200,
+   "view": "wide",
+   "kid_text": "아주 옛날, 우리나라에서 맨 처음 나라가 생겼어요. 그 나라가 고조선이고, 단군이 세웠다고 전해져요. 고조선은 오랫동안 이어지다 힘이 약해져 사라졌어요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「단군」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0013538"
+    }
+   ]
+  },
+  {
+   "id": "yeoreo",
+   "name": "여러 나라",
+   "from": -107,
+   "to": -58,
+   "color": "#6E8467",
+   "year": -80,
+   "view": "wide",
+   "kid_text": "고조선 뒤에는 한반도와 만주 곳곳에 작은 나라들이 생겼어요. 부여, 옥저, 마한 같은 나라들이 있었고, 사로국처럼 훗날 큰 나라가 되는 곳도 있었어요. 이 나라들이 자라서 고구려, 백제, 신라가 되었어요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「동명성왕」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0016431"
+    },
+    {
+     "title": "한국민족문화대백과사전 「혁거세거서간」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0063242"
+    }
+   ]
+  },
+  {
+   "id": "samguk",
+   "name": "삼국과 가야",
+   "from": -57,
+   "to": 675,
+   "color": "#5B7FA6",
+   "year": 475,
+   "view": "wide",
+   "kid_text": "고구려, 백제, 신라 세 나라와 가야가 서로 겨루며 함께 자랐어요. 세 나라는 번갈아 가장 강해지며 땅을 넓혔고, 불교를 받아들이고 문화를 꽃피웠어요. 마침내 신라가 당나라와 손잡고 백제와 고구려를 무너뜨려요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「광개토왕」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0005057"
+    },
+    {
+     "title": "한국민족문화대백과사전 「근초고왕」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0007465"
+    },
+    {
+     "title": "한국민족문화대백과사전 「진흥왕」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0055013"
+    }
+   ]
+  },
+  {
+   "id": "nambuk",
+   "name": "남북국",
+   "from": 676,
+   "to": 917,
+   "color": "#8270A6",
+   "year": 800,
+   "view": "wide",
+   "kid_text": "신라가 삼국을 하나로 합친 뒤, 북쪽에는 대조영이 세운 발해가 있었어요. 남쪽의 신라와 북쪽의 발해를 합쳐 남북국 시대라고 불러요. 신라에서는 불국사 같은 훌륭한 문화가 꽃피었고, 장보고는 바다를 누볐어요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「문무왕」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0019473"
+    },
+    {
+     "title": "한국민족문화대백과사전 「고왕」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0003841"
+    },
+    {
+     "title": "한국민족문화대백과사전 「장보고」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0048474"
+    }
+   ]
+  },
+  {
+   "id": "goryeo",
+   "name": "고려",
+   "from": 918,
+   "to": 1391,
+   "color": "#4E8F86",
+   "year": 1100,
+   "view": "near",
+   "kid_text": "고려는 왕건 임금이 918년에 세운 나라예요. 936년에 갈라져 있던 나라들을 하나로 합치고, 400년 넘게 이어졌어요. 불교가 널리 퍼지고 팔만대장경 같은 멋진 문화를 남겼으며, 거란과 몽골이 쳐들어와도 힘을 모아 나라를 지켜 냈어요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「태조」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0059032"
+    },
+    {
+     "title": "한국민족문화대백과사전 「공민왕」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0004295"
+    }
+   ]
+  },
+  {
+   "id": "joseon1",
+   "name": "조선 전기",
+   "from": 1392,
+   "to": 1591,
+   "color": "#A8786A",
+   "year": 1450,
+   "view": "near",
+   "kid_text": "1392년에 이성계가 새 나라 조선을 세우고 한양을 도읍으로 삼았어요. 세종 대왕 때는 훈민정음과 여러 과학 기구가 나와 나라가 크게 꽃피었어요. 그 뒤에도 법과 책을 정리하며 나라의 틀을 다져 갔어요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「태조」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0059033"
+    },
+    {
+     "title": "한국민족문화대백과사전 「세종」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0029857"
+    },
+    {
+     "title": "한국민족문화대백과사전 「세조」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0029849"
+    }
+   ]
+  },
+  {
+   "id": "joseon2",
+   "name": "조선 후기",
+   "from": 1592,
+   "to": 1875,
+   "color": "#9A6B4F",
+   "year": 1700,
+   "view": "near",
+   "kid_text": "조선 후기는 임진왜란이 일어난 1592년부터 문을 열기 전인 1875년까지예요. 전쟁으로 어려워진 나라를 영조 임금님과 정조 임금님이 다시 일으키려 애썼고, 새로운 학문과 우리 모습을 담은 그림이 꽃피었어요. 하지만 뒤로 갈수록 백성들의 살림이 힘들어지고, 새로운 종교와 생각이 퍼지기 시작했어요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「영조」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0037669"
+    },
+    {
+     "title": "한국민족문화대백과사전 「정조」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0050867"
+    },
+    {
+     "title": "한국민족문화대백과사전 「이하응」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0046384"
+    }
+   ]
+  },
+  {
+   "id": "gaehang",
+   "name": "개항기·대한제국",
+   "from": 1876,
+   "to": 1909,
+   "color": "#A08F52",
+   "year": 1900,
+   "view": "near",
+   "kid_text": "나라의 문을 열고 바깥 나라들과 만나기 시작한 때예요. 새로운 물건과 새로운 생각이 들어왔고, 사람들은 나라를 지키고 새롭게 바꾸려고 애썼어요. 고종 임금은 '대한제국'을 세워 우리나라의 힘으로 서려고 했어요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「고종」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0003939"
+    },
+    {
+     "title": "한국민족문화대백과사전 「헤이그특사사건」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0063241"
+    }
+   ]
+  },
+  {
+   "id": "ilje",
+   "name": "일제 강점기",
+   "from": 1910,
+   "to": 1944,
+   "color": "#6C707A",
+   "year": 1920,
+   "view": "near",
+   "kid_text": "일제 강점기는 1910년부터 1945년까지 35년 동안 우리나라가 일본의 식민 통치를 받은 때예요. 나라를 빼앗겼지만 많은 사람들이 만세를 부르고, 나라 안팎에서 독립운동을 이어 갔어요. 그리고 1945년 8월 15일에 광복을 맞았어요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「일제강점기」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0047318"
+    }
+   ]
+  },
+  {
+   "id": "gwangbok",
+   "name": "광복과 정부 수립",
+   "from": 1945,
+   "to": 1949,
+   "color": "#7C9A72",
+   "year": 1946,
+   "view": "near",
+   "kid_text": "1945년 8월 15일에 일본에서 벗어나 독립을 되찾았어요. 사람들은 새 나라를 세우려고 마음을 모았지만, 남쪽과 북쪽에 따로 정부가 세워지게 되었어요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「8·15광복」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0059769"
+    }
+   ]
+  },
+  {
+   "id": "war",
+   "name": "6·25 전쟁",
+   "from": 1950,
+   "to": 1953,
+   "color": "#8A6A6A",
+   "year": 1951,
+   "view": "near",
+   "kid_text": "1950년 6월 25일에 북쪽 군대가 38선을 넘어오면서 전쟁이 시작되었어요. 많은 사람이 집을 떠나 피란을 가야 했고, 1953년 7월에 휴전 협정으로 전쟁이 멈추었어요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「한국전쟁」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0042143"
+    }
+   ]
+  },
+  {
+   "id": "daehan",
+   "name": "대한민국",
+   "from": 1954,
+   "to": 2024,
+   "color": "#5E88B5",
+   "year": 1990,
+   "view": "near",
+   "kid_text": "전쟁이 멈춘 뒤, 어려운 살림 속에서 다시 일어서던 때예요. 농사와 의술, 기업, 예술에서 애쓴 사람들 덕분에 나라가 조금씩 자라났어요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「한국전쟁」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0042143"
+    },
+    {
+     "title": "한국민족문화대백과사전 「유일한」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0041773"
+    },
+    {
+     "title": "한국민족문화대백과사전 「장기려」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0048330"
+    }
+   ]
+  }
+ ],
+ "globe_events": [
+  "e-gwanggaeto-stele-414",
+  "e-salsu-612",
+  "e-samguk-unification-676",
+  "e-tripitaka-koreana-1251",
+  "e-jikji-1377",
+  "e-hunminjeongeum-1446",
+  "e-hansando-1592",
+  "e-seoul-olympics-1988",
+  "e-cheomseongdae-632",
+  "e-bulguksa-751",
+  "e-cheonghaejin-828",
+  "e-gyeongbokgung-1395",
+  "e-cheugugi-1441",
+  "e-hwaseong-1796",
+  "e-daedongyeojido-1861",
+  "e-gyeonginseon-1899",
+  "e-gukchae-bosang-1907",
+  "e-samil-1919",
+  "e-provisional-government-1919",
+  "e-cheongsanri-1920",
+  "e-yuksip-1926",
+  "e-gwangju-students-1929",
+  "e-yun-bonggil-1932",
+  "e-liberation-1945",
+  "e-joint-commission-1946",
+  "e-north-south-talks-1948",
+  "e-jeju-43-1948",
+  "e-rok-government-1948",
+  "e-yungwan-9seong-1107",
+  "e-liberation-army-1940",
+  "e-moscow-conference-1945"
+ ],
+ "not_korea": [
+  "e-great-wall-qin-214",
+  "e-zheng-he-1405"
+ ]
+}

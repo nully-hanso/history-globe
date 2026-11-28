@@ -1,0 +1,607 @@
+// 우리나라 역사 페이지: 시대별 한반도 지도(영토 + 사건 번호 핀) + 인물 카드.
+// - 인물은 지도에 찍지 않는다(한 곳에 묶이지 않고, 출생지도 불확실한 경우가 많아서). 사건과 서로 이어 준다.
+// - 글은 모두 textContent로만 넣는다. 공개(reviewed:true)된 것만 보인다(?dev=1이면 모두).
+// - 주소: ?era=goryeo | ?year=1446 | ?p=p-sejong | ?e=e-hunminjeongeum-1446 (값은 모두 검사)
+
+import { versioned, DEV } from './config.js';
+import { formatYear } from './years.js';
+import { normalizeMore, normalizeSources, makeLongPressLink } from './panel.js';
+import { checkVersion, preventPageGestures } from './shell.js';
+import { colorFor, rgba, strokeOf } from './colors.js';
+
+const SVGNS = 'http://www.w3.org/2000/svg';
+const $ = (id) => document.getElementById(id);
+
+const D = { eras: [], people: [], events: [], desc: new Map(), terr: [], views: {} };
+const S = { tab: 'map', era: null, peopleAll: false, year: 0, sel: null, back: [], songOnly: false };
+
+// ---------- 불러오기 ----------
+async function getJSON(url, fallback) {
+  try {
+    const r = await fetch(versioned(url));
+    if (!r.ok) throw new Error(r.status);
+    return await r.json();
+  } catch (e) {
+    if (fallback !== undefined) return fallback;
+    throw e;
+  }
+}
+
+const shown = (x) => x && (x.reviewed === true || DEV);
+
+async function load() {
+  const [eras, people, kev, gev, desc, terr, views] = await Promise.all([
+    getJSON('content/korea/eras.json'),
+    getJSON('content/korea/people.json', []),
+    getJSON('content/korea/events.json', []),
+    getJSON('content/events.json', []),
+    getJSON('content/descriptions.json', []),
+    getJSON('data/korea/page/territories.json'),
+    getJSON('data/korea/page/views.json'),
+  ]);
+  D.eras = eras.eras;
+  const want = new Set(eras.globe_events || []);
+  const globe = gev.filter((e) => want.has(e.id) && shown(e)).map((e) => ({ ...e, onGlobe: true }));
+  D.events = [...globe, ...kev.filter(shown)].sort((a, b) => a.year - b.year);
+  D.people = people.filter(shown);
+  for (const d of desc) if (shown(d) && d.qid) D.desc.set(d.qid, d);
+  D.terr = terr.features;
+  D.views = views;
+}
+
+const eraById = (id) => D.eras.find((e) => e.id === id) || null;
+const eraOfYear = (y) => D.eras.find((e) => y >= e.from && y <= e.to) || null;
+const eventById = (id) => D.events.find((e) => e.id === id) || null;
+const personById = (id) => D.people.find((p) => p.id === id) || null;
+const eventsOfEra = (era) => D.events.filter((e) => e.year >= era.from && e.year <= era.to);
+const peopleOfEra = (era) => D.people.filter((p) => p.era === era.id);
+const peopleOfEvent = (id) => D.people.filter((p) => Array.isArray(p.events) && p.events.includes(id));
+
+// ---------- 작은 도우미 ----------
+function el(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  return n;
+}
+function svg(tag, attrs) {
+  const n = document.createElementNS(SVGNS, tag);
+  for (const k in attrs) n.setAttribute(k, attrs[k]);
+  return n;
+}
+function eraRange(era) {
+  return era.to >= 2024 ? `${formatYear(era.from)} ~ 지금` : `${formatYear(era.from)} ~ ${formatYear(era.to)}`;
+}
+function firstSyllable(name) {
+  const m = name.match(/[가-힣]/);
+  return m ? m[0] : name.slice(0, 1);
+}
+
+// ---------- 시대 띠 ----------
+function renderEras() {
+  const nav = $('eras');
+  nav.textContent = '';
+  if (S.tab === 'people') {
+    const all = el('button', 'kera', '모든 시대');
+    all.type = 'button';
+    all.setAttribute('aria-pressed', S.peopleAll ? 'true' : 'false');
+    all.addEventListener('click', () => { S.peopleAll = true; renderEras(); renderPeople(); });
+    nav.appendChild(all);
+  }
+  for (const era of D.eras) {
+    const b = el('button', 'kera');
+    b.type = 'button';
+    b.style.setProperty('--era', era.color);
+    b.append(el('span', 'kera-dot'), el('span', null, era.name));
+    const on = era.id === S.era && !(S.tab === 'people' && S.peopleAll);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.addEventListener('click', () => {
+      S.peopleAll = false;
+      if (S.tab === 'people') { S.era = era.id; renderEras(); renderPeople(); return; }
+      goEra(era.id);
+    });
+    nav.appendChild(b);
+  }
+  const cur = nav.querySelector('[aria-pressed="true"]');
+  if (cur) cur.scrollIntoView({ block: 'nearest', inline: 'center' });
+}
+
+function goEra(id, year) {
+  const era = eraById(id);
+  if (!era) return;
+  S.era = id;
+  S.year = year != null ? year : era.year;
+  S.back = [];
+  S.sel = { kind: 'era', id };
+  renderEras();
+  buildMap();
+  renderPanel();
+  syncUrl();
+}
+
+// ---------- 지도 ----------
+let M = null; // { view, root, gTerr, gPins, gLabel, k }
+
+function project(view, lng, lat) {
+  return [
+    ((lng - view.west) / (view.east - view.west)) * view.w,
+    ((view.north - lat) / (view.north - view.south)) * view.h,
+  ];
+}
+
+function polys(g) {
+  return g.type === 'MultiPolygon' ? g.coordinates : [g.coordinates];
+}
+
+function pathOf(view, g) {
+  let d = '';
+  for (const poly of polys(g)) {
+    for (const ring of poly) {
+      ring.forEach(([lng, lat], i) => {
+        const [x, y] = project(view, lng, lat);
+        d += `${i ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)}`;
+      });
+      d += 'Z';
+    }
+  }
+  return d;
+}
+
+/** 가장 큰 바깥 고리의 무게중심(이름 자리) */
+function anchorOf(view, g) {
+  let best = null;
+  for (const poly of polys(g)) {
+    const pts = poly[0].map(([lng, lat]) => project(view, lng, lat));
+    let a = 0, cx = 0, cy = 0;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const [x0, y0] = pts[i], [x1, y1] = pts[i + 1];
+      const c = x0 * y1 - x1 * y0;
+      a += c; cx += (x0 + x1) * c; cy += (y0 + y1) * c;
+    }
+    if (!a) continue;
+    if (!best || Math.abs(a) > best.a) best = { a: Math.abs(a), x: cx / (3 * a), y: cy / (3 * a) };
+  }
+  return best;
+}
+
+function buildMap() {
+  const era = eraById(S.era);
+  const view = D.views[era.view] || D.views.near;
+  const box = $('map');
+  box.textContent = '';
+  const root = svg('svg', { viewBox: `0 0 ${view.w} ${view.h}`, preserveAspectRatio: 'xMidYMid meet', role: 'img', 'aria-label': `${era.name} 지도` });
+  root.appendChild(svg('image', { href: versioned(`data/korea/page/${view.file}`), x: 0, y: 0, width: view.w, height: view.h }));
+  const gTerr = svg('g', { class: 'kterr' });
+  const gLabel = svg('g', { class: 'klabels' });
+  const gPins = svg('g', { class: 'kpins' });
+  root.append(gTerr, gLabel, gPins);
+  box.appendChild(root);
+  const note = el('p', 'kmap-note');
+  note.hidden = true;
+  box.appendChild(note);
+  M = { view, root, gTerr, gLabel, gPins, note, k: 1 };
+  measure();
+  setupYear(era);
+  drawYear();
+}
+
+function measure() {
+  if (!M) return;
+  const r = $('map').getBoundingClientRect();
+  M.k = Math.min(r.width / M.view.w, r.height / M.view.h) || 1;
+  M.root.style.setProperty('--u', String(1 / M.k)); // 화면 1px = 지도 몇 단위
+}
+
+function drawYear() {
+  if (!M) return;
+  const { view, gTerr, gLabel } = M;
+  const y = S.year;
+  gTerr.textContent = '';
+  gLabel.textContent = '';
+  const live = D.terr.filter((f) => y >= f.from && y <= f.to);
+  for (const f of live) {
+    const c = colorFor(f.qid || f.id);
+    const p = svg('path', { d: pathOf(view, f.geometry), fill: rgba(c, 0.42), stroke: strokeOf(c, 0.95), 'fill-rule': 'evenodd' });
+    p.classList.add('kterr-shape');
+    if (S.sel && S.sel.kind === 'polity' && S.sel.id === f.qid) p.classList.add('on');
+    p.addEventListener('click', () => select({ kind: 'polity', id: f.qid, fid: f.id }));
+    gTerr.appendChild(p);
+  }
+  // 이름: 같은 나라 조각이 여럿이면 가장 큰 것에만
+  const byQ = new Map();
+  for (const f of live) {
+    const a = anchorOf(view, f.geometry);
+    if (!a) continue;
+    const cur = byQ.get(f.qid);
+    if (!cur || a.a > cur.a.a) byQ.set(f.qid, { f, a });
+  }
+  const era0 = eraById(S.era);
+  const pins = eventsOfEra(era0).map((ev) => project(view, ev.lng, ev.lat));
+  const r = 15 / M.k;
+  for (const { f, a } of byQ.values()) {
+    // 사건 핀에 가리면 이름을 아래로 비켜 놓는다
+    let ly = a.y;
+    for (let i = 0; i < 4 && pins.some(([px, py]) => Math.abs(px - a.x) < r * 2.6 && Math.abs(py - ly) < r * 1.6); i++) ly += r * 1.9;
+    const t = svg('text', { x: a.x, y: ly, class: 'kterr-name' });
+    t.textContent = f.name_ko;
+    gLabel.appendChild(t);
+  }
+  const era = eraById(S.era);
+  M.note.hidden = live.length > 0;
+  M.note.textContent = y < -300 ? '이때의 영토는 기록이 적어 그리지 않았어요.' : '';
+  if (!live.length && !M.note.textContent) M.note.hidden = true;
+  $('yLabel').textContent = formatYear(y);
+  drawPins(era);
+}
+
+/** 지도 칸에서 5도 넘게 벗어난 곳 */
+function farAway(view, ev) {
+  return ev.lng < view.west - 5 || ev.lng > view.east + 5 || ev.lat < view.south - 5 || ev.lat > view.north + 5;
+}
+
+function drawPins(era) {
+  const { view, gPins } = M;
+  gPins.textContent = '';
+  const u = 1 / M.k;
+  const r = 13 * u;
+  const placed = [];
+  eventsOfEra(era).forEach((ev, i) => {
+    if (farAway(view, ev)) return; // 베를린처럼 아주 먼 곳은 핀 없이 목록에만
+    let [x0, y0] = project(view, ev.lng, ev.lat);
+    const off = x0 < 0 || y0 < 0 || x0 > view.w || y0 > view.h;
+    x0 = Math.max(r * 1.4, Math.min(view.w - r * 1.4, x0));
+    y0 = Math.max(r * 1.4, Math.min(view.h - r * 1.4, y0));
+    // 겹치면 제자리를 중심으로 해바라기 씨 모양으로 비켜 놓는다(가까운 자리부터)
+    let x = x0, y = y0;
+    for (let k = 1; k < 60 && placed.some(([px, py]) => Math.hypot(px - x, py - y) < r * 2.15); k++) {
+      const ang = k * 2.39996;
+      const dist = r * 1.25 * Math.sqrt(k);
+      x = Math.max(r, Math.min(view.w - r, x0 + Math.cos(ang) * dist));
+      y = Math.max(r, Math.min(view.h - r, y0 + Math.sin(ang) * dist));
+    }
+    placed.push([x, y]);
+    if (Math.hypot(x - x0, y - y0) > r * 0.6) {
+      // 비켜 놓은 핀은 제자리와 가는 선으로 잇는다
+      gPins.insertBefore(svg('line', { class: 'kpin-leader', x1: x0, y1: y0, x2: x, y2: y }), gPins.firstChild);
+      gPins.insertBefore(svg('circle', { class: 'kpin-dot', cx: x0, cy: y0, r: r * 0.28 }), gPins.firstChild);
+    }
+    const g = svg('g', { class: 'kpin', transform: `translate(${x.toFixed(1)},${y.toFixed(1)})`, role: 'button', tabindex: '0', 'aria-label': ev.name_ko });
+    if (off) g.classList.add('off');
+    if (ev.year > S.year) g.classList.add('later');
+    if (S.sel && S.sel.kind === 'event' && S.sel.id === ev.id) g.classList.add('on');
+    g.appendChild(svg('circle', { r }));
+    const t = svg('text', { class: 'kpin-n' });
+    t.textContent = String(i + 1);
+    g.appendChild(t);
+    if (g.classList.contains('on')) {
+      const lb = svg('text', { class: 'kpin-label', x: r * 1.35, y: 0 });
+      lb.textContent = off ? `${ev.name_ko} (지도 밖)` : ev.name_ko;
+      g.appendChild(lb);
+    }
+    g.addEventListener('click', (e) => { e.stopPropagation(); select({ kind: 'event', id: ev.id }); });
+    gPins.appendChild(g);
+  });
+  // 고른 핀을 맨 위로
+  const on = gPins.querySelector('.kpin.on');
+  if (on) gPins.appendChild(on);
+}
+
+function setupYear(era) {
+  const range = $('yRange');
+  range.min = String(era.from);
+  range.max = String(era.to);
+  range.step = '1';
+  range.value = String(S.year);
+  const one = era.from === era.to;
+  $('yPrev').disabled = one;
+  $('yNext').disabled = one;
+}
+
+function setYear(y, commit = true) {
+  const era = eraById(S.era);
+  S.year = Math.max(era.from, Math.min(era.to, Math.round(y)));
+  $('yRange').value = String(S.year);
+  drawYear();
+  if (commit) syncUrl();
+}
+
+// ---------- 인물 ----------
+function personCard(p) {
+  const era = eraById(p.era);
+  const b = el('button', 'kcard');
+  b.type = 'button';
+  b.dataset.id = p.id;
+  b.style.setProperty('--era', era ? era.color : '#667');
+  const av = el('span', 'kcard-av', firstSyllable(p.name_ko));
+  av.setAttribute('aria-hidden', 'true');
+  const body = el('span', 'kcard-body');
+  body.append(el('span', 'kcard-name', p.name_ko), el('span', 'kcard-sub', [p.role, p.life].filter(Boolean).join(' · ')));
+  b.append(av, body);
+  if (Array.isArray(p.songs) && p.songs.length) {
+    const s = el('span', 'kcard-song', '🎵');
+    s.title = '노래에 나와요';
+    b.appendChild(s);
+  }
+  if (S.sel && S.sel.kind === 'person' && S.sel.id === p.id) b.classList.add('on');
+  b.addEventListener('click', () => select({ kind: 'person', id: p.id }));
+  return b;
+}
+
+function renderPeople() {
+  const grid = $('pGrid');
+  grid.textContent = '';
+  const eras = S.peopleAll ? D.eras : [eraById(S.era)];
+  let n = 0;
+  for (const era of eras) {
+    let list = peopleOfEra(era);
+    if (S.songOnly) list = list.filter((p) => p.songs && p.songs.length);
+    if (!list.length) continue;
+    const sec = el('section', 'kgroup');
+    sec.style.setProperty('--era', era.color);
+    sec.appendChild(el('h2', 'kgroup-name', era.name));
+    const wrap = el('div', 'kgrid');
+    for (const p of list) wrap.appendChild(personCard(p));
+    sec.appendChild(wrap);
+    grid.appendChild(sec);
+    n += list.length;
+  }
+  if (!n) grid.appendChild(el('p', 'kempty', D.people.length ? '이 시대에는 아직 인물이 없어요.' : '인물 이야기를 준비하고 있어요.'));
+  $('pCount').textContent = n ? `${n}명` : '';
+}
+
+// ---------- 설명 패널 ----------
+function select(sel, push = true) {
+  if (push && S.sel && !(S.sel.kind === sel.kind && S.sel.id === sel.id)) S.back.push(S.sel);
+  if (S.back.length > 20) S.back.shift();
+  S.sel = sel;
+  if (S.tab === 'map' && M) drawYear();
+  if (S.tab === 'people') for (const c of document.querySelectorAll('.kcard')) c.classList.toggle('on', sel.kind === 'person' && c.dataset.id === sel.id);
+  renderPanel();
+  syncUrl();
+}
+
+function chip(text, onClick, cls = 'klink') {
+  const b = el('button', cls, text);
+  b.type = 'button';
+  b.addEventListener('click', onClick);
+  return b;
+}
+
+function section(title, items) {
+  const s = el('section', 'ksec');
+  s.appendChild(el('h3', 'ksec-head', title));
+  const ul = el('div', 'ksec-list');
+  for (const it of items) ul.appendChild(it);
+  s.appendChild(ul);
+  return s;
+}
+
+function parentBlock(p, sources, more, note) {
+  const frag = document.createDocumentFragment();
+  const m = normalizeMore(more);
+  if (m.length) {
+    const det = el('details', 'more');
+    det.appendChild(el('summary', 'more-sum', '더 볼거리'));
+    const ul = el('ul', 'more-list');
+    for (const it of m) {
+      const li = el('li', 'more-item');
+      const head = el('div', 'more-head');
+      if (it.kindLabel) head.appendChild(el('span', `more-kind k-${it.kind}`, it.kindLabel));
+      head.appendChild(el('span', 'more-title', it.title));
+      li.appendChild(head);
+      if (it.note) li.appendChild(el('p', 'more-note', it.note));
+      if (it.href) li.appendChild(makeLongPressLink(it.href));
+      ul.appendChild(li);
+    }
+    det.appendChild(ul);
+    frag.appendChild(det);
+  }
+  const src = normalizeSources(sources, 4);
+  if (src.length || note) {
+    const det = el('details', 'more evidence');
+    det.appendChild(el('summary', 'more-sum', '부모용 · 근거 자료'));
+    const ul = el('ul', 'more-list');
+    if (note) ul.appendChild(el('li', 'more-item more-note', note));
+    for (const s of src) {
+      const li = el('li', 'more-item');
+      li.appendChild(el('span', 'more-title', s.title));
+      if (s.href) li.appendChild(makeLongPressLink(s.href));
+      ul.appendChild(li);
+    }
+    det.appendChild(ul);
+    frag.appendChild(det);
+  }
+  return frag;
+}
+
+function globeLink(href, text) {
+  const a = el('a', 'kglobe', text);
+  a.href = href;
+  return a;
+}
+
+function eventGlobeHref(ev) {
+  return ev.onGlobe ? `./?event=${encodeURIComponent(ev.id)}` : `./?year=${ev.year}&lat=${ev.lat}&lng=${ev.lng}`;
+}
+
+function openEvent(id) {
+  const ev = eventById(id);
+  if (!ev) return;
+  const era = eraOfYear(ev.year);
+  if (S.tab !== 'map') setTab('map', false);
+  if (era && era.id !== S.era) {
+    S.era = era.id;
+    renderEras();
+    S.year = ev.year;
+    buildMap();
+  } else if (ev.year !== S.year) setYear(ev.year, false);
+  select({ kind: 'event', id });
+}
+
+function renderPanel() {
+  const root = $('panel');
+  root.textContent = '';
+  root.classList.remove('fade');
+  void root.offsetWidth;
+  root.classList.add('fade');
+  root.scrollTop = 0;
+  if (S.back.length) {
+    root.appendChild(chip('← 뒤로', () => { const prev = S.back.pop(); if (prev) select(prev, false); }, 'kback-btn'));
+  }
+  const sel = S.sel || { kind: 'era', id: S.era };
+  const head = el('div', 'panel-head');
+  const title = el('h2', 'panel-title');
+  const period = el('div', 'panel-period');
+  const text = el('p', 'panel-text');
+  root.append(head, title, period, text);
+
+  if (sel.kind === 'era') {
+    const era = eraById(sel.id) || eraById(S.era);
+    head.appendChild(el('span', 'panel-kicker', '시대'));
+    title.textContent = era.name;
+    period.textContent = eraRange(era);
+    text.textContent = era.kid_text || '이 시대 이야기를 준비하고 있어요.';
+    const evs = eventsOfEra(era);
+    const view = D.views[era.view] || D.views.near;
+    if (evs.length) root.appendChild(section('이 시대의 사건', evs.map((ev, i) => chip(farAway(view, ev) ? `🌏 ${ev.name_ko}` : `${i + 1}  ${ev.name_ko}`, () => openEvent(ev.id), 'klink kev'))));
+    const ps = peopleOfEra(era);
+    if (ps.length) {
+      const items = ps.slice(0, 12).map((p) => chip(p.name_ko, () => select({ kind: 'person', id: p.id }), 'klink kperson'));
+      if (ps.length > 12) items.push(chip(`인물 ${ps.length}명 모두 →`, () => setTab('people'), 'klink kmore'));
+      root.appendChild(section('이 시대의 인물', items));
+    }
+    root.appendChild(globeLink(`./?year=${S.year}`, `🌏 ${formatYear(S.year)}, 그때 세계는?`));
+    root.appendChild(parentBlock(era, era.sources, era.more, null));
+    return;
+  }
+
+  if (sel.kind === 'event') {
+    const ev = eventById(sel.id);
+    if (!ev) return;
+    head.appendChild(el('span', 'panel-kicker', '사건'));
+    title.textContent = ev.name_ko;
+    period.textContent = formatYear(ev.year);
+    text.textContent = ev.kid_text;
+    const ps = peopleOfEvent(ev.id);
+    if (ps.length) root.appendChild(section('이 사건의 사람들', ps.map((p) => chip(p.name_ko, () => select({ kind: 'person', id: p.id }), 'klink kperson'))));
+    root.appendChild(globeLink(eventGlobeHref(ev), '🌏 그때 세계는?'));
+    root.appendChild(parentBlock(ev, ev.sources, ev.more, ev.review_note));
+    return;
+  }
+
+  if (sel.kind === 'person') {
+    const p = personById(sel.id);
+    if (!p) return;
+    const era = eraById(p.era);
+    if (p.role) head.appendChild(el('span', 'panel-kicker', p.role));
+    if (era) {
+      const e = el('span', 'panel-kicker kera-tag', era.name);
+      e.style.setProperty('--era', era.color);
+      head.appendChild(e);
+    }
+    if (p.songs && p.songs.length) head.appendChild(el('span', 'panel-kicker ksong', '🎵 노래에 나와요'));
+    title.textContent = p.name_ko;
+    if (p.hanja) title.appendChild(el('span', 'khanja', ` ${p.hanja}`));
+    period.textContent = p.life || '';
+    text.textContent = p.kid_text;
+    if (Array.isArray(p.members) && p.members.length) root.appendChild(section('누가 있나요', [el('p', 'kmembers', p.members.join(' · '))]));
+    const evs = (p.events || []).map(eventById).filter(Boolean);
+    if (evs.length) root.appendChild(section('관련 사건 · 지도에서 보기', evs.map((ev) => chip(`${ev.name_ko} · ${formatYear(ev.year)}`, () => openEvent(ev.id), 'klink kev'))));
+    root.appendChild(parentBlock(p, p.sources, p.more, p.review_note));
+    return;
+  }
+
+  if (sel.kind === 'polity') {
+    const d = D.desc.get(sel.id);
+    const f = D.terr.find((t) => t.qid === sel.id && S.year >= t.from && S.year <= t.to) || D.terr.find((t) => t.qid === sel.id);
+    head.appendChild(el('span', 'panel-kicker', '나라'));
+    title.textContent = (d && d.name_ko) || (f && f.name_ko) || '';
+    period.textContent = (d && d.period) || '';
+    text.textContent = (d && d.kid_text) || '';
+    if (f && f.confidence === 'low') root.appendChild(el('p', 'panel-note', '이 시기의 경계는 기록이 적어 대략 그렸어요.'));
+    root.appendChild(parentBlock(d || {}, d && d.evidence, d && d.more, null));
+  }
+}
+
+// ---------- 보기 바꾸기 ----------
+function setTab(tab, render = true) {
+  S.tab = tab;
+  for (const b of document.querySelectorAll('.ktabs [role="tab"]')) b.setAttribute('aria-selected', b.dataset.tab === tab ? 'true' : 'false');
+  $('mapTab').hidden = tab !== 'map';
+  $('peopleTab').hidden = tab !== 'people';
+  document.body.classList.toggle('k-people', tab === 'people');
+  if (tab === 'people') S.peopleAll = false;
+  renderEras();
+  if (tab === 'people') renderPeople();
+  else if (render) { buildMap(); }
+  syncUrl();
+}
+
+function syncUrl() {
+  const q = new URLSearchParams();
+  if (DEV) q.set('dev', '1');
+  if (S.tab === 'people') q.set('tab', 'people');
+  if (S.sel && S.sel.kind === 'person') q.set('p', S.sel.id);
+  else if (S.sel && S.sel.kind === 'event') q.set('e', S.sel.id);
+  else q.set('era', S.era);
+  if (S.sel && S.sel.kind !== 'person') q.set('year', String(S.year));
+  history.replaceState(null, '', `?${q}`);
+}
+
+function readUrl() {
+  const q = new URLSearchParams(location.search);
+  const ID = /^[a-z0-9-]{2,60}$/;
+  const p = q.get('p');
+  const e = q.get('e');
+  const eraQ = q.get('era');
+  const yRaw = q.get('year');
+  const y = yRaw != null && /^-?\d{1,4}$/.test(yRaw) ? Number(yRaw) : null;
+  const tab = q.get('tab') === 'people' ? 'people' : 'map';
+  return { p: p && ID.test(p) ? p : null, e: e && ID.test(e) ? e : null, era: eraQ && ID.test(eraQ) ? eraQ : null, y, tab };
+}
+
+// ---------- 시작 ----------
+function wire() {
+  for (const b of document.querySelectorAll('.ktabs [role="tab"]')) b.addEventListener('click', () => { if (S.tab !== b.dataset.tab) setTab(b.dataset.tab); });
+  const range = $('yRange');
+  range.addEventListener('input', () => setYear(Number(range.value), false));
+  range.addEventListener('change', () => setYear(Number(range.value)));
+  $('yPrev').addEventListener('click', () => setYear(S.year - 1));
+  $('yNext').addEventListener('click', () => setYear(S.year + 1));
+  $('songOnly').addEventListener('click', () => {
+    S.songOnly = !S.songOnly;
+    $('songOnly').setAttribute('aria-pressed', S.songOnly ? 'true' : 'false');
+    renderPeople();
+  });
+  let t = 0;
+  new ResizeObserver(() => {
+    clearTimeout(t);
+    t = setTimeout(() => { if (M && S.tab === 'map') { measure(); drawYear(); } }, 80);
+  }).observe($('map'));
+}
+
+async function boot() {
+  checkVersion();
+  preventPageGestures();
+  wire();
+  try {
+    await load();
+  } catch (e) {
+    $('statusText').textContent = '불러오지 못했어요. 다시 열어 주세요.';
+    $('status').hidden = false;
+    return;
+  }
+  const u = readUrl();
+  const person = u.p && personById(u.p);
+  const ev = u.e && eventById(u.e);
+  let era = (u.era && eraById(u.era)) || (u.y != null && eraOfYear(u.y)) || (ev && eraOfYear(ev.year)) || (person && eraById(person.era)) || D.eras[0];
+  S.era = era.id;
+  S.year = u.y != null && u.y >= era.from && u.y <= era.to ? u.y : ev ? ev.year : era.year;
+  S.sel = person ? { kind: 'person', id: person.id } : ev ? { kind: 'event', id: ev.id } : { kind: 'era', id: era.id };
+  S.tab = u.tab;
+  setTab(u.tab === 'people' ? 'people' : 'map', false);
+  if (S.tab === 'map') buildMap();
+  renderPanel();
+}
+
+boot();

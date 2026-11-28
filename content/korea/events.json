@@ -1,0 +1,1165 @@
+[
+ {
+  "id": "e-gojoseon-founding-2333",
+  "name_ko": "고조선 건국",
+  "year": -2333,
+  "lat": 39.02,
+  "lng": 125.75,
+  "kid_text": "단군이 아사달에 도읍을 정하고 우리나라 첫 나라 고조선을 세웠다고 전해져요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「단군」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0013538"
+   }
+  ],
+  "review_note": "건국 신화입니다. 연대는 『삼국유사』가 인용한 기록에 따른 것이고, 아사달 위치는 '대략 위치'(평양 부근)예요.",
+  "reviewed": true
+ },
+ {
+  "id": "e-silla-founding-57bc",
+  "name_ko": "신라 건국",
+  "year": -57,
+  "lat": 35.84,
+  "lng": 129.21,
+  "kid_text": "여섯 마을의 어른들이 박혁거세를 임금으로 모시고 사로국, 곧 신라의 시작을 열었어요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「혁거세거서간」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0063242"
+   }
+  ],
+  "review_note": "'대략 위치': 경주 시내.",
+  "reviewed": true
+ },
+ {
+  "id": "e-goguryeo-founding-37bc",
+  "name_ko": "고구려 건국",
+  "year": -37,
+  "lat": 41.27,
+  "lng": 125.35,
+  "kid_text": "주몽이 졸본 땅에서 고구려를 세웠다고 전해져요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「동명성왕」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0016431"
+   }
+  ],
+  "review_note": "'대략 위치': 졸본은 지금의 중국 랴오닝성 환런 일대로 보며 정확한 지점은 알 수 없어요(위치는 이번 근거에서 직접 확인하지 못해 일반 지식을 따랐어요).",
+  "reviewed": true
+ },
+ {
+  "id": "e-baekje-founding-18bc",
+  "name_ko": "백제 건국",
+  "year": -18,
+  "lat": 37.54,
+  "lng": 127.12,
+  "kid_text": "온조가 한강 가까이 위례성에서 백제를 세웠어요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「온조왕」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0038871"
+   }
+  ],
+  "review_note": "건국 시기는 견해 차이(기원전 18년 vs 3세기 후반). 위례성은 '대략 위치'(지금의 서울 동남쪽 한강 일대)예요.",
+  "reviewed": true
+ },
+ {
+  "id": "e-gaya-founding-42",
+  "name_ko": "금관가야 건국",
+  "year": 42,
+  "lat": 35.23,
+  "lng": 128.88,
+  "kid_text": "김수로왕이 가락 땅에서 금관가야를 세웠다고 전해져요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「수로왕」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0031325"
+   }
+  ],
+  "review_note": "건국 설화 속 연대(42년). '대략 위치': 지금의 김해.",
+  "reviewed": true
+ },
+ {
+  "id": "e-pyeongyang-371",
+  "name_ko": "평양성 전투",
+  "year": 371,
+  "lat": 39.02,
+  "lng": 125.76,
+  "kid_text": "백제 근초고왕이 군사를 이끌고 평양성까지 나아가 고구려와 겨뤘어요. 백제의 힘이 가장 컸던 때예요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「근초고왕」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0007465"
+   }
+  ],
+  "review_note": "'대략 위치': 평양 시가지. 고국원왕 전사 서술은 뺐어요.",
+  "reviewed": true
+ },
+ {
+  "id": "e-pyeongyang-move-427",
+  "name_ko": "고구려 평양 천도",
+  "year": 427,
+  "lat": 39.07,
+  "lng": 125.85,
+  "kid_text": "장수왕은 나라의 중심을 국내성에서 넓은 평양성으로 옮겼어요. 남쪽으로 땅을 넓히려는 뜻이었어요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「장수왕」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0048605"
+   }
+  ],
+  "review_note": "대백과는 평양성을 평양 시가지 동북쪽 6~7km 대성산성 일대로 설명해요. 좌표는 대략 위치예요.",
+  "reviewed": true
+ },
+ {
+  "id": "e-usanguk-512",
+  "name_ko": "우산국 복속",
+  "year": 512,
+  "lat": 37.48,
+  "lng": 130.9,
+  "kid_text": "신라 장군 이사부가 바다 건너 우산국을 신라 땅으로 만들었어요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「이사부」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0044524"
+   }
+  ],
+  "review_note": "'대략 위치': 울릉도(우산국의 중심)로 봤어요. 이 연결은 대백과 이사부 항목에 우산국 정벌이 있다는 점만 확인했어요.",
+  "reviewed": true
+ },
+ {
+  "id": "e-hangang-553",
+  "name_ko": "신라의 한강 하류 차지",
+  "year": 553,
+  "lat": 37.55,
+  "lng": 126.99,
+  "kid_text": "진흥왕 때 신라가 한강 아래쪽 땅을 차지하고 신주를 두었어요. 이곳에서 바닷길로 중국과 직접 오갈 수 있게 되었어요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「진흥왕」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0055013"
+   }
+  ],
+  "review_note": "'대략 위치': 한강 하류 일대.",
+  "reviewed": true
+ },
+ {
+  "id": "e-daegaya-562",
+  "name_ko": "대가야 합병",
+  "year": 562,
+  "lat": 35.73,
+  "lng": 128.26,
+  "kid_text": "이사부가 신라 군대를 이끌고 나가 대가야를 신라에 아우르고, 가야 땅이 모두 신라 땅이 되었어요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「진흥왕」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0055013"
+   }
+  ],
+  "review_note": "'대략 위치': 지금의 경북 고령. 이사부 항목에도 같은 내용이 있어요.",
+  "reviewed": true
+ },
+ {
+  "id": "e-hwangsanbeol-660",
+  "name_ko": "황산벌 싸움",
+  "year": 660,
+  "lat": 36.2,
+  "lng": 127.09,
+  "kid_text": "신라 군대와 백제 군대가 황산벌에서 만났어요. 백제의 계백 장군과 신라의 화랑 관창의 이야기가 전해져요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「계백」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0003142"
+   }
+  ],
+  "review_note": "'대략 위치': 지금의 충남 논산 연산 일대(대백과: 황산은 지금의 충청남도 연산).",
+  "reviewed": true
+ },
+ {
+  "id": "e-baekje-fall-660",
+  "name_ko": "백제의 마지막",
+  "year": 660,
+  "lat": 36.28,
+  "lng": 126.91,
+  "kid_text": "660년에 신라와 당나라 연합군에 져서 백제의 마지막 임금 의자왕 때 나라가 끝났어요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「의자왕」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0043357"
+   }
+  ],
+  "review_note": "'대략 위치': 사비(지금의 충남 부여).",
+  "reviewed": true
+ },
+ {
+  "id": "e-balhae-698",
+  "name_ko": "발해 건국",
+  "year": 698,
+  "lat": 43.37,
+  "lng": 128.23,
+  "kid_text": "대조영이 고구려 사람들과 말갈 사람들을 이끌고 동모산에서 진(발해)이라는 나라를 열었어요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「고왕」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0003841"
+   }
+  ],
+  "review_note": "'대략 위치': 동모산(지금의 중국 지린성 둔화 일대). 건국 해 698년 외에 이설이 있고 국호는 처음에 진(震)이었어요.",
+  "reviewed": true
+ },
+ {
+  "id": "e-goryeo-unification-936",
+  "name_ko": "후삼국 통일",
+  "year": 936,
+  "lat": 36.12,
+  "lng": 128.34,
+  "kid_text": "왕건 임금은 936년에 지금의 구미 근처 일리천에서 후백제와 마지막으로 겨루어 이겼어요. 이렇게 갈라져 있던 나라들이 하나가 되었어요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「태조」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0059032"
+   }
+  ],
+  "review_note": "일리천 전투는 지금의 경북 구미 일대(일선군). 정확한 지점은 대략 위치.",
+  "reviewed": true
+ },
+ {
+  "id": "e-seohui-talk-993",
+  "name_ko": "서희의 담판",
+  "year": 993,
+  "lat": 39.6,
+  "lng": 125.6,
+  "kid_text": "거란 장수 소손녕이 쳐들어오자 서희가 찾아가 이야기를 나누었어요. 서희의 말솜씨 덕분에 싸우지 않고 거란이 물러갔고, 고려는 압록강 가까이까지 땅을 얻었어요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「서희」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0028321"
+   }
+  ],
+  "review_note": "담판이 이루어진 곳은 청천강 북쪽 안북부 일대로 알려져 있으나 대략 위치(직접 확인한 페이지에는 좌표 없음).",
+  "reviewed": true
+ },
+ {
+  "id": "e-gwiju-1019",
+  "name_ko": "귀주 대첩",
+  "year": 1019,
+  "lat": 40.03,
+  "lng": 125.25,
+  "kid_text": "거란이 10만 군사로 다시 쳐들어왔을 때 강감찬 장군이 귀주에서 크게 이겼어요. 이 싸움 뒤로 고려와 거란은 평화롭게 지냈어요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「강감찬」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0000954"
+   }
+  ],
+  "review_note": "거란의 3차 침입은 1018년 12월, 귀주에서 이긴 것은 1019년 2월이라 교과서 표기(1019년)를 따름. 대백과 「강감찬」은 1018년 침공과 귀주 승리를 함께 서술. 귀주는 지금의 평안북도 구성 일대(대략 위치).",
+  "reviewed": true
+ },
+ {
+  "id": "e-cheontae-1097",
+  "name_ko": "천태종의 시작",
+  "year": 1097,
+  "lat": 37.97,
+  "lng": 126.56,
+  "kid_text": "의천 스님은 1097년에 국청사에서 천태종이라는 불교 종파를 열었어요. 서로 달랐던 불교 모임들을 하나로 모으려는 뜻이었어요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「의천」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0043423"
+   }
+  ],
+  "review_note": "국청사 위치는 개경 부근으로 짐작되나 확인 못 함(대략 위치).",
+  "reviewed": true
+ },
+ {
+  "id": "e-samguk-sagi-1145",
+  "name_ko": "삼국사기",
+  "year": 1145,
+  "lat": 37.97,
+  "lng": 126.56,
+  "kid_text": "김부식이 임금의 명을 받아 신라, 고구려, 백제의 이야기를 모아 삼국사기를 썼어요. 우리나라에 남아 있는 오래된 역사책이에요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「김부식」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0009275"
+   }
+  ],
+  "review_note": "1145년은 열어 본 페이지(검색 요약)에서 확인하지 못함. 일반 통설이라 부모 확인 권장. 편찬 장소는 개경으로 추정(대략 위치).",
+  "reviewed": true
+ },
+ {
+  "id": "e-mushin-1170",
+  "name_ko": "무신 정변",
+  "year": 1170,
+  "lat": 37.97,
+  "lng": 126.56,
+  "kid_text": "1170년에 정중부 같은 무신들이 문신들 대신 나라의 일을 맡게 되었어요. 이때부터 무신들이 이끄는 시대가 오래 이어졌어요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「정중부」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0050935"
+   }
+  ],
+  "review_note": "개경(지금의 개성) 일대, 대략 위치.",
+  "reviewed": true
+ },
+ {
+  "id": "e-cheoinseong-1232",
+  "name_ko": "처인성 전투",
+  "year": 1232,
+  "lat": 37.17,
+  "lng": 127.19,
+  "kid_text": "몽골이 쳐들어왔을 때 스님 김윤후가 처인성에서 몽골 장군을 물리쳤어요. 성 안의 백성들이 함께 힘을 모아 이겨 냈어요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「김윤후」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0010122"
+   }
+  ],
+  "review_note": "처인성은 지금의 경기도 용인 일대(대략 위치).",
+  "reviewed": true
+ },
+ {
+  "id": "e-gongmin-reform-1356",
+  "name_ko": "공민왕의 개혁",
+  "year": 1356,
+  "lat": 37.97,
+  "lng": 126.56,
+  "kid_text": "공민왕은 1356년에 원나라의 간섭을 줄이려고 개혁을 시작했어요. 원나라에 기대던 사람들을 물러나게 하고 고려의 힘을 되찾으려 했어요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「공민왕」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0004295"
+   }
+  ],
+  "review_note": "개경 일대 대략 위치.",
+  "reviewed": true
+ },
+ {
+  "id": "e-cotton-1363",
+  "name_ko": "목화씨 도입",
+  "year": 1363,
+  "lat": 35.42,
+  "lng": 127.87,
+  "kid_text": "문익점이 원나라에서 목화씨를 가지고 돌아와 고향에서 정성껏 키웠어요. 그 뒤 목화가 전국으로 퍼져 따뜻한 옷감을 얻게 되었어요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「문익점」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0019627"
+   }
+  ],
+  "review_note": "1363년은 대백과 요약의 '1363년 서장관으로 원나라에 갔다가 귀국 때 목화씨를 가져왔다' 서술을 따름(귀국 해 세부는 확인 못 함). 좌표는 경남 산청(고향·재배지) 대략 위치.",
+  "reviewed": true
+ },
+ {
+  "id": "e-hongsan-1376",
+  "name_ko": "홍산 대첩",
+  "year": 1376,
+  "lat": 36.2,
+  "lng": 126.8,
+  "kid_text": "1376년에 최영 장군이 홍산에서 쳐들어온 왜구를 크게 무찔렀어요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「최영」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0057469"
+   }
+  ],
+  "review_note": "홍산은 지금의 충남 부여 지역(대략 위치).",
+  "reviewed": true
+ },
+ {
+  "id": "e-hwatong-1377",
+  "name_ko": "화통도감",
+  "year": 1377,
+  "lat": 37.97,
+  "lng": 126.56,
+  "kid_text": "최무선은 1377년에 화약과 화약 무기를 만드는 관청인 화통도감을 세웠어요. 여기서 대포 같은 무기를 열여덟 가지나 만들었어요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「최무선」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0057297"
+   }
+  ],
+  "review_note": "설치 장소는 개경으로 추정(대략 위치).",
+  "reviewed": true
+ },
+ {
+  "id": "e-jinpo-1380",
+  "name_ko": "진포 대첩",
+  "year": 1380,
+  "lat": 36.0,
+  "lng": 126.7,
+  "kid_text": "1380년에 왜구가 많은 배를 이끌고 금강 어귀 진포로 쳐들어왔어요. 최무선이 화약 무기를 실은 배로 나가 왜구의 배를 물리쳤어요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「최무선」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0057297"
+   }
+  ],
+  "review_note": "금강 하구(지금의 군산·서천 사이) 대략 위치.",
+  "reviewed": true
+ },
+ {
+  "id": "e-wihwado-1388",
+  "name_ko": "위화도 회군",
+  "year": 1388,
+  "lat": 40.08,
+  "lng": 124.4,
+  "kid_text": "이성계가 군사를 이끌고 압록강 가운데 위화도까지 갔다가 돌아와 나랏일을 맡게 된 일이에요. 이 일이 새 나라를 세우는 길을 열었어요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「태조」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0059033"
+   }
+  ],
+  "review_note": "위치는 압록강 위화도의 대략 위치. 연도는 열어 본 태조 항목이 언급하는 회군 시기(1388)를 따름.",
+  "reviewed": true
+ },
+ {
+  "id": "e-joseon-founding-1392",
+  "name_ko": "조선 건국",
+  "year": 1392,
+  "lat": 37.97,
+  "lng": 126.55,
+  "kid_text": "1392년에 이성계가 고려를 이어 새 나라 조선을 세웠어요. 나라 이름을 조선으로 바꾸고 한양을 도읍으로 삼았어요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「태조」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0059033"
+   }
+  ],
+  "review_note": "위치는 당시 도읍 개경(개성)의 대략 위치.",
+  "reviewed": true
+ },
+ {
+  "id": "e-first-princes-1398",
+  "name_ko": "제1차 왕자의 난",
+  "year": 1398,
+  "lat": 37.57,
+  "lng": 126.98,
+  "kid_text": "태조의 아들들 사이에 다음 임금 자리를 두고 다툼이 일어났어요. 이 일로 태조는 임금 자리를 물려주게 되었어요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「정도전」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0050093"
+   }
+  ],
+  "review_note": "위치는 한양(서울) 대략 위치. 사망 장면은 쓰지 않음.",
+  "reviewed": true
+ },
+ {
+  "id": "e-daemado-1419",
+  "name_ko": "대마도 정벌",
+  "year": 1419,
+  "lat": 34.35,
+  "lng": 129.3,
+  "kid_text": "왜구가 자꾸 쳐들어오자 세종 임금 때 이종무가 많은 배를 이끌고 왜구의 근거지 대마도로 갔어요. 이 일 뒤로 왜구가 크게 줄었어요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「대마도 정벌」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0014343"
+   }
+  ],
+  "review_note": "위치는 대마도(쓰시마)의 대략 위치.",
+  "reviewed": true
+ },
+ {
+  "id": "e-jagyeongnu-1434",
+  "name_ko": "자격루",
+  "year": 1434,
+  "lat": 37.58,
+  "lng": 126.98,
+  "kid_text": "장영실이 스스로 종을 쳐서 시간을 알려 주는 물시계 자격루를 완성한 해예요. 세종 임금이 크게 기뻐했다고 해요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「장영실」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0048697"
+   }
+  ],
+  "review_note": "위치는 궁궐(경복궁 일대) 대략 위치. 임금이 기뻐했다는 부분은 백과의 '그 공로로 승진'을 쉽게 풀어 쓴 것.",
+  "reviewed": true
+ },
+ {
+  "id": "e-gyeyu-1453",
+  "name_ko": "계유정난",
+  "year": 1453,
+  "lat": 37.57,
+  "lng": 126.98,
+  "kid_text": "단종이 어릴 때 삼촌 수양대군이 힘을 모아 나랏일을 쥐게 된 일이에요. 뒤에 수양대군은 세조가 되었어요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「세조」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0029849"
+   }
+  ],
+  "review_note": "위치는 한양 대략 위치. 평가가 엇갈리는 사건(왕위 찬탈 서술)이며 폭력 장면은 쓰지 않음.",
+  "reviewed": true
+ },
+ {
+  "id": "e-danjong-restoration-1456",
+  "name_ko": "단종 복위 시도",
+  "year": 1456,
+  "lat": 37.57,
+  "lng": 126.98,
+  "kid_text": "어린 단종을 다시 임금으로 모시려던 일이에요. 사육신과 같은 신하들이 나섰지만 뜻을 이루지 못했어요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「생육신」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0027525"
+   }
+  ],
+  "review_note": "연도 1456은 생육신 항목의 서술을 따름. 위치는 한양 대략 위치.",
+  "reviewed": true
+ },
+ {
+  "id": "e-danjong-yeongwol-1457",
+  "name_ko": "단종의 영월 유배",
+  "year": 1457,
+  "lat": 37.18,
+  "lng": 128.46,
+  "kid_text": "단종은 임금 자리에서 물러난 뒤 강원도 영월로 가게 되었어요. 영월에는 단종의 무덤 장릉이 있어요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「단종」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0013661"
+   }
+  ],
+  "review_note": "연도 1457은 단종 항목의 사망 연도에 맞춘 표기이며, 유배 시작 연도는 열어 본 항목에서 확인 못 함(대략 1457). 위치는 영월 대략 위치.",
+  "reviewed": true
+ },
+ {
+  "id": "e-jinju-1592",
+  "name_ko": "진주 대첩",
+  "year": 1592,
+  "lat": 35.192,
+  "lng": 128.084,
+  "kid_text": "임진왜란 때 진주성을 맡은 김시민 장군과 군사들, 의병들이 힘을 모아 적의 큰 공격을 막아 냈어요. 7일 동안 성을 지켜 낸 이 싸움을 진주 대첩이라고 해요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「김시민」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0009658"
+   },
+   {
+    "title": "한국민족문화대백과사전 「곽재우」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0004695"
+   }
+  ],
+  "review_note": "진주성 위치(대략). 같은 해 10월이에요.",
+  "reviewed": true
+ },
+ {
+  "id": "e-geumsan-1592",
+  "name_ko": "금산 전투",
+  "year": 1592,
+  "lat": 36.101,
+  "lng": 127.488,
+  "kid_text": "조헌과 영규 스님이 이끄는 의병과 승군이 충청도 금산에서 끝까지 나라를 지키려고 싸웠어요. 이 싸움은 호남으로 가려는 적을 막는 데 큰 뜻이 있었어요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「조헌」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0052754"
+   }
+  ],
+  "review_note": "금산 읍내 대략 좌표. 전투 결과는 쓰지 않았어요.",
+  "reviewed": true
+ },
+ {
+  "id": "e-jinju-1593",
+  "name_ko": "2차 진주성 전투",
+  "year": 1593,
+  "lat": 35.192,
+  "lng": 128.084,
+  "kid_text": "이듬해 진주성은 다시 큰 어려움을 겪었어요. 이때 논개가 나라를 위해 용감한 일을 했다고 전해져요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「논개」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0013009"
+   }
+  ],
+  "review_note": "위치는 진주성(대략). 전투 결과·논개의 구체적 행적은 아이용 글에서 뺐어요.",
+  "reviewed": true
+ },
+ {
+  "id": "e-haengju-1593",
+  "name_ko": "행주 대첩",
+  "year": 1593,
+  "lat": 37.601,
+  "lng": 126.826,
+  "kid_text": "권율 장군과 군사들, 백성들이 행주산성에서 힘을 모아 적을 크게 물리쳤어요. 1593년 2월의 일이에요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「권율」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0007022"
+   }
+  ],
+  "review_note": "행주산성(경기 고양) 대략 좌표.",
+  "reviewed": true
+ },
+ {
+  "id": "e-myeongnyang-1597",
+  "name_ko": "명량 해전",
+  "year": 1597,
+  "lat": 34.599,
+  "lng": 126.31,
+  "kid_text": "이순신 장군은 겨우 남은 배들로 울돌목 바다에서 많은 적의 배를 맞아 싸워 크게 이겼어요. 좁고 물살이 빠른 바다를 잘 이용했어요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「이순신」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0044900"
+   }
+  ],
+  "review_note": "울돌목(전남 진도·해남 사이) 대략 좌표. 배 숫자는 자료마다 달라 본문에 쓰지 않았어요. 물살 이용 설명은 일반 지식이에요.",
+  "reviewed": true
+ },
+ {
+  "id": "e-donguibogam-1610",
+  "name_ko": "동의보감 완성",
+  "year": 1610,
+  "lat": 37.57,
+  "lng": 126.983,
+  "kid_text": "허준이 오랜 시간 동안 의학책을 모으고 정리해 『동의보감』을 완성했어요. 책은 3년 뒤인 1613년에 나왔어요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「허준」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0063152"
+   }
+  ],
+  "review_note": "서울(한양) 대략 좌표. 집필 장소가 특정되지 않아요.",
+  "reviewed": true
+ },
+ {
+  "id": "e-byeongja-1636",
+  "name_ko": "병자호란",
+  "year": 1636,
+  "lat": 37.478,
+  "lng": 127.183,
+  "kid_text": "청나라가 조선에 쳐들어온 전쟁이에요. 어려운 때에도 화해에 반대하며 뜻을 지킨 삼학사 같은 사람들이 있었어요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「척화 삼학사」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0026919"
+   }
+  ],
+  "review_note": "전쟁 전체가 한 곳이 아니라 대표 장소로 남한산성(대략)을 찍었어요. 삼학사 항목에서 연도(1636~1637)를 확인했어요.",
+  "reviewed": true
+ },
+ {
+  "id": "e-ulleungdo-1693",
+  "name_ko": "안용복의 울릉도·독도 지킴",
+  "year": 1693,
+  "lat": 37.2414,
+  "lng": 131.8647,
+  "kid_text": "안용복은 울릉도와 독도 바다에서 일본 어부들이 몰래 고기 잡는 것을 보고 일본에 따졌어요. 울릉도가 조선 땅임을 확인받으려는 노력이었어요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「안용복」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0034915"
+   }
+  ],
+  "review_note": "독도 좌표를 찍었으나 사건은 울릉도·독도와 일본 오키 지방 등에 걸쳐 있어 대략 위치예요. 일본 측 주장이 있는 현안이라 서술은 사실 중심으로 짧게 했어요.",
+  "reviewed": true
+ },
+ {
+  "id": "e-ingwangjesaekdo-1751",
+  "name_ko": "정선의 「인왕제색도」",
+  "year": 1751,
+  "lat": 37.583,
+  "lng": 126.964,
+  "kid_text": "정선이 비 갠 뒤 안개가 피어오르는 서울 인왕산을 그린 그림이에요. 76세에 그린 걸작으로, 우리 산의 진짜 모습을 담았어요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「정선」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0050379"
+   }
+  ],
+  "review_note": "그림 속 인왕산(서울 종로구) 대략 좌표. 1751년은 대백과사전 도판 설명에 나온 제작 연도예요.",
+  "reviewed": true
+ },
+ {
+  "id": "e-gyujanggak-1776",
+  "name_ko": "규장각 설치",
+  "year": 1776,
+  "lat": 37.579,
+  "lng": 126.991,
+  "kid_text": "정조 임금님이 즉위하자마자 규장각을 만들어 책을 모으고 훌륭한 젊은 학자들을 길렀어요. 박제가와 김홍도 같은 사람들도 이곳에서 일했어요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「정조」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0050867"
+   },
+   {
+    "title": "한국민족문화대백과사전 「박제가」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0021136"
+   }
+  ],
+  "review_note": "창덕궁 후원 대략 좌표(규장각이 있던 곳). 열어 본 정조 항목은 '즉위하자 곧 설치'라고만 적어 1776년으로 했어요.",
+  "reviewed": true
+ },
+ {
+  "id": "e-jeju-famine-1795",
+  "name_ko": "제주 흉년과 김만덕의 구호",
+  "year": 1795,
+  "lat": 33.51,
+  "lng": 126.53,
+  "kid_text": "제주도에 큰 흉년이 들자 김만덕이 자기 재산으로 육지의 곡식을 사 와 굶주린 사람들을 도왔어요. 이 소식을 들은 정조 임금님이 소원을 들어주었어요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「김만덕」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0076304"
+   }
+  ],
+  "review_note": "제주 시내 대략 좌표. 흉년 시작은 1790년이라는 서술도 있어요.",
+  "reviewed": true
+ },
+ {
+  "id": "e-hongkyeongnae-1811",
+  "name_ko": "홍경래의 난",
+  "year": 1811,
+  "lat": 39.7,
+  "lng": 125.19,
+  "kid_text": "큰 흉년이 들어 살기 힘들어진 평안도에서 홍경래를 중심으로 많은 사람들이 일어났어요. 난은 결국 관군에게 막혔지만, 그때 백성들의 어려움을 알려 주는 사건이에요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「홍경래」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0063945"
+   }
+  ],
+  "review_note": "정주성(평안북도) 대략 좌표. 난이 평안도 일대에 걸쳐 있어요.",
+  "reviewed": true
+ },
+ {
+  "id": "e-byeongo-1846",
+  "name_ko": "김대건과 병오박해",
+  "year": 1846,
+  "lat": 37.516,
+  "lng": 126.945,
+  "kid_text": "우리나라 최초의 신부 김대건이 천주교를 전하다가 어려움을 겪은 때예요. 이 일을 병오박해라고 불러요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「김대건」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0008902"
+   }
+  ],
+  "review_note": "서울 새남터(지금의 용산구 근처) 대략 좌표. 처형 장면은 쓰지 않았어요.",
+  "reviewed": true
+ },
+ {
+  "id": "e-donghak-1860",
+  "name_ko": "동학의 시작",
+  "year": 1860,
+  "lat": 35.84,
+  "lng": 129.21,
+  "kid_text": "최제우가 경주에서 동학을 만들고 가르치기 시작했어요. 동학은 힘든 세상 속 많은 사람들에게 희망이 되었어요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「최제우」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0057640"
+   }
+  ],
+  "review_note": "경주 대략 좌표(정확한 수련 장소는 열어 본 자료에서 확인 못함). 1860년은 종교 체험, 포교 시작은 1861년이에요.",
+  "reviewed": true
+ },
+ {
+  "id": "e-jongdu-1879",
+  "name_ko": "우두법 보급",
+  "year": 1879,
+  "lat": 36.99,
+  "lng": 127.93,
+  "kid_text": "지석영이 일본에서 천연두를 막는 우두법을 배워 와서 1879년에 충주에서 사람들에게 놓아 주었어요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「지석영」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0054254"
+   }
+  ],
+  "review_note": "대백과가 충주에서 40여 명에게 놓았다고 서술해 충주 대략 위치로 표시.",
+  "reviewed": true
+ },
+ {
+  "id": "e-gapsin-1884",
+  "name_ko": "갑신정변",
+  "year": 1884,
+  "lat": 37.574,
+  "lng": 126.984,
+  "kid_text": "1884년에 김옥균과 개화파 사람들이 우정국이라는 곳에서 나라를 새롭게 고치려고 일으킨 일이에요. 하지만 오래 가지 못하고 끝났어요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「김옥균」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0009911"
+   }
+  ],
+  "review_note": "우정국 터(서울 종로) 대략 위치.",
+  "reviewed": true
+ },
+ {
+  "id": "e-donghak-1894",
+  "name_ko": "동학 농민 운동",
+  "year": 1894,
+  "lat": 35.57,
+  "lng": 126.85,
+  "kid_text": "1894년에 전라도 고부에서 농민들이 백성을 힘들게 하는 일을 고쳐 달라고 일어났어요. 전봉준이 이끌었어요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「전봉준」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0049437"
+   }
+  ],
+  "review_note": "전북 정읍 고부 일대 대략 위치.",
+  "reviewed": true
+ },
+ {
+  "id": "e-independent-newspaper-1896",
+  "name_ko": "독립신문 창간",
+  "year": 1896,
+  "lat": 37.566,
+  "lng": 126.978,
+  "kid_text": "1896년에 서재필이 만든 우리나라 첫 민간 신문이에요. 한글로 써서 누구나 읽을 수 있었어요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「서재필」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0028152"
+   },
+   {
+    "title": "한국민족문화대백과사전 「주시경」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0053328"
+   }
+  ],
+  "review_note": "서울 대략 위치(신문사 정확한 터는 확인하지 않음).",
+  "reviewed": true
+ },
+ {
+  "id": "e-daehan-empire-1897",
+  "name_ko": "대한제국 선포",
+  "year": 1897,
+  "lat": 37.566,
+  "lng": 126.975,
+  "kid_text": "1897년에 고종 임금이 나라 이름을 '대한제국'으로 바꾸고 황제가 되었어요. 스스로 힘으로 나라를 지키려는 뜻이었어요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「고종」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0003939"
+   }
+  ],
+  "review_note": "서울 덕수궁·환구단 일대 대략 위치. 선포 연도 1897은 대백과 항목 목록에서 확인.",
+  "reviewed": true
+ },
+ {
+  "id": "e-eulsa-1905",
+  "name_ko": "을사늑약",
+  "year": 1905,
+  "lat": 37.565,
+  "lng": 126.975,
+  "kid_text": "1905년에 일본이 힘으로 우리나라의 외교권을 빼앗은 조약이에요. 고종 임금은 이 조약을 인정하지 않았어요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「헤이그특사사건」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0063241"
+   }
+  ],
+  "review_note": "서울 덕수궁 일대 대략 위치.",
+  "reviewed": true
+ },
+ {
+  "id": "e-hague-1907",
+  "name_ko": "헤이그 특사",
+  "year": 1907,
+  "lat": 52.08,
+  "lng": 4.31,
+  "kid_text": "1907년에 고종 임금이 이준, 이상설, 이위종을 네덜란드 헤이그로 보냈어요. 세계 여러 나라에 우리나라의 어려움을 알리려는 일이었어요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「헤이그특사사건」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0063241"
+   }
+  ],
+  "reviewed": true
+ },
+ {
+  "id": "e-sinminhoe-1907",
+  "name_ko": "신민회",
+  "year": 1907,
+  "lat": 37.57,
+  "lng": 126.98,
+  "kid_text": "1907년 안창호 선생님 등이 비밀리에 신민회를 만들어 학교와 기업을 세우고 새 나라를 준비했어요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「안창호」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0035050"
+   }
+  ],
+  "review_note": "1907년 조직은 대백과 「안창호」 항목에서 확인. 핀은 서울 대략 위치.",
+  "reviewed": true
+ },
+ {
+  "id": "e-doksasinron-1908",
+  "name_ko": "독사신론",
+  "year": 1908,
+  "lat": 37.57,
+  "lng": 126.98,
+  "kid_text": "1908년 신채호 선생님이 우리 고대사를 우리 눈으로 쓴 『독사신론』을 신문에 실었어요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「신채호」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0033432"
+   }
+  ],
+  "review_note": "대백과 신채호 항목 관련 항목에서 '독사신론(1908)'을 확인. 신문 게재지는 확인 못함.",
+  "reviewed": true
+ },
+ {
+  "id": "e-harbin-1909",
+  "name_ko": "안중근 하얼빈 의거",
+  "year": 1909,
+  "lat": 45.76,
+  "lng": 126.65,
+  "kid_text": "1909년에 안중근이 중국 하얼빈역에서 우리나라를 빼앗는 데 앞장선 이토 히로부미 앞에 나선 일이에요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「안중근」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0035026"
+   }
+  ],
+  "review_note": "하얼빈역 대략 위치.",
+  "reviewed": true
+ },
+ {
+  "id": "e-hanil-1910",
+  "name_ko": "한일 병합 조약",
+  "year": 1910,
+  "lat": 37.565,
+  "lng": 126.975,
+  "kid_text": "1910년에 일본이 우리나라를 강제로 자기 나라에 붙인 조약이에요. 이때부터 일제 강점기가 시작되었어요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「이완용」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0045234"
+   }
+  ],
+  "review_note": "서울 대략 위치.",
+  "reviewed": true
+ },
+ {
+  "id": "e-sinheung-1911",
+  "name_ko": "신흥 강습소",
+  "year": 1911,
+  "lat": 42.3,
+  "lng": 125.6,
+  "kid_text": "1911년 무렵 이회영 선생님과 동지들이 만주 유하현에 신흥 강습소를 세워 독립군을 키웠어요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「이회영」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0046635"
+   }
+  ],
+  "review_note": "연도와 위치(만주 유하현 삼원보 일대)는 지식 기반 근사치. 대백과 이회영 항목 정의문은 '신흥강습소 설립'까지만 확인함.",
+  "reviewed": true
+ },
+ {
+  "id": "e-ainae-1919",
+  "name_ko": "아우내 장터 만세 운동",
+  "year": 1919,
+  "lat": 36.76,
+  "lng": 127.3,
+  "kid_text": "1919년 4월 1일, 충청남도 천안 병천의 아우내 장터에서 사람들이 모여 대한 독립 만세를 외쳤어요. 유관순 누나가 앞장섰어요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「유관순」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0041268"
+   }
+  ],
+  "review_note": "대략 위치(천안 병천 일대). 날짜 4월 1일은 대백과 유관순 항목 요약.",
+  "reviewed": true
+ },
+ {
+  "id": "e-bongodong-1920",
+  "name_ko": "봉오동 전투",
+  "year": 1920,
+  "lat": 42.95,
+  "lng": 129.75,
+  "kid_text": "1920년에 홍범도 장군이 이끄는 독립군이 중국 땅 봉오동 골짜기에서 일본군을 물리쳤어요. 독립군이 크게 이긴 첫 싸움으로 기억돼요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「홍범도」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0064093"
+   }
+  ],
+  "review_note": "대략 위치(중국 지린성 두만강 북쪽, 도문 서쪽 골짜기). 좌표는 근사치이며 직접 확인한 근거 없음.",
+  "reviewed": true
+ },
+ {
+  "id": "e-eorinal-1922",
+  "name_ko": "어린이날 제정",
+  "year": 1922,
+  "lat": 37.57,
+  "lng": 126.98,
+  "kid_text": "1922년 5월 1일 방정환 선생님이 처음으로 어린이날을 만들었어요. 어린이를 귀한 사람으로 대하자는 뜻이었어요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「방정환」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0021783"
+   }
+  ],
+  "review_note": "서울 대략 위치.",
+  "reviewed": true
+ },
+ {
+  "id": "e-yuhan-1926",
+  "name_ko": "유한양행 설립",
+  "year": 1926,
+  "lat": 37.55,
+  "lng": 126.98,
+  "kid_text": "1926년에 유일한이 약을 만드는 회사 유한양행을 세웠어요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「유일한」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0041773"
+   }
+  ],
+  "review_note": "서울 대략 위치(정확한 터는 확인하지 않음).",
+  "reviewed": true
+ },
+ {
+  "id": "e-dongyang-1926",
+  "name_ko": "동양 척식 주식회사 의거",
+  "year": 1926,
+  "lat": 37.563,
+  "lng": 126.981,
+  "kid_text": "1926년 나석주 의사가 서울의 동양 척식 주식회사 등에서 일본의 수탈에 맞서는 의거를 했어요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「나석주」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0011382"
+   }
+  ],
+  "review_note": "서울 중구 일대 대략 위치.",
+  "reviewed": true
+ },
+ {
+  "id": "e-arirang-1926",
+  "name_ko": "영화 「아리랑」",
+  "year": 1926,
+  "lat": 37.571,
+  "lng": 126.992,
+  "kid_text": "나운규 선생님이 만든 영화 「아리랑」은 많은 사람의 마음을 울렸어요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「나운규」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0011416"
+   }
+  ],
+  "review_note": "개봉 연도·극장(단성사)은 지식 기반. 직접 확인 필요.",
+  "reviewed": false
+ },
+ {
+  "id": "e-ibongchang-1932",
+  "name_ko": "이봉창 의거",
+  "year": 1932,
+  "lat": 35.68,
+  "lng": 139.75,
+  "kid_text": "1932년 일본 도쿄에서 이봉창 의사가 한인 애국단 단원으로 일본에 맞서는 의거를 했어요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「이봉창」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0044475"
+   }
+  ],
+  "review_note": "도쿄 도심(경시청 앞 일대)으로 대략 위치. 사건 서술은 잔혹 묘사를 피해 줄임.",
+  "reviewed": true
+ },
+ {
+  "id": "e-berlin-marathon-1936",
+  "name_ko": "베를린 올림픽 마라톤 우승",
+  "year": 1936,
+  "lat": 52.515,
+  "lng": 13.24,
+  "kid_text": "1936년 독일 베를린 올림픽에서 손기정 선수가 마라톤 금메달을 땄어요. 올림픽 신기록이었어요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「손기정」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0067205"
+   }
+  ],
+  "review_note": "베를린 올림픽 주경기장 위치.",
+  "reviewed": true
+ },
+ {
+  "id": "e-ilgijang-1936",
+  "name_ko": "일장기 말소 사건",
+  "year": 1936,
+  "lat": 37.57,
+  "lng": 126.98,
+  "kid_text": "1936년 동아일보가 손기정 선수의 가슴에 있던 일장기를 지운 사진을 신문에 실었어요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「손기정」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0067205"
+   }
+  ],
+  "review_note": "동아일보사 위치(서울 광화문 일대) 대략.",
+  "reviewed": true
+ },
+ {
+  "id": "e-korean-war-1950",
+  "name_ko": "6·25 전쟁 시작",
+  "year": 1950,
+  "lat": 37.95,
+  "lng": 126.8,
+  "kid_text": "1950년 6월 25일에 북쪽 군대가 38선을 넘어오며 전쟁이 시작되었어요. 많은 사람이 집을 떠나 피란을 갔어요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「한국전쟁」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0042143"
+   }
+  ],
+  "review_note": "38선 일대(임진강 근처) 대략 위치.",
+  "reviewed": true
+ },
+ {
+  "id": "e-incheon-landing-1950",
+  "name_ko": "인천 상륙 작전",
+  "year": 1950,
+  "lat": 37.47,
+  "lng": 126.6,
+  "kid_text": "1950년 9월 15일에 국군과 유엔군이 배를 타고 인천에 들어가 전쟁의 흐름을 바꾸었어요. 이어서 서울을 되찾았어요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「인천상륙작전」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0047085"
+   }
+  ],
+  "review_note": "월미도 일대 대략 위치.",
+  "reviewed": true
+ },
+ {
+  "id": "e-bokeum-hospital-1951",
+  "name_ko": "복음병원 설립",
+  "year": 1951,
+  "lat": 35.1,
+  "lng": 129.03,
+  "kid_text": "1951년에 장기려가 부산에서 가난한 사람을 돈 받지 않고 치료해 주는 복음병원을 세웠어요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「장기려」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0048330"
+   }
+  ],
+  "review_note": "부산 대략 위치(정확한 터는 확인하지 않음).",
+  "reviewed": true
+ },
+ {
+  "id": "e-armistice-1953",
+  "name_ko": "정전 협정",
+  "year": 1953,
+  "lat": 37.956,
+  "lng": 126.677,
+  "kid_text": "1953년 7월 27일에 판문점에서 휴전 협정이 이루어져 전쟁이 멈추었어요.",
+  "sources": [
+   {
+    "title": "한국민족문화대백과사전 「한국전쟁」",
+    "url": "https://encykorea.aks.ac.kr/Article/E0042143"
+   }
+  ],
+  "review_note": "판문점 대략 위치. 대백과는 '휴전협정'이라 쓰고, 부르는 이름은 정전·휴전 모두 써요.",
+  "reviewed": true
+ }
+]

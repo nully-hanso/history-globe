@@ -1,0 +1,186 @@
+/* 우리나라 역사 페이지. style.css(색·패널·더 볼거리)를 함께 읽고, 여기서는 배치와 이 페이지만의 것만. */
+
+.kapp {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  padding: calc(var(--safe-t) + 10px) calc(var(--safe-r) + 14px) calc(var(--safe-b) + 12px) calc(var(--safe-l) + 14px);
+  gap: 10px;
+}
+
+/* 위 막대 */
+.ktop { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.kback {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 44px; padding: 0 14px;
+  border-radius: 999px; border: 1px solid var(--line); background: var(--glass);
+  color: var(--text); text-decoration: none; font-size: 16px; font-weight: 650;
+  white-space: nowrap;
+}
+.ktitle { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; }
+.ktabs {
+  margin-left: auto;
+  display: inline-flex; padding: 3px; border-radius: 13px;
+  border: 1px solid var(--line); background: rgba(255, 255, 255, 0.03);
+}
+.ktabs button {
+  min-height: 40px; min-width: 84px; padding: 0 14px;
+  border: 0; border-radius: 10px; background: transparent;
+  color: var(--text-dim); font-size: 16px; font-weight: 650;
+}
+.ktabs button[aria-selected="true"] { background: rgba(255, 216, 160, 0.16); color: #fff; }
+
+/* 시대 띠 */
+.keras {
+  display: flex; gap: 8px; overflow-x: auto; overflow-y: hidden;
+  padding: 2px 2px 6px; scrollbar-width: none;
+  touch-action: pan-x; -webkit-overflow-scrolling: touch;
+}
+.keras::-webkit-scrollbar { display: none; }
+.kera {
+  flex: none; display: inline-flex; align-items: center; gap: 7px;
+  min-height: 44px; padding: 0 14px;
+  border-radius: 999px; border: 1px solid var(--line); background: var(--glass);
+  color: rgba(232, 239, 252, 0.86); font-size: 16px; font-weight: 650; white-space: nowrap;
+}
+.kera-dot { width: 11px; height: 11px; border-radius: 50%; background: var(--era, #889); box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.12); }
+.kera[aria-pressed="true"] {
+  color: #fff; border-color: var(--era, rgba(255, 216, 160, 0.72));
+  background: color-mix(in srgb, var(--era, #556) 38%, rgba(13, 25, 50, 0.9));
+  box-shadow: 0 0 12px color-mix(in srgb, var(--era, #fff) 40%, transparent);
+}
+
+/* 본문: 왼쪽 지도(또는 인물), 오른쪽 설명 */
+.kmain {
+  position: relative; min-height: 0;
+  display: grid; grid-template-columns: minmax(0, 1fr) clamp(300px, 32vw, 400px); gap: 12px;
+}
+.kmaptab, .kpeopletab { min-height: 0; min-width: 0; }
+.kmaptab { display: grid; grid-template-rows: 1fr auto; gap: 8px; }
+.kmaptab[hidden], .kpeopletab[hidden] { display: none !important; }
+
+.kmap {
+  position: relative; min-height: 0; overflow: hidden;
+  border-radius: 18px; border: 1px solid var(--line); background: #1b3d63;
+}
+.kmap svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.kmap-note {
+  position: absolute; left: 50%; top: 14px; transform: translateX(-50%); margin: 0;
+  padding: 8px 16px; border-radius: 999px; background: rgba(10, 20, 42, 0.8);
+  font-size: 15px; color: var(--text-dim); white-space: nowrap;
+}
+
+.kterr-shape { stroke-width: calc(var(--u) * 2px); cursor: pointer; transition: fill-opacity 0.2s; }
+.kterr-shape.on { stroke: #fff; stroke-width: calc(var(--u) * 3.5px); }
+.kterr-name {
+  font-size: calc(var(--u) * 17px); font-weight: 800; text-anchor: middle; dominant-baseline: middle;
+  fill: #1d2433; paint-order: stroke; stroke: rgba(255, 255, 255, 0.85); stroke-width: calc(var(--u) * 3.5px);
+  pointer-events: none; letter-spacing: -0.02em;
+}
+.kpin { cursor: pointer; }
+.kpin-leader { stroke: rgba(40, 28, 10, 0.75); stroke-width: calc(var(--u) * 1.5px); }
+.kpin-dot { fill: #3a2a10; }
+.kpin circle { fill: #ffd59a; stroke: #3a2a10; stroke-width: calc(var(--u) * 2px); }
+.kpin.later circle { fill: #fff3df; opacity: 0.85; }
+.kpin.off circle { stroke-dasharray: calc(var(--u) * 4px) calc(var(--u) * 3px); }
+.kpin.on circle { fill: #ff8a5c; stroke: #fff; stroke-width: calc(var(--u) * 3px); }
+.kpin-n {
+  font-size: calc(var(--u) * 15px); font-weight: 800; fill: #2b1d08;
+  text-anchor: middle; dominant-baseline: central; pointer-events: none;
+}
+.kpin.on .kpin-n { fill: #fff; }
+.kpin-label {
+  font-size: calc(var(--u) * 17px); font-weight: 800; dominant-baseline: central; fill: #fff;
+  paint-order: stroke; stroke: rgba(20, 16, 10, 0.85); stroke-width: calc(var(--u) * 4px); pointer-events: none;
+}
+
+.kyear { display: flex; align-items: center; gap: 10px; }
+.kyear .nudge { flex: 0 0 52px; height: 52px; touch-action: manipulation; }
+.kyear .nudge:disabled { opacity: 0.35; }
+.kyear input[type="range"] { flex: 1; min-width: 0; height: 44px; accent-color: #ffd59a; touch-action: none; }
+.kyear-label { flex: none; min-width: 110px; text-align: right; font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+/* 설명 패널: 지구본 패널 모양을 그대로, 자리만 칸 안에 */
+.kpanel {
+  position: relative; min-height: 0; overflow-y: auto;
+  padding: 18px 20px 16px; border-radius: 20px;
+  border: 1px solid var(--line); background: rgba(13, 25, 50, 0.76);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.32);
+  touch-action: pan-y; -webkit-overflow-scrolling: touch;
+}
+.kpanel.fade { animation: panel-in 0.28s ease; }
+.kpanel .panel-text { font-size: 21px; }
+.kback-btn {
+  min-height: 38px; padding: 0 12px; margin: -4px 0 8px;
+  border-radius: 999px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.04);
+  color: var(--text-dim); font-size: 15px;
+}
+.kera-tag { color: #fff; background: color-mix(in srgb, var(--era, #556) 50%, transparent); }
+.ksong { color: #ffe9b0; background: rgba(255, 220, 120, 0.12); }
+.khanja { font-size: 18px; font-weight: 500; color: var(--text-faint); }
+.ksec { margin-top: 14px; }
+.ksec-head { margin: 0 0 8px; font-size: 15px; font-weight: 700; color: var(--text-faint); }
+.ksec-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.klink {
+  min-height: 42px; padding: 0 14px; border-radius: 12px;
+  border: 1px solid var(--line); background: rgba(255, 255, 255, 0.05);
+  color: var(--text); font-size: 16px; font-weight: 600; text-align: left; word-break: keep-all;
+}
+.klink:active { transform: scale(0.97); }
+.klink.kev { border-color: rgba(255, 213, 154, 0.32); }
+.klink.kperson { border-color: rgba(170, 200, 255, 0.3); }
+.klink.kmore { color: var(--accent); }
+.kmembers { margin: 0; font-size: 18px; line-height: 1.6; color: var(--text); word-break: keep-all; }
+.kglobe {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 48px; margin-top: 16px; border-radius: 14px;
+  border: 1px solid rgba(140, 190, 255, 0.35); background: rgba(90, 140, 220, 0.14);
+  color: #d8e8ff; font-size: 17px; font-weight: 700; text-decoration: none;
+}
+.kpanel .more-item.more-note { font-size: 13.5px; }
+
+/* 인물 */
+.kpeopletab { overflow-y: auto; padding-right: 2px; touch-action: pan-y; -webkit-overflow-scrolling: touch; }
+.kfilter { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.kchip {
+  min-height: 42px; padding: 0 14px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--glass); color: var(--text-dim); font-size: 15px; font-weight: 650;
+}
+.kchip[aria-pressed="true"] { color: #fff; border-color: rgba(255, 216, 160, 0.72); background: rgba(255, 216, 160, 0.14); }
+.kcount { font-size: 15px; color: var(--text-faint); }
+.kgroup { margin: 14px 0 6px; }
+.kgroup-name {
+  display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: 18px; font-weight: 800;
+}
+.kgroup-name::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--era); }
+.kgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 10px; }
+.kcard {
+  position: relative; display: flex; align-items: center; gap: 10px;
+  min-height: 70px; padding: 10px 12px; border-radius: 16px;
+  border: 1px solid var(--line); background: var(--glass); text-align: left;
+}
+.kcard:active { transform: scale(0.98); }
+.kcard.on { border-color: rgba(255, 216, 160, 0.8); box-shadow: 0 0 14px var(--accent-glow); }
+.kcard-av {
+  flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%;
+  background: color-mix(in srgb, var(--era) 75%, #000); color: #fff; font-size: 21px; font-weight: 800;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.18);
+}
+.kcard-body { display: flex; flex-direction: column; min-width: 0; }
+.kcard-name { font-size: 17px; font-weight: 800; color: var(--text); word-break: keep-all; }
+.kcard-sub { font-size: 13px; color: var(--text-faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kcard-song { position: absolute; top: 6px; right: 8px; font-size: 13px; }
+.kempty { margin: 30px 4px; font-size: 18px; color: var(--text-dim); }
+
+.kbody .status { left: 50%; bottom: 24px; }
+
+/* 세로 화면: 위에 지도/인물, 아래에 설명 */
+@media (orientation: portrait), (max-width: 760px) {
+  .kmain { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1.5fr) minmax(0, 1fr); }
+  .ktitle { font-size: 19px; }
+}
+@media (max-width: 560px) {
+  .ktitle { display: none; }
+  .ktabs button { min-width: 0; }
+}

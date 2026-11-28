@@ -141,6 +141,7 @@ button {
 }
 
 .link-btn {
+  white-space: nowrap;
   min-height: 44px;
   min-width: 60px;
   padding: 0 14px;
@@ -156,6 +157,10 @@ button {
 /* 나라 이름 끄기: 글은 그대로, 꺼지면 줄을 긋는다 */
 #labelsBtn[aria-pressed="false"] { text-decoration: line-through; }
 .search-btn { color: var(--text); white-space: nowrap; }
+.korea-btn {
+  display: inline-flex; align-items: center; white-space: nowrap; text-decoration: none;
+  color: #ffe3b6; border-color: rgba(255, 216, 160, 0.4); background: rgba(255, 216, 160, 0.1);
+}
 
 /* ---------- 가운데 무대 ---------- */
 .stage {
@@ -292,6 +297,7 @@ button {
   background: rgba(255, 255, 255, 0.03);
 }
 .view-switch button {
+  white-space: nowrap;
   min-height: 38px;
   min-width: 64px;
   padding: 0 12px;
@@ -1060,4 +1066,10 @@ button {
 @media (prefers-reduced-motion: reduce) {
   .panel.fade { animation: none; }
   .card, .related-item, .knob, .pin-dot { transition: none; }
+}
+
+/* 좁은 화면: 위 막대가 넘치지 않게 판 번호는 숨긴다 */
+@media (max-width: 900px) {
+  .build { display: none; }
+  .meta .link-btn { padding: 0 10px; min-width: 0; }
 }

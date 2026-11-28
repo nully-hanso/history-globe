@@ -1,0 +1,858 @@
+{
+ "group": "K5",
+ "items": [
+  {
+   "kind": "era",
+   "id": "gaehang",
+   "kid_text": "나라의 문을 열고 바깥 나라들과 만나기 시작한 때예요. 새로운 물건과 새로운 생각이 들어왔고, 사람들은 나라를 지키고 새롭게 바꾸려고 애썼어요. 고종 임금은 '대한제국'을 세워 우리나라의 힘으로 서려고 했어요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「고종」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0003939"
+    },
+    {
+     "title": "한국민족문화대백과사전 「헤이그특사사건」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0063241"
+    }
+   ]
+  },
+  {
+   "kind": "era",
+   "id": "gwangbok",
+   "kid_text": "1945년 8월 15일에 일본에서 벗어나 독립을 되찾았어요. 사람들은 새 나라를 세우려고 마음을 모았지만, 남쪽과 북쪽에 따로 정부가 세워지게 되었어요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「8·15광복」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0059769"
+    }
+   ]
+  },
+  {
+   "kind": "era",
+   "id": "war",
+   "kid_text": "1950년 6월 25일에 북쪽 군대가 38선을 넘어오면서 전쟁이 시작되었어요. 많은 사람이 집을 떠나 피란을 가야 했고, 1953년 7월에 휴전 협정으로 전쟁이 멈추었어요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「한국전쟁」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0042143"
+    }
+   ]
+  },
+  {
+   "kind": "era",
+   "id": "daehan",
+   "kid_text": "전쟁이 멈춘 뒤, 어려운 살림 속에서 다시 일어서던 때예요. 농사와 의술, 기업, 예술에서 애쓴 사람들 덕분에 나라가 조금씩 자라났어요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「한국전쟁」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0042143"
+    },
+    {
+     "title": "한국민족문화대백과사전 「유일한」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0041773"
+    },
+    {
+     "title": "한국민족문화대백과사전 「장기려」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0048330"
+    }
+   ],
+   "review_note": "1953년 이후는 범위가 넓어, 이 그룹 인물(우장춘·장기려·유일한·백남준·이중섭)의 활동에 맞춰 짧게 썼어요. 다른 그룹과 겹치면 하나로 합쳐도 좋아요."
+  },
+  {
+   "kind": "person",
+   "id": "p-gojong",
+   "name_ko": "고종",
+   "hanja": "高宗",
+   "born": 1852,
+   "died": 1919,
+   "life": "1852~1919",
+   "era": "gaehang",
+   "role": "임금",
+   "songs": [],
+   "kid_text": "고종은 조선의 26번째 임금이고, 나중에는 대한제국의 첫 황제가 되었어요. 바깥 나라들이 우리나라를 넘보던 어려운 때에, 나라 이름을 대한제국으로 바꾸고 스스로 지키려고 애썼어요. 1907년에는 헤이그로 특사를 보내 우리나라의 어려움을 세계에 알리려고 했어요.",
+   "events": [
+    "e-daehan-empire-1897",
+    "e-eulsa-1905",
+    "e-hague-1907"
+   ],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「고종」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0003939"
+    },
+    {
+     "title": "한국민족문화대백과사전 「헤이그특사사건」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0063241"
+    }
+   ],
+   "more": [],
+   "review_note": "고종과 대한제국에 대한 평가는 학자마다 엇갈려요(자주권을 지키려 한 노력 vs 개혁의 한계). 본문에는 대백과의 사실만 담았어요.",
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-myeongseong-hwanghu",
+   "name_ko": "명성 황후",
+   "hanja": "明成皇后",
+   "born": 1851,
+   "died": 1895,
+   "life": "1851~1895",
+   "era": "gaehang",
+   "role": "왕비·왕족",
+   "songs": [],
+   "kid_text": "명성 황후는 고종 임금의 왕비예요. 어른이 된 고종 임금을 도와 나라 일에 마음을 쓴 분으로 알려져 있어요. 1895년에 세상을 떠났고, 뒤에 고종이 대한제국을 세우면서 '황후'라는 이름을 올렸어요.",
+   "events": [
+    "e-daehan-empire-1897"
+   ],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「명성황후」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0018297"
+    }
+   ],
+   "more": [],
+   "review_note": "을미사변(일본이 왕후를 해친 사건)은 아이용 본문에서 줄였어요. 정치적 평가도 엇갈려 본문에는 넣지 않았어요.",
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-choe-ikhyeon",
+   "name_ko": "최익현",
+   "hanja": "崔益鉉",
+   "born": 1833,
+   "died": 1907,
+   "life": "1833~1907",
+   "era": "gaehang",
+   "role": "의병·독립운동가",
+   "songs": [],
+   "kid_text": "최익현은 곧은 마음으로 이름난 유학자이자 관리였어요. 나라의 힘이 약해지던 때에 을사늑약에 반대했고, 나이가 많은데도 의병을 일으켜 나라를 지키려고 했어요. 지금도 나라를 사랑한 어른으로 기억해요.",
+   "events": [
+    "e-eulsa-1905"
+   ],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「최익현」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0057582"
+    }
+   ],
+   "more": [],
+   "review_note": "대백과는 1906년 을사늑약에 반대한 항일운동으로 설명해요. 의병 활동의 세부(체포·유배)는 아이용 본문에서 뺐어요.",
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-jeon-bongjun",
+   "name_ko": "전봉준",
+   "hanja": "全琫準",
+   "born": 1855,
+   "died": 1895,
+   "life": "1855~1895",
+   "era": "gaehang",
+   "role": "그 밖",
+   "songs": [
+    "100"
+   ],
+   "kid_text": "전봉준은 동학 농민군을 이끈 지도자예요. 1894년에 고을 원님이 백성을 힘들게 하자 농민들과 함께 일어나 잘못된 일을 고쳐 달라고 했어요. 이 일을 동학 농민 운동이라고 불러요.",
+   "events": [
+    "e-donghak-1894"
+   ],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「전봉준」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0049437"
+    }
+   ],
+   "more": [],
+   "review_note": "role이 목록에 딱 맞는 것이 없어 '그 밖'으로 했어요(동학 농민군 지도자). 처형 장면은 쓰지 않았어요.",
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-gim-okgyun",
+   "name_ko": "김옥균",
+   "hanja": "金玉均",
+   "born": 1851,
+   "died": 1894,
+   "life": "1851~1894",
+   "era": "gaehang",
+   "role": "신하·관리",
+   "songs": [
+    "100"
+   ],
+   "kid_text": "김옥균은 우리나라도 새롭게 바뀌어야 한다고 생각한 개화파 관리예요. 1884년에 친구들과 함께 갑신정변을 일으켜 나라를 고치려고 했지만, 사흘도 안 되어 끝나고 말았어요. 그 뒤 다른 나라로 떠나 지냈어요.",
+   "events": [
+    "e-gapsin-1884"
+   ],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「김옥균」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0009911"
+    }
+   ],
+   "more": [],
+   "review_note": "대백과는 갑신정변을 '46시간 만에 실패'로 설명해요. 암살로 생을 마친 일은 본문에서 뺐어요. 일본 의존 등 평가가 엇갈려요.",
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-yu-gilgyun",
+   "name_ko": "유길준",
+   "hanja": "兪吉濬",
+   "born": 1856,
+   "died": 1914,
+   "life": "1856~1914",
+   "era": "gaehang",
+   "role": "학자",
+   "songs": [],
+   "kid_text": "유길준은 우리나라 사람으로는 처음으로 일본에 유학을 간 사람이에요. 서양의 모습을 직접 보고 와서 『서유견문』이라는 책에 담았어요. 새로운 세상을 우리 사람들에게 알리려고 했어요.",
+   "events": [],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「유길준」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0041318"
+    }
+   ],
+   "more": [],
+   "review_note": "대백과 본문에서 『서유견문』은 1889년 완성(별도 항목)으로 정리돼 있어, 간행 연도는 쓰지 않았어요. 관련 사건 없음.",
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-seo-jaepil",
+   "name_ko": "서재필",
+   "hanja": "徐載弼",
+   "born": 1864,
+   "died": 1951,
+   "life": "1864~1951",
+   "era": "gaehang",
+   "role": "교육자·사회운동가",
+   "songs": [],
+   "kid_text": "서재필은 미국에서 의사로 일하다가 다시 돌아와 『독립신문』을 만든 사람이에요. 『독립신문』은 우리나라 최초의 민간 신문으로, 한글로 쓰여 누구나 읽을 수 있었어요. 사람들이 나라 일에 관심을 갖도록 도왔어요.",
+   "events": [
+    "e-independent-newspaper-1896"
+   ],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「서재필」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0028152"
+    }
+   ],
+   "more": [],
+   "review_note": "독립협회 활동·갑신정변 참여 등은 대백과 본문에 더 있어요. 아이용 본문은 독립신문 중심으로 썼어요.",
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-ju-sigyeong",
+   "name_ko": "주시경",
+   "hanja": "周時經",
+   "born": 1876,
+   "died": 1914,
+   "life": "1876~1914",
+   "era": "gaehang",
+   "role": "학자",
+   "songs": [],
+   "kid_text": "주시경은 우리 한글을 연구하고 널리 퍼뜨린 한글 학자예요. 『독립신문』에서 일하며 한글을 어떻게 쓰면 좋을지 오래 공부했고, 『국어문법』이라는 책을 냈어요. 한글의 소리와 짜임을 밝혀 낸 업적을 높이 평가해요.",
+   "events": [
+    "e-independent-newspaper-1896"
+   ],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「주시경」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0053328"
+    }
+   ],
+   "more": [],
+   "review_note": null,
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-ji-seogyeong",
+   "name_ko": "지석영",
+   "hanja": "池錫永",
+   "born": 1855,
+   "died": 1935,
+   "life": "1855~1935",
+   "era": "gaehang",
+   "role": "학자",
+   "songs": [
+    "100"
+   ],
+   "kid_text": "지석영은 천연두라는 무서운 병을 막는 우두법을 우리나라에 퍼뜨린 사람이에요. 일본에서 우두 놓는 법을 배워 와 1879년부터 많은 사람에게 놓아 주었어요. 나중에는 의학교를 세워 의사도 길렀고, 한글 연구도 했어요.",
+   "events": [
+    "e-jongdu-1879"
+   ],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「지석영」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0054254"
+    }
+   ],
+   "more": [],
+   "review_note": "role은 의료인·국어학자로 설명돼 '학자'로 두었어요.",
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-bak-eseuteo",
+   "name_ko": "박에스더",
+   "hanja": null,
+   "born": 1877,
+   "died": 1910,
+   "life": "1877~1910",
+   "era": "gaehang",
+   "role": "그 밖",
+   "songs": [],
+   "kid_text": "박에스더는 우리나라 첫 여자 의사예요. 어릴 때 이화학당에서 공부했고, 미국에서 의학을 배워 1900년에 의사가 되었어요. 돌아와서는 병원이 멀어 치료를 받기 어려운 사람들을 찾아다니며 돌봤어요.",
+   "events": [],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「박에스더」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0068980"
+    }
+   ],
+   "more": [],
+   "review_note": "본명은 김점동이에요. role은 '그 밖'(의사)으로 했어요.",
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-heobeoteu",
+   "name_ko": "헐버트",
+   "hanja": null,
+   "born": null,
+   "died": null,
+   "life": "미국 사람, 1886년 조선에 옴",
+   "era": "gaehang",
+   "role": "교육자·사회운동가",
+   "songs": [],
+   "kid_text": "헐버트는 미국에서 온 선생님이에요. 1886년에 조선의 초청으로 학교 선생님이 되었고, 한글로 세계 지리를 알려 주는 책 『사민필지』를 만들었어요. 고종 임금이 헤이그에 특사를 보낼 때도 곁에서 도왔어요.",
+   "events": [
+    "e-hague-1907"
+   ],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「사민필지」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0025620"
+    },
+    {
+     "title": "한국민족문화대백과사전 「헤이그특사사건」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0063241"
+    }
+   ],
+   "more": [],
+   "review_note": "한국민족문화대백과에 헐버트 인물 항목을 찾지 못해, 연 페이지(『사민필지』·헤이그 특사 항목)에 나온 사실만 썼어요. 생몰년·그 밖의 업적은 확인하지 못해 비웠어요(공훈전자사료관 등에서 보강 필요).",
+   "decisions": [
+    {
+     "decision": "생몰년 미확인으로 null 처리"
+    }
+   ]
+  },
+  {
+   "kind": "person",
+   "id": "p-i-jun",
+   "name_ko": "이준",
+   "hanja": "李儁",
+   "born": 1859,
+   "died": 1907,
+   "life": "1859~1907",
+   "era": "gaehang",
+   "role": "의병·독립운동가",
+   "songs": [],
+   "kid_text": "이준은 법을 다루는 일을 하다가 독립협회 등에서 나라를 위해 힘쓴 사람이에요. 1907년에 고종 임금의 뜻을 받아 이상설, 이위종과 함께 헤이그로 갔어요. 우리나라의 어려움을 세계에 알리려 했지만 회의에는 들어가지 못했고, 이준은 헤이그에서 세상을 떠났어요.",
+   "events": [
+    "e-hague-1907"
+   ],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「이준」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0045985"
+    },
+    {
+     "title": "한국민족문화대백과사전 「헤이그특사사건」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0063241"
+    }
+   ],
+   "more": [],
+   "review_note": null,
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-i-sangseol",
+   "name_ko": "이상설",
+   "hanja": "李相卨",
+   "born": 1870,
+   "died": 1917,
+   "life": "1870~1917",
+   "era": "gaehang",
+   "role": "의병·독립운동가",
+   "songs": [],
+   "kid_text": "이상설은 수학과 외국말, 여러 학문을 열심히 공부한 학자이자 관리예요. 을사늑약 뒤에는 북간도로 가서 학교(서전서숙)를 세워 아이들을 가르쳤어요. 1907년에는 헤이그 특사의 우두머리로 갔어요.",
+   "events": [
+    "e-hague-1907"
+   ],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「이상설」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0044591"
+    },
+    {
+     "title": "한국민족문화대백과사전 「헤이그특사사건」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0063241"
+    }
+   ],
+   "more": [],
+   "review_note": null,
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-an-junggeun",
+   "name_ko": "안중근",
+   "hanja": "安重根",
+   "born": 1879,
+   "died": 1910,
+   "life": "1879~1910",
+   "era": "gaehang",
+   "role": "의병·독립운동가",
+   "songs": [
+    "100"
+   ],
+   "kid_text": "안중근은 나라를 되찾으려고 학교를 세우고 독립운동을 한 사람이에요. 1909년에 하얼빈역에서 우리나라를 빼앗는 데 앞장선 일본 사람 이토 히로부미 앞에 나섰어요. 재판에서도 나라를 위한 일이라고 당당히 말했고, 1910년에 뤼순에서 세상을 떠났어요.",
+   "events": [
+    "e-harbin-1909"
+   ],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「안중근」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0035026"
+    }
+   ],
+   "more": [],
+   "review_note": "대백과는 '이토를 사살'로 서술해요. 아이용 본문은 폭력 묘사를 줄였어요. 호칭 '의사(義士)'를 쓸지는 부모님이 정해 주세요.",
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-iwanyong",
+   "name_ko": "이완용",
+   "hanja": "李完用",
+   "born": 1858,
+   "died": 1926,
+   "life": "1858~1926",
+   "era": "gaehang",
+   "role": "신하·관리",
+   "songs": [
+    "100"
+   ],
+   "kid_text": "이완용은 대한제국의 높은 관리였어요. 1905년 을사늑약과 1910년 한일 병합 조약에 앞장서서 나라를 일본에 넘기는 데 힘을 보탰어요. 그래서 지금은 나라를 판 사람이라고 평가해요.",
+   "events": [
+    "e-eulsa-1905",
+    "e-hanil-1910"
+   ],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「이완용」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0045234"
+    }
+   ],
+   "more": [],
+   "review_note": "교과서 서술대로 사실만 담았어요. 노래에 나오는 인물이라 아이가 물어볼 수 있어요. 친일반민족행위자로 규정돼 있다는 점을 부모님이 곁들여 설명해 주세요.",
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-yeo-unhyeong",
+   "name_ko": "여운형",
+   "hanja": "呂運亨",
+   "born": 1886,
+   "died": 1947,
+   "life": "1886~1947",
+   "era": "gwangbok",
+   "role": "의병·독립운동가",
+   "songs": [],
+   "kid_text": "여운형은 일본에 맞서 독립운동을 한 사람이에요. 1919년 임시 정부를 세우는 일에 힘을 보탰고, 1945년 광복이 되자 새 나라를 세우는 준비 모임(건국준비위원회)을 이끌었고, 이어서 좌우합작 운동으로 남북이 하나인 정부를 세우려고 애썼어요. 1947년에 세상을 떠났어요.",
+   "events": [
+    "e-provisional-government-1919",
+    "e-liberation-1945"
+   ],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「여운형」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0036436"
+    }
+   ],
+   "more": [],
+   "review_note": "건국준비위원회 위원장·좌우합작운동 주도는 대백과에서 확인했어요. 암살 이야기는 본문에서 뺐어요. 정치적 평가가 엇갈리는 인물이에요.",
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-u-jangchun",
+   "name_ko": "우장춘",
+   "hanja": "禹長春",
+   "born": 1898,
+   "died": 1959,
+   "life": "1898~1959",
+   "era": "daehan",
+   "role": "과학자·발명가",
+   "songs": [],
+   "kid_text": "우장춘은 씨앗과 식물을 연구한 농업 과학자예요. 일본에서 태어나 오랫동안 식물 연구를 했고, 1950년에 우리나라로 돌아와 채소 씨앗을 우리 땅에서 직접 만들 수 있게 하고, 씨앗 기술자도 길렀어요.",
+   "events": [],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「우장춘」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0040077"
+    }
+   ],
+   "more": [],
+   "review_note": "'씨 없는 수박' 이야기는 대백과 앞부분에서 확인하지 못해 쓰지 않았어요. 아버지가 우범선이라는 점 등은 본문에서 뺐어요.",
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-jang-gi-ryeo",
+   "name_ko": "장기려",
+   "hanja": "張起呂",
+   "born": 1911,
+   "died": 1995,
+   "life": "1911~1995",
+   "era": "daehan",
+   "role": "학자",
+   "songs": [],
+   "kid_text": "장기려는 가난해서 병원에 가지 못하는 사람들을 도운 의사예요. 6·25 전쟁 중에 부산에서 돈을 받지 않고 치료해 주는 복음병원을 세웠어요. 1968년에는 청십자 의료보험조합을 만들어 모두가 치료받을 수 있게 도왔어요.",
+   "events": [
+    "e-bokeum-hospital-1951"
+   ],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「장기려」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0048330"
+    }
+   ],
+   "more": [],
+   "review_note": "대백과 분류가 '학자·의학자'라 role을 '학자'로 두었어요.",
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-yu-ilhan",
+   "name_ko": "유일한",
+   "hanja": "柳一韓",
+   "born": 1895,
+   "died": 1971,
+   "life": "1895~1971",
+   "era": "daehan",
+   "role": "상인·기업가",
+   "songs": [],
+   "kid_text": "유일한은 약을 만드는 회사 유한양행을 세운 기업가예요. 어려서 미국에서 공부했고, 돌아와 1926년에 회사를 열었어요. 회사를 키운 뒤에는 일을 잘하는 다른 사람에게 사장 자리를 물려주었어요.",
+   "events": [
+    "e-yuhan-1926"
+   ],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「유일한」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0041773"
+    }
+   ],
+   "more": [],
+   "review_note": "재산을 사회에 환원한 일(목록의 이유)은 연 대백과 항목에서 확인하지 못해 본문에 쓰지 않았어요. 국가보훈처 등에서 더 확인하면 좋아요.",
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-baek-namjun",
+   "name_ko": "백남준",
+   "hanja": null,
+   "born": 1932,
+   "died": 2006,
+   "life": "1932~2006",
+   "era": "daehan",
+   "role": "예술가",
+   "songs": [],
+   "kid_text": "백남준은 텔레비전으로 작품을 만든 예술가예요. 텔레비전과 영상을 예술로 가져온 '비디오 아트'의 길을 연 사람으로 알려져 있어요. 음악과 과학을 섞은 재미있고 새로운 생각으로 세계에서 이름을 알렸어요.",
+   "events": [],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「백남준」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0073699"
+    }
+   ],
+   "more": [],
+   "review_note": "한자 표기는 열어 본 페이지에서 확인하지 못해 비웠어요.",
+   "decisions": []
+  },
+  {
+   "kind": "person",
+   "id": "p-i-jungseop",
+   "name_ko": "이중섭",
+   "hanja": "李仲燮",
+   "born": 1916,
+   "died": 1956,
+   "life": "1916~1956",
+   "era": "daehan",
+   "role": "예술가",
+   "songs": [
+    "100"
+   ],
+   "kid_text": "이중섭은 힘센 소를 많이 그린 화가예요. 「흰소」, 「싸우는 소」 같은 그림으로 유명해요. 6·25 전쟁 때 집을 떠나 피란을 다니며 어렵게 지냈지만 그림 그리기를 멈추지 않았어요.",
+   "events": [
+    "e-korean-war-1950"
+   ],
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「이중섭」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0046021"
+    }
+   ],
+   "more": [],
+   "review_note": null,
+   "decisions": []
+  },
+  {
+   "kind": "event",
+   "id": "e-gapsin-1884",
+   "name_ko": "갑신정변",
+   "year": 1884,
+   "lat": 37.574,
+   "lng": 126.984,
+   "kid_text": "1884년에 김옥균과 개화파 사람들이 우정국이라는 곳에서 나라를 새롭게 고치려고 일으킨 일이에요. 하지만 오래 가지 못하고 끝났어요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「김옥균」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0009911"
+    }
+   ],
+   "review_note": "우정국 터(서울 종로) 대략 위치.",
+   "decisions": []
+  },
+  {
+   "kind": "event",
+   "id": "e-donghak-1894",
+   "name_ko": "동학 농민 운동",
+   "year": 1894,
+   "lat": 35.57,
+   "lng": 126.85,
+   "kid_text": "1894년에 전라도 고부에서 농민들이 백성을 힘들게 하는 일을 고쳐 달라고 일어났어요. 전봉준이 이끌었어요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「전봉준」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0049437"
+    }
+   ],
+   "review_note": "전북 정읍 고부 일대 대략 위치.",
+   "decisions": []
+  },
+  {
+   "kind": "event",
+   "id": "e-jongdu-1879",
+   "name_ko": "우두법 보급",
+   "year": 1879,
+   "lat": 36.99,
+   "lng": 127.93,
+   "kid_text": "지석영이 일본에서 천연두를 막는 우두법을 배워 와서 1879년에 충주에서 사람들에게 놓아 주었어요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「지석영」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0054254"
+    }
+   ],
+   "review_note": "대백과가 충주에서 40여 명에게 놓았다고 서술해 충주 대략 위치로 표시.",
+   "decisions": []
+  },
+  {
+   "kind": "event",
+   "id": "e-independent-newspaper-1896",
+   "name_ko": "독립신문 창간",
+   "year": 1896,
+   "lat": 37.566,
+   "lng": 126.978,
+   "kid_text": "1896년에 서재필이 만든 우리나라 첫 민간 신문이에요. 한글로 써서 누구나 읽을 수 있었어요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「서재필」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0028152"
+    },
+    {
+     "title": "한국민족문화대백과사전 「주시경」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0053328"
+    }
+   ],
+   "review_note": "서울 대략 위치(신문사 정확한 터는 확인하지 않음).",
+   "decisions": []
+  },
+  {
+   "kind": "event",
+   "id": "e-daehan-empire-1897",
+   "name_ko": "대한제국 선포",
+   "year": 1897,
+   "lat": 37.566,
+   "lng": 126.975,
+   "kid_text": "1897년에 고종 임금이 나라 이름을 '대한제국'으로 바꾸고 황제가 되었어요. 스스로 힘으로 나라를 지키려는 뜻이었어요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「고종」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0003939"
+    }
+   ],
+   "review_note": "서울 덕수궁·환구단 일대 대략 위치. 선포 연도 1897은 대백과 항목 목록에서 확인.",
+   "decisions": []
+  },
+  {
+   "kind": "event",
+   "id": "e-eulsa-1905",
+   "name_ko": "을사늑약",
+   "year": 1905,
+   "lat": 37.565,
+   "lng": 126.975,
+   "kid_text": "1905년에 일본이 힘으로 우리나라의 외교권을 빼앗은 조약이에요. 고종 임금은 이 조약을 인정하지 않았어요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「헤이그특사사건」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0063241"
+    }
+   ],
+   "review_note": "서울 덕수궁 일대 대략 위치.",
+   "decisions": []
+  },
+  {
+   "kind": "event",
+   "id": "e-hague-1907",
+   "name_ko": "헤이그 특사",
+   "year": 1907,
+   "lat": 52.08,
+   "lng": 4.31,
+   "kid_text": "1907년에 고종 임금이 이준, 이상설, 이위종을 네덜란드 헤이그로 보냈어요. 세계 여러 나라에 우리나라의 어려움을 알리려는 일이었어요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「헤이그특사사건」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0063241"
+    }
+   ],
+   "review_note": null,
+   "decisions": []
+  },
+  {
+   "kind": "event",
+   "id": "e-harbin-1909",
+   "name_ko": "안중근 하얼빈 의거",
+   "year": 1909,
+   "lat": 45.76,
+   "lng": 126.65,
+   "kid_text": "1909년에 안중근이 중국 하얼빈역에서 우리나라를 빼앗는 데 앞장선 이토 히로부미 앞에 나선 일이에요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「안중근」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0035026"
+    }
+   ],
+   "review_note": "하얼빈역 대략 위치.",
+   "decisions": []
+  },
+  {
+   "kind": "event",
+   "id": "e-hanil-1910",
+   "name_ko": "한일 병합 조약",
+   "year": 1910,
+   "lat": 37.565,
+   "lng": 126.975,
+   "kid_text": "1910년에 일본이 우리나라를 강제로 자기 나라에 붙인 조약이에요. 이때부터 일제 강점기가 시작되었어요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「이완용」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0045234"
+    }
+   ],
+   "review_note": "서울 대략 위치.",
+   "decisions": []
+  },
+  {
+   "kind": "event",
+   "id": "e-yuhan-1926",
+   "name_ko": "유한양행 설립",
+   "year": 1926,
+   "lat": 37.55,
+   "lng": 126.98,
+   "kid_text": "1926년에 유일한이 약을 만드는 회사 유한양행을 세웠어요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「유일한」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0041773"
+    }
+   ],
+   "review_note": "서울 대략 위치(정확한 터는 확인하지 않음).",
+   "decisions": []
+  },
+  {
+   "kind": "event",
+   "id": "e-korean-war-1950",
+   "name_ko": "6·25 전쟁 시작",
+   "year": 1950,
+   "lat": 37.95,
+   "lng": 126.8,
+   "kid_text": "1950년 6월 25일에 북쪽 군대가 38선을 넘어오며 전쟁이 시작되었어요. 많은 사람이 집을 떠나 피란을 갔어요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「한국전쟁」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0042143"
+    }
+   ],
+   "review_note": "38선 일대(임진강 근처) 대략 위치.",
+   "decisions": []
+  },
+  {
+   "kind": "event",
+   "id": "e-incheon-landing-1950",
+   "name_ko": "인천 상륙 작전",
+   "year": 1950,
+   "lat": 37.47,
+   "lng": 126.6,
+   "kid_text": "1950년 9월 15일에 국군과 유엔군이 배를 타고 인천에 들어가 전쟁의 흐름을 바꾸었어요. 이어서 서울을 되찾았어요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「인천상륙작전」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0047085"
+    }
+   ],
+   "review_note": "월미도 일대 대략 위치.",
+   "decisions": []
+  },
+  {
+   "kind": "event",
+   "id": "e-armistice-1953",
+   "name_ko": "정전 협정",
+   "year": 1953,
+   "lat": 37.956,
+   "lng": 126.677,
+   "kid_text": "1953년 7월 27일에 판문점에서 휴전 협정이 이루어져 전쟁이 멈추었어요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「한국전쟁」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0042143"
+    }
+   ],
+   "review_note": "판문점 대략 위치. 대백과는 '휴전협정'이라 쓰고, 부르는 이름은 정전·휴전 모두 써요.",
+   "decisions": []
+  },
+  {
+   "kind": "event",
+   "id": "e-bokeum-hospital-1951",
+   "name_ko": "복음병원 설립",
+   "year": 1951,
+   "lat": 35.1,
+   "lng": 129.03,
+   "kid_text": "1951년에 장기려가 부산에서 가난한 사람을 돈 받지 않고 치료해 주는 복음병원을 세웠어요.",
+   "sources": [
+    {
+     "title": "한국민족문화대백과사전 「장기려」",
+     "url": "https://encykorea.aks.ac.kr/Article/E0048330"
+    }
+   ],
+   "review_note": "부산 대략 위치(정확한 터는 확인하지 않음).",
+   "decisions": []
+  }
+ ],
+ "summary": "K5 인물 21명, 시대 소개 4개(gaehang·gwangbok·war·daehan), 새 사건 14개. 모든 근거는 직접 열어 본 한국민족문화대백과사전 항목. 헐버트는 인물 항목을 못 찾아 생몰년 비움."
+}
