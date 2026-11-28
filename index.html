@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>세계사 지구본</title>
+  <meta name="description" content="아이와 함께 보는 3D 세계사 지구본">
+  <meta name="theme-color" content="#081226">
+  <meta name="color-scheme" content="dark">
+  <meta name="format-detection" content="telephone=no">
+  <!-- 홈 화면 앱 -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="세계사 지구본">
+  <link rel="apple-touch-icon" href="app/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="app/icons/icon-192.png">
+
+  <!-- import map을 모르는 Safari(iOS 16.4 미만)용 보충 스크립트. 버전 고정.
+       polyfill 모드(기본): import map을 아는 브라우저에서는 아무것도 하지 않는다.
+       시작 모듈을 'hg/main'(맨 이름)으로 불러서, 모르는 브라우저에서는 기본 로더가 바로 실패하고
+       (예전 판 모듈을 섞어 실행하지 않음) 이 스크립트가 import map대로 다시 실행한다. -->
+  <script async src="https://cdn.jsdelivr.net/npm/es-module-shims@1.10.1/dist/es-module-shims.js"></script>
+  <script>
+    // 배포할 때마다 올린다 (version.json의 build와 같게). 모든 데이터 주소에 ?v=BUILD가 붙는다.
+    const BUILD = "2026.11.28-11";
+    window.HG_BUILD = BUILD;
+    (function () {
+      var v = '?v=' + encodeURIComponent(BUILD);
+      // 앱 모듈도 BUILD마다 새 주소로. 새 모듈 파일을 만들면 여기에 꼭 더한다.
+      var mods = ['main', 'config', 'years', 'data', 'globe', 'timeline', 'cards', 'panel', 'shell', 'colors', 'relations', 'geo', 'gate', 'labels', 'match', 'search'];
+      var map = { imports: { 'hg/main': './app/main.js' + v } };
+      mods.forEach(function (m) { map.imports['./app/' + m + '.js'] = './app/' + m + '.js' + v; });
+      var s = document.createElement('script');
+      s.type = 'importmap';
+      s.textContent = JSON.stringify(map);
+      document.head.appendChild(s);
+      var css = document.createElement('link');
+      css.rel = 'stylesheet';
+      css.href = 'app/style.css' + v;
+      document.head.appendChild(css);
+    })();
+  </script>
+  <!-- 라이브러리: 버전 고정 -->
+  <script src="https://cdn.jsdelivr.net/npm/globe.gl@2.46.2/dist/globe.gl.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3-array@3.2.4/dist/d3-array.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3-geo@3.1.1/dist/d3-geo.min.js" defer></script>
+</head>
+<body>
+  <div id="app" class="app">
+    <header class="top">
+      <div class="brand"><span class="brand-dot" aria-hidden="true"></span>세계사 지구본</div>
+      <div class="readout" id="yearReadout"></div>
+      <span class="sr-only" id="yearLive" aria-live="polite"></span>
+      <div class="meta">
+        <span class="build" id="build"></span>
+        <button type="button" class="link-btn search-btn" id="searchBtn" aria-expanded="false" aria-controls="search"><span aria-hidden="true">🔍</span> 찾기</button>
+        <button type="button" class="link-btn" id="labelsBtn" aria-pressed="true">이름 끄기</button>
+        <button type="button" class="link-btn" id="openSheet" aria-expanded="false" aria-controls="sheet">출처</button>
+      </div>
+    </header>
+
+    <main class="stage" id="stage">
+      <div class="globe" id="globe"></div>
+      <nav class="cards" id="cards" aria-label="대륙"></nav>
+      <aside class="panel scroll" id="panel" aria-live="polite">
+        <div class="panel-head">
+          <span class="panel-kicker"></span>
+          <span class="panel-badge" hidden></span>
+        </div>
+        <h2 class="panel-title"></h2>
+        <div class="panel-period"></div>
+        <p class="panel-text"></p>
+        <p class="panel-note" hidden></p>
+        <p class="panel-influence" hidden></p>
+        <div class="parent" hidden>
+          <button type="button" class="parent-link" hidden>
+            <span class="parent-progress" aria-hidden="true"></span>
+            <span class="parent-label">부모용 · 더 알아보기</span>
+            <span class="parent-hint">길게 누르세요</span>
+          </button>
+          <p class="parent-sources" hidden></p>
+        </div>
+        <p class="panel-dev" hidden></p>
+      </aside>
+      <div class="status" id="status" hidden>
+        <span id="statusText"></span>
+        <button type="button" class="status-btn" id="statusRetry" hidden>다시 불러오기</button>
+      </div>
+      <div class="devline" id="devline" hidden></div>
+    </main>
+
+    <section class="timeline" aria-label="연도 막대">
+      <div class="bar overview" id="overview" role="group" aria-label="전체 연도 막대: 구간 창을 끌어 옮기고 양 끝을 끌어 넓히기">
+        <canvas class="bar-canvas" id="overviewCanvas"></canvas>
+        <div class="ov-window" id="ovWindow"><span class="grip l"></span><span class="grip r"></span></div>
+      </div>
+      <div class="detail-row">
+        <button type="button" class="nudge" id="nudgePrev" aria-label="1년 전으로">◀</button>
+        <div class="bar detail" id="detail">
+          <canvas class="bar-canvas" id="detailCanvas"></canvas>
+          <div class="handle" id="handle" role="slider" aria-label="현재 연도" tabindex="-1">
+            <span class="knob"></span>
+            <span class="bubble" id="bubble"></span>
+          </div>
+        </div>
+        <button type="button" class="nudge" id="nudgeNext" aria-label="1년 뒤로">▶</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- 찾기: 패널 자리 위, 화면 위쪽(키보드에 가리지 않게) -->
+  <div class="search-backdrop" id="search" hidden>
+    <div class="search-sheet" role="dialog" aria-modal="true" aria-label="찾기">
+      <div class="search-row">
+        <input type="search" class="search-input" id="searchInput" aria-label="나라나 사건 찾기" placeholder="나라나 사건 이름"
+          autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+        <button type="button" class="link-btn" id="searchClose">닫기</button>
+      </div>
+      <p class="search-msg" id="searchMsg"></p>
+      <ul class="search-list scroll" id="searchList"></ul>
+    </div>
+  </div>
+
+  <!-- 출처 -->
+  <div class="sheet-backdrop" id="sheet" hidden>
+    <div class="sheet scroll" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <div class="sheet-head">
+        <h3 id="sheetTitle">출처</h3>
+        <button type="button" class="link-btn" id="closeSheet">닫기</button>
+      </div>
+      <ul class="sources">
+        <li><b>나라 국경</b> · Cliopatria (Seshat Global History Databank), CC BY 4.0
+
+          <button type="button" class="parent-link sheet-link" data-href="https://github.com/Seshat-Global-History-Databank/cliopatria"><span class="parent-progress" aria-hidden="true"></span><span class="parent-label">자료 보기</span><span class="parent-hint">길게 누르세요</span></button></li>
+        <li><b>지형 그림</b> · Natural Earth (퍼블릭 도메인)
+
+          <button type="button" class="parent-link sheet-link" data-href="https://www.naturalearthdata.com/"><span class="parent-progress" aria-hidden="true"></span><span class="parent-label">자료 보기</span><span class="parent-hint">길게 누르세요</span></button></li>
+        <li><b>나라 이름</b> · Wikidata (CC0)
+
+          <button type="button" class="parent-link sheet-link" data-href="https://www.wikidata.org/"><span class="parent-progress" aria-hidden="true"></span><span class="parent-label">자료 보기</span><span class="parent-hint">길게 누르세요</span></button></li>
+        <li><b>한국사 영토</b> · 국사편찬위원회 등 문헌 서술을 근거로 직접 그림</li>
+        <li hidden><b>한국사 영토 근거 문헌 목록</b>
+          <button type="button" class="parent-link sheet-link" id="koreaSources"><span class="parent-progress" aria-hidden="true"></span><span class="parent-label">목록 보기</span><span class="parent-hint">길게 누르세요</span></button></li>
+        <li hidden><b>데이터 출처 자세히</b>
+          <button type="button" class="parent-link sheet-link" id="dataAttribution"><span class="parent-progress" aria-hidden="true"></span><span class="parent-label">보기</span><span class="parent-hint">길게 누르세요</span></button></li>
+        <li><b>프로그램</b> · globe.gl (MIT), three.js (MIT), d3-geo (ISC)</li>
+      </ul>
+      <p class="sheet-foot">링크는 길게 눌러야 열립니다. 바다 이름 등 논쟁이 있는 표기는 한국 교과서를 따릅니다.</p>
+    </div>
+  </div>
+
+  <!-- 가로로 돌려 주세요 -->
+  <div class="rotate" aria-hidden="true">
+    <div class="rotate-icon"></div>
+    <p>가로로 돌려주세요</p>
+  </div>
+
+  <!-- 심각한 오류 -->
+  <div class="fatal" id="fatal" hidden>
+    <p id="fatalMsg"></p>
+    <button type="button" id="fatalReload">다시 불러오기</button>
+  </div>
+
+  <script type="module">
+    // defer 라이브러리가 다 읽힌 뒤 시작한다 (module도 defer처럼 순서대로 실행됨).
+    // 'hg/main'은 import map으로만 풀리는 이름이다(위 설명 참고).
+    import 'hg/main';
+  </script>
+  <script>
+    // 감시 타이머: 12초가 지나도 main.js가 window.__hgBooted를 켜지 않으면(모듈을 못 읽음 등)
+    // 한 번은 주소를 바꿔 캐시를 건너뛰고 새로 열고, 그래도 안 되면 안내와 '다시 불러오기'를 보인다.
+    (function () {
+      function reload() {
+        try {
+          var u = new URL(location.href);
+          u.searchParams.set('r', String(Date.now()));
+          location.replace(u.toString());
+        } catch (e) { location.reload(); }
+      }
+      setTimeout(function () {
+        if (window.__hgBooted) return;
+        var tried = false;
+        try { tried = sessionStorage.getItem('hg-watchdog') === '1'; } catch (e) { tried = true; }
+        if (!tried) {
+          try { sessionStorage.setItem('hg-watchdog', '1'); } catch (e) { /* 그냥 안내로 */ }
+          reload();
+          return;
+        }
+        var box = document.getElementById('fatal');
+        document.getElementById('fatalMsg').textContent = '앱을 시작하지 못했어요. 인터넷 연결을 확인하고 다시 불러와 주세요.';
+        document.getElementById('fatalReload').onclick = reload;
+        box.hidden = false;
+      }, 12000);
+    })();
+  </script>
+  <noscript>이 앱은 자바스크립트가 필요해요.</noscript>
+</body>
+</html>

@@ -1,0 +1,82 @@
+[
+ {
+  "qid": "Q28370",
+  "name_ko": "고구려",
+  "period": "기원전 37년 ~ 668년",
+  "kid_text": "말을 잘 타는 용감한 사람들이 세운 나라예요. 넓은 만주 땅까지 다스렸고, 광개토대왕이 아주 유명해요.",
+  "wiki_ko": "https://ko.wikipedia.org/wiki/고구려",
+  "influence_note": null,
+  "reviewed": true,
+  "_fixture": true
+ },
+ {
+  "qid": "Q28428",
+  "name_ko": "백제",
+  "period": "기원전 18년 ~ 660년",
+  "kid_text": "한반도 서남쪽에 있던 나라예요. 솜씨 좋은 장인이 많아서 아름다운 물건을 많이 만들었어요.",
+  "wiki_ko": "https://ko.wikipedia.org/wiki/백제",
+  "influence_note": null,
+  "reviewed": false,
+  "_fixture": true
+ },
+ {
+  "qid": "Q28456",
+  "name_ko": "신라",
+  "period": "기원전 57년 ~ 935년",
+  "kid_text": "한반도 동남쪽 경주에 있던 나라예요. 나중에 삼국을 하나로 모았어요.",
+  "wiki_ko": "https://ko.wikipedia.org/wiki/신라",
+  "influence_note": null,
+  "reviewed": true,
+  "_fixture": true
+ },
+ {
+  "qid": "Q9683",
+  "name_ko": "당나라",
+  "period": "618년 ~ 907년",
+  "kid_text": "중국에 있던 아주 큰 나라예요. 시와 그림이 발달했고, 비단길로 먼 나라와 물건을 사고팔았어요.",
+  "wiki_ko": "https://ko.wikipedia.org/wiki/당나라",
+  "influence_note": null,
+  "reviewed": true,
+  "_fixture": true
+ },
+ {
+  "qid": "Q28208",
+  "name_ko": "고려",
+  "period": "918년 ~ 1392년",
+  "kid_text": "왕건이 세운 나라예요. 고려청자와 금속활자가 유명하고, '코리아'라는 이름이 고려에서 나왔어요.",
+  "wiki_ko": "https://ko.wikipedia.org/wiki/고려",
+  "influence_note": null,
+  "reviewed": true,
+  "_fixture": true
+ },
+ {
+  "qid": "Q28179",
+  "name_ko": "조선",
+  "period": "1392년 ~ 1897년",
+  "kid_text": "이성계가 세운 나라예요. 세종대왕이 한글을 만들었고, 500년 넘게 이어졌어요.",
+  "wiki_ko": "https://ko.wikipedia.org/wiki/조선",
+  "influence_note": null,
+  "reviewed": true,
+  "_fixture": true
+ },
+ {
+  "qid": "Q2277",
+  "name_ko": "로마 제국",
+  "period": "기원전 27년 ~ 395년",
+  "kid_text": "지중해를 빙 둘러싼 넓은 땅을 다스린 나라예요. 길과 다리를 아주 잘 만들었어요.",
+  "wiki_ko": "https://ko.wikipedia.org/wiki/로마_제국",
+  "influence_note": null,
+  "reviewed": true,
+  "_fixture": true
+ },
+ {
+  "qid": "Q12544",
+  "name_ko": "동로마 제국",
+  "period": "395년 ~ 1453년",
+  "kid_text": "로마 제국의 동쪽 절반이 이어진 나라예요. 수도 콘스탄티노폴리스는 아주 큰 도시였어요.",
+  "wiki_ko": "https://ko.wikipedia.org.evil.example/wiki/x",
+  "influence_note": null,
+  "reviewed": true,
+  "_fixture": true
+ }
+]

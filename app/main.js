@@ -1,0 +1,609 @@
+// 앱 시작과 연결: 연도 막대 → 데이터 → 지구본·카드·패널.
+
+import { d3Geometry, itemBBox, itemArea, bboxContainsPoint, bboxIntersects } from './geo.js';
+import { makeGate } from './gate.js';
+import { BUILD, DEV, PATHS, START, CONTINENTS, START_CONTINENT, GLOBE, versioned, eventWindow } from './config.js';
+import { formatYear, formatRange } from './years.js';
+import { loadData } from './data.js';
+import { createGlobe } from './globe.js';
+import { createTimeline } from './timeline.js';
+import { createCards } from './cards.js';
+import { createPanel } from './panel.js';
+import { checkVersion, preventPageGestures, setupAttribution, showFatal } from './shell.js';
+import { pickLabels, labelAnchor } from './labels.js';
+import { createSearch } from './search.js';
+
+// index.html의 감시 타이머에게 "모듈이 제대로 실행됨"을 알린다(못 받으면 12초 뒤 오류 안내)
+window.__hgBooted = true;
+try { sessionStorage.removeItem('hg-watchdog'); } catch (e) { /* 저장소를 못 써도 괜찮다 */ }
+
+const $ = (id) => document.getElementById(id);
+
+let data = null;
+let globe = null;
+let cards = null;
+let panel = null;
+let timeline = null;
+let visible = { ready: false, polities: [], relations: [] };
+let selection = null; // { kind:'polity', item, coords } | { kind:'event', id }
+let selectedContinent = START_CONTINENT;
+let ignoreZoomUntil = 0;
+let search = null;
+let shownPolities = []; // 지금 지구본에 넣어 둔 나라 목록(끄는 동안에는 visible보다 늦을 수 있다)
+
+// ---- 상태 글자 (불러오는 중 / 기록이 적어요 / 못 불러옴 + 다시 불러오기) ----
+const statusEl = $('status');
+const statusText = $('statusText');
+const statusBtn = $('statusRetry');
+let statusAction = null;
+statusBtn.addEventListener('click', () => { if (statusAction) statusAction(); });
+/** @param action 있으면 '다시 불러오기' 버튼을 보이고 누르면 부른다 */
+function setStatus(text, action = null) {
+  statusText.textContent = text || '';
+  statusAction = action;
+  statusBtn.hidden = !action;
+  statusEl.classList.toggle('has-action', !!action);
+  statusEl.hidden = !text;
+}
+
+// ---- 갱신: rAF로 묶고, 지구본은 id 집합이 바뀔 때만 다시 넣는다 ----
+let updRaf = 0;
+let commitPending = false;
+let chunkTimer = 0;
+let chunkWanted = -1;
+let retryTimer = 0; // 실패한 조각 자동 재시도
+let retryChunk = -1;
+// 끄는 동안 지구본 폴리곤 교체는 180ms에 한 번까지(뒤따르는 갱신 하나는 꼭 한다). 손을 떼면 바로.
+const featGate = makeGate(180);
+let featTimer = 0;
+// 탭한 자리 다시 찾기(polityAt)는 끄는 동안 250ms에 한 번까지
+const selGate = makeGate(250);
+let selTimer = 0;
+let sparse = false; // "이 시기는 기록이 적어요" (끄는 동안에는 지난 값을 그대로 쓴다)
+
+function requestUpdate() {
+  if (!updRaf) updRaf = requestAnimationFrame(doUpdate);
+}
+
+function requestChunk(i, immediate) {
+  if (i < 0) return;
+  const load = () => {
+    chunkWanted = -1;
+    data.ensureChunk(i).then(() => { requestUpdate(); });
+  };
+  if (immediate) { clearTimeout(chunkTimer); load(); return; }
+  if (chunkWanted === i) return;
+  chunkWanted = i;
+  clearTimeout(chunkTimer);
+  chunkTimer = setTimeout(load, 150); // 빨리 지나가는 조각은 읽지 않는다
+}
+
+/** 실패한 조각: 5초 뒤 그 해가 아직 그 조각이면 다시 읽는다 */
+function scheduleRetry(i) {
+  if (retryTimer && retryChunk === i) return;
+  clearTimeout(retryTimer);
+  retryChunk = i;
+  retryTimer = setTimeout(() => {
+    retryTimer = 0;
+    retryChunk = -1;
+    if (data.chunkIndexOf(timeline.year) !== i) return; // 다른 해로 옮겨 갔다
+    data.ensureChunk(i, true).then(() => requestUpdate());
+  }, 5000);
+}
+
+/** 선택한 대륙 상자 안에 보이는 나라가 없거나, 전체가 3개 이하면 '기록이 적어요' */
+function computeSparse(v) {
+  if (v.polities.length <= 3) return true;
+  const c = selectedContinent && CONTINENTS.find((x) => x.id === selectedContinent);
+  if (!c) return false;
+  return !v.polities.some((p) => bboxIntersects(itemBBox(p), c.bbox));
+}
+
+function doUpdate() {
+  updRaf = 0;
+  if (!data) return;
+  const year = timeline.year;
+  const dragging = timeline.dragging;
+  const committing = commitPending && !dragging; // 다시 끌기 시작했으면 카드 등은 다음 손 뗄 때로 미룬다
+  const v = data.visibleAt(year);
+  if (!v.ready) {
+    setStatus('지도를 불러오는 중…');
+    requestChunk(data.chunkIndexOf(year), committing);
+    return;
+  }
+  visible = v;
+
+  // 지구본: 목록이 바뀔 때만, 끄는 동안에는 180ms에 한 번까지
+  if (globe.needsFeatures(v.polities, v.relations)) {
+    const now = performance.now();
+    const wait = dragging ? featGate.wait(now) : 0;
+    if (wait === 0) {
+      clearTimeout(featTimer);
+      featTimer = 0;
+      featGate.mark(now);
+      globe.setFeatures(v.polities, v.relations);
+      shownPolities = v.polities;
+      requestLabels(); // 나라 목록이 바뀐 때만(끄는 동안에도 180ms 문을 지난 뒤에만 온다)
+    } else if (!featTimer) {
+      featTimer = setTimeout(() => { featTimer = 0; requestUpdate(); }, wait);
+    }
+  }
+  const events = data.eventsNear(year, eventWindow(timeline.span));
+  globe.setEvents(events);
+  // 고른 사건이 보이는 범위를 벗어나면 선택을 푼다
+  if (selection && selection.kind === 'event' && !events.some((e) => e.id === selection.id)) clearSelection();
+
+  if (!dragging) sparse = computeSparse(v);
+  if (v.failed) {
+    setStatus('지도를 불러오지 못했어요 · 잠시 뒤 다시 시도해요');
+    scheduleRetry(data.chunkIndexOf(year));
+  } else if (sparse) setStatus('이 시기는 기록이 적어요');
+  else setStatus('');
+
+  keepSelection(committing);
+  if (committing) {
+    commitPending = false;
+    cards.requestRedraw(v.polities.concat(v.relations));
+    data.preloadNeighbor(year);
+    announceYear(year);
+  }
+  if (DEV) devLine();
+}
+
+/** 화면 읽기 프로그램: 연도는 손을 뗄 때만 알린다(끄는 동안 계속 읽지 않게) */
+function announceYear(year) {
+  const live = $('yearLive');
+  if (live) live.textContent = formatYear(year);
+}
+
+/** 손을 뗄 때: 카드 6장 다시 그리기(rAF 한 번) */
+function commit() {
+  commitPending = true;
+  // 끄는 동안 걸어 둔 조각 읽기 타이머는 버리고, 지금 해의 조각을 바로 읽는다
+  clearTimeout(chunkTimer);
+  chunkTimer = 0;
+  chunkWanted = -1;
+  if (data) {
+    const i = data.chunkIndexOf(timeline.year);
+    const v = data.visibleAt(timeline.year);
+    if (!v.ready || v.failed) requestChunk(i, true); // 실패했던 조각은 5초 뒤부터 다시 시도
+  }
+  requestUpdate();
+}
+
+/** 연도가 바뀌어 선택한 나라가 사라지면: 같은 QID → 그 자리에 지금 있는 나라 → 처음 화면 순으로 옮긴다 */
+function keepSelection(force = false) {
+  if (!selection || selection.kind !== 'polity') return;
+  const cur = selection.item;
+  if (cur && visible.polities.includes(cur)) { globe.setSelected(cur.id); return; }
+  if (!visible.ready) return; // 조각을 읽는 중에는 잠깐 기다린다
+  let next = cur && cur.qid && visible.polities.find((p) => p.qid === cur.qid);
+  if (!next) {
+    // 그 자리 다시 찾기는 손을 뗄 때 또는 250ms에 한 번까지(매 프레임 하지 않는다)
+    const now = performance.now();
+    const wait = force ? 0 : selGate.wait(now);
+    if (wait > 0) {
+      if (!selTimer) selTimer = setTimeout(() => { selTimer = 0; requestUpdate(); }, wait);
+      return;
+    }
+    selGate.mark(now);
+    next = polityAt(selection.coords);
+  }
+  if (next) {
+    selection.item = next;
+    globe.setSelected(next.id);
+    showPolity(next, selection.coords, false);
+    requestLabels();
+  } else if (selection.item) {
+    // 그 자리가 이 해에는 비어 있다: 탭한 자리는 기억해 두고, 나라가 다시 나타나면 이어서 보여 준다
+    selection.item = null;
+    globe.setSelected(null);
+    requestLabels();
+    panel.show({
+      kicker: '이 자리',
+      title: '이 해에는 기록이 없어요',
+      text: '막대를 옮기면 이 자리에 있던 나라가 다시 나와요.',
+    });
+  }
+}
+
+// ---- 패널 ----
+function showIdle() {
+  panel.show({
+    kicker: '세계사 지구본',
+    title: '나라를 눌러 보세요',
+    text: '지구본에서 색칠된 나라를 누르면 이야기가 나와요.',
+    note: '아래 막대를 끌면 옛날로, 지금으로 갈 수 있어요.',
+  });
+}
+
+function wikiSearch(name) {
+  return `https://ko.wikipedia.org/w/index.php?search=${encodeURIComponent(name)}`;
+}
+
+function sourcesLine(item) {
+  if (!item.korea || !Array.isArray(item.sources) || !item.sources.length) return null;
+  const parts = item.sources.slice(0, 2).map((s) => {
+    if (typeof s === 'string') return s;
+    if (s && typeof s === 'object') return [s.publisher, s.title].filter((x) => typeof x === 'string' && x).join(' · ');
+    return '';
+  }).filter(Boolean);
+  return parts.length ? `영토 근거: ${parts.join(' / ')}` : null;
+}
+
+/** 기간 줄: 보이는 설명의 period → QID 전체 기간 "대략 X ~ Y" → 없으면 숨김. (조각 하나의 from/to는 쓰지 않는다) */
+function periodLine(item, d) {
+  if (d && typeof d.period === 'string' && d.period.trim()) return d.period.trim();
+  const span = data.spanFor(item);
+  return span ? `대략 ${formatRange(span[0], span[1])}` : '';
+}
+
+function showPolity(item, coords, animate = true) {
+  const name = data.displayName(item);
+  const d = data.descFor(item.qid); // 검토 전(reviewed:false)이면 null (?dev=1 제외)
+  const curated = d && typeof d.kid_text === 'string' && d.kid_text.trim();
+  panel.show({
+    kicker: item.korea ? '한국사' : '나라',
+    badge: d && d.reviewed !== true ? '검토 전' : '',
+    title: name,
+    period: periodLine(item, d),
+    influence: data.influenceFor(item, coords, visible),
+    text: curated ? d.kid_text : '',
+    note: curated ? '' : '아직 준비된 이야기가 없어요. 지도에 보이는 땅은 이 기간의 모습이에요.',
+    link: (d && d.wiki_ko) || wikiSearch(name),
+    sources: sourcesLine(item),
+    dev: DEV ? `${item.id} · ${item.qid || 'QID 없음'} · ${item.name}` : '',
+  }, animate);
+}
+
+function showEvent(ev) {
+  const shown = ev.reviewed === true || DEV;
+  const src = Array.isArray(ev.sources) ? ev.sources.filter((s) => typeof s === 'string').slice(0, 2).join(' / ') : '';
+  panel.show({
+    kicker: '사건',
+    badge: ev.reviewed !== true ? '검토 전' : '',
+    title: ev.name_ko,
+    period: formatYear(ev.year),
+    text: shown && typeof ev.kid_text === 'string' ? ev.kid_text : '',
+    link: ev.wiki_ko || wikiSearch(ev.name_ko),
+    sources: src ? `근거: ${src}` : null,
+    dev: DEV ? ev.id : '',
+  });
+}
+
+/** 탭한 좌표에 있는 나라(겹치면 한국사 영토 → 더 작은 나라 우선). 경계 상자로 먼저 걸러 geoContains를 줄인다 */
+function polityAt(coords) {
+  if (!coords || !visible.polities.length) return null;
+  const d3 = globalThis.d3;
+  const pt = [coords.lng, coords.lat];
+  const hits = visible.polities.filter((p) => bboxContainsPoint(itemBBox(p), pt[0], pt[1]) && d3.geoContains(d3Geometry(p), pt));
+  if (!hits.length) return null;
+  hits.sort((a, b) => (b.korea ? 1 : 0) - (a.korea ? 1 : 0) || itemArea(a) - itemArea(b));
+  return hits[0];
+}
+
+function selectPolity(item, coords) {
+  selection = { kind: 'polity', item, coords };
+  globe.setSelected(item.id);
+  globe.setSelectedEvent(null);
+  showPolity(item, coords);
+  requestLabels();
+}
+
+function selectEvent(id) {
+  const ev = data.eventById(id);
+  if (!ev) return;
+  const hadPolity = selection && selection.kind === 'polity';
+  selection = { kind: 'event', id };
+  globe.setSelected(null);
+  globe.setSelectedEvent(id);
+  showEvent(ev);
+  if (hadPolity) requestLabels();
+}
+
+function clearSelection() {
+  const hadPolity = selection && selection.kind === 'polity';
+  selection = null;
+  globe.setSelected(null);
+  globe.setSelectedEvent(null);
+  showIdle();
+  if (hadPolity) requestLabels();
+}
+
+// ---- 나라 이름표 (지구본 위) ----
+// 다시 고르는 때: 지구본 나라 목록이 바뀔 때, 고른 나라가 바뀔 때, 돌리기·확대가 멈추고 200ms 뒤, 화면 크기가 바뀔 때.
+// 매 프레임 하지 않는다. 지구 뒤로 넘어간 이름표는 그 사이 globe.gl이 알아서 숨긴다.
+const LABELS_KEY = 'hg-labels';
+let labelsOn = true;
+try { labelsOn = localStorage.getItem(LABELS_KEY) !== '0'; } catch (e) { /* 저장소를 못 쓰면 켜 둔다 */ }
+let labelTimer = 0;
+
+function requestLabels(delay = 0) {
+  clearTimeout(labelTimer);
+  labelTimer = setTimeout(() => { labelTimer = 0; refreshLabels(); }, delay);
+}
+
+function refreshLabels() {
+  if (!globe) return;
+  if (!labelsOn || !data || !shownPolities.length) { globe.setLabels([]); return; }
+  const selId = selection && selection.kind === 'polity' && selection.item ? selection.item.id : null;
+  const picks = pickLabels(shownPolities, { pov: globe.pointOfView(), viewH: $('stage').clientHeight || 600, selectedId: selId });
+  globe.setLabels(picks.map((p) => ({
+    id: p.item.id, lat: p.lat, lng: p.lng, text: data.displayName(p.item), selected: p.selected, korea: p.item.korea,
+  })));
+}
+
+function setupLabelToggle() {
+  const btn = $('labelsBtn');
+  const sync = () => {
+    btn.textContent = labelsOn ? '이름 끄기' : '이름 켜기';
+    btn.setAttribute('aria-pressed', labelsOn ? 'true' : 'false');
+  };
+  sync();
+  btn.addEventListener('click', () => {
+    labelsOn = !labelsOn;
+    try { localStorage.setItem(LABELS_KEY, labelsOn ? '1' : '0'); } catch (e) { /* 이번만 */ }
+    sync();
+    requestLabels();
+  });
+}
+
+// ---- 찾기 ----
+let jumpSeq = 0;
+
+/** 찾기 결과의 화면 이름: 검토된(또는 ?dev=1) 설명 이름 → 색인 이름 */
+function searchName(entry) {
+  const d = data && entry.qid ? data.descFor(entry.qid) : null;
+  return d && typeof d.name_ko === 'string' && d.name_ko ? d.name_ko : entry.ko;
+}
+
+/** 점이 들어 있는 대륙 카드(있으면)를 강조한다 */
+function continentAt(lat, lng) {
+  return CONTINENTS.find((c) => lng >= c.bbox[0] && lng <= c.bbox[2] && lat >= c.bbox[1] && lat <= c.bbox[3]) || null;
+}
+
+function flyToPoint(lat, lng, altitude) {
+  const c = continentAt(lat, lng);
+  selectedContinent = c ? c.id : null;
+  cards.setSelected(selectedContinent);
+  ignoreZoomUntil = performance.now() + GLOBE.cameraMs + 300;
+  globe.flyTo({ lat, lng, altitude }, GLOBE.cameraMs);
+  requestUpdate(); // '기록이 적어요'를 새 대륙 기준으로
+}
+
+/** 그해 조각을 읽고 visible을 지금 해로 맞춘다(rAF를 기다리지 않고 바로 한 번 갱신) */
+async function settleYear() {
+  const i = data.chunkIndexOf(timeline.year);
+  if (i >= 0) await data.ensureChunk(i);
+  if (updRaf) { cancelAnimationFrame(updRaf); updRaf = 0; }
+  doUpdate();
+}
+
+/** 고른 결과의 나라 찾기: 그 자리(polityAt)가 같은 나라면 그것 → 같은 QID의 보이는 나라(가장 넓은 것) → QID 없으면 그 자리 나라 */
+function findPolity(r, coords) {
+  const hit = polityAt(coords);
+  if (r.qid) {
+    if (hit && hit.qid === r.qid) return { item: hit, coords };
+    const same = visible.polities.filter((p) => p.qid === r.qid).sort((a, b) => itemArea(b) - itemArea(a));
+    if (same.length) {
+      const [lng, lat] = labelAnchor(same[0]);
+      return { item: same[0], coords: { lat, lng } };
+    }
+    return null;
+  }
+  if (hit && hit.name === r.en) return { item: hit, coords };
+  const byName = visible.polities.find((p) => !p.qid && p.name === r.en);
+  if (byName) { const [lng, lat] = labelAnchor(byName); return { item: byName, coords: { lat, lng } }; }
+  return hit ? { item: hit, coords } : null;
+}
+
+async function goToResult(r) {
+  if (!data || !globe) return;
+  const seq = ++jumpSeq;
+  if (r.kind === 'polity') {
+    const y = timeline.year;
+    const jumped = y < r.from || y > r.to;
+    if (jumped) timeline.jumpTo(r.best);
+    await settleYear();
+    if (seq !== jumpSeq) return; // 그새 다른 것을 골랐다
+    let found = findPolity(r, { lat: r.lat, lng: r.lng });
+    if (!found && !jumped && timeline.year !== r.best) {
+      // 기간 안이지만 이 해 지도에는 없다(자료의 빈 해 등): 가장 넓었던 해로 옮겨 다시 찾는다
+      timeline.jumpTo(r.best);
+      await settleYear();
+      if (seq !== jumpSeq) return;
+      found = findPolity(r, { lat: r.lat, lng: r.lng });
+    }
+    const target = found ? found.coords : { lat: r.lat, lng: r.lng };
+    // 넓은 나라일수록 높이서 본다(1.4~1.8)
+    const area = found ? itemArea(found.item) : 0;
+    flyToPoint(target.lat, target.lng, Math.max(1.4, Math.min(1.8, 1.2 + Math.sqrt(area) * 1.2)));
+    if (found) selectPolity(found.item, found.coords);
+    else {
+      clearSelection();
+      panel.show({ kicker: '찾기', title: searchName(r), text: '이 해의 지도에서 이 나라를 찾지 못했어요. 막대를 조금 옮겨 보세요.' });
+    }
+    return;
+  }
+  // 사건: 그해로 옮기고, 보이면 고른다
+  const ev = data.eventById(r.id);
+  if (!ev || !(ev.reviewed === true || DEV)) return;
+  if (ev.year !== timeline.year) timeline.jumpTo(ev.year);
+  await settleYear();
+  if (seq !== jumpSeq) return;
+  flyToPoint(ev.lat, ev.lng, 1.5);
+  // 핀이 보이는 범위(eventsNear) 안이면 고른다. 범위 밖이면 그 자리로만 옮긴다
+  if (data.eventsNear(timeline.year, eventWindow(timeline.span)).some((e) => e.id === ev.id)) selectEvent(ev.id);
+}
+
+// ---- 대륙 카드 ----
+function selectContinent(c, ms = GLOBE.cameraMs) {
+  selectedContinent = c.id;
+  cards.setSelected(c.id);
+  ignoreZoomUntil = performance.now() + ms + 300;
+  globe.flyTo(c.pov, ms);
+  requestUpdate(); // '기록이 적어요'를 그 대륙 기준으로 다시 본다
+}
+
+function watchCamera() {
+  let last = 0;
+  // 돌리기·확대가 멈추고 200ms 뒤 이름표를 다시 고른다(움직이는 동안 계속 미뤄진다)
+  globe.onZoom(() => requestLabels(200));
+  globe.onZoom((pov) => {
+    const now = performance.now();
+    if (!selectedContinent || now < ignoreZoomUntil || now - last < 200) return;
+    last = now;
+    const c = CONTINENTS.find((x) => x.id === selectedContinent);
+    // 손으로 돌려서 그 대륙에서 멀어지면 강조를 끈다
+    if (c && globalThis.d3 && d3.geoDistance([pov.lng, pov.lat], [c.pov.lng, c.pov.lat]) > 0.7) {
+      selectedContinent = null;
+      cards.setSelected(null);
+      requestUpdate();
+    }
+  });
+}
+
+// ---- 배치 ----
+function layout() {
+  const stage = $('stage');
+  const w = stage.clientWidth;
+  const h = stage.clientHeight;
+  const left = $('cards').getBoundingClientRect();
+  const right = $('panel').getBoundingClientRect();
+  const sr = stage.getBoundingClientRect();
+  const leftEdge = left.right - sr.left;
+  const rightEdge = sr.right - right.left;
+  const offset = (leftEdge - rightEdge) / 2;
+  globe.resize(w, h, offset);
+  stage.style.setProperty('--globe-cx', `${(w / 2 + offset).toFixed(0)}px`); // 상태 글자를 지구본 가운데에
+  timeline.resize();
+  cards.resize();
+  requestLabels(100);
+}
+
+function loadImage(url) {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.decoding = 'async';
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);
+    img.src = url;
+  });
+}
+
+function devLine() {
+  const el = $('devline');
+  el.hidden = false;
+  const i = data.chunkIndexOf(timeline.year);
+  el.textContent = `데이터: ${data.source}${data.dataset ? ` (${data.dataset})` : ''} · 조각 ${i + 1}/${data.chunks.length}` +
+    ` · 나라 ${visible.polities.length} · 점선 ${visible.relations.length}` +
+    ` · 설명 ${data.contentSources.descriptions} · 사건 ${data.contentSources.events} · 시대 ${data.contentSources.eras}`;
+}
+
+// ---- 시작 ----
+async function boot() {
+  // es-module-shims(오래된 Safari)로 실행되면 defer 라이브러리보다 먼저 올 수 있다: 문서 해석이 끝날 때까지 기다린다
+  if (document.readyState === 'loading') {
+    await new Promise((resolve) => document.addEventListener('DOMContentLoaded', resolve, { once: true }));
+  }
+  $('build').textContent = BUILD;
+  checkVersion();
+  preventPageGestures();
+  setupAttribution();
+
+  timeline = createTimeline({
+    overview: $('overview'),
+    overviewCanvas: $('overviewCanvas'),
+    ovWindow: $('ovWindow'),
+    detail: $('detail'),
+    detailCanvas: $('detailCanvas'),
+    handle: $('handle'),
+    bubble: $('bubble'),
+    prevBtn: $('nudgePrev'),
+    nextBtn: $('nudgeNext'),
+  }, START, {
+    onYear: (y) => { $('yearReadout').textContent = formatYear(y); requestUpdate(); },
+    onWindow: () => requestUpdate(),
+    onCommit: commit,
+  });
+  $('yearReadout').textContent = formatYear(START.year);
+
+  panel = createPanel($('panel'));
+  showIdle();
+  setupLabelToggle();
+  cards = createCards($('cards'), CONTINENTS, { onSelect: (c) => selectContinent(c) });
+
+  if (!globalThis.Globe || !globalThis.d3 || typeof globalThis.d3.geoContains !== 'function') {
+    showFatal('지구본 프로그램을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.');
+    return;
+  }
+  try {
+    globe = createGlobe($('globe'), {
+      onEventTap: (id) => selectEvent(id),
+      // 탭한 자리의 나라를 직접 찾는다. 없으면(바다 등) 선택을 푼다
+      onTap: (coords) => {
+        const hit = polityAt(coords);
+        if (hit) selectPolity(hit, coords);
+        else clearSelection();
+      },
+    });
+  } catch (e) {
+    showFatal('이 기기에서 지구본을 그릴 수 없어요.');
+    return;
+  }
+  search = createSearch({
+    button: $('searchBtn'),
+    backdrop: $('search'),
+    input: $('searchInput'),
+    list: $('searchList'),
+    msg: $('searchMsg'),
+    close: $('searchClose'),
+  }, {
+    ready: () => !!data,
+    polityName: searchName,
+    eventFor: (id) => {
+      const ev = data && data.eventById(id);
+      return ev && (ev.reviewed === true || DEV) ? ev : null;
+    },
+    onPick: (r) => { goToResult(r); },
+  });
+  globe.canvas().addEventListener('webglcontextlost', (e) => {
+    e.preventDefault();
+    showFatal('지구본 그림이 멈췄어요.');
+  });
+
+  layout();
+  new ResizeObserver(() => layout()).observe($('stage'));
+  const startC = CONTINENTS.find((c) => c.id === START_CONTINENT);
+  selectContinent(startC, 0);
+  watchCamera();
+
+  // 화면이 안 보일 때는 그리기를 멈춘다(배터리)
+  const portrait = matchMedia('(orientation: portrait)');
+  const syncRunning = () => {
+    if (document.hidden || portrait.matches) globe.pause();
+    else globe.resume();
+  };
+  document.addEventListener('visibilitychange', () => { syncRunning(); if (!document.hidden) checkVersion(); });
+  portrait.addEventListener ? portrait.addEventListener('change', syncRunning) : portrait.addListener(syncRunning);
+  syncRunning();
+
+  // 지형 그림 (없으면 바다색 구)
+  loadImage(versioned(PATHS.relief)).then((img) => {
+    globe.setTexture(img ? versioned(PATHS.relief) : null);
+    cards.setTexture(img);
+  });
+
+  setStatus('지도를 불러오는 중…');
+  try {
+    data = await loadData();
+  } catch (e) {
+    setStatus('지도를 불러오지 못했어요', () => location.reload());
+    return;
+  }
+  timeline.setEras(data.eras);
+  search.invalidate(); // 사건까지 넣어 다시 만든다
+  commit();
+}
+
+boot();

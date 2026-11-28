@@ -1,0 +1,61 @@
+// 앱 설정. BUILD 값은 index.html의 `const BUILD`가 하나뿐인 원본이다.
+
+export const BUILD = globalThis.HG_BUILD || 'dev';
+
+const params = new URLSearchParams(location.search);
+export const DEV = params.get('dev') === '1';
+export const FORCE_FIXTURES = params.get('fixtures') === '1';
+
+/** 개발 환경(localhost·127.x·[::1]·*.localhost·파일로 열기)인가 */
+const host = location.hostname;
+export const IS_LOCAL = host === '' || host === 'localhost' || host === '[::1]' || host === '::1' ||
+  /^127(\.\d{1,3}){3}$/.test(host) || host.endsWith('.localhost');
+/** data/manifest.json을 못 읽을 때 dev-fixtures/로 돌아가도 되는가(배포 화면에서는 안 됨) */
+export const ALLOW_FIXTURE_FALLBACK = DEV || FORCE_FIXTURES || IS_LOCAL;
+
+/** 모든 데이터 주소에 ?v=BUILD 를 붙인다 */
+export function versioned(url) {
+  return `${url}${url.includes('?') ? '&' : '?'}v=${encodeURIComponent(BUILD)}`;
+}
+
+export const PATHS = {
+  real: { data: 'data/', content: 'content/' },
+  fixture: { data: 'dev-fixtures/data/', content: 'dev-fixtures/content/' },
+  relief: 'data/relief.webp',
+  koreaSources: 'data/korea/SOURCES.md',
+  attribution: 'data/ATTRIBUTION.md',
+};
+
+export const START = { year: 645, window: { from: 420, to: 900 } };
+export const MIN_WINDOW_SPAN = 20;
+
+// 대륙 카드: bbox = [서, 남, 동, 북], 카메라 = pointOfView
+export const CONTINENTS = [
+  { id: 'east-asia', name: '동아시아', bbox: [72, 8, 150, 55], pov: { lat: 36, lng: 118, altitude: 1.55 } },
+  { id: 'europe', name: '유럽', bbox: [-12, 34, 45, 71], pov: { lat: 50, lng: 14, altitude: 1.5 } },
+  { id: 'middle-east', name: '중동', bbox: [24, 10, 66, 44], pov: { lat: 29, lng: 45, altitude: 1.55 } },
+  { id: 'africa', name: '아프리카', bbox: [-20, -36, 53, 38], pov: { lat: 3, lng: 18, altitude: 1.9 } },
+  { id: 'americas', name: '아메리카', bbox: [-170, -56, -30, 72], pov: { lat: 12, lng: -82, altitude: 2.4 } },
+  { id: 'oceania', name: '오세아니아', bbox: [110, -48, 180, 0], pov: { lat: -24, lng: 142, altitude: 1.8 } },
+];
+export const START_CONTINENT = 'east-asia';
+
+// 지구본 표현
+export const GLOBE = {
+  polityAltitude: 0.004,
+  koreaAltitude: 0.005,
+  selectedAltitude: 0.008,
+  relationAltitude: 0.007, // 점선은 나라 색 위로
+  capAlpha: 0.5,
+  selectedCapAlpha: 0.74,
+  fallbackColor: '#1f4f7a', // relief.webp가 없을 때 바다색 구
+  cameraMs: 1100,
+};
+
+/** 사건 핀이 보이는 범위(±햇수): 확대 막대 폭에 따라 */
+export function eventWindow(spanYears) {
+  return Math.max(5, Math.min(150, Math.round(spanYears / 12)));
+}
+
+export const LONG_PRESS_MS = 600;
+export const ALLOWED_LINK_PREFIX = 'https://ko.wikipedia.org/';

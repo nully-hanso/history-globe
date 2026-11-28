@@ -1,0 +1,74 @@
+[
+ {
+  "id": "e-rome-27bc",
+  "name_ko": "로마 제국의 시작",
+  "year": -27,
+  "lat": 41.9,
+  "lng": 12.5,
+  "kid_text": "로마가 황제가 다스리는 큰 나라가 되었어요.",
+  "sources": [
+   "견본"
+  ],
+  "reviewed": true
+ },
+ {
+  "id": "e-salsu-612",
+  "name_ko": "살수 대첩",
+  "year": 612,
+  "lat": 39.6,
+  "lng": 125.6,
+  "kid_text": "고구려의 을지문덕 장군이 살수에서 수나라 군대를 크게 물리쳤어요.",
+  "sources": [
+   "견본"
+  ],
+  "reviewed": true
+ },
+ {
+  "id": "e-tang-618",
+  "name_ko": "당나라가 세워짐",
+  "year": 618,
+  "lat": 34.27,
+  "lng": 108.9,
+  "kid_text": "장안을 수도로 당나라가 세워졌어요.",
+  "sources": [
+   "견본"
+  ],
+  "reviewed": true
+ },
+ {
+  "id": "e-silla-676",
+  "name_ko": "신라의 삼국 통일",
+  "year": 676,
+  "lat": 35.84,
+  "lng": 129.21,
+  "kid_text": "신라가 삼국을 하나로 모았어요.",
+  "sources": [
+   "견본"
+  ],
+  "reviewed": true
+ },
+ {
+  "id": "e-goryeo-918",
+  "name_ko": "고려 건국",
+  "year": 918,
+  "lat": 37.97,
+  "lng": 126.55,
+  "kid_text": "왕건이 고려를 세웠어요.",
+  "sources": [
+   "견본"
+  ],
+  "reviewed": true
+ },
+ {
+  "id": "e-hangeul-1443",
+  "name_ko": "훈민정음 창제",
+  "year": 1443,
+  "lat": 37.57,
+  "lng": 126.98,
+  "kid_text": "세종대왕이 한글을 만들었어요.",
+  "sources": [
+   "견본"
+  ],
+  "reviewed": false
+ }
+]

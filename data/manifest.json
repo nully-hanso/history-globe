@@ -1,0 +1,363 @@
+{
+  "dataset": "Cliopatria v0.2.2",
+  "minYear": -3400,
+  "maxYear": 2024,
+  "chunks": [
+    {
+      "from": -3400,
+      "to": -1001,
+      "file": "chunks/m3400_m1001.json"
+    },
+    {
+      "from": -1000,
+      "to": -751,
+      "file": "chunks/m1000_m751.json"
+    },
+    {
+      "from": -750,
+      "to": -501,
+      "file": "chunks/m750_m501.json"
+    },
+    {
+      "from": -500,
+      "to": -251,
+      "file": "chunks/m500_m251.json"
+    },
+    {
+      "from": -250,
+      "to": -126,
+      "file": "chunks/m250_m126.json"
+    },
+    {
+      "from": -125,
+      "to": -1,
+      "file": "chunks/m125_m1.json"
+    },
+    {
+      "from": 1,
+      "to": 99,
+      "file": "chunks/1_99.json"
+    },
+    {
+      "from": 100,
+      "to": 199,
+      "file": "chunks/100_199.json"
+    },
+    {
+      "from": 200,
+      "to": 299,
+      "file": "chunks/200_299.json"
+    },
+    {
+      "from": 300,
+      "to": 399,
+      "file": "chunks/300_399.json"
+    },
+    {
+      "from": 400,
+      "to": 499,
+      "file": "chunks/400_499.json"
+    },
+    {
+      "from": 500,
+      "to": 599,
+      "file": "chunks/500_599.json"
+    },
+    {
+      "from": 600,
+      "to": 649,
+      "file": "chunks/600_649.json"
+    },
+    {
+      "from": 650,
+      "to": 699,
+      "file": "chunks/650_699.json"
+    },
+    {
+      "from": 700,
+      "to": 799,
+      "file": "chunks/700_799.json"
+    },
+    {
+      "from": 800,
+      "to": 849,
+      "file": "chunks/800_849.json"
+    },
+    {
+      "from": 850,
+      "to": 899,
+      "file": "chunks/850_899.json"
+    },
+    {
+      "from": 900,
+      "to": 999,
+      "file": "chunks/900_999.json"
+    },
+    {
+      "from": 1000,
+      "to": 1099,
+      "file": "chunks/1000_1099.json"
+    },
+    {
+      "from": 1100,
+      "to": 1199,
+      "file": "chunks/1100_1199.json"
+    },
+    {
+      "from": 1200,
+      "to": 1249,
+      "file": "chunks/1200_1249.json"
+    },
+    {
+      "from": 1250,
+      "to": 1299,
+      "file": "chunks/1250_1299.json"
+    },
+    {
+      "from": 1300,
+      "to": 1349,
+      "file": "chunks/1300_1349.json"
+    },
+    {
+      "from": 1350,
+      "to": 1399,
+      "file": "chunks/1350_1399.json"
+    },
+    {
+      "from": 1400,
+      "to": 1449,
+      "file": "chunks/1400_1449.json"
+    },
+    {
+      "from": 1450,
+      "to": 1499,
+      "file": "chunks/1450_1499.json"
+    },
+    {
+      "from": 1500,
+      "to": 1524,
+      "file": "chunks/1500_1524.json"
+    },
+    {
+      "from": 1525,
+      "to": 1549,
+      "file": "chunks/1525_1549.json"
+    },
+    {
+      "from": 1550,
+      "to": 1574,
+      "file": "chunks/1550_1574.json"
+    },
+    {
+      "from": 1575,
+      "to": 1599,
+      "file": "chunks/1575_1599.json"
+    },
+    {
+      "from": 1600,
+      "to": 1624,
+      "file": "chunks/1600_1624.json"
+    },
+    {
+      "from": 1625,
+      "to": 1636,
+      "file": "chunks/1625_1636.json"
+    },
+    {
+      "from": 1637,
+      "to": 1649,
+      "file": "chunks/1637_1649.json"
+    },
+    {
+      "from": 1650,
+      "to": 1674,
+      "file": "chunks/1650_1674.json"
+    },
+    {
+      "from": 1675,
+      "to": 1699,
+      "file": "chunks/1675_1699.json"
+    },
+    {
+      "from": 1700,
+      "to": 1711,
+      "file": "chunks/1700_1711.json"
+    },
+    {
+      "from": 1712,
+      "to": 1724,
+      "file": "chunks/1712_1724.json"
+    },
+    {
+      "from": 1725,
+      "to": 1736,
+      "file": "chunks/1725_1736.json"
+    },
+    {
+      "from": 1737,
+      "to": 1749,
+      "file": "chunks/1737_1749.json"
+    },
+    {
+      "from": 1750,
+      "to": 1761,
+      "file": "chunks/1750_1761.json"
+    },
+    {
+      "from": 1762,
+      "to": 1774,
+      "file": "chunks/1762_1774.json"
+    },
+    {
+      "from": 1775,
+      "to": 1786,
+      "file": "chunks/1775_1786.json"
+    },
+    {
+      "from": 1787,
+      "to": 1792,
+      "file": "chunks/1787_1792.json"
+    },
+    {
+      "from": 1793,
+      "to": 1799,
+      "file": "chunks/1793_1799.json"
+    },
+    {
+      "from": 1800,
+      "to": 1805,
+      "file": "chunks/1800_1805.json"
+    },
+    {
+      "from": 1806,
+      "to": 1811,
+      "file": "chunks/1806_1811.json"
+    },
+    {
+      "from": 1812,
+      "to": 1817,
+      "file": "chunks/1812_1817.json"
+    },
+    {
+      "from": 1818,
+      "to": 1824,
+      "file": "chunks/1818_1824.json"
+    },
+    {
+      "from": 1825,
+      "to": 1836,
+      "file": "chunks/1825_1836.json"
+    },
+    {
+      "from": 1837,
+      "to": 1849,
+      "file": "chunks/1837_1849.json"
+    },
+    {
+      "from": 1850,
+      "to": 1861,
+      "file": "chunks/1850_1861.json"
+    },
+    {
+      "from": 1862,
+      "to": 1867,
+      "file": "chunks/1862_1867.json"
+    },
+    {
+      "from": 1868,
+      "to": 1874,
+      "file": "chunks/1868_1874.json"
+    },
+    {
+      "from": 1875,
+      "to": 1886,
+      "file": "chunks/1875_1886.json"
+    },
+    {
+      "from": 1887,
+      "to": 1899,
+      "file": "chunks/1887_1899.json"
+    },
+    {
+      "from": 1900,
+      "to": 1909,
+      "file": "chunks/1900_1909.json"
+    },
+    {
+      "from": 1910,
+      "to": 1914,
+      "file": "chunks/1910_1914.json"
+    },
+    {
+      "from": 1915,
+      "to": 1919,
+      "file": "chunks/1915_1919.json"
+    },
+    {
+      "from": 1920,
+      "to": 1924,
+      "file": "chunks/1920_1924.json"
+    },
+    {
+      "from": 1925,
+      "to": 1929,
+      "file": "chunks/1925_1929.json"
+    },
+    {
+      "from": 1930,
+      "to": 1939,
+      "file": "chunks/1930_1939.json"
+    },
+    {
+      "from": 1940,
+      "to": 1944,
+      "file": "chunks/1940_1944.json"
+    },
+    {
+      "from": 1945,
+      "to": 1949,
+      "file": "chunks/1945_1949.json"
+    },
+    {
+      "from": 1950,
+      "to": 1959,
+      "file": "chunks/1950_1959.json"
+    },
+    {
+      "from": 1960,
+      "to": 1969,
+      "file": "chunks/1960_1969.json"
+    },
+    {
+      "from": 1970,
+      "to": 1979,
+      "file": "chunks/1970_1979.json"
+    },
+    {
+      "from": 1980,
+      "to": 1989,
+      "file": "chunks/1980_1989.json"
+    },
+    {
+      "from": 1990,
+      "to": 1999,
+      "file": "chunks/1990_1999.json"
+    },
+    {
+      "from": 2000,
+      "to": 2009,
+      "file": "chunks/2000_2009.json"
+    },
+    {
+      "from": 2010,
+      "to": 2019,
+      "file": "chunks/2010_2019.json"
+    },
+    {
+      "from": 2020,
+      "to": 2024,
+      "file": "chunks/2020_2024.json"
+    }
+  ],
+  "korea": "korea/korea.geojson"
+}

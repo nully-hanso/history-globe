@@ -1,0 +1,23 @@
+{
+ "dataset": "dev-fixtures (손으로 그린 견본)",
+ "minYear": -3400,
+ "maxYear": 2024,
+ "chunks": [
+  {
+   "from": -3400,
+   "to": 300,
+   "file": "chunks/m3400_p300.json"
+  },
+  {
+   "from": 301,
+   "to": 1000,
+   "file": "chunks/p301_p1000.json"
+  },
+  {
+   "from": 1001,
+   "to": 2024,
+   "file": "chunks/p1001_p2024.json"
+  }
+ ],
+ "korea": "korea/korea.geojson"
+}

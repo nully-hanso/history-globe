@@ -1,0 +1,156 @@
+// 지구본 위 나라 이름표 고르기 (globe.gl HTML 층에 사건 핀과 함께 넣는다. 그리기는 globe.js).
+//  - 이름표 자리(labelAnchor): 가장 큰 조각의 무게중심 → 그 조각 밖이면 격자 표본 → 꼭짓점 평균. 항목마다 한 번만 계산(item._anchor).
+//  - 고르기(pickLabels): 지구 앞쪽에 있고 화면에서 너무 작지 않은 나라를 넓이 순으로 최대 24개.
+//    고른 나라와 한국사 나라는 넓이가 조금 작아도 넣는다.
+//  - 겹침(placeGreedy): 화면 좌표로 앞 순서부터 놓고 겹치면 숨긴다(사건 핀 자리는 먼저 막아 둔다).
+// 매 프레임 하지 않는다: 보이는 나라 목록이 바뀔 때, 지구본을 돌리거나 확대하고 멈췄을 때만(main.js).
+
+import { d3Geometry, itemArea } from './geo.js';
+
+export const MAX_LABELS = 24;
+const FOV_TAN = Math.tan((50 / 2) * Math.PI / 180); // globe.gl 카메라 세로 시야 50°
+const MIN_PX = 30; // 이보다 작게 보이는 나라는 이름을 달지 않는다
+const MIN_PX_KOREA = 12; // 한국사 나라는 작아도
+const LIMB_MARGIN = 0.12; // 지구 가장자리 근처(라디안)는 이름이 찌그러져 보여 뺀다
+
+function partArea(d3, poly) {
+  return d3.geoArea({ type: 'Polygon', coordinates: poly });
+}
+
+/** 격자 표본: 안에 든 점 가운데 이웃(3x3)이 가장 많이 안에 든 점, 같으면 기준점에 가까운 점 */
+function gridInterior(d3, part, ref) {
+  const [[w, s], [e0, n]] = d3.geoBounds(part);
+  const e = e0 < w ? e0 + 360 : e0; // 날짜변경선을 넘는 상자
+  const N = 12;
+  const ok = [];
+  for (let i = 0; i < N; i++) {
+    ok.push([]);
+    for (let j = 0; j < N; j++) {
+      let x = w + ((e - w) * (i + 0.5)) / N;
+      if (x > 180) x -= 360;
+      const y = s + ((n - s) * (j + 0.5)) / N;
+      ok[i].push(d3.geoContains(part, [x, y]) ? [x, y] : null);
+    }
+  }
+  let best = null;
+  for (let i = 0; i < N; i++) {
+    for (let j = 0; j < N; j++) {
+      const p = ok[i][j];
+      if (!p) continue;
+      let score = 0;
+      for (let di = -1; di <= 1; di++) for (let dj = -1; dj <= 1; dj++) if (ok[i + di] && ok[i + di][j + dj]) score++;
+      const d = d3.geoDistance(p, ref);
+      if (!best || score > best.score || (score === best.score && d < best.d)) best = { score, d, p };
+    }
+  }
+  return best ? best.p : null;
+}
+
+/** 이름표 자리 [경도, 위도]. 처음 한 번만 계산해 item._anchor에 둔다 */
+export function labelAnchor(item) {
+  if (item._anchor) return item._anchor;
+  const d3 = globalThis.d3;
+  const g = d3Geometry(item);
+  const polys = g.type === 'Polygon' ? [g.coordinates] : g.coordinates;
+  let part = null;
+  let max = -1;
+  for (const poly of polys) {
+    if (!Array.isArray(poly) || !poly.length) continue;
+    const a = partArea(d3, poly);
+    if (a > max) { max = a; part = poly; }
+  }
+  let pt = null;
+  if (part) {
+    const geo = { type: 'Polygon', coordinates: part };
+    const c = d3.geoCentroid(geo);
+    if (Number.isFinite(c[0]) && Number.isFinite(c[1]) && d3.geoContains(geo, c)) pt = c;
+    else pt = gridInterior(d3, geo, Number.isFinite(c[0]) ? c : part[0][0]);
+    if (!pt) {
+      // 꼭짓점 평균(마지막 수단)
+      const ring = part[0];
+      let sx = 0, sy = 0;
+      for (const p of ring) { sx += p[0]; sy += p[1]; }
+      pt = [sx / ring.length, sy / ring.length];
+    }
+  } else pt = [0, 0];
+  item._anchor = pt;
+  return pt;
+}
+
+/** 넓이(스테라디안)인 나라가 카메라 높이 altitude에서 화면에 대략 몇 px로 보이는가(지구 앞면 가운데 기준) */
+export function estimatePx(area, altitude, viewH) {
+  return (Math.sqrt(Math.max(0, area)) * viewH) / (2 * FOV_TAN * Math.max(0.05, altitude));
+}
+
+/**
+ * 이름을 달 나라 고르기.
+ * @param polities 보이는 나라 목록
+ * @param o { pov:{lat,lng,altitude}, viewH, selectedId, max }
+ * @returns [{ item, lng, lat, selected }] 앞 순서일수록 먼저 놓는다(고른 나라 → 한국사 → 넓은 나라)
+ */
+export function pickLabels(polities, o) {
+  const d3 = globalThis.d3;
+  const max = o.max || MAX_LABELS;
+  const alt = o.pov.altitude;
+  const center = [o.pov.lng, o.pov.lat];
+  const horizon = Math.acos(1 / (1 + alt)) - LIMB_MARGIN; // 카메라에서 보이는 지구 앞면 반지름(각)
+  const front = (it) => d3.geoDistance(labelAnchor(it), center) < horizon;
+  const out = [];
+  const used = new Set();
+  const push = (it) => {
+    if (used.has(it.id)) return;
+    used.add(it.id);
+    const [lng, lat] = labelAnchor(it);
+    out.push({ item: it, lng, lat, selected: it.id === o.selectedId });
+  };
+  const sel = o.selectedId && polities.find((p) => p.id === o.selectedId);
+  if (sel && front(sel)) push(sel);
+  for (const k of polities) {
+    if (k.korea && out.length < max && estimatePx(itemArea(k), alt, o.viewH) >= MIN_PX_KOREA && front(k)) push(k);
+  }
+  // 넓이 순(넓이는 항목마다 한 번만 계산된다). 앞면 검사는 넓은 것부터 필요한 만큼만
+  const byArea = polities.slice().sort((a, b) => itemArea(b) - itemArea(a));
+  for (const it of byArea) {
+    if (out.length >= max) break;
+    if (used.has(it.id)) continue;
+    if (estimatePx(itemArea(it), alt, o.viewH) < MIN_PX) break; // 이 뒤로는 모두 더 작다
+    if (front(it)) push(it);
+  }
+  return out;
+}
+
+/**
+ * 겹침 없이 놓기(앞 순서부터). boxes: [{x, y, w, h, force?}] (x, y = 가운데). obstacles: 먼저 막아 둘 상자.
+ * force인 상자(고른 나라)는 겹쳐도 놓는다.
+ * @returns 놓인 상자의 번호 집합
+ */
+export function placeGreedy(boxes, obstacles = [], pad = 3) {
+  const placed = obstacles.map((b) => ({ l: b.x - b.w / 2, r: b.x + b.w / 2, t: b.y - b.h / 2, b: b.y + b.h / 2 }));
+  const kept = new Set();
+  boxes.forEach((b, i) => {
+    if (!b) return;
+    const r = { l: b.x - b.w / 2 - pad, r: b.x + b.w / 2 + pad, t: b.y - b.h / 2 - pad, b: b.y + b.h / 2 + pad };
+    const hit = placed.some((p) => r.l < p.r && r.r > p.l && r.t < p.b && r.b > p.t);
+    if (hit && !b.force) return;
+    placed.push(r);
+    kept.add(i);
+  });
+  return kept;
+}
+
+// ---- 글자 폭 재기(캔버스 한 개를 같이 쓴다. 이름마다 한 번만) ----
+let measureCtx = null;
+const widthCache = new Map();
+export function textWidth(text, font, sizePx) {
+  const key = `${font}|${text}`;
+  if (widthCache.has(key)) return widthCache.get(key);
+  let w = 0;
+  try {
+    if (!measureCtx && typeof document !== 'undefined') measureCtx = document.createElement('canvas').getContext('2d');
+    if (measureCtx) { measureCtx.font = font; w = measureCtx.measureText(text).width; }
+  } catch (e) { w = 0; }
+  if (!w) w = [...text].reduce((s, ch) => s + (ch.charCodeAt(0) > 0x2e80 ? sizePx : sizePx * 0.58), 0); // 대략(한글은 정사각형)
+  if (widthCache.size > 2000) widthCache.clear();
+  widthCache.set(key, w);
+  return w;
+}
