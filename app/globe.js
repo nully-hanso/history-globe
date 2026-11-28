@@ -336,8 +336,8 @@ export function createGlobe(container, handlers) {
     }
   }
 
-  function resize(w, h, offsetX) {
-    g.width(w).height(h).globeOffset([offsetX, 0]);
+  function resize(w, h, offsetX, offsetY = 0) {
+    g.width(w).height(h).globeOffset([offsetX, offsetY]);
   }
 
   // 카메라 움직임 알림: globe.gl onZoom은 하나만 받으므로 여기서 나눠 준다

@@ -169,61 +169,42 @@ button {
   inset: 0;
 }
 
-/* 대륙 카드 */
+/* 대륙 이동 버튼 (이름만) */
 .cards {
   position: absolute;
   left: 14px;
-  top: 10px;
-  bottom: 10px;
-  width: clamp(188px, 18.5vw, 240px);
+  top: 50%;
+  transform: translateY(-50%);
+  width: 124px;
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 8px;
   z-index: 2;
 }
 
 .card {
-  flex: 1 1 0;
   min-height: 48px;
-  max-height: 104px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 7px 12px 7px 7px;
-  border-radius: 14px;
+  padding: 0 12px;
+  border-radius: 999px;
   border: 1px solid var(--line);
   background: var(--glass);
-  text-align: left;
-  overflow: hidden;
+  font-size: 17px;
+  font-weight: 650;
+  color: rgba(232, 239, 252, 0.86);
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+  white-space: nowrap;
   transition: border-color 0.25s, box-shadow 0.25s, background 0.25s, transform 0.1s;
 }
 
-.card:active { transform: scale(0.98); }
+.card:active { transform: scale(0.97); }
 
 .card.selected {
+  color: #fff;
   border-color: rgba(255, 216, 160, 0.72);
   background: var(--glass-strong);
-  box-shadow: 0 0 0 1px rgba(255, 216, 160, 0.18), 0 0 16px var(--accent-glow);
+  box-shadow: 0 0 0 1px rgba(255, 216, 160, 0.18), 0 0 14px var(--accent-glow);
 }
-
-.card-map {
-  flex: 0 0 auto;
-  width: 46%;
-  height: 100%;
-  max-height: 88px;
-  border-radius: 9px;
-  background: #132a48;
-}
-
-.card-name {
-  font-size: 19px;
-  font-weight: 650;
-  color: rgba(232, 239, 252, 0.88);
-  letter-spacing: -0.01em;
-  word-break: keep-all;
-}
-
-.card.selected .card-name { color: #fff; }
 
 /* 설명 패널 */
 .panel {
@@ -300,6 +281,76 @@ button {
   line-height: 1.55;
   color: var(--text-dim);
   word-break: keep-all;
+}
+
+/* 같은 때 다른 곳에서는: 누르면 그 나라·사건으로 간다 */
+.related {
+  margin: 14px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.related-head {
+  margin: 0 0 9px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-dim);
+}
+
+.related-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.related-item {
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: "tag title" "tag sub";
+  column-gap: 10px;
+  row-gap: 1px;
+  align-items: center;
+  min-height: 58px;
+  padding: 8px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+  text-align: left;
+  transition: background 0.15s, transform 0.1s;
+}
+
+.related-item:active { background: rgba(255, 255, 255, 0.1); transform: scale(0.985); }
+
+.related-tag {
+  grid-area: tag;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+  color: #ffdcaa;
+  background: rgba(255, 200, 120, 0.13);
+}
+
+.related-item.k-event .related-tag { color: #bfe0ff; background: rgba(120, 180, 255, 0.15); }
+
+.related-title {
+  grid-area: title;
+  font-size: 19px;
+  font-weight: 700;
+  color: #fff;
+  word-break: keep-all;
+}
+
+.related-sub {
+  grid-area: sub;
+  font-size: 14px;
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
 }
 
 /* 더 볼거리(부모용): 작은 글씨, 접혀 있다가 누르면 펼친다 */
@@ -791,37 +842,45 @@ button {
 }
 .result-tag.event { color: #bfe0ff; background: rgba(120, 180, 255, 0.15); }
 
-/* ---------- 가로로 돌려 주세요 ---------- */
-.rotate {
-  position: fixed;
-  inset: 0;
-  display: none;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 22px;
-  background: var(--bg-0);
-  z-index: 50;
-  font-size: 26px;
-  font-weight: 700;
-}
-
-.rotate-icon {
-  width: 70px;
-  height: 104px;
-  border-radius: 14px;
-  border: 4px solid rgba(220, 230, 248, 0.85);
-  animation: turn 2.2s ease-in-out infinite;
-}
-
-@keyframes turn {
-  0%, 25% { transform: rotate(0deg); }
-  55%, 100% { transform: rotate(-90deg); }
-}
-
+/* ---------- 세로 화면 (iPad 세로) ---------- */
 @media (orientation: portrait) {
-  .rotate { display: flex; }
-  .app { visibility: hidden; }
+  .build { display: none; }
+  .top { padding: 0 12px; }
+  .meta { gap: 8px; }
+  .link-btn { padding: 0 11px; min-width: 52px; }
+
+  /* 대륙 버튼: 지구본 위쪽에 한 줄 */
+  .cards {
+    left: 10px;
+    right: 10px;
+    top: 10px;
+    transform: none;
+    width: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 7px;
+  }
+  .card { min-height: 44px; padding: 0 14px; font-size: 16px; }
+
+  /* 지구본은 패널 위쪽 공간만 쓴다(카메라 높이가 가로 화면과 같은 느낌이 되게) */
+  .globe { bottom: calc(40% + 10px); }
+
+  /* 설명 패널: 아래쪽, 높이를 고정해 지구본이 들썩이지 않게 */
+  .panel {
+    left: 12px;
+    right: 12px;
+    top: auto;
+    bottom: 10px;
+    transform: none;
+    width: auto;
+    height: 40%;
+    max-height: none;
+    padding: 16px 20px 14px;
+  }
+  .panel-title { margin-top: 8px; font-size: 27px; }
+  .panel-text { font-size: 21px; margin-top: 10px; }
+  .status { bottom: calc(40% + 20px); }
 }
 
 /* ---------- 오류 ---------- */
@@ -852,6 +911,6 @@ button {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .panel.fade, .rotate-icon { animation: none; }
-  .card, .knob, .pin-dot { transition: none; }
+  .panel.fade { animation: none; }
+  .card, .related-item, .knob, .pin-dot { transition: none; }
 }

@@ -272,6 +272,7 @@ export function createPanel(root) {
     const same = c.key != null && c.key === lastKey;
     lastKey = c.key != null ? c.key : null;
     if (!same) {
+      root.scrollTop = 0; // 새 나라·사건은 위에서부터 읽는다
       renderMore(c.more);
       renderEvidence(c.evidence);
     }
@@ -296,5 +297,40 @@ export function createPanel(root) {
   const press = bindLongPress(el.link, () => url);
   function resetPress() { press.reset(); }
 
-  return { show };
+  // 같은 때 다른 곳에서는
+  const relRoot = $('.related');
+  const relList = $('.related-list');
+  /**
+   * @param items [{ tag, title, sub, kind:'event'|'polity' }]
+   * @param onPick (index) => void
+   */
+  function setRelated(items, onPick) {
+    if (!relRoot) return;
+    relList.textContent = '';
+    relRoot.hidden = !items || items.length === 0;
+    (items || []).forEach((it, i) => {
+      const li = document.createElement('li');
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `related-item k-${it.kind}`;
+      const tag = document.createElement('span');
+      tag.className = 'related-tag';
+      tag.textContent = it.tag;
+      const title = document.createElement('span');
+      title.className = 'related-title';
+      title.textContent = it.title;
+      btn.append(tag, title);
+      if (it.sub) {
+        const sub = document.createElement('span');
+        sub.className = 'related-sub';
+        sub.textContent = it.sub;
+        btn.appendChild(sub);
+      }
+      btn.addEventListener('click', () => onPick(i));
+      li.appendChild(btn);
+      relList.appendChild(li);
+    });
+  }
+
+  return { show, setRelated };
 }
