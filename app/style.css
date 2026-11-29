@@ -172,6 +172,9 @@ button {
 .globe {
   position: absolute;
   inset: 0;
+  /* 이름표(CSS2D)는 매 프레임 아주 큰 z-index를 받는다. 지구본 칸 안에 가둬 패널·버튼 위로 올라오지 않게 */
+  z-index: 0;
+  isolation: isolate;
 }
 
 /* 대륙 이동 버튼 (이름만) */
@@ -1072,4 +1075,49 @@ button {
 @media (max-width: 900px) {
   .build { display: none; }
   .meta .link-btn { padding: 0 10px; min-width: 0; }
+}
+
+/* ---------- 폰(좁은 세로 화면) ---------- */
+.app { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 600px) {
+  .app { grid-template-rows: 48px minmax(0, 1fr) auto; }
+  .top { grid-template-columns: auto minmax(0, 1fr); gap: 8px; padding: 0 10px; }
+  .brand { display: none; }
+  .readout { font-size: 22px; white-space: nowrap; }
+  .meta {
+    justify-self: stretch; justify-content: flex-start; gap: 6px; min-width: 0;
+    overflow-x: auto; scrollbar-width: none; touch-action: pan-x;
+  }
+  .meta::-webkit-scrollbar { display: none; }
+  .meta > :first-child { margin-left: auto; }
+  .meta .link-btn { min-height: 38px; padding: 0 9px; font-size: 13.5px; flex: none; }
+  .view-switch { flex: none; }
+  .view-switch button { min-height: 32px; min-width: 0; padding: 0 9px; font-size: 13.5px; }
+
+  /* 대륙 버튼: 한 줄, 옆으로 밀어 보기 */
+  .cards {
+    left: 0; right: 0; top: 6px; padding: 0 10px;
+    flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; touch-action: pan-x;
+  }
+  .cards::-webkit-scrollbar { display: none; }
+  .card { flex: none; min-height: 38px; padding: 0 12px; font-size: 14.5px; }
+
+  /* 지구본을 크게: 패널을 조금 줄인다 */
+  .globe { top: 44px; bottom: calc(34% + 6px); }
+  .panel { height: 34%; left: 8px; right: 8px; bottom: 6px; padding: 12px 14px 10px; border-radius: 16px; }
+  .panel-title { margin-top: 6px; font-size: 22px; }
+  .panel-period { font-size: 15px; }
+  .panel-text { font-size: 17px; line-height: 1.55; margin-top: 8px; }
+  .panel-note, .panel-influence { font-size: 15px; }
+  .status { bottom: calc(34% + 14px); font-size: 15px; }
+  .listview { left: 8px; right: 8px; top: 6px; bottom: calc(34% + 14px); }
+  .list-grid { grid-template-columns: minmax(0, 1fr); }
+}
+/* 폰이나 낮은 화면: 연도 막대를 얇게 */
+@media (max-width: 600px), (max-height: 500px) {
+  .timeline { padding-top: 2px; padding-bottom: calc(6px + var(--safe-b)); }
+  .overview { height: 42px; margin-bottom: 6px; }
+  .nudge { flex: 0 0 44px; height: 88px; font-size: 18px; }
+  .detail { height: 88px; }
+  .bubble { display: none; } /* 해는 위 막대 큰 글씨로 보인다 */
 }

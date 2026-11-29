@@ -9,6 +9,8 @@ Steps (see tools/README.md for the Korean description):
   1. unzip     raw/*.zip -> raw/*/extracted/          (skipped if already extracted)
   2. normalize Cliopatria -> CONTRACT properties {id,qid,name,type,from,to}
   3. simplify  mapshaper (Visvalingam weighted, keep-shapes) on the whole layer
+  3b. coast    clip to land traced from the NE1 relief, so coasts match the globe texture
+               (Cliopatria coasts are a ~7 km staircase; very visible in Europe). Parts fully at sea stay as they were.
   4. korea     time-aware clip of data/korea/korea.geojson (D18), skipped if missing
   5. clean     drop tiny parts/holes, round to 0.01 deg
   6. chunk     data/chunks/*.json + data/manifest.json
@@ -342,6 +344,58 @@ def step_simplify(interval):
                    "-simplify", "visvalingam", "weighted", "interval=%d" % interval, "keep-shapes",
                    "-o", dst, "format=geojson", "precision=0.0001"])
     return dst
+
+
+# ----------------------------------------------------------- coast clip
+LAND = os.path.join(WORK, "land.geojson")
+LAND_INTERVAL_M = 5000  # 땅 모양 단순화. 2000이면 해안 꼭짓점이 너무 많아 조각이 1.5MB를 넘는다
+
+
+def step_land():
+    """NE1 지형 그림에서 땅 모양을 뽑는다(바다는 고른 파란색). 한 번 만들면 다시 쓴다."""
+    if os.path.exists(LAND):
+        return LAND
+    log("[3b] land mask from NE1")
+    import numpy as np
+    from PIL import Image
+    Image.MAX_IMAGE_PIXELS = None
+    a = np.asarray(Image.open(NE1_TIF).convert("RGB")).astype(np.int16)
+    H, W, _ = a.shape
+    R, G, B = a[..., 0], a[..., 1], a[..., 2]
+    land = ~((B - R > 60) & (B > 185) & (G - R > 35))
+    # 줄마다 땅 덩어리를 찾고, 바로 위 줄과 같은 덩어리는 이어 붙여 직사각형으로
+    dx, dy = 360.0 / W, 180.0 / H
+    rects, open_ = [], {}
+    for y in range(H + 1):
+        cur = {}
+        if y < H:
+            d = np.diff(np.concatenate(([0], land[y].view(np.int8), [0])))
+            for s0, e0 in zip(np.where(d == 1)[0].tolist(), np.where(d == -1)[0].tolist()):
+                cur[(s0, e0)] = open_.pop((s0, e0), y)
+        rects += [(s0, e0, y0, y) for (s0, e0), y0 in open_.items()]
+        open_ = cur
+    feats = []
+    for s0, e0, y0, y1 in rects:
+        x0, x1, t, b = -180 + s0 * dx, -180 + e0 * dx, 90 - y0 * dy, 90 - y1 * dy
+        feats.append({"type": "Feature", "properties": {}, "geometry": {"type": "Polygon", "coordinates": [
+            [[x0, b], [x1, b], [x1, t], [x0, t], [x0, b]]]}})
+    rects_path = os.path.join(WORK, "land_rects.geojson")
+    write_json(rects_path, fc(feats))
+    run_mapshaper(["-i", rects_path, "-dissolve", "-simplify", "visvalingam", f"interval={LAND_INTERVAL_M}", "keep-shapes",
+                   "-filter-slivers", "min-area=30km2", "-o", LAND, "format=geojson", "precision=0.001"])
+    os.remove(rects_path)
+    return LAND
+
+
+def step_coast(simplified):
+    log("[3b] clip to coast")
+    dst = os.path.join(WORK, "02c_coast.geojson")
+    land = step_land()
+    # 자른 뒤 한 번 더 단순화(나라 경계와 해안이 만나는 곳에 생긴 잔 꼭짓점 정리). 좌표는 나중에 0.01°로 반올림한다.
+    run_mapshaper(["-i", simplified, "string-fields=id,qid,name,type", "-clip", land,
+                   "-simplify", "visvalingam", "weighted", f"interval={SIMPLIFY_INTERVAL_M}", "keep-shapes",
+                   "-o", dst, "format=geojson", "precision=0.001"])
+    return {f["properties"]["id"]: f["geometry"] for f in read_json(dst)["features"] if f.get("geometry")}
 
 
 # ----------------------------------------------------------- korea clip
@@ -779,6 +833,13 @@ def main():
     else:
         log("[2-3] reusing", os.path.relpath(simplified, ROOT))
     feats = read_json(simplified)["features"]
+    coast = step_coast(simplified)
+    kept = 0
+    for f in feats:  # 바다에만 있던 조각(작은 섬 나라)은 자르지 않고 그대로 둔다
+        g = coast.get(f["properties"].get("id"))
+        if g: f["geometry"] = g
+        else: kept += 1
+    log("  coast clip: %d features, %d left as they were (no land under them)" % (len(feats), kept))
     for f in feats:  # mapshaper may emit null props as missing
         p = f["properties"]
         p["qid"] = p.get("qid") or None

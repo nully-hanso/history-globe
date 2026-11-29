@@ -40,7 +40,7 @@ export function preventPageGestures() {
   document.addEventListener('gesturestart', block, { passive: false });
   document.addEventListener('gesturechange', block, { passive: false });
   document.addEventListener('touchmove', (e) => {
-    if (e.touches.length > 1 || !e.target.closest('.scroll')) e.preventDefault();
+    if (e.touches.length > 1 || !e.target.closest('.scroll, .scroll-x')) e.preventDefault();
   }, { passive: false });
   document.addEventListener('dblclick', block, { passive: false });
   document.addEventListener('contextmenu', (e) => {
