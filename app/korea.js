@@ -499,7 +499,10 @@ function renderPanel() {
       e.style.setProperty('--era', era.color);
       head.appendChild(e);
     }
-    if (p.songs && p.songs.length) head.appendChild(el('span', 'panel-kicker ksong', '🎵 노래에 나와요'));
+    if (p.songs && p.songs.length) {
+      const which = p.songs.map((x) => (x === '100' ? '100명' : x === '40' ? '40명' : null)).filter(Boolean).join('·');
+      head.appendChild(el('span', 'panel-kicker ksong', `🎵 ${which} 노래`));
+    }
     title.textContent = p.name_ko;
     if (p.hanja) title.appendChild(el('span', 'khanja', ` ${p.hanja}`));
     period.textContent = p.life || '';
