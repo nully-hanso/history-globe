@@ -81,3 +81,52 @@ export function showFatal(message) {
 }
 
 document.getElementById('fatalReload')?.addEventListener('click', () => location.reload());
+
+/**
+ * 가로로 밀어 보는 줄(대륙 버튼, 한국사 연표 막대). iPad Safari에서 페이지 터치를 막아 둔 탓에
+ * 기본 가로 스크롤이 안 먹는 경우가 있어, 손가락으로 끄는 만큼 직접 scrollLeft를 옮긴다.
+ * 8px 넘게 끌면 끌기로 보고, 그 뒤의 click은 막는다(버튼이 눌리지 않게). 넘칠 때만 움직인다.
+ */
+export function enableDragScroll(el) {
+  let start = null;
+  let dragged = false;
+  el.style.touchAction = 'none';
+  el.addEventListener('pointerdown', (e) => {
+    if (el.scrollWidth <= el.clientWidth + 1) return;
+    start = { x: e.clientX, left: el.scrollLeft, id: e.pointerId, t: e.timeStamp, lastX: e.clientX, v: 0 };
+    dragged = false;
+  });
+  el.addEventListener('pointermove', (e) => {
+    if (!start || e.pointerId !== start.id) return;
+    const dx = e.clientX - start.x;
+    if (!dragged && Math.abs(dx) > 8) {
+      dragged = true;
+      try { el.setPointerCapture(e.pointerId); } catch (err) { /* 오래된 Safari */ }
+    }
+    if (dragged) {
+      el.scrollLeft = start.left - dx;
+      const dt = Math.max(1, e.timeStamp - start.t);
+      start.v = (e.clientX - start.lastX) / dt;
+      start.lastX = e.clientX;
+      start.t = e.timeStamp;
+    }
+  });
+  const end = (e) => {
+    if (!start || e.pointerId !== start.id) return;
+    // 손을 뗄 때 조금 더 미끄러지게
+    let v = start.v * 16;
+    start = null;
+    if (!dragged || Math.abs(v) < 1) return;
+    const step = () => {
+      el.scrollLeft -= v;
+      v *= 0.92;
+      if (Math.abs(v) > 0.5) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  el.addEventListener('pointerup', end);
+  el.addEventListener('pointercancel', end);
+  el.addEventListener('click', (e) => {
+    if (dragged) { e.preventDefault(); e.stopPropagation(); dragged = false; }
+  }, true);
+}

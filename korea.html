@@ -17,7 +17,7 @@
   <!-- index.html과 같은 방식: BUILD가 바뀌면 모듈·데이터 주소가 모두 바뀐다. index.html의 BUILD와 같게 올린다. -->
   <script async src="https://cdn.jsdelivr.net/npm/es-module-shims@1.10.1/dist/es-module-shims.js"></script>
   <script>
-    const BUILD = "2026.11.29-15";
+    const BUILD = "2026.11.29-17";
     window.HG_BUILD = BUILD;
     (function () {
       var v = '?v=' + encodeURIComponent(BUILD);
@@ -42,6 +42,7 @@
     <header class="ktop">
       <a class="kback" href="./" id="toGlobe"><span aria-hidden="true">🌏</span> 지구본</a>
       <h1 class="ktitle">우리나라 역사</h1>
+      <a class="kback kquiz" href="quiz.html">퀴즈</a>
       <div class="ktabs" role="tablist" aria-label="보기">
         <button type="button" role="tab" data-tab="map" aria-selected="true">시대 지도</button>
         <button type="button" role="tab" data-tab="people" aria-selected="false">인물</button>

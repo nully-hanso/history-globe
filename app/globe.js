@@ -168,7 +168,8 @@ export function createGlobe(container, handlers) {
     if (Math.hypot(e.clientX - d.x, e.clientY - d.y) > TAP_MOVE_PX) return;
     const r = container.getBoundingClientRect();
     const coords = g.toGlobeCoords(e.clientX - r.left, e.clientY - r.top);
-    if (coords) handlers.onTap(coords); // 지구 밖(우주)을 누르면 아무 일도 없다
+    // 지구 밖(우주)을 누르면 coords가 없다. 작은 나라 고르기를 돕도록 화면 자리도 함께 넘긴다
+    handlers.onTap(coords, { x: e.clientX - r.left, y: e.clientY - r.top });
   });
 
   const controls = g.controls();
@@ -359,6 +360,8 @@ export function createGlobe(container, handlers) {
   return {
     setFeatures, needsFeatures, setEvents, setLabels, setSelected, setSelectedEvent, setTexture, resize, flyTo,
     pointOfView: () => g.pointOfView(),
+    /** 경도·위도 → 지구본 칸 안 화면 좌표 {x, y} */
+    screenOf: (lat, lng) => g.getScreenCoords(lat, lng, 0),
     onZoom: (fn) => { zoomFns.push(fn); },
     height: () => g.height(),
     canvas: () => g.renderer().domElement,

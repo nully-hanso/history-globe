@@ -1,0 +1,334 @@
+{
+ "note": "수도·랜드마크 위치는 널리 확립된 사실만 골랐다. 표기는 외교부 국가 정보(튀르키예, 키이우 등)를 따른다. 법으로 정한 수도가 없는 스위스는 뺐고, 네덜란드는 헌법상 수도 암스테르담.",
+ "countries": [
+  {
+   "iso": "KR",
+   "name_ko": "대한민국",
+   "capital_ko": "서울",
+   "region": "아시아"
+  },
+  {
+   "iso": "JP",
+   "name_ko": "일본",
+   "capital_ko": "도쿄",
+   "region": "아시아"
+  },
+  {
+   "iso": "CN",
+   "name_ko": "중국",
+   "capital_ko": "베이징",
+   "region": "아시아"
+  },
+  {
+   "iso": "MN",
+   "name_ko": "몽골",
+   "capital_ko": "울란바토르",
+   "region": "아시아"
+  },
+  {
+   "iso": "VN",
+   "name_ko": "베트남",
+   "capital_ko": "하노이",
+   "region": "아시아"
+  },
+  {
+   "iso": "TH",
+   "name_ko": "태국",
+   "capital_ko": "방콕",
+   "region": "아시아"
+  },
+  {
+   "iso": "PH",
+   "name_ko": "필리핀",
+   "capital_ko": "마닐라",
+   "region": "아시아"
+  },
+  {
+   "iso": "ID",
+   "name_ko": "인도네시아",
+   "capital_ko": "자카르타",
+   "region": "아시아"
+  },
+  {
+   "iso": "MY",
+   "name_ko": "말레이시아",
+   "capital_ko": "쿠알라룸푸르",
+   "region": "아시아"
+  },
+  {
+   "iso": "IN",
+   "name_ko": "인도",
+   "capital_ko": "뉴델리",
+   "region": "아시아"
+  },
+  {
+   "iso": "PK",
+   "name_ko": "파키스탄",
+   "capital_ko": "이슬라마바드",
+   "region": "아시아"
+  },
+  {
+   "iso": "NP",
+   "name_ko": "네팔",
+   "capital_ko": "카트만두",
+   "region": "아시아"
+  },
+  {
+   "iso": "IR",
+   "name_ko": "이란",
+   "capital_ko": "테헤란",
+   "region": "아시아"
+  },
+  {
+   "iso": "IQ",
+   "name_ko": "이라크",
+   "capital_ko": "바그다드",
+   "region": "아시아"
+  },
+  {
+   "iso": "SA",
+   "name_ko": "사우디아라비아",
+   "capital_ko": "리야드",
+   "region": "아시아"
+  },
+  {
+   "iso": "TR",
+   "name_ko": "튀르키예",
+   "capital_ko": "앙카라",
+   "region": "아시아"
+  },
+  {
+   "iso": "KZ",
+   "name_ko": "카자흐스탄",
+   "capital_ko": "아스타나",
+   "region": "아시아"
+  },
+  {
+   "iso": "GB",
+   "name_ko": "영국",
+   "capital_ko": "런던",
+   "region": "유럽"
+  },
+  {
+   "iso": "FR",
+   "name_ko": "프랑스",
+   "capital_ko": "파리",
+   "region": "유럽"
+  },
+  {
+   "iso": "DE",
+   "name_ko": "독일",
+   "capital_ko": "베를린",
+   "region": "유럽"
+  },
+  {
+   "iso": "IT",
+   "name_ko": "이탈리아",
+   "capital_ko": "로마",
+   "region": "유럽"
+  },
+  {
+   "iso": "ES",
+   "name_ko": "스페인",
+   "capital_ko": "마드리드",
+   "region": "유럽"
+  },
+  {
+   "iso": "PT",
+   "name_ko": "포르투갈",
+   "capital_ko": "리스본",
+   "region": "유럽"
+  },
+  {
+   "iso": "GR",
+   "name_ko": "그리스",
+   "capital_ko": "아테네",
+   "region": "유럽"
+  },
+  {
+   "iso": "RU",
+   "name_ko": "러시아",
+   "capital_ko": "모스크바",
+   "region": "유럽"
+  },
+  {
+   "iso": "UA",
+   "name_ko": "우크라이나",
+   "capital_ko": "키이우",
+   "region": "유럽"
+  },
+  {
+   "iso": "PL",
+   "name_ko": "폴란드",
+   "capital_ko": "바르샤바",
+   "region": "유럽"
+  },
+  {
+   "iso": "CZ",
+   "name_ko": "체코",
+   "capital_ko": "프라하",
+   "region": "유럽"
+  },
+  {
+   "iso": "HU",
+   "name_ko": "헝가리",
+   "capital_ko": "부다페스트",
+   "region": "유럽"
+  },
+  {
+   "iso": "AT",
+   "name_ko": "오스트리아",
+   "capital_ko": "빈",
+   "region": "유럽"
+  },
+  {
+   "iso": "BE",
+   "name_ko": "벨기에",
+   "capital_ko": "브뤼셀",
+   "region": "유럽"
+  },
+  {
+   "iso": "NL",
+   "name_ko": "네덜란드",
+   "capital_ko": "암스테르담",
+   "region": "유럽"
+  },
+  {
+   "iso": "DK",
+   "name_ko": "덴마크",
+   "capital_ko": "코펜하겐",
+   "region": "유럽"
+  },
+  {
+   "iso": "SE",
+   "name_ko": "스웨덴",
+   "capital_ko": "스톡홀름",
+   "region": "유럽"
+  },
+  {
+   "iso": "NO",
+   "name_ko": "노르웨이",
+   "capital_ko": "오슬로",
+   "region": "유럽"
+  },
+  {
+   "iso": "FI",
+   "name_ko": "핀란드",
+   "capital_ko": "헬싱키",
+   "region": "유럽"
+  },
+  {
+   "iso": "IE",
+   "name_ko": "아일랜드",
+   "capital_ko": "더블린",
+   "region": "유럽"
+  },
+  {
+   "iso": "EG",
+   "name_ko": "이집트",
+   "capital_ko": "카이로",
+   "region": "아프리카"
+  },
+  {
+   "iso": "MA",
+   "name_ko": "모로코",
+   "capital_ko": "라바트",
+   "region": "아프리카"
+  },
+  {
+   "iso": "KE",
+   "name_ko": "케냐",
+   "capital_ko": "나이로비",
+   "region": "아프리카"
+  },
+  {
+   "iso": "ET",
+   "name_ko": "에티오피아",
+   "capital_ko": "아디스아바바",
+   "region": "아프리카"
+  },
+  {
+   "iso": "NG",
+   "name_ko": "나이지리아",
+   "capital_ko": "아부자",
+   "region": "아프리카"
+  },
+  {
+   "iso": "GH",
+   "name_ko": "가나",
+   "capital_ko": "아크라",
+   "region": "아프리카"
+  },
+  {
+   "iso": "US",
+   "name_ko": "미국",
+   "capital_ko": "워싱턴 D.C.",
+   "region": "아메리카"
+  },
+  {
+   "iso": "CA",
+   "name_ko": "캐나다",
+   "capital_ko": "오타와",
+   "region": "아메리카"
+  },
+  {
+   "iso": "MX",
+   "name_ko": "멕시코",
+   "capital_ko": "멕시코시티",
+   "region": "아메리카"
+  },
+  {
+   "iso": "CU",
+   "name_ko": "쿠바",
+   "capital_ko": "아바나",
+   "region": "아메리카"
+  },
+  {
+   "iso": "BR",
+   "name_ko": "브라질",
+   "capital_ko": "브라질리아",
+   "region": "아메리카"
+  },
+  {
+   "iso": "AR",
+   "name_ko": "아르헨티나",
+   "capital_ko": "부에노스아이레스",
+   "region": "아메리카"
+  },
+  {
+   "iso": "CL",
+   "name_ko": "칠레",
+   "capital_ko": "산티아고",
+   "region": "아메리카"
+  },
+  {
+   "iso": "PE",
+   "name_ko": "페루",
+   "capital_ko": "리마",
+   "region": "아메리카"
+  },
+  {
+   "iso": "CO",
+   "name_ko": "콜롬비아",
+   "capital_ko": "보고타",
+   "region": "아메리카"
+  },
+  {
+   "iso": "AU",
+   "name_ko": "오스트레일리아",
+   "capital_ko": "캔버라",
+   "region": "오세아니아"
+  },
+  {
+   "iso": "NZ",
+   "name_ko": "뉴질랜드",
+   "capital_ko": "웰링턴",
+   "region": "오세아니아"
+  }
+ ],
+ "extra_names": {
+  "KH": "캄보디아",
+  "PA": "파나마",
+  "JO": "요르단"
+ }
+}

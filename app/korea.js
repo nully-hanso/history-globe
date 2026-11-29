@@ -6,7 +6,7 @@
 import { versioned, DEV } from './config.js';
 import { formatYear } from './years.js';
 import { normalizeMore, normalizeSources, makeLongPressLink } from './panel.js';
-import { checkVersion, preventPageGestures } from './shell.js';
+import { checkVersion, preventPageGestures, enableDragScroll } from './shell.js';
 import { colorFor, rgba, strokeOf } from './colors.js';
 
 const SVGNS = 'http://www.w3.org/2000/svg';
@@ -596,6 +596,7 @@ function wire() {
 async function boot() {
   checkVersion();
   preventPageGestures();
+  enableDragScroll($('eras'));
   wire();
   try {
     await load();

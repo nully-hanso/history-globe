@@ -9,7 +9,7 @@ import { createGlobe } from './globe.js';
 import { createTimeline } from './timeline.js';
 import { createCards } from './cards.js';
 import { createPanel, normalizeSources } from './panel.js';
-import { checkVersion, preventPageGestures, setupAttribution, showFatal } from './shell.js';
+import { checkVersion, preventPageGestures, setupAttribution, showFatal, enableDragScroll } from './shell.js';
 import { pickLabels, labelAnchor, setAnchorHints } from './labels.js';
 import { createSearch } from './search.js';
 import { pickRelated, regionOf } from './related.js';
@@ -337,6 +337,32 @@ function polityAt(coords) {
   if (!hits.length) return null;
   hits.sort((a, b) => (b.korea ? 1 : 0) - (a.korea ? 1 : 0) || itemArea(a) - itemArea(b));
   return hits[0];
+}
+
+// 화면에서 아주 작게 보이는 나라(도시 국가·섬 나라·작은 문명)는 손가락으로 정확히 누르기 어렵다.
+// 누른 자리에서 TAP_SLOP_PX 안에 화면 크기 SMALL_PX 미만인 나라의 이름 자리가 있으면 그 나라를 고른다
+// (바다를 눌렀거나, 큰 나라 가장자리를 눌렀어도). 가장 가까운 것 하나.
+const TAP_SLOP_PX = 24;
+const SMALL_PX = 40;
+function smallPolityNear(screen) {
+  if (!screen || !visible.polities.length || !globe.screenOf) return null;
+  const pov = globe.pointOfView();
+  const rad = Math.PI / 180;
+  const facing = (lat, lng) => Math.sin(lat * rad) * Math.sin(pov.lat * rad) + Math.cos(lat * rad) * Math.cos(pov.lat * rad) * Math.cos((lng - pov.lng) * rad) > 0.2;
+  let best = null;
+  for (const p of visible.polities) {
+    const [lng, lat] = labelAnchor(p);
+    if (!facing(lat, lng)) continue;
+    const a = globe.screenOf(lat, lng);
+    const d = Math.hypot(a.x - screen.x, a.y - screen.y);
+    if (d > TAP_SLOP_PX || (best && d >= best.d)) continue;
+    const [w, s, e, n] = itemBBox(p);
+    const c1 = globe.screenOf(s, w);
+    const c2 = globe.screenOf(n, e);
+    if (Math.hypot(c1.x - c2.x, c1.y - c2.y) >= SMALL_PX) continue;
+    best = { item: p, coords: { lat, lng }, d };
+  }
+  return best;
 }
 
 function selectPolity(item, coords) {
@@ -709,6 +735,7 @@ async function boot() {
   $('build').textContent = BUILD;
   checkVersion();
   preventPageGestures();
+  enableDragScroll($('cards'));
   setupAttribution();
 
   timeline = createTimeline({
@@ -741,8 +768,10 @@ async function boot() {
     globe = createGlobe($('globe'), {
       onEventTap: (id) => selectEvent(id),
       // 탭한 자리의 나라를 직접 찾는다. 없으면(바다 등) 선택을 푼다
-      onTap: (coords) => {
-        const hit = polityAt(coords);
+      onTap: (coords, screen) => {
+        const near = smallPolityNear(screen);
+        if (near) { selectPolity(near.item, near.coords); return; }
+        const hit = coords && polityAt(coords);
         if (hit) selectPolity(hit, coords);
         else clearSelection();
       },
