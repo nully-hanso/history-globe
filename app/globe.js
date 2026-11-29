@@ -152,6 +152,8 @@ export function createGlobe(container, handlers) {
   const T = threeFrom(g);
   const lmMeshes = new Map();
   let lmKey = '';
+  let lmEvents = new Set();
+  let lmList = [];
   // 지구본 카메라는 늘 지구 가운데를 내려다봐서, 똑바로 선 모형은 위에서 본 점처럼 보인다.
   // 북쪽이 위인 보통 화면에서 3/4 모습으로 보이도록 모형을 남쪽(화면 아래)으로 55° 눕힌다.
   g.objectLat('lat').objectLng('lng').objectAltitude(() => GLOBE.koreaAltitude)
@@ -166,6 +168,9 @@ export function createGlobe(container, handlers) {
     const key = list.map((l) => l.id).join(',');
     if (key === lmKey) return;
     lmKey = key;
+    lmEvents = new Set(list.map((l) => l.event));
+    lmList = list;
+    pinIds = new Set(['\u0000']); // 핀 자리를 다시 계산하게
     g.objectsData(list);
   }
 
@@ -244,6 +249,8 @@ export function createGlobe(container, handlers) {
   }
 
   function setEvents(events) {
+    // 3D 모형이 서 있는 사건은 핀을 그리지 않는다(핀이 모형을 가린다. 모형을 누르면 그 사건이 열린다)
+    events = events.filter((e) => !lmEvents.has(e.id));
     const next = new Set(events.map((e) => e.id));
     if (sameIds(pinIds, next)) return;
     pinIds = next;
@@ -253,6 +260,10 @@ export function createGlobe(container, handlers) {
       let pin = pins.get(ev.id);
       if (!pin) { pin = { kind: 'pin', id: ev.id, name: ev.name_ko, lat: ev.lat, lng: ev.lng, alt: PIN_ALT, el: makePin(ev) }; pins.set(ev.id, pin); }
       pin.el.classList.toggle('labeled', labeled);
+      // 3D 모형 바로 옆의 다른 사건 핀은 모형 밑동을 가리지 않게 남쪽으로 조금 비켜 놓는다
+      const lm = lmList.find((l) => Math.abs(l.lat - ev.lat) < 0.8 && Math.abs(l.lng - ev.lng) < 0.8);
+      pin.lat = lm ? lm.lat - 0.9 : ev.lat;
+      pin.lng = ev.lng;
       return pin;
     });
     pushHtml();
@@ -385,6 +396,14 @@ export function createGlobe(container, handlers) {
     /** 경도·위도 → 지구본 칸 안 화면 좌표 {x, y} */
     screenOf: (lat, lng) => g.getScreenCoords(lat, lng, 0),
     setLandmarks,
+    /** 3D 보기 창에 쓸 three 생성자(장면·카메라·그리기·빛은 지구본 것에서 꺼낸다) */
+    three: () => ({
+      ...T,
+      Scene: g.scene().constructor,
+      Camera: g.camera().constructor,
+      Renderer: g.renderer().constructor,
+      Lights: g.lights().map((l) => l.constructor),
+    }),
     onZoom: (fn) => { zoomFns.push(fn); },
     height: () => g.height(),
     canvas: () => g.renderer().domElement,

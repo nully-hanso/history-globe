@@ -14,7 +14,7 @@ import { pickLabels, labelAnchor, setAnchorHints } from './labels.js';
 import { createSearch } from './search.js';
 import { pickRelated, regionOf } from './related.js';
 import { createListView } from './listview.js';
-import { LANDMARKS } from './landmarks3d.js';
+import { LANDMARKS, openViewer } from './landmarks3d.js';
 
 // index.html의 감시 타이머에게 "모듈이 제대로 실행됨"을 알린다(못 받으면 12초 뒤 오류 안내)
 window.__hgBooted = true;
@@ -133,8 +133,8 @@ function doUpdate() {
     }
   }
   const events = data.eventsNear(year, eventWindow(timeline.span));
+  globe.setLandmarks(year); // 먼저: 모형이 선 사건의 핀은 setEvents에서 뺀다
   globe.setEvents(events);
-  globe.setLandmarks(year);
   // 고른 사건이 보이는 범위를 벗어나면 선택을 푼다
   if (selection && selection.kind === 'event' && !events.some((e) => e.id === selection.id)) clearSelection();
 
@@ -776,6 +776,15 @@ async function boot() {
   $('yearReadout').textContent = formatYear(START.year);
 
   panel = createPanel($('panel'));
+  // 3D 모형이 있는 사건을 보일 때만 '3D로 돌려 보기' 단추를 켠다
+  let view3dItem = null;
+  const showPanel = panel.show;
+  panel.show = (c) => {
+    view3dItem = c && typeof c.key === 'string' ? LANDMARKS.find((l) => `e:${l.event}` === c.key) || null : null;
+    $('view3d').hidden = !view3dItem;
+    showPanel(c);
+  };
+  $('view3d').addEventListener('click', () => { if (view3dItem) openViewer(globe.three(), view3dItem); });
   showIdle();
   setupLabelToggle();
   cards = createCards($('cards'), CONTINENTS, { onSelect: (c) => selectContinent(c) });

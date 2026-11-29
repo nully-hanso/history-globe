@@ -110,3 +110,89 @@ export function buildCheomseongdae(T) {
 export const LANDMARKS = [
   { id: 'cheomseongdae', name: '첨성대', event: 'e-cheomseongdae-632', lat: 35.8347, lng: 129.2190, from: 632, build: buildCheomseongdae },
 ];
+
+/**
+ * 3D로 돌려 보기 창: 모형 하나를 가운데 두고 손가락으로 돌린다(손을 떼면 천천히 저절로 돈다).
+ * K: globe.three() — 장면·카메라·그리기·빛 생성자는 지구본 것을 그대로 쓴다.
+ */
+export function openViewer(K, lm) {
+  const wrap = document.createElement('div');
+  wrap.className = 'viewer3d';
+  wrap.setAttribute('role', 'dialog');
+  wrap.setAttribute('aria-label', `${lm.name} 3D`);
+  const head = document.createElement('div');
+  head.className = 'viewer3d-head';
+  const title = document.createElement('h2');
+  title.textContent = lm.name;
+  const close = document.createElement('button');
+  close.type = 'button';
+  close.className = 'viewer3d-close';
+  close.textContent = '닫기';
+  head.append(title, close);
+  const canvas = document.createElement('canvas');
+  canvas.className = 'viewer3d-canvas';
+  const hint = document.createElement('p');
+  hint.className = 'viewer3d-hint';
+  hint.textContent = '손가락으로 밀어서 돌려 보세요';
+  wrap.append(head, canvas, hint);
+  document.body.appendChild(wrap);
+
+  const renderer = new K.Renderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+  const scene = new K.Scene();
+  const [Ambient, Directional] = K.Lights;
+  if (Ambient) scene.add(new Ambient(0xffffff, 0.8));
+  if (Directional) {
+    const sun = new Directional(0xffffff, 2.6);
+    sun.position.set(3, -4, 6);
+    scene.add(sun);
+  }
+  const holder = new K.Mesh(); // 빈 그릇(돌리기용)
+  const model = lm.build(K);
+  model.position.z = -SCALE / 2; // 가운데가 돌림 중심에 오게
+  holder.add(model);
+  holder.rotation.x = -Math.PI / 2 + 0.35; // +Z(하늘)를 화면 위로, 조금 내려다보게
+  scene.add(holder);
+  const cam = new K.Camera(35, 1, 0.1, 100);
+  cam.position.set(0, 0, SCALE * 2.6);
+
+  let spin = 0.6; // 저절로 도는 빠르기(라디안/초)
+  let yaw = 0.4;
+  let drag = null;
+  canvas.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, yaw }; try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* 오래된 Safari */ } });
+  canvas.addEventListener('pointermove', (e) => { if (drag) yaw = drag.yaw + (e.clientX - drag.x) * 0.012; });
+  const up = () => { drag = null; };
+  canvas.addEventListener('pointerup', up);
+  canvas.addEventListener('pointercancel', up);
+
+  function size() {
+    const r = canvas.getBoundingClientRect();
+    renderer.setSize(r.width, r.height, false);
+    cam.aspect = r.width / Math.max(1, r.height);
+    cam.updateProjectionMatrix();
+  }
+  size();
+  window.addEventListener('resize', size);
+  let last = performance.now();
+  let raf = 0;
+  function frame(t) {
+    const dt = Math.min(0.05, (t - last) / 1000);
+    last = t;
+    if (!drag) yaw += spin * dt;
+    holder.rotation.z = yaw; // 위아래 축(+Z)을 중심으로 돈다
+    renderer.render(scene, cam);
+    raf = requestAnimationFrame(frame);
+  }
+  raf = requestAnimationFrame(frame);
+
+  function done() {
+    cancelAnimationFrame(raf);
+    window.removeEventListener('resize', size);
+    renderer.dispose();
+    model.geometry.dispose();
+    model.material.dispose();
+    wrap.remove();
+  }
+  close.addEventListener('click', done);
+  wrap.addEventListener('click', (e) => { if (e.target === wrap) done(); });
+}
