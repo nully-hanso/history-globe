@@ -14,6 +14,7 @@ import { pickLabels, labelAnchor, setAnchorHints } from './labels.js';
 import { createSearch } from './search.js';
 import { pickRelated, regionOf } from './related.js';
 import { createListView } from './listview.js';
+import { LANDMARKS } from './landmarks3d.js';
 
 // index.html의 감시 타이머에게 "모듈이 제대로 실행됨"을 알린다(못 받으면 12초 뒤 오류 안내)
 window.__hgBooted = true;
@@ -133,6 +134,7 @@ function doUpdate() {
   }
   const events = data.eventsNear(year, eventWindow(timeline.span));
   globe.setEvents(events);
+  globe.setLandmarks(year);
   // 고른 사건이 보이는 범위를 벗어나면 선택을 푼다
   if (selection && selection.kind === 'event' && !events.some((e) => e.id === selection.id)) clearSelection();
 
@@ -342,6 +344,24 @@ function polityAt(coords) {
 // 화면에서 아주 작게 보이는 나라(도시 국가·섬 나라·작은 문명)는 손가락으로 정확히 누르기 어렵다.
 // 누른 자리에서 TAP_SLOP_PX 안에 화면 크기 SMALL_PX 미만인 나라의 이름 자리가 있으면 그 나라를 고른다
 // (바다를 눌렀거나, 큰 나라 가장자리를 눌렀어도). 가장 가까운 것 하나.
+// 3D 랜드마크를 누르면 그 사건을 연다(사건 핀 범위 밖이면 그해로 옮겨서)
+function landmarkNear(screen) {
+  if (!screen || !globe.screenOf) return null;
+  const pov = globe.pointOfView();
+  for (const l of LANDMARKS) {
+    if (timeline.year < l.from) continue;
+    const dLat = l.lat - pov.lat, dLng = l.lng - pov.lng;
+    if (Math.abs(dLat) > 80 || Math.abs(((dLng + 540) % 360) - 180) > 80) continue;
+    const a = globe.screenOf(l.lat, l.lng);
+    if (Math.hypot(a.x - screen.x, a.y - (screen.y + 14)) <= 30) return l; // 모형은 위로 솟아 있어 누른 자리보다 조금 아래가 밑동
+  }
+  return null;
+}
+function selectLandmark(l) {
+  const ev = data.eventById(l.event);
+  if (ev && (ev.reviewed === true || DEV)) goToResult({ kind: 'event', id: ev.id });
+}
+
 const TAP_SLOP_PX = 24;
 const SMALL_PX = 40;
 function smallPolityNear(screen) {
@@ -769,6 +789,8 @@ async function boot() {
       onEventTap: (id) => selectEvent(id),
       // 탭한 자리의 나라를 직접 찾는다. 없으면(바다 등) 선택을 푼다
       onTap: (coords, screen) => {
+        const lm = landmarkNear(screen);
+        if (lm) { selectLandmark(lm); return; }
         const near = smallPolityNear(screen);
         if (near) { selectPolity(near.item, near.coords); return; }
         const hit = coords && polityAt(coords);

@@ -14,6 +14,7 @@ import { GLOBE, DEV } from './config.js';
 import { colorFor, colorKey, rgba, strokeOf } from './colors.js';
 import { d3Geometry } from './geo.js';
 import { placeGreedy, textWidth } from './labels.js';
+import { LANDMARKS, threeFrom } from './landmarks3d.js';
 
 const RELATION_COLOR = 'rgba(255, 245, 220, 0.95)';
 const RELATION_STROKE = 2.4; // 굵은 선(1px 선은 나라 색 위에서 안 보였다)
@@ -146,6 +147,27 @@ export function createGlobe(container, handlers) {
     // intersectingObjects는 enablePointerInteraction을 보지 않음 — globe.gl 2.46.2 소스로 확인).
     // 사건 핀은 CSS2D 층의 HTML 버튼이라 이 설정과 상관없이 눌린다.
     .enablePointerInteraction(false);
+
+  // 3D 랜드마크(objects 층). 모형은 처음 보일 때 한 번만 만든다
+  const T = threeFrom(g);
+  const lmMeshes = new Map();
+  let lmKey = '';
+  // 지구본 카메라는 늘 지구 가운데를 내려다봐서, 똑바로 선 모형은 위에서 본 점처럼 보인다.
+  // 북쪽이 위인 보통 화면에서 3/4 모습으로 보이도록 모형을 남쪽(화면 아래)으로 55° 눕힌다.
+  g.objectLat('lat').objectLng('lng').objectAltitude(() => GLOBE.koreaAltitude)
+    .objectRotation(() => ({ x: -55 }))
+    .objectThreeObject((d) => {
+      if (!lmMeshes.has(d.id)) lmMeshes.set(d.id, d.build(T));
+      return lmMeshes.get(d.id);
+    })
+    .objectsData([]);
+  function setLandmarks(year) {
+    const list = LANDMARKS.filter((l) => year >= l.from);
+    const key = list.map((l) => l.id).join(',');
+    if (key === lmKey) return;
+    lmKey = key;
+    g.objectsData(list);
+  }
 
   if (DEV) globalThis.__hgGlobe = g; // 개발용(?dev=1): 콘솔에서 지구본 상태 보기
 
@@ -362,6 +384,7 @@ export function createGlobe(container, handlers) {
     pointOfView: () => g.pointOfView(),
     /** 경도·위도 → 지구본 칸 안 화면 좌표 {x, y} */
     screenOf: (lat, lng) => g.getScreenCoords(lat, lng, 0),
+    setLandmarks,
     onZoom: (fn) => { zoomFns.push(fn); },
     height: () => g.height(),
     canvas: () => g.renderer().domElement,
