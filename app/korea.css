@@ -5,7 +5,7 @@
   inset: 0;
   display: grid;
   grid-template-rows: auto auto 1fr;
-  padding: calc(var(--safe-t) + 10px) calc(var(--safe-r) + 14px) calc(var(--safe-b) + 12px) calc(var(--safe-l) + 14px);
+  padding: calc(var(--safe-t) + var(--top-gap) + 6px) calc(var(--safe-r) + 14px) calc(var(--safe-b) + 12px) calc(var(--safe-l) + 14px);
   gap: 10px;
 }
 
@@ -31,25 +31,37 @@
 }
 .ktabs button[aria-selected="true"] { background: rgba(255, 216, 160, 0.16); color: #fff; }
 
-/* 시대 띠 */
+/* 시대 연표 막대 */
 .keras {
-  display: flex; gap: 8px; overflow-x: auto; overflow-y: hidden;
-  padding: 2px 2px 6px; scrollbar-width: none;
+  display: flex; gap: 8px; align-items: stretch; overflow-x: auto; overflow-y: hidden;
+  padding: 2px 2px 4px; scrollbar-width: none;
   touch-action: pan-x; -webkit-overflow-scrolling: touch;
 }
 .keras::-webkit-scrollbar { display: none; }
-.kera {
-  flex: none; display: inline-flex; align-items: center; gap: 7px;
-  min-height: 44px; padding: 0 14px;
-  border-radius: 999px; border: 1px solid var(--line); background: var(--glass);
-  color: rgba(232, 239, 252, 0.86); font-size: 16px; font-weight: 650; white-space: nowrap;
+.kera-all {
+  flex: none; min-height: 52px; padding: 0 14px; border-radius: 14px;
+  border: 1px solid var(--line); background: var(--glass); color: var(--text-dim); font-size: 15px; font-weight: 700;
 }
-.kera-dot { width: 11px; height: 11px; border-radius: 50%; background: var(--era, #889); box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.12); }
-.kera[aria-pressed="true"] {
-  color: #fff; border-color: var(--era, rgba(255, 216, 160, 0.72));
-  background: color-mix(in srgb, var(--era, #556) 38%, rgba(13, 25, 50, 0.9));
-  box-shadow: 0 0 12px color-mix(in srgb, var(--era, #fff) 40%, transparent);
+.kera-all[aria-pressed="true"] { color: #fff; border-color: rgba(255, 216, 160, 0.72); background: rgba(255, 216, 160, 0.14); }
+.ktl { flex: 1 0 auto; display: flex; gap: 3px; min-width: 100%; }
+.kera-all + .ktl { min-width: 0; }
+.ktl-seg {
+  flex: 1 1 0; min-width: 62px; min-height: 52px; padding: 5px 4px 4px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  border: 0; border-radius: 6px;
+  background: color-mix(in srgb, var(--era) 34%, rgba(13, 25, 50, 0.92));
+  box-shadow: inset 0 3px 0 var(--era);
+  color: rgba(236, 242, 252, 0.82);
 }
+.ktl-seg:first-child { border-radius: 14px 6px 6px 14px; }
+.ktl-seg:last-child { border-radius: 6px 14px 14px 6px; }
+.ktl-name { font-size: 14px; font-weight: 750; line-height: 1.2; text-align: center; word-break: keep-all; }
+.ktl-year { font-size: 11px; color: rgba(220, 230, 248, 0.6); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ktl-seg[aria-pressed="true"] {
+  color: #fff; background: color-mix(in srgb, var(--era) 78%, #0b1733);
+  box-shadow: inset 0 0 0 2px rgba(255, 236, 205, 0.9), 0 0 14px color-mix(in srgb, var(--era) 55%, transparent);
+}
+.ktl-seg[aria-pressed="true"] .ktl-year { color: rgba(255, 255, 255, 0.85); }
 
 /* 본문: 왼쪽 지도(또는 인물), 오른쪽 설명 */
 .kmain {

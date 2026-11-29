@@ -77,33 +77,43 @@ function firstSyllable(name) {
   return m ? m[0] : name.slice(0, 1);
 }
 
-// ---------- 시대 띠 ----------
+// ---------- 시대 연표 막대 ----------
+// 12개 시대를 한 줄 막대로 나란히(아이패드에서는 밀지 않아도 다 보인다). 폰처럼 좁으면 옆으로 밀어 본다.
+function shortYear(y) {
+  return y < 0 ? `기원전 ${-y}` : String(y);
+}
+
 function renderEras() {
   const nav = $('eras');
   nav.textContent = '';
   if (S.tab === 'people') {
-    const all = el('button', 'kera', '모든 시대');
+    const all = el('button', 'kera-all', '모든 시대');
     all.type = 'button';
     all.setAttribute('aria-pressed', S.peopleAll ? 'true' : 'false');
     all.addEventListener('click', () => { S.peopleAll = true; renderEras(); renderPeople(); });
     nav.appendChild(all);
   }
+  const bar = el('div', 'ktl');
+  bar.setAttribute('role', 'group');
+  bar.setAttribute('aria-label', '시대 연표');
   for (const era of D.eras) {
-    const b = el('button', 'kera');
+    const b = el('button', 'ktl-seg');
     b.type = 'button';
     b.style.setProperty('--era', era.color);
-    b.append(el('span', 'kera-dot'), el('span', null, era.name));
+    b.append(el('span', 'ktl-name', era.name), el('span', 'ktl-year', shortYear(era.from)));
     const on = era.id === S.era && !(S.tab === 'people' && S.peopleAll);
     b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.setAttribute('aria-label', `${era.name}, ${eraRange(era)}`);
     b.addEventListener('click', () => {
       S.peopleAll = false;
       if (S.tab === 'people') { S.era = era.id; renderEras(); renderPeople(); return; }
       goEra(era.id);
     });
-    nav.appendChild(b);
+    bar.appendChild(b);
   }
-  const cur = nav.querySelector('[aria-pressed="true"]');
-  if (cur) cur.scrollIntoView({ block: 'nearest', inline: 'center' });
+  nav.appendChild(bar);
+  const cur = bar.querySelector('[aria-pressed="true"]');
+  if (cur && nav.scrollWidth > nav.clientWidth) cur.scrollIntoView({ block: 'nearest', inline: 'center' });
 }
 
 function goEra(id, year) {

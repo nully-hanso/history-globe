@@ -18,6 +18,8 @@
   --safe-r: env(safe-area-inset-right, 0px);
   --safe-b: env(safe-area-inset-bottom, 0px);
   --safe-t: env(safe-area-inset-top, 0px);
+  /* iOS 새 판은 시계·배터리 줄 아래에 그라데이션을 깔아 화면 맨 위를 가린다. 안전 영역 위에 여유를 더 둔다 */
+  --top-gap: 16px;
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -88,7 +90,7 @@ button {
   inset: 0;
   display: grid;
   grid-template-rows: 52px minmax(0, 1fr) auto;
-  padding: var(--safe-t) var(--safe-r) 0 var(--safe-l);
+  padding: calc(var(--safe-t) + var(--top-gap)) var(--safe-r) 0 var(--safe-l);
 }
 
 .top {
@@ -909,7 +911,7 @@ button {
 /* 패널 자리 위, 화면 위쪽에 둔다(아래 절반은 키보드가 덮는다). --vv-*: 보이는 화면(visualViewport) */
 .search-sheet {
   position: absolute;
-  top: calc(var(--vv-top, 0px) + var(--safe-t) + 58px);
+  top: calc(var(--vv-top, 0px) + var(--safe-t) + var(--top-gap) + 58px);
   right: calc(14px + var(--safe-r));
   width: clamp(320px, 34vw, 440px);
   max-height: calc(var(--vv-h, 100vh) - var(--safe-t) - 70px);
