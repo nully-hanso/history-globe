@@ -3,7 +3,7 @@
   "short_name": "세계사 지구본",
   "description": "아이와 함께 보는 3D 세계사 지구본",
   "lang": "ko",
-  "start_url": "./",
+  "start_url": "home.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",

@@ -11,12 +11,14 @@
 // 이름표 숨김은 클래스(.off → display:none)로 하고, 핀은 renderOrder를 높여 이름표보다 위에 둔다.
 
 import { GLOBE, DEV } from './config.js';
-import { colorFor, colorKey, rgba, strokeOf } from './colors.js';
-import { d3Geometry } from './geo.js';
+import { toyColor, colorKey, rgba, assignToyColors } from './colors.js';
+import { d3Geometry, itemBBox, itemArea } from './geo.js';
 import { placeGreedy, textWidth } from './labels.js';
-import { LANDMARKS, threeFrom } from './landmarks3d.js';
 
-const RELATION_COLOR = 'rgba(255, 245, 220, 0.95)';
+const RELATION_COLOR = 'rgba(40, 52, 90, 0.85)'; // 밝은 장난감 지구본 위에서 보이도록 진한 남색 점선
+const BORDER_COLOR = 'rgba(255, 255, 255, 0.9)'; // 나라 경계: 흰 선
+const SELECT_OUTLINE = 'rgba(255, 255, 255, 1)';
+const SELECT_STROKE = 3.2; // 고른 나라 둘레: 굵은 흰 선(paths 층)
 const RELATION_STROKE = 2.4; // 굵은 선(1px 선은 나라 색 위에서 안 보였다)
 const RESAMPLE_STEP = 0.5; // 도
 const SHORT_RING = RESAMPLE_STEP * 12; // 이보다 짧은 링은 다시 찍지 않는다
@@ -89,11 +91,12 @@ export function createGlobe(container, handlers) {
   let labelList = [];
   let layoutTimer = 0;
 
+  const lift = (c, f) => ({ r: Math.round(c.r + (255 - c.r) * f), g: Math.round(c.g + (255 - c.g) * f), b: Math.round(c.b + (255 - c.b) * f) });
   const capColor = (it) => {
-    const c = colorFor(colorKey(it));
-    return rgba(c, it.id === selectedId ? GLOBE.selectedCapAlpha : GLOBE.capAlpha);
+    const c = toyColor(colorKey(it));
+    return it.id === selectedId ? rgba(lift(c, 0.22), GLOBE.selectedCapAlpha) : rgba(c, GLOBE.capAlpha);
   };
-  const strokeColor = (it) => (it.id === selectedId ? 'rgba(255, 255, 255, 0.95)' : strokeOf(colorFor(colorKey(it)), 0.75));
+  const strokeColor = () => BORDER_COLOR;
   const altitude = (it) => (it.id === selectedId ? GLOBE.selectedAltitude : it.korea ? GLOBE.koreaAltitude : GLOBE.polityAltitude);
 
   const dpr = Math.min(2, window.devicePixelRatio || 1); // D22
@@ -108,8 +111,8 @@ export function createGlobe(container, handlers) {
 
   g.backgroundColor('rgba(0,0,0,0)')
     .showAtmosphere(true)
-    .atmosphereColor('#8cc2ff')
-    .atmosphereAltitude(0.17)
+    .atmosphereColor('#a9dcff') // 장난감 지구본: 부드럽고 밝은 하늘색
+    .atmosphereAltitude(0.15)
     // 나라(POLITY)
     .polygonsTransitionDuration(0)
     // globe.gl도 d3처럼 바깥 고리 = 시계 방향으로 읽는다. RFC 7946(반시계) 그대로 넣으면
@@ -129,10 +132,10 @@ export function createGlobe(container, handlers) {
     .pathPoints('pts')
     .pathPointLat((p) => p[1])
     .pathPointLng((p) => p[0])
-    .pathPointAlt(GLOBE.relationAltitude)
     .pathResolution(2)
-    .pathStroke(RELATION_STROKE)
-    .pathColor(() => RELATION_COLOR)
+    .pathStroke((p) => (p.sel ? SELECT_STROKE : RELATION_STROKE))
+    .pathColor((p) => (p.sel ? SELECT_OUTLINE : RELATION_COLOR))
+    .pathPointAlt((pt) => (pt.length > 2 ? pt[2] : GLOBE.relationAltitude)) // 고른 나라 둘레 점은 [경도, 위도, 고도]
     .pathDashLength('dash')
     .pathDashGap('gap')
     .pathTransitionDuration(0)
@@ -148,31 +151,27 @@ export function createGlobe(container, handlers) {
     // 사건 핀은 CSS2D 층의 HTML 버튼이라 이 설정과 상관없이 눌린다.
     .enablePointerInteraction(false);
 
-  // 3D 랜드마크(objects 층). 모형은 처음 보일 때 한 번만 만든다
-  const T = threeFrom(g);
-  const lmMeshes = new Map();
-  let lmKey = '';
-  let lmEvents = new Set();
-  let lmList = [];
-  // 지구본 카메라는 늘 지구 가운데를 내려다봐서, 똑바로 선 모형은 위에서 본 점처럼 보인다.
-  // 북쪽이 위인 보통 화면에서 3/4 모습으로 보이도록 모형을 남쪽(화면 아래)으로 55° 눕힌다.
-  g.objectLat('lat').objectLng('lng').objectAltitude(() => GLOBE.koreaAltitude)
-    .objectRotation(() => ({ x: -55 }))
-    .objectThreeObject((d) => {
-      if (!lmMeshes.has(d.id)) lmMeshes.set(d.id, d.build(T));
-      return lmMeshes.get(d.id);
-    })
-    .objectsData([]);
-  function setLandmarks(year) {
-    const list = LANDMARKS.filter((l) => year >= l.from);
-    const key = list.map((l) => l.id).join(',');
-    if (key === lmKey) return;
-    lmKey = key;
-    lmEvents = new Set(list.map((l) => l.event));
-    lmList = list;
-    pinIds = new Set(['\u0000']); // 핀 자리를 다시 계산하게
-    g.objectsData(list);
+  // ---- 장난감 지구본 겉모습: 반짝임 없는 무광 + 고르게 밝은 빛 ----
+  // 기본 빛(회색 주변광 + 북극 위 방향광)은 남쪽이 어둡고 북쪽이 하얗게 날아간다.
+  // 흰 주변광을 주로 쓰고, 약한 방향광을 카메라 쪽에 두어 가운데가 살짝 밝은 둥근 느낌만 남긴다.
+  // 방향광 자리는 카메라가 움직일 때(onZoom)만 옮긴다(매 프레임 일 없음).
+  const mat = g.globeMaterial();
+  if (mat) {
+    if ('shininess' in mat) mat.shininess = 0;
+    if (mat.specular && mat.specular.set) mat.specular.set(0x000000);
   }
+  let keyLight = null;
+  {
+    const [amb, dir] = g.lights();
+    if (amb && dir && amb.color && dir.position) {
+      amb.color.set(0xffffff);
+      amb.intensity = Math.PI * 0.78;
+      dir.intensity = Math.PI * 0.24;
+      keyLight = dir;
+    }
+  }
+  const aimLight = () => { if (keyLight) keyLight.position.copy(g.camera().position); };
+  aimLight();
 
   if (DEV) globalThis.__hgGlobe = g; // 개발용(?dev=1): 콘솔에서 지구본 상태 보기
 
@@ -211,16 +210,51 @@ export function createGlobe(container, handlers) {
     return false;
   }
 
+  const colorGeo = {
+    bbox: itemBBox,
+    area: itemArea,
+    contains: (item, pt) => globalThis.d3.geoContains(d3Geometry(item), pt),
+  };
+  let polyList = [];
+  let relationList = [];
+  let outline = []; // 고른 나라 둘레(굵은 흰 선)
+
+  /** 고른 나라 둘레 선: 원래 꼭짓점 그대로 한 줄(점선 아님) */
+  function outlineOf(item) {
+    if (!item) return [];
+    if (item._outline) return item._outline;
+    const polys = item.geometry.type === 'Polygon' ? [item.geometry.coordinates] : item.geometry.coordinates;
+    const out = [];
+    polys.forEach((poly, pi) => {
+      const ring = poly[0];
+      if (!Array.isArray(ring) || ring.length < 3) return;
+      const alt = GLOBE.selectedAltitude + 0.0015;
+      out.push({ id: `sel:${item.id}#${pi}`, sel: true, pts: ring.map((c) => [c[0], c[1], alt]), dash: 1, gap: 0 });
+    });
+    item._outline = out;
+    return out;
+  }
+
+  function pushPaths() {
+    g.pathsData(relationList.concat(outline));
+  }
+
   function setFeatures(polities, relations) {
     const nextPoly = new Set(polities.map((p) => p.id));
     if (!sameIds(polyIds, nextPoly)) {
       polyIds = nextPoly;
+      polyList = polities;
+      // 이웃끼리 같은 색이 되지 않게 색을 먼저 고른 뒤 넣는다(목록이 바뀔 때만)
+      try { assignToyColors(polities, colorGeo); } catch (e) { if (DEV) console.warn('[globe] 색 고르기 실패', e); }
       g.polygonsData(polities);
+      g.polygonCapColor(capColor); // 같은 나라 객체가 남아 있어도 새 색이 들게
+      if (selectedId && !nextPoly.has(selectedId) && outline.length) { outline = []; pushPaths(); }
     }
     const nextPath = new Set(relations.map((r) => r.id));
     if (!sameIds(pathIds, nextPath)) {
       pathIds = nextPath;
-      g.pathsData(relations.flatMap(relationPaths));
+      relationList = relations.flatMap(relationPaths);
+      pushPaths();
     }
   }
 
@@ -249,8 +283,6 @@ export function createGlobe(container, handlers) {
   }
 
   function setEvents(events) {
-    // 3D 모형이 서 있는 사건은 핀을 그리지 않는다(핀이 모형을 가린다. 모형을 누르면 그 사건이 열린다)
-    events = events.filter((e) => !lmEvents.has(e.id));
     const next = new Set(events.map((e) => e.id));
     if (sameIds(pinIds, next)) return;
     pinIds = next;
@@ -260,9 +292,7 @@ export function createGlobe(container, handlers) {
       let pin = pins.get(ev.id);
       if (!pin) { pin = { kind: 'pin', id: ev.id, name: ev.name_ko, lat: ev.lat, lng: ev.lng, alt: PIN_ALT, el: makePin(ev) }; pins.set(ev.id, pin); }
       pin.el.classList.toggle('labeled', labeled);
-      // 3D 모형 바로 옆의 다른 사건 핀은 모형 밑동을 가리지 않게 남쪽으로 조금 비켜 놓는다
-      const lm = lmList.find((l) => Math.abs(l.lat - ev.lat) < 0.8 && Math.abs(l.lng - ev.lng) < 0.8);
-      pin.lat = lm ? lm.lat - 0.9 : ev.lat;
+      pin.lat = ev.lat;
       pin.lng = ev.lng;
       return pin;
     });
@@ -356,6 +386,9 @@ export function createGlobe(container, handlers) {
     selectedId = id;
     // 접근자를 다시 넣으면 색·고도만 갱신된다(모양은 그대로 재사용)
     g.polygonCapColor(capColor).polygonStrokeColor(strokeColor).polygonAltitude(altitude);
+    const item = id ? polyList.find((p) => p.id === id) : null;
+    const next = outlineOf(item);
+    if (next !== outline && (next.length || outline.length)) { outline = next; pushPaths(); }
   }
 
   function setSelectedEvent(id) {
@@ -379,12 +412,13 @@ export function createGlobe(container, handlers) {
 
   // 카메라 움직임 알림: globe.gl onZoom은 하나만 받으므로 여기서 나눠 준다
   const zoomFns = [];
-  const emitZoom = (pov) => { for (const fn of zoomFns) fn(pov); };
+  const emitZoom = (pov) => { aimLight(); for (const fn of zoomFns) fn(pov); };
   g.onZoom(emitZoom);
   let flyTimer = 0;
 
   function flyTo(pov, ms = GLOBE.cameraMs) {
     g.pointOfView(pov, ms);
+    aimLight();
     // 프로그램으로 옮길 때는 onZoom이 오지 않는다: 다 옮긴 뒤 한 번 알린다(이름표 다시 고르기 등)
     clearTimeout(flyTimer);
     flyTimer = setTimeout(() => emitZoom(g.pointOfView()), ms + 60);
@@ -395,15 +429,6 @@ export function createGlobe(container, handlers) {
     pointOfView: () => g.pointOfView(),
     /** 경도·위도 → 지구본 칸 안 화면 좌표 {x, y} */
     screenOf: (lat, lng) => g.getScreenCoords(lat, lng, 0),
-    setLandmarks,
-    /** 3D 보기 창에 쓸 three 생성자(장면·카메라·그리기·빛은 지구본 것에서 꺼낸다) */
-    three: () => ({
-      ...T,
-      Scene: g.scene().constructor,
-      Camera: g.camera().constructor,
-      Renderer: g.renderer().constructor,
-      Lights: g.lights().map((l) => l.constructor),
-    }),
     onZoom: (fn) => { zoomFns.push(fn); },
     height: () => g.height(),
     canvas: () => g.renderer().domElement,

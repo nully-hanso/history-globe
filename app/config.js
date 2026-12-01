@@ -21,7 +21,7 @@ export function versioned(url) {
 export const PATHS = {
   real: { data: 'data/', content: 'content/' },
   fixture: { data: 'dev-fixtures/data/', content: 'dev-fixtures/content/' },
-  relief: 'data/relief.webp',
+  relief: 'data/relief_toy.webp', // 장난감 지구본 바탕(맑은 파랑 바다 + 크림색 땅). 원본 위성 지형은 data/relief.webp
   koreaSources: 'data/korea/SOURCES.md',
   attribution: 'data/ATTRIBUTION.md',
 };
@@ -47,9 +47,9 @@ export const GLOBE = {
   capCurvatureDeg: 5,
   selectedAltitude: 0.008,
   relationAltitude: 0.007, // 점선은 나라 색 위로
-  capAlpha: 0.5,
-  selectedCapAlpha: 0.74,
-  fallbackColor: '#1f4f7a', // relief.webp가 없을 때 바다색 구
+  capAlpha: 0.88, // 거의 불투명: 바탕 지형과 섞여 탁해지지 않게
+  selectedCapAlpha: 0.97,
+  fallbackColor: '#3d9be0', // 바탕 그림이 없을 때 바다색 구
   cameraMs: 1100,
 };
 

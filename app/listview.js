@@ -3,7 +3,7 @@
 // - 지역 순서: 우리나라가 있는 동아시아부터. 칸 안에서는 사건 → 우리나라 → 설명 있는 나라 → 넓은 순.
 // - 한글 이름이 없는 작은 나라는 이름 대신 "그 밖의 나라 N곳"으로만 센다.
 
-import { colorFor, colorKey, rgba } from './colors.js';
+import { toyColor, colorKey, rgba } from './colors.js';
 import { regionOf } from './related.js';
 
 const HANGUL = /[가-힣]/;
@@ -82,7 +82,7 @@ export function createListView(root, h) {
       for (const c of g.polities) {
         if (!keep(polityKey(c.p))) { hiddenN++; continue; }
         count++;
-        const btn = item(polityKey(c.p), c.name, h.period(c.p), c.korea ? 'korea' : 'polity', rgba(colorFor(colorKey(c.p)), 0.95, false));
+        const btn = item(polityKey(c.p), c.name, h.period(c.p), c.korea ? 'korea' : 'polity', rgba(toyColor(colorKey(c.p)), 0.95, false));
         btn.addEventListener('click', () => h.onPolity(c.p, { lat: c.lat, lng: c.lng }));
         ul.appendChild(wrap(btn));
       }

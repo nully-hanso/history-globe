@@ -1,0 +1,281 @@
+/* 첫 화면(테마 고르기). style.css(글꼴·안전 영역 변수)를 함께 읽는다.
+   Flow 시안: 남색→청록 대각선 밤하늘, 주황 큰 제목, 장난감처럼 도톰한 네 장의 색 카드. */
+
+.hbody {
+  --ink: #1B2350;
+  background:
+    radial-gradient(ellipse 60% 50% at 85% 100%, rgba(80, 190, 210, 0.35), transparent 70%),
+    linear-gradient(155deg, #1C1D5C 0%, #22357E 38%, #2763A0 74%, #3B97B9 100%);
+}
+/* style.css의 옅은 별 대신 이 화면의 별 */
+.hbody::before { display: none; }
+
+/* ---------- 배경 장식 ---------- */
+.hsky {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.hsky::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1.4px 1.4px at 8% 14%, #fff, transparent 70%),
+    radial-gradient(1px 1px at 22% 36%, rgba(255, 255, 255, 0.8), transparent 70%),
+    radial-gradient(1.6px 1.6px at 38% 9%, #fff, transparent 70%),
+    radial-gradient(1px 1px at 61% 22%, rgba(255, 255, 255, 0.7), transparent 70%),
+    radial-gradient(1.3px 1.3px at 77% 8%, #fff, transparent 70%),
+    radial-gradient(1px 1px at 91% 31%, rgba(255, 255, 255, 0.75), transparent 70%),
+    radial-gradient(1.2px 1.2px at 4% 62%, rgba(255, 255, 255, 0.8), transparent 70%),
+    radial-gradient(1px 1px at 17% 88%, rgba(255, 255, 255, 0.6), transparent 70%),
+    radial-gradient(1.4px 1.4px at 49% 93%, rgba(255, 255, 255, 0.7), transparent 70%),
+    radial-gradient(1px 1px at 70% 84%, rgba(255, 255, 255, 0.6), transparent 70%),
+    radial-gradient(1.3px 1.3px at 96% 70%, #fff, transparent 70%),
+    radial-gradient(1px 1px at 30% 70%, rgba(255, 255, 255, 0.5), transparent 70%),
+    radial-gradient(1px 1px at 84% 52%, rgba(255, 255, 255, 0.55), transparent 70%);
+}
+.hdeco { position: absolute; width: min(280px, 34vw); height: auto; }
+.hdeco-tl { top: 0; left: 0; }
+.hdeco-tr { top: 0; right: 0; }
+.hdeco-bl { bottom: 0; left: 0; }
+.hdeco-br { bottom: 0; right: 0; }
+.hdeco .orbit { fill: none; stroke: rgba(255, 255, 255, 0.2); stroke-width: 1.6; stroke-dasharray: 5 8; }
+.hdeco .cline { fill: none; stroke: rgba(255, 255, 255, 0.28); stroke-width: 1.2; }
+.hdeco .cstar { fill: #fff; opacity: 0.85; }
+.hdeco .spark { fill: #FFE7A8; transform-box: fill-box; transform-origin: center; }
+.hdeco .spark.big { fill: rgba(220, 240, 255, 0.85); }
+.hdeco .cloud { fill: rgba(255, 255, 255, 0.85); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hdeco .tw1 { animation: htwinkle 3.2s ease-in-out infinite; }
+  .hdeco .tw2 { animation: htwinkle 4.1s ease-in-out 0.8s infinite; }
+  .hdeco .tw3 { animation: htwinkle 3.6s ease-in-out 1.6s infinite; }
+}
+@keyframes htwinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+/* ---------- 틀 ---------- */
+.happ {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-y: auto;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+  /* 위: iOS 상태 줄 그라데이션 아래로 넉넉히(안전 영역 + 16 + 28px) */
+  padding:
+    calc(var(--safe-t) + var(--top-gap) + 28px)
+    calc(var(--safe-r) + 28px)
+    calc(var(--safe-b) + 28px)
+    calc(var(--safe-l) + 28px);
+}
+/* 위아래 가운데(넘치면 위부터 보이게 margin:auto) */
+.htop { margin-top: auto; }
+.hgrid { margin-bottom: auto; }
+
+/* ---------- 제목 ---------- */
+.htop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 0 0 clamp(18px, 4vh, 34px);
+  text-align: center;
+}
+.htitle {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: clamp(40px, 6.4vw, 66px);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.htitle-text {
+  background: linear-gradient(180deg, #FFC548 0%, #FF8838 50%, #FF5A55 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 238, 214, 0.6);
+  filter: drop-shadow(0 3px 0 #B9433A) drop-shadow(0 8px 14px rgba(8, 12, 50, 0.45));
+  padding: 0 2px 4px;
+}
+.hlogo {
+  width: 0.95em;
+  height: auto;
+  flex: none;
+  margin-top: -0.1em;
+  filter: drop-shadow(0 4px 8px rgba(8, 12, 50, 0.4));
+}
+.hsub {
+  margin: 0;
+  font-size: clamp(20px, 2.6vw, 27px);
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 0 2px 6px rgba(8, 12, 50, 0.4);
+}
+
+/* ---------- 카드 ---------- */
+.hgrid {
+  width: 100%;
+  max-width: 980px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.hcard {
+  --c0: #fff;
+  --c1: #ddd;
+  --c2: #999;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  min-height: 64px;
+  padding: 14px 12px 18px;
+  border-radius: 28px;
+  border: 3px solid rgba(255, 255, 255, 0.5);
+  background:
+    radial-gradient(ellipse 90% 55% at 50% 0%, rgba(255, 255, 255, 0.32), transparent 70%),
+    linear-gradient(180deg, var(--c0) 0%, var(--c1) 100%);
+  color: #fff;
+  text-decoration: none;
+  box-shadow:
+    inset 0 -6px 0 rgba(0, 0, 0, 0.08),
+    0 8px 0 var(--c2),
+    0 18px 30px rgba(6, 10, 40, 0.4);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  touch-action: manipulation;
+  cursor: pointer;
+  outline: none;
+}
+.hcard:active {
+  transform: translateY(6px);
+  box-shadow: inset 0 -6px 0 rgba(0, 0, 0, 0.08), 0 2px 0 var(--c2), 0 8px 16px rgba(6, 10, 40, 0.35);
+}
+.hcard:focus-visible { outline: 4px solid #fff; outline-offset: 4px; }
+
+.t-world { --c0: #8FD3FA; --c1: #4AA6E8; --c2: #2A72B5; }
+.t-korea { --c0: #FFA796; --c1: #EE6F61; --c2: #B5463D; }
+.t-land  { --c0: #8EE3AE; --c1: #48BC7E; --c2: #2D8A58; }
+.t-quiz  { --c0: #FFE07E; --c1: #F7BC3A; --c2: #C08A1E; }
+
+/* 그림 자리: 카드마다 하나. 지금은 인라인 svg, 나중에 <img>로 바꿔도 같은 크기로 맞는다 */
+.hart {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: clamp(110px, 21vh, 190px);
+}
+.hart > svg,
+.hart > img {
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 6px rgba(10, 20, 60, 0.18));
+}
+
+.hname {
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: #fff;
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.16), 0 4px 12px rgba(0, 0, 0, 0.2);
+  white-space: nowrap;
+}
+
+/* 아직 없는 테마: 민트색은 두되 한 톤 차분하게, 눌러도 흔들리기만 */
+.hcard.is-soon {
+  border-style: dashed;
+  border-color: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 5px 0 var(--c2), 0 12px 22px rgba(6, 10, 40, 0.28);
+  filter: saturate(0.85);
+  cursor: default;
+}
+.hcard.is-soon:active { transform: none; box-shadow: 0 5px 0 var(--c2), 0 12px 22px rgba(6, 10, 40, 0.28); }
+.is-soon .hart { opacity: 0.88; }
+.is-soon .hname { opacity: 0.9; }
+.hsoon {
+  position: absolute;
+  top: -14px;
+  right: 14px;
+  z-index: 1;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: #fff;
+  color: #2D8A58;
+  font-size: 15px;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 3px 0 rgba(20, 70, 45, 0.35), 0 6px 12px rgba(6, 10, 40, 0.25);
+}
+.hcard.wiggle { animation: hwiggle 0.45s ease; }
+@keyframes hwiggle {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-2.5deg); }
+  50% { transform: rotate(2deg); }
+  75% { transform: rotate(-1deg); }
+}
+
+/* 처음 열릴 때 카드가 톡톡 올라온다 */
+@media (prefers-reduced-motion: no-preference) {
+  .hcard { animation: hpop 0.5s cubic-bezier(0.34, 1.5, 0.64, 1) backwards; /* backwards: 끝난 뒤엔 :active 눌림이 먹게 */ }
+  .hcard:nth-child(2) { animation-delay: 0.07s; }
+  .hcard:nth-child(3) { animation-delay: 0.14s; }
+  .hcard:nth-child(4) { animation-delay: 0.21s; }
+  .hcard.wiggle { animation: hwiggle 0.45s ease; }
+}
+@keyframes hpop { from { opacity: 0; transform: translateY(18px) scale(0.94); } to { opacity: 1; transform: none; } }
+
+/* 가로 화면(iPad 가로, 넓은 화면): 네 장을 한 줄로 */
+@media (orientation: landscape) and (min-width: 640px) {
+  .hgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .hart { height: clamp(100px, 31vh, 250px); }
+  .hcard { padding-top: 18px; }
+}
+
+/* iPad 세로: 2×2를 크게 */
+@media (orientation: portrait) and (min-width: 601px) {
+  .hgrid { max-width: 640px; gap: 28px; }
+  .hart { height: clamp(140px, 20vh, 230px); }
+}
+
+/* 폰(좁은 세로) */
+@media (max-width: 600px) {
+  .happ { padding-left: calc(var(--safe-l) + 16px); padding-right: calc(var(--safe-r) + 16px); }
+  .htitle { font-size: clamp(32px, 9.4vw, 42px); gap: 6px; }
+  .hsub { font-size: 19px; }
+  .hgrid { gap: 18px 14px; }
+  .hcard { padding: 10px 8px 14px; border-radius: 24px; }
+  .hart { height: clamp(100px, 18vh, 160px); }
+  .hname { font-size: 24px; }
+  .hsoon { top: -12px; right: 8px; font-size: 13.5px; padding: 5px 10px; }
+  .hdeco { width: 42vw; }
+}
+
+/* 낮은 화면(폰 가로): 위 여유는 지키되 제목과 그림을 줄인다 */
+@media (max-height: 500px) {
+  .happ { padding-top: calc(var(--safe-t) + var(--top-gap) + 10px); padding-bottom: calc(var(--safe-b) + 16px); }
+  .htop { padding-bottom: 14px; gap: 2px; }
+  .htitle { font-size: 32px; }
+  .hsub { font-size: 17px; }
+  .hart { height: clamp(70px, 26vh, 110px); }
+  .hcard { padding: 10px 8px 12px; border-radius: 22px; }
+  .hname { font-size: 21px; }
+  .hdeco { width: 22vw; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hcard { transition: none; }
+  .hcard.wiggle { animation: none; }
+}

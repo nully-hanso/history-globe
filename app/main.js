@@ -14,7 +14,7 @@ import { pickLabels, labelAnchor, setAnchorHints } from './labels.js';
 import { createSearch } from './search.js';
 import { pickRelated, regionOf } from './related.js';
 import { createListView } from './listview.js';
-import { LANDMARKS, openViewer } from './landmarks3d.js';
+// 3D 랜드마크(landmarks3d.js)는 지구본 화면에서 뺐다: 따로 테마 화면에서 다시 쓴다
 
 // index.html의 감시 타이머에게 "모듈이 제대로 실행됨"을 알린다(못 받으면 12초 뒤 오류 안내)
 window.__hgBooted = true;
@@ -133,7 +133,6 @@ function doUpdate() {
     }
   }
   const events = data.eventsNear(year, eventWindow(timeline.span));
-  globe.setLandmarks(year); // 먼저: 모형이 선 사건의 핀은 setEvents에서 뺀다
   globe.setEvents(events);
   // 고른 사건이 보이는 범위를 벗어나면 선택을 푼다
   if (selection && selection.kind === 'event' && !events.some((e) => e.id === selection.id)) clearSelection();
@@ -344,24 +343,6 @@ function polityAt(coords) {
 // 화면에서 아주 작게 보이는 나라(도시 국가·섬 나라·작은 문명)는 손가락으로 정확히 누르기 어렵다.
 // 누른 자리에서 TAP_SLOP_PX 안에 화면 크기 SMALL_PX 미만인 나라의 이름 자리가 있으면 그 나라를 고른다
 // (바다를 눌렀거나, 큰 나라 가장자리를 눌렀어도). 가장 가까운 것 하나.
-// 3D 랜드마크를 누르면 그 사건을 연다(사건 핀 범위 밖이면 그해로 옮겨서)
-function landmarkNear(screen) {
-  if (!screen || !globe.screenOf) return null;
-  const pov = globe.pointOfView();
-  for (const l of LANDMARKS) {
-    if (timeline.year < l.from) continue;
-    const dLat = l.lat - pov.lat, dLng = l.lng - pov.lng;
-    if (Math.abs(dLat) > 80 || Math.abs(((dLng + 540) % 360) - 180) > 80) continue;
-    const a = globe.screenOf(l.lat, l.lng);
-    if (Math.hypot(a.x - screen.x, a.y - (screen.y + 14)) <= 30) return l; // 모형은 위로 솟아 있어 누른 자리보다 조금 아래가 밑동
-  }
-  return null;
-}
-function selectLandmark(l) {
-  const ev = data.eventById(l.event);
-  if (ev && (ev.reviewed === true || DEV)) goToResult({ kind: 'event', id: ev.id });
-}
-
 const TAP_SLOP_PX = 24;
 const SMALL_PX = 40;
 function smallPolityNear(screen) {
@@ -776,15 +757,6 @@ async function boot() {
   $('yearReadout').textContent = formatYear(START.year);
 
   panel = createPanel($('panel'));
-  // 3D 모형이 있는 사건을 보일 때만 '3D로 돌려 보기' 단추를 켠다
-  let view3dItem = null;
-  const showPanel = panel.show;
-  panel.show = (c) => {
-    view3dItem = c && typeof c.key === 'string' ? LANDMARKS.find((l) => `e:${l.event}` === c.key) || null : null;
-    $('view3d').hidden = !view3dItem;
-    showPanel(c);
-  };
-  $('view3d').addEventListener('click', () => { if (view3dItem) openViewer(globe.three(), view3dItem); });
   showIdle();
   setupLabelToggle();
   cards = createCards($('cards'), CONTINENTS, { onSelect: (c) => selectContinent(c) });
@@ -798,8 +770,6 @@ async function boot() {
       onEventTap: (id) => selectEvent(id),
       // 탭한 자리의 나라를 직접 찾는다. 없으면(바다 등) 선택을 푼다
       onTap: (coords, screen) => {
-        const lm = landmarkNear(screen);
-        if (lm) { selectLandmark(lm); return; }
         const near = smallPolityNear(screen);
         if (near) { selectPolity(near.item, near.coords); return; }
         const hit = coords && polityAt(coords);
@@ -840,11 +810,7 @@ async function boot() {
 
   // 화면이 안 보일 때는 그리기를 멈춘다(배터리). 세로 화면도 이제 쓴다
   setupViewSwitch();
-  // 우리나라 역사 페이지로: 지금 보고 있는 해를 들고 간다
-  $('koreaBtn').addEventListener('click', (e) => {
-    e.preventDefault();
-    location.href = `korea.html?year=${timeline.year}`;
-  });
+  // (위 막대의 '한국사'·'퀴즈' 버튼은 없앴다. 테마는 첫 화면 home.html에서 고르고, 위 막대에는 '처음으로'만 둔다)
   document.addEventListener('visibilitychange', () => { syncRunning(); if (!document.hidden) checkVersion(); });
   syncRunning();
 

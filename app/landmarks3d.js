@@ -106,9 +106,70 @@ export function buildCheomseongdae(T) {
   return toMesh(T, buf);
 }
 
+// ---- GLB 모형 (사진으로 만든 3D 파일) ----
+// three 모듈과 GLTFLoader는 처음 필요할 때만 받는다(index.html import map: globe.gl 안의 three와 같은 r185).
+let libP = null;
+function lib() {
+  if (!libP) {
+    libP = Promise.all([import('three'), import('three/addons/loaders/GLTFLoader.js')])
+      .then(([THREE, m]) => ({ THREE, loader: new m.GLTFLoader() }));
+  }
+  return libP;
+}
+const glbCache = new Map(); // 주소 → Promise<{ THREE, scene }>
+function loadGlb(url) {
+  if (!glbCache.has(url)) {
+    glbCache.set(url, lib().then(({ THREE, loader }) => new Promise((ok, fail) => {
+      loader.load(url, (gltf) => {
+        gltf.scene.traverse((o) => {
+          if (o.isMesh && o.material) {
+            // 환경맵이 없어 금속 재질은 검게 나온다: 돌은 금속이 아니게
+            if ('metalness' in o.material) o.material.metalness = 0;
+            if ('roughness' in o.material) o.material.roughness = 1;
+          }
+        });
+        ok({ THREE, scene: gltf.scene });
+      }, undefined, fail);
+    })));
+  }
+  return glbCache.get(url);
+}
+/**
+ * GLB를 지구본 좌표에 맞춘다: glTF는 +Y가 위, 정면이 +Z → 회전해서 +Z가 하늘, 정면이 남쪽(−Y).
+ * 바닥 가운데를 원점에 두고 높이를 SCALE로 맞춘다. 기하·재질은 캐시와 함께 쓴다(지우지 않는다).
+ */
+async function glbModel(url) {
+  const { THREE, scene } = await loadGlb(url);
+  const inner = scene.clone(true);
+  inner.rotation.x = Math.PI / 2;
+  const wrap = new THREE.Group();
+  wrap.add(inner);
+  wrap.updateMatrixWorld(true);
+  const box = new THREE.Box3().setFromObject(wrap);
+  const c = box.getCenter(new THREE.Vector3());
+  inner.position.set(-c.x, -c.y, -box.min.z);
+  wrap.scale.setScalar(SCALE / Math.max(1e-6, box.max.z - box.min.z));
+  return wrap;
+}
+/** 빈 그릇을 바로 돌려주고, GLB가 오면 그 안에 넣는다. 못 받으면 손으로 만든 모형을 넣는다 */
+function glbBuilder(url, fallback) {
+  return (T) => {
+    const holder = new T.Mesh(); // 기하가 비어 있어 보이지 않는 그릇
+    glbModel(url)
+      .then((m) => holder.add(m))
+      .catch((err) => {
+        console.warn('[landmarks3d] GLB를 못 읽어 단순 모형으로 바꿉니다', url, err);
+        holder.add(fallback(T));
+      });
+    return holder;
+  };
+}
+
 /** 지구본에 세울 랜드마크 목록. from: 이 해부터 보인다(사건 해) */
 export const LANDMARKS = [
-  { id: 'cheomseongdae', name: '첨성대', event: 'e-cheomseongdae-632', lat: 35.8347, lng: 129.2190, from: 632, build: buildCheomseongdae },
+  // 모형: CC0 사진(Wikimedia Commons "Cheomseongdae Observatory 01.jpg")으로 Meshy 7에서 만들고, 닫힌 면으로 다시 감싸 삼각형 3,000개로 줄인 뒤 원본의 색·요철을 텍스처로 구움
+  { id: 'cheomseongdae', name: '첨성대', event: 'e-cheomseongdae-632', lat: 35.8347, lng: 129.2190, from: 632,
+    build: glbBuilder(`app/models/cheomseongdae.glb?v=${encodeURIComponent(globalThis.HG_BUILD || '')}`, buildCheomseongdae) },
 ];
 
 /**
@@ -188,9 +249,9 @@ export function openViewer(K, lm) {
   function done() {
     cancelAnimationFrame(raf);
     window.removeEventListener('resize', size);
+    // 모형의 기하·재질은 지구본과 함께 쓰므로 지우지 않는다. 이 창의 그리기 판만 버린다
     renderer.dispose();
-    model.geometry.dispose();
-    model.material.dispose();
+    renderer.forceContextLoss();
     wrap.remove();
   }
   close.addEventListener('click', done);

@@ -3,6 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <script>
+    // 첫 화면은 home.html(테마 고르기). 쿼리 없이 바로 열렸고 이번 세션에 첫 화면 카드로 들어온 적이 없으면
+    // 무거운 것을 읽기 전에 첫 화면으로 보낸다. 쿼리가 있으면(?event= ?year= ?b= ?r= ?dev= 등) 그대로 둔다:
+    // 바로가기 링크와 새 판 새로고침(?b=), 감시 타이머 새로고침(?r=)이 돌고 돌지 않게.
+    // 저장소를 못 쓰면 첫 화면에서 표시를 남길 수 없으니 돌려보내지 않는다(왕복 방지).
+    (function () {
+      if (location.search) return;
+      try {
+        if (sessionStorage.getItem('hgEntered') === '1') return;
+      } catch (e) { return; }
+      location.replace('home.html');
+    })();
+  </script>
   <title>세계사 지구본</title>
   <meta name="description" content="아이와 함께 보는 3D 세계사 지구본">
   <meta name="theme-color" content="#081226">
@@ -24,13 +37,18 @@
   <script async src="https://cdn.jsdelivr.net/npm/es-module-shims@1.10.1/dist/es-module-shims.js"></script>
   <script>
     // 배포할 때마다 올린다 (version.json의 build와 같게). 모든 데이터 주소에 ?v=BUILD가 붙는다.
-    const BUILD = "2026.11.29-24";
+    const BUILD = "2026.12.01-4";
     window.HG_BUILD = BUILD;
     (function () {
       var v = '?v=' + encodeURIComponent(BUILD);
       // 앱 모듈도 BUILD마다 새 주소로. 새 모듈 파일을 만들면 여기에 꼭 더한다.
       var mods = ['main', 'config', 'years', 'data', 'globe', 'timeline', 'cards', 'panel', 'shell', 'colors', 'relations', 'geo', 'gate', 'labels', 'match', 'search', 'related', 'listview', 'landmarks3d'];
-      var map = { imports: { 'hg/main': './app/main.js' + v } };
+      // three: 3D 랜드마크(GLB) 읽기용. globe.gl 안에 묶인 three와 같은 판(r185)으로 고정한다
+      var map = { imports: {
+        'hg/main': './app/main.js' + v,
+        'three': 'https://cdn.jsdelivr.net/npm/three@0.185.0/build/three.module.js',
+        'three/addons/': 'https://cdn.jsdelivr.net/npm/three@0.185.0/examples/jsm/'
+      } };
       mods.forEach(function (m) { map.imports['./app/' + m + '.js'] = './app/' + m + '.js' + v; });
       var s = document.createElement('script');
       s.type = 'importmap';
@@ -50,7 +68,13 @@
 <body>
   <div id="app" class="app">
     <header class="top">
-      <div class="brand"><span class="brand-dot" aria-hidden="true"></span>세계사 지구본</div>
+      <div class="top-left">
+        <a class="link-btn home-btn" href="home.html">
+          <svg class="home-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.2 12 4l8.5 7.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10v9.2c0 .5.4.8.8.8H10v-5.2h4V20h3.2c.4 0 .8-.3.8-.8V10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
+          <span>처음으로</span>
+        </a>
+        <div class="brand"><span class="brand-dot" aria-hidden="true"></span>세계사 지구본</div>
+      </div>
       <div class="readout" id="yearReadout"></div>
       <span class="sr-only" id="yearLive" aria-live="polite"></span>
       <div class="meta">
@@ -59,8 +83,6 @@
           <button type="button" data-view="globe" aria-pressed="true">지구본</button>
           <button type="button" data-view="list" aria-pressed="false">목록</button>
         </div>
-        <a class="link-btn korea-btn" href="quiz.html">퀴즈</a>
-        <a class="link-btn korea-btn" id="koreaBtn" href="korea.html">한국사</a>
         <button type="button" class="link-btn search-btn" id="searchBtn" aria-expanded="false" aria-controls="search"><span aria-hidden="true">🔍</span> 찾기</button>
         <button type="button" class="link-btn" id="labelsBtn" aria-pressed="true">나라 이름</button>
         <button type="button" class="link-btn" id="openSheet" aria-expanded="false" aria-controls="sheet">출처</button>
@@ -81,8 +103,6 @@
         <h2 class="panel-title" aria-live="polite"></h2>
         <div class="panel-period"></div>
         <p class="panel-text"></p>
-        <!-- 3D 모형이 있는 사건(랜드마크)일 때만 -->
-        <button type="button" class="panel-3d" id="view3d" hidden>🧊 3D로 돌려 보기</button>
         <p class="panel-note" hidden></p>
         <p class="panel-influence" hidden></p>
         <!-- 같은 때 다른 곳에서는: 누르면 그 나라·사건으로 간다 -->
