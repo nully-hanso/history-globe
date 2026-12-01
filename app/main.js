@@ -20,6 +20,21 @@ import { createListView } from './listview.js';
 window.__hgBooted = true;
 try { sessionStorage.removeItem('hg-watchdog'); } catch (e) { /* 저장소를 못 써도 괜찮다 */ }
 
+// 시작 그림(app/splash.js)의 진행 막대에 보내는 신호. 시작 그림이 없으면 아무 일도 없다.
+// 모듈 실행 0.3 → 지형 그림·데이터가 하나씩 오면 +0.3씩 → 첫 해의 나라를 지구본에 그리면 'hg:ready'
+let splashSteps = 0;
+function splashStep() {
+  splashSteps++;
+  window.__hgProgress = Math.min(0.9, 0.3 * splashSteps);
+  try { window.dispatchEvent(new Event('hg:progress')); } catch (e) { /* 옛 브라우저면 그만 */ }
+}
+function splashReady() {
+  if (window.__hgGlobeReady) return;
+  window.__hgGlobeReady = true;
+  try { window.dispatchEvent(new Event('hg:ready')); } catch (e) { /* 옛 브라우저면 그만 */ }
+}
+splashStep();
+
 const $ = (id) => document.getElementById(id);
 
 let data = null;
@@ -62,6 +77,8 @@ let featTimer = 0;
 // 탭한 자리 다시 찾기(polityAt)는 끄는 동안 250ms에 한 번까지
 const selGate = makeGate(250);
 let selTimer = 0;
+let reliefDone = false; // 시작 그림 신호용: 지형 그림을 읽었다(실패도 끝남)
+let featuresDone = false; // 첫 해의 나라를 지구본에 넣었다
 let sparse = false; // "이 시기는 기록이 적어요" (끄는 동안에는 지난 값을 그대로 쓴다)
 
 function requestUpdate() {
@@ -143,6 +160,7 @@ function doUpdate() {
     scheduleRetry(data.chunkIndexOf(year));
   } else if (sparse) setStatus('이 시기는 기록이 적어요');
   else setStatus('');
+  if (!v.failed && reliefDone) splashReady(); else if (!v.failed) featuresDone = true;
 
   keepSelection(committing);
   if (committing) {
@@ -817,11 +835,15 @@ async function boot() {
   // 지형 그림 (없으면 바다색 구)
   loadImage(versioned(PATHS.relief)).then((img) => {
     globe.setTexture(img ? versioned(PATHS.relief) : null);
+    reliefDone = true;
+    splashStep();
+    if (featuresDone) splashReady();
   });
 
   setStatus('지도를 불러오는 중…');
   try {
     data = await loadData();
+    splashStep();
   } catch (e) {
     setStatus('지도를 불러오지 못했어요', () => location.reload());
     return;

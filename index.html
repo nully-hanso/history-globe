@@ -13,6 +13,7 @@
       try {
         if (sessionStorage.getItem('hgEntered') === '1') return;
       } catch (e) { return; }
+      window.__hgRedirecting = true; // 시작 그림을 여기서 띄우지 않게
       location.replace('home.html');
     })();
   </script>
@@ -37,7 +38,7 @@
   <script async src="https://cdn.jsdelivr.net/npm/es-module-shims@1.10.1/dist/es-module-shims.js"></script>
   <script>
     // 배포할 때마다 올린다 (version.json의 build와 같게). 모든 데이터 주소에 ?v=BUILD가 붙는다.
-    const BUILD = "2026.12.01-4";
+    const BUILD = "2026.12.01-5";
     window.HG_BUILD = BUILD;
     (function () {
       var v = '?v=' + encodeURIComponent(BUILD);
@@ -58,6 +59,30 @@
       css.rel = 'stylesheet';
       css.href = 'app/style.css' + v;
       document.head.appendChild(css);
+    })();
+  </script>
+  <!-- 시작 그림(로딩 화면): 이번 세션에 아직 안 봤으면 남색 가림막을 먼저 깔고 app/splash.js를 부른다.
+       splash.js가 그림과 진짜 진행 막대를 올리고, 끝나면(또는 그림을 못 읽으면) 가림막을 걷는다. -->
+  <style>html.hg-splash::after{content:"";position:fixed;inset:0;z-index:2147483600;background:#0d1a3a}</style>
+  <script>
+    (function () {
+      try {
+        if (window.__hgRedirecting || sessionStorage.getItem('hgSplashSeen') === '1') return;
+      } catch (e) { return; }
+      var v = '?v=' + encodeURIComponent(BUILD);
+      var root = document.documentElement;
+      var off = function () { root.classList.remove('hg-splash'); };
+      root.classList.add('hg-splash');
+      var pre = document.createElement('link');
+      pre.rel = 'preload'; pre.as = 'image'; pre.setAttribute('fetchpriority', 'high');
+      pre.href = 'app/splash/loading-december.jpg' + v;
+      document.head.appendChild(pre);
+      var s = document.createElement('script');
+      s.src = 'app/splash.js' + v;
+      s.dataset.mode = 'globe';
+      s.onerror = off;
+      document.head.appendChild(s);
+      setTimeout(function () { if (!window.__hgSplashMounted) off(); }, 3500); // 안전망: 가림막이 남지 않게
     })();
   </script>
   <!-- 라이브러리: 버전 고정 -->
