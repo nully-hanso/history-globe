@@ -165,15 +165,28 @@ button {
   color: #ffe3b6; border-color: rgba(255, 216, 160, 0.4); background: rgba(255, 216, 160, 0.1);
 }
 
-/* 처음으로(첫 화면 home.html로): 위 막대 왼쪽. 한국사·퀴즈 화면의 같은 버튼(.khome)도 같은 꿀색 */
+/* 처음으로(첫 화면 home.html로): 지구본·우리나라 역사·퀴즈·랜드마크 네 화면이 모두 이 한 벌을 쓴다.
+   48px 높이 꿀색 알약, 집 그림 + '처음으로'. 폰(좁은 화면·낮은 가로)에서는 글자를 숨긴 48px 동그라미.
+   자리: 각 화면 위 막대의 왼쪽 첫 칸(안전 영역 안쪽). */
 .top-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
-.home-btn {
-  display: inline-flex; align-items: center; gap: 6px; flex: none; text-decoration: none; font-weight: 700;
-  color: #ffe3b6; border-color: rgba(255, 216, 160, 0.45); background: rgba(255, 216, 160, 0.12);
+a.home-btn {
+  box-sizing: border-box;
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px; flex: none;
+  height: 48px; min-height: 48px; min-width: 48px; padding: 0 16px 0 13px;
+  border-radius: 999px; border: 2px solid rgba(255, 216, 160, 0.5); background: rgba(255, 216, 160, 0.14);
+  color: #ffe3b6; font-size: 17px; font-weight: 800; line-height: 1; letter-spacing: -0.01em;
+  text-decoration: none; white-space: nowrap; touch-action: manipulation;
 }
-.home-ico { width: 20px; height: 20px; flex: none; }
-.kback.khome { color: #ffe3b6; border-color: rgba(255, 216, 160, 0.45); background: rgba(255, 216, 160, 0.12); }
-.kback.khome:active, .home-btn:active { background: rgba(255, 216, 160, 0.24); }
+a.home-btn:active { background: rgba(255, 216, 160, 0.28); }
+a.home-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.home-ico { width: 22px; height: 22px; flex: none; }
+@media (max-width: 600px), (max-height: 500px) and (max-width: 1000px) {
+  a.home-btn { width: 48px; padding: 0; }
+  a.home-btn .btn-label {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+}
 
 /* ---------- 가운데 무대 ---------- */
 .stage {
@@ -1168,10 +1181,9 @@ button {
     position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
     clip: rect(0 0 0 0); white-space: nowrap; border: 0;
   }
-  .home-btn, .meta .link-btn {
+  .meta .link-btn {
     flex: none; justify-content: center; min-width: 44px; min-height: 44px; width: 44px; padding: 0;
   }
-  .home-ico { width: 22px; height: 22px; }
   .search-ico { font-size: 18px; line-height: 1; }
   .more-btn { display: inline-flex; align-items: center; color: var(--text); }
   .more-btn svg { width: 22px; height: 22px; }

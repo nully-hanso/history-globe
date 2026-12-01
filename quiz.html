@@ -15,7 +15,7 @@
   <!-- index.html과 같은 BUILD로 올린다 -->
   <script async src="https://cdn.jsdelivr.net/npm/es-module-shims@1.10.1/dist/es-module-shims.js"></script>
   <script>
-    const BUILD = "2026.12.01-6";
+    const BUILD = "2026.12.01-7";
     window.HG_BUILD = BUILD;
     (function () {
       var v = '?v=' + encodeURIComponent(BUILD);
@@ -38,7 +38,7 @@
 <body class="qbody">
   <div class="qapp">
     <header class="qtop">
-      <a class="kback khome" href="home.html"><svg class="home-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.2 12 4l8.5 7.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10v9.2c0 .5.4.8.8.8H10v-5.2h4V20h3.2c.4 0 .8-.3.8-.8V10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>처음으로</a>
+      <a class="home-btn" href="home.html" aria-label="처음으로"><svg class="home-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.2 12 4l8.5 7.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10v9.2c0 .5.4.8.8.8H10v-5.2h4V20h3.2c.4 0 .8-.3.8-.8V10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg><span class="btn-label">처음으로</span></a>
       <h1 class="qtitle">퀴즈</h1>
       <button type="button" class="qstickers-btn" id="stickersBtn">⭐ <span id="stickerCount">0</span></button>
     </header>

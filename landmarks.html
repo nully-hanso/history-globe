@@ -19,7 +19,7 @@
   <!-- index.html·home.html과 같은 방식: BUILD가 바뀌면 모듈·CSS·모형 주소가 모두 바뀐다. index.html의 BUILD와 같게 올린다. -->
   <script async src="https://cdn.jsdelivr.net/npm/es-module-shims@1.10.1/dist/es-module-shims.js"></script>
   <script>
-    const BUILD = "2026.12.01-6";
+    const BUILD = "2026.12.01-7";
     window.HG_BUILD = BUILD;
     (function () {
       var v = '?v=' + encodeURIComponent(BUILD);
@@ -47,14 +47,15 @@
 <body class="lbody">
   <div class="lapp scroll" id="lapp">
     <header class="ltop">
-      <a class="lhome" href="home.html" aria-label="처음으로">
-        <svg class="lhome-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.2 12 4l8.5 7.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10v9.2c0 .5.4.8.8.8H10v-5.2h4V20h3.2c.4 0 .8-.3.8-.8V10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
-        <span class="lhome-text">처음으로</span>
+      <a class="home-btn" href="home.html" aria-label="처음으로">
+        <svg class="home-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.2 12 4l8.5 7.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10v9.2c0 .5.4.8.8.8H10v-5.2h4V20h3.2c.4 0 .8-.3.8-.8V10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
+        <span class="btn-label">처음으로</span>
       </a>
-      <h1 class="ltitle">랜드마크</h1>
+      <h1 class="ltitle"><span class="ltitle-text">랜드마크</span></h1>
       <span class="ltop-spacer" aria-hidden="true"></span>
     </header>
 
+    <!-- 칸: lview(3D) · lpick(지역 칩 + 카드 한 줄) · linfo(이야기). 놓는 자리는 landmarks.css의 grid가 정한다 -->
     <main class="lmain">
       <!-- 3D 무대: 고른 랜드마크가 천천히 돈다 -->
       <section class="lview" id="lview" aria-label="3D 모형">
@@ -67,22 +68,24 @@
           <p id="lmsgText"></p>
           <button type="button" class="lretry" id="lretry" hidden>다시 해 보기</button>
         </div>
-        <p class="lhint" id="lhint">손가락으로 밀어서 돌려 보세요</p>
+        <p class="lhint" id="lhint">손가락으로 옆·위아래로 밀어 보세요</p>
       </section>
 
-      <div class="lside">
-        <!-- 랜드마크 고르기: landmarks.js가 채운다 -->
-        <nav class="lcards" id="lcards" aria-label="랜드마크 고르기"></nav>
-
-        <!-- 이야기 -->
-        <article class="linfo" id="linfo" aria-live="polite">
-          <h2 class="lname" id="lname"></h2>
-          <p class="lplace" id="lplace"></p>
-          <p class="lchip" id="lchip"></p>
-          <p class="lnote" id="lnote"></p>
-          <p class="lline" id="lline"></p>
-        </article>
+      <!-- 랜드마크 고르기: 지역 칩 + 옆으로 미는 카드 한 줄. landmarks.js가 채운다 -->
+      <div class="lpick">
+        <div class="lregions" id="lregions" role="group" aria-label="지역 고르기"></div>
+        <nav class="lshelf scroll-x" id="lshelf" aria-label="랜드마크 고르기"></nav>
       </div>
+
+      <!-- 이야기 -->
+      <article class="linfo" id="linfo" aria-live="polite">
+        <h2 class="lname" id="lname"></h2>
+        <p class="lplace" id="lplace"></p>
+        <p class="lchip" id="lchip"></p>
+        <p class="lnote" id="lnote"></p>
+        <p class="lline" id="lline"></p>
+        <div class="lart" id="lart" aria-hidden="true"></div>
+      </article>
     </main>
   </div>
   <script type="module">import 'hg/landmarks';</script>

@@ -10,14 +10,8 @@
 }
 
 /* 위 막대 */
-.ktop { display: flex; align-items: center; gap: 12px; min-width: 0; }
-.kback {
-  display: inline-flex; align-items: center; gap: 6px;
-  min-height: 44px; padding: 0 14px;
-  border-radius: 999px; border: 1px solid var(--line); background: var(--glass);
-  color: var(--text); text-decoration: none; font-size: 16px; font-weight: 650;
-  white-space: nowrap;
-}
+/* 처음으로 버튼(style.css a.home-btn)이 지구본 화면과 같은 자리(안전 영역 + 위 18px·왼쪽 18px, 폰 16px·8px)에 오게 */
+.ktop { display: flex; align-items: center; gap: 12px; min-width: 0; margin: -4px 0 0 4px; }
 .ktitle { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; }
 .ktabs {
   margin-left: auto;
@@ -191,6 +185,9 @@
 @media (orientation: portrait), (max-width: 760px) {
   .kmain { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1.5fr) minmax(0, 1fr); }
   .ktitle { font-size: 19px; }
+}
+@media (max-width: 600px), (max-height: 500px) and (max-width: 1000px) {
+  .ktop { margin: -6px 0 0 -6px; }
 }
 @media (max-width: 560px) {
   .ktitle { display: none; }

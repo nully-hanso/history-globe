@@ -1,10 +1,11 @@
-// 랜드마크 화면(첫판): 3D 모형 셋 중 하나를 골라 손가락으로 돌려 본다.
+// 랜드마크 화면: 지역 칩으로 거르고, 옆으로 미는 카드 한 줄에서 하나를 골라 3D 모형을 손가락으로 돌려 본다.
+// - 랜드마크를 더하려면 LANDMARKS에 한 줄(지역 region 포함)과 app/models/의 GLB만 더하면 된다. 칩·카드는 저절로 생긴다.
 // - three r185 + GLTFLoader(import map, index.html과 같은 판). 처음 필요할 때 받는다.
 // - 모형은 한 번 받으면 기억해 두고(바꿔 볼 때 다시 받지 않게), 화면을 떠날 때 모두 버린다.
 // - 그리기는 필요할 때만: 손으로 돌리는 동안은 매 프레임, 저절로 돌 때는 약 30fps, 숨겨지면 멈춘다.
 
 import { checkVersion, preventPageGestures } from './shell.js';
-import { BUILD } from './config.js';
+import { BUILD, CONTINENTS } from './config.js';
 
 preventPageGestures();
 checkVersion();
@@ -13,23 +14,28 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) chec
 const NOW_YEAR = 2026;
 const V = `?v=${encodeURIComponent(BUILD)}`;
 
-/** 화면에 보여 줄 랜드마크. year: '지금부터 약 ~년 전' 계산에 쓰는 처음 지은 해 */
+/**
+ * 화면에 보여 줄 랜드마크. 더할 때는 아래 칸을 모두 채운다.
+ * - region: 지구본 화면 대륙 칩과 같은 id(config.js CONTINENTS: east-asia·europe·middle-east·africa·americas·oceania)
+ * - acc: 카드 색(honey·sky·coral·mint·grape), year: '지금부터 약 ~년 전' 계산에 쓰는 처음 지은 해
+ * - era: 그때의 나라·왕조 이름(장소 줄과 겹치지 않게), note: 누가·왜 지었는지 짧게
+ */
 const LANDMARKS = [
   {
-    id: 'cheomseongdae', name: '첨성대', acc: 'honey', model: `app/models/cheomseongdae.glb${V}`,
-    place: '대한민국 경주', era: '신라', yearText: '632년', year: 632, note: '선덕여왕 때 지었어요',
+    id: 'cheomseongdae', name: '첨성대', region: 'east-asia', acc: 'honey', model: `app/models/cheomseongdae.glb${V}`,
+    place: '대한민국 경주', era: '신라', yearText: '632년', year: 632, note: '선덕여왕 때 하늘을 살피려고 지었어요',
     line: '하늘의 별을 살피던 곳으로 알려진 돌탑이에요.',
     icon: '<svg class="lcard-ico" viewBox="0 0 60 70" aria-hidden="true"><rect x="9" y="61" width="42" height="6" rx="2" fill="#F4ECDC"/><path d="M14 61c0-14 4-26 9-38h14c5 12 9 24 9 38z" fill="#FFF6E2"/><g stroke="#D9C59E" stroke-width="1.6"><path d="M15 54h30M16.5 47h27M18.5 40h23M20.5 33h19M22.5 27h15"/></g><rect x="26" y="37" width="8" height="7" rx="1" fill="#6B5636"/><rect x="20" y="17" width="20" height="6" rx="1.5" fill="#F4ECDC"/><rect x="21.5" y="12" width="17" height="5" rx="1.5" fill="#FFF6E2"/><path d="M47 9l1.2 2.6 2.8.3-2.1 1.9.6 2.8-2.5-1.4-2.5 1.4.6-2.8-2.1-1.9 2.8-.3z" fill="#fff"/></svg>',
   },
   {
-    id: 'dabotap', name: '다보탑', acc: 'sky', model: `app/models/dabotap.glb${V}`,
-    place: '대한민국 경주', era: '신라', yearText: '751년', year: 751, note: '불국사를 크게 지을 때 세웠어요',
+    id: 'dabotap', name: '다보탑', region: 'east-asia', acc: 'sky', model: `app/models/dabotap.glb${V}`,
+    place: '대한민국 경주', era: '통일 신라', yearText: '751년', year: 751, note: '김대성이 불국사를 지을 때 세웠어요',
     line: '10원짜리 동전에 있는 탑이에요. 돌사자가 네 마리 있었는데 지금은 한 마리만 남았어요.',
     icon: '<svg class="lcard-ico" viewBox="0 0 60 70" aria-hidden="true"><rect x="8" y="61" width="44" height="6" rx="2" fill="#EEF2FA"/><rect x="13" y="51" width="34" height="10" fill="#FFFFFF"/><g fill="#C9D3E8"><rect x="15" y="52" width="3" height="9"/><rect x="28.5" y="52" width="3" height="9"/><rect x="42" y="52" width="3" height="9"/></g><path d="M9 51h42l-4-5H13z" fill="#FFFFFF"/><rect x="18" y="38" width="24" height="8" fill="#F3F6FC"/><path d="M14 38h32l-3-4H17z" fill="#FFFFFF"/><path d="M21 34l9-8 9 8z" fill="#EEF2FA"/><rect x="24" y="22" width="12" height="5" rx="1" fill="#FFFFFF"/><path d="M30 22V8" stroke="#E2E8F4" stroke-width="2.6" stroke-linecap="round"/><g fill="#FFFFFF"><circle cx="30" cy="17" r="2.6"/><circle cx="30" cy="11" r="2.2"/></g></svg>',
   },
   {
-    id: 'stbasil', name: '성 바실리 대성당', acc: 'coral', model: `app/models/stbasil.glb${V}`,
-    place: '러시아 모스크바 붉은 광장', era: '러시아', yearText: '1555~1561년', year: 1555, note: '1555년부터 1561년까지 지었어요',
+    id: 'stbasil', name: '성 바실리 대성당', region: 'europe', acc: 'coral', model: `app/models/stbasil.glb${V}`,
+    place: '러시아 모스크바 붉은 광장', era: '러시아 차르국', yearText: '1555~1561년', year: 1555, note: '이반 4세가 큰 승리를 기념해 지었어요',
     line: '알록달록한 양파 모양 지붕이 아홉 개나 있어요.',
     icon: '<svg class="lcard-ico" viewBox="0 0 60 70" aria-hidden="true"><rect x="7" y="61" width="46" height="6" rx="2" fill="#FFE2DA"/><rect x="11" y="42" width="38" height="19" fill="#FFF3EE"/><rect x="25" y="28" width="10" height="33" fill="#FFFFFF"/><path d="M30 6c5 5 7 9 7 13s-3 6-7 6-7-2-7-6 2-8 7-13z" fill="#FFD84D"/><path d="M15 26c4 4 6 7 6 10s-2.5 5-6 5-6-2-6-5 2-6 6-10z" fill="#5FC98E"/><path d="M45 26c4 4 6 7 6 10s-2.5 5-6 5-6-2-6-5 2-6 6-10z" fill="#5DB7F2"/><path d="M15 30c2 1 4 3 4.5 6M45 30c-2 1-4 3-4.5 6" stroke="#fff" stroke-width="1.6" fill="none" opacity=".7"/><path d="M30 2v5M28 4h4" stroke="#C98428" stroke-width="1.4" stroke-linecap="round"/><g fill="#E8B3A6"><rect x="14" y="48" width="4" height="7" rx="2"/><rect x="42" y="48" width="4" height="7" rx="2"/><rect x="28" y="44" width="4" height="8" rx="2"/></g></svg>',
   },
@@ -45,7 +51,7 @@ function yearsAgo(year) {
 
 const $ = (id) => document.getElementById(id);
 const els = {
-  cards: $('lcards'), info: $('linfo'), name: $('lname'), place: $('lplace'), chip: $('lchip'),
+  regions: $('lregions'), shelf: $('lshelf'), art: $('lart'), info: $('linfo'), name: $('lname'), place: $('lplace'), chip: $('lchip'),
   note: $('lnote'), line: $('lline'), view: $('lview'), canvas: $('lcanvas'),
   loading: $('lloading'), loadingText: $('lloadingText'), msg: $('lmsg'), msgText: $('lmsgText'),
   retry: $('lretry'), hint: $('lhint'),
@@ -54,17 +60,83 @@ const els = {
 const PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-7.2 7-12.5A7 7 0 0 0 5 9.5C5 14.8 12 22 12 22z" fill="currentColor"/><circle cx="12" cy="9.5" r="2.6" fill="#fff"/></svg>';
 const CLOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 7v5l3.4 2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
 
+const CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4.2 4.2 8.8-9.4" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+// ---------- 지역 칩 + 카드 한 줄 ----------
+const ALL = 'all';
+let region = ALL;
+
+/** 랜드마크가 있는 지역만, 지구본 화면과 같은 순서로. 앞에 '전체' */
+function regionList() {
+  const list = [{ id: ALL, name: '전체', count: LANDMARKS.length }];
+  for (const c of CONTINENTS) {
+    const n = LANDMARKS.filter((lm) => lm.region === c.id).length;
+    if (n) list.push({ id: c.id, name: c.name, count: n });
+  }
+  return list;
+}
+
+function renderRegions() {
+  for (const r of regionList()) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'lregion';
+    b.dataset.region = r.id;
+    b.setAttribute('aria-pressed', 'false');
+    const name = document.createElement('span');
+    name.textContent = r.name;
+    const count = document.createElement('span');
+    count.className = 'lregion-n';
+    count.textContent = String(r.count);
+    count.setAttribute('aria-label', `${r.count}곳`);
+    b.append(name, count);
+    b.addEventListener('click', () => setRegion(r.id, true));
+    els.regions.appendChild(b);
+  }
+}
+
 function renderCards() {
   for (const lm of LANDMARKS) {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = `lcard c-${lm.acc}`;
     b.dataset.id = lm.id;
+    b.dataset.region = lm.region;
     b.setAttribute('aria-pressed', 'false');
-    b.innerHTML = `${lm.icon}<span class="lcard-name"></span>`; // 그림은 위에서 정한 고정 글
+    // 그림·표시는 위에서 정한 고정 글
+    b.innerHTML = `<span class="lcard-art">${lm.icon}</span><span class="lcard-check">${CHECK}</span><span class="lcard-name"></span>`;
     b.querySelector('.lcard-name').textContent = lm.name;
     b.addEventListener('click', () => select(lm.id));
-    els.cards.appendChild(b);
+    els.shelf.appendChild(b);
+  }
+  els.shelf.addEventListener('scroll', updateMore, { passive: true });
+  if ('ResizeObserver' in window) new ResizeObserver(updateMore).observe(els.shelf);
+}
+
+/** 지역을 바꾼다: 그 지역 카드만 보이게. 모형은 그대로(다시 받지 않게) */
+function setRegion(id, fromTap) {
+  region = regionList().some((r) => r.id === id) ? id : ALL;
+  for (const b of els.regions.children) b.setAttribute('aria-pressed', b.dataset.region === region ? 'true' : 'false');
+  for (const c of els.shelf.children) c.hidden = region !== ALL && c.dataset.region !== region;
+  if (fromTap) els.shelf.scrollTo({ left: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+  updateMore();
+}
+
+/** 줄 끝에 더 볼 카드가 남아 있으면 오른쪽을 흐리게(‘더 있어요’ 신호) */
+function updateMore() {
+  const sh = els.shelf;
+  const more = sh.scrollWidth - sh.clientWidth - sh.scrollLeft > 4;
+  sh.classList.toggle('is-more', more);
+}
+
+/** 고른 카드가 줄 안에 보이게 */
+function revealCard(id) {
+  const c = [...els.shelf.children].find((x) => x.dataset.id === id);
+  if (!c || c.hidden) return;
+  const sh = els.shelf;
+  const l = c.offsetLeft - sh.offsetLeft;
+  if (l < sh.scrollLeft || l + c.offsetWidth > sh.scrollLeft + sh.clientWidth) {
+    sh.scrollTo({ left: Math.max(0, l - 12), behavior: reduceMotion ? 'auto' : 'smooth' });
   }
 }
 
@@ -73,15 +145,25 @@ function renderInfo(lm) {
   els.name.textContent = lm.name;
   els.place.innerHTML = PIN;
   els.place.append(document.createTextNode(lm.place));
-  // 줄은 ' · ' 사이에서만 바뀌게(마디 안의 띄어쓰기는 붙는 칸으로)
-  const nb = (t) => t.replace(/ /g, '\u00a0');
+  // 칩은 두 줄로 정해 둔다: [해 · 나라/왕조] / [지금부터 약 ~년 전]. 마디 안에서는 줄이 바뀌지 않는다
+  const top = document.createElement('span');
+  top.className = 'lchip-when';
+  const y = document.createElement('b');
+  y.textContent = lm.yearText;
+  top.append(y, document.createTextNode(` · ${lm.era}`));
+  const ago = document.createElement('span');
+  ago.className = 'lchip-ago';
+  ago.textContent = `지금부터 약 ${yearsAgo(lm.year)}년 전`;
   const text = document.createElement('span');
-  text.textContent = [lm.yearText, lm.era, `지금부터 약 ${yearsAgo(lm.year)}년 전`].map(nb).join(' · ');
+  text.className = 'lchip-text';
+  text.append(top, ago);
   els.chip.innerHTML = CLOCK;
   els.chip.append(text);
   els.note.textContent = lm.note;
   els.line.textContent = lm.line;
-  for (const b of els.cards.children) b.setAttribute('aria-pressed', b.dataset.id === lm.id ? 'true' : 'false');
+  els.art.className = `lart c-${lm.acc}`;
+  els.art.innerHTML = lm.icon;
+  for (const b of els.shelf.children) b.setAttribute('aria-pressed', b.dataset.id === lm.id ? 'true' : 'false');
 }
 
 function showLoading(on, text) {
@@ -103,6 +185,7 @@ const modelCache = new Map(); // id → Promise<THREE.Object3D>
 let current = null; // 지금 무대에 올린 모형
 let currentId = null;
 let selectToken = 0;
+let currentPick = null; // 마지막으로 고른 랜드마크(모형을 다 받기 전에도)
 
 async function initThree() {
   if (three) return three;
@@ -228,7 +311,7 @@ function loadModel(lm, onProgress) {
 // ---------- 돌리기·확대 ----------
 const view = {
   theta: 0.45, // 옆으로 돈 각(0이면 정면)
-  phi: 0.18, // 내려다보는 각
+  phi: 0.3, // 내려다보는 각(약 17°)
   zoom: 1, // 1 = 화면에 꼭 맞게
   vel: 0, // 손을 뗀 뒤 남은 돌림 빠르기(라디안/초)
   fitDist: 8,
@@ -238,6 +321,9 @@ const AUTO_SPEED = 0.32; // 저절로 도는 빠르기(라디안/초)
 const IDLE_MS = 3000;
 const ZOOM_MIN = 0.6;
 const ZOOM_MAX = 1.7;
+const PHI_MIN = 0.02; // 거의 눈높이(땅 밑으로는 안 감)
+const PHI_MAX = 1.35; // 약 77° 하늘에서 내려다보기
+const clampPhi = (v) => Math.min(PHI_MAX, Math.max(PHI_MIN, v));
 const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const pointers = new Map();
@@ -246,6 +332,21 @@ let dragLast = null;
 
 function bindControls() {
   const cv = els.canvas;
+  // 키보드: ←→ 돌리기, ↑↓ 카메라 오르내리기
+  if (!cv.hasAttribute('tabindex')) cv.tabIndex = 0;
+  cv.addEventListener('keydown', (e) => {
+    const k = e.key;
+    if (k === 'ArrowLeft') view.theta -= 0.2;
+    else if (k === 'ArrowRight') view.theta += 0.2;
+    else if (k === 'ArrowUp') view.phi = clampPhi(view.phi + 0.12);
+    else if (k === 'ArrowDown') view.phi = clampPhi(view.phi - 0.12);
+    else return;
+    e.preventDefault();
+    view.vel = 0;
+    touch();
+    wake(true);
+    els.hint.classList.add('is-gone');
+  });
   cv.addEventListener('pointerdown', (e) => {
     pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     try { cv.setPointerCapture(e.pointerId); } catch (err) { /* 오래된 Safari */ }
@@ -269,7 +370,8 @@ function bindControls() {
       const dy = e.clientY - dragLast.y;
       const dth = -(dx / w) * Math.PI * 1.6;
       view.theta += dth;
-      view.phi = Math.min(0.75, Math.max(-0.05, view.phi + (dy / w) * 1.6));
+      const h = Math.max(200, cv.clientHeight);
+      view.phi = clampPhi(view.phi + (dy / h) * Math.PI * 0.9); // 위아래로 끌면 카메라가 오르내림
       const dt = Math.max(1, now - dragLast.t) / 1000;
       view.vel = view.vel * 0.4 + (dth / dt) * 0.6;
       dragLast = { x: e.clientX, y: e.clientY, t: now };
@@ -382,7 +484,9 @@ else window.addEventListener('resize', resize);
 // ---------- 고르기 ----------
 async function select(id) {
   const lm = LANDMARKS.find((x) => x.id === id) || LANDMARKS[0];
+  currentPick = lm.id;
   renderInfo(lm);
+  revealCard(lm.id);
   // 주소에 기억(뒤로 가기 기록은 늘리지 않음)
   try {
     const u = new URL(location.href);
@@ -394,10 +498,12 @@ async function select(id) {
   showMessage('');
   if (libFailed) { showMessage('3D 도구를 받지 못했어요. 인터넷을 확인하고 다시 해 봐요.', true); return; }
 
+  if (!three) showLoading(true, '불러오는 중…'); // three.js를 받는 동안에도 기다리는 표시
   try {
     await initThree();
   } catch (e) {
-    if (e.kind === 'webgl') showMessage('이 기기에서는 3D 그림을 열 수 없어요. 아래 이야기는 그대로 읽을 수 있어요.', false);
+    showLoading(false);
+    if (e.kind === 'webgl') showMessage('이 기기에서는 3D 그림을 열 수 없어요. 이야기는 그대로 읽을 수 있어요.', false);
     else showMessage('3D 도구를 받지 못했어요. 인터넷을 확인하고 다시 해 봐요.', true);
     return;
   }
@@ -471,6 +577,10 @@ function disposeAll() {
 window.addEventListener('pagehide', (e) => { if (!e.persisted) disposeAll(); });
 
 // ---------- 시작 ----------
+renderRegions();
 renderCards();
-const first = new URLSearchParams(location.search).get('l');
-select(LANDMARKS.some((x) => x.id === first) ? first : LANDMARKS[0].id);
+// ?l=id 로 바로 열면 그 랜드마크의 지역 칩을 고른다. 없으면 '전체'
+const first = LANDMARKS.find((x) => x.id === new URLSearchParams(location.search).get('l'));
+setRegion(first ? first.region : ALL, false);
+select(first ? first.id : LANDMARKS[0].id);
+requestAnimationFrame(() => revealCard(currentPick));

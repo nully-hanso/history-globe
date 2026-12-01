@@ -4,11 +4,10 @@
   padding: calc(var(--safe-t) + var(--top-gap) + 6px) calc(var(--safe-r) + 14px) calc(var(--safe-b) + 12px) calc(var(--safe-l) + 14px);
   gap: 12px;
 }
-.qtop { display: flex; align-items: center; gap: 12px; }
-.qtop .kback {
-  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px;
-  border-radius: 999px; border: 1px solid var(--line); background: var(--glass);
-  color: var(--text); text-decoration: none; font-size: 16px; font-weight: 650;
+/* 처음으로 버튼(style.css a.home-btn)이 지구본 화면과 같은 자리에 오게(korea.css .ktop과 같은 값) */
+.qtop { display: flex; align-items: center; gap: 12px; margin: -4px 0 0 4px; }
+@media (max-width: 600px), (max-height: 500px) and (max-width: 1000px) {
+  .qtop { margin: -6px 0 0 -6px; }
 }
 .qtitle { margin: 0; font-size: 22px; font-weight: 800; }
 .qstickers-btn {

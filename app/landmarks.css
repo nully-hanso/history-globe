@@ -21,9 +21,9 @@
   overflow-y: auto;
   touch-action: pan-y;
   -webkit-overflow-scrolling: touch;
-  /* 위: iOS 상태 줄 그라데이션 아래로 넉넉히(첫 화면과 같은 여유) */
+  /* 위·왼쪽: 처음으로 버튼이 지구본 화면과 같은 자리(안전 영역 + 위 18px·왼쪽 18px)에 오게. .ltop의 -6px와 짝 */
   padding:
-    calc(var(--safe-t) + var(--top-gap) + 14px)
+    calc(var(--safe-t) + var(--top-gap) + 2px)
     calc(var(--safe-r) + 24px)
     calc(var(--safe-b) + 20px)
     calc(var(--safe-l) + 24px);
@@ -37,35 +37,21 @@
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   gap: 10px;
+  margin-left: -6px;
 }
-.lhome {
-  justify-self: start;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 48px;
-  min-width: 48px;
-  padding: 0 16px 0 13px;
-  border-radius: 999px;
-  border: 2px solid rgba(255, 216, 160, 0.5);
-  background: rgba(255, 216, 160, 0.14);
-  color: #ffe3b6;
-  font-size: 18px;
-  font-weight: 800;
-  text-decoration: none;
-  white-space: nowrap;
-  touch-action: manipulation;
-}
-.lhome:active { background: rgba(255, 216, 160, 0.28); }
-.lhome:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-.lhome-ico { width: 24px; height: 24px; flex: none; }
+.ltop .home-btn { justify-self: start; align-self: start; }
 .ltitle {
+  position: relative;
   margin: 0;
   font-size: clamp(30px, 4.4vw, 44px);
   font-weight: 900;
   letter-spacing: -0.02em;
   line-height: 1.1;
   white-space: nowrap;
+  text-align: center;
+}
+.ltitle-text {
+  display: block;
   background: linear-gradient(180deg, #FFC548 0%, #FF8838 50%, #FF5A55 100%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -73,21 +59,31 @@
   filter: drop-shadow(0 2px 0 #B9433A) drop-shadow(0 6px 10px rgba(8, 12, 50, 0.4));
   padding: 0 2px 3px;
 }
+/* 이 화면의 색: 첫 화면 랜드마크 카드와 같은 민트. 제목 밑 도톰한 줄 */
+.ltitle::after {
+  content: "";
+  display: block;
+  width: 58%;
+  height: 6px;
+  margin: 3px auto 0;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #8EE3AE, var(--mint));
+  box-shadow: 0 2px 0 #2D8A58;
+}
 
-/* ---------- 본문: 기본은 세로(위 3D, 아래 카드·이야기) ---------- */
+/* ---------- 본문: 칸 세 개(lview·lpick·linfo). 기본은 세로로 위에서 아래 ---------- */
 .lmain {
   flex: 1 0 auto;
   min-height: 0;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto auto;
+  grid-template-areas: "view" "pick" "info";
   gap: 16px;
 }
-.lside {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  min-width: 0;
-}
+.lview { grid-area: view; }
+.lpick { grid-area: pick; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.linfo { grid-area: info; }
 
 /* ---------- 3D 무대: 낮 하늘 창 ---------- */
 .lview {
@@ -160,14 +156,15 @@
 }
 .lretry:active { transform: translateY(3px); box-shadow: 0 1px 0 #2D8A58; }
 
+/* 손가락 안내: 무대 왼쪽 위 구석(모형은 가운데에 서 있어서 겹치지 않는다) */
 .lhint {
   position: absolute;
-  left: 50%;
-  bottom: 12px;
-  transform: translateX(-50%);
+  left: 12px;
+  top: 12px;
+  max-width: calc(100% - 24px);
   margin: 0;
   padding: 7px 14px;
-  border-radius: 999px;
+  border-radius: 18px;
   background: rgba(27, 35, 80, 0.62);
   color: #fff;
   font-size: 15px;
@@ -178,72 +175,154 @@
 }
 .lhint.is-gone { opacity: 0; }
 
-/* ---------- 고르기 카드 ---------- */
-.lcards {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+/* ---------- 지역 칩: 랜드마크가 있는 지역만(지구본 화면 대륙 이름) ---------- */
+.lregions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.lregion {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 10px 0 16px;
+  border-radius: 999px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 17px;
+  font-weight: 800;
+  white-space: nowrap;
+  touch-action: manipulation;
+  transition: background-color 0.15s ease, transform 0.12s ease;
+}
+.lregion-n {
+  min-width: 26px;
+  height: 26px;
+  padding: 0 6px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.2);
+  font-size: 14px;
+  line-height: 26px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.lregion:active { transform: translateY(2px); }
+.lregion:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.lregion[aria-pressed="true"] {
+  border-color: #B8F0CC;
+  background: linear-gradient(180deg, #8EE3AE, var(--mint));
+  color: var(--ink);
+  box-shadow: 0 4px 0 #2D8A58;
+}
+.lregion[aria-pressed="true"] .lregion-n { background: rgba(255, 255, 255, 0.7); }
+
+/* ---------- 카드 한 줄: 옆으로 밀어 보기. 몇 개든 높이는 그대로 ---------- */
+.lshelf {
+  display: flex;
   gap: 12px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 4px;
+  touch-action: pan-x;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  /* 카드 그림자·눌림이 잘리지 않게 안쪽 여백, 바깥은 같은 만큼 당긴다 */
+  padding: 4px 4px 14px;
+  margin: -4px -4px -14px;
+}
+.lshelf::-webkit-scrollbar { display: none; }
+/* 더 볼 카드가 오른쪽에 있으면 끝을 흐리게 */
+.lshelf.is-more {
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 56px), transparent);
+  mask-image: linear-gradient(90deg, #000 calc(100% - 56px), transparent);
 }
 .lcard {
   --c0: #fff; --c1: #ddd; --c2: #999;
   position: relative;
+  flex: none;
+  width: 136px;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  min-width: 0;
-  min-height: 96px;
-  padding: 8px 6px 10px;
+  padding: 0;
+  overflow: hidden;
   border-radius: 22px;
-  border: 3px solid rgba(255, 255, 255, 0.45);
-  background:
-    radial-gradient(ellipse 90% 55% at 50% 0%, rgba(255, 255, 255, 0.32), transparent 70%),
-    linear-gradient(180deg, var(--c0) 0%, var(--c1) 100%);
-  color: #fff;
+  border: 4px solid rgba(255, 255, 255, 0.7);
+  background: #fff;
+  color: var(--ink);
   font: inherit;
-  box-shadow: inset 0 -5px 0 rgba(0, 0, 0, 0.08), 0 6px 0 var(--c2), 0 12px 20px rgba(6, 10, 40, 0.32);
-  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.2s ease;
+  scroll-snap-align: start;
+  box-shadow: 0 6px 0 var(--c2), 0 12px 20px rgba(6, 10, 40, 0.32);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.15s ease;
   touch-action: manipulation;
   cursor: pointer;
-  filter: saturate(0.8) brightness(0.94);
 }
-.lcard:active { transform: translateY(5px); box-shadow: inset 0 -5px 0 rgba(0, 0, 0, 0.08), 0 1px 0 var(--c2), 0 6px 12px rgba(6, 10, 40, 0.3); }
+.lcard[hidden] { display: none; }
+.lcard:active { transform: translateY(5px); box-shadow: 0 1px 0 var(--c2), 0 6px 12px rgba(6, 10, 40, 0.3); }
 .lcard:focus-visible { outline: 4px solid #fff; outline-offset: 3px; }
-.lcard[aria-pressed="true"] {
-  filter: none;
-  border-color: #fff;
-  border-width: 4px;
+/* 위: 색 칸 + 그림 */
+.lcard-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 72px;
+  background:
+    radial-gradient(ellipse 90% 60% at 50% 0%, rgba(255, 255, 255, 0.35), transparent 70%),
+    linear-gradient(180deg, var(--c0) 0%, var(--c1) 100%);
+  transition: filter 0.2s ease;
+  filter: saturate(0.8) brightness(0.95);
 }
-.lcard[aria-pressed="true"]::after {
-  content: "";
-  position: absolute;
-  top: -9px;
-  left: 50%;
-  width: 16px;
-  height: 16px;
-  margin-left: -8px;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 2px 6px rgba(6, 10, 40, 0.3);
-}
-.lcard-ico { width: auto; height: 46px; flex: none; filter: drop-shadow(0 3px 3px rgba(10, 20, 60, 0.2)); }
+.lcard-ico { width: auto; height: 54px; flex: none; filter: drop-shadow(0 3px 3px rgba(10, 20, 60, 0.2)); }
+/* 아래: 흰 이름표(남색 글자) */
 .lcard-name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 4px 8px 6px;
   font-size: 17px;
   font-weight: 900;
-  line-height: 1.2;
+  line-height: 1.15;
   letter-spacing: -0.02em;
   text-align: center;
   word-break: keep-all;
-  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.16);
+  color: var(--ink);
 }
+/* 고른 카드: 민트 테두리 + 민트 체크 */
+.lcard-check {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 28px;
+  height: 28px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--mint);
+  color: #fff;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 4px rgba(10, 30, 40, 0.3);
+}
+.lcard-check svg { width: 17px; height: 17px; }
+.lcard[aria-pressed="true"] { border-color: #5FD394; box-shadow: 0 6px 0 #2D8A58, 0 12px 20px rgba(6, 10, 40, 0.32); }
+.lcard[aria-pressed="true"] .lcard-art { filter: none; }
+.lcard[aria-pressed="true"] .lcard-check { display: flex; }
 .c-honey { --c0: #FFE07E; --c1: #F7BC3A; --c2: #C08A1E; }
 .c-sky   { --c0: #8FD3FA; --c1: #4AA6E8; --c2: #2A72B5; }
 .c-coral { --c0: #FFA796; --c1: #EE6F61; --c2: #B5463D; }
+.c-mint  { --c0: #8EE3AE; --c1: #48BC7E; --c2: #2D8A58; }
+.c-grape { --c0: #C9B2FF; --c1: #9370E8; --c2: #6447B5; }
 
 /* ---------- 이야기 ---------- */
 .linfo {
   --acc: var(--honey);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
   padding: 18px 20px 20px;
   border-radius: 24px;
   background: rgba(255, 255, 255, 0.95);
@@ -253,6 +332,8 @@
 .linfo[data-acc="honey"] { --acc: #F2A91E; }
 .linfo[data-acc="sky"] { --acc: #2E8FD8; }
 .linfo[data-acc="coral"] { --acc: #E65A4C; }
+.linfo[data-acc="mint"] { --acc: #2FA866; }
+.linfo[data-acc="grape"] { --acc: #7A55D9; }
 .lname {
   margin: 0 0 6px;
   font-size: clamp(26px, 3vw, 32px);
@@ -276,12 +357,15 @@
   color: #3A4475;
 }
 .lplace svg { width: 20px; height: 20px; flex: none; color: var(--acc); }
+/* 언제 지었나: 두 줄로 정해 둔다(해 · 나라/왕조 / 지금부터 약 ~년 전). 줄 끝에 '·'가 홀로 남지 않게 */
 .lchip {
+  align-self: flex-start;
   display: inline-flex;
   align-items: flex-start;
-  gap: 6px;
+  gap: 8px;
+  max-width: 100%;
   margin: 0;
-  padding: 7px 14px 7px 11px;
+  padding: 8px 16px 8px 11px;
   border-radius: 18px;
   background: #DDF6E7;
   color: #1F6E46;
@@ -289,27 +373,50 @@
   font-weight: 800;
   line-height: 1.3;
 }
-.lchip svg { width: 18px; height: 18px; flex: none; margin-top: 1px; }
-.lchip span { word-break: keep-all; }
-.lnote { margin: 8px 2px 0; font-size: 15px; font-weight: 700; color: #5A6390; }
+.lchip svg { width: 20px; height: 20px; flex: none; margin-top: 1px; }
+.lchip-text { display: flex; flex-direction: column; min-width: 0; }
+.lchip-when, .lchip-ago { white-space: nowrap; }
+.lchip-when b { font-weight: 900; color: #17583A; }
+.lchip-ago { font-size: 0.92em; font-weight: 700; color: #2B7A51; }
+.lnote { margin: 10px 2px 0; font-size: 16px; font-weight: 700; line-height: 1.4; color: #4E5785; word-break: keep-all; }
 .lline { margin: 12px 0 0; font-size: 19px; font-weight: 700; line-height: 1.55; word-break: keep-all; }
 
-/* ---------- iPad 가로·넓은 가로 화면: 왼쪽 큰 3D, 오른쪽 카드·이야기 ---------- */
+/* 이야기 칸 아래 큰 그림: 넓은 가로 화면에서만(오른쪽 칸을 끝까지 채워 빈 곳이 생기지 않게) */
+.lart { display: none; }
+
+/* ---------- iPad 가로·넓은 가로 화면: 왼쪽 위 큰 3D, 왼쪽 아래 지역 칩·카드 줄, 오른쪽은 이야기 한 칸 ---------- */
 @media (orientation: landscape) and (min-width: 700px) {
   .lapp { overflow-y: hidden; }
-  .lmain { flex: 1 1 auto; flex-direction: row; gap: 22px; }
+  .lmain {
+    flex: 1 1 auto;
+    grid-template-columns: minmax(0, 1fr) clamp(300px, 34vw, 400px);
+    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-areas: "view info" "pick info";
+    column-gap: 22px;
+    row-gap: 16px;
+  }
   .lview { min-height: 0; }
-  .lside { flex: none; width: clamp(300px, 34vw, 400px); overflow-y: auto; padding: 10px 2px 10px; margin: -10px -2px 0; }
-  .lcard { min-height: 108px; }
-  .lcard-ico { height: 52px; }
+  .linfo { min-height: 0; overflow-y: auto; touch-action: pan-y; }
+  .lart {
+    flex: 1 1 0;
+    min-height: 120px;
+    margin-top: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 18px;
+    background:
+      radial-gradient(ellipse 80% 55% at 50% 0%, rgba(255, 255, 255, 0.4), transparent 70%),
+      linear-gradient(180deg, var(--c0) 0%, var(--c1) 100%);
+    box-shadow: inset 0 -5px 0 rgba(0, 0, 0, 0.08);
+  }
+  .lart .lcard-ico { height: 70%; max-height: 220px; }
 }
 
-/* iPad 세로: 3D를 크게, 아래 카드·이야기 */
+/* iPad 세로: 3D가 남는 높이를 모두 쓴다(카드 줄·이야기 아래 빈 곳 없이) */
 @media (orientation: portrait) and (min-width: 601px) {
-  .lview { min-height: 46vh; }
-  .lcard { min-height: 112px; }
-  .lcard-ico { height: 56px; }
-  .lcard-name { font-size: 20px; }
+  .lmain { flex: 1 1 auto; grid-template-rows: minmax(320px, 1fr) auto auto; }
+  .lview { min-height: 0; }
 }
 
 /* 폰(좁은 세로) */
@@ -317,50 +424,68 @@
   .lapp {
     padding-left: calc(var(--safe-l) + 14px);
     padding-right: calc(var(--safe-r) + 14px);
-    padding-top: calc(var(--safe-t) + var(--top-gap) + 8px);
+    padding-top: calc(var(--safe-t) + var(--top-gap));
     gap: 12px;
   }
-  .lhome { padding: 0; width: 48px; justify-content: center; }
-  .lhome-text { display: none; }
   .ltitle { font-size: 30px; }
   .lmain { gap: 14px; }
-  .lside { gap: 14px; }
-  .lview { flex: none; height: clamp(250px, 44vh, 400px); min-height: 0; border-radius: 24px; }
-  .lcards { gap: 9px; }
-  .lcard { min-height: 84px; padding: 6px 4px 8px; border-radius: 18px; }
-  .lcard-ico { height: 38px; }
-  .lcard-name { font-size: 14.5px; }
+  .lpick { gap: 9px; }
+  .lview { flex: none; height: clamp(240px, 39vh, 380px); min-height: 0; border-radius: 24px; }
+  .lregion { font-size: 16px; padding-left: 14px; }
+  .lshelf { gap: 10px; }
+  .lcard { width: 118px; border-radius: 20px; }
+  .lcard-art { height: 60px; }
+  .lcard-ico { height: 44px; }
+  .lcard-name { min-height: 42px; font-size: 15.5px; }
   .linfo { padding: 15px 16px 17px; border-radius: 22px; }
   .lname { font-size: 25px; }
   .lplace { font-size: 16.5px; margin: 8px 0; }
-  .lchip { font-size: 14.5px; padding: 6px 11px; }
+  .lchip { font-size: 15px; padding: 7px 13px 7px 10px; }
+  .lnote { font-size: 15px; }
   .lline { font-size: 17px; }
-  .lhint { font-size: 13.5px; bottom: 9px; }
+  .lhint { font-size: 13.5px; max-width: 9.5em; padding: 6px 12px; white-space: normal; line-height: 1.3; }
 }
 
-/* 키 작은 폰(예: iPhone SE 375×667): 3D를 조금 줄여 이야기까지 한 화면에 */
+/* 키 작은 폰(예: iPhone SE 375×667): 3D를 조금 줄인다 */
 @media (max-width: 600px) and (max-height: 720px) {
-  .lview { height: clamp(220px, 37vh, 320px); }
+  .lview { height: clamp(210px, 36vh, 300px); }
   .lapp { gap: 10px; padding-bottom: calc(var(--safe-b) + 14px); }
-  .lmain, .lside { gap: 12px; }
+  .lmain { gap: 12px; }
   .lnote { margin-top: 6px; }
   .lline { margin-top: 8px; }
 }
 
-/* 낮은 가로 화면(폰 가로) */
+/* 낮은 가로 화면(폰 가로): 왼쪽 3D, 오른쪽 위 칩·카드 줄, 오른쪽 아래 이야기(이 칸만 위아래로 민다) */
 @media (orientation: landscape) and (max-height: 500px) {
-  .lapp { padding-top: calc(var(--safe-t) + 10px); padding-bottom: calc(var(--safe-b) + 10px); gap: 8px; }
-  .lhome { min-height: 40px; }
-  .ltitle { font-size: 26px; }
-  .lcard { min-height: 72px; }
-  .lcard-ico { height: 32px; }
-  .lcard-name { font-size: 14px; }
+  .lapp { padding-top: calc(var(--safe-t) + var(--top-gap)); padding-bottom: calc(var(--safe-b) + 10px); gap: 8px; }
+  .ltop { margin-left: calc(-6px - 10px); }
+  .ltitle { font-size: 24px; }
+  .ltitle::after { height: 5px; margin-top: 2px; }
+  .lmain {
+    grid-template-columns: minmax(0, 1fr) clamp(280px, 46vw, 420px);
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-areas: "view pick" "view info";
+    column-gap: 16px;
+    row-gap: 10px;
+  }
+  .lpick { gap: 7px; }
+  .lregion { min-height: 44px; font-size: 15px; padding-left: 13px; }
+  .lcard { width: 108px; border-width: 3px; border-radius: 18px; }
+  .lcard-art { height: 46px; }
+  .lcard-ico { height: 36px; }
+  .lcard-name { min-height: 36px; font-size: 14.5px; }
+  .lcard-check { width: 24px; height: 24px; top: 4px; right: 4px; }
+  .lcard-check svg { width: 14px; height: 14px; }
+  .lart { display: none; }
   .linfo { padding: 12px 14px; }
   .lname { font-size: 22px; }
+  .lplace { font-size: 15.5px; margin: 6px 0; }
+  .lchip { font-size: 14.5px; }
+  .lnote { font-size: 14.5px; margin-top: 6px; }
   .lline { font-size: 16px; margin-top: 8px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .lcard, .lhint { transition: none; }
+  .lcard, .lcard-art, .lregion, .lhint { transition: none; }
   .lspinner { animation-duration: 2.4s; }
 }
