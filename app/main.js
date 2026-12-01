@@ -9,7 +9,7 @@ import { createGlobe } from './globe.js';
 import { createTimeline } from './timeline.js';
 import { createCards } from './cards.js';
 import { createPanel, normalizeSources } from './panel.js';
-import { checkVersion, preventPageGestures, setupAttribution, showFatal, enableDragScroll } from './shell.js';
+import { checkVersion, preventPageGestures, setupAttribution, setupMoreMenu, showFatal, enableDragScroll } from './shell.js';
 import { pickLabels, labelAnchor, setAnchorHints } from './labels.js';
 import { createSearch } from './search.js';
 import { pickRelated, regionOf } from './related.js';
@@ -745,6 +745,19 @@ function devLine() {
     ` · 설명 ${data.contentSources.descriptions} · 사건 ${data.contentSources.events} · 시대 ${data.contentSources.eras}`;
 }
 
+/** 위 막대 해 표시. 기원전은 '기원전'을 따로 감싸 폰에서는 작은 글씨로 위에 얹는다(위 막대가 넘치지 않게) */
+function setReadout(y) {
+  const el = $('yearReadout');
+  if (y < 0) {
+    const era = document.createElement('span');
+    era.className = 'ro-era';
+    era.textContent = '기원전 ';
+    el.replaceChildren(era, `${-y}년`);
+  } else {
+    el.textContent = formatYear(y);
+  }
+}
+
 // ---- 시작 ----
 async function boot() {
   // es-module-shims(오래된 Safari)로 실행되면 defer 라이브러리보다 먼저 올 수 있다: 문서 해석이 끝날 때까지 기다린다
@@ -756,6 +769,7 @@ async function boot() {
   preventPageGestures();
   enableDragScroll($('cards'));
   setupAttribution();
+  setupMoreMenu();
 
   timeline = createTimeline({
     overview: $('overview'),
@@ -768,11 +782,11 @@ async function boot() {
     prevBtn: $('nudgePrev'),
     nextBtn: $('nudgeNext'),
   }, START, {
-    onYear: (y) => { $('yearReadout').textContent = formatYear(y); requestUpdate(); },
+    onYear: (y) => { setReadout(y); requestUpdate(); },
     onWindow: () => requestUpdate(),
     onCommit: commit,
   });
-  $('yearReadout').textContent = formatYear(START.year);
+  setReadout(START.year);
 
   panel = createPanel($('panel'));
   showIdle();

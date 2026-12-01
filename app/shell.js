@@ -74,6 +74,37 @@ export function setupAttribution() {
   }
 }
 
+/** 더보기(폰): 나라 이름 켜고 끄기·출처·판 번호. 실제 일은 위 막대의 원래 버튼(#labelsBtn, #openSheet)이 한다 */
+export function setupMoreMenu() {
+  const btn = document.getElementById('moreBtn');
+  const menu = document.getElementById('moreMenu');
+  const labels = document.getElementById('moreLabels');
+  const sheetBtn = document.getElementById('moreSheet');
+  const origLabels = document.getElementById('labelsBtn');
+  const origSheet = document.getElementById('openSheet');
+  if (!btn || !menu) return;
+  document.getElementById('moreBuild').textContent = `판 ${BUILD}`;
+  const syncLabels = () => {
+    const on = origLabels.getAttribute('aria-pressed') !== 'false';
+    labels.setAttribute('aria-pressed', on ? 'true' : 'false');
+    labels.querySelector('.more-state').textContent = on ? '켜짐' : '꺼짐';
+  };
+  const set = (on, refocus) => {
+    menu.hidden = !on;
+    btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+    if (on) { syncLabels(); labels.focus(); } else if (refocus) btn.focus();
+  };
+  btn.addEventListener('click', () => set(menu.hidden));
+  menu.addEventListener('click', (e) => { if (e.target === menu) set(false); });
+  document.addEventListener('keydown', (e) => { if (!menu.hidden && e.key === 'Escape') set(false, true); });
+  labels.addEventListener('click', () => { origLabels.click(); syncLabels(); });
+  sheetBtn.addEventListener('click', () => {
+    set(false);
+    origSheet.click();
+    document.getElementById('closeSheet').focus();
+  });
+}
+
 export function showFatal(message) {
   const box = document.getElementById('fatal');
   document.getElementById('fatalMsg').textContent = message;

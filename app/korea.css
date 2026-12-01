@@ -194,5 +194,11 @@
 }
 @media (max-width: 560px) {
   .ktitle { display: none; }
-  .ktabs button { min-width: 0; }
+  .ktop { gap: 8px; }
+  .ktabs { padding: 1px; }
+  .ktabs button { min-width: 0; min-height: 44px; padding: 0 12px; }
+  /* 해 줄: '기원전 2333년'까지 잘리지 않게 버튼·글씨를 조금 줄인다 */
+  .kyear { gap: 6px; }
+  .kyear .nudge { flex-basis: 44px; height: 44px; }
+  .kyear-label { min-width: 0; font-size: 17px; }
 }

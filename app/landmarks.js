@@ -1,0 +1,476 @@
+// 랜드마크 화면(첫판): 3D 모형 셋 중 하나를 골라 손가락으로 돌려 본다.
+// - three r185 + GLTFLoader(import map, index.html과 같은 판). 처음 필요할 때 받는다.
+// - 모형은 한 번 받으면 기억해 두고(바꿔 볼 때 다시 받지 않게), 화면을 떠날 때 모두 버린다.
+// - 그리기는 필요할 때만: 손으로 돌리는 동안은 매 프레임, 저절로 돌 때는 약 30fps, 숨겨지면 멈춘다.
+
+import { checkVersion, preventPageGestures } from './shell.js';
+import { BUILD } from './config.js';
+
+preventPageGestures();
+checkVersion();
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkVersion(); });
+
+const NOW_YEAR = 2026;
+const V = `?v=${encodeURIComponent(BUILD)}`;
+
+/** 화면에 보여 줄 랜드마크. year: '지금부터 약 ~년 전' 계산에 쓰는 처음 지은 해 */
+const LANDMARKS = [
+  {
+    id: 'cheomseongdae', name: '첨성대', acc: 'honey', model: `app/models/cheomseongdae.glb${V}`,
+    place: '대한민국 경주', era: '신라', yearText: '632년', year: 632, note: '선덕여왕 때 지었어요',
+    line: '하늘의 별을 살피던 곳으로 알려진 돌탑이에요.',
+    icon: '<svg class="lcard-ico" viewBox="0 0 60 70" aria-hidden="true"><rect x="9" y="61" width="42" height="6" rx="2" fill="#F4ECDC"/><path d="M14 61c0-14 4-26 9-38h14c5 12 9 24 9 38z" fill="#FFF6E2"/><g stroke="#D9C59E" stroke-width="1.6"><path d="M15 54h30M16.5 47h27M18.5 40h23M20.5 33h19M22.5 27h15"/></g><rect x="26" y="37" width="8" height="7" rx="1" fill="#6B5636"/><rect x="20" y="17" width="20" height="6" rx="1.5" fill="#F4ECDC"/><rect x="21.5" y="12" width="17" height="5" rx="1.5" fill="#FFF6E2"/><path d="M47 9l1.2 2.6 2.8.3-2.1 1.9.6 2.8-2.5-1.4-2.5 1.4.6-2.8-2.1-1.9 2.8-.3z" fill="#fff"/></svg>',
+  },
+  {
+    id: 'dabotap', name: '다보탑', acc: 'sky', model: `app/models/dabotap.glb${V}`,
+    place: '대한민국 경주', era: '신라', yearText: '751년', year: 751, note: '불국사를 크게 지을 때 세웠어요',
+    line: '10원짜리 동전에 있는 탑이에요. 돌사자가 네 마리 있었는데 지금은 한 마리만 남았어요.',
+    icon: '<svg class="lcard-ico" viewBox="0 0 60 70" aria-hidden="true"><rect x="8" y="61" width="44" height="6" rx="2" fill="#EEF2FA"/><rect x="13" y="51" width="34" height="10" fill="#FFFFFF"/><g fill="#C9D3E8"><rect x="15" y="52" width="3" height="9"/><rect x="28.5" y="52" width="3" height="9"/><rect x="42" y="52" width="3" height="9"/></g><path d="M9 51h42l-4-5H13z" fill="#FFFFFF"/><rect x="18" y="38" width="24" height="8" fill="#F3F6FC"/><path d="M14 38h32l-3-4H17z" fill="#FFFFFF"/><path d="M21 34l9-8 9 8z" fill="#EEF2FA"/><rect x="24" y="22" width="12" height="5" rx="1" fill="#FFFFFF"/><path d="M30 22V8" stroke="#E2E8F4" stroke-width="2.6" stroke-linecap="round"/><g fill="#FFFFFF"><circle cx="30" cy="17" r="2.6"/><circle cx="30" cy="11" r="2.2"/></g></svg>',
+  },
+  {
+    id: 'stbasil', name: '성 바실리 대성당', acc: 'coral', model: `app/models/stbasil.glb${V}`,
+    place: '러시아 모스크바 붉은 광장', era: '러시아', yearText: '1555~1561년', year: 1555, note: '1555년부터 1561년까지 지었어요',
+    line: '알록달록한 양파 모양 지붕이 아홉 개나 있어요.',
+    icon: '<svg class="lcard-ico" viewBox="0 0 60 70" aria-hidden="true"><rect x="7" y="61" width="46" height="6" rx="2" fill="#FFE2DA"/><rect x="11" y="42" width="38" height="19" fill="#FFF3EE"/><rect x="25" y="28" width="10" height="33" fill="#FFFFFF"/><path d="M30 6c5 5 7 9 7 13s-3 6-7 6-7-2-7-6 2-8 7-13z" fill="#FFD84D"/><path d="M15 26c4 4 6 7 6 10s-2.5 5-6 5-6-2-6-5 2-6 6-10z" fill="#5FC98E"/><path d="M45 26c4 4 6 7 6 10s-2.5 5-6 5-6-2-6-5 2-6 6-10z" fill="#5DB7F2"/><path d="M15 30c2 1 4 3 4.5 6M45 30c-2 1-4 3-4.5 6" stroke="#fff" stroke-width="1.6" fill="none" opacity=".7"/><path d="M30 2v5M28 4h4" stroke="#C98428" stroke-width="1.4" stroke-linecap="round"/><g fill="#E8B3A6"><rect x="14" y="48" width="4" height="7" rx="2"/><rect x="42" y="48" width="4" height="7" rx="2"/><rect x="28" y="44" width="4" height="8" rx="2"/></g></svg>',
+  },
+];
+
+// ---------- 글자 ----------
+/** 지금부터 몇 년 전인지 아이에게 말하기 좋은 수로(1,000년 넘으면 100 단위, 아니면 10 단위) */
+function yearsAgo(year) {
+  const d = NOW_YEAR - year;
+  const step = d >= 1000 ? 100 : 10;
+  return (Math.round(d / step) * step).toLocaleString('ko-KR');
+}
+
+const $ = (id) => document.getElementById(id);
+const els = {
+  cards: $('lcards'), info: $('linfo'), name: $('lname'), place: $('lplace'), chip: $('lchip'),
+  note: $('lnote'), line: $('lline'), view: $('lview'), canvas: $('lcanvas'),
+  loading: $('lloading'), loadingText: $('lloadingText'), msg: $('lmsg'), msgText: $('lmsgText'),
+  retry: $('lretry'), hint: $('lhint'),
+};
+
+const PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-7.2 7-12.5A7 7 0 0 0 5 9.5C5 14.8 12 22 12 22z" fill="currentColor"/><circle cx="12" cy="9.5" r="2.6" fill="#fff"/></svg>';
+const CLOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 7v5l3.4 2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+
+function renderCards() {
+  for (const lm of LANDMARKS) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = `lcard c-${lm.acc}`;
+    b.dataset.id = lm.id;
+    b.setAttribute('aria-pressed', 'false');
+    b.innerHTML = `${lm.icon}<span class="lcard-name"></span>`; // 그림은 위에서 정한 고정 글
+    b.querySelector('.lcard-name').textContent = lm.name;
+    b.addEventListener('click', () => select(lm.id));
+    els.cards.appendChild(b);
+  }
+}
+
+function renderInfo(lm) {
+  els.info.dataset.acc = lm.acc;
+  els.name.textContent = lm.name;
+  els.place.innerHTML = PIN;
+  els.place.append(document.createTextNode(lm.place));
+  // 줄은 ' · ' 사이에서만 바뀌게(마디 안의 띄어쓰기는 붙는 칸으로)
+  const nb = (t) => t.replace(/ /g, '\u00a0');
+  const text = document.createElement('span');
+  text.textContent = [lm.yearText, lm.era, `지금부터 약 ${yearsAgo(lm.year)}년 전`].map(nb).join(' · ');
+  els.chip.innerHTML = CLOCK;
+  els.chip.append(text);
+  els.note.textContent = lm.note;
+  els.line.textContent = lm.line;
+  for (const b of els.cards.children) b.setAttribute('aria-pressed', b.dataset.id === lm.id ? 'true' : 'false');
+}
+
+function showLoading(on, text) {
+  els.loading.hidden = !on;
+  if (text) els.loadingText.textContent = text;
+}
+function showMessage(text, canRetry) {
+  els.msg.hidden = !text;
+  els.msgText.textContent = text || '';
+  els.retry.hidden = !canRetry;
+  if (text) els.hint.classList.add('is-gone');
+}
+
+// ---------- 3D ----------
+const H = 2; // 모형 높이(장면 단위)
+let three = null; // { THREE, loader, renderer, scene, camera, ground, ... }
+let libFailed = false;
+const modelCache = new Map(); // id → Promise<THREE.Object3D>
+let current = null; // 지금 무대에 올린 모형
+let currentId = null;
+let selectToken = 0;
+
+async function initThree() {
+  if (three) return three;
+  let THREE, GLTFLoader;
+  try {
+    [THREE, { GLTFLoader }] = await Promise.all([import('three'), import('three/addons/loaders/GLTFLoader.js')]);
+  } catch (e) {
+    libFailed = true;
+    throw Object.assign(new Error('lib'), { kind: 'lib' });
+  }
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas: els.canvas, antialias: true, alpha: true, powerPreference: 'low-power' });
+  } catch (e) {
+    throw Object.assign(new Error('webgl'), { kind: 'webgl' });
+  }
+  renderer.setClearColor(0x000000, 0);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.NeutralToneMapping; // 색을 덜 바래게(ACES보다 돌·지붕 색이 산뜻)
+  renderer.toneMappingExposure = 1.15;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(32, 1, 0.05, 100);
+  scene.add(camera);
+
+  // 빛: 밝은 하늘빛(위)·흙빛(아래) 반구광 + 카메라를 따라다니는 주광 + 뒤쪽 테두리 빛
+  scene.add(new THREE.HemisphereLight(0xe4f3ff, 0xc9b08a, 1.9));
+  const target = new THREE.Object3D();
+  target.position.set(0, H * 0.45, 0);
+  scene.add(target);
+  const key = new THREE.DirectionalLight(0xfff3e2, 2.3);
+  key.position.set(2.2, 3.0, 0.6); // 카메라 기준 오른쪽 위
+  key.target = target;
+  camera.add(key);
+  const rim = new THREE.DirectionalLight(0xcfe6ff, 1.3);
+  rim.position.set(-2.5, 2.5, -9); // 카메라 기준 모형 뒤 왼쪽 위
+  rim.target = target;
+  camera.add(rim);
+
+  // 바닥의 부드러운 그림자 원
+  const c = document.createElement('canvas');
+  c.width = c.height = 128;
+  const g = c.getContext('2d');
+  const grad = g.createRadialGradient(64, 64, 4, 64, 64, 62);
+  grad.addColorStop(0, 'rgba(30,50,70,0.42)');
+  grad.addColorStop(0.6, 'rgba(30,50,70,0.16)');
+  grad.addColorStop(1, 'rgba(30,50,70,0)');
+  g.fillStyle = grad;
+  g.fillRect(0, 0, 128, 128);
+  const shadowTex = new THREE.CanvasTexture(c);
+  shadowTex.colorSpace = THREE.SRGBColorSpace;
+  const ground = new THREE.Mesh(
+    new THREE.PlaneGeometry(1, 1),
+    new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false, toneMapped: false }),
+  );
+  ground.rotation.x = -Math.PI / 2;
+  ground.position.y = 0.002;
+  ground.renderOrder = -1;
+  scene.add(ground);
+
+  three = { THREE, loader: new GLTFLoader(), renderer, scene, camera, target, ground, shadowTex };
+  renderer.domElement.addEventListener('webglcontextlost', (e) => {
+    e.preventDefault();
+    showMessage('3D 그림이 잠깐 멈췄어요. 화면을 다시 열어 주세요.', false);
+  });
+  bindControls();
+  resize();
+  return three;
+}
+
+/** 재질 손질: 환경맵이 없으니 금속감을 빼고 거칠게. 성 바실리의 금 십자가만 금빛으로 */
+function tidyMaterials(root) {
+  const { THREE } = three;
+  root.traverse((o) => {
+    if (!o.isMesh || !o.material) return;
+    const mats = Array.isArray(o.material) ? o.material : [o.material];
+    for (const m of mats) {
+      if (m.name === 'gold') {
+        m.color = new THREE.Color(0xe9b13a);
+        if ('metalness' in m) m.metalness = 0.15;
+        if ('roughness' in m) m.roughness = 0.38;
+        if (m.emissive) m.emissive = new THREE.Color(0x4a2e00);
+      } else {
+        if ('metalness' in m) m.metalness = 0;
+        if ('roughness' in m) m.roughness = 1;
+      }
+    }
+  });
+}
+
+/** 높이를 H로, 바닥을 y=0에, 가운데를 원점에. glTF 정면(+Z)이 처음에 카메라를 본다 */
+function normalize(gltfScene) {
+  const { THREE } = three;
+  const wrap = new THREE.Group();
+  wrap.add(gltfScene);
+  const box = new THREE.Box3().setFromObject(gltfScene);
+  const size = box.getSize(new THREE.Vector3());
+  const k = H / Math.max(1e-6, size.y);
+  gltfScene.scale.setScalar(k);
+  const c = box.getCenter(new THREE.Vector3());
+  gltfScene.position.set(-c.x * k, -box.min.y * k, -c.z * k);
+  wrap.userData.footprint = Math.max(size.x, size.z) * k; // 바닥 너비
+  wrap.userData.radiusXZ = Math.hypot(size.x, size.z) * k / 2; // 돌 때 차지하는 반지름
+  return wrap;
+}
+
+function loadModel(lm, onProgress) {
+  if (!modelCache.has(lm.id)) {
+    const p = new Promise((ok, fail) => {
+      three.loader.load(lm.model, (gltf) => {
+        tidyMaterials(gltf.scene);
+        ok(normalize(gltf.scene));
+      }, (ev) => {
+        if (ev && ev.lengthComputable && ev.total) onProgress(ev.loaded / ev.total);
+      }, fail);
+    });
+    p.catch(() => modelCache.delete(lm.id)); // 실패하면 다음에 다시 받게
+    modelCache.set(lm.id, p);
+  }
+  return modelCache.get(lm.id);
+}
+
+// ---------- 돌리기·확대 ----------
+const view = {
+  theta: 0.45, // 옆으로 돈 각(0이면 정면)
+  phi: 0.18, // 내려다보는 각
+  zoom: 1, // 1 = 화면에 꼭 맞게
+  vel: 0, // 손을 뗀 뒤 남은 돌림 빠르기(라디안/초)
+  fitDist: 8,
+  lastInput: -1e9,
+};
+const AUTO_SPEED = 0.32; // 저절로 도는 빠르기(라디안/초)
+const IDLE_MS = 3000;
+const ZOOM_MIN = 0.6;
+const ZOOM_MAX = 1.7;
+const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const pointers = new Map();
+let pinch0 = null;
+let dragLast = null;
+
+function bindControls() {
+  const cv = els.canvas;
+  cv.addEventListener('pointerdown', (e) => {
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    try { cv.setPointerCapture(e.pointerId); } catch (err) { /* 오래된 Safari */ }
+    view.vel = 0;
+    touch();
+    if (pointers.size === 1) dragLast = { x: e.clientX, y: e.clientY, t: performance.now() };
+    if (pointers.size === 2) { pinch0 = { d: pinchDist(), zoom: view.zoom }; dragLast = null; }
+    els.hint.classList.add('is-gone');
+  });
+  cv.addEventListener('pointermove', (e) => {
+    if (!pointers.has(e.pointerId)) return;
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    touch();
+    if (pointers.size >= 2 && pinch0) {
+      const d = pinchDist();
+      if (d > 0) setZoom(pinch0.zoom * (pinch0.d / d));
+    } else if (dragLast) {
+      const now = performance.now();
+      const w = Math.max(200, cv.clientWidth);
+      const dx = e.clientX - dragLast.x;
+      const dy = e.clientY - dragLast.y;
+      const dth = -(dx / w) * Math.PI * 1.6;
+      view.theta += dth;
+      view.phi = Math.min(0.75, Math.max(-0.05, view.phi + (dy / w) * 1.6));
+      const dt = Math.max(1, now - dragLast.t) / 1000;
+      view.vel = view.vel * 0.4 + (dth / dt) * 0.6;
+      dragLast = { x: e.clientX, y: e.clientY, t: now };
+    }
+  });
+  const up = (e) => {
+    pointers.delete(e.pointerId);
+    if (pointers.size < 2) pinch0 = null;
+    if (pointers.size === 1) {
+      const [p] = pointers.values();
+      dragLast = { x: p.x, y: p.y, t: performance.now() };
+      view.vel = 0;
+    } else if (pointers.size === 0) {
+      if (!dragLast || performance.now() - dragLast.t > 80) view.vel = 0; // 멈췄다 뗐으면 관성 없음
+      view.vel = Math.max(-6, Math.min(6, view.vel));
+      dragLast = null;
+    }
+    touch();
+  };
+  cv.addEventListener('pointerup', up);
+  cv.addEventListener('pointercancel', up);
+  cv.addEventListener('lostpointercapture', (e) => { if (pointers.has(e.pointerId)) up(e); });
+  cv.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    touch();
+    setZoom(view.zoom * Math.exp(e.deltaY * 0.0015));
+  }, { passive: false });
+}
+function pinchDist() {
+  const [a, b] = [...pointers.values()];
+  return a && b ? Math.hypot(a.x - b.x, a.y - b.y) : 0;
+}
+function setZoom(z) { view.zoom = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, z)); }
+function touch() { view.lastInput = performance.now(); wake(); }
+
+function fit() {
+  if (!three || !current) return;
+  const { camera } = three;
+  const vfov = (camera.fov * Math.PI) / 180;
+  const hfov = 2 * Math.atan(Math.tan(vfov / 2) * camera.aspect);
+  const r = current.userData.radiusXZ || 0.6;
+  const dv = (H * 0.7) / Math.tan(vfov / 2); // 위아래가 들어가게(여백 포함)
+  const dh = (r * 1.25) / Math.tan(hfov / 2); // 돌 때도 옆이 잘리지 않게
+  view.fitDist = Math.max(dv, dh) + r * 0.5;
+}
+
+function resize() {
+  if (!three) return;
+  const { renderer, camera } = three;
+  const r = els.view.getBoundingClientRect();
+  const w = Math.max(1, Math.round(r.width));
+  const h = Math.max(1, Math.round(r.height));
+  renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  fit();
+  wake(true);
+}
+
+// ---------- 그리기 고리 ----------
+let raf = 0;
+let lastT = 0;
+let lastDraw = 0;
+let forceDraw = true;
+function wake(force) {
+  if (force) forceDraw = true;
+  if (!raf && !document.hidden) { lastT = performance.now(); raf = requestAnimationFrame(frame); }
+}
+function frame(t) {
+  raf = 0;
+  if (!three) return;
+  const dt = Math.min(0.05, Math.max(0, (t - lastT) / 1000));
+  lastT = t;
+  const interacting = pointers.size > 0;
+  const idle = t - view.lastInput > IDLE_MS;
+  let moving = interacting;
+  if (!interacting && Math.abs(view.vel) > 0.01) {
+    view.theta += view.vel * dt;
+    view.vel *= Math.pow(0.04, dt); // 관성이 부드럽게 줄어든다
+    moving = true;
+  } else if (!interacting) {
+    view.vel = 0;
+  }
+  const auto = !interacting && idle && !reduceMotion && current;
+  if (auto) view.theta += AUTO_SPEED * dt;
+  // 저절로 돌 때는 약 30fps로 아낀다
+  const due = moving || forceDraw || (auto && t - lastDraw >= 32);
+  if (due) { draw(); lastDraw = t; forceDraw = false; }
+  if (moving || auto || (!idle && current)) raf = requestAnimationFrame(frame);
+}
+function draw() {
+  const { renderer, scene, camera, target } = three;
+  const d = view.fitDist * view.zoom;
+  const cp = Math.cos(view.phi);
+  camera.position.set(
+    target.position.x + d * cp * Math.sin(view.theta),
+    target.position.y + d * Math.sin(view.phi),
+    target.position.z + d * cp * Math.cos(view.theta),
+  );
+  camera.lookAt(target.position);
+  renderer.render(scene, camera);
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } else wake(true);
+});
+if ('ResizeObserver' in window) new ResizeObserver(() => resize()).observe(els.view);
+else window.addEventListener('resize', resize);
+
+// ---------- 고르기 ----------
+async function select(id) {
+  const lm = LANDMARKS.find((x) => x.id === id) || LANDMARKS[0];
+  renderInfo(lm);
+  // 주소에 기억(뒤로 가기 기록은 늘리지 않음)
+  try {
+    const u = new URL(location.href);
+    u.searchParams.set('l', lm.id);
+    history.replaceState(null, '', u.toString());
+  } catch (e) { /* 무시 */ }
+  if (lm.id === currentId && current) return;
+  const token = ++selectToken;
+  showMessage('');
+  if (libFailed) { showMessage('3D 도구를 받지 못했어요. 인터넷을 확인하고 다시 해 봐요.', true); return; }
+
+  try {
+    await initThree();
+  } catch (e) {
+    if (e.kind === 'webgl') showMessage('이 기기에서는 3D 그림을 열 수 없어요. 아래 이야기는 그대로 읽을 수 있어요.', false);
+    else showMessage('3D 도구를 받지 못했어요. 인터넷을 확인하고 다시 해 봐요.', true);
+    return;
+  }
+  if (token !== selectToken) return;
+
+  // 지금 모형을 내린다(기억해 둔 모형이라 지우지 않는다)
+  if (current) { three.scene.remove(current); current = null; currentId = null; wake(true); }
+  const cached = modelCache.has(lm.id);
+  if (!cached) showLoading(true, '불러오는 중…');
+  let model;
+  try {
+    model = await loadModel(lm, (f) => {
+      if (token === selectToken) showLoading(true, `불러오는 중… ${Math.round(f * 100)}%`);
+    });
+  } catch (err) {
+    console.warn('[landmarks] 모형을 못 읽었어요', lm.model, err);
+    if (token === selectToken) {
+      showLoading(false);
+      showMessage('모형을 불러오지 못했어요. 인터넷을 확인하고 다시 해 봐요.', true);
+    }
+    return;
+  }
+  if (token !== selectToken) return;
+  showLoading(false);
+  current = model;
+  currentId = lm.id;
+  three.scene.add(model);
+  const fp = model.userData.footprint || 1;
+  three.ground.scale.set(fp * 1.5, fp * 1.5, 1);
+  view.theta = 0.45;
+  view.phi = 0.18;
+  view.zoom = 1;
+  view.vel = 0;
+  view.lastInput = -1e9; // 바로 천천히 돌기 시작
+  fit();
+  wake(true);
+}
+
+els.retry.addEventListener('click', () => {
+  libFailed = false;
+  const id = currentId || new URLSearchParams(location.search).get('l');
+  currentId = null;
+  select(id);
+});
+
+// 화면을 떠날 때: 기억해 둔 모형의 기하·재질·텍스처와 그리기 판을 모두 버린다
+function disposeAll() {
+  if (!three) return;
+  cancelAnimationFrame(raf);
+  for (const p of modelCache.values()) {
+    p.then((root) => {
+      root.traverse((o) => {
+        if (!o.isMesh) return;
+        o.geometry && o.geometry.dispose();
+        const mats = Array.isArray(o.material) ? o.material : [o.material];
+        for (const m of mats) {
+          if (!m) continue;
+          for (const k of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap', 'aoMap']) m[k] && m[k].dispose();
+          m.dispose();
+        }
+      });
+    }).catch(() => {});
+  }
+  modelCache.clear();
+  three.ground.geometry.dispose();
+  three.ground.material.dispose();
+  three.shadowTex.dispose();
+  three.renderer.dispose();
+  three = null;
+}
+window.addEventListener('pagehide', (e) => { if (!e.persisted) disposeAll(); });
+
+// ---------- 시작 ----------
+renderCards();
+const first = new URLSearchParams(location.search).get('l');
+select(LANDMARKS.some((x) => x.id === first) ? first : LANDMARKS[0].id);
