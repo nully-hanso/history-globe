@@ -129,6 +129,52 @@ function goEra(id, year) {
   syncUrl();
 }
 
+// 지도를 옆으로 밀면 앞뒤 시대로. 왼쪽으로 밀면(다음 장) 뒤 시대, 오른쪽으로 밀면 앞 시대.
+// 지도는 움직이거나 확대되지 않으므로 겹치는 몸짓이 없다. 핀·나라 누르기와 헷갈리지 않게
+// 가로로 60px 넘게, 세로보다 1.5배 넘게, 0.7초 안에 민 것만 넘김으로 친다. 넘긴 뒤 따라오는 click은 버린다.
+function stepEra(dir) {
+  const i = D.eras.findIndex((e) => e.id === S.era);
+  const next = D.eras[i + dir];
+  if (!next) { slideMap(dir, true); return; }
+  goEra(next.id);
+  slideMap(dir, false);
+}
+
+function slideMap(dir, edge) {
+  const root = M && M.root;
+  if (!root || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  root.classList.remove('kslide-next', 'kslide-prev', 'kbump-next', 'kbump-prev');
+  void root.getBoundingClientRect(); // 같은 애니메이션을 다시 시작하게
+  root.classList.add(`${edge ? 'kbump' : 'kslide'}-${dir > 0 ? 'next' : 'prev'}`);
+}
+
+function wireSwipe() {
+  const box = $('map');
+  let sw = null;
+  let eatClickUntil = 0;
+  box.addEventListener('pointerdown', (e) => {
+    if (!e.isPrimary || e.button > 0) { sw = null; return; } // 두 손가락이면 넘기지 않는다
+    sw = { id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp };
+  });
+  const end = (e) => {
+    if (!sw || e.pointerId !== sw.id) return;
+    const dx = e.clientX - sw.x;
+    const dy = e.clientY - sw.y;
+    const dt = e.timeStamp - sw.t;
+    sw = null;
+    if (e.type !== 'pointerup' || S.tab !== 'map') return;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5 && dt < 700) {
+      eatClickUntil = performance.now() + 400;
+      stepEra(dx < 0 ? 1 : -1);
+    }
+  };
+  box.addEventListener('pointerup', end);
+  box.addEventListener('pointercancel', end);
+  box.addEventListener('click', (e) => {
+    if (performance.now() < eatClickUntil) { e.stopPropagation(); e.preventDefault(); }
+  }, true);
+}
+
 // ---------- 지도 ----------
 let M = null; // { view, root, gTerr, gPins, gLabel, k }
 
@@ -737,6 +783,7 @@ function readUrl() {
 function wire() {
   for (const b of document.querySelectorAll('.ktabs [role="tab"]')) b.addEventListener('click', () => { if (S.tab !== b.dataset.tab) setTab(b.dataset.tab); });
   wireTrack();
+  wireSwipe();
   $('songOnly').addEventListener('click', () => {
     S.songOnly = !S.songOnly;
     $('songOnly').setAttribute('aria-pressed', S.songOnly ? 'true' : 'false');

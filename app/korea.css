@@ -4,7 +4,7 @@
   position: fixed;
   inset: 0;
   display: grid;
-  grid-template-rows: auto auto 1fr;
+  grid-template-rows: auto 1fr;
   padding: calc(var(--safe-t) + var(--top-gap) + 6px) calc(var(--safe-r) + 14px) calc(var(--safe-b) + 12px) calc(var(--safe-l) + 14px);
   gap: 10px;
 }
@@ -25,7 +25,7 @@
 }
 .ktabs button[aria-selected="true"] { background: rgba(255, 216, 160, 0.16); color: #fff; }
 
-/* 시대 연표 막대 */
+/* 시대 연표 막대: 지도(또는 인물) 바로 아래 */
 .keras {
   display: flex; gap: 8px; align-items: stretch; overflow-x: auto; overflow-y: hidden;
   padding: 2px 2px 4px; scrollbar-width: none;
@@ -62,6 +62,7 @@
   position: relative; min-height: 0;
   display: grid; grid-template-columns: minmax(0, 1fr) clamp(300px, 32vw, 400px); gap: 12px;
 }
+.kleft { min-height: 0; min-width: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 8px; }
 .kmaptab, .kpeopletab { min-height: 0; min-width: 0; }
 .kmaptab { display: grid; grid-template-rows: 1fr auto; gap: 8px; }
 .kmaptab[hidden], .kpeopletab[hidden] { display: none !important; }
@@ -71,6 +72,17 @@
   border-radius: 18px; border: 1px solid var(--line); background: #1b3d63;
 }
 .kmap svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.kmap { touch-action: none; user-select: none; -webkit-user-select: none; } /* 옆으로 밀어 시대 넘기기 */
+/* 시대를 넘길 때 새 지도가 민 쪽에서 살짝 들어오고, 끝 시대에서는 살짝 튕긴다 */
+.kmap svg.kslide-next { animation: kslide-next 0.28s ease-out; }
+.kmap svg.kslide-prev { animation: kslide-prev 0.28s ease-out; }
+.kmap svg.kbump-next { animation: kbump-next 0.3s ease-out; }
+.kmap svg.kbump-prev { animation: kbump-prev 0.3s ease-out; }
+@keyframes kslide-next { from { transform: translateX(48px); opacity: 0.3; } to { transform: none; opacity: 1; } }
+@keyframes kslide-prev { from { transform: translateX(-48px); opacity: 0.3; } to { transform: none; opacity: 1; } }
+@keyframes kbump-next { 40% { transform: translateX(-16px); } to { transform: none; } }
+@keyframes kbump-prev { 40% { transform: translateX(16px); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .kmap svg { animation: none !important; } }
 .kmap-note {
   position: absolute; left: 50%; top: 14px; transform: translateX(-50%); margin: 0;
   padding: 8px 16px; border-radius: 999px; background: rgba(10, 20, 42, 0.8);
@@ -244,6 +256,8 @@
 @media (max-width: 560px) {
   .ktitle { display: none; }
   .ktop { gap: 8px; }
+  /* 지도 칸 안에 해 막대와 시대 줄이 함께 들어 있으니, 폰에서는 위 칸을 조금 더 크게 */
+  .kmain { grid-template-rows: minmax(0, 1.9fr) minmax(0, 1fr); }
   .ktabs { padding: 1px; }
   .ktabs button { min-width: 0; min-height: 44px; padding: 0 12px; }
   /* 해 줄: '기원전 2333년'까지 잘리지 않게 버튼·글씨를 조금 줄인다 */
