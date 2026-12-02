@@ -19,7 +19,7 @@
   <!-- index.html·home.html과 같은 방식: BUILD가 바뀌면 모듈·CSS·모형 주소가 모두 바뀐다. index.html의 BUILD와 같게 올린다. -->
   <script async src="https://cdn.jsdelivr.net/npm/es-module-shims@1.10.1/dist/es-module-shims.js"></script>
   <script>
-    const BUILD = "2026.12.02-1";
+    const BUILD = "2026.12.02-2";
     window.HG_BUILD = BUILD;
     (function () {
       var v = '?v=' + encodeURIComponent(BUILD);
@@ -58,7 +58,7 @@
     <!-- 칸: lview(3D) · lpick(지역 칩 + 카드 한 줄) · linfo(이야기). 놓는 자리는 landmarks.css의 grid가 정한다 -->
     <main class="lmain">
       <!-- 3D 무대: 고른 랜드마크가 천천히 돈다 -->
-      <section class="lview" id="lview" aria-label="3D 모형">
+      <section class="lview" id="lview" aria-label="랜드마크 모형">
         <canvas class="lcanvas" id="lcanvas"></canvas>
         <div class="lloading" id="lloading" hidden>
           <span class="lspinner" aria-hidden="true"></span>
@@ -69,6 +69,9 @@
           <button type="button" class="lretry" id="lretry" hidden>다시 해 보기</button>
         </div>
         <p class="lhint" id="lhint">손가락으로 옆·위아래로 밀어 보세요</p>
+        <!-- 3D가 아직 없는 랜드마크: 큰 그림(또는 그림자)과 작은 알림 -->
+        <img class="lpic" id="lpic" alt="" decoding="async" draggable="false" hidden>
+        <p class="lbadge" id="lbadge" hidden></p>
       </section>
 
       <!-- 랜드마크 고르기: 지역 칩 + 옆으로 미는 카드 한 줄. landmarks.js가 채운다 -->

@@ -4,7 +4,7 @@
 // - 주소: ?era=goryeo | ?year=1446 | ?p=p-sejong | ?e=e-hunminjeongeum-1446 (값은 모두 검사)
 
 import { versioned, DEV } from './config.js';
-import { formatYear } from './years.js';
+import { formatYear, addYears, toIndex } from './years.js';
 import { normalizeMore, normalizeSources, makeLongPressLink } from './panel.js';
 import { checkVersion, preventPageGestures, enableDragScroll } from './shell.js';
 import { colorFor, rgba, strokeOf } from './colors.js';
@@ -242,6 +242,7 @@ function drawYear() {
   if (!live.length && !M.note.textContent) M.note.hidden = true;
   $('yLabel').textContent = formatYear(y);
   drawPins(era);
+  updateTrack();
 }
 
 /** 지도 칸에서 5도 넘게 벗어난 곳 */
@@ -296,23 +297,182 @@ function drawPins(era) {
   if (on) gPins.appendChild(on);
 }
 
+// ---------- 해 고르기 막대 ----------
+// 1년씩 움직이면 뜻이 없으니, '지점'으로만 움직인다.
+// 지점 = 시대 시작 + 지도가 바뀌는 해(나라가 생긴 해, 없어진 다음 해) + 이 시대 사건의 해.
+// 사건 지점은 지도 핀과 같은 색·번호, 지도만 바뀌는 지점은 작은 눈금. 자리는 햇수에 맞추되 겹치지 않게 벌린다.
+const PAD = 18; // 막대 양끝 여백(손잡이 반지름 + 2)
+const Y = { pts: [], xs: [], W: 0, drag: false, era: null };
+
+function yearPoints(era) {
+  const m = new Map();
+  const add = (y) => {
+    if (y < era.from || y > era.to) return null;
+    if (!m.has(y)) m.set(y, { year: y, map: false, evs: [] });
+    return m.get(y);
+  };
+  add(era.from);
+  for (const f of D.terr) {
+    if (f.from > era.from && f.from <= era.to) add(f.from).map = true;
+    const end = addYears(f.to, 1);
+    if (f.to >= era.from && end <= era.to) add(end).map = true;
+  }
+  eventsOfEra(era).forEach((ev, i) => add(ev.year).evs.push({ n: i + 1, ev }));
+  return [...m.values()].sort((a, b) => a.year - b.year);
+}
+
+/** 햇수 비례 자리를 잡고, 이웃끼리 최소 간격(gaps[i] = i-1과 i 사이)만큼 벌린다 */
+function spread(raw, gaps, W) {
+  const n = raw.length;
+  const x = raw.slice();
+  for (let i = 1; i < n; i++) x[i] = Math.max(x[i], x[i - 1] + gaps[i]);
+  x[n - 1] = Math.min(x[n - 1], W);
+  for (let i = n - 2; i >= 0; i--) x[i] = Math.min(x[i], x[i + 1] - gaps[i + 1]);
+  return x;
+}
+
+function layoutTrack() {
+  const track = $('yTrack');
+  const era = Y.era;
+  const pts = Y.pts;
+  const box = $('yMarks');
+  box.textContent = '';
+  Y.W = Math.max(0, track.clientWidth - PAD * 2);
+  if (!era || pts.length < 2 || !Y.W) { Y.xs = pts.map(() => 0); return; }
+  const span = Math.max(1, toIndex(era.to) - toIndex(era.from));
+  const raw = pts.map((p) => ((toIndex(p.year) - toIndex(era.from)) / span) * Y.W);
+  const want = pts.map((p, i) => {
+    if (!i) return 0;
+    const a = pts[i - 1].evs.length > 0, b = p.evs.length > 0;
+    return a && b ? 24 : a || b ? 16 : 9;
+  });
+  const total = want.reduce((s, g) => s + g, 0);
+  const k = Math.min(1, Y.W / total);
+  Y.xs = spread(raw, want.map((g) => g * k), Y.W);
+  track.classList.toggle('dense', k < 0.92);
+  pts.forEach((p, i) => {
+    const m = el('span', p.evs.length ? 'kmark ev' : 'kmark map');
+    if (p.evs.length) m.appendChild(el('b', null, String(p.evs[0].n)));
+    m.style.left = `${Y.xs[i].toFixed(1)}px`;
+    box.appendChild(m);
+  });
+}
+
+/** 지점이 아닌 해(주소로 바로 온 해)도 자리를 낼 수 있게 이웃 지점 사이를 나눈다 */
+function xOfYear(y) {
+  const { pts, xs, W } = Y;
+  if (!pts.length) return 0;
+  const i = pts.findIndex((p) => p.year >= y);
+  if (i === 0) return xs[0];
+  if (i > 0 && pts[i].year === y) return xs[i];
+  const a = i < 0 ? pts.length - 1 : i - 1;
+  const y0 = pts[a].year, x0 = xs[a];
+  const y1 = i < 0 ? Y.era.to : pts[i].year, x1 = i < 0 ? Math.max(W, x0) : xs[i];
+  const t = y1 === y0 ? 0 : (toIndex(y) - toIndex(y0)) / (toIndex(y1) - toIndex(y0));
+  return x0 + (x1 - x0) * t;
+}
+
+const prevPoint = () => { for (let i = Y.pts.length - 1; i >= 0; i--) if (Y.pts[i].year < S.year) return Y.pts[i]; return null; };
+const nextPoint = () => Y.pts.find((p) => p.year > S.year) || null;
+
+function updateTrack() {
+  const track = $('yTrack');
+  const live = Y.pts.length >= 2;
+  const y = S.year;
+  const x = xOfYear(y);
+  const cur = Y.pts.find((p) => p.year === y);
+  $('yThumb').style.left = `${(PAD + x).toFixed(1)}px`;
+  $('yFill').style.width = `${x.toFixed(1)}px`;
+  const thumb = $('yThumb');
+  thumb.classList.toggle('ev', !!(cur && cur.evs.length));
+  // 같은 해 사건이 여럿이면 고른 사건 번호를, 아니면 첫 사건 번호를
+  const pick = cur && (cur.evs.find((e) => S.sel && S.sel.kind === 'event' && S.sel.id === e.ev.id) || cur.evs[0]);
+  thumb.dataset.n = pick ? String(pick.n) : '';
+  $('yTip').textContent = formatYear(y);
+  const marks = $('yMarks').children;
+  Y.pts.forEach((p, i) => {
+    const m = marks[i];
+    if (!m) return;
+    m.classList.toggle('on', p.year === y);
+    m.classList.toggle('later', p.year > y);
+  });
+  const names = cur ? cur.evs.map((e) => e.ev.name_ko).join(', ') : '';
+  track.setAttribute('aria-valuenow', String(y));
+  track.setAttribute('aria-valuetext', names ? `${formatYear(y)}, ${names}` : formatYear(y));
+  $('yPrev').disabled = !live || !prevPoint();
+  $('yNext').disabled = !live || !nextPoint();
+}
+
 function setupYear(era) {
-  const range = $('yRange');
-  range.min = String(era.from);
-  range.max = String(era.to);
-  range.step = '1';
-  range.value = String(S.year);
-  const one = era.from === era.to;
-  $('yPrev').disabled = one;
-  $('yNext').disabled = one;
+  Y.era = era;
+  Y.pts = yearPoints(era);
+  const live = Y.pts.length >= 2;
+  const track = $('yTrack');
+  track.hidden = !live;
+  track.setAttribute('aria-valuemin', String(era.from));
+  track.setAttribute('aria-valuemax', String(era.to));
+  $('ySpan').hidden = live;
+  $('ySpan').textContent = live ? '' : `${eraRange(era)} · 이 시대엔 지도가 그대로예요`;
+  $('yPrev').classList.toggle('gone', !live);
+  $('yNext').classList.toggle('gone', !live);
+  layoutTrack();
+  updateTrack();
 }
 
 function setYear(y, commit = true) {
   const era = eraById(S.era);
   S.year = Math.max(era.from, Math.min(era.to, Math.round(y)));
-  $('yRange').value = String(S.year);
   drawYear();
   if (commit) syncUrl();
+}
+
+function wireTrack() {
+  const track = $('yTrack');
+  const nearest = (clientX) => {
+    const x = clientX - track.getBoundingClientRect().left - PAD;
+    let best = 0;
+    Y.xs.forEach((v, i) => { if (Math.abs(v - x) < Math.abs(Y.xs[best] - x)) best = i; });
+    return Y.pts[best];
+  };
+  const move = (e) => {
+    const p = nearest(e.clientX);
+    if (p && p.year !== S.year) setYear(p.year, false);
+  };
+  const end = () => {
+    if (!Y.drag) return;
+    Y.drag = false;
+    track.classList.remove('dragging');
+    syncUrl();
+  };
+  track.addEventListener('pointerdown', (e) => {
+    if (Y.pts.length < 2 || e.button > 0) return;
+    e.preventDefault();
+    track.classList.add('by-pointer'); // 손가락으로 잡았을 때는 초점 테두리를 그리지 않는다
+    track.focus({ preventScroll: true });
+    try { track.setPointerCapture(e.pointerId); } catch (_) { /* 없어도 된다 */ }
+    Y.drag = true;
+    track.classList.add('dragging');
+    move(e);
+  });
+  track.addEventListener('pointermove', (e) => { if (Y.drag) move(e); });
+  track.addEventListener('pointerup', end);
+  track.addEventListener('pointercancel', end);
+  track.addEventListener('lostpointercapture', end);
+  track.addEventListener('keydown', (e) => {
+    track.classList.remove('by-pointer');
+    if (Y.pts.length < 2) return;
+    let p = null;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowDown' || e.key === 'PageDown') p = prevPoint();
+    else if (e.key === 'ArrowRight' || e.key === 'ArrowUp' || e.key === 'PageUp') p = nextPoint();
+    else if (e.key === 'Home') p = Y.pts[0];
+    else if (e.key === 'End') p = Y.pts[Y.pts.length - 1];
+    else return;
+    e.preventDefault();
+    if (p) setYear(p.year);
+  });
+  $('yPrev').addEventListener('click', () => { const p = prevPoint(); if (p) setYear(p.year); });
+  $('yNext').addEventListener('click', () => { const p = nextPoint(); if (p) setYear(p.year); });
+  new ResizeObserver(() => { layoutTrack(); updateTrack(); }).observe(track);
 }
 
 // ---------- 인물 ----------
@@ -576,11 +736,7 @@ function readUrl() {
 // ---------- 시작 ----------
 function wire() {
   for (const b of document.querySelectorAll('.ktabs [role="tab"]')) b.addEventListener('click', () => { if (S.tab !== b.dataset.tab) setTab(b.dataset.tab); });
-  const range = $('yRange');
-  range.addEventListener('input', () => setYear(Number(range.value), false));
-  range.addEventListener('change', () => setYear(Number(range.value)));
-  $('yPrev').addEventListener('click', () => setYear(S.year - 1));
-  $('yNext').addEventListener('click', () => setYear(S.year + 1));
+  wireTrack();
   $('songOnly').addEventListener('click', () => {
     S.songOnly = !S.songOnly;
     $('songOnly').setAttribute('aria-pressed', S.songOnly ? 'true' : 'false');
