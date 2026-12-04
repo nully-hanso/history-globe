@@ -175,6 +175,41 @@
 }
 .lhint.is-gone { opacity: 0; }
 
+/* 크게 보기: 무대 오른쪽 위 둥근 단추. 누르면 칩·카드·이야기·위 막대를 숨기고 무대가 화면을 채운다 */
+.lbig {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 3px solid rgba(255, 255, 255, 0.85);
+  border-radius: 50%;
+  background: rgba(27, 35, 80, 0.62);
+  color: #fff;
+  box-shadow: 0 4px 0 rgba(20, 30, 80, 0.35);
+  touch-action: manipulation;
+  cursor: pointer;
+}
+.lbig:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(20, 30, 80, 0.35); }
+.lbig:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.lbig svg { width: 26px; height: 26px; }
+.lbig .ico-in { display: none; }
+.lapp.is-big .lbig .ico-out { display: none; }
+.lapp.is-big .lbig .ico-in { display: block; }
+.lapp.is-big { overflow-y: hidden; }
+.lapp.is-big .ltop, .lapp.is-big .lpick, .lapp.is-big .linfo { display: none !important; }
+.lapp.is-big .lmain {
+  flex: 1 1 auto;
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-rows: minmax(0, 1fr) !important;
+  grid-template-areas: "view" !important;
+}
+.lapp.is-big .lview { height: auto !important; min-height: 0 !important; }
+
 /* ---------- 3D가 아직 없는 랜드마크: 무대에 큰 그림 / 그림자 ---------- */
 .lpic {
   position: absolute;
@@ -223,11 +258,20 @@
 }
 
 /* ---------- 지역 칩: 랜드마크가 있는 지역만(지구본 화면 대륙 이름) ---------- */
+/* 한 줄로 두고 옆으로 민다(두 줄이면 3D 무대가 그만큼 낮아진다) */
 .lregions {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 8px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x;
+  scrollbar-width: none;
+  padding: 2px 4px 6px;
+  margin: -2px -4px -6px;
 }
+.lregions::-webkit-scrollbar { display: none; }
+.lregion { flex: none; }
 .lregion {
   display: inline-flex;
   align-items: center;
@@ -452,7 +496,7 @@
   .lapp { overflow-y: hidden; }
   .lmain {
     flex: 1 1 auto;
-    grid-template-columns: minmax(0, 1fr) clamp(300px, 34vw, 400px);
+    grid-template-columns: minmax(0, 1fr) clamp(290px, 29vw, 340px);
     grid-template-rows: minmax(0, 1fr) auto;
     grid-template-areas: "view info" "pick info";
     column-gap: 22px;
@@ -496,18 +540,6 @@
   .lpick { gap: 9px; }
   .lview { flex: none; height: clamp(240px, 39vh, 380px); min-height: 0; border-radius: 24px; }
   .lregion { font-size: 16px; padding-left: 14px; }
-  /* 칩이 일곱 개라 폰에서는 세 줄이 된다: 한 줄로 두고 옆으로 민다 */
-  .lregions {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    touch-action: pan-x;
-    scrollbar-width: none;
-    padding: 2px 4px 6px;
-    margin: -2px -4px -6px;
-  }
-  .lregions::-webkit-scrollbar { display: none; }
-  .lregion { flex: none; }
   .lshelf { gap: 10px; }
   .lcard { width: 118px; border-radius: 20px; }
   .lcard-art { height: 60px; }

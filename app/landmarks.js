@@ -143,7 +143,7 @@ const els = {
   regions: $('lregions'), shelf: $('lshelf'), art: $('lart'), info: $('linfo'), name: $('lname'), place: $('lplace'), chip: $('lchip'),
   note: $('lnote'), line: $('lline'), view: $('lview'), canvas: $('lcanvas'),
   loading: $('lloading'), loadingText: $('lloadingText'), msg: $('lmsg'), msgText: $('lmsgText'),
-  retry: $('lretry'), hint: $('lhint'), pic: $('lpic'), badge: $('lbadge'),
+  retry: $('lretry'), hint: $('lhint'), pic: $('lpic'), badge: $('lbadge'), big: $('lbig'),
 };
 
 const PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-7.2 7-12.5A7 7 0 0 0 5 9.5C5 14.8 12 22 12 22z" fill="currentColor"/><circle cx="12" cy="9.5" r="2.6" fill="#fff"/></svg>';
@@ -309,6 +309,7 @@ function showMessage(text, canRetry) {
 
 // ---------- 3D ----------
 const H = 2; // 모형 높이(장면 단위)
+const BASE_FOV = 32; // 화면에 꼭 맞을 때의 카메라 시야각(확대를 깊게 하면 이 각을 좁힌다)
 let three = null; // { THREE, loader, renderer, scene, camera, ground, ... }
 let libFailed = false;
 const modelCache = new Map(); // id → Promise<THREE.Object3D>
@@ -338,7 +339,7 @@ async function initThree() {
   renderer.toneMappingExposure = 1.15;
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(32, 1, 0.05, 100);
+  const camera = new THREE.PerspectiveCamera(BASE_FOV, 1, 0.02, 100);
   scene.add(camera);
 
   // 빛: 밝은 하늘빛(위)·흙빛(아래) 반구광 + 카메라를 따라다니는 주광 + 뒤쪽 테두리 빛
@@ -449,7 +450,7 @@ const view = {
 };
 const AUTO_SPEED = 0.32; // 저절로 도는 빠르기(라디안/초)
 const IDLE_MS = 3000;
-const ZOOM_MIN = 0.6;
+const ZOOM_MIN = 0.25; // 약 4배 확대. 모형 안으로 들어가지 않게 가까이 가는 건 멈추고, 그다음은 시야각을 좁혀 당겨 본다
 const ZOOM_MAX = 1.7;
 const PHI_MIN = 0.02; // 거의 눈높이(땅 밑으로는 안 감)
 const PHI_MAX = 1.35; // 약 77° 하늘에서 내려다보기
@@ -540,12 +541,14 @@ function touch() { view.lastInput = performance.now(); wake(); }
 function fit() {
   if (!three || !current) return;
   const { camera } = three;
-  const vfov = (camera.fov * Math.PI) / 180;
+  const vfov = (BASE_FOV * Math.PI) / 180;
   const hfov = 2 * Math.atan(Math.tan(vfov / 2) * camera.aspect);
   const r = current.userData.radiusXZ || 0.6;
-  const dv = (H * 0.7) / Math.tan(vfov / 2); // 위아래가 들어가게(여백 포함)
-  const dh = (r * 1.25) / Math.tan(hfov / 2); // 돌 때도 옆이 잘리지 않게
-  view.fitDist = Math.max(dv, dh) + r * 0.5;
+  const dv = (H * 0.62) / Math.tan(vfov / 2); // 위아래가 들어가게(여백 조금)
+  const dh = (r * 1.05) / Math.tan(hfov / 2); // 돌 때도 옆이 거의 잘리지 않게
+  view.fitDist = Math.max(dv, dh) + r * 0.2;
+  // 이보다 가까이 가면 카메라가 모형 안으로 들어간다
+  view.minDist = Math.max(r, H * 0.6) * 1.2 + 0.05;
 }
 
 function resize() {
@@ -595,7 +598,12 @@ function frame(t) {
 }
 function draw() {
   const { renderer, scene, camera, target } = three;
-  const d = view.fitDist * view.zoom;
+  // 확대: 먼저 다가가고, 더 가까이 못 가면 시야각을 좁혀 당겨 본다
+  const m = Math.min(1, (view.minDist || 0) / view.fitDist);
+  const d = view.fitDist * Math.max(view.zoom, m);
+  const fov = view.zoom >= m ? BASE_FOV
+    : (2 * Math.atan(Math.tan((BASE_FOV * Math.PI) / 360) * (view.zoom / m)) * 180) / Math.PI;
+  if (Math.abs(camera.fov - fov) > 1e-4) { camera.fov = fov; camera.updateProjectionMatrix(); }
   const cp = Math.cos(view.phi);
   camera.position.set(
     target.position.x + d * cp * Math.sin(view.theta),
@@ -608,6 +616,15 @@ function draw() {
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } else wake(true);
 });
+// 크게 보기: 칩·카드·이야기를 숨기고 무대가 화면을 채운다(무대 크기가 바뀌면 ResizeObserver가 다시 맞춘다)
+const lapp = document.querySelector('.lapp');
+function setBig(on) {
+  lapp.classList.toggle('is-big', on);
+  els.big.setAttribute('aria-pressed', String(on));
+  els.big.setAttribute('aria-label', on ? '작게 보기' : '크게 보기');
+}
+els.big.addEventListener('click', () => setBig(!lapp.classList.contains('is-big')));
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && lapp.classList.contains('is-big')) setBig(false); });
 if ('ResizeObserver' in window) new ResizeObserver(() => resize()).observe(els.view);
 else window.addEventListener('resize', resize);
 
