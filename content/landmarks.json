@@ -30,8 +30,8 @@
         "url": "https://whc.unesco.org/en/list/976/"
       }
     ],
-    "reviewed": false,
-    "check": "yearText를 '632년' → '632~647년 무렵(선덕여왕 때)'로 고쳤어요. 632년은 선덕여왕이 왕이 된 해이지 지은 해가 아니에요(백과사전: '선덕여왕 때(재위 632~647)에 축조'). 633년설·647년설도 있어요. year 632는 정렬용. note·line은 그대로예요."
+    "reviewed": true,
+    "check": "yearText '632~647년 무렵(선덕여왕 때)'는 한국민족문화대백과 '선덕여왕 때(재위 632~647) 축조'와 맞아요. 좌표·이름·국보 정보 확인, line은 '~로 알려진'으로 부드럽게 되어 있어 그대로 둬요."
   },
   {
     "id": "dabotap",
@@ -152,7 +152,7 @@
       }
     ],
     "reviewed": true,
-    "check": "line은 검토된 사건 글(e-giza-pyramid-2560) 그대로. era·note·yearText는 새로 썼어요(사실 확인함)."
+    "check": "가벼운 검토: note·era·yearText(쿠푸 왕 무덤, 고왕국 제4왕조, 기원전 2560년경) 이상 없음."
   },
   {
     "id": "great-wall",
@@ -179,7 +179,7 @@
       }
     ],
     "reviewed": true,
-    "check": "line은 검토된 사건 글 그대로. 자리는 사진으로 유명한 바다링(명나라 때 성벽)이에요."
+    "check": "가벼운 검토: 진나라 때 기원전 214년 무렵 성벽을 이어 쌓은 것, 북방 침입 방어 목적 이상 없음."
   },
   {
     "id": "terracotta-army",
@@ -206,7 +206,7 @@
       }
     ],
     "reviewed": true,
-    "check": "line은 검토된 사건 글 그대로. 무덤 공사는 기원전 246년쯤 시작했다고 알려져 있어요."
+    "check": "가벼운 검토: 진시황 무덤(기원전 210년 무렵)을 지키는 병마용, 진나라 이상 없음."
   },
   {
     "id": "forbidden-city",
@@ -229,10 +229,18 @@
       {
         "title": "UNESCO 세계유산 #439",
         "url": "https://whc.unesco.org/en/list/439/"
+      },
+      {
+        "title": "고궁박물원(The Palace Museum) 공식 누리집",
+        "url": "https://en.dpm.org.cn/"
+      },
+      {
+        "title": "Britannica 「Forbidden City」",
+        "url": "https://www.britannica.com/topic/Forbidden-City"
       }
     ],
-    "reviewed": false,
-    "check": "새로 쓴 글. 1420~1912년 황궁으로 쓰였어요(약 490년)."
+    "reviewed": true,
+    "check": "1406~1420년 건설, 1420~1912년 명·청 황궁(약 490년), 노란 기와, 1925년부터 고궁박물원 모두 확인했어요. 고궁박물원 공식 누리집을 출처에 더했어요."
   },
   {
     "id": "colosseum",
@@ -263,7 +271,7 @@
       }
     ],
     "reviewed": true,
-    "check": "line은 검토된 사건 글 그대로. year 80은 문을 연 해예요."
+    "check": "가벼운 검토: 베스파시아누스 착공(70~72년 무렵), 티투스 80년 개장, 로마 제국 이상 없음."
   },
   {
     "id": "pisa-tower",
@@ -290,10 +298,14 @@
       {
         "title": "Opera della Primaziale Pisana(피사 대성당 관리처)",
         "url": "https://www.opapisa.it/en/"
+      },
+      {
+        "title": "Britannica 「Leaning Tower of Pisa」",
+        "url": "https://www.britannica.com/topic/Leaning-Tower-of-Pisa"
       }
     ],
-    "reviewed": false,
-    "check": "새로 쓴 글. 1990~2001년 보강 공사로 기울기를 조금 줄였어요."
+    "reviewed": true,
+    "check": "1173년 착공, 1372년 종루 완성, 공사 중 무른 땅 때문에 기울기 시작, 1990~2001년 보강 공사로 기울기를 줄인 것 확인했어요."
   },
   {
     "id": "parthenon",
@@ -320,7 +332,7 @@
       }
     ],
     "reviewed": true,
-    "check": "line은 검토된 사건 글 그대로. year -432는 사건과 맞춘 완성 해예요."
+    "check": "가벼운 검토: 기원전 447~432년, 아테나 여신, 고대 아테네 이상 없음."
   },
   {
     "id": "eiffel-tower",
@@ -347,7 +359,7 @@
       }
     ],
     "reviewed": true,
-    "check": "line은 검토된 사건 글 그대로."
+    "check": "가벼운 검토: 1887~1889년, 1889년 파리 만국 박람회, 에펠의 회사, 제3공화국 이상 없음."
   },
   {
     "id": "big-ben",
@@ -376,8 +388,8 @@
         "url": "https://whc.unesco.org/en/list/426/"
       }
     ],
-    "reviewed": false,
-    "check": "새로 쓴 글. 탑 이름은 2012년 엘리자베스 2세 즉위 60주년에 '엘리자베스 타워'로 바뀌었어요."
+    "reviewed": true,
+    "check": "1843년 9월 주춧돌·착공, 1859년 시계·종 완성, 빅벤은 원래 종 이름, 2012년 '엘리자베스 타워'로 이름 바뀜 확인했어요."
   },
   {
     "id": "stonehenge",
@@ -406,8 +418,8 @@
         "url": "https://whc.unesco.org/en/list/373/"
       }
     ],
-    "reviewed": false,
-    "check": "새로 쓴 글. 나라 이름(영국)이 없던 때라 era를 '신석기 시대 브리튼'으로 썼어요."
+    "reviewed": true,
+    "check": "English Heritage 기준 처음 만든 때 기원전 3000년경, 큰 돌 기원전 2500년경, 기원전 1500년경까지 고쳐 씀, 하지 해돋이 방향으로 놓인 것 확인했어요. 목적은 '다 밝혀지지 않았어요'로 이미 부드럽게 되어 있어요."
   },
   {
     "id": "statue-of-liberty",
@@ -436,8 +448,8 @@
         "url": "https://whc.unesco.org/en/list/307/"
       }
     ],
-    "reviewed": false,
-    "check": "새로 쓴 글."
+    "reviewed": true,
+    "check": "1886년 제막, 프랑스에서 1875~1884년 제작, 우정의 선물(독립 100주년 기념), 오른손 횃불 모두 미국 국립공원청 자료와 맞아요."
   },
   {
     "id": "golden-gate",
@@ -460,10 +472,14 @@
       {
         "title": "Golden Gate Bridge 공식 누리집",
         "url": "https://www.goldengate.org/"
+      },
+      {
+        "title": "Britannica 「Golden Gate Bridge」",
+        "url": "https://www.britannica.com/topic/Golden-Gate-Bridge"
       }
     ],
-    "reviewed": false,
-    "check": "새로 쓴 글. 색 이름은 '인터내셔널 오렌지'예요. 이름의 '골든 게이트'는 다리 아래 해협 이름이에요."
+    "reviewed": true,
+    "check": "1933년 1월 착공, 1937년 5월 개통, 색 이름 '인터내셔널 오렌지'(안개 속에서 잘 보이는 점도 고른 이유) 확인했어요."
   },
   {
     "id": "empire-state",
@@ -484,12 +500,16 @@
     "line": "1년 남짓 만에 지은 102층 건물이에요. 40년 가까이 세계에서 가장 높은 건물이었어요.",
     "sources": [
       {
-        "title": "Empire State Building 공식 누리집",
-        "url": "https://www.esbnyc.com/"
+        "title": "Empire State Building 공식 누리집 「History」",
+        "url": "https://www.esbnyc.com/about/history"
+      },
+      {
+        "title": "Britannica 「Empire State Building」",
+        "url": "https://www.britannica.com/topic/Empire-State-Building"
       }
     ],
-    "reviewed": false,
-    "check": "새로 쓴 글. 1931~1970년 세계 최고층이었어요."
+    "reviewed": true,
+    "check": "1930년 3월 착공, 1931년 5월 1일 개장(약 410일), 102층 확인했어요. 세계 최고층에서 내려온 해는 1970~1972년으로 자료마다 달라 '40년 가까이'는 맞는 표현이에요."
   },
   {
     "id": "taj-mahal",
@@ -512,10 +532,14 @@
       {
         "title": "UNESCO 세계유산 #252",
         "url": "https://whc.unesco.org/en/list/252/"
+      },
+      {
+        "title": "Britannica 「Taj Mahal」",
+        "url": "https://www.britannica.com/topic/Taj-Mahal"
       }
     ],
-    "reviewed": false,
-    "check": "새로 쓴 글. 주변 건물까지 다 지은 것은 1653년 무렵이에요."
+    "reviewed": true,
+    "check": "UNESCO 기준 1631~1648년 건설, 샤자한이 왕비 뭄타즈 마할을 기려 지은 흰 대리석 무덤, 앞쪽 긴 연못 확인했어요."
   },
   {
     "id": "angkor-wat",
@@ -538,10 +562,14 @@
       {
         "title": "UNESCO 세계유산 #668",
         "url": "https://whc.unesco.org/en/list/668/"
+      },
+      {
+        "title": "Britannica 「Angkor Wat」",
+        "url": "https://www.britannica.com/topic/Angkor-Wat"
       }
     ],
-    "reviewed": false,
-    "check": "새로 쓴 글. 처음엔 힌두교 사원이었고 나중에 불교 사원으로 쓰였어요. year 1113은 정렬용 추정값이에요."
+    "reviewed": true,
+    "check": "수리아바르만 2세(재위 1113년~) 때 12세기 전반 건설, 힌두교 사원으로 시작해 뒤에 불교 사원, 벽 부조, 캄보디아 국기 그림 확인했어요."
   },
   {
     "id": "sydney-opera",
@@ -570,8 +598,8 @@
         "url": "https://www.sydneyoperahouse.com/"
       }
     ],
-    "reviewed": false,
-    "check": "새로 쓴 글."
+    "reviewed": true,
+    "check": "1959년 착공, 1973년 10월 개관, 예른 웃손 설계, 돛 모양 하얀 지붕 확인했어요."
   },
   {
     "id": "machu-picchu",
@@ -594,10 +622,14 @@
       {
         "title": "UNESCO 세계유산 #274",
         "url": "https://whc.unesco.org/en/list/274/"
+      },
+      {
+        "title": "Britannica 「Machu Picchu」",
+        "url": "https://www.britannica.com/place/Machu-Picchu"
       }
     ],
-    "reviewed": false,
-    "check": "새로 쓴 글. 1450년은 흔히 쓰는 값이고, 2021년 연구는 1420년 무렵으로 봐요."
+    "reviewed": true,
+    "check": "15세기 중반 파차쿠티 때 지은 것으로 알려짐(1450년 무렵), 2021년 연구는 1420년 무렵부터 사람이 살았다고 봄 확인했어요. '~알려져 있어요' 표현 유지."
   },
   {
     "id": "moai",
@@ -615,15 +647,19 @@
     "era": "라파누이(이스터섬) 사람들",
     "fact": null,
     "note": "섬 사람들이 조상을 기리려고 만들었다고 여겨져요",
-    "line": "남태평양 외딴 섬 라파누이 사람들이 돌을 깎아 만든 커다란 얼굴 석상이에요. 섬에 900개가 넘게 있어요.",
+    "line": "남태평양 외딴 섬 라파누이 사람들이 돌을 깎아 만든 커다란 얼굴 석상이에요. 섬에 900개쯤 있다고 알려져 있어요.",
     "sources": [
       {
         "title": "UNESCO 세계유산 #715",
         "url": "https://whc.unesco.org/en/list/715/"
+      },
+      {
+        "title": "National Geographic 「Easter Island」",
+        "url": "https://www.nationalgeographic.com/history/archaeology/easter-island/"
       }
     ],
-    "reviewed": false,
-    "check": "새로 쓴 글. 칠레 땅이지만 태평양 한가운데 섬이에요(지역은 아메리카로 둠). 만든 시기는 연구마다 달라요."
+    "reviewed": true,
+    "check": "석상 수는 자료마다 800~1,000개로 달라요(채석장에 묻힌 것도 있음). '900개가 넘게' → '900개쯤 있다고 알려져 있어요'로 고쳤어요. 칠레 땅, 좌표(아후 통가리키 부근)와 1250~1500년 무렵 확인."
   },
   {
     "id": "sagrada-familia",
@@ -650,10 +686,14 @@
       {
         "title": "Basílica de la Sagrada Família 공식 누리집",
         "url": "https://sagradafamilia.org/en/"
+      },
+      {
+        "title": "Catalan News 「Sagrada Família reaches final height of 172.5 metres」",
+        "url": "https://www.catalannews.com/society-science/item/sagrada-familia-reaches-1725-metres"
       }
     ],
-    "reviewed": false,
-    "check": "새로 쓴 글. 가운데 '예수 그리스도의 탑'은 2026년 2월 십자가를 얹어 바깥 공사가 끝났어요(172.5미터). 성당 전체는 아직 짓는 중이에요."
+    "reviewed": true,
+    "check": "1882년 착공, 2026년 2월 20일 '예수 그리스도의 탑' 십자가를 얹어 172.5미터로 바깥 공사 끝남(세계에서 가장 높은 성당), 안쪽 공사는 계속 중인 것 확인했어요."
   },
   {
     "id": "brandenburg-gate",
@@ -676,10 +716,14 @@
       {
         "title": "Britannica 「Brandenburg Gate」",
         "url": "https://www.britannica.com/topic/Brandenburg-Gate"
+      },
+      {
+        "title": "베를린시 공식 누리집 「Brandenburg Gate」",
+        "url": "https://www.berlin.de/en/attractions-and-sights/3560266-3104052-brandenburger-tor.en.html"
       }
     ],
-    "reviewed": false,
-    "check": "새로 쓴 글. 베를린 장벽이 무너진 뒤(1989년) 통일의 상징이 되었어요."
+    "reviewed": true,
+    "check": "1788~1791년 랑한스 설계, 프리드리히 빌헬름 2세 때, 1793년 말 네 마리 수레(콰드리가) 올림, 1989년 장벽 붕괴 뒤 통일의 상징이 된 것 확인했어요(베를린시 공식 누리집)."
   },
   {
     "id": "christ-redeemer",
@@ -697,15 +741,15 @@
     "era": "브라질",
     "fact": null,
     "note": "코르코바두산 꼭대기에 세운 커다란 조각상이에요",
-    "line": "산꼭대기에서 두 팔을 활짝 벌리고 도시를 내려다보는 커다란 조각상이에요. 높이가 30미터나 돼요.",
+    "line": "산꼭대기에서 두 팔을 활짝 벌리고 도시를 내려다보는 커다란 조각상이에요. 받침대를 빼고도 높이가 30미터나 돼요.",
     "sources": [
       {
         "title": "Britannica 「Christ the Redeemer」",
         "url": "https://www.britannica.com/topic/Christ-the-Redeemer"
       }
     ],
-    "reviewed": false,
-    "check": "새로 쓴 글. 1922년 주춧돌, 1926~1931년 공사(Britannica). 30미터는 받침대 뺀 높이예요(받침대까지 약 38미터)."
+    "reviewed": true,
+    "check": "1922년 착공, 1926~1931년 본 공사, 1931년 완성, 조각상 30미터·받침대 약 8미터 확인했어요. 30미터가 받침대 뺀 높이임을 line에 밝혔어요."
   },
   {
     "id": "panama-canal",
@@ -736,7 +780,7 @@
       }
     ],
     "reviewed": true,
-    "check": "line은 검토된 사건 글 그대로. era는 짓던 때 운하를 맡은 나라(미국)예요. 1999년 말 파나마가 관리권을 돌려받았어요."
+    "check": "가벼운 검토: 미국이 1904~1914년 건설, 운하 지대를 관리(1999년 파나마로 이양), 대서양·태평양 연결 이상 없음."
   },
   {
     "id": "bulguksa",
@@ -767,7 +811,7 @@
       }
     ],
     "reviewed": true,
-    "check": "line은 검토된 사건 글 그대로."
+    "check": "가벼운 검토: 통일 신라 751년 김대성이 짓기 시작했다고 '전해져요'로 누그러뜨려 있어 이상 없음."
   },
   {
     "id": "gyeongbokgung",
@@ -794,7 +838,7 @@
       }
     ],
     "reviewed": true,
-    "check": "line은 검토된 사건 글 그대로."
+    "check": "가벼운 검토: 조선 태조가 한양에 1395년 완공(1394년 착공) 이상 없음."
   },
   {
     "id": "hwaseong",
@@ -825,7 +869,7 @@
       }
     ],
     "reviewed": true,
-    "check": "line은 검토된 사건 글 그대로."
+    "check": "가벼운 검토: 정조 때 1794~1796년 축성, 신도시 수원 방어 이상 없음."
   },
   {
     "id": "namsan-tower",
@@ -846,12 +890,16 @@
     "line": "서울 남산 꼭대기에 있는 탑이에요. 텔레비전과 라디오 방송 전파를 보내려고 세웠어요. 전망대에 오르면 서울이 한눈에 보여요.",
     "sources": [
       {
+        "title": "한국민족문화대백과사전 「남산서울타워」",
+        "url": "https://encykorea.aks.ac.kr/Article/E0028071"
+      },
+      {
         "title": "N서울타워 공식 누리집",
         "url": "https://www.seoultower.co.kr/"
       }
     ],
-    "reviewed": false,
-    "check": "새로 쓴 글. 처음 이름은 '남산타워'였고 2005년 'N서울타워'가 되었어요."
+    "reviewed": true,
+    "check": "1969년 착공(허가 8월·공사 12월), 1975년 완공, 1980년 10월 일반 공개, 2005년 'N서울타워'로 이름 변경을 한국민족문화대백과·서울시 자료로 확인했어요. 좌표·글 이상 없음."
   },
   {
     "id": "lotte-tower",
@@ -876,8 +924,8 @@
         "url": "https://www.skyscrapercenter.com/building/lotte-world-tower/88"
       }
     ],
-    "reviewed": false,
-    "check": "새로 쓴 글. 2017년 4월 3일 문을 열었어요. 높이는 자료에 따라 554.5미터로도 써요."
+    "reviewed": true,
+    "check": "123층·555미터, 2010년 11월 건축허가·착공, 2016년 12월 준공, 2017년 4월 3일 개장을 확인했어요(554.5미터 표기도 있지만 공식 수치는 555미터)."
   },
   {
     "id": "tokyo-skytree",
@@ -900,10 +948,18 @@
       {
         "title": "TOKYO SKYTREE 공식 누리집",
         "url": "https://www.tokyo-skytree.jp/en/"
+      },
+      {
+        "title": "Guinness World Records 「Tallest tower」",
+        "url": "https://www.guinnessworldrecords.com/world-records/68955-tallest-tower"
+      },
+      {
+        "title": "Britannica 「Tokyo Sky Tree」",
+        "url": "https://www.britannica.com/topic/Tokyo-Sky-Tree"
       }
     ],
-    "reviewed": false,
-    "check": "새로 쓴 글. '탑(tower)'으로는 세계 최고, '건물'로는 부르즈 할리파가 더 높아요."
+    "reviewed": true,
+    "check": "2008년 7월 착공, 2012년 2월 완공(5월 개장), 높이 634미터, 기네스 '세계에서 가장 높은 탑'(2011년 인증)을 확인했어요."
   },
   {
     "id": "petra",
@@ -926,10 +982,14 @@
       {
         "title": "UNESCO 세계유산 #326",
         "url": "https://whc.unesco.org/en/list/326/"
+      },
+      {
+        "title": "Britannica 「Petra」",
+        "url": "https://www.britannica.com/place/Petra-ancient-city-Jordan"
       }
     ],
-    "reviewed": false,
-    "check": "새로 쓴 글. 시작 해가 분명하지 않아 year -200은 정렬용 추정값이에요. 좌표는 유명한 알카즈네(보물창고)예요."
+    "reviewed": true,
+    "check": "나바테아 왕국의 수도, 바위를 깎은 도시, 좁은 협곡(시크) 끝의 알카즈네를 UNESCO로 확인했어요. 시작 해는 '무렵'으로 이미 누그러뜨려져 있어요."
   },
   {
     "id": "burj-khalifa",
@@ -952,10 +1012,14 @@
       {
         "title": "Britannica 「Burj Khalifa」",
         "url": "https://www.britannica.com/topic/Burj-Khalifa"
+      },
+      {
+        "title": "Guinness World Records 「Burj Khalifa: The tallest building in the world」",
+        "url": "https://www.guinnessworldrecords.com/records/hall-of-fame/burj-khalifa-tallest-building-in-the-world"
       }
     ],
-    "reviewed": false,
-    "check": "새로 쓴 글."
+    "reviewed": true,
+    "check": "높이 828미터, 2004년 착공(1월 터파기·9월 본공사), 2010년 1월 4일 개장을 기네스·Britannica로 확인했어요. 롯데월드타워(555m)와 차이 273미터라 '270미터쯤' 맞아요."
   },
   {
     "id": "petronas-towers",
@@ -980,8 +1044,8 @@
         "url": "https://www.britannica.com/topic/Petronas-Twin-Towers"
       }
     ],
-    "reviewed": false,
-    "check": "새로 쓴 글. 1998~2004년 세계 최고층이었어요. 하늘다리는 41·42층에 있어요."
+    "reviewed": true,
+    "check": "88층 두 채, 41·42층 하늘다리, 1993년 착공·1998년 완공(1999년 공식 개관), 1998~2004년 세계 최고층을 확인했어요."
   },
   {
     "id": "marina-bay-sands",
@@ -1004,10 +1068,14 @@
       {
         "title": "Marina Bay Sands 공식 누리집",
         "url": "https://www.marinabaysands.com/"
+      },
+      {
+        "title": "Safdie Architects 「Marina Bay Sands」",
+        "url": "https://www.safdiearchitects.com/projects/marina-bay-sands-hotel-and-skypark"
       }
     ],
-    "reviewed": false,
-    "check": "새로 쓴 글. 2010년에 문을 열었어요."
+    "reviewed": true,
+    "check": "2007년 2월 착공, 2010년 4월 부분 개장(6월 정식 개장), 55층 건물 세 채 위 57층 스카이파크와 수영장을 확인했어요."
   },
   {
     "id": "hagia-sophia",
@@ -1036,8 +1104,8 @@
         "url": "https://www.britannica.com/topic/Hagia-Sophia"
       }
     ],
-    "reviewed": false,
-    "check": "새로 씀. 성당(537~1453) → 모스크(1453~1934) → 박물관(1934~2020) → 다시 모스크(2020~). 아이 글은 종교 평가 없이 두 단계만 적었어요."
+    "reviewed": true,
+    "check": "유스티니아누스 황제가 532~537년에 성당으로 지었고 1453년 모스크가 된 것을 UNESCO·Britannica로 확인했어요. 아이 글은 종교 평가 없이 사실만 담았어요."
   },
   {
     "id": "cappadocia",
@@ -1062,8 +1130,8 @@
         "url": "https://whc.unesco.org/en/list/357/"
       }
     ],
-    "reviewed": false,
-    "check": "새로 씀. UNESCO 이름은 '괴레메 국립공원과 카파도키아 바위 유적'(자연+문화 복합유산)."
+    "reviewed": true,
+    "check": "화산재가 굳은 응회암이 침식되어 생긴 바위 기둥(요정의 굴뚝)과 바위를 파서 만든 집·교회를 UNESCO로 확인했어요. 좌표는 괴레메."
   },
   {
     "id": "persepolis",
@@ -1092,8 +1160,8 @@
         "url": "https://www.britannica.com/place/Persepolis"
       }
     ],
-    "reviewed": false,
-    "check": "새로 씀. 기원전 330년 알렉산드로스 때 불탔어요(아이 글에는 넣지 않음)."
+    "reviewed": true,
+    "check": "UNESCO가 '기원전 518년 다리우스 1세가 세움'이라 적고 있고, 아파다나 계단에 여러 나라 사절이 선물을 들고 오는 부조가 있는 것을 확인했어요."
   },
   {
     "id": "ziggurat-of-ur",
@@ -1122,8 +1190,8 @@
         "url": "https://www.britannica.com/place/Ur"
       }
     ],
-    "reviewed": false,
-    "check": "새로 씀. 지금 보이는 아래층은 1930년대 이후 복원한 부분이 많아요. UNESCO #1481(이라크 남부 습지와 메소포타미아 유적)에 우르가 들어 있어요."
+    "reviewed": true,
+    "check": "우르 제3왕조 우르남무 왕이 기원전 21세기 무렵 달의 신 난나를 위해 흙벽돌로 지은 것, 우르가 UNESCO #1481에 포함된 것을 확인했어요."
   },
   {
     "id": "abu-simbel",
@@ -1148,12 +1216,16 @@
         "url": "https://whc.unesco.org/en/list/88/"
       },
       {
+        "title": "UNESCO 「The Rescue of Nubian Monuments: Abu Simbel」",
+        "url": "https://whc.unesco.org/en/story-abu-simbel"
+      },
+      {
         "title": "Britannica 「Abu Simbel」",
         "url": "https://www.britannica.com/place/Abu-Simbel"
       }
     ],
-    "reviewed": false,
-    "check": "새로 씀. 1964~1968년 조각으로 잘라 65미터 위로 옮겼어요. 지은 해는 기원전 1264년설이 흔하지만 확실하지 않아요."
+    "reviewed": true,
+    "check": "람세스 2세, 기원전 1264년 무렵, 입구의 좌상 네 개, 1964~1968년 아스완 하이댐 때문에 조각내어 약 65미터 위로 옮긴 국제 구조 작업을 UNESCO·Britannica로 확인했어요."
   },
   {
     "id": "kilimanjaro",
@@ -1174,7 +1246,7 @@
     "line": "아프리카에서 가장 높은 산이에요. 적도 가까이 있는데도 꼭대기에 눈과 얼음이 있어요.",
     "sources": [
       {
-        "title": "UNESCO 세계유산 #403",
+        "title": "UNESCO 세계유산 #403 Kilimanjaro National Park",
         "url": "https://whc.unesco.org/en/list/403/"
       },
       {
@@ -1182,8 +1254,8 @@
         "url": "https://www.britannica.com/place/Kilimanjaro"
       }
     ],
-    "reviewed": false,
-    "check": "새로 씀. 꼭대기 얼음은 점점 줄고 있어요."
+    "reviewed": true,
+    "check": "높이 5,895미터(Britannica, 우후루 봉), 좌표·유네스코 번호 확인. 꼭대기 빙하는 줄고 있지만 아직 남아 있어 문장은 그대로 둠."
   },
   {
     "id": "victoria-falls",
@@ -1204,12 +1276,16 @@
     "line": "잠비아와 짐바브웨 사이를 흐르는 잠베지강이 떨어지는 커다란 폭포예요. 물보라가 연기처럼 피어올라 '천둥 치는 연기'라는 이름으로도 불려요.",
     "sources": [
       {
-        "title": "UNESCO 세계유산 #509",
+        "title": "UNESCO 세계유산 #509 Mosi-oa-Tunya / Victoria Falls",
         "url": "https://whc.unesco.org/en/list/509/"
+      },
+      {
+        "title": "Britannica 「Victoria Falls」",
+        "url": "https://www.britannica.com/place/Victoria-Falls-waterfall-Zambia-Zimbabwe"
       }
     ],
-    "reviewed": false,
-    "check": "새로 씀. 두 나라에 걸쳐 있어 iso는 지시대로 ZM. 원래 이름 '모시오아툰야'."
+    "reviewed": true,
+    "check": "폭 1,708미터·높이 108미터 확인(약 1.7킬로미터·최대 약 108미터). '모시오아툰야(천둥 치는 연기)' 이름과 유네스코 #509 확인."
   },
   {
     "id": "sahara",
@@ -1232,10 +1308,14 @@
       {
         "title": "Britannica 「Sahara」",
         "url": "https://www.britannica.com/place/Sahara-desert-Africa"
+      },
+      {
+        "title": "Guinness World Records 「Largest hot desert」",
+        "url": "https://www.guinnessworldrecords.com/world-records/largest-desert"
       }
     ],
-    "reviewed": false,
-    "check": "새로 씀. 여러 나라에 걸쳐 iso null, 좌표는 사막 가운데쯤(알제리 남부)을 골랐어요. '가장 큰 사막'은 남극이라 '더운 사막'이라고 썼어요."
+    "reviewed": true,
+    "check": "넓이는 자료마다 약 860만~920만 제곱킬로미터라 '약 900만'으로 둠(남한의 약 86~92배라 '약 90배'도 맞음). 세계에서 가장 큰 더운 사막 확인."
   },
   {
     "id": "table-mountain",
@@ -1251,21 +1331,21 @@
     "yearText": null,
     "yearBasis": null,
     "era": null,
-    "fact": "높이 약 1,085미터 · 꼭대기가 탁자처럼 평평",
+    "fact": "높이 약 1,086미터 · 꼭대기가 탁자처럼 평평",
     "note": "단단한 사암층이 오랜 세월 깎여 평평한 꼭대기가 남았어요",
     "line": "꼭대기가 탁자처럼 평평한 산이에요. 구름이 산 위를 덮으면 '식탁보를 깔았다'고 말해요.",
     "sources": [
       {
-        "title": "Britannica 「Table Mountain」",
-        "url": "https://www.britannica.com/place/Table-Mountain-South-Africa"
+        "title": "City of Cape Town 「Cape Town's mountains」",
+        "url": "https://www.capetown.gov.za/Explore%20and%20enjoy/nature-and-outdoors/mountains-and-hiking/cape-towns-mountains"
       },
       {
-        "title": "UNESCO 세계유산 #1007",
+        "title": "UNESCO 세계유산 #1007 Cape Floral Region Protected Areas",
         "url": "https://whc.unesco.org/en/list/1007/"
       }
     ],
-    "reviewed": false,
-    "check": "새로 씀."
+    "reviewed": true,
+    "check": "가장 높은 곳(매클리어 비컨)은 케이프타운시 자료 1,086미터라 1,085→약 1,086미터로 고침. 유네스코 #1007(케이프 식물 지역) 확인."
   },
   {
     "id": "uluru",
@@ -1286,16 +1366,20 @@
     "line": "호주 한가운데 사막에 우뚝 솟은 커다란 붉은 바위예요. 원주민 아난구 사람들에게 아주 소중한 곳이라, 2019년부터는 바위에 올라가지 않기로 했어요.",
     "sources": [
       {
-        "title": "Parks Australia 「Uluru-Kata Tjuta National Park」",
-        "url": "https://parksaustralia.gov.au/uluru/"
+        "title": "Parks Australia 「Amazing facts」",
+        "url": "https://parksaustralia.gov.au/uluru/discover/highlights/amazing-facts"
+      },
+      {
+        "title": "Parks Australia 「Uluru climb closure」",
+        "url": "https://parksaustralia.gov.au/uluru/discover/culture/uluru-climb"
       },
       {
         "title": "UNESCO 세계유산 #447",
         "url": "https://whc.unesco.org/en/list/447/"
       }
     ],
-    "reviewed": false,
-    "check": "새로 씀. 2019년 10월 26일부터 오르기 금지."
+    "reviewed": true,
+    "check": "높이 348미터(주변 평지 기준, Parks Australia) 확인. 오르기 금지는 2019년 10월 26일, 아난구에게 소중한 곳이라는 존중하는 표현 그대로 둠."
   },
   {
     "id": "great-barrier-reef",
@@ -1316,16 +1400,16 @@
     "line": "작은 산호들이 오랜 세월 쌓여 만든 세계에서 가장 큰 산호초예요. 알록달록한 물고기와 바다거북이 살아요.",
     "sources": [
       {
-        "title": "Great Barrier Reef Marine Park Authority",
-        "url": "https://www2.gbrmpa.gov.au/"
+        "title": "Great Barrier Reef Marine Park Authority 「Reef facts」",
+        "url": "https://www.gbrmpa.gov.au/learn/reef-facts"
       },
       {
         "title": "UNESCO 세계유산 #154",
         "url": "https://whc.unesco.org/en/list/154/"
       }
     ],
-    "reviewed": false,
-    "check": "새로 씀."
+    "reviewed": true,
+    "check": "길이 약 2,300킬로미터(GBRMPA) 확인. 옮겨진 www2 주소를 공식 'Reef facts' 페이지로 고침."
   },
   {
     "id": "milford-sound",
@@ -1350,12 +1434,12 @@
         "url": "https://www.doc.govt.nz/milfordroad"
       },
       {
-        "title": "UNESCO 세계유산 #551",
+        "title": "UNESCO 세계유산 #551 Te Wahipounamu",
         "url": "https://whc.unesco.org/en/list/551/"
       }
     ],
-    "reviewed": false,
-    "check": "새로 씀. 이름은 '사운드(만)'지만 실제로는 피오르예요. 길이는 자료마다 15~16킬로미터."
+    "reviewed": true,
+    "check": "피오르 길이 약 15킬로미터 확인(16킬로미터는 해양보호구역 길이). DOC 주소 정상 작동, 유네스코 #551(테 와히포우나무) 확인."
   },
   {
     "id": "grand-canyon",
@@ -1371,21 +1455,25 @@
     "yearText": null,
     "yearBasis": null,
     "era": null,
-    "fact": "길이 약 446킬로미터 · 깊이 약 1.8킬로미터",
+    "fact": "길이 약 447킬로미터 · 가장 깊은 곳 약 1.8킬로미터",
     "note": "콜로라도강이 아주 오랫동안 땅을 깎아 만들었어요",
     "line": "콜로라도강이 아주 오랫동안 땅을 깎아 만든 깊은 골짜기예요. 절벽에 줄무늬처럼 보이는 바위층마다 지구의 오랜 역사가 담겨 있어요.",
     "sources": [
       {
-        "title": "미국 국립공원청 「Grand Canyon National Park」",
-        "url": "https://www.nps.gov/grca/"
+        "title": "미국 국립공원청 「Park Statistics」",
+        "url": "https://www.nps.gov/grca/learn/management/statistics.htm"
+      },
+      {
+        "title": "미국 국립공원청 「Frequently Asked Questions」",
+        "url": "https://www.nps.gov/grca/faqs.htm"
       },
       {
         "title": "UNESCO 세계유산 #75",
         "url": "https://whc.unesco.org/en/list/75/"
       }
     ],
-    "reviewed": false,
-    "check": "새로 씀."
+    "reviewed": true,
+    "check": "미국 국립공원청 최신 통계는 강 길이 278마일(447킬로미터)이라 446→약 447로 고침. 깊이 1,829미터는 가장 깊은 곳 기준이라 '가장 깊은 곳'으로 밝힘."
   },
   {
     "id": "niagara-falls",
@@ -1406,16 +1494,16 @@
     "line": "미국과 캐나다 사이 나이아가라강에 있는 폭포예요. 엄청난 물이 쏟아져서 물보라와 무지개를 자주 볼 수 있어요.",
     "sources": [
       {
-        "title": "Niagara Parks(캐나다 온타리오)",
-        "url": "https://www.niagaraparks.com/"
-      },
-      {
         "title": "Britannica 「Niagara Falls」",
         "url": "https://www.britannica.com/place/Niagara-Falls-waterfall-North-America"
+      },
+      {
+        "title": "The Canadian Encyclopedia 「Niagara Falls」",
+        "url": "https://www.thecanadianencyclopedia.ca/en/article/niagara-falls"
       }
     ],
-    "reviewed": false,
-    "check": "새로 씀. 두 나라에 걸쳐 iso는 지시대로 US. 가장 큰 말발굽 폭포는 대부분 캐나다 쪽이에요. 약 1만 2천 년 전 빙하가 물러난 뒤 생겼어요."
+    "reviewed": true,
+    "check": "말발굽 폭포 폭 약 670미터(2,200피트, Britannica·캐나다 백과사전) 확인. 폭포 세 개, 빙하가 물러난 뒤 생긴 내용 확인."
   },
   {
     "id": "iguazu-falls",
@@ -1436,12 +1524,16 @@
     "line": "아르헨티나와 브라질 사이에 있는 폭포로, 수많은 폭포가 줄지어 떨어져요. 가장 큰 곳은 '악마의 목구멍'이라고 불러요.",
     "sources": [
       {
-        "title": "UNESCO 세계유산 #303",
+        "title": "UNESCO 세계유산 #303 Iguazu National Park",
         "url": "https://whc.unesco.org/en/list/303/"
+      },
+      {
+        "title": "Britannica 「Iguaçu Falls」",
+        "url": "https://www.britannica.com/summary/Iguacu-Falls"
       }
     ],
-    "reviewed": false,
-    "check": "새로 씀. 두 나라에 걸쳐 iso는 지시대로 AR. 좌표는 '악마의 목구멍'."
+    "reviewed": true,
+    "check": "폭 약 2,700미터(유네스코), 폭포 약 275개(Britannica, 물 양에 따라 달라짐) 확인. '악마의 목구멍' 좌표 확인."
   },
   {
     "id": "everest",
@@ -1466,12 +1558,12 @@
         "url": "https://www.britannica.com/place/Mount-Everest"
       },
       {
-        "title": "UNESCO 세계유산 #120",
+        "title": "UNESCO 세계유산 #120 Sagarmatha National Park",
         "url": "https://whc.unesco.org/en/list/120/"
       }
     ],
-    "reviewed": false,
-    "check": "새로 씀. 높이는 2020년 네팔·중국이 함께 발표한 값. 남아시아라 지역은 앱 규칙대로 east-asia."
+    "reviewed": true,
+    "check": "높이 8,848.86미터(2020년 네팔·중국 공동 발표) 확인. '사가르마타' 이름, 유네스코 #120 확인."
   },
   {
     "id": "mount-fuji",
@@ -1494,10 +1586,14 @@
       {
         "title": "UNESCO 세계유산 #1418",
         "url": "https://whc.unesco.org/en/list/1418/"
+      },
+      {
+        "title": "Britannica 「Mount Fuji」",
+        "url": "https://www.britannica.com/place/Mount-Fuji"
       }
     ],
-    "reviewed": false,
-    "check": "새로 씀."
+    "reviewed": true,
+    "check": "높이 3,776미터, 일본 최고봉인 성층화산, 마지막 분화 1707년(호에이 분화)을 UNESCO·Britannica로 확인했어요."
   },
   {
     "id": "baekdusan",
@@ -1526,8 +1622,8 @@
         "url": "https://encykorea.aks.ac.kr/Article/E0056039"
       }
     ],
-    "reviewed": false,
-    "check": "새로 씀. 높이는 교과서·백과사전의 2,744미터(중국 측 2,749.6미터). 국경에 있다고만 쓰고 평가는 넣지 않았어요. 좌표는 가장 높은 봉우리(장군봉) 근처."
+    "reviewed": true,
+    "check": "한국민족문화대백과사전에서 높이 2,744미터(중국 측 2,749.6미터), 천지가 정상의 칼데라호임을 확인. '국경에 있다'는 사실만 쓰고 평가는 없어 그대로 둠."
   },
   {
     "id": "ha-long-bay",
@@ -1548,12 +1644,16 @@
     "line": "바다 위에 크고 작은 돌섬이 1,600개쯤 솟아 있는 곳이에요. '하롱'은 '용이 내려왔다'는 뜻이에요.",
     "sources": [
       {
-        "title": "UNESCO 세계유산 #672",
+        "title": "UNESCO 세계유산 #672 Ha Long Bay - Cat Ba Archipelago",
         "url": "https://whc.unesco.org/en/list/672/"
+      },
+      {
+        "title": "IUCN World Heritage Outlook 「Ha Long Bay - Cat Ba Archipelago」",
+        "url": "https://worldheritageoutlook.iucn.org/node/1128"
       }
     ],
-    "reviewed": false,
-    "check": "새로 씀. 이름 뜻은 전설에서 왔어요."
+    "reviewed": true,
+    "check": "유네스코·IUCN의 '섬과 바위 약 1,600개' 확인. 2023년부터 유네스코 이름은 '하롱베이-깟바 군도'지만 #672 주소는 그대로 유효. 이름 뜻은 전설로 알려진 내용."
   },
   {
     "id": "matterhorn",
@@ -1575,10 +1675,14 @@
     "sources": [
       {
         "title": "Britannica 「Matterhorn」",
-        "url": "https://www.britannica.com/place/Matterhorn"
+        "url": "https://www.britannica.com/place/Matterhorn-mountain-Europe"
+      },
+      {
+        "title": "Zermatt 관광청 「Matterhorn」",
+        "url": "https://www.zermatt.ch/en/content/view/full/637"
       }
     ],
-    "reviewed": false,
-    "check": "새로 씀. 두 나라에 걸쳐 iso는 지시대로 CH."
+    "reviewed": true,
+    "check": "높이 4,478미터(측량값 4,477.5미터 반올림), 1865년 첫 등정 확인. Britannica 주소가 잘못돼 고침."
   }
 ]
