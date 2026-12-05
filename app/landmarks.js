@@ -805,9 +805,10 @@ const miniGlobe = {
   goTo(lat, lon, zoom) {
     const { THREE, globe } = this.g;
     const la = THREE.MathUtils.degToRad(lat), lo = THREE.MathUtils.degToRad(lon);
-    // 회전(Y 먼저, 다음 X): 이 자리가 카메라(+Z) 쪽으로. 멀리서 볼 때는 자리를 조금 위에 둬 핀이 비스듬히 보이게
+    // 회전(Y 먼저, 다음 X): 이 자리가 카메라(+Z) 쪽으로
     let ty = -Math.PI / 2 - lo;
-    const tx = zoom < 2 ? la - 0.42 / Math.max(1, zoom) : la - 0.02;
+    // 칸 위쪽에는 이름표·단추가 있으니 그 자리를 가운데보다 조금 아래에 둔다
+    const tx = la + 0.16 / Math.max(1, zoom);
     const y0 = globe.rotation.y, x0 = globe.rotation.x, z0 = this.zoom;
     ty = y0 + Math.atan2(Math.sin(ty - y0), Math.cos(ty - y0)); // 짧은 쪽으로
     cancelAnimationFrame(this.anim);
