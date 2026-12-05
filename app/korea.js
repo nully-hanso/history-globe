@@ -465,11 +465,23 @@ function setupYear(era) {
   updateTrack();
 }
 
-function setYear(y, commit = true) {
+function setYear(y, commit = true, follow = true) {
   const era = eraById(S.era);
   S.year = Math.max(era.from, Math.min(era.to, Math.round(y)));
+  if (follow) followYear(); // 슬라이더가 멈춘 지점의 사건을 설명 칸에 바로 (끄는 중에도)
   drawYear();
   if (commit) syncUrl();
+}
+
+/** 슬라이더 지점 → 설명 칸. 사건이 있는 해면 그 해 첫 사건, 아니면(시대 첫머리·영토만 바뀐 해) 시대 설명.
+ *  데이터는 이미 메모리에 있어 바로 그린다. 끄는 동안 깜빡이지 않게 등장 효과는 빼고, 뒤로 기록도 남기지 않는다. */
+function followYear() {
+  const pt = Y.pts.find((p) => p.year === S.year);
+  const sel = pt && pt.evs.length ? { kind: 'event', id: pt.evs[0].ev.id } : { kind: 'era', id: S.era };
+  if (S.sel && S.sel.kind === sel.kind && S.sel.id === sel.id) return;
+  S.back = [];
+  S.sel = sel;
+  renderPanel(false);
 }
 
 function wireTrack() {
@@ -650,16 +662,18 @@ function openEvent(id) {
     renderEras();
     S.year = ev.year;
     buildMap();
-  } else if (ev.year !== S.year) setYear(ev.year, false);
+  } else if (ev.year !== S.year) setYear(ev.year, false, false);
   select({ kind: 'event', id });
 }
 
-function renderPanel() {
+function renderPanel(fade = true) {
   const root = $('panel');
   root.textContent = '';
   root.classList.remove('fade');
-  void root.offsetWidth;
-  root.classList.add('fade');
+  if (fade) {
+    void root.offsetWidth;
+    root.classList.add('fade');
+  }
   root.scrollTop = 0;
   if (S.back.length) {
     root.appendChild(chip('← 뒤로', () => { const prev = S.back.pop(); if (prev) select(prev, false); }, 'kback-btn'));
@@ -698,6 +712,8 @@ function renderPanel() {
     title.textContent = ev.name_ko;
     period.textContent = formatYear(ev.year);
     text.textContent = ev.kid_text;
+    const same = D.events.filter((o) => o.year === ev.year && o.id !== ev.id);
+    if (same.length) root.appendChild(section('같은 해의 다른 사건', same.map((o) => chip(o.name_ko, () => select({ kind: 'event', id: o.id }), 'klink kev'))));
     const ps = peopleOfEvent(ev.id);
     if (ps.length) root.appendChild(section('이 사건의 사람들', ps.map((p) => chip(p.name_ko, () => select({ kind: 'person', id: p.id }), 'klink kperson'))));
     root.appendChild(globeLink(eventGlobeHref(ev), '🌏 그때 세계는?'));
