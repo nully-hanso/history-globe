@@ -211,7 +211,10 @@ function renderInfo(lm) {
   els.chip.hidden = !els.chip.childNodes.length;
   els.note.textContent = sil ? '' : lm.note;
   els.line.textContent = sil ? '곧 만나요! 그림자를 보고 어디일지 생각해 봐요.' : lm.line;
-  els.gcap.textContent = sil ? lm.place : `${lm.name} · ${lm.place}`;
+  // 지구본에서 볼 때도 이름과 나라가 보이게(그림자는 이름 대신 물음)
+  els.gcap.innerHTML = '<b class="lgcap-name"></b><span class="lgcap-place"></span>';
+  els.gcap.firstChild.textContent = sil ? '어떤 랜드마크일까요?' : lm.name;
+  els.gcap.lastChild.textContent = lm.country || lm.place;
   if (miniGlobe.open) miniGlobe.point(lm);
   for (const b of els.shelf.children) b.setAttribute('aria-pressed', b.dataset.id === lm.id ? 'true' : 'false');
 }

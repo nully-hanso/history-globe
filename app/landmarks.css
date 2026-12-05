@@ -536,30 +536,29 @@
 .lgcanvas { flex: 1 1 auto; width: 100%; min-height: 0; display: block; touch-action: none; cursor: grab; }
 .lgcap {
   position: absolute;
-  left: 50%;
-  bottom: 12px;
-  transform: translateX(-50%);
-  max-width: calc(100% - 24px);
+  left: 14px;
+  top: 12px;
+  max-width: calc(100% - 210px);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
   margin: 0;
-  padding: 7px 16px;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.92);
+  padding: 8px 16px 9px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.93);
   color: var(--ink);
-  font-size: 16px;
-  font-weight: 800;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
   box-shadow: 0 3px 8px rgba(20, 40, 90, 0.18);
   pointer-events: none;
 }
+.lgcap-name { font-size: clamp(22px, 2.4vw, 28px); font-weight: 900; letter-spacing: -0.02em; line-height: 1.15; word-break: keep-all; }
+.lgcap-place { font-size: 16px; font-weight: 800; color: #3A4475; }
 
 /* ---------- iPad 가로·넓은 가로 화면: 왼쪽 절반 3D, 오른쪽 위 이야기(또는 지구본), 오른쪽 아래 지역 칩·카드 줄 ---------- */
 @media (orientation: landscape) and (min-width: 700px) {
   .lapp { overflow-y: hidden; }
   .lmain {
     flex: 1 1 auto;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr); /* 3D가 절반보다 조금 넓게(약 55%) */
     grid-template-rows: minmax(0, 1fr) auto;
     grid-template-areas: "view info" "view pick";
     column-gap: 22px;
@@ -602,6 +601,7 @@
   .lgbtn { position: static; align-self: flex-end; margin: -4px -4px 8px 0; min-height: 44px; font-size: 15px; }
   .lname { padding-right: 0; }
   .lglobe { min-height: 300px; }
+  .lgcap { max-width: calc(100% - 28px); }
   .linfo { padding: 15px 16px 17px; border-radius: 22px; }
   .lname { font-size: 25px; }
   .lplace { font-size: 16.5px; margin: 8px 0; }
