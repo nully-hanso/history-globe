@@ -591,7 +591,7 @@
     gap: 12px;
   }
   .ltitle { font-size: 30px; }
-  .lmain { gap: 14px; }
+  .lmain { gap: 14px; grid-template-areas: "view" "info" "pick"; } /* 폰: 설명이 카드 줄보다 먼저 */
   .lpick { gap: 9px; }
   .lview { flex: none; height: clamp(240px, 39vh, 380px); min-height: 0; border-radius: 24px; }
   .lregion { font-size: 16px; padding-left: 14px; }
