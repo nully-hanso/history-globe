@@ -5,7 +5,7 @@
 // - 그리기는 필요할 때만: 손으로 돌리는 동안은 매 프레임, 저절로 돌 때는 약 30fps, 숨겨지면 멈춘다.
 
 import { checkVersion, preventPageGestures } from './shell.js';
-import { BUILD, CONTINENTS, DEV, PATHS, versioned } from './config.js';
+import { BUILD, DEV, PATHS, versioned } from './config.js';
 
 preventPageGestures();
 checkVersion();
@@ -20,7 +20,21 @@ const V = `?v=${encodeURIComponent(BUILD)}`;
  */
 const MODELS = ['cheomseongdae', 'dabotap', 'stbasil', 'notredame'];
 const ACCS = ['honey', 'sky', 'coral', 'mint', 'grape'];
-const REGION_IDS = new Set(CONTINENTS.map((c) => c.id));
+/**
+ * 랜드마크 화면의 지역 칩(지구본 화면 대륙 칩과 따로, D26). lat·lon·zoom은 작은 지구본이 그 지역을 볼 때의 자리.
+ * zoom 1 = 지구본 전체, 클수록 가까이(대한민국은 한반도가 칸을 채우게)
+ */
+const LREGIONS = [
+  { id: 'korea', name: '대한민국', lat: 37.3, lon: 127.6, zoom: 5 },
+  { id: 'east-asia', name: '동아시아', lat: 34, lon: 112, zoom: 1.7 },
+  { id: 'south-asia', name: '동남·남아시아', lat: 13, lon: 98, zoom: 1.6 },
+  { id: 'europe', name: '유럽', lat: 47, lon: 12, zoom: 1.8 },
+  { id: 'middle-east', name: '중동', lat: 31, lon: 42, zoom: 1.8 },
+  { id: 'africa', name: '아프리카', lat: 2, lon: 20, zoom: 1.2 },
+  { id: 'americas', name: '아메리카', lat: 10, lon: -78, zoom: 1.0 },
+  { id: 'oceania', name: '오세아니아', lat: -30, lon: 155, zoom: 1.4 },
+];
+const REGION_BY = new Map(LREGIONS.map((r) => [r.id, r]));
 
 /**
  * content/landmarks.json → 화면 목록. 3D → 그림(검토 끝) → 그림자(검토 전) 순서.
@@ -41,7 +55,7 @@ async function buildList() {
     if (!row || typeof row.id !== 'string' || typeof row.name !== 'string') continue;
     const lm = {
       id: row.id, name: row.name, country: row.country || '', place: row.place || row.country || '',
-      region: REGION_IDS.has(row.region) ? row.region : 'east-asia',
+      region: REGION_BY.has(row.region) ? row.region : 'east-asia',
       lat: Number(row.lat), lon: Number(row.lon), nature: row.kind === 'nature',
       year: Number.isFinite(row.year) ? row.year : null, yearText: row.yearText || '', era: row.era || '',
       fact: row.fact || '', note: row.note || '', line: row.line || '',
@@ -92,7 +106,7 @@ let region = ALL;
 /** 랜드마크가 있는 지역만, 지구본 화면과 같은 순서로. 앞에 '전체' */
 function regionList() {
   const list = [{ id: ALL, name: '전체', count: ALL_ITEMS.length }];
-  for (const c of CONTINENTS) {
+  for (const c of LREGIONS) {
     const n = ALL_ITEMS.filter((lm) => lm.region === c.id).length;
     if (n) list.push({ id: c.id, name: c.name, count: n });
   }
@@ -151,6 +165,7 @@ function setRegion(id, fromTap) {
   for (const c of els.shelf.children) c.hidden = region !== ALL && c.dataset.region !== region;
   if (fromTap) els.shelf.scrollTo({ left: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
   updateMore();
+  if (miniGlobe.open) miniGlobe.showRegion(region, fromTap);
 }
 
 /** 줄 끝에 더 볼 카드가 남아 있으면 오른쪽을 흐리게(‘더 있어요’ 신호) */
@@ -178,7 +193,7 @@ function renderInfo(lm) {
   // 그림자: 이름은 숨기고 나라·지역만(어른이 함께 맞혀 보게)
   els.name.textContent = sil ? '어떤 랜드마크일까요?' : lm.name;
   els.place.innerHTML = PIN;
-  const regionName = (CONTINENTS.find((c) => c.id === lm.region) || {}).name;
+  const regionName = (REGION_BY.get(lm.region) || {}).name;
   els.place.append(document.createTextNode(sil && regionName ? `${lm.place} · ${regionName}` : lm.place));
   els.chip.innerHTML = '';
   if (!sil && lm.nature && lm.fact) {
@@ -190,6 +205,17 @@ function renderInfo(lm) {
     top.textContent = lm.fact;
     text.append(top);
     els.chip.innerHTML = LEAF;
+    els.chip.append(text);
+  } else if (!sil && !Number.isFinite(lm.year) && lm.yearText) {
+    // 지은 때를 모르는 곳(학설이 갈림): '지금부터 약 ~년 전' 없이 글만
+    const text = document.createElement('span');
+    text.className = 'lchip-text';
+    const top = document.createElement('span');
+    top.className = 'lchip-when';
+    top.textContent = lm.yearText;
+    top.style.whiteSpace = 'normal'; // 긴 글이라 줄바꿈 허용
+    text.append(top);
+    els.chip.innerHTML = CLOCK;
     els.chip.append(text);
   } else if (!sil && Number.isFinite(lm.year)) {
     // 칩은 두 줄로 정해 둔다: [해 · 나라/왕조] / [지금부터 약 ~년 전]. 마디 안에서는 줄이 바뀌지 않는다
@@ -608,7 +634,7 @@ else window.addEventListener('resize', resize);
 // 설명 칸의 '지구본에서 보기'를 누르면 설명 대신 보인다. 장난감 지구본 바탕(PATHS.relief)에 핀 하나.
 // 그리기는 돌아가는 동안·손으로 돌리는 동안만. 처음 열 때 three를 받는다(3D 무대와 같은 모듈).
 const miniGlobe = {
-  open: false, g: null, want: null, anim: 0, drag: null, lm: null,
+  open: false, g: null, anim: 0, lm: null, zoom: 1, base: 4.4,
   async init() {
     if (this.g) return this.g;
     const THREE = await import('three');
@@ -616,8 +642,8 @@ const miniGlobe = {
     renderer.setClearColor(0x000000, 0);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 20);
-    camera.position.set(0, 0, 4.4);
+    const camera = new THREE.PerspectiveCamera(28, 1, 0.01, 20);
+    camera.position.set(0, 0, this.base);
     scene.add(new THREE.HemisphereLight(0xffffff, 0xd8e4f0, 2.2));
     const sun = new THREE.DirectionalLight(0xffffff, 1.1);
     sun.position.set(-2, 2, 4);
@@ -626,10 +652,32 @@ const miniGlobe = {
     scene.add(globe);
     const tex = await new Promise((ok, fail) => new THREE.TextureLoader().load(versioned(PATHS.relief), ok, undefined, fail));
     tex.colorSpace = THREE.SRGBColorSpace;
-    tex.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
-    const ball = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 48), new THREE.MeshLambertMaterial({ map: tex }));
+    tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    const ball = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 64), new THREE.MeshLambertMaterial({ map: tex }));
     globe.add(ball);
-    // 핀: 땅에 꽂힌 막대 + 동그란 머리(산호색), 바닥에 흰 테두리 원
+    // 다른 랜드마크: 작은 점(흰 점 + 남색 테두리). 지금 지역 밖은 흐리게
+    const dotGeo = new THREE.CircleGeometry(1, 20);
+    const rimGeo = new THREE.CircleGeometry(1.45, 20);
+    const matOn = new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false });
+    const matOff = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.45, toneMapped: false });
+    const rimOn = new THREE.MeshBasicMaterial({ color: 0x1b2350, toneMapped: false });
+    const rimOff = new THREE.MeshBasicMaterial({ color: 0x1b2350, transparent: true, opacity: 0.3, toneMapped: false });
+    const dots = [];
+    for (const lm of ALL_ITEMS) {
+      const n = this.vec(THREE, lm);
+      if (!n) continue;
+      const d = new THREE.Group();
+      const rim = new THREE.Mesh(rimGeo, rimOn);
+      const core = new THREE.Mesh(dotGeo, matOn);
+      core.position.z = 0.05; // 테두리 위로(점은 아주 작게 줄여 쓰므로 단위가 크다)
+      d.add(rim, core);
+      d.position.copy(n).multiplyScalar(1.002);
+      d.lookAt(n.clone().multiplyScalar(2));
+      d.userData = { id: lm.id, region: lm.region, n, rim, core };
+      globe.add(d);
+      dots.push(d);
+    }
+    // 지금 랜드마크: 큰 핀(땅에 꽂힌 막대 + 산호색 머리 + 흰 테두리 원)
     const pin = new THREE.Group();
     const red = new THREE.MeshLambertMaterial({ color: 0xff5a4e, emissive: 0x5a0d08 });
     const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.01, 0.16, 10), new THREE.MeshLambertMaterial({ color: 0x5b6676 }));
@@ -641,31 +689,95 @@ const miniGlobe = {
     ring.position.y = 0.004;
     pin.add(stem, head, ring);
     globe.add(pin);
-    this.g = { THREE, renderer, scene, camera, globe, pin, tex, ball };
+    this.g = { THREE, renderer, scene, camera, globe, pin, tex, ball, dots, mats: { matOn, matOff, rimOn, rimOff } };
     this.bind();
     if ('ResizeObserver' in window) new ResizeObserver(() => this.resize()).observe(els.globe);
     this.resize();
     return this.g;
   },
+  /** 위도·경도 → 지구본 겉면의 점(반지름 1) */
+  vec(THREE, lm) {
+    if (!Number.isFinite(lm.lat) || !Number.isFinite(lm.lon)) return null;
+    const la = THREE.MathUtils.degToRad(lm.lat), lo = THREE.MathUtils.degToRad(lm.lon);
+    return new THREE.Vector3(Math.cos(la) * Math.cos(lo), Math.sin(la), -Math.cos(la) * Math.sin(lo));
+  },
   bind() {
     const cv = els.gcanvas;
+    const ptrs = new Map();
+    let drag = null, pinch = null, moved = 0;
     cv.addEventListener('pointerdown', (e) => {
-      this.drag = { x: e.clientX, y: e.clientY, id: e.pointerId };
+      ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
       try { cv.setPointerCapture(e.pointerId); } catch (err) { /* 무시 */ }
       cancelAnimationFrame(this.anim); this.anim = 0;
+      if (ptrs.size === 1) { drag = { x: e.clientX, y: e.clientY }; moved = 0; }
+      if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), z: this.zoom }; drag = null; moved = 99; }
     });
     cv.addEventListener('pointermove', (e) => {
-      if (!this.drag || e.pointerId !== this.drag.id) return;
-      const g = this.g.globe;
-      const k = 3.2 / Math.max(160, cv.clientWidth);
-      g.rotation.y += (e.clientX - this.drag.x) * k;
-      g.rotation.x = Math.max(-1.3, Math.min(1.3, g.rotation.x + (e.clientY - this.drag.y) * k));
-      this.drag.x = e.clientX; this.drag.y = e.clientY;
-      this.draw();
+      if (!ptrs.has(e.pointerId)) return;
+      ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pinch && ptrs.size >= 2) {
+        const [a, b] = [...ptrs.values()];
+        const d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (d > 0) this.setZoom(pinch.z * (d / pinch.d));
+        this.draw();
+      } else if (drag) {
+        const g = this.g.globe;
+        const k = 3.2 / Math.max(160, cv.clientWidth) / this.zoom;
+        const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+        moved += Math.abs(dx) + Math.abs(dy);
+        g.rotation.y += dx * k;
+        g.rotation.x = Math.max(-1.4, Math.min(1.4, g.rotation.x + dy * k));
+        drag = { x: e.clientX, y: e.clientY };
+        this.draw();
+      }
     });
-    const up = () => { this.drag = null; };
+    const up = (e) => {
+      if (!ptrs.has(e.pointerId)) return;
+      ptrs.delete(e.pointerId);
+      if (ptrs.size < 2) pinch = null;
+      if (ptrs.size === 0) {
+        if (drag && moved < 8 && e.type === 'pointerup') this.tap(e.clientX, e.clientY);
+        drag = null;
+      }
+    };
     cv.addEventListener('pointerup', up);
     cv.addEventListener('pointercancel', up);
+    cv.addEventListener('wheel', (e) => { e.preventDefault(); this.setZoom(this.zoom * Math.exp(-e.deltaY * 0.002)); this.draw(); }, { passive: false });
+  },
+  /** 탭한 자리에서 가장 가까운 점(손가락 크기 반경 안, 앞면만)을 고른다 */
+  tap(cx, cy) {
+    const { THREE, camera, dots, globe } = this.g;
+    const r = els.gcanvas.getBoundingClientRect();
+    const v = new THREE.Vector3(), w = new THREE.Vector3();
+    let best = null, bestD = 26;
+    globe.updateMatrixWorld();
+    for (const d of dots) {
+      d.getWorldPosition(v);
+      w.copy(v).normalize();
+      if (w.dot(camera.position.clone().sub(v).normalize()) < 0.15) continue; // 뒤쪽
+      v.project(camera);
+      const sx = r.left + (v.x + 1) / 2 * r.width, sy = r.top + (1 - v.y) / 2 * r.height;
+      const dist = Math.hypot(sx - cx, sy - cy);
+      if (dist < bestD) { bestD = dist; best = d.userData.id; }
+    }
+    if (best && best !== currentPick) select(best);
+  },
+  setZoom(z) {
+    this.zoom = Math.min(9, Math.max(0.85, z));
+    this.applyZoom();
+  },
+  applyZoom() {
+    if (!this.g) return;
+    const { camera, pin, dots } = this.g;
+    const dist = 1 + (this.base - 1) / this.zoom;
+    camera.position.set(0, 0, dist);
+    camera.near = Math.max(0.005, (dist - 1) * 0.2);
+    camera.updateProjectionMatrix();
+    // 핀·점은 화면에서 늘 비슷한 크기로
+    const k = (dist - 1) / (this.base - 1);
+    pin.scale.setScalar(Math.max(0.12, k));
+    const dr = 0.02 * Math.max(0.12, k);
+    for (const d of dots) d.scale.setScalar(dr);
   },
   resize() {
     if (!this.g) return;
@@ -674,38 +786,66 @@ const miniGlobe = {
     this.g.renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
     this.g.renderer.setSize(w, h, false);
     this.g.camera.aspect = w / h;
-    // 지구본이 칸의 짧은 쪽에 꼭 맞게
-    const fit = w >= h ? 1 : h / w;
-    this.g.camera.position.z = 4.4 * fit;
-    this.g.camera.updateProjectionMatrix();
+    // 지구본 전체가 칸의 짧은 쪽에 꼭 맞게
+    this.base = 4.4 * (w >= h ? 1 : h / w);
+    this.applyZoom();
     this.draw();
   },
-  /** 랜드마크 자리에 핀을 꽂고, 그 자리가 앞으로 오게 지구본을 돌린다 */
-  point(lm) {
-    this.lm = lm;
-    if (!this.g || !lm || !Number.isFinite(lm.lat) || !Number.isFinite(lm.lon)) return;
-    const { THREE, globe, pin } = this.g;
-    const la = THREE.MathUtils.degToRad(lm.lat), lo = THREE.MathUtils.degToRad(lm.lon);
-    const n = new THREE.Vector3(Math.cos(la) * Math.cos(lo), Math.sin(la), -Math.cos(la) * Math.sin(lo));
-    pin.position.copy(n);
-    pin.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), n);
-    // 회전(Y 먼저, 다음 X): 이 자리가 카메라(+Z) 쪽으로
+  /** 지역 칩에 맞춰 점을 진하게/흐리게 */
+  tint(regionId) {
+    const { dots, mats } = this.g;
+    for (const d of dots) {
+      const on = regionId === ALL || d.userData.region === regionId;
+      d.userData.core.material = on ? mats.matOn : mats.matOff;
+      d.userData.rim.material = on ? mats.rimOn : mats.rimOff;
+      d.visible = d.userData.id !== (this.lm && this.lm.id);
+    }
+  },
+  /** (lat, lon)이 앞으로 오고 zoom만큼 다가가게 부드럽게 돌린다 */
+  goTo(lat, lon, zoom) {
+    const { THREE, globe } = this.g;
+    const la = THREE.MathUtils.degToRad(lat), lo = THREE.MathUtils.degToRad(lon);
+    // 회전(Y 먼저, 다음 X): 이 자리가 카메라(+Z) 쪽으로. 멀리서 볼 때는 자리를 조금 위에 둬 핀이 비스듬히 보이게
     let ty = -Math.PI / 2 - lo;
-    const tx = la - 0.42; // 자리가 가운데보다 조금 위에 오고, 핀이 비스듬히 서 보이게
-    const y0 = globe.rotation.y;
+    const tx = zoom < 2 ? la - 0.42 / Math.max(1, zoom) : la - 0.02;
+    const y0 = globe.rotation.y, x0 = globe.rotation.x, z0 = this.zoom;
     ty = y0 + Math.atan2(Math.sin(ty - y0), Math.cos(ty - y0)); // 짧은 쪽으로
-    const x0 = globe.rotation.x;
     cancelAnimationFrame(this.anim);
-    if (reduceMotion) { globe.rotation.set(tx, ty, 0); this.draw(); return; }
-    const t0 = performance.now(), dur = 900;
+    if (reduceMotion) { globe.rotation.set(tx, ty, 0); this.setZoom(zoom); this.draw(); return; }
+    const t0 = performance.now(), dur = 1000;
     const step = (t) => {
       const u = Math.min(1, (t - t0) / dur);
       const e = 1 - Math.pow(1 - u, 3);
       globe.rotation.set(x0 + (tx - x0) * e, y0 + (ty - y0) * e, 0);
+      this.setZoom(Math.exp(Math.log(z0) + (Math.log(zoom) - Math.log(z0)) * e));
       this.draw();
       this.anim = u < 1 ? requestAnimationFrame(step) : 0;
     };
     this.anim = requestAnimationFrame(step);
+  },
+  /** 랜드마크 자리에 핀을 꽂고 그 지역 크기로 다가간다 */
+  point(lm) {
+    this.lm = lm;
+    if (!this.g || !lm) return;
+    const { THREE, pin } = this.g;
+    const n = this.vec(THREE, lm);
+    if (!n) return;
+    pin.position.copy(n);
+    pin.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), n);
+    this.tint(region);
+    const r = REGION_BY.get(lm.region);
+    // 대한민국처럼 가까이 보는 지역은 지역 가운데를 보여 줘 몰려 있는 점이 한눈에 들어오게
+    if (r && r.zoom >= 3) this.goTo(r.lat, r.lon, r.zoom);
+    else this.goTo(lm.lat, lm.lon, (r && r.zoom) || 1);
+  },
+  /** 지역 칩을 눌렀을 때: 그 지역 가운데로(전체면 지금 랜드마크로, 지구본 전체가 보이게) */
+  showRegion(id, fromTap) {
+    if (!this.g) return;
+    this.tint(id);
+    if (!fromTap) { this.draw(); return; }
+    const r = REGION_BY.get(id);
+    if (r) this.goTo(r.lat, r.lon, r.zoom);
+    else if (this.lm) this.goTo(this.lm.lat, this.lm.lon, 1);
   },
   draw() { if (this.g && this.open) this.g.renderer.render(this.g.scene, this.g.camera); },
   async setOpen(on, lm) {
@@ -719,7 +859,7 @@ const miniGlobe = {
     try {
       const first = !this.g;
       await this.init();
-      if (first) this.g.globe.rotation.set(0.3, -Math.PI / 2 - THREE_DEG(lm ? lm.lon + 70 : 0), 0); // 옆에서 돌아오며 보이게
+      if (first && lm) this.g.globe.rotation.set(0.3, -Math.PI / 2 - ((lm.lon + 70) * Math.PI) / 180, 0); // 옆에서 돌아오며 보이게
       this.resize();
       this.point(lm);
     } catch (e) {
@@ -728,7 +868,6 @@ const miniGlobe = {
     }
   },
 };
-const THREE_DEG = (d) => (d * Math.PI) / 180;
 els.gbtn.addEventListener('click', () => {
   const lm = ALL_ITEMS.find((x) => x.id === currentPick);
   miniGlobe.setOpen(!miniGlobe.open, lm);

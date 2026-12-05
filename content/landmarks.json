@@ -5,7 +5,7 @@
     "country": "대한민국",
     "place": "대한민국 경주",
     "iso": "KR",
-    "region": "east-asia",
+    "region": "korea",
     "lat": 35.835,
     "lon": 129.219,
     "kind": "built",
@@ -39,7 +39,7 @@
     "country": "대한민국",
     "place": "대한민국 경주 불국사",
     "iso": "KR",
-    "region": "east-asia",
+    "region": "korea",
     "lat": 35.79,
     "lon": 129.332,
     "kind": "built",
@@ -109,7 +109,7 @@
     "era": "프랑스 왕국",
     "fact": null,
     "note": "180년 넘게 걸려 지었어요",
-    "line": "쌍둥이 탑과 둥근 장미창이 있는 성당이에요. 2019년 불이 났지만 고쳐서 2024년에 다시 문을 열었어요.",
+    "line": "쌍둥이 탑과 둥근 장미창이 있는 성당이에요. 빅토르 위고가 1831년에 이 성당을 무대로 『노트르담 드 파리』라는 소설을 썼어요. 종을 치는 콰지모도가 나오는 이야기예요. 이 소설 덕분에 사람들이 낡은 성당을 다시 아끼게 되어 크게 고쳤어요.",
     "sources": [
       {
         "title": "UNESCO 세계유산 #600",
@@ -118,10 +118,14 @@
       {
         "title": "Britannica 「Notre-Dame de Paris」",
         "url": "https://www.britannica.com/topic/Notre-Dame-de-Paris"
+      },
+      {
+        "title": "Britannica 「Notre-Dame de Paris」(소설, 1831)",
+        "url": "https://www.britannica.com/topic/Notre-Dame-de-Paris-novel-by-Hugo"
       }
     ],
     "reviewed": true,
-    "check": "바꾼 것 없음. 2019년 4월 15일 화재, 2024년 12월 7일 다시 문을 열었어요."
+    "check": "2026-12-06 부모 요청: 불 이야기 대신 빅토르 위고 소설 이야기. 1831년 출간, 소설이 복원(1844년~ 비올레르뒤크) 여론을 일으킨 것은 Britannica 등에서 확인."
   },
   {
     "id": "giza-pyramid",
@@ -517,7 +521,7 @@
     "country": "인도",
     "place": "인도 아그라",
     "iso": "IN",
-    "region": "east-asia",
+    "region": "south-asia",
     "lat": 27.175,
     "lon": 78.042,
     "kind": "built",
@@ -547,7 +551,7 @@
     "country": "캄보디아",
     "place": "캄보디아 시엠레아프",
     "iso": "KH",
-    "region": "east-asia",
+    "region": "south-asia",
     "lat": 13.412,
     "lon": 103.867,
     "kind": "built",
@@ -788,7 +792,7 @@
     "country": "대한민국",
     "place": "대한민국 경주",
     "iso": "KR",
-    "region": "east-asia",
+    "region": "korea",
     "lat": 35.79,
     "lon": 129.332,
     "kind": "built",
@@ -819,7 +823,7 @@
     "country": "대한민국",
     "place": "대한민국 서울",
     "iso": "KR",
-    "region": "east-asia",
+    "region": "korea",
     "lat": 37.58,
     "lon": 126.977,
     "kind": "built",
@@ -846,7 +850,7 @@
     "country": "대한민국",
     "place": "대한민국 수원",
     "iso": "KR",
-    "region": "east-asia",
+    "region": "korea",
     "lat": 37.287,
     "lon": 127.012,
     "kind": "built",
@@ -877,7 +881,7 @@
     "country": "대한민국",
     "place": "대한민국 서울 남산",
     "iso": "KR",
-    "region": "east-asia",
+    "region": "korea",
     "lat": 37.551,
     "lon": 126.988,
     "kind": "built",
@@ -907,7 +911,7 @@
     "country": "대한민국",
     "place": "대한민국 서울 잠실",
     "iso": "KR",
-    "region": "east-asia",
+    "region": "korea",
     "lat": 37.513,
     "lon": 127.103,
     "kind": "built",
@@ -1027,7 +1031,7 @@
     "country": "말레이시아",
     "place": "말레이시아 쿠알라룸푸르",
     "iso": "MY",
-    "region": "east-asia",
+    "region": "south-asia",
     "lat": 3.158,
     "lon": 101.712,
     "kind": "built",
@@ -1053,7 +1057,7 @@
     "country": "싱가포르",
     "place": "싱가포르",
     "iso": "SG",
-    "region": "east-asia",
+    "region": "south-asia",
     "lat": 1.283,
     "lon": 103.86,
     "kind": "built",
@@ -1541,7 +1545,7 @@
     "country": "네팔",
     "place": "네팔·중국 국경(히말라야산맥)",
     "iso": "NP",
-    "region": "east-asia",
+    "region": "south-asia",
     "lat": 27.988,
     "lon": 86.925,
     "kind": "nature",
@@ -1601,7 +1605,7 @@
     "country": "북한",
     "place": "북한·중국 국경",
     "iso": "KP",
-    "region": "east-asia",
+    "region": "korea",
     "lat": 42.006,
     "lon": 128.056,
     "kind": "nature",
@@ -1631,7 +1635,7 @@
     "country": "베트남",
     "place": "베트남 꽝닌",
     "iso": "VN",
-    "region": "east-asia",
+    "region": "south-asia",
     "lat": 20.91,
     "lon": 107.184,
     "kind": "nature",
@@ -1684,5 +1688,527 @@
     ],
     "reviewed": true,
     "check": "높이 4,478미터(측량값 4,477.5미터 반올림), 1865년 첫 등정 확인. Britannica 주소가 잘못돼 고침."
+  },
+  {
+    "id": "taipei-101",
+    "name": "타이베이 101",
+    "country": "대만",
+    "place": "대만 타이베이",
+    "iso": "TW",
+    "region": "east-asia",
+    "lat": 25.034,
+    "lon": 121.565,
+    "kind": "built",
+    "year": 1999,
+    "yearText": "1999~2004년",
+    "yearBasis": "짓기 시작한 해(Britannica 기준. 1998년 첫 삽으로 쓰는 자료도 있어요)",
+    "era": "대만",
+    "fact": null,
+    "note": "101층 건물로, 2004년 마지막 날에 문을 열었어요",
+    "line": "101층, 높이 508미터의 아주 높은 건물이에요. 건물 꼭대기 쪽에 커다란 쇠공이 매달려 있어서, 바람이 세게 불어도 건물이 덜 흔들리게 도와줘요.",
+    "sources": [
+      {
+        "title": "Britannica 「Taipei 101」",
+        "url": "https://www.britannica.com/place/Taipei-101"
+      },
+      {
+        "title": "CTBUH Skyscraper Center 「Taipei 101」",
+        "url": "https://www.skyscrapercenter.com/building/taipei-101/117"
+      },
+      {
+        "title": "Guinness World Records 「Largest tuned mass damper」",
+        "url": "https://www.guinnessworldrecords.com/world-records/774616-largest-tuned-mass-damper"
+      }
+    ],
+    "reviewed": true,
+    "check": "높이 508미터·101층, 1999년 착공(Britannica)·2004년 12월 31일 개장, 87~92층 사이 660톤 쇠공(조화 질량 감쇠기, Guinness·Britannica)을 확인했어요. '세계 1위' 기간은 자료마다 2007/2010년으로 달라 문장에서 뺐어요."
+  },
+  {
+    "id": "banaue-rice-terraces",
+    "name": "바나우에 계단식 논",
+    "country": "필리핀",
+    "place": "필리핀 루손섬 이푸가오주 바나우에",
+    "iso": "PH",
+    "region": "south-asia",
+    "lat": 16.92,
+    "lon": 121.06,
+    "kind": "built",
+    "year": null,
+    "yearText": "정확한 때는 몰라요(수백 년 전~2,000년 전, 학자마다 달라요)",
+    "yearBasis": "정렬용 임시값. 최근 고고학 연구는 약 300~400년 전, 옛 학설은 2,000년 넘게 전이라고 봐요",
+    "era": "이푸가오 사람들",
+    "fact": null,
+    "note": "이푸가오 사람들이 산비탈을 깎아 계단처럼 논을 만들었어요",
+    "line": "이푸가오 사람들이 높은 산비탈을 깎아 계단처럼 만든 논이에요. 산에서 흘러내리는 물을 논마다 차례로 끌어와 벼를 키워요. 조상에게 배운 방법으로 지금도 농사를 지어요.",
+    "sources": [
+      {
+        "title": "Britannica 「Banaue rice terraces」",
+        "url": "https://www.britannica.com/place/Banaue-rice-terraces"
+      },
+      {
+        "title": "UNESCO 세계유산 #722 Rice Terraces of the Philippine Cordilleras",
+        "url": "https://whc.unesco.org/en/list/722/"
+      },
+      {
+        "title": "Rappler 「Ifugao rice terraces may be younger than thought」(아카바도 연구 보도)",
+        "url": "https://www.rappler.com/?p=91521"
+      }
+    ],
+    "reviewed": true,
+    "check": "이푸가오족이 만든 계단식 논, 해발 약 1,500미터, 물을 끌어 쓰는 방식은 확인했어요. 다만 만든 때가 '2,000년 전'(옛 학설·Britannica)과 '300~400년 전'(최근 방사성탄소 연구)으로 크게 갈려 정렬용 year(1650)를 정할 수 없어 보류해요. 또 바나우에 논 자체는 유네스코 등재 구역이 아니에요(같은 군의 바타드·방안만 포함). 만든 때는 학설이 갈려 정렬용 year를 비우고, 연도 칸에는 \"정확한 때는 몰라요\"만 보여 줌(2026-12-06 결정)."
+  },
+  {
+    "id": "hue-imperial-city",
+    "name": "후에 황성(응우옌 왕조 궁궐)",
+    "country": "베트남",
+    "place": "베트남 후에",
+    "iso": "VN",
+    "region": "south-asia",
+    "lat": 16.47,
+    "lon": 107.578,
+    "kind": "built",
+    "year": 1804,
+    "yearText": "1804~1833년",
+    "yearBasis": "궁궐을 짓기 시작한 해(1833년에 지금 크기로 넓힘)",
+    "era": "응우옌 왕조",
+    "fact": null,
+    "note": "응우옌 왕조의 첫 황제 자롱이 새 수도에 궁궐을 짓게 했어요",
+    "line": "베트남의 마지막 왕조인 응우옌 왕조 황제들이 살던 궁궐이에요. 중국 베이징의 자금성을 본떠 지었고, 흐엉강(향기로운 강) 가까이에 있어요.",
+    "sources": [
+      {
+        "title": "UNESCO 세계유산 #678 Complex of Hué Monuments",
+        "url": "https://whc.unesco.org/en/list/678/"
+      },
+      {
+        "title": "후에시 공식 관광 「Hue imperial city」",
+        "url": "https://hue.gov.vn/Visitor/Visitor-detail/tid/Hue-imperial-city/newsid/3694643F-FEB5-4930-91F2-AF1C0108C5EE/cid/E4530DE2-FB59-4737-8EA1-A854010B166C"
+      }
+    ],
+    "reviewed": true,
+    "check": "1804년 자롱 황제 때 궁궐 공사 시작, 1833년 민망 황제 때 지금 크기로 확장, 자금성을 본뜸, 흐엉강 옆, 1993년 유네스코 등재를 확인했어요. 전쟁 피해 이야기는 뺐어요."
+  },
+  {
+    "id": "wat-arun",
+    "name": "왓 아룬(새벽 사원)",
+    "country": "태국",
+    "place": "태국 방콕 톤부리(짜오프라야강 서쪽)",
+    "iso": "TH",
+    "region": "south-asia",
+    "lat": 13.744,
+    "lon": 100.489,
+    "kind": "built",
+    "year": 1851,
+    "yearText": "19세기 전반~1851년 무렵(라마 2세~3세 때)",
+    "yearBasis": "큰 탑(프라 쁘랑)을 완성한 무렵. 라마 2세 때 시작해 라마 3세 때 마쳤고, 시작한 해는 자료마다 달라요(1842년 완성으로 쓰는 자료도 있어요)",
+    "era": "라따나꼬신 왕국(짜끄리 왕조)",
+    "fact": null,
+    "note": "아유타야 시대부터 있던 절에 라마 2세·3세가 큰 탑을 높이 쌓았어요",
+    "line": "'새벽 사원'이라는 뜻의 이름을 가진 방콕의 절이에요. 짜오프라야강 옆에 우뚝 선 큰 탑은 알록달록한 도자기 조각과 조개껍데기로 꾸며져 있어요.",
+    "sources": [
+      {
+        "title": "UNESCO 잠정목록 「Wat Arun Ratchawararam」",
+        "url": "https://whc.unesco.org/en/tentativelists/6821/"
+      },
+      {
+        "title": "Lonely Planet 「Wat Arun」",
+        "url": "https://www.lonelyplanet.com/pois/407510"
+      }
+    ],
+    "reviewed": true,
+    "check": "이름 뜻(새벽, 태양신의 마부 아루나), 짜오프라야강 서쪽 톤부리, 도자기 조각·조개껍데기 장식, 라마 2세 착수·라마 3세 완성(1851년 무렵)을 확인했어요. 탑 높이는 자료마다 61~86미터로 달라 숫자는 뺐어요."
+  },
+  {
+    "id": "borobudur",
+    "name": "보로부두르 사원",
+    "country": "인도네시아",
+    "place": "인도네시아 자와섬 중부 마글랑",
+    "iso": "ID",
+    "region": "south-asia",
+    "lat": -7.608,
+    "lon": 110.204,
+    "kind": "built",
+    "year": 780,
+    "yearText": "8세기 후반~9세기(약 780~830년 무렵)",
+    "yearBasis": "짓기 시작한 무렵(추정, 샤일렌드라 왕조 때)",
+    "era": "샤일렌드라 왕조",
+    "fact": null,
+    "note": "샤일렌드라 왕조 때 화산 돌을 쌓아 거대한 불교 사원을 지었어요",
+    "line": "돌을 층층이 쌓아 만든 아주 큰 불교 사원이에요. 계단을 따라 올라가면 벽마다 이야기가 새겨진 조각이 이어지고, 꼭대기에는 종 모양 탑 72개 안에 부처님 상이 앉아 있어요.",
+    "sources": [
+      {
+        "title": "UNESCO 세계유산 #592 Borobudur Temple Compounds",
+        "url": "https://whc.unesco.org/en/list/592/"
+      },
+      {
+        "title": "Britannica 「Borobudur」",
+        "url": "https://www.britannica.com/topic/Borobudur"
+      }
+    ],
+    "reviewed": true,
+    "check": "8~9세기 샤일렌드라 왕조 건립(유네스코), 부조 패널 2,672개·불상 504개, 꼭대기 종 모양 탑 72개를 확인했어요. 시작 해(780년 무렵)는 추정이라 '무렵'으로 둠."
+  },
+  {
+    "id": "bagan",
+    "name": "바간의 탑들",
+    "country": "미얀마",
+    "place": "미얀마 만달레이 지방 바간",
+    "iso": "MM",
+    "region": "south-asia",
+    "lat": 21.17,
+    "lon": 94.86,
+    "kind": "built",
+    "year": 1044,
+    "yearText": "11~13세기",
+    "yearBasis": "아노라타 왕이 바간 왕국을 크게 일으킨 해(1044년). 탑은 대부분 11~13세기에 지었어요",
+    "era": "바간 왕국",
+    "fact": null,
+    "note": "바간 왕국 사람들이 넓은 들판에 수많은 절과 탑을 세웠어요",
+    "line": "옛날 바간 왕국 사람들이 넓은 들판에 절과 탑을 1만 개 넘게 지었어요. 지금도 3,500개 넘게 남아 있어서, 높은 곳에서 내려다보면 탑이 끝없이 펼쳐져 보여요.",
+    "sources": [
+      {
+        "title": "UNESCO 세계유산 #1588 Bagan",
+        "url": "https://whc.unesco.org/en/list/1588/"
+      },
+      {
+        "title": "National Geographic 「Bagan」",
+        "url": "https://nationalgeographic.com/history/history-magazine/article/buddhist-temples-bagan-kingdom-myanmar-burma"
+      }
+    ],
+    "reviewed": true,
+    "check": "유네스코 등재 문서의 남아 있는 유적 3,595개, 11~13세기에 1만 개 넘게 지음, 2019년 등재, 1044년 아노라타 즉위를 확인했어요. 남은 수는 조사마다 2,200~4,000개로 달라 유네스코 수치를 따랐어요."
+  },
+  {
+    "id": "great-sphinx",
+    "name": "기자의 대스핑크스",
+    "country": "이집트",
+    "place": "이집트 기자",
+    "iso": "EG",
+    "region": "africa",
+    "lat": 29.975,
+    "lon": 31.138,
+    "kind": "built",
+    "year": -2500,
+    "yearText": "기원전 2500년 무렵(카프레 왕 때)",
+    "yearBasis": "카프레 왕 재위 무렵(대부분 학자의 의견, 정확한 해는 몰라요)",
+    "era": "이집트 고왕국(제4왕조)",
+    "fact": null,
+    "note": "카프레 왕 때 바위 언덕을 깎아 만든 것으로 보고 있어요",
+    "line": "사람 머리에 사자 몸을 한 커다란 석상으로, 기자의 대피라미드 가까이에 있어요. 길이가 약 73미터, 높이가 약 20미터나 되는데, 땅에 있던 바위를 통째로 깎아 만들었어요.",
+    "sources": [
+      {
+        "title": "Britannica 「Great Sphinx of Giza」",
+        "url": "https://www.britannica.com/place/Great-Sphinx"
+      },
+      {
+        "title": "UNESCO 세계유산 #86 Memphis and its Necropolis – the Pyramid Fields from Giza to Dahshur",
+        "url": "https://whc.unesco.org/en/list/86/"
+      }
+    ],
+    "reviewed": true,
+    "check": "길이 약 73미터·높이 약 20미터, 대부분 학자가 제4왕조 카프레 왕 때(기원전 2500년 무렵)로 봄, 석회암 기반암을 깎아 만듦, 대피라미드 옆 기자 대지를 확인했어요. 레드제데프 왕설도 있어 '보고 있어요'로 부드럽게 씀."
+  },
+  {
+    "id": "chichen-itza",
+    "name": "치첸이트사(엘 카스티요 피라미드)",
+    "country": "멕시코",
+    "place": "멕시코 유카탄주",
+    "iso": "MX",
+    "region": "americas",
+    "lat": 20.683,
+    "lon": -88.569,
+    "kind": "built",
+    "year": 900,
+    "yearText": "9~12세기 무렵",
+    "yearBasis": "지은 무렵(추정, 학자마다 달라요)",
+    "era": "마야 문명",
+    "fact": null,
+    "note": "마야 사람들이 깃털 달린 뱀 신 쿠쿨칸을 모시려고 지었어요",
+    "line": "마야 사람들이 지은 계단 피라미드예요. 네 면의 계단과 꼭대기를 합하면 365개로, 1년의 날 수와 같다고 알려져 있어요. 봄과 가을의 어느 날 해 질 녘에는 계단 옆에 뱀이 기어 내려오는 듯한 그림자가 생겨요.",
+    "sources": [
+      {
+        "title": "UNESCO 세계유산 #483 Pre-Hispanic City of Chichen-Itza",
+        "url": "https://whc.unesco.org/en/list/483/"
+      },
+      {
+        "title": "Britannica 「What's Inside the Pyramid at Chichén Itzá?」",
+        "url": "https://www.britannica.com/story/whats-inside-the-pyramid-at-chichn-itz"
+      },
+      {
+        "title": "INAH 「Chichén Itzá」",
+        "url": "https://lugares.inah.gob.mx/en/node/4335"
+      }
+    ],
+    "reviewed": true,
+    "check": "네 면 91계단+꼭대기=365(National Geographic), 춘분·추분 해 질 녘 북쪽 난간의 뱀 그림자(Britannica), 높이 약 30미터를 확인했어요. 지은 때는 자료마다 8~12세기로 달라 '무렵'으로 둠."
+  },
+  {
+    "id": "cn-tower",
+    "name": "CN타워",
+    "country": "캐나다",
+    "place": "캐나다 토론토",
+    "iso": "CA",
+    "region": "americas",
+    "lat": 43.643,
+    "lon": -79.387,
+    "kind": "built",
+    "year": 1973,
+    "yearText": "1973~1976년",
+    "yearBasis": "짓기 시작한 해(1976년에 문을 엶)",
+    "era": "캐나다",
+    "fact": null,
+    "note": "40개월쯤 걸려 지어 1976년에 문을 열었어요",
+    "line": "캐나다 토론토에 있는 높이 553미터의 탑이에요. 2007년까지 30년 넘게 스스로 서 있는 건축물 가운데 세계에서 가장 높았어요. 전망대에는 발밑이 훤히 보이는 유리 바닥도 있어요.",
+    "sources": [
+      {
+        "title": "The Canadian Encyclopedia 「CN Tower」",
+        "url": "https://thecanadianencyclopedia.ca/en/article/cn-tower"
+      },
+      {
+        "title": "Britannica 「CN Tower」",
+        "url": "https://www.britannica.com/topic/CN-Tower"
+      }
+    ],
+    "reviewed": true,
+    "check": "높이 553.33미터, 1973년 2월 착공·1976년 개장, 1975~2007년 세계에서 가장 높은 자립 구조물(2007년 부르즈 할리파가 넘음), 유리 바닥 전망대를 확인했어요."
+  },
+  {
+    "id": "taroko-gorge",
+    "name": "타이루거 협곡",
+    "country": "대만",
+    "place": "대만 화롄현 타이루거 국가공원",
+    "iso": "TW",
+    "region": "east-asia",
+    "lat": 24.173,
+    "lon": 121.567,
+    "kind": "nature",
+    "year": null,
+    "yearText": null,
+    "yearBasis": null,
+    "era": null,
+    "fact": "단단한 대리석을 강물이 깎아 만든 협곡",
+    "note": "땅속 대리석이 솟아오르고, 리우강이 오랜 세월 깎아 냈어요",
+    "line": "대만 동쪽 산속에서 리우강이 아주 오랜 세월 동안 단단한 대리석을 깎아 만든 깊은 골짜기예요. 양쪽 절벽이 하늘 높이 솟아 있고, 강물은 푸른 옥빛이에요.",
+    "sources": [
+      {
+        "title": "타이루거 국가공원 관리처(공식)",
+        "url": "https://www.taroko.gov.tw/"
+      },
+      {
+        "title": "Smithsonian 「Taiwan's Taroko Gorge marble walls」",
+        "url": "https://www.smithsonianmag.com/sponsored/taiwans-taroko-gorge-marble-walls-180951520/"
+      }
+    ],
+    "reviewed": true,
+    "check": "리우강이 대리석을 깎아 만든 협곡, 석회 성분 때문에 옥빛으로 보이는 강물을 확인했어요. 협곡 길이는 자료마다 17~19킬로미터라 숫자는 뺐고, 좌표는 대표 구간인 옌쯔커우(제비굴) 근처예요."
+  },
+  {
+    "id": "chocolate-hills",
+    "name": "초콜릿 힐스",
+    "country": "필리핀",
+    "place": "필리핀 보홀섬 카르멘",
+    "iso": "PH",
+    "region": "south-asia",
+    "lat": 9.798,
+    "lon": 124.168,
+    "kind": "nature",
+    "year": null,
+    "yearText": null,
+    "yearBasis": null,
+    "era": null,
+    "fact": "둥근 언덕 1,200개 넘게 · 대부분 높이 30~50미터",
+    "note": "바다 밑에 쌓인 석회암이 솟아오른 뒤 빗물에 녹고 깎여 생겼어요",
+    "line": "필리핀 보홀섬에 둥근 언덕이 1,200개 넘게 모여 있어요. 비가 적은 철에는 언덕을 덮은 풀이 말라 갈색이 되는데, 그 모습이 초콜릿 같아서 이런 이름이 붙었어요.",
+    "sources": [
+      {
+        "title": "UNESCO 잠정목록 「Chocolate Hills Natural Monument」",
+        "url": "https://whc.unesco.org/en/tentativelists/5024/"
+      },
+      {
+        "title": "National Geographic 「Soar Over the Otherworldly Chocolate Hills」",
+        "url": "https://www.nationalgeographic.com/travel/article/bohol-chocolate-hills-natural-wonder"
+      }
+    ],
+    "reviewed": true,
+    "check": "언덕 수는 1,260~1,776개로 자료마다 달라 '1,200개 넘게'로 씀. 높이 대부분 30~50미터, 석회암 카르스트 지형, 건기에 풀이 말라 갈색이 됨을 확인했어요. 좌표는 카르멘 전망대."
+  },
+  {
+    "id": "gobi-desert",
+    "name": "고비 사막",
+    "country": "몽골",
+    "place": "몽골 남고비(바양작)",
+    "iso": "MN",
+    "region": "east-asia",
+    "lat": 44.14,
+    "lon": 103.72,
+    "kind": "nature",
+    "year": null,
+    "yearText": null,
+    "yearBasis": null,
+    "era": null,
+    "fact": "넓이 약 130만 제곱킬로미터 · 겨울에 아주 추운 사막",
+    "note": "높은 산맥이 바다의 습기를 막아 비가 아주 적게 내려요",
+    "line": "몽골 남쪽과 중국 북쪽에 걸친 아주 넓은 사막이에요. 모래만 있는 게 아니라 돌밭과 풀밭이 더 많고, 겨울에는 눈이 올 만큼 추워요. 공룡 화석과 공룡알이 나온 곳으로도 유명해요.",
+    "sources": [
+      {
+        "title": "Britannica 「Gobi」",
+        "url": "https://www.britannica.com/place/Gobi"
+      },
+      {
+        "title": "Lonely Planet 「Bayanzag (Flaming Cliffs)」",
+        "url": "https://www.lonelyplanet.com/points-of-interest/bayanzag/1406600"
+      }
+    ],
+    "reviewed": true,
+    "check": "넓이 약 129만 5천 제곱킬로미터(약 130만), 몽골 남부·중국 북부의 추운 사막, 대부분 모래가 아닌 자갈·초원, 1922년 로이 채프먼 앤드루스가 바양작에서 공룡알을 찾음을 확인했어요. 좌표는 바양작(불타는 절벽)."
+  },
+  {
+    "id": "zhangjiajie",
+    "name": "장자제(무릉원)",
+    "country": "중국",
+    "place": "중국 후난성 장자제",
+    "iso": "CN",
+    "region": "east-asia",
+    "lat": 29.333,
+    "lon": 110.5,
+    "kind": "nature",
+    "year": null,
+    "yearText": null,
+    "yearBasis": null,
+    "era": null,
+    "fact": "사암 기둥과 봉우리 3,000개 넘게 · 200미터 넘는 것이 많음",
+    "note": "단단한 사암이 땅이 솟고 물에 깎이면서 기둥만 남았어요",
+    "line": "중국 장자제에는 돌기둥처럼 생긴 산봉우리가 3,000개 넘게 솟아 있어요. 200미터가 넘는 기둥도 많아서, 안개가 끼면 산이 구름 위에 둥둥 떠 있는 것처럼 보여요.",
+    "sources": [
+      {
+        "title": "UNESCO 세계유산 #640 Wulingyuan Scenic and Historic Interest Area",
+        "url": "https://whc.unesco.org/en/list/640/"
+      },
+      {
+        "title": "IUCN World Heritage Outlook 「Wulingyuan」",
+        "url": "https://worldheritageoutlook.iucn.org/node/1057"
+      }
+    ],
+    "reviewed": true,
+    "check": "유네스코의 '사암 기둥과 봉우리 3,000개 넘게, 많은 것이 200미터 넘음', 1992년 등재를 확인했어요. 땅 융기와 물의 침식으로 생김."
+  },
+  {
+    "id": "uyuni-salt-flat",
+    "name": "우유니 소금사막",
+    "country": "볼리비아",
+    "place": "볼리비아 포토시주 알티플라노 고원",
+    "iso": "BO",
+    "region": "americas",
+    "lat": -20.134,
+    "lon": -67.489,
+    "kind": "nature",
+    "year": null,
+    "yearText": null,
+    "yearBasis": null,
+    "era": null,
+    "fact": "넓이 약 1만 제곱킬로미터 · 해발 약 3,656미터 · 세계에서 가장 큰 소금 평원",
+    "note": "아주 옛날 큰 호수가 마르면서 소금만 하얗게 남았어요",
+    "line": "볼리비아의 높은 고원에 소금이 하얗게 깔린 아주 넓은 땅이에요. 비가 와서 물이 얇게 고이면 하늘이 땅에 그대로 비쳐 커다란 거울처럼 보여요.",
+    "sources": [
+      {
+        "title": "Britannica 「Uyuni Salt Flat」",
+        "url": "https://www.britannica.com/place/Uyuni-Salt-Flat"
+      },
+      {
+        "title": "Guinness World Records 「Largest salt flat」",
+        "url": "https://www.guinnessworldrecords.com/world-records/82679-largest-salt-flat"
+      }
+    ],
+    "reviewed": true,
+    "check": "넓이 약 10,582제곱킬로미터·해발 3,656미터(Britannica), 세계에서 가장 큰 소금 평원(Guinness, 넓이는 8,000~12,000으로 추정치가 달라 '약 1만'으로 씀)을 확인했어요."
+  },
+  {
+    "id": "angel-falls",
+    "name": "앙헬 폭포",
+    "country": "베네수엘라",
+    "place": "베네수엘라 볼리바르주 카나이마 국립공원",
+    "iso": "VE",
+    "region": "americas",
+    "lat": 5.968,
+    "lon": -62.536,
+    "kind": "nature",
+    "year": null,
+    "yearText": null,
+    "yearBasis": null,
+    "era": null,
+    "fact": "높이 979미터 · 끊김 없이 떨어지는 길이 807미터",
+    "note": "꼭대기가 평평한 바위산(아우얀테푸이) 절벽 끝에서 물이 떨어져요",
+    "line": "베네수엘라 밀림 속, 꼭대기가 탁자처럼 평평한 바위산에서 떨어지는 폭포예요. 한 번에 끊기지 않고 떨어지는 폭포 가운데 세계에서 가장 높아요.",
+    "sources": [
+      {
+        "title": "UNESCO 세계유산 #701 Canaima National Park",
+        "url": "https://whc.unesco.org/en/list/701/"
+      },
+      {
+        "title": "Britannica 「Angel Falls」",
+        "url": "https://www.britannica.com/place/Angel-Falls"
+      }
+    ],
+    "reviewed": true,
+    "check": "전체 높이 979미터·한 번에 떨어지는 길이 807미터, 아우얀테푸이, 카나이마 국립공원(1994년 유네스코 등재)을 확인했어요. '전체 높이 세계 1위'는 다툼이 있어 '끊김 없이 떨어지는 폭포 중 1위'로 씀."
+  },
+  {
+    "id": "galapagos",
+    "name": "갈라파고스 제도",
+    "country": "에콰도르",
+    "place": "에콰도르 태평양(본토에서 약 1,000킬로미터)",
+    "iso": "EC",
+    "region": "americas",
+    "lat": -0.667,
+    "lon": -90.55,
+    "kind": "nature",
+    "year": null,
+    "yearText": null,
+    "yearBasis": null,
+    "era": null,
+    "fact": "남아메리카에서 약 1,000킬로미터 떨어진 화산섬들 · 유네스코 세계유산 1번(1978년)",
+    "note": "바다 밑 화산이 솟아올라 섬이 되었어요",
+    "line": "에콰도르 본토에서 멀리 떨어진 바다 위 화산섬들이에요. 커다란 땅거북처럼 이곳에만 사는 동물이 많아요. 다윈은 이 섬의 동물들을 보고 생물이 어떻게 변해 왔는지 생각했어요.",
+    "sources": [
+      {
+        "title": "UNESCO 세계유산 #1 Galápagos Islands",
+        "url": "https://whc.unesco.org/en/list/1/"
+      },
+      {
+        "title": "Britannica 「Galapagos Islands」",
+        "url": "https://www.britannica.com/summary/Galapagos-Islands"
+      }
+    ],
+    "reviewed": true,
+    "check": "유네스코 목록 1번(1978년 등재), 남아메리카에서 약 1,000킬로미터(유네스코·UN, 900킬로미터로 쓰는 자료도 있음), 땅거북 등 고유종, 다윈 1835년 방문을 확인했어요. 좌표는 제도 중심."
+  },
+  {
+    "id": "perito-moreno",
+    "name": "페리토 모레노 빙하",
+    "country": "아르헨티나",
+    "place": "아르헨티나 산타크루스주 로스 글라시아레스 국립공원",
+    "iso": "AR",
+    "region": "americas",
+    "lat": -50.48,
+    "lon": -73.05,
+    "kind": "nature",
+    "year": null,
+    "yearText": null,
+    "yearBasis": null,
+    "era": null,
+    "fact": "길이 약 30킬로미터 · 얼음 벽 폭 약 5킬로미터",
+    "note": "안데스산맥에 쌓인 눈이 얼음이 되어 호수까지 천천히 흘러내려요",
+    "line": "아르헨티나 남쪽 끝, 산에서 호수까지 흘러내리는 거대한 얼음 강이에요. 호수 앞 얼음 벽은 폭이 5킬로미터쯤 되고, 가끔 커다란 얼음덩이가 '쿵' 하고 호수로 떨어져요.",
+    "sources": [
+      {
+        "title": "UNESCO 세계유산 #145 Los Glaciares National Park",
+        "url": "https://whc.unesco.org/en/list/145/"
+      },
+      {
+        "title": "IUGS 지질유산 「Perito Moreno Glacier」",
+        "url": "https://iugs-geoheritage.org/geoheritage_sites/perito-moreno-glacier/"
+      }
+    ],
+    "reviewed": true,
+    "check": "넓이 약 250제곱킬로미터·길이 약 30킬로미터·앞면 폭 약 5킬로미터, 로스 글라시아레스 국립공원(유네스코 #145)을 확인했어요. 얼음 벽 높이는 60~74미터로 자료마다 달라 뺐고, '줄지 않는 빙하' 이야기는 2022년부터 후퇴 중이라 넣지 않았어요. 좌표는 관람로가 있는 빙하 앞쪽."
   }
 ]
