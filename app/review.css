@@ -149,6 +149,7 @@ a { color: #9cc8ff; }
 }
 .rv-tag.desc { color: #ffdcaa; background: rgba(255, 200, 120, 0.13); }
 .rv-tag.event { color: #bcd6ff; background: rgba(140, 180, 255, 0.14); }
+.rv-tag.landmark { color: #c4f0d2; background: rgba(120, 220, 160, 0.13); }
 .rv-state.ok { color: var(--ok); background: rgba(120, 210, 150, 0.12); }
 .rv-state.todo { color: var(--todo); background: rgba(255, 120, 120, 0.13); }
 .rv-state.changed { color: #241400; background: var(--accent); }

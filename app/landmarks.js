@@ -5,7 +5,7 @@
 // - 그리기는 필요할 때만: 손으로 돌리는 동안은 매 프레임, 저절로 돌 때는 약 30fps, 숨겨지면 멈춘다.
 
 import { checkVersion, preventPageGestures } from './shell.js';
-import { BUILD, CONTINENTS, versioned } from './config.js';
+import { BUILD, CONTINENTS, DEV, PATHS, versioned } from './config.js';
 
 preventPageGestures();
 checkVersion();
@@ -15,120 +15,52 @@ const NOW_YEAR = 2026;
 const V = `?v=${encodeURIComponent(BUILD)}`;
 
 /**
- * 화면에 보여 줄 랜드마크. 더할 때는 아래 칸을 모두 채운다.
- * - region: 지구본 화면 대륙 칩과 같은 id(config.js CONTINENTS: east-asia·europe·middle-east·africa·americas·oceania)
- * - acc: 카드 색(honey·sky·coral·mint·grape), year: '지금부터 약 ~년 전' 계산에 쓰는 처음 지은 해
- * - era: 그때의 나라·왕조 이름(장소 줄과 겹치지 않게), note: 누가·왜 지었는지 짧게
+ * 3D 모형이 있는 랜드마크(app/models/<id>.glb). 이름·해·이야기 등 글은 모두 content/landmarks.json에서 가져온다.
+ * - 3D 모형이 생기면 여기 id만 더한다. 카드 그림은 모두 app/landmarks/cand/<id>.webp(Flow 장난감 모형 그림, 투명 바탕).
  */
-const LANDMARKS = [
-  {
-    id: 'cheomseongdae', name: '첨성대', region: 'east-asia', acc: 'honey', model: `app/models/cheomseongdae.glb${V}`,
-    place: '대한민국 경주', era: '신라', yearText: '632년', year: 632, note: '선덕여왕 때 하늘을 살피려고 지었어요',
-    line: '하늘의 별을 살피던 곳으로 알려진 돌탑이에요.',
-    icon: '<svg class="lcard-ico" viewBox="0 0 60 70" aria-hidden="true"><rect x="9" y="61" width="42" height="6" rx="2" fill="#F4ECDC"/><path d="M14 61c0-14 4-26 9-38h14c5 12 9 24 9 38z" fill="#FFF6E2"/><g stroke="#D9C59E" stroke-width="1.6"><path d="M15 54h30M16.5 47h27M18.5 40h23M20.5 33h19M22.5 27h15"/></g><rect x="26" y="37" width="8" height="7" rx="1" fill="#6B5636"/><rect x="20" y="17" width="20" height="6" rx="1.5" fill="#F4ECDC"/><rect x="21.5" y="12" width="17" height="5" rx="1.5" fill="#FFF6E2"/><path d="M47 9l1.2 2.6 2.8.3-2.1 1.9.6 2.8-2.5-1.4-2.5 1.4.6-2.8-2.1-1.9 2.8-.3z" fill="#fff"/></svg>',
-  },
-  {
-    id: 'dabotap', name: '다보탑', region: 'east-asia', acc: 'sky', model: `app/models/dabotap.glb${V}`,
-    place: '대한민국 경주', era: '통일 신라', yearText: '751년', year: 751, note: '김대성이 불국사를 지을 때 세웠어요',
-    line: '10원짜리 동전에 있는 탑이에요. 돌사자가 네 마리 있었는데 지금은 한 마리만 남았어요.',
-    icon: '<svg class="lcard-ico" viewBox="0 0 60 70" aria-hidden="true"><rect x="8" y="61" width="44" height="6" rx="2" fill="#EEF2FA"/><rect x="13" y="51" width="34" height="10" fill="#FFFFFF"/><g fill="#C9D3E8"><rect x="15" y="52" width="3" height="9"/><rect x="28.5" y="52" width="3" height="9"/><rect x="42" y="52" width="3" height="9"/></g><path d="M9 51h42l-4-5H13z" fill="#FFFFFF"/><rect x="18" y="38" width="24" height="8" fill="#F3F6FC"/><path d="M14 38h32l-3-4H17z" fill="#FFFFFF"/><path d="M21 34l9-8 9 8z" fill="#EEF2FA"/><rect x="24" y="22" width="12" height="5" rx="1" fill="#FFFFFF"/><path d="M30 22V8" stroke="#E2E8F4" stroke-width="2.6" stroke-linecap="round"/><g fill="#FFFFFF"><circle cx="30" cy="17" r="2.6"/><circle cx="30" cy="11" r="2.2"/></g></svg>',
-  },
-  {
-    id: 'stbasil', name: '성 바실리 대성당', region: 'europe', acc: 'coral', model: `app/models/stbasil.glb${V}`,
-    place: '러시아 모스크바 붉은 광장', era: '러시아 차르국', yearText: '1555~1561년', year: 1555, note: '이반 4세가 큰 승리를 기념해 지었어요',
-    line: '알록달록한 양파 모양 지붕이 아홉 개나 있어요.',
-    icon: '<svg class="lcard-ico" viewBox="0 0 60 70" aria-hidden="true"><rect x="7" y="61" width="46" height="6" rx="2" fill="#FFE2DA"/><rect x="11" y="42" width="38" height="19" fill="#FFF3EE"/><rect x="25" y="28" width="10" height="33" fill="#FFFFFF"/><path d="M30 6c5 5 7 9 7 13s-3 6-7 6-7-2-7-6 2-8 7-13z" fill="#FFD84D"/><path d="M15 26c4 4 6 7 6 10s-2.5 5-6 5-6-2-6-5 2-6 6-10z" fill="#5FC98E"/><path d="M45 26c4 4 6 7 6 10s-2.5 5-6 5-6-2-6-5 2-6 6-10z" fill="#5DB7F2"/><path d="M15 30c2 1 4 3 4.5 6M45 30c-2 1-4 3-4.5 6" stroke="#fff" stroke-width="1.6" fill="none" opacity=".7"/><path d="M30 2v5M28 4h4" stroke="#C98428" stroke-width="1.4" stroke-linecap="round"/><g fill="#E8B3A6"><rect x="14" y="48" width="4" height="7" rx="2"/><rect x="42" y="48" width="4" height="7" rx="2"/><rect x="28" y="44" width="4" height="8" rx="2"/></g></svg>',
-  },
-  {
-    id: 'notredame', name: '노트르담 대성당', region: 'europe', acc: 'grape', model: `app/models/notredame.glb${V}`,
-    place: '프랑스 파리', era: '프랑스 왕국', yearText: '1163~1345년', year: 1163, note: '180년 넘게 걸려 지었어요',
-    line: '쌍둥이 탑과 둥근 장미창이 있는 성당이에요. 2019년 불이 났지만 고쳐서 2024년에 다시 문을 열었어요.',
-    icon: `<img class="lcard-ico" src="app/landmarks/cand/notredame.webp${V}" alt="" aria-hidden="true">`,
-  },
-];
-for (const lm of LANDMARKS) lm.kind = 'model';
+const MODELS = ['cheomseongdae', 'dabotap', 'stbasil', 'notredame'];
+const ACCS = ['honey', 'sky', 'coral', 'mint', 'grape'];
+const REGION_IDS = new Set(CONTINENTS.map((c) => c.id));
 
 /**
- * 아직 3D가 없는 후보(그림은 Google Flow로 만든 장난감 모형 그림, app/landmarks/cand/<id>.webp, 바탕은 투명).
- * - event: content/events.json의 사건 id. 그 사건이 reviewed:true이고 kid_text가 있으면 'image'(그림 + 이야기),
- *   아니면 'silhouette'(그림자 + 이름 숨김). 설명은 여기 쓰지 않는다: 해·이야기는 events.json에서만 가져온다.
- * - 3D 모형이 생기면 이 줄을 지우고 LANDMARKS에 한 줄을 더한다.
- * - iso → region은 아래 ISO_REGION(지구본 화면 대륙 칩 id와 같다).
+ * content/landmarks.json → 화면 목록. 3D → 그림(검토 끝) → 그림자(검토 전) 순서.
+ * - kind: 'model'(3D), 'image'(그림 + 이야기), 'silhouette'(그림자 + 이름 숨김)
+ * - 검토 전(reviewed:false) 글은 숨긴다(?dev=1이면 보임). 3D 모형은 늘 보인다.
  */
-const CANDIDATES = [
-  // [id, 이름, 나라, iso, 사건 id]
-  ['giza-pyramid', '기자의 대피라미드', '이집트', 'EG', 'e-giza-pyramid-2560'],
-  ['great-wall', '만리장성', '중국', 'CN', 'e-great-wall-qin-214'],
-  ['terracotta-army', '진시황의 병마용', '중국', 'CN', 'e-terracotta-army-210'],
-  ['forbidden-city', '자금성', '중국', 'CN', null],
-  ['colosseum', '콜로세움', '이탈리아', 'IT', 'e-colosseum-80'],
-  ['pisa-tower', '피사의 사탑', '이탈리아', 'IT', null],
-  ['parthenon', '파르테논 신전', '그리스', 'GR', 'e-parthenon-432'],
-  ['eiffel-tower', '에펠탑', '프랑스', 'FR', 'e-eiffel-tower-1889'],
-  ['big-ben', '빅벤', '영국', 'GB', null],
-  ['stonehenge', '스톤헨지', '영국', 'GB', null],
-  ['statue-of-liberty', '자유의 여신상', '미국', 'US', null],
-  ['golden-gate', '금문교', '미국', 'US', null],
-  ['empire-state', '엠파이어 스테이트 빌딩', '미국', 'US', null],
-  ['taj-mahal', '타지마할', '인도', 'IN', null],
-  ['angkor-wat', '앙코르 와트', '캄보디아', 'KH', null],
-  ['sydney-opera', '시드니 오페라 하우스', '오스트레일리아', 'AU', null],
-  ['machu-picchu', '마추픽추', '페루', 'PE', null],
-  ['moai', '모아이 석상', '칠레', 'CL', null],
-  ['sagrada-familia', '사그라다 파밀리아', '스페인', 'ES', null],
-  ['brandenburg-gate', '브란덴부르크 문', '독일', 'DE', null],
-  ['christ-redeemer', '예수상(리우데자네이루)', '브라질', 'BR', null],
-  ['panama-canal', '파나마 운하', '파나마', 'PA', 'e-panama-canal-1914'],
-  ['bulguksa', '불국사', '대한민국', 'KR', 'e-bulguksa-751'],
-  ['gyeongbokgung', '경복궁', '대한민국', 'KR', 'e-gyeongbokgung-1395'],
-  ['hwaseong', '수원 화성', '대한민국', 'KR', 'e-hwaseong-1796'],
-  ['namsan-tower', 'N서울타워', '대한민국', 'KR', null],
-  ['lotte-tower', '롯데월드타워', '대한민국', 'KR', null],
-  ['tokyo-skytree', '도쿄 스카이트리', '일본', 'JP', null],
-  ['petra', '페트라', '요르단', 'JO', null],
-  ['burj-khalifa', '부르즈 할리파', '아랍에미리트', 'AE', null],
-  ['petronas-towers', '페트로나스 트윈 타워', '말레이시아', 'MY', null],
-  ['marina-bay-sands', '마리나 베이 샌즈', '싱가포르', 'SG', null],
-];
-/** 나라 → 지구본 화면 대륙 칩(config.js CONTINENTS). 인도·동남아는 따로 칩이 없어 동아시아에 둔다 */
-const ISO_REGION = {
-  CN: 'east-asia', KR: 'east-asia', JP: 'east-asia', IN: 'east-asia', KH: 'east-asia', MY: 'east-asia', SG: 'east-asia',
-  IT: 'europe', GR: 'europe', FR: 'europe', GB: 'europe', ES: 'europe', DE: 'europe', RU: 'europe',
-  JO: 'middle-east', AE: 'middle-east',
-  EG: 'africa',
-  US: 'americas', PE: 'americas', CL: 'americas', BR: 'americas', PA: 'americas',
-  AU: 'oceania',
-};
-const ACCS = ['honey', 'sky', 'coral', 'mint', 'grape'];
-
-/** 기원전도 읽기 쉽게: -2560 → '기원전 2560년' */
-function yearLabel(y) { return y < 0 ? `기원전 ${-y}년` : `${y}년`; }
-
-/** events.json을 읽어 후보를 'image' / 'silhouette'로 나누고, 3D → 그림 → 그림자 순서로 하나의 목록을 만든다 */
 async function buildList() {
-  let events = [];
+  let rows = [];
   try {
-    const r = await fetch(versioned('content/events.json'));
-    if (r.ok) events = await r.json();
-  } catch (e) { console.warn('[landmarks] 사건 목록을 못 읽었어요', e); }
-  const byId = new Map(Array.isArray(events) ? events.map((e) => [e && e.id, e]) : []);
+    const r = await fetch(versioned('content/landmarks.json'));
+    if (r.ok) rows = await r.json();
+  } catch (e) { console.warn('[landmarks] 랜드마크 목록을 못 읽었어요', e); }
+  if (!Array.isArray(rows)) rows = [];
+  const models = [];
   const images = [];
   const sils = [];
-  for (const [id, name, country, iso, ev] of CANDIDATES) {
-    const e = ev ? byId.get(ev) : null;
-    const ok = e && e.reviewed === true && typeof e.kid_text === 'string' && e.kid_text.trim() && Number.isFinite(e.year);
-    const lm = { id, name, country, place: country, region: ISO_REGION[iso] || 'east-asia', pic: `app/landmarks/cand/${id}.webp${V}` };
-    if (ok) {
-      Object.assign(lm, { kind: 'image', year: e.year, yearText: yearLabel(e.year), line: e.kid_text.trim() });
-      images.push(lm);
+  for (const row of rows) {
+    if (!row || typeof row.id !== 'string' || typeof row.name !== 'string') continue;
+    const lm = {
+      id: row.id, name: row.name, country: row.country || '', place: row.place || row.country || '',
+      region: REGION_IDS.has(row.region) ? row.region : 'east-asia',
+      lat: Number(row.lat), lon: Number(row.lon), nature: row.kind === 'nature',
+      year: Number.isFinite(row.year) ? row.year : null, yearText: row.yearText || '', era: row.era || '',
+      fact: row.fact || '', note: row.note || '', line: row.line || '',
+      pic: `app/landmarks/cand/${row.id}.webp${V}`,
+    };
+    const shown = row.reviewed === true || DEV;
+    if (MODELS.includes(row.id)) {
+      models.push(Object.assign(lm, { kind: 'model', model: `app/models/${row.id}.glb${V}` }));
+    } else if (shown) {
+      images.push(Object.assign(lm, { kind: 'image' }));
     } else {
       sils.push(Object.assign(lm, { kind: 'silhouette', acc: 'mist' }));
     }
   }
-  images.forEach((lm, i) => { lm.acc = ACCS[(i + 1) % ACCS.length]; });
-  return [...LANDMARKS, ...images, ...sils];
+  models.sort((a, b) => MODELS.indexOf(a.id) - MODELS.indexOf(b.id));
+  [...models, ...images].forEach((lm, i) => { lm.acc = ACCS[i % ACCS.length]; });
+  return [...models, ...images, ...sils];
 }
-let ALL_ITEMS = LANDMARKS;
+let ALL_ITEMS = [];
 
 // ---------- 글자 ----------
 /** 지금부터 몇 년 전인지 아이에게 말하기 좋은 수로(1,000년 넘으면 100 단위, 아니면 10 단위) */
@@ -140,7 +72,8 @@ function yearsAgo(year) {
 
 const $ = (id) => document.getElementById(id);
 const els = {
-  regions: $('lregions'), shelf: $('lshelf'), art: $('lart'), info: $('linfo'), name: $('lname'), place: $('lplace'), chip: $('lchip'),
+  regions: $('lregions'), shelf: $('lshelf'), info: $('linfo'), text: $('ltext'), gbtn: $('lgbtn'), gbtnText: $('lgbtnText'),
+  globe: $('lglobe'), gcanvas: $('lgcanvas'), gcap: $('lgcap'), name: $('lname'), place: $('lplace'), chip: $('lchip'),
   note: $('lnote'), line: $('lline'), view: $('lview'), canvas: $('lcanvas'),
   loading: $('lloading'), loadingText: $('lloadingText'), msg: $('lmsg'), msgText: $('lmsgText'),
   retry: $('lretry'), hint: $('lhint'), pic: $('lpic'), badge: $('lbadge'), big: $('lbig'),
@@ -149,6 +82,7 @@ const els = {
 const PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-7.2 7-12.5A7 7 0 0 0 5 9.5C5 14.8 12 22 12 22z" fill="currentColor"/><circle cx="12" cy="9.5" r="2.6" fill="#fff"/></svg>';
 const CLOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 7v5l3.4 2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
 
+const LEAF = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M5 19l8-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
 const CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4.2 4.2 8.8-9.4" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 // ---------- 지역 칩 + 카드 한 줄 ----------
@@ -192,20 +126,16 @@ function renderCards() {
     b.dataset.id = lm.id;
     b.dataset.region = lm.region;
     b.setAttribute('aria-pressed', 'false');
-    if (lm.kind === 'model') {
-      // 그림·표시는 위에서 정한 고정 글
-      b.innerHTML = `<span class="lcard-art">${lm.icon}</span><span class="lcard-check">${CHECK}</span><span class="lcard-name"></span>`;
-      b.querySelector('.lcard-name').textContent = lm.name;
-    } else {
-      b.innerHTML = `<span class="lcard-art"><img class="lcard-img" alt="" loading="lazy" decoding="async" draggable="false"></span><span class="lcard-check">${CHECK}</span><span class="lcard-name"></span>`;
-      b.querySelector('.lcard-img').src = lm.pic;
-      const nm = b.querySelector('.lcard-name');
-      if (lm.kind === 'image') nm.textContent = lm.name;
-      else {
-        // 그림자 카드: 이름은 숨기고 '?' + '준비 중'
-        nm.innerHTML = '<span class="lcard-q" aria-hidden="true">?</span><span class="lcard-soon">준비 중</span>';
-        b.setAttribute('aria-label', `준비 중인 랜드마크 (${lm.country})`);
-      }
+    // 그림과 이름이 한 바탕색 위에. 3D 카드는 모서리에 '3D' 표시
+    b.innerHTML = `<span class="lcard-art"><img class="lcard-img" alt="" loading="lazy" decoding="async" draggable="false"></span><span class="lcard-check">${CHECK}</span><span class="lcard-name"></span>`
+      + (lm.kind === 'model' ? '<span class="lcard-3d" aria-hidden="true">3D</span>' : '');
+    b.querySelector('.lcard-img').src = lm.pic;
+    const nm = b.querySelector('.lcard-name');
+    if (lm.kind !== 'silhouette') nm.textContent = lm.name;
+    else {
+      // 그림자 카드: 이름은 숨기고 '?' + '준비 중'
+      nm.innerHTML = '<span class="lcard-q" aria-hidden="true">?</span><span class="lcard-soon">준비 중</span>';
+      b.setAttribute('aria-label', `준비 중인 랜드마크 (${lm.country})`);
     }
     b.addEventListener('click', () => select(lm.id));
     els.shelf.appendChild(b);
@@ -251,9 +181,18 @@ function renderInfo(lm) {
   const regionName = (CONTINENTS.find((c) => c.id === lm.region) || {}).name;
   els.place.append(document.createTextNode(sil && regionName ? `${lm.place} · ${regionName}` : lm.place));
   els.chip.innerHTML = '';
-  if (!sil && Number.isFinite(lm.year)) {
+  if (!sil && lm.nature && lm.fact) {
+    // 자연: 해 대신 한 줄 사실
+    const text = document.createElement('span');
+    text.className = 'lchip-text';
+    const top = document.createElement('span');
+    top.className = 'lchip-when';
+    top.textContent = lm.fact;
+    text.append(top);
+    els.chip.innerHTML = LEAF;
+    els.chip.append(text);
+  } else if (!sil && Number.isFinite(lm.year)) {
     // 칩은 두 줄로 정해 둔다: [해 · 나라/왕조] / [지금부터 약 ~년 전]. 마디 안에서는 줄이 바뀌지 않는다
-    // 나라/왕조(era)는 확인한 이름이 있을 때만(그림 후보는 없음)
     const top = document.createElement('span');
     top.className = 'lchip-when';
     const y = document.createElement('b');
@@ -269,14 +208,11 @@ function renderInfo(lm) {
     els.chip.innerHTML = CLOCK;
     els.chip.append(text);
   }
-  els.note.textContent = lm.note || '';
+  els.chip.hidden = !els.chip.childNodes.length;
+  els.note.textContent = sil ? '' : lm.note;
   els.line.textContent = sil ? '곧 만나요! 그림자를 보고 어디일지 생각해 봐요.' : lm.line;
-  els.art.className = `lart c-${lm.acc}${sil ? ' is-sil' : ''}`;
-  if (lm.kind === 'model') els.art.innerHTML = lm.icon;
-  else {
-    els.art.innerHTML = '<img class="lart-img" alt="" decoding="async" draggable="false">';
-    els.art.firstChild.src = lm.pic;
-  }
+  els.gcap.textContent = sil ? lm.place : `${lm.name} · ${lm.place}`;
+  if (miniGlobe.open) miniGlobe.point(lm);
   for (const b of els.shelf.children) b.setAttribute('aria-pressed', b.dataset.id === lm.id ? 'true' : 'false');
 }
 
@@ -447,6 +383,7 @@ const view = {
   vel: 0, // 손을 뗀 뒤 남은 돌림 빠르기(라디안/초)
   fitDist: 8,
   lastInput: -1e9,
+  off: { x: 0, y: 0, z: 0 }, // 옮기기: 카메라가 바라보는 점을 모형 가운데에서 이만큼 옮긴다(두 손가락으로 끌기)
 };
 const AUTO_SPEED = 0.32; // 저절로 도는 빠르기(라디안/초)
 const IDLE_MS = 3000;
@@ -483,8 +420,10 @@ function bindControls() {
     try { cv.setPointerCapture(e.pointerId); } catch (err) { /* 오래된 Safari */ }
     view.vel = 0;
     touch();
+    // 마우스: 오른쪽 단추나 Shift를 누른 채 끌면 옮기기
+    panMouse = pointers.size === 1 && (e.button === 2 || e.shiftKey);
     if (pointers.size === 1) dragLast = { x: e.clientX, y: e.clientY, t: performance.now() };
-    if (pointers.size === 2) { pinch0 = { d: pinchDist(), zoom: view.zoom }; dragLast = null; }
+    if (pointers.size === 2) { pinch0 = { d: pinchDist(), zoom: view.zoom, mid: pinchMid() }; dragLast = null; }
     els.hint.classList.add('is-gone');
   });
   cv.addEventListener('pointermove', (e) => {
@@ -494,6 +433,13 @@ function bindControls() {
     if (pointers.size >= 2 && pinch0) {
       const d = pinchDist();
       if (d > 0) setZoom(pinch0.zoom * (pinch0.d / d));
+      const m = pinchMid(); // 두 손가락 가운데가 움직인 만큼 옮기기
+      panBy(m.x - pinch0.mid.x, m.y - pinch0.mid.y);
+      pinch0.mid = m;
+    } else if (dragLast && panMouse) {
+      panBy(e.clientX - dragLast.x, e.clientY - dragLast.y);
+      dragLast = { x: e.clientX, y: e.clientY, t: performance.now() };
+      view.vel = 0;
     } else if (dragLast) {
       const now = performance.now();
       const w = Math.max(200, cv.clientWidth);
@@ -525,11 +471,37 @@ function bindControls() {
   cv.addEventListener('pointerup', up);
   cv.addEventListener('pointercancel', up);
   cv.addEventListener('lostpointercapture', (e) => { if (pointers.has(e.pointerId)) up(e); });
+  cv.addEventListener('contextmenu', (e) => e.preventDefault());
   cv.addEventListener('wheel', (e) => {
     e.preventDefault();
     touch();
     setZoom(view.zoom * Math.exp(e.deltaY * 0.0015));
   }, { passive: false });
+}
+let panMouse = false;
+function pinchMid() {
+  const [a, b] = [...pointers.values()];
+  return a && b ? { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 } : { x: 0, y: 0 };
+}
+/** 화면에서 (dx, dy) 픽셀 끈 만큼 모형이 손가락을 따라오게, 바라보는 점을 반대로 옮긴다 */
+function panBy(dx, dy) {
+  if (!three || (!dx && !dy)) return;
+  const { camera } = three;
+  const m = Math.min(1, (view.minDist || 0) / view.fitDist);
+  const d = view.fitDist * Math.max(view.zoom, m);
+  const h = Math.max(1, els.canvas.clientHeight);
+  const k = (2 * d * Math.tan((camera.fov * Math.PI) / 360)) / h; // 픽셀 하나가 장면에서 몇 단위인지
+  const st = Math.sin(view.theta), ct = Math.cos(view.theta), sp = Math.sin(view.phi), cp = Math.cos(view.phi);
+  const o = view.off;
+  // 화면 오른쪽 = (cosθ, 0, -sinθ), 화면 위 = (-sinφ·sinθ, cosφ, -sinφ·cosθ)
+  o.x += -dx * k * ct + dy * k * (-sp * st);
+  o.y += dy * k * cp;
+  o.z += dx * k * st + dy * k * (-sp * ct);
+  // 모형 밖으로 너무 멀리 가지 않게
+  const lim = Math.max(H, (current && current.userData.radiusXZ) || 0.6) * 0.9;
+  const len = Math.hypot(o.x, o.y, o.z);
+  if (len > lim) { o.x *= lim / len; o.y *= lim / len; o.z *= lim / len; }
+  wake(true);
 }
 function pinchDist() {
   const [a, b] = [...pointers.values()];
@@ -605,12 +577,13 @@ function draw() {
     : (2 * Math.atan(Math.tan((BASE_FOV * Math.PI) / 360) * (view.zoom / m)) * 180) / Math.PI;
   if (Math.abs(camera.fov - fov) > 1e-4) { camera.fov = fov; camera.updateProjectionMatrix(); }
   const cp = Math.cos(view.phi);
+  const c = target.position, o = view.off;
   camera.position.set(
-    target.position.x + d * cp * Math.sin(view.theta),
-    target.position.y + d * Math.sin(view.phi),
-    target.position.z + d * cp * Math.cos(view.theta),
+    c.x + o.x + d * cp * Math.sin(view.theta),
+    c.y + o.y + d * Math.sin(view.phi),
+    c.z + o.z + d * cp * Math.cos(view.theta),
   );
-  camera.lookAt(target.position);
+  camera.lookAt(c.x + o.x, c.y + o.y, c.z + o.z);
   renderer.render(scene, camera);
 }
 document.addEventListener('visibilitychange', () => {
@@ -627,6 +600,136 @@ els.big.addEventListener('click', () => setBig(!lapp.classList.contains('is-big'
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && lapp.classList.contains('is-big')) setBig(false); });
 if ('ResizeObserver' in window) new ResizeObserver(() => resize()).observe(els.view);
 else window.addEventListener('resize', resize);
+
+// ---------- 작은 지구본: 고른 랜드마크가 어디 있는지 ----------
+// 설명 칸의 '지구본에서 보기'를 누르면 설명 대신 보인다. 장난감 지구본 바탕(PATHS.relief)에 핀 하나.
+// 그리기는 돌아가는 동안·손으로 돌리는 동안만. 처음 열 때 three를 받는다(3D 무대와 같은 모듈).
+const miniGlobe = {
+  open: false, g: null, want: null, anim: 0, drag: null, lm: null,
+  async init() {
+    if (this.g) return this.g;
+    const THREE = await import('three');
+    const renderer = new THREE.WebGLRenderer({ canvas: els.gcanvas, antialias: true, alpha: true, powerPreference: 'low-power' });
+    renderer.setClearColor(0x000000, 0);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 20);
+    camera.position.set(0, 0, 4.4);
+    scene.add(new THREE.HemisphereLight(0xffffff, 0xd8e4f0, 2.2));
+    const sun = new THREE.DirectionalLight(0xffffff, 1.1);
+    sun.position.set(-2, 2, 4);
+    scene.add(sun);
+    const globe = new THREE.Group();
+    scene.add(globe);
+    const tex = await new Promise((ok, fail) => new THREE.TextureLoader().load(versioned(PATHS.relief), ok, undefined, fail));
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+    const ball = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 48), new THREE.MeshLambertMaterial({ map: tex }));
+    globe.add(ball);
+    // 핀: 땅에 꽂힌 막대 + 동그란 머리(산호색), 바닥에 흰 테두리 원
+    const pin = new THREE.Group();
+    const red = new THREE.MeshLambertMaterial({ color: 0xff5a4e, emissive: 0x5a0d08 });
+    const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.01, 0.16, 10), new THREE.MeshLambertMaterial({ color: 0x5b6676 }));
+    stem.position.y = 0.08;
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.048, 20, 14), red);
+    head.position.y = 0.18;
+    const ring = new THREE.Mesh(new THREE.RingGeometry(0.03, 0.055, 28), new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide, toneMapped: false }));
+    ring.rotation.x = -Math.PI / 2;
+    ring.position.y = 0.004;
+    pin.add(stem, head, ring);
+    globe.add(pin);
+    this.g = { THREE, renderer, scene, camera, globe, pin, tex, ball };
+    this.bind();
+    if ('ResizeObserver' in window) new ResizeObserver(() => this.resize()).observe(els.globe);
+    this.resize();
+    return this.g;
+  },
+  bind() {
+    const cv = els.gcanvas;
+    cv.addEventListener('pointerdown', (e) => {
+      this.drag = { x: e.clientX, y: e.clientY, id: e.pointerId };
+      try { cv.setPointerCapture(e.pointerId); } catch (err) { /* 무시 */ }
+      cancelAnimationFrame(this.anim); this.anim = 0;
+    });
+    cv.addEventListener('pointermove', (e) => {
+      if (!this.drag || e.pointerId !== this.drag.id) return;
+      const g = this.g.globe;
+      const k = 3.2 / Math.max(160, cv.clientWidth);
+      g.rotation.y += (e.clientX - this.drag.x) * k;
+      g.rotation.x = Math.max(-1.3, Math.min(1.3, g.rotation.x + (e.clientY - this.drag.y) * k));
+      this.drag.x = e.clientX; this.drag.y = e.clientY;
+      this.draw();
+    });
+    const up = () => { this.drag = null; };
+    cv.addEventListener('pointerup', up);
+    cv.addEventListener('pointercancel', up);
+  },
+  resize() {
+    if (!this.g) return;
+    const r = els.gcanvas.getBoundingClientRect();
+    const w = Math.max(1, Math.round(r.width)), h = Math.max(1, Math.round(r.height));
+    this.g.renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+    this.g.renderer.setSize(w, h, false);
+    this.g.camera.aspect = w / h;
+    // 지구본이 칸의 짧은 쪽에 꼭 맞게
+    const fit = w >= h ? 1 : h / w;
+    this.g.camera.position.z = 4.4 * fit;
+    this.g.camera.updateProjectionMatrix();
+    this.draw();
+  },
+  /** 랜드마크 자리에 핀을 꽂고, 그 자리가 앞으로 오게 지구본을 돌린다 */
+  point(lm) {
+    this.lm = lm;
+    if (!this.g || !lm || !Number.isFinite(lm.lat) || !Number.isFinite(lm.lon)) return;
+    const { THREE, globe, pin } = this.g;
+    const la = THREE.MathUtils.degToRad(lm.lat), lo = THREE.MathUtils.degToRad(lm.lon);
+    const n = new THREE.Vector3(Math.cos(la) * Math.cos(lo), Math.sin(la), -Math.cos(la) * Math.sin(lo));
+    pin.position.copy(n);
+    pin.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), n);
+    // 회전(Y 먼저, 다음 X): 이 자리가 카메라(+Z) 쪽으로
+    let ty = -Math.PI / 2 - lo;
+    const tx = la - 0.42; // 자리가 가운데보다 조금 위에 오고, 핀이 비스듬히 서 보이게
+    const y0 = globe.rotation.y;
+    ty = y0 + Math.atan2(Math.sin(ty - y0), Math.cos(ty - y0)); // 짧은 쪽으로
+    const x0 = globe.rotation.x;
+    cancelAnimationFrame(this.anim);
+    if (reduceMotion) { globe.rotation.set(tx, ty, 0); this.draw(); return; }
+    const t0 = performance.now(), dur = 900;
+    const step = (t) => {
+      const u = Math.min(1, (t - t0) / dur);
+      const e = 1 - Math.pow(1 - u, 3);
+      globe.rotation.set(x0 + (tx - x0) * e, y0 + (ty - y0) * e, 0);
+      this.draw();
+      this.anim = u < 1 ? requestAnimationFrame(step) : 0;
+    };
+    this.anim = requestAnimationFrame(step);
+  },
+  draw() { if (this.g && this.open) this.g.renderer.render(this.g.scene, this.g.camera); },
+  async setOpen(on, lm) {
+    this.open = on;
+    els.globe.hidden = !on;
+    els.text.hidden = on;
+    els.gbtn.setAttribute('aria-pressed', String(on));
+    els.gbtnText.textContent = on ? '설명 보기' : '지구본에서 보기';
+    els.info.classList.toggle('is-globe', on);
+    if (!on) { cancelAnimationFrame(this.anim); this.anim = 0; return; }
+    try {
+      const first = !this.g;
+      await this.init();
+      if (first) this.g.globe.rotation.set(0.3, -Math.PI / 2 - THREE_DEG(lm ? lm.lon + 70 : 0), 0); // 옆에서 돌아오며 보이게
+      this.resize();
+      this.point(lm);
+    } catch (e) {
+      console.warn('[landmarks] 지구본을 못 열었어요', e);
+      els.gcap.textContent = '지구본을 열지 못했어요. 인터넷을 확인해 주세요.';
+    }
+  },
+};
+const THREE_DEG = (d) => (d * Math.PI) / 180;
+els.gbtn.addEventListener('click', () => {
+  const lm = ALL_ITEMS.find((x) => x.id === currentPick);
+  miniGlobe.setOpen(!miniGlobe.open, lm);
+});
 
 // ---------- 고르기 ----------
 async function select(id) {
@@ -693,6 +796,7 @@ async function select(id) {
   view.theta = 0.45;
   view.phi = 0.18;
   view.zoom = 1;
+  view.off = { x: 0, y: 0, z: 0 };
   view.vel = 0;
   view.lastInput = -1e9; // 바로 천천히 돌기 시작
   fit();
@@ -731,7 +835,16 @@ function disposeAll() {
   three.renderer.dispose();
   three = null;
 }
-window.addEventListener('pagehide', (e) => { if (!e.persisted) disposeAll(); });
+function disposeGlobe() {
+  const g = miniGlobe.g;
+  if (!g) return;
+  cancelAnimationFrame(miniGlobe.anim);
+  g.scene.traverse((o) => { if (o.isMesh) { o.geometry.dispose(); o.material.dispose(); } });
+  g.tex.dispose();
+  g.renderer.dispose();
+  miniGlobe.g = null;
+}
+window.addEventListener('pagehide', (e) => { if (!e.persisted) { disposeAll(); disposeGlobe(); } });
 
 // ---------- 시작 ----------
 // 사건 목록(events.json)을 읽은 뒤 카드를 만든다(해·이야기는 거기서만 가져온다)

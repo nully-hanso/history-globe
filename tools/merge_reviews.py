@@ -1,4 +1,4 @@
-"""검증 결과 합치기: content/review/*.json → content/descriptions.json, events.json, eras.json
+"""검증 결과 합치기: content/review/*.json → content/descriptions.json, events.json, eras.json, landmarks.json
 
 실행: python3 -I tools/merge_reviews.py [--dry-run] [--reapply]
 
@@ -13,6 +13,7 @@
   {title,url}로 채운다. 나라는 evidence를 'evidence' 필드로 남긴다(검토 화면에서 보임).
 - 설명에 없는 qid(desc)가 오면 새 항목으로 더한다(필수: name_ko, period, kid_text).
 - new_events: 새 사건 핀 목록. id가 이미 있으면 건너뛴다(덮어쓰지 않음). 필수: id(e-로 시작), name_ko, year, lat, lng, kid_text.
+- kind 'landmark'(key = landmarks.json의 id): 아래 LANDMARK_FIELDS만 바꾼다. 새 랜드마크는 만들지 않는다.
 - 원본은 content/.backup/에 백업하고, 바꾼 내용 요약을 출력한다.
 """
 import glob
@@ -27,8 +28,9 @@ CONTENT = os.path.join(ROOT, 'content')
 DESC_FIELDS = {'name_ko', 'period', 'kid_text', 'influence_note', 'wiki_ko'}
 EVENT_FIELDS = {'name_ko', 'year', 'lat', 'lng', 'kid_text', 'sources'}
 ERA_FIELDS = {'name', 'from', 'to', 'color'}
-TEXT_FIELDS = {'name_ko', 'period', 'kid_text', 'name'}  # 빈칸이 아닌 글자여야 한다
-NULLABLE_TEXT = {'influence_note', 'wiki_ko'}  # 글자 또는 null
+LANDMARK_FIELDS = {'name', 'country', 'place', 'year', 'yearText', 'era', 'fact', 'note', 'line', 'lat', 'lon', 'sources'}
+TEXT_FIELDS = {'name_ko', 'period', 'kid_text', 'name', 'line'}  # 빈칸이 아닌 글자여야 한다
+NULLABLE_TEXT = {'influence_note', 'wiki_ko', 'yearText', 'era', 'fact', 'note', 'place', 'country'}  # 글자 또는 null
 REVIEW_DIR = os.path.join(CONTENT, 'review')
 APPLIED_DIR = os.path.join(REVIEW_DIR, 'applied')
 
@@ -49,9 +51,9 @@ def check_value(k, v):
     elif k == 'lat':
         if not is_num(v) or not -90 <= v <= 90:
             return f'lat은 -90~90 숫자여야 해요({v!r})'
-    elif k == 'lng':
+    elif k in ('lng', 'lon'):
         if not is_num(v) or not -180 <= v <= 180:
-            return f'lng는 -180~180 숫자여야 해요({v!r})'
+            return f'{k}는 -180~180 숫자여야 해요({v!r})'
     elif k in TEXT_FIELDS:
         if not isinstance(v, str) or not v.strip():
             return f'{k}는 빈칸이 아닌 글자여야 해요'
@@ -119,6 +121,9 @@ def main():
     dby = {d['qid']: d for d in descs}
     eby = {e['id']: e for e in events}
     rby = {r['name']: r for r in eras}
+    has_lm = os.path.exists(os.path.join(CONTENT, 'landmarks.json'))
+    landmarks = load('landmarks.json') if has_lm else []
+    lby = {x['id']: x for x in landmarks}
     log, problems = [], []
     counts = {'ok': 0, 'fixed': 0, 'hold': 0, 'new': 0}
     applied_ok = []  # 문제 없이 적용한 파일(저장 뒤 applied/로 옮긴다)
@@ -195,6 +200,12 @@ def main():
                     problems.append(f'{key}: 없는 사건')
                     continue
                 allowed = EVENT_FIELDS
+            elif kind == 'landmark':
+                tgt = lby.get(key)
+                if tgt is None:
+                    problems.append(f'{key}: 없는 랜드마크')
+                    continue
+                allowed = LANDMARK_FIELDS
             elif kind == 'era':
                 tgt = rby.get(key)
                 if tgt is None:
@@ -236,7 +247,8 @@ def main():
         print(line)
     print('합계', counts)
     print('공개(reviewed:true): 나라', sum(1 for d in descs if d.get('reviewed')), '/', len(descs),
-          '· 사건', sum(1 for e in events if e.get('reviewed')), '/', len(events))
+          '· 사건', sum(1 for e in events if e.get('reviewed')), '/', len(events),
+          '· 랜드마크', sum(1 for x in landmarks if x.get('reviewed')), '/', len(landmarks))
     if problems:
         print('\n문제:', *problems, sep='\n - ')
     if dry:
@@ -245,11 +257,13 @@ def main():
     bdir = os.path.join(CONTENT, '.backup')
     os.makedirs(bdir, exist_ok=True)
     stamp = time.strftime('%Y%m%d-%H%M%S')
-    for name in ('descriptions.json', 'events.json', 'eras.json'):
+    for name in ('descriptions.json', 'events.json', 'eras.json') + (('landmarks.json',) if has_lm else ()):
         shutil.copy2(os.path.join(CONTENT, name), os.path.join(bdir, f'{name[:-5]}-merge-{stamp}.json'))
     save('descriptions.json', descs)
     save('events.json', events)
     save('eras.json', eras)
+    if has_lm:
+        save('landmarks.json', landmarks)
     print('저장함. 백업:', bdir)
     # 문제 없이 적용한 파일만 applied/로 옮긴다(다음 실행에서 다시 적용하지 않게). 문제 있던 파일은 고친 뒤 다시.
     for path in applied_ok:

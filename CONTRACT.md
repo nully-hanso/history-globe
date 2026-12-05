@@ -7,7 +7,7 @@
 |---|---|
 | 데이터 | `tools/`, `raw/`(git 제외), `data/manifest.json`, `data/chunks/`, `data/names.json`, `data/relief.webp`, `data/ATTRIBUTION.md` |
 | 화면 | `index.html`, `app/`(js, css), `manifest.webmanifest`, `dev-fixtures/`, `.claude/launch.json` |
-| 내용 | `content/descriptions.json`, `content/events.json`, `content/eras.json`, `content/README.md` |
+| 내용 | `content/descriptions.json`, `content/events.json`, `content/eras.json`, `content/landmarks.json`, `content/README.md` |
 | 한국사 | `data/korea/` (korea.geojson, SOURCES.md, 작업 메모) |
 
 ## 공통 규칙
@@ -68,6 +68,19 @@ feature.properties:
 [ { "id": "e-salsu-612", "name_ko": "살수 대첩", "year": 612, "lat": 39.6, "lng": 125.6,
     "kid_text": "…", "sources": ["…"], "reviewed": false } ]
 ```
+
+## content/landmarks.json (랜드마크 화면)
+```json
+[ { "id": "cheomseongdae", "name": "첨성대", "country": "대한민국", "place": "대한민국 경주", "iso": "KR",
+    "region": "east-asia", "lat": 35.835, "lon": 129.219, "kind": "built",
+    "year": 632, "yearText": "632~647년 무렵(선덕여왕 때)", "yearBasis": "year가 무슨 해인지", "era": "신라", "fact": null,
+    "note": "한 줄", "line": "아이용 1~3문장", "event": "e-…(있을 때만)",
+    "sources": [ { "title": "…", "url": "…" } ], "reviewed": false, "check": "부모용 메모" } ]
+```
+- `kind`: `"built"`(지은 것: year·yearText·era) 또는 `"nature"`(자연: year·yearText·era는 null, 대신 `fact`).
+- `region`: config.js CONTINENTS id. 남·동남아시아는 `east-asia`, 튀르키예·이란·이라크는 `middle-east`, 이집트는 `africa`.
+- `year`는 정렬·'몇 년 전' 계산용. 정확한 해가 없으면 대표값을 쓰고 `yearBasis`에 밝힌다. `iso`는 여러 나라에 걸치면 하나만, 없으면 `null`.
+- `reviewed: false`면 부모 검토 전. 검토는 review.html(랜드마크 칸)에서 한다.
 
 ## content/eras.json (확대 막대 위 한국사 시대 띠)
 ```json

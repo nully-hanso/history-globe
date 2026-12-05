@@ -9,12 +9,12 @@
 - 프로젝트 폴더를 정적으로 보여 준다. 폴더 밖 경로, 숨김 경로(.git, .claude, content/.backup 등)는 거절한다.
 - API
     GET  /api/ping                          → {"ok": true, "app": "history-globe-review"}
-    POST /api/save?file=descriptions|events&base=<sha256>
+    POST /api/save?file=descriptions|events|landmarks&base=<sha256>
          본문 = 그 파일 전체(JSON 목록). 모양을 검사하고, 예전 파일을 content/.backup/에 남긴 뒤
          임시 파일 → os.replace 로 한 번에 바꾼다. base는 꼭 있어야 한다(없으면 428).
          base가 지금 파일의 sha256과 다르면 409(그새 바뀜).
          백업은 파일마다 새것 30개만 남기고 오래된 것부터 지운다(merge_reviews.py 백업은 건드리지 않음).
-  쓸 수 있는 파일은 content/descriptions.json, content/events.json 두 개뿐이다.
+  쓸 수 있는 파일은 content/descriptions.json, content/events.json, content/landmarks.json 세 개뿐이다.
 - 다른 웹사이트가 브라우저를 통해 몰래 저장하지 못하게 Host·Origin을 검사한다.
 """
 
@@ -34,7 +34,7 @@ import urllib.parse
 APP_ID = "history-globe-review"
 DEFAULT_PORT = 8771
 MAX_BODY = 5 * 1024 * 1024
-WRITABLE = {"descriptions": "qid", "events": "id"}  # 파일 이름 → 항목 키
+WRITABLE = {"descriptions": "qid", "events": "id", "landmarks": "id"}  # 파일 이름 → 항목 키
 QID_RE = re.compile(r"^Q\d+$")
 ROOT_DEFAULT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -85,6 +85,18 @@ def validate_list(name, items, current=None):
                 raise Refused(400, f"{k}의 {field}가 비어 있어요")
         if "reviewed" in it and not isinstance(it["reviewed"], bool):
             raise Refused(400, f"{k}의 reviewed가 true/false가 아니에요")
+        if name == "landmarks":
+            for field in ("name", "line", "note", "yearText", "fact", "era", "place", "country"):
+                if field in it and it[field] is not None and not isinstance(it[field], str):
+                    raise Refused(400, f"{k}의 {field}가 글자가 아니에요")
+            for field in ("name", "line"):
+                if not isinstance(it.get(field), str) or not it[field].strip():
+                    raise Refused(400, f"{k}의 {field}가 비어 있어요")
+            if it.get("kind") not in ("built", "nature"):
+                raise Refused(400, f"{k}의 kind는 built 또는 nature여야 해요")
+            y = it.get("year")
+            if y is not None and (not isinstance(y, int) or isinstance(y, bool) or y == 0):
+                raise Refused(400, f"{k}의 year가 정수가 아니거나 0이에요")
         if name == "events" and "year" in it and (not isinstance(it["year"], int) or isinstance(it["year"], bool) or it["year"] == 0):
             raise Refused(400, f"{k}의 year가 정수가 아니거나 0이에요")
     if current is not None:
@@ -342,6 +354,12 @@ def selftest():
         check(refused(lambda: validate_list("eras", []), 400), "다른 파일 거절")
         check(refused(lambda: validate_list("events", [{"id": "a"}], [{"id": "a"}, {"id": "b"}]), 400), "항목 빠짐 거절")
         check(validate_list("events", [{"id": "a"}, {"id": "b"}], [{"id": "a"}]), "항목 추가는 허용")
+        lm = {"id": "x", "name": "가", "line": "글", "kind": "built", "year": 1}
+        check(validate_list("landmarks", [lm]), "랜드마크 허용")
+        check(refused(lambda: validate_list("landmarks", [dict(lm, line=" ")]), 400), "랜드마크 빈 글 거절")
+        check(refused(lambda: validate_list("landmarks", [dict(lm, year=0)]), 400), "랜드마크 0년 거절")
+        check(refused(lambda: validate_list("landmarks", [dict(lm, kind="x")]), 400), "랜드마크 kind 거절")
+        check(validate_list("landmarks", [dict(lm, kind="nature", year=None)]), "자연 year null 허용")
 
         # 2) 저장: 백업 + 원자적 쓰기 + 해시
         path = os.path.join(content, "descriptions.json")

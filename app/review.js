@@ -1,6 +1,7 @@
 // 부모 검토 화면 (review.html). 글은 모두 textContent로만 넣는다(innerHTML 쓰지 않음).
 //
-// - content/descriptions.json, content/events.json을 읽어 카드로 보여 준다. eras.json은 보기만.
+// - content/descriptions.json, content/events.json, content/landmarks.json을 읽어 카드로 보여 준다. eras.json은 보기만.
+//   랜드마크는 글 칸 이름이 달라서(name·line·note) KINDS 표로 나눠 다룬다.
 // - data/search.json으로 나라가 지도에 칠해진 기간과 '앱에서 보기' 자리를 찾는다.
 // - '확인'(reviewed:true) / '다시 보기'(reviewed:false) / '글 고치기'(이름·기간·아이용 글).
 // - tools/review_server.py로 열었으면(GET /api/ping) '저장'이 파일에 바로 쓴다.
@@ -9,7 +10,23 @@
 import { formatYear, formatRange } from './years.js';
 import { allowedLink, safeLink, normalizeSources } from './panel.js';
 
-const FILES = ['descriptions', 'events'];
+const FILES = ['descriptions', 'events', 'landmarks'];
+/** 종류마다: 파일, 키 칸, 이름 칸, 아이 글 칸, '글 고치기'에서 고칠 칸 [칸, 이름표, 여러 줄?] */
+const KINDS = {
+  desc: { file: 'descriptions', idKey: 'qid', prefix: 'd', tag: '나라', nameKey: 'name_ko', textKey: 'kid_text',
+    fields: [['name_ko', '이름 (name_ko)'], ['period', '기간 (period)'], ['kid_text', '아이가 듣는 글 (kid_text)', true]] },
+  event: { file: 'events', idKey: 'id', prefix: 'e', tag: '사건', nameKey: 'name_ko', textKey: 'kid_text',
+    fields: [['name_ko', '이름 (name_ko)'], ['kid_text', '아이가 듣는 글 (kid_text)', true]] },
+  landmark: { file: 'landmarks', idKey: 'id', prefix: 'l', tag: '랜드마크', nameKey: 'name', textKey: 'line',
+    fields: [['name', '이름 (name)'], ['note', '짧은 한 줄 (note)'], ['line', '아이가 듣는 글 (line)', true]] },
+};
+const KIND_OF_FILE = Object.fromEntries(Object.entries(KINDS).map(([k, v]) => [v.file, k]));
+/** 랜드마크: 지은 것은 yearText, 자연은 fact를 고친다 */
+function editFields(it) {
+  const f = KINDS[it.kind].fields.slice();
+  if (it.kind === 'landmark') f.splice(1, 0, it.obj.kind === 'nature' ? ['fact', '사실 한 줄 (fact)'] : ['yearText', '언제 (yearText)']);
+  return f;
+}
 const QID_RE = /^Q\d+$/;
 const KIND_LABEL = { official: '공식', paper: '논문', encyclopedia: '사전', view: '다른 관점' };
 
@@ -23,7 +40,7 @@ const S = {
   items: [], // { kind:'desc'|'event', key, obj }
   spans: new Map(), // qid → search.json 나라 줄
   filter: { status: 'todo', kind: 'all', q: '' },
-  edits: new Map(), // key → { name_ko, period, kid_text, error }
+  edits: new Map(), // key → { values: { 칸: 글 }, error }
   saving: false, // 저장 중(버튼을 막는다)
   failed: new Set(), // 저장이 실패한 파일 이름: 서버 모드에서도 내려받기 버튼을 보인다
   conflict: false, // 409(다른 곳에서 파일이 바뀜): '다시 맞추기'를 보인다
@@ -66,11 +83,11 @@ async function fetchJSONSoft(url) {
 }
 
 function keyOf(kind, obj) {
-  return kind === 'desc' ? `d:${obj.qid}` : `e:${obj.id}`;
+  return `${KINDS[kind].prefix}:${obj[KINDS[kind].idKey]}`;
 }
 
 function fileOf(kind) {
-  return kind === 'desc' ? 'descriptions' : 'events';
+  return KINDS[kind].file;
 }
 
 function isDirty(it) {
@@ -82,8 +99,7 @@ function isDirty(it) {
 function editPending(key, ed) {
   const it = S.items.find((x) => x.key === key);
   if (!it || !ed) return false;
-  const o = it.obj;
-  return ed.name_ko !== str(o.name_ko) || ed.kid_text !== str(o.kid_text) || (it.kind === 'desc' && ed.period !== str(o.period));
+  return editFields(it).some(([k]) => ed.values[k] !== str(it.obj[k]));
 }
 
 function pendingEdits() {
@@ -93,8 +109,8 @@ function pendingEdits() {
 }
 
 function fileDirty(name) {
-  const kind = name === 'descriptions' ? 'desc' : 'event';
-  return S.items.some((it) => it.kind === kind && isDirty(it));
+  const kind = KIND_OF_FILE[name];
+  return !!S.files[name] && S.items.some((it) => it.kind === kind && isDirty(it));
 }
 
 function str(v) {
@@ -113,6 +129,11 @@ async function ping() {
   }
 }
 
+/** 랜드마크 파일은 없어도 화면이 열리게(빈 목록, 저장 안 함) */
+async function loadFileSoft(name) {
+  try { return await loadFile(name); } catch (e) { return null; }
+}
+
 async function loadFile(name) {
   const text = await fetchText(`content/${name}.json`);
   const list = JSON.parse(text);
@@ -123,13 +144,14 @@ async function loadFile(name) {
 function rebuildItems() {
   S.items = [];
   const seen = new Set();
-  for (const [name, kind] of [['descriptions', 'desc'], ['events', 'event']]) {
-    const f = S.files[name];
+  for (const [kind, K] of Object.entries(KINDS)) {
+    const f = S.files[K.file];
+    if (!f) continue;
     f.snap = new Map();
     for (const obj of f.list) {
       if (!obj || typeof obj !== 'object') continue;
       if (kind === 'desc' && !(typeof obj.qid === 'string' && QID_RE.test(obj.qid))) continue;
-      if (kind === 'event' && !(typeof obj.id === 'string' && obj.id)) continue;
+      if (kind !== 'desc' && !(typeof obj.id === 'string' && obj.id)) continue;
       const key = keyOf(kind, obj);
       if (seen.has(key)) continue; // 같은 키가 두 번이면 첫 것만 (저장할 때 서버가 막는다)
       seen.add(key);
@@ -140,16 +162,18 @@ function rebuildItems() {
 }
 
 async function load() {
-  const [server, desc, events, eras, search] = await Promise.all([
+  const [server, desc, events, landmarks, eras, search] = await Promise.all([
     ping(),
     loadFile('descriptions'),
     loadFile('events'),
+    loadFileSoft('landmarks'),
     fetchJSONSoft('content/eras.json'),
     fetchJSONSoft('data/search.json'),
   ]);
   S.server = server;
   S.files.descriptions = desc;
   S.files.events = events;
+  S.files.landmarks = landmarks;
   if (search && Array.isArray(search.polities)) {
     for (const p of search.polities) if (p && typeof p.qid === 'string') S.spans.set(p.qid, p);
   }
@@ -167,7 +191,7 @@ function matches(it) {
   if (f.status === 'dirty' && !isDirty(it)) return false;
   const q = f.q.trim().toLowerCase();
   if (!q) return true;
-  const hay = [o.name_ko, o.kid_text, o.period, o.qid, o.id, o.review_note, o.influence_note]
+  const hay = [o.name_ko, o.kid_text, o.period, o.qid, o.id, o.review_note, o.influence_note, o.name, o.line, o.note, o.place, o.check]
     .filter((v) => typeof v === 'string').join(' ').toLowerCase();
   return hay.includes(q);
 }
@@ -210,6 +234,7 @@ function renderStatus() {
   const dl = (name) => !fileDirty(name) || (S.server && !S.failed.has(name));
   $('dlDesc').hidden = dl('descriptions');
   $('dlEvents').hidden = dl('events');
+  $('dlLandmarks').hidden = dl('landmarks');
   const rb = $('rebaseBtn');
   if (rb) {
     rb.hidden = !(S.server && S.conflict);
@@ -244,6 +269,7 @@ function appUrl(it) {
   const p = new URLSearchParams();
   p.set('dev', '1');
   const o = it.obj;
+  if (it.kind === 'landmark') return 'landmarks.html';
   if (it.kind === 'event') {
     p.set('event', o.id);
   } else {
@@ -265,13 +291,13 @@ function renderCard(it) {
 
   // 머리: 종류 · 상태 · 바뀜 · 키
   const head = el('div', 'rv-head');
-  head.appendChild(el('span', `rv-tag ${it.kind}`, it.kind === 'desc' ? '나라' : '사건'));
+  head.appendChild(el('span', `rv-tag ${it.kind}`, KINDS[it.kind].tag));
   head.appendChild(el('span', `rv-state ${o.reviewed === true ? 'ok' : 'todo'}`, o.reviewed === true ? '검토 완료' : '검토 전'));
   if (dirty) head.appendChild(el('span', 'rv-state changed', '바뀜'));
-  head.appendChild(el('span', 'rv-key', it.kind === 'desc' ? o.qid : o.id));
+  head.appendChild(el('span', 'rv-key', o[KINDS[it.kind].idKey]));
   card.appendChild(head);
 
-  card.appendChild(el('h2', 'rv-name', str(o.name_ko) || '(이름 없음)'));
+  card.appendChild(el('h2', 'rv-name', str(o[KINDS[it.kind].nameKey]) || '(이름 없음)'));
 
   // 기간·연도
   const when = el('div', 'rv-when');
@@ -283,6 +309,13 @@ function renderCard(it) {
     } else {
       when.appendChild(el('span', 'rv-sub warn', '지도 데이터에서 이 QID를 찾지 못했어요(눌러도 설명이 안 뜰 수 있어요)'));
     }
+  } else if (it.kind === 'landmark') {
+    if (o.kind === 'nature') when.appendChild(el('span', null, `자연 · ${str(o.fact) || '(fact 없음)'}`));
+    else {
+      when.appendChild(el('span', null, `${str(o.yearText) || '(yearText 없음)'} · ${str(o.era) || '(era 없음)'}`));
+      if (Number.isInteger(o.year)) when.appendChild(el('span', 'rv-sub', `정렬용 year ${formatYear(o.year)}${str(o.yearBasis) ? ` (${o.yearBasis})` : ''}`));
+    }
+    when.appendChild(el('span', 'rv-sub', `${str(o.place) || str(o.country)} · ${str(o.region)} · ${o.lat}, ${o.lon}`));
   } else {
     when.appendChild(el('span', null, Number.isInteger(o.year) ? formatYear(o.year) : '(연도 없음)'));
     if (Number.isFinite(o.lat) && Number.isFinite(o.lng)) when.appendChild(el('span', 'rv-sub', `핀 자리 ${o.lat}, ${o.lng}`));
@@ -293,13 +326,21 @@ function renderCard(it) {
   if (typeof o.review_note === 'string' && o.review_note.trim()) {
     card.appendChild(el('p', 'rv-note', `⚠️ ${o.review_note.trim()}`));
   }
+  if (typeof o.check === 'string' && o.check.trim()) {
+    card.appendChild(el('p', 'rv-note', `⚠️ ${o.check.trim()}`));
+  }
 
   const ed = S.edits.get(it.key);
   if (ed) card.appendChild(renderEditor(it, ed));
   else {
     // 아이가 듣는 글
+    if (it.kind === 'landmark') {
+      const nt = section('짧은 한 줄 (note)');
+      nt.appendChild(el('p', 'rv-influence', str(o.note) || '(없음)'));
+      card.appendChild(nt);
+    }
     const kid = section('아이가 듣는 글');
-    kid.appendChild(el('p', 'rv-kid', str(o.kid_text) || '(글 없음)'));
+    kid.appendChild(el('p', 'rv-kid', str(o[KINDS[it.kind].textKey]) || '(글 없음)'));
     card.appendChild(kid);
   }
 
@@ -357,7 +398,7 @@ function renderCard(it) {
     const edit = el('button', 'rv-btn', '글 고치기');
     edit.type = 'button';
     edit.addEventListener('click', () => {
-      S.edits.set(it.key, { name_ko: str(o.name_ko), period: str(o.period), kid_text: str(o.kid_text), error: '' });
+      S.edits.set(it.key, { values: Object.fromEntries(editFields(it).map(([k]) => [k, str(o[k])])), error: '' });
       replaceCard(it);
       const ta = document.querySelector(`[data-key="${CSS.escape(it.key)}"] textarea`);
       if (ta) ta.focus();
@@ -429,9 +470,10 @@ function field(label, value, multiline, onInput) {
 
 function renderEditor(it, ed) {
   const box = el('div', 'rv-editor');
-  box.appendChild(field('이름 (name_ko)', ed.name_ko, false, (v) => { ed.name_ko = v; renderStatus(); }));
-  if (it.kind === 'desc') box.appendChild(field('기간 (period)', ed.period, false, (v) => { ed.period = v; renderStatus(); }));
-  box.appendChild(field('아이가 듣는 글 (kid_text)', ed.kid_text, true, (v) => { ed.kid_text = v; renderStatus(); }));
+  const fields = editFields(it);
+  for (const [k, label, multi] of fields) {
+    box.appendChild(field(label, ed.values[k], !!multi, (v) => { ed.values[k] = v; renderStatus(); }));
+  }
   const err = el('p', 'rv-error', ed.error || '');
   err.hidden = !ed.error;
   box.appendChild(err);
@@ -439,13 +481,12 @@ function renderEditor(it, ed) {
   const apply = el('button', 'rv-btn primary', '고친 글 넣기');
   apply.type = 'button';
   apply.addEventListener('click', () => {
-    const name = ed.name_ko.trim();
-    const period = ed.period.trim();
-    const kid = ed.kid_text.trim();
+    const vals = {};
     const missing = [];
-    if (!name) missing.push('이름');
-    if (it.kind === 'desc' && !period) missing.push('기간');
-    if (!kid) missing.push('아이가 듣는 글');
+    for (const [k, label] of fields) {
+      vals[k] = ed.values[k].trim();
+      if (!vals[k]) missing.push(label.replace(/ \(.*\)$/, ''));
+    }
     if (missing.length) {
       ed.error = `${missing.join(', ')}이(가) 비어 있어요.`;
       err.textContent = ed.error;
@@ -453,9 +494,7 @@ function renderEditor(it, ed) {
       return;
     }
     const o = it.obj;
-    if (o.name_ko !== name) o.name_ko = name;
-    if (it.kind === 'desc' && o.period !== period) o.period = period;
-    if (o.kid_text !== kid) o.kid_text = kid;
+    for (const [k] of fields) if (o[k] !== vals[k]) o[k] = vals[k];
     S.edits.delete(it.key);
     replaceCard(it);
   });
@@ -504,7 +543,7 @@ async function save() {
     for (const name of FILES) {
       if (!fileDirty(name)) continue;
       const f = S.files[name];
-      const kind = name === 'descriptions' ? 'desc' : 'event';
+      const kind = KIND_OF_FILE[name];
       // 보내는 내용과 같은 순간의 항목별 JSON
       const snaps = new Map();
       for (const it of S.items) if (it.kind === kind) snaps.set(it.key, JSON.stringify(it.obj));
@@ -570,9 +609,10 @@ async function rebase() {
       const snap = S.files[fileOf(it.kind)].snap.get(it.key);
       local.set(it.key, fieldChanges(snap ? JSON.parse(snap) : {}, it.obj));
     }
-    const [desc, events] = await Promise.all([loadFile('descriptions'), loadFile('events')]);
+    const [desc, events, landmarks] = await Promise.all([loadFile('descriptions'), loadFile('events'), loadFileSoft('landmarks')]);
     S.files.descriptions = desc;
     S.files.events = events;
+    S.files.landmarks = landmarks;
     rebuildItems();
     const byKey = new Map(S.items.map((it) => [it.key, it]));
     const lost = [];
@@ -646,6 +686,7 @@ async function boot() {
   $('rebaseBtn').addEventListener('click', rebase);
   $('dlDesc').addEventListener('click', () => download('descriptions'));
   $('dlEvents').addEventListener('click', () => download('events'));
+  $('dlLandmarks').addEventListener('click', () => download('landmarks'));
   window.addEventListener('beforeunload', (e) => {
     // 저장 안 한 항목, 또는 '고친 글 넣기'를 안 누른 고치는 칸이 있으면 묻는다
     if (S.items.some(isDirty) || pendingEdits() > 0) { e.preventDefault(); e.returnValue = ''; }
