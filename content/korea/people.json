@@ -21,7 +21,8 @@
   ],
   "more": [],
   "review_note": "단군 이야기는 건국 신화예요. 실제 인물인지, 건국 연대가 정확한지는 학계에서 달리 보는 의견이 있어 본문은 모두 '전해져요'로 썼어요. 아사달의 위치도 정확히 알려져 있지 않아요.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-dangun.webp"
  },
  {
   "id": "p-jumong",
@@ -47,7 +48,8 @@
   ],
   "more": [],
   "review_note": "대백과 항목은 「동명성왕」이에요. 주몽 이야기는 건국 설화(알에서 태어났다는 이야기 등)가 중심이고 생몰년·건국 연대에 불확실한 점이 있어 '전해져요'로 썼어요. 노래의 '주몽'은 이 인물이에요.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-jumong.webp"
  },
  {
   "id": "p-onjo",
@@ -197,7 +199,8 @@
   ],
   "more": [],
   "review_note": "사망 연도가 비석 기록은 412년, 『삼국사기』는 413년이라 412년으로 쓰고 여기에 적어 둬요. 대백과 항목은 「광개토왕」이에요.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-gwanggaeto.webp"
  },
  {
   "id": "p-isabu",
@@ -267,7 +270,8 @@
    }
   ],
   "more": [],
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-eulji-mundeok.webp"
  },
  {
   "id": "p-jinheung",
@@ -363,7 +367,8 @@
   ],
   "more": [],
   "review_note": "첨성대가 선덕 여왕 때 세워졌다는 점은 기존 사건 목록(632년)을 따랐고, 대백과 선덕여왕 항목 요약에는 첨성대가 나오지 않아요. 첫 여왕이라는 표현도 이 항목에서 직접 확인하지 못했어요.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-seondeok.webp"
  },
  {
   "id": "p-taejong-muyeol",
@@ -490,7 +495,8 @@
    }
   ],
   "more": [],
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-gim-yusin.webp"
  },
  {
   "id": "p-munmu",
@@ -539,7 +545,8 @@
   ],
   "more": [],
   "review_note": "대백과 '원효' 항목은 검색 목록에 안 잡혀서 주소를 직접 찾아 확인했어요(E0040908). 해골 물 이야기 등 설화는 쓰지 않았어요.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-wonhyo.webp"
  },
  {
   "id": "p-hyecho",
@@ -678,7 +685,8 @@
   ],
   "more": [],
   "review_note": "청해진 설치(828년)는 기존 사건을 따랐어요. 해적 소탕과 정치 참여, 죽음에 이른 경위는 본문에서 뺐어요.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-jang-bogo.webp"
  },
  {
   "id": "p-choe-chiwon",
@@ -727,7 +735,8 @@
   ],
   "more": [],
   "review_note": "대백과 항목 제목은 「태조」(묘호). 이름은 왕건.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-wang-geon.webp"
  },
  {
   "id": "p-seohui",
@@ -778,7 +787,8 @@
   ],
   "more": [],
   "review_note": "대백과는 1018년 침공과 귀주에서의 큰 승리를 함께 서술. 귀주 대첩을 1019년으로 가르치는 책도 있어 연도 확인 권장.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-gang-gamchan.webp"
  },
  {
   "id": "p-choe-chung",
@@ -1104,7 +1114,8 @@
    }
   ],
   "more": [],
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-mun-ikjeom.webp"
  },
  {
   "id": "p-choe-yeong",
@@ -1311,7 +1322,8 @@
    }
   ],
   "more": [],
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-sejong.webp"
  },
  {
   "id": "p-i-jongmu",
@@ -1409,7 +1421,8 @@
   ],
   "more": [],
   "review_note": "백과에는 생몰년이 적혀 있지 않음. 노비 출신 표현은 '동래현의 관노'를 쉽게 풀어 쓴 것.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-jang-yeongsil.webp"
  },
  {
   "id": "p-i-cheon",
@@ -1738,7 +1751,8 @@
    }
   ],
   "more": [],
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-sin-saimdang.webp"
  },
  {
   "id": "p-heo-nanseolheon",
@@ -1931,7 +1945,8 @@
    }
   ],
   "more": [],
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-i-sunsin.webp"
  },
  {
   "id": "p-gwon-yul",
@@ -2037,7 +2052,8 @@
   ],
   "more": [],
   "review_note": "생년이 자료마다 달라요(허준 항목은 1539년, 같은 사전의 다른 항목은 1546년으로 적음). 항목 첫머리의 1539년을 따랐어요. 『동의보감』은 1610년 완성, 1613년 출간이에요.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-heo-jun.webp"
  },
  {
   "id": "p-an-yongbok",
@@ -2162,7 +2178,8 @@
   ],
   "more": [],
   "review_note": "백과사전은 정조가 아버지 장헌세자의 묘를 수원으로 옮기고 신도시를 건설한 뜻을 효도로 설명해요. 사도세자의 일은 아이용 글에서 뺐어요.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-jeongjo.webp"
  },
  {
   "id": "p-jeong-seon",
@@ -2212,7 +2229,8 @@
   ],
   "more": [],
   "review_note": "사망 연도는 백과사전이 '1806년 추정'으로 적어서 life에 '무렵'을 붙였어요. 동명이인 문신(E0011078)이 따로 있어요. 씨름·서당 같은 구체적인 풍속화 제목은 열어 본 항목에서 확인하지 못해 쓰지 않았어요.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-gim-hongdo.webp"
  },
  {
   "id": "p-sin-yunbok",
@@ -2305,7 +2323,8 @@
   ],
   "more": [],
   "review_note": "흔히 알려진 '거중기·수원 화성 설계'는 열어 본 항목에서 확인하지 못해 쓰지 않고 사건에도 잇지 않았어요. 천주교(서학)와 관련된 유배 사정은 아이용 글에서 간단히 '먼 곳에서 지내야 했다'로만 표현했어요.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-jeong-yakyong.webp"
  },
  {
   "id": "p-gim-jeonghui",
@@ -2868,7 +2887,8 @@
   ],
   "more": [],
   "review_note": "대백과는 '이토를 사살'로 서술해요. 아이용 본문은 폭력 묘사를 줄였어요. 호칭 '의사(義士)'를 쓸지는 부모님이 정해 주세요.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-an-junggeun.webp"
  },
  {
   "id": "p-iwanyong",
@@ -2996,7 +3016,8 @@
    }
   ],
   "more": [],
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-yu-gwansun.webp"
  },
  {
   "id": "p-an-changho",
@@ -3048,7 +3069,8 @@
   ],
   "more": [],
   "review_note": "어린이날 날짜(5월 5일)는 현재 기념일 기준. 처음 제정은 5월 1일(대백과).",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-bang-jeonghwan.webp"
  },
  {
   "id": "p-han-yongun",
@@ -3248,7 +3270,8 @@
   ],
   "more": [],
   "review_note": "1945년 이후(반탁 운동, 남북 협상, 1949년 별세 경위)는 정치적 평가가 엇갈릴 수 있어 본문에는 일제 강점기 활동만 씀. 광복 후는 GUIDE 규정(1948년 이후 정치인 제외)에 맞춰 부모용으로만.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-gim-gu.webp"
  },
  {
   "id": "p-i-bongchang",

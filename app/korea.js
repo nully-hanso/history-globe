@@ -1,4 +1,4 @@
-// 우리나라 역사 페이지: 시대별 한반도 지도(영토 + 사건 번호 핀) + 인물 카드.
+// 우리나라 역사 페이지: 시대별 한반도 지도(영토 + 사건 번호 핀) + 인물(무대 + 목록).
 // - 인물은 지도에 찍지 않는다(한 곳에 묶이지 않고, 출생지도 불확실한 경우가 많아서). 사건과 서로 이어 준다.
 // - 글은 모두 textContent로만 넣는다. 공개(reviewed:true)된 것만 보인다(?dev=1이면 모두).
 // - 주소: ?era=goryeo | ?year=1446 | ?p=p-sejong | ?e=e-hunminjeongeum-1446 (값은 모두 검사)
@@ -106,7 +106,7 @@ function renderEras() {
     b.setAttribute('aria-label', `${era.name}, ${eraRange(era)}`);
     b.addEventListener('click', () => {
       S.peopleAll = false;
-      if (S.tab === 'people') { S.era = era.id; renderEras(); renderPeople(); return; }
+      if (S.tab === 'people') { S.era = era.id; S.year = era.year; renderEras(); renderPeople(); return; }
       goEra(era.id);
     });
     bar.appendChild(b);
@@ -534,56 +534,195 @@ function wireTrack() {
 }
 
 // ---------- 인물 ----------
-function personCard(p) {
+// 인물 탭: 왼쪽(폰은 위) '무대'에 고른 인물 한 명을 크게, 오른쪽(폰은 아래) 목록에서 고른다.
+// 그림은 인물 기록의 pic(예: app/korea/people/p-sejong.webp)에서. 없거나 못 불러오면 첫 글자 동그라미.
+
+/** pic 값 검사: 같은 사이트 안의 상대 경로 그림 파일만 */
+function picOf(p) {
+  const s = typeof p.pic === 'string' ? p.pic.trim() : '';
+  return /^[a-z0-9][\w\-./]*\.(webp|png|jpe?g)$/i.test(s) && !s.includes('..') && !s.includes('//') ? s : null;
+}
+
+/** 인물 그림(또는 첫 글자 동그라미). cls: 'kpic-stage'(무대) | 'kpic-thumb'(목록) */
+function personPic(p, cls) {
   const era = eraById(p.era);
-  const b = el('button', 'kcard');
+  const box = el('span', `kpic ${cls}`);
+  box.style.setProperty('--era', era ? era.color : '#667');
+  box.setAttribute('aria-hidden', 'true');
+  const fallback = () => {
+    box.textContent = '';
+    box.classList.add('nopic');
+    box.appendChild(el('span', 'kpic-syl', firstSyllable(p.name_ko)));
+  };
+  const src = picOf(p);
+  if (!src) { fallback(); return box; }
+  const img = document.createElement('img');
+  img.className = 'kpic-img';
+  img.alt = '';
+  img.decoding = 'async';
+  img.draggable = false;
+  if (cls === 'kpic-thumb') img.loading = 'lazy';
+  img.addEventListener('error', fallback, { once: true });
+  img.src = versioned(src);
+  box.appendChild(img);
+  return box;
+}
+
+/** 지금 목록에 보일 인물: [{ era, list }] (모든 시대면 시대마다, 노래 거르기 반영) */
+function peopleGroups() {
+  const eras = S.peopleAll ? D.eras : [eraById(S.era)].filter(Boolean);
+  const out = [];
+  for (const era of eras) {
+    let list = peopleOfEra(era);
+    if (S.songOnly) list = list.filter((p) => Array.isArray(p.songs) && p.songs.length);
+    if (list.length) out.push({ era, list });
+  }
+  return out;
+}
+
+function personRow(p) {
+  const b = el('button', 'kprow');
   b.type = 'button';
   b.dataset.id = p.id;
-  b.style.setProperty('--era', era ? era.color : '#667');
-  const av = el('span', 'kcard-av', firstSyllable(p.name_ko));
-  av.setAttribute('aria-hidden', 'true');
-  const body = el('span', 'kcard-body');
-  body.append(el('span', 'kcard-name', p.name_ko), el('span', 'kcard-sub', [p.role, p.life].filter(Boolean).join(' · ')));
-  b.append(av, body);
+  const body = el('span', 'kprow-body');
+  const name = el('span', 'kprow-name', p.name_ko);
   if (Array.isArray(p.songs) && p.songs.length) {
-    const s = el('span', 'kcard-song', '🎵');
+    const s = el('span', 'kprow-song', '🎵');
     s.title = '노래에 나와요';
-    b.appendChild(s);
+    name.appendChild(s);
   }
-  if (S.sel && S.sel.kind === 'person' && S.sel.id === p.id) b.classList.add('on');
-  b.addEventListener('click', () => select({ kind: 'person', id: p.id }));
+  body.appendChild(name);
+  if (p.role) body.appendChild(el('span', 'kprow-role', p.role));
+  if (p.life) body.appendChild(el('span', 'kprow-life', p.life));
+  b.append(personPic(p, 'kpic-thumb'), body);
+  b.addEventListener('click', () => pickPerson(p.id));
   return b;
 }
 
+/** 목록과 무대를 함께 다시 그린다. 고른 사람이 목록에 없으면 첫 사람을 고른다. */
 function renderPeople() {
-  const grid = $('pGrid');
-  grid.textContent = '';
-  const eras = S.peopleAll ? D.eras : [eraById(S.era)];
-  let n = 0;
-  for (const era of eras) {
-    let list = peopleOfEra(era);
-    if (S.songOnly) list = list.filter((p) => p.songs && p.songs.length);
-    if (!list.length) continue;
-    const sec = el('section', 'kgroup');
-    sec.style.setProperty('--era', era.color);
-    sec.appendChild(el('h2', 'kgroup-name', era.name));
-    const wrap = el('div', 'kgrid');
-    for (const p of list) wrap.appendChild(personCard(p));
-    sec.appendChild(wrap);
-    grid.appendChild(sec);
-    n += list.length;
+  const groups = peopleGroups();
+  const flat = groups.flatMap((g) => g.list);
+  const cur = S.sel && S.sel.kind === 'person' ? S.sel.id : null;
+  if (!cur || !flat.some((p) => p.id === cur)) {
+    S.sel = flat.length ? { kind: 'person', id: flat[0].id } : { kind: 'era', id: S.era };
   }
-  if (!n) grid.appendChild(el('p', 'kempty', D.people.length ? '이 시대에는 아직 인물이 없어요.' : '인물 이야기를 준비하고 있어요.'));
-  $('pCount').textContent = n ? `${n}명` : '';
+  S.back = [];
+
+  const box = $('pGrid');
+  box.textContent = '';
+  for (const { era, list } of groups) {
+    const sec = el('section', 'kplist-group');
+    sec.style.setProperty('--era', era.color);
+    if (S.peopleAll) sec.appendChild(el('h2', 'kplist-era', era.name));
+    for (const p of list) sec.appendChild(personRow(p));
+    box.appendChild(sec);
+  }
+  if (!flat.length) box.appendChild(el('p', 'kempty', D.people.length ? '이 시대에는 아직 인물이 없어요.' : '인물 이야기를 준비하고 있어요.'));
+  $('pCount').textContent = flat.length ? `${flat.length}명` : '';
+  box.scrollTop = 0;
+  markRow(true);
+  renderStage();
+  syncUrl();
+}
+
+/** 고른 줄 표시. scroll이면 목록 칸 안에서만 보이게 굴린다(폰에서 페이지가 들썩이지 않게) */
+function markRow(scroll) {
+  const box = $('pGrid');
+  const id = S.sel && S.sel.kind === 'person' ? S.sel.id : null;
+  let on = null;
+  for (const r of box.querySelectorAll('.kprow')) {
+    const yes = r.dataset.id === id;
+    r.classList.toggle('on', yes);
+    if (yes) { r.setAttribute('aria-current', 'true'); on = r; } else r.removeAttribute('aria-current');
+  }
+  if (!on || !scroll || box.scrollHeight <= box.clientHeight + 1) return;
+  const head = S.peopleAll ? (box.querySelector('.kplist-era') || {}).offsetHeight || 0 : 0;
+  const top = on.offsetTop;
+  const bottom = top + on.offsetHeight;
+  if (top < box.scrollTop + head + 4) box.scrollTop = Math.max(0, top - head - 8);
+  else if (bottom > box.scrollTop + box.clientHeight - 4) box.scrollTop = bottom - box.clientHeight + 8;
+}
+
+/** 목록에서 한 사람 고르기: 뒤로 기록 없이 무대만 바꾼다 */
+function pickPerson(id) {
+  const same = S.sel && S.sel.kind === 'person' && S.sel.id === id;
+  S.back = [];
+  S.sel = { kind: 'person', id };
+  markRow(false);
+  if (!same) renderStage();
+  syncUrl();
+  // 폰(무대 아래에 목록)에서는 그림이 보이게 무대로 올라간다
+  if (matchMedia('(max-width: 600px)').matches) {
+    const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    $('peopleTab').scrollIntoView({ block: 'start', behavior: smooth ? 'smooth' : 'auto' });
+  }
+}
+
+/** 무대: 큰 그림 + 이름·한자·역할·시대·생몰년·이야기·관련 사건·노래·부모용 */
+function renderStage() {
+  const root = $('pStage');
+  root.textContent = '';
+  root.classList.remove('fade', 'empty');
+  const p = S.sel && S.sel.kind === 'person' ? personById(S.sel.id) : null;
+  if (!p) {
+    const era = eraById(S.era);
+    root.classList.add('empty');
+    root.style.setProperty('--era', era ? era.color : '#667');
+    const box = el('div', 'kstage-empty');
+    box.appendChild(el('div', 'kstage-empty-ico', '🔍'));
+    const some = era && peopleOfEra(era).length > 0;
+    let msg = '인물 이야기를 준비하고 있어요.';
+    if (D.people.length) msg = S.songOnly && some ? '이 시대에는 노래에 나오는 사람이 없어요.' : '이 시대에는 아직 인물 이야기가 없어요.';
+    box.appendChild(el('p', 'kstage-empty-text', msg));
+    box.appendChild(el('p', 'kstage-empty-hint', S.songOnly && some ? '노래 거르기를 끄면 다른 사람들을 볼 수 있어요.' : '아래에서 다른 시대를 골라 보세요.'));
+    root.appendChild(box);
+    return;
+  }
+  const era = eraById(p.era);
+  root.style.setProperty('--era', era ? era.color : '#667');
+  void root.offsetWidth; // 바꿀 때마다 살짝 나타나게
+  root.classList.add('fade');
+
+  const fig = el('figure', 'kstage-pic');
+  const frame = el('div', 'kstage-frame');
+  frame.appendChild(personPic(p, 'kpic-stage'));
+  fig.appendChild(frame);
+
+  const info = el('div', 'kstage-info scroll');
+  const body = el('div', 'kstage-body');
+  info.appendChild(body);
+  const head = el('div', 'panel-head');
+  if (p.role) head.appendChild(el('span', 'panel-kicker', p.role));
+  if (era) {
+    const e = el('span', 'panel-kicker kera-tag', era.name);
+    e.style.setProperty('--era', era.color);
+    head.appendChild(e);
+  }
+  if (Array.isArray(p.songs) && p.songs.length) {
+    const which = p.songs.map((x) => (x === '100' ? '100명' : x === '40' ? '40명' : null)).filter(Boolean).join('·');
+    head.appendChild(el('span', 'panel-kicker ksong', `🎵 ${which} 노래`));
+  }
+  const title = el('h2', 'panel-title kstage-name', p.name_ko);
+  if (p.hanja) title.appendChild(el('span', 'khanja', ` ${p.hanja}`));
+  body.append(head, title);
+  if (p.life) body.appendChild(el('div', 'panel-period', p.life));
+  body.appendChild(el('p', 'panel-text', p.kid_text || ''));
+  if (Array.isArray(p.members) && p.members.length) body.appendChild(section('누가 있나요', [el('p', 'kmembers', p.members.join(' · '))]));
+  const evs = (p.events || []).map(eventById).filter(Boolean);
+  if (evs.length) body.appendChild(section('관련 사건 · 지도에서 보기', evs.map((ev) => chip(`${ev.name_ko} · ${formatYear(ev.year)}`, () => openEvent(ev.id), 'klink kev'))));
+  body.appendChild(parentBlock(p, p.sources, p.more, p.review_note));
+
+  root.append(fig, info);
 }
 
 // ---------- 설명 패널 ----------
 function select(sel, push = true) {
+  if (S.tab === 'people') { if (sel.kind === 'person') pickPerson(sel.id); return; }
   if (push && S.sel && !(S.sel.kind === sel.kind && S.sel.id === sel.id)) S.back.push(S.sel);
   if (S.back.length > 20) S.back.shift();
   S.sel = sel;
   if (S.tab === 'map' && M) drawYear();
-  if (S.tab === 'people') for (const c of document.querySelectorAll('.kcard')) c.classList.toggle('on', sel.kind === 'person' && c.dataset.id === sel.id);
   renderPanel();
   syncUrl();
 }
@@ -656,8 +795,10 @@ function openEvent(id) {
   const ev = eventById(id);
   if (!ev) return;
   const era = eraOfYear(ev.year);
-  if (S.tab !== 'map') setTab('map', false);
-  if (era && era.id !== S.era) {
+  // 인물 탭에서 오면 지도가 아직 없거나 다른 시대 것일 수 있어 새로 만든다
+  const fromPeople = S.tab !== 'map';
+  if (fromPeople) setTab('map', false);
+  if (era && (fromPeople || !M || era.id !== S.era)) {
     S.era = era.id;
     renderEras();
     S.year = ev.year;
@@ -765,10 +906,11 @@ function setTab(tab, render = true) {
   $('mapTab').hidden = tab !== 'map';
   $('peopleTab').hidden = tab !== 'people';
   document.body.classList.toggle('k-people', tab === 'people');
+  $('kapp').classList.toggle('scroll', tab === 'people'); // 폰 인물 탭은 페이지를 위아래로 민다
   if (tab === 'people') S.peopleAll = false;
   renderEras();
   if (tab === 'people') renderPeople();
-  else if (render) { buildMap(); }
+  else if (render) { buildMap(); renderPanel(); } // 인물 탭에서는 설명 칸을 그리지 않았으니 다시
   syncUrl();
 }
 
@@ -833,8 +975,7 @@ async function boot() {
   S.sel = person ? { kind: 'person', id: person.id } : ev ? { kind: 'event', id: ev.id } : { kind: 'era', id: era.id };
   S.tab = u.tab;
   setTab(u.tab === 'people' ? 'people' : 'map', false);
-  if (S.tab === 'map') buildMap();
-  renderPanel();
+  if (S.tab === 'map') { buildMap(); renderPanel(); }
 }
 
 boot();

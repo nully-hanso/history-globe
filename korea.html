@@ -17,7 +17,7 @@
   <!-- index.html과 같은 방식: BUILD가 바뀌면 모듈·데이터 주소가 모두 바뀐다. index.html의 BUILD와 같게 올린다. -->
   <script async src="https://cdn.jsdelivr.net/npm/es-module-shims@1.10.1/dist/es-module-shims.js"></script>
   <script>
-    const BUILD = "2026.12.06-6";
+    const BUILD = "2026.12.06-7";
     window.HG_BUILD = BUILD;
     (function () {
       var v = '?v=' + encodeURIComponent(BUILD);
@@ -66,18 +66,24 @@
         </div>
       </section>
 
-      <section class="kpeopletab scroll" id="peopleTab" hidden>
-        <div class="kfilter">
-          <button type="button" class="kchip" id="songOnly" aria-pressed="false">🎵 노래에 나오는 사람만</button>
-          <span class="kcount" id="pCount"></span>
-        </div>
-        <div id="pGrid"></div>
+      <!-- 인물 탭 무대: 고른 인물의 큰 그림과 이야기 -->
+      <section class="kpeopletab" id="peopleTab" hidden>
+        <article class="kstage" id="pStage" aria-live="polite"></article>
       </section>
 
       <nav class="keras scroll-x" id="eras" aria-label="시대"></nav>
       </div>
 
       <aside class="kpanel scroll" id="panel" aria-live="polite"></aside>
+
+      <!-- 인물 탭 오른쪽 칸: 인물 목록(지도 탭에서는 숨긴다) -->
+      <aside class="kplist" id="pList" aria-label="인물 목록">
+        <div class="kfilter">
+          <button type="button" class="kchip" id="songOnly" aria-pressed="false">🎵 노래에 나오는 사람만</button>
+          <span class="kcount" id="pCount"></span>
+        </div>
+        <div class="kplist-scroll scroll" id="pGrid"></div>
+      </aside>
     </main>
   </div>
   <div class="status" id="status" hidden><span id="statusText"></span></div>
