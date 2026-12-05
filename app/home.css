@@ -3,57 +3,21 @@
 
 .hbody {
   --ink: #1B2350;
-  background:
-    radial-gradient(ellipse 60% 50% at 85% 100%, rgba(80, 190, 210, 0.35), transparent 70%),
-    linear-gradient(155deg, #1C1D5C 0%, #22357E 38%, #2763A0 74%, #3B97B9 100%);
+  background: #1E2C6E;
 }
 /* style.css의 옅은 별 대신 이 화면의 별 */
 .hbody::before { display: none; }
 
-/* ---------- 배경 장식 ---------- */
+/* ---------- 배경: Flow 시안 화풍으로 따로 받은 밤하늘 그림 (가로/세로 두 장) ---------- */
 .hsky {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  overflow: hidden;
+  background: #1E2C6E url("home/bg-wide.webp") center / cover no-repeat;
 }
-.hsky::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image:
-    radial-gradient(1.4px 1.4px at 8% 14%, #fff, transparent 70%),
-    radial-gradient(1px 1px at 22% 36%, rgba(255, 255, 255, 0.8), transparent 70%),
-    radial-gradient(1.6px 1.6px at 38% 9%, #fff, transparent 70%),
-    radial-gradient(1px 1px at 61% 22%, rgba(255, 255, 255, 0.7), transparent 70%),
-    radial-gradient(1.3px 1.3px at 77% 8%, #fff, transparent 70%),
-    radial-gradient(1px 1px at 91% 31%, rgba(255, 255, 255, 0.75), transparent 70%),
-    radial-gradient(1.2px 1.2px at 4% 62%, rgba(255, 255, 255, 0.8), transparent 70%),
-    radial-gradient(1px 1px at 17% 88%, rgba(255, 255, 255, 0.6), transparent 70%),
-    radial-gradient(1.4px 1.4px at 49% 93%, rgba(255, 255, 255, 0.7), transparent 70%),
-    radial-gradient(1px 1px at 70% 84%, rgba(255, 255, 255, 0.6), transparent 70%),
-    radial-gradient(1.3px 1.3px at 96% 70%, #fff, transparent 70%),
-    radial-gradient(1px 1px at 30% 70%, rgba(255, 255, 255, 0.5), transparent 70%),
-    radial-gradient(1px 1px at 84% 52%, rgba(255, 255, 255, 0.55), transparent 70%);
+@media (orientation: portrait) {
+  .hsky { background-image: url("home/bg-tall.webp"); }
 }
-.hdeco { position: absolute; width: min(280px, 34vw); height: auto; }
-.hdeco-tl { top: 0; left: 0; }
-.hdeco-tr { top: 0; right: 0; }
-.hdeco-bl { bottom: 0; left: 0; }
-.hdeco-br { bottom: 0; right: 0; }
-.hdeco .orbit { fill: none; stroke: rgba(255, 255, 255, 0.2); stroke-width: 1.6; stroke-dasharray: 5 8; }
-.hdeco .cline { fill: none; stroke: rgba(255, 255, 255, 0.28); stroke-width: 1.2; }
-.hdeco .cstar { fill: #fff; opacity: 0.85; }
-.hdeco .spark { fill: #FFE7A8; transform-box: fill-box; transform-origin: center; }
-.hdeco .spark.big { fill: rgba(220, 240, 255, 0.85); }
-.hdeco .cloud { fill: rgba(255, 255, 255, 0.85); }
-
-@media (prefers-reduced-motion: no-preference) {
-  .hdeco .tw1 { animation: htwinkle 3.2s ease-in-out infinite; }
-  .hdeco .tw2 { animation: htwinkle 4.1s ease-in-out 0.8s infinite; }
-  .hdeco .tw3 { animation: htwinkle 3.6s ease-in-out 1.6s infinite; }
-}
-@keyframes htwinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 
 /* ---------- 틀 ---------- */
 .happ {
@@ -105,10 +69,11 @@
   padding: 0 2px 4px;
 }
 .hlogo {
-  width: 0.95em;
-  height: auto;
+  width: 1.05em;
+  height: 1.05em;
+  object-fit: contain;
   flex: none;
-  margin-top: -0.1em;
+  margin-top: -0.12em;
   filter: drop-shadow(0 4px 8px rgba(8, 12, 50, 0.4));
 }
 .hsub {
@@ -167,7 +132,7 @@
 .t-land  { --c0: #8EE3AE; --c1: #48BC7E; --c2: #2D8A58; }
 .t-quiz  { --c0: #FFE07E; --c1: #F7BC3A; --c2: #C08A1E; }
 
-/* 그림 자리: 카드마다 하나. 지금은 인라인 svg, 나중에 <img>로 바꿔도 같은 크기로 맞는다 */
+/* 그림 자리: 카드마다 하나(배경을 지운 webp) */
 .hart {
   display: flex;
   align-items: center;
@@ -175,13 +140,12 @@
   width: 100%;
   height: clamp(110px, 21vh, 190px);
 }
-.hart > svg,
 .hart > img {
   height: 100%;
   width: auto;
   max-width: 100%;
   object-fit: contain;
-  filter: drop-shadow(0 6px 6px rgba(10, 20, 60, 0.18));
+  filter: drop-shadow(0 8px 8px rgba(10, 20, 60, 0.22));
 }
 
 .hname {
@@ -225,7 +189,6 @@
   .hcard { padding: 10px 8px 14px; border-radius: 24px; }
   .hart { height: clamp(100px, 18vh, 160px); }
   .hname { font-size: 24px; }
-  .hdeco { width: 42vw; }
 }
 
 /* 낮은 화면(폰 가로): 위 여유는 지키되 제목과 그림을 줄인다 */
@@ -237,7 +200,6 @@
   .hart { height: clamp(70px, 26vh, 110px); }
   .hcard { padding: 10px 8px 12px; border-radius: 22px; }
   .hname { font-size: 21px; }
-  .hdeco { width: 22vw; }
 }
 
 @media (prefers-reduced-motion: reduce) {

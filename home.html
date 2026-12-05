@@ -20,7 +20,7 @@
   <!-- index.html과 같은 방식: BUILD가 바뀌면 모듈·CSS 주소가 모두 바뀐다. index.html의 BUILD와 같게 올린다. -->
   <script async src="https://cdn.jsdelivr.net/npm/es-module-shims@1.10.1/dist/es-module-shims.js"></script>
   <script>
-    const BUILD = "2026.12.06-4";
+    const BUILD = "2026.12.06-5";
     window.HG_BUILD = BUILD;
     (function () {
       var v = '?v=' + encodeURIComponent(BUILD);
@@ -65,209 +65,41 @@
   </script>
 </head>
 <body class="hbody">
-  <!-- 배경 장식: 구석의 점선 궤도·별자리·반짝이 (누를 수 없음) -->
-  <div class="hsky" aria-hidden="true">
-    <svg class="hdeco hdeco-tl" viewBox="0 0 280 240">
-      <path d="M-40 200 A230 230 0 0 1 190 -30" class="orbit"/>
-      <path d="M-40 140 A170 170 0 0 1 130 -30" class="orbit"/>
-      <path d="M66 112 L104 88 L142 104 L176 70" class="cline"/>
-      <circle cx="66" cy="112" r="2.6" class="cstar"/><circle cx="104" cy="88" r="2" class="cstar"/>
-      <circle cx="142" cy="104" r="2.4" class="cstar"/><circle cx="176" cy="70" r="2" class="cstar"/>
-      <path class="spark tw1" transform="translate(212 150) scale(.8)" d="M0-10C1.5-2 2-1.5 10 0 2 1.5 1.5 2 0 10-1.5 2-2 1.5-10 0-2-1.5-1.5-2 0-10Z"/>
-    </svg>
-    <svg class="hdeco hdeco-tr" viewBox="0 0 280 240">
-      <path d="M320 210 A220 220 0 0 0 90 -30" class="orbit"/>
-      <path d="M320 150 A160 160 0 0 0 160 -30" class="orbit"/>
-      <path class="spark tw2" transform="translate(70 140) scale(1.1)" d="M0-10C1.5-2 2-1.5 10 0 2 1.5 1.5 2 0 10-1.5 2-2 1.5-10 0-2-1.5-1.5-2 0-10Z"/>
-      <path class="spark tw3" transform="translate(120 196) scale(.6)" d="M0-10C1.5-2 2-1.5 10 0 2 1.5 1.5 2 0 10-1.5 2-2 1.5-10 0-2-1.5-1.5-2 0-10Z"/>
-    </svg>
-    <svg class="hdeco hdeco-bl" viewBox="0 0 280 240">
-      <path d="M-40 60 A200 200 0 0 1 200 280" class="orbit"/>
-      <path class="spark tw2" transform="translate(160 120) scale(.9)" d="M0-10C1.5-2 2-1.5 10 0 2 1.5 1.5 2 0 10-1.5 2-2 1.5-10 0-2-1.5-1.5-2 0-10Z"/>
-      <path class="cloud" d="M36 226c-14 0-22-8-22-17s9-16 19-15c3-10 12-16 23-16 13 0 22 8 24 19 9 0 16 6 16 14s-7 15-17 15z"/>
-    </svg>
-    <svg class="hdeco hdeco-br" viewBox="0 0 280 240">
-      <path d="M150 230 L188 196 L232 206 L256 168 L222 140" class="cline"/>
-      <circle cx="150" cy="230" r="2.4" class="cstar"/><circle cx="188" cy="196" r="2.6" class="cstar"/>
-      <circle cx="232" cy="206" r="2" class="cstar"/><circle cx="256" cy="168" r="2.4" class="cstar"/><circle cx="222" cy="140" r="2" class="cstar"/>
-      <path class="spark big tw1" transform="translate(196 108) scale(1.9)" d="M0-10C1.5-2 2-1.5 10 0 2 1.5 1.5 2 0 10-1.5 2-2 1.5-10 0-2-1.5-1.5-2 0-10Z"/>
-      <path class="spark tw3" transform="translate(96 196) scale(.7)" d="M0-10C1.5-2 2-1.5 10 0 2 1.5 1.5 2 0 10-1.5 2-2 1.5-10 0-2-1.5-1.5-2 0-10Z"/>
-    </svg>
-  </div>
+  <!-- 배경: Flow 시안에서 따로 받은 밤하늘 그림(app/home/bg-wide·bg-tall.webp), home.css에서 깐다 -->
+  <div class="hsky" aria-hidden="true"></div>
 
   <div class="happ scroll" id="home">
     <header class="htop">
       <h1 class="htitle">
         <span class="htitle-text">세계사 지구본</span>
-        <!-- 제목 옆 작은 장난감 지구본 -->
-        <svg class="hlogo" viewBox="0 0 64 72" aria-hidden="true">
-          <defs>
-            <radialGradient id="tg-sea" cx="36%" cy="30%" r="78%"><stop offset="0" stop-color="#A6E9FF"/><stop offset=".55" stop-color="#2E9BE6"/><stop offset="1" stop-color="#1A5AAE"/></radialGradient>
-            <linearGradient id="tg-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE7A8"/><stop offset="1" stop-color="#C98428"/></linearGradient>
-            <clipPath id="tg-clip"><circle cx="30" cy="30" r="22"/></clipPath>
-          </defs>
-          <ellipse cx="32" cy="66" rx="15" ry="4.5" fill="#7A4826"/>
-          <ellipse cx="32" cy="63.5" rx="15" ry="4.5" fill="#B87A45"/>
-          <rect x="29.5" y="52" width="5" height="10" rx="2" fill="url(#tg-gold)"/>
-          <path d="M30 4 A26 26 0 0 1 30 56" transform="rotate(-18 30 30)" fill="none" stroke="url(#tg-gold)" stroke-width="3.5" stroke-linecap="round"/>
-          <circle cx="30" cy="30" r="22" fill="url(#tg-sea)"/>
-          <g clip-path="url(#tg-clip)" fill="#7FDB7E">
-            <path d="M12 20c5-6 13-6 15-1s-2 7 2 10-2 11-7 11-6-5-9-7-5-9-1-13z"/>
-            <path d="M34 12c7 0 13 5 14 11-3 1-5 0-7 2s0 6-4 7-6-4-5-8 0-8 2-12z"/>
-            <path d="M36 40c3-2 8-1 8 3s-3 6-6 6-5-6-2-9z"/>
-          </g>
-          <ellipse cx="22" cy="20" rx="7" ry="4" fill="#fff" opacity=".45" transform="rotate(-32 22 20)"/>
-        </svg>
+        <img class="hlogo" src="app/home/globe.webp" alt="" aria-hidden="true" width="480" height="480">
       </h1>
       <p class="hsub">무엇을 해 볼까요?</p>
     </header>
 
-    <!-- 카드 그림은 카드마다 .hart 하나. 나중에 그림 파일이 생기면 .hart 안의 svg를 <img>로 바꾸면 된다. -->
+    <!-- 카드 그림은 Flow 4번 시안 화풍으로 따로 받은 그림(배경을 지운 webp, app/home/) -->
     <main class="hgrid" aria-label="테마 고르기">
       <!-- 세계 지도 -->
       <a class="hcard t-world" href="index.html" data-enter>
-        <span class="hart hart-world" aria-hidden="true">
-          <svg viewBox="0 0 200 180">
-            <defs>
-              <radialGradient id="wg-sea" cx="36%" cy="30%" r="78%"><stop offset="0" stop-color="#A6E9FF"/><stop offset=".5" stop-color="#2E9BE6"/><stop offset="1" stop-color="#1650A6"/></radialGradient>
-              <linearGradient id="wg-land" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B5F09A"/><stop offset="1" stop-color="#45B05E"/></linearGradient>
-              <linearGradient id="wg-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFEBB0"/><stop offset=".5" stop-color="#E9A93A"/><stop offset="1" stop-color="#A9681A"/></linearGradient>
-              <linearGradient id="wg-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D49A62"/><stop offset="1" stop-color="#94592F"/></linearGradient>
-              <radialGradient id="wg-shade" cx="30%" cy="26%" r="80%"><stop offset=".55" stop-color="#0A2A66" stop-opacity="0"/><stop offset="1" stop-color="#0A2A66" stop-opacity=".45"/></radialGradient>
-              <clipPath id="wg-clip"><circle cx="96" cy="78" r="56"/></clipPath>
-            </defs>
-            <ellipse cx="100" cy="170" rx="60" ry="7" fill="#0B2350" opacity=".22"/>
-            <ellipse cx="100" cy="161" rx="46" ry="11" fill="#6E3F20"/>
-            <ellipse cx="100" cy="155" rx="46" ry="11" fill="url(#wg-wood)"/>
-            <ellipse cx="92" cy="152" rx="22" ry="4" fill="#fff" opacity=".22"/>
-            <rect x="94" y="132" width="12" height="22" rx="4" fill="url(#wg-gold)"/>
-            <g transform="rotate(-20 96 78)">
-              <path d="M96 10 A68 68 0 0 1 96 146" fill="none" stroke="#8C5414" stroke-width="10" stroke-linecap="round" opacity=".35"/>
-              <path d="M96 10 A68 68 0 0 1 96 146" fill="none" stroke="url(#wg-gold)" stroke-width="7" stroke-linecap="round"/>
-              <circle cx="96" cy="21" r="4.5" fill="url(#wg-gold)"/>
-              <circle cx="96" cy="135" r="4.5" fill="url(#wg-gold)"/>
-            </g>
-            <circle cx="96" cy="78" r="56" fill="url(#wg-sea)"/>
-            <g clip-path="url(#wg-clip)" fill="url(#wg-land)">
-              <path d="M50 44c10-12 28-14 34-5s-3 15 4 22-4 24-15 26-12-9-19-15-14-17-4-28z"/>
-              <path d="M104 34c13-4 28 3 32 14-5 4-11 1-14 5s3 11-1 19-12 20-22 18-6-17-9-24-6-18 0-24 9-7 14-8z"/>
-              <path d="M66 108c9-5 20-1 20 8s-9 15-16 13-11-15-4-21z"/>
-              <path d="M128 102c7-3 16 1 16 8s-7 9-11 8-9-13-5-16z"/>
-            </g>
-            <circle cx="96" cy="78" r="56" fill="url(#wg-shade)"/>
-            <ellipse cx="74" cy="50" rx="18" ry="10" fill="#fff" opacity=".42" transform="rotate(-32 74 50)"/>
-            <circle cx="62" cy="64" r="3.5" fill="#fff" opacity=".6"/>
-          </svg>
-        </span>
+        <span class="hart hart-world" aria-hidden="true"><img src="app/home/globe.webp" alt="" width="480" height="480" decoding="async"></span>
         <span class="hname">세계 지도</span>
       </a>
 
       <!-- 한국사 -->
       <a class="hcard t-korea" href="korea.html" data-enter>
-        <span class="hart hart-korea" aria-hidden="true">
-          <svg viewBox="0 0 200 180">
-            <defs>
-              <linearGradient id="kg-roof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#55638F"/><stop offset="1" stop-color="#262F57"/></linearGradient>
-              <linearGradient id="kg-stone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#BDB6AA"/></linearGradient>
-              <linearGradient id="kg-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF8EC"/><stop offset="1" stop-color="#F0DCC0"/></linearGradient>
-              <linearGradient id="kg-pine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FD38A"/><stop offset="1" stop-color="#2E8E58"/></linearGradient>
-            </defs>
-            <ellipse cx="100" cy="170" rx="80" ry="7" fill="#5A1E18" opacity=".22"/>
-            <!-- 돌 기단 -->
-            <rect x="22" y="148" width="156" height="16" rx="4" fill="url(#kg-stone)"/>
-            <rect x="34" y="138" width="132" height="13" rx="3" fill="url(#kg-stone)"/>
-            <path d="M86 164v-8h28v8z" fill="#A69E90"/>
-            <!-- 아래층 -->
-            <rect x="44" y="100" width="112" height="38" fill="url(#kg-wall)"/>
-            <g fill="#E8B76E"><rect x="60" y="108" width="18" height="30" rx="2"/><rect x="122" y="108" width="18" height="30" rx="2"/></g>
-            <rect x="86" y="106" width="28" height="32" rx="2" fill="#B5432F"/>
-            <g fill="#D9443A"><rect x="46" y="100" width="7" height="38"/><rect x="80" y="100" width="6" height="38"/><rect x="114" y="100" width="6" height="38"/><rect x="147" y="100" width="7" height="38"/></g>
-            <rect x="40" y="93" width="120" height="8" fill="#2FA58C"/>
-            <g fill="#FFD27A"><circle cx="54" cy="97" r="1.6"/><circle cx="74" cy="97" r="1.6"/><circle cx="94" cy="97" r="1.6"/><circle cx="114" cy="97" r="1.6"/><circle cx="134" cy="97" r="1.6"/><circle cx="150" cy="97" r="1.6"/></g>
-            <path d="M12 92C28 88 36 82 44 72H156C164 82 172 88 188 92 172 96 162 94 156 90H44C38 94 28 96 12 92Z" fill="url(#kg-roof)"/>
-            <path d="M44 72H156" stroke="#7D8BBA" stroke-width="2.5" stroke-linecap="round"/>
-            <!-- 위층 -->
-            <rect x="66" y="56" width="68" height="18" fill="url(#kg-wall)"/>
-            <g fill="#D9443A"><rect x="68" y="56" width="5" height="18"/><rect x="97" y="56" width="6" height="18"/><rect x="127" y="56" width="5" height="18"/></g>
-            <rect x="62" y="51" width="76" height="6" fill="#2FA58C"/>
-            <path d="M36 52C50 48 56 42 62 34H138C144 42 150 48 164 52 150 55 142 54 138 50H62C58 54 50 55 36 52Z" fill="url(#kg-roof)"/>
-            <rect x="64" y="27" width="72" height="8" rx="3.5" fill="#262F57"/>
-            <path d="M62 31c-4 0-6-4-4-7M138 31c4 0 6-4 4-7" stroke="#262F57" stroke-width="4" fill="none" stroke-linecap="round"/>
-            <path d="M66 29H134" stroke="#8695C4" stroke-width="2" stroke-linecap="round"/>
-            <!-- 소나무 -->
-            <rect x="170" y="128" width="6" height="22" rx="2" fill="#7A4A2A"/>
-            <path d="M156 132c-6 0-8-8-2-10 0-7 8-9 12-5 4-6 14-4 15 2 7 0 9 8 3 11 2 5-4 8-8 6-4 4-12 3-14-1-2 2-5 0-6-3z" fill="url(#kg-pine)"/>
-          </svg>
-        </span>
+        <span class="hart hart-korea" aria-hidden="true"><img src="app/home/palace.webp" alt="" width="480" height="480" decoding="async"></span>
         <span class="hname">한국사</span>
       </a>
 
       <!-- 랜드마크 -->
       <a class="hcard t-land" href="landmarks.html" data-enter>
-        <span class="hart hart-land" aria-hidden="true">
-          <svg viewBox="0 0 200 180">
-            <defs>
-              <linearGradient id="lg-lit" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE7A6"/><stop offset="1" stop-color="#E8AA4E"/></linearGradient>
-              <linearGradient id="lg-dark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D49A45"/><stop offset="1" stop-color="#A86A28"/></linearGradient>
-              <linearGradient id="lg-stone" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F3F4F8"/><stop offset="1" stop-color="#A7AEC2"/></linearGradient>
-              <linearGradient id="lg-leaf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8EE08A"/><stop offset="1" stop-color="#2F9A56"/></linearGradient>
-            </defs>
-            <ellipse cx="100" cy="164" rx="88" ry="12" fill="#F6D48E"/>
-            <ellipse cx="100" cy="162" rx="80" ry="8" fill="#FFE6AE"/>
-            <!-- 피라미드 -->
-            <path d="M18 156L82 56 100 158Z" fill="url(#lg-lit)"/>
-            <path d="M82 56L146 152 100 158Z" fill="url(#lg-dark)"/>
-            <g stroke="#B57A33" stroke-width="1.6" opacity=".45"><path d="M66 81L87 84M50 106L91 110M34 131L96 136"/><path d="M90 84l22 3M94 110l32 3M98 136l42 3" stroke="#7E4A16"/></g>
-            <!-- 야자수 -->
-            <path d="M30 156c2-18 0-34-6-46" stroke="#8A5A30" stroke-width="5" fill="none" stroke-linecap="round"/>
-            <path d="M24 110c-10-6-20-2-22 6 8-4 15-4 22-6zM24 110c-4-10-14-14-22-10 8 2 15 6 22 10zM24 110c6-10 18-12 24-6-8 0-16 2-24 6zM24 110c10-2 20 4 20 12-6-6-14-10-20-12z" fill="url(#lg-leaf)"/>
-            <!-- 석탑 -->
-            <rect x="140" y="146" width="44" height="12" rx="2" fill="url(#lg-stone)"/>
-            <g fill="url(#lg-stone)">
-              <rect x="150" y="128" width="24" height="18"/><path d="M138 128h48l-4-6h-40z"/>
-              <rect x="152" y="112" width="20" height="10"/><path d="M141 112h42l-4-5h-34z"/>
-              <rect x="154" y="98" width="16" height="9"/><path d="M144 98h36l-4-5h-28z"/>
-              <rect x="156" y="85" width="12" height="8"/><path d="M147 85h30l-4-4h-22z"/>
-              <rect x="157" y="73" width="10" height="8"/><path d="M150 73h24l-3-4h-18z"/>
-            </g>
-            <path d="M162 69V46" stroke="#9AA2B8" stroke-width="3" stroke-linecap="round"/>
-            <g fill="#9AA2B8"><circle cx="162" cy="62" r="3.4"/><circle cx="162" cy="54" r="2.8"/><circle cx="162" cy="45" r="2.6"/></g>
-            <path d="M150 128v18M174 128v18" stroke="#8E95AC" stroke-width="1.5" opacity=".6"/>
-          </svg>
-        </span>
+        <span class="hart hart-land" aria-hidden="true"><img src="app/home/land.webp" alt="" width="480" height="480" decoding="async"></span>
         <span class="hname">랜드마크</span>
       </a>
 
       <!-- 퀴즈 -->
       <a class="hcard t-quiz" href="quiz.html" data-enter>
-        <span class="hart hart-quiz" aria-hidden="true">
-          <svg viewBox="0 0 200 180">
-            <defs>
-              <linearGradient id="qg-bub" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF86C0"/><stop offset=".38" stop-color="#FFB45E"/><stop offset=".7" stop-color="#78D2FF"/><stop offset="1" stop-color="#9B7BFF"/></linearGradient>
-              <linearGradient id="qg-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF0B8"/><stop offset=".5" stop-color="#F6B934"/><stop offset="1" stop-color="#B8761A"/></linearGradient>
-            </defs>
-            <ellipse cx="100" cy="170" rx="70" ry="6" fill="#6A4A10" opacity=".2"/>
-            <path d="M98 24c44 0 76 26 76 59s-32 59-76 59c-10 0-19-1-28-4l-32 16 9-27c-15-11-25-27-25-44 0-33 32-59 76-59z" fill="url(#qg-bub)"/>
-            <ellipse cx="66" cy="50" rx="26" ry="12" fill="#fff" opacity=".35" transform="rotate(-20 66 50)"/>
-            <path d="M80 72c0-13 9-21 20-21s20 7 20 18c0 14-17 15-17 28" fill="none" stroke="#7A3E8F" stroke-opacity=".3" stroke-width="15" stroke-linecap="round" transform="translate(2 4)"/>
-            <circle cx="105" cy="121" r="8.5" fill="#7A3E8F" opacity=".3"/>
-            <path d="M80 72c0-13 9-21 20-21s20 7 20 18c0 14-17 15-17 28" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/>
-            <circle cx="103" cy="117" r="8.5" fill="#fff"/>
-            <!-- 트로피 -->
-            <g transform="translate(142 112)">
-              <path d="M8 6C0 6-2 18 10 22M42 6c8 0 10 12-2 16" stroke="url(#qg-gold)" stroke-width="5" fill="none"/>
-              <path d="M6 0h38v12c0 13-9 22-19 22S6 25 6 12z" fill="url(#qg-gold)"/>
-              <rect x="21" y="33" width="8" height="10" fill="#D79A28"/>
-              <rect x="12" y="42" width="26" height="10" rx="3" fill="#7A4A2A"/>
-              <path d="M13 6c0 10 3 16 8 20" stroke="#fff" stroke-width="3" opacity=".5" fill="none" stroke-linecap="round"/>
-            </g>
-            <!-- 별 -->
-            <path d="M30 18l5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z" fill="#FFD84D" stroke="#F0A92A" stroke-width="1.5" stroke-linejoin="round"/>
-            <path transform="translate(178 30) scale(1.1)" d="M0-10C1.5-2 2-1.5 10 0 2 1.5 1.5 2 0 10-1.5 2-2 1.5-10 0-2-1.5-1.5-2 0-10Z" fill="#FF8FD0"/>
-            <path transform="translate(186 74) scale(.7)" d="M0-10C1.5-2 2-1.5 10 0 2 1.5 1.5 2 0 10-1.5 2-2 1.5-10 0-2-1.5-1.5-2 0-10Z" fill="#fff"/>
-            <path transform="translate(14 76) scale(.8)" d="M0-10C1.5-2 2-1.5 10 0 2 1.5 1.5 2 0 10-1.5 2-2 1.5-10 0-2-1.5-1.5-2 0-10Z" fill="#B69BFF"/>
-          </svg>
-        </span>
+        <span class="hart hart-quiz" aria-hidden="true"><img src="app/home/quiz.webp" alt="" width="480" height="480" decoding="async"></span>
         <span class="hname">퀴즈</span>
       </a>
     </main>
