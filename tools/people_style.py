@@ -7,6 +7,7 @@
 규칙은 content/korea/PEOPLE-STYLE.md. 표준 라이브러리만 쓴다.
 """
 import json
+import re
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -19,16 +20,40 @@ STATES = ["gojoseon", "yeoreo", "goguryeo", "baekje", "silla", "gaya", "usilla",
           "goryeo", "joseon1", "joseon2", "gaehang", "ilje", "modern"]
 AGES = ["child", "teen", "young", "adult", "middle", "old"]
 BUILDS = ["small", "slim", "average", "sturdy", "round"]
-MOODS = ["smiling", "proud", "thoughtful", "brave", "playful", "calm", "determined", "gentle"]
+PERSONAS = ["gentle", "brave", "wise", "cheerful", "stern", "curious"]
 SEXES = ["m", "f", "group"]
 FIELDS = {"id": str, "en": str, "sex": str, "state": str, "age": str, "build": str, "face": str,
-          "color": str, "prop": str, "mood": str, "bg": str, "count": int, "skip": bool, "note": str}
-MOOD_MAX_SHARE = 0.35
-PROMPT_MAX = 700
+          "color": str, "prop": str, "persona": str, "bg": str, "count": int, "skip": bool, "note": str}
+PERSONA_MAX_SHARE = 0.40   # 한 state 안 한 성격 최대 비율 (5명 이상인 state만)
+STERN_MAX_SHARE = 0.20     # 단호(stern)는 더 적게
+SHARE_MIN_GROUP = 5
+PROMPT_MAX = 800
 
-SUFFIX = ("Cute chibi cartoon character for a children's history app, big head, clean outlines, "
-          "soft flat shading, warm colors, upper body centered with margin, plain soft cream background, "
-          "{who}, no text, no letters, original design not copied from any existing portrait")
+# 그림체: 4등신 손그림 동화책 (2026-12-07 결정). 머리 위 8%, 얼굴 20% 높이 → 썸네일 고정 자르기.
+SUFFIX = ("Hand-drawn storybook illustration, about 4 heads tall, full body standing, slightly uneven "
+          "pencil-and-ink outlines, soft gouache and watercolor, gentle paper texture, warm colors, "
+          "plain soft cream background, head top 8% from top, face at 20% height, {who}, "
+          "no text, no writing on any object, not copied from any portrait")
+
+# 얼굴 설정 시트: 성격 → 눈·눈썹·입 (PEOPLE-STYLE.md '얼굴 설정 시트')
+PERSONA_FACE = {
+    "gentle": "soft slightly droopy round eyes, softly curved thin eyebrows, small kind closed smile",
+    "brave": "large bright eyes with a steady forward gaze, thick straight eyebrows slanting slightly upward, "
+             "firm confident closed mouth",
+    "wise": "calm narrow almond eyes, long smooth eyebrows, faint thoughtful smile",
+    "cheerful": "crescent smiling eyes, high arched eyebrows, wide open happy smile showing a little teeth",
+    "stern": "slightly upturned focused eyes, thick eyebrows, straight calm mouth, resolute, not angry",
+    "curious": "wide round sparkling eyes, raised eyebrows, small open mouth, a small surprised-happy look",
+}
+# 나이 → 얼굴
+AGE_FACE = {
+    "child": "age 7, round chubby face, big eyes",
+    "teen": "age 15, slimmer face",
+    "young": "age 25, smooth face",
+    "adult": "age 40, fuller face",
+    "middle": "age 55, smile and forehead lines, some gray hair",
+    "old": "age 75, wrinkled face, white hair",
+}
 
 AGE_WORD = {"child": "little", "teen": "teenage", "young": "young", "adult": "adult",
             "middle": "middle-aged", "old": "elderly"}
@@ -136,6 +161,7 @@ CLOTHES_ID = {
     "p-i-jungseop": "a painter's simple jacket",
 }
 RAW_PROP_PREFIX = ("beside ", "with ", "next to ", "riding ")
+EYE_WORDS = re.compile(r"\b(eyes?|eyebrows?|brows?|gaze)\b", re.I)
 
 
 def load():
@@ -175,8 +201,8 @@ def prompt(row, person):
     prop = row["prop"]
     with_prop = prop if prop.startswith(RAW_PROP_PREFIX) else "holding " + prop
     parts = [f"Character {row['id']}: {row['en']}",
-             f"{figure(row)} wearing {clothes(row, person)} in {row['color']} tones",
-             row["face"], with_prop, f"{row['mood']} expression"]
+             f"{figure(row)} {AGE_FACE[row['age']]}, wearing {clothes(row, person)} in {row['color']} tones",
+             row["face"], PERSONA_FACE[row["persona"]], with_prop]
     if row["bg"]:
         parts.append(f"{row['bg']} in the background")
     n = row["count"]
@@ -202,7 +228,7 @@ def check():
         for k, t in FIELDS.items():
             if not isinstance(r[k], t) or (t is int and isinstance(r[k], bool)):
                 errors.append(f"{tag}: {k} 형식이 {t.__name__}이 아님")
-        for k, allowed in (("state", STATES), ("age", AGES), ("build", BUILDS), ("mood", MOODS), ("sex", SEXES)):
+        for k, allowed in (("state", STATES), ("age", AGES), ("build", BUILDS), ("persona", PERSONAS), ("sex", SEXES)):
             if r[k] not in allowed:
                 errors.append(f"{tag}: {k}={r[k]!r} 허용값 아님")
         for k in ("en", "face", "color", "prop"):
@@ -212,6 +238,8 @@ def check():
             errors.append(f"{tag}: group인데 count<2")
         if r["sex"] != "group" and r["count"] != 1:
             errors.append(f"{tag}: count>1이면 sex는 group")
+        if isinstance(r["face"], str) and EYE_WORDS.search(r["face"]):
+            errors.append(f"{tag}: face에 눈·눈썹 말이 있음 (persona가 정함): {r['face']!r}")
         if r["id"] in pmap and not r["skip"]:
             n = len(prompt(r, pmap[r["id"]]))
             if n > PROMPT_MAX:
@@ -236,20 +264,29 @@ def check():
                 if n > 1:
                     who = [r["id"] for r in group if r[k].strip().lower() == v]
                     dups.append(f"[{st}] {k} 겹침 {v!r}: {', '.join(who)}")
-        moods = Counter(r["mood"] for r in group)
-        if len(group) >= 4:
-            m, n = moods.most_common(1)[0]
-            if n / len(group) > MOOD_MAX_SHARE:
-                warns.append(f"[{st}] mood {m!r}가 {n}/{len(group)}명 (>{int(MOOD_MAX_SHARE*100)}%)")
-        ab = Counter((r["age"], r["build"], r["sex"]) for r in group)
+        pers = Counter(r["persona"] for r in group)
+        if len(group) >= SHARE_MIN_GROUP:
+            for m, n in pers.items():
+                cap = STERN_MAX_SHARE if m == "stern" else PERSONA_MAX_SHARE
+                if n / len(group) > cap:
+                    dups.append(f"[{st}] persona {m!r}가 {n}/{len(group)}명 (>{int(cap*100)}%)")
+        key_of = lambda r: (r["sex"], r["age"], r["persona"], r["build"])
+        same = Counter(key_of(r) for r in group)
+        for key, n in same.items():
+            if n > 1:
+                who = [r["id"] for r in group if key_of(r) == key]
+                dups.append(f"[{st}] 성별·나이·성격·체격 같음 {'/'.join(key)}: {', '.join(who)}")
+        ab = Counter((r["sex"], r["age"], r["persona"]) for r in group)
         for key, n in ab.items():
             if n > 1:
-                who = [r["id"] for r in group if (r["age"], r["build"], r["sex"]) == key]
-                warns.append(f"[{st}] 나이·체격 같음 {key[0]}/{key[1]}/{key[2]}: {', '.join(who)}")
-        print(f"{st:9s} {len(group):3d}명  mood " +
-              ", ".join(f"{m} {n}" for m, n in moods.most_common()))
+                who = [r["id"] for r in group if (r["sex"], r["age"], r["persona"]) == key]
+                warns.append(f"[{st}] 성별·나이·성격 같음(체격만 다름) {'/'.join(key)}: {', '.join(who)}")
+        print(f"{st:9s} {len(group):3d}명  persona " +
+              ", ".join(f"{m} {n}" for m, n in pers.most_common()))
     print(f"\n전체 {len(rows)}줄, 그림 만들 사람 {sum(len(v) for v in by_state.values())}명, "
           f"skip {sum(r['skip'] for r in rows)}명")
+    total = Counter(r["persona"] for v in by_state.values() for r in v)
+    print("persona 전체: " + ", ".join(f"{m} {n}" for m, n in total.most_common()))
     if warns:
         print("\n참고(실패 아님):")
         for w in warns:
