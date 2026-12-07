@@ -233,12 +233,15 @@ def feature_bytes(feat):
     return len(json.dumps(feat, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
 
 
-def run_mapshaper(args):
+def run_mapshaper(args, quiet=False):
     if not os.path.exists(MAPSHAPER):
         sys.exit("mapshaper not found. Run: cd tools && npm i mapshaper")
     cmd = ["node", "--max-old-space-size=8192", MAPSHAPER] + args
-    log("  $ mapshaper " + " ".join(os.path.relpath(a, ROOT) if os.path.isabs(a) else a for a in args))
+    if not quiet:
+        log("  $ mapshaper " + " ".join(os.path.relpath(a, ROOT) if os.path.isabs(a) else a for a in args))
     r = subprocess.run(cmd, cwd=TOOLS, capture_output=True, text=True)
+    if quiet and r.returncode == 0:
+        return
     if r.stdout.strip():
         log("    " + r.stdout.strip().replace("\n", "\n    "))
     if r.stderr.strip():
@@ -387,18 +390,67 @@ def step_land():
     return LAND
 
 
+COAST_BATCH = 250          # features per mapshaper -clip run (see step_coast)
+COAST_RETRY_RATIO = 0.8    # clipped/original area below this -> re-clip that feature alone
+COAST_RETRY_MIN_KM2 = 2000.0
+
+
 def step_coast(simplified):
+    """Clip every feature to the land mask, then simplify once over the whole layer.
+
+    mapshaper -clip on the whole 13k-feature layer silently loses big parts of some features
+    (e.g. India's mainland 1947-2024, French/Spanish mainlands) when many overlapping polygons are
+    in one run. Small batches avoid most of it; any feature that still lost much area is re-clipped
+    alone (a single-feature run is always correct)."""
     log("[3b] clip to coast")
     dst = os.path.join(WORK, "02c_coast.geojson")
     land = step_land()
+    feats = read_json(simplified)["features"]
+    tmp = os.path.join(WORK, "coast_tmp")
+    if os.path.isdir(tmp):
+        shutil.rmtree(tmp)
+    os.makedirs(tmp)
+    fields = "string-fields=id,qid,name,type"
+
+    def clip(batch, tag):
+        src = os.path.join(tmp, tag + "_in.geojson")
+        res = os.path.join(tmp, tag + "_out.geojson")
+        write_json(src, fc(batch))
+        run_mapshaper(["-i", src, fields, "-clip", land, "-o", res, "format=geojson", "precision=0.001"],
+                      quiet=True)
+        return {f["properties"]["id"]: f.get("geometry") for f in read_json(res)["features"]}
+
+    clipped = {}
+    for i in range(0, len(feats), COAST_BATCH):
+        clipped.update(clip(feats[i:i + COAST_BATCH], "b%04d" % (i // COAST_BATCH)))
+    log("  batch clip done: %d features in batches of %d" % (len(feats), COAST_BATCH))
+    retried = fixed = 0
+    for f in feats:
+        fid = f["properties"]["id"]
+        a = geom_area_km2(f["geometry"])
+        if a < COAST_RETRY_MIN_KM2:
+            continue
+        g = clipped.get(fid)
+        if g and geom_area_km2(g) >= COAST_RETRY_RATIO * a:
+            continue
+        retried += 1
+        g1 = clip([f], "one")
+        g1 = g1.get(fid)
+        if g1 and geom_area_km2(g1) > (geom_area_km2(g) if g else 0) * 1.05:
+            clipped[fid] = g1
+            fixed += 1
+    log("  re-clipped alone: %d features lost >%d%% area, %d recovered" % (
+        retried, round((1 - COAST_RETRY_RATIO) * 100), fixed))
+    merged = os.path.join(tmp, "merged.geojson")
+    write_json(merged, fc([{"type": "Feature", "properties": f["properties"], "geometry": clipped[f["properties"]["id"]]}
+                           for f in feats if clipped.get(f["properties"]["id"])]))
     # 자른 뒤 한 번 더 단순화(나라 경계와 해안이 만나는 곳에 생긴 잔 꼭짓점 정리). 좌표는 나중에 0.01°로 반올림한다.
-    run_mapshaper(["-i", simplified, "string-fields=id,qid,name,type", "-clip", land,
-                   "-simplify", "visvalingam", "weighted", f"interval={SIMPLIFY_INTERVAL_M}", "keep-shapes",
-                   "-o", dst, "format=geojson", "precision=0.001"])
+    run_mapshaper(["-i", merged, fields, "-simplify", "visvalingam", "weighted", f"interval={SIMPLIFY_INTERVAL_M}",
+                   "keep-shapes", "-o", dst, "format=geojson", "precision=0.001"])
+    shutil.rmtree(tmp)
     return {f["properties"]["id"]: f["geometry"] for f in read_json(dst)["features"] if f.get("geometry")}
 
 
-# ----------------------------------------------------------- korea clip
 def load_korea(path):
     if not os.path.exists(path):
         return None
@@ -513,6 +565,18 @@ def step_korea(features, korea_path, qid_mode="overlap"):
         got = {f2["properties"]["_pid"]: f2 for f2 in read_json(res)["features"]}
         for nf in feats:
             r = got.get(nf["properties"]["_pid"])
+            # same mapshaper multi-feature bug as in step_coast: a big feature can lose its mainland
+            # when erased together with many others. Re-erase it alone when it lost much area.
+            a0 = geom_area_km2(nf["geometry"])
+            a1 = geom_area_km2(r["geometry"]) if r and r.get("geometry") else 0.0
+            if a0 >= COAST_RETRY_MIN_KM2 and a1 < COAST_RETRY_RATIO * a0:
+                one = os.path.join(kdir, "g%03d_one_in.geojson" % gi)
+                one_out = os.path.join(kdir, "g%03d_one_out.geojson" % gi)
+                write_json(one, fc([nf]))
+                run_mapshaper(["-i", one, "string-fields=id,qid,name,type,_src,_pid", "-erase", clip,
+                               "-o", one_out, "format=geojson", "precision=0.0001"], quiet=True)
+                r1 = read_json(one_out)["features"]
+                r = r1[0] if r1 else None
             if r is None or not r.get("geometry"):
                 stats["fully_erased"] += 1
                 continue

@@ -672,10 +672,10 @@ function pickPerson(id) {
 }
 
 /** 무대: 큰 그림 + 이름·한자·역할·시대·생몰년·이야기·관련 사건·노래·부모용 */
-function renderStage() {
+function renderStage(dir = 0) {
   const root = $('pStage');
   root.textContent = '';
-  root.classList.remove('fade', 'empty');
+  root.classList.remove('fade', 'empty', 'slide-next', 'slide-prev');
   const p = S.sel && S.sel.kind === 'person' ? personById(S.sel.id) : null;
   if (!p) {
     const era = eraById(S.era);
@@ -694,7 +694,7 @@ function renderStage() {
   const era = eraById(p.era);
   root.style.setProperty('--era', era ? era.color : '#667');
   void root.offsetWidth; // 바꿀 때마다 살짝 나타나게
-  root.classList.add('fade');
+  root.classList.add(dir > 0 ? 'slide-next' : dir < 0 ? 'slide-prev' : 'fade');
 
   const fig = el('figure', 'kstage-pic');
   const frame = el('div', 'kstage-frame');
@@ -726,6 +726,74 @@ function renderStage() {
   body.appendChild(parentBlock(p, p.sources, p.more, p.review_note));
 
   root.append(fig, info);
+
+  // 이전/다음 인물 화살표 (맨 앞·맨 뒤에서는 그 쪽 화살표를 그리지 않는다) + 이웃 그림 미리 받기
+  const flat = peopleGroups().flatMap((g) => g.list);
+  const i = flat.findIndex((o) => o.id === p.id);
+  if (i > 0) root.appendChild(stepButton(-1));
+  if (i >= 0 && i < flat.length - 1) root.appendChild(stepButton(1));
+  for (const n of [flat[i - 1], flat[i + 1]]) {
+    const src = n && picOf(n);
+    if (src) new Image().src = versioned(src);
+  }
+}
+
+function stepButton(dir) {
+  const b = el('button', `kstep ${dir < 0 ? 'kstep-prev' : 'kstep-next'}`, dir < 0 ? '‹' : '›');
+  b.type = 'button';
+  b.setAttribute('aria-label', dir < 0 ? '이전 인물' : '다음 인물');
+  b.addEventListener('click', () => stepPerson(dir));
+  return b;
+}
+
+/** 지금 목록(시대·노래 거르기 반영) 순서로 이웃 인물에게 간다. 끝에서는 아무 일도 없다. 기록은 replaceState로만 바꾼다 */
+function stepPerson(dir) {
+  if (S.tab !== 'people' || !S.sel || S.sel.kind !== 'person') return false;
+  const flat = peopleGroups().flatMap((g) => g.list);
+  const i = flat.findIndex((o) => o.id === S.sel.id);
+  const n = flat[i + dir];
+  if (i < 0 || !n) return false;
+  S.back = [];
+  S.sel = { kind: 'person', id: n.id };
+  markRow(true);
+  renderStage(dir);
+  syncUrl();
+  return true;
+}
+
+/** 인물 무대 좌우 밀기(가로로 뚜렷할 때만) + 화살표 키 */
+function wirePersonSwipe() {
+  const box = $('pStage');
+  let sw = null;
+  let eatClickUntil = 0;
+  box.addEventListener('pointerdown', (e) => {
+    if (!e.isPrimary || e.button > 0 || e.target.closest('.kstep')) { sw = null; return; }
+    sw = { id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp };
+  });
+  const end = (e) => {
+    if (!sw || e.pointerId !== sw.id) return;
+    const dx = e.clientX - sw.x;
+    const dy = e.clientY - sw.y;
+    const dt = e.timeStamp - sw.t;
+    sw = null;
+    if (e.type !== 'pointerup' || S.tab !== 'people') return;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5 && dt < 2000) {
+      eatClickUntil = performance.now() + 400;
+      stepPerson(dx < 0 ? 1 : -1);
+    }
+  };
+  box.addEventListener('pointerup', end);
+  box.addEventListener('pointercancel', end);
+  box.addEventListener('click', (e) => {
+    if (performance.now() < eatClickUntil) { e.stopPropagation(); e.preventDefault(); }
+  }, true);
+  document.addEventListener('keydown', (e) => {
+    if (S.tab !== 'people' || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    const t = e.target;
+    if (t && t.closest && t.closest('input, textarea, select, [contenteditable]')) return;
+    if (stepPerson(e.key === 'ArrowRight' ? 1 : -1)) e.preventDefault();
+  });
 }
 
 // ---------- 설명 패널 ----------
@@ -954,6 +1022,7 @@ function wire() {
   for (const b of document.querySelectorAll('.ktabs [role="tab"]')) b.addEventListener('click', () => { if (S.tab !== b.dataset.tab) setTab(b.dataset.tab); });
   wireTrack();
   wireSwipe();
+  wirePersonSwipe();
   $('songOnly').addEventListener('click', () => {
     S.songOnly = !S.songOnly;
     $('songOnly').setAttribute('aria-pressed', S.songOnly ? 'true' : 'false');
