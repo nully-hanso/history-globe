@@ -22,7 +22,12 @@
   "more": [],
   "review_note": "단군 이야기는 건국 신화예요. 실제 인물인지, 건국 연대가 정확한지는 학계에서 달리 보는 의견이 있어 본문은 모두 '전해져요'로 썼어요. 아사달의 위치도 정확히 알려져 있지 않아요.",
   "reviewed": true,
-  "pic": "app/korea/people/p-dangun.webp"
+  "pic": "app/korea/people/p-dangun.webp",
+  "face": [
+   0.508,
+   0.244,
+   0.16
+  ]
  },
  {
   "id": "p-jumong",
@@ -49,7 +54,12 @@
   "more": [],
   "review_note": "대백과 항목은 「동명성왕」이에요. 주몽 이야기는 건국 설화(알에서 태어났다는 이야기 등)가 중심이고 생몰년·건국 연대에 불확실한 점이 있어 '전해져요'로 썼어요. 노래의 '주몽'은 이 인물이에요.",
   "reviewed": true,
-  "pic": "app/korea/people/p-jumong.webp"
+  "pic": "app/korea/people/p-jumong.webp",
+  "face": [
+   0.502,
+   0.241,
+   0.125
+  ]
  },
  {
   "id": "p-onjo",
@@ -75,7 +85,12 @@
   "more": [],
   "review_note": "대백과 항목은 「온조왕」이에요. 백제 건국 시기는 기원전 18년 또는 3세기 후반으로 보는 등 견해가 갈리고, 온조의 아버지가 누구인지도 기록마다 달라서 본문에 넣지 않았어요. 위례성의 정확한 위치도 대략으로만 표시했어요.",
   "reviewed": true,
-  "pic": "app/korea/people/p-onjo.webp"
+  "pic": "app/korea/people/p-onjo.webp",
+  "face": [
+   0.508,
+   0.332,
+   0.199
+  ]
  },
  {
   "id": "p-bak-hyeokgeose",
@@ -102,7 +117,12 @@
   "more": [],
   "review_note": "대백과 항목은 「혁거세거서간」이에요. 알에서 태어났다는 건국 신화가 있어 '전해져요'로 썼어요. 생몰년도 신화의 기록을 따른 것이에요.",
   "reviewed": true,
-  "pic": "app/korea/people/p-bak-hyeokgeose.webp"
+  "pic": "app/korea/people/p-bak-hyeokgeose.webp",
+  "face": [
+   0.637,
+   0.362,
+   0.144
+  ]
  },
  {
   "id": "p-geunchogo",
@@ -128,7 +148,12 @@
   "more": [],
   "review_note": "고구려 고국원왕이 전사했다는 서술은 본문에서 뺐어요(전쟁 장면).",
   "reviewed": true,
-  "pic": "app/korea/people/p-geunchogo.webp"
+  "pic": "app/korea/people/p-geunchogo.webp",
+  "face": [
+   0.507,
+   0.227,
+   0.135
+  ]
  },
  {
   "id": "p-gimsuro",
@@ -152,7 +177,12 @@
   "more": [],
   "review_note": "대백과 항목은 「수로왕」이에요. 건국 설화(알 이야기, 허황옥 이야기)에 바탕한 서술이라 '전해져요'로 썼고, 건국 해 42년도 설화 속 기록이에요.",
   "reviewed": true,
-  "pic": "app/korea/people/p-gimsuro.webp"
+  "pic": "app/korea/people/p-gimsuro.webp",
+  "face": [
+   0.502,
+   0.336,
+   0.218
+  ]
  },
  {
   "id": "p-jangsu",
@@ -178,7 +208,12 @@
   "more": [],
   "review_note": "대백과는 재위를 413~491년, 같은 항목 첫머리는 413~490년으로 적어요. 사망 연도는 491년으로 썼어요. 백제 개로왕 사망 등 전쟁 장면은 뺐어요.",
   "reviewed": true,
-  "pic": "app/korea/people/p-jangsu.webp"
+  "pic": "app/korea/people/p-jangsu.webp",
+  "face": [
+   0.506,
+   0.319,
+   0.209
+  ]
  },
  {
   "id": "p-gwanggaeto",
@@ -205,7 +240,12 @@
   "more": [],
   "review_note": "사망 연도가 비석 기록은 412년, 『삼국사기』는 413년이라 412년으로 쓰고 여기에 적어 둬요. 대백과 항목은 「광개토왕」이에요.",
   "reviewed": true,
-  "pic": "app/korea/people/p-gwanggaeto.webp"
+  "pic": "app/korea/people/p-gwanggaeto.webp",
+  "face": [
+   0.58,
+   0.258,
+   0.109
+  ]
  },
  {
   "id": "p-isabu",
@@ -231,7 +271,12 @@
   "more": [],
   "review_note": "전해 오는 '나무 사자' 이야기는 이번 근거에서 확인하지 않아 쓰지 않았어요.",
   "reviewed": true,
-  "pic": "app/korea/people/p-isabu.webp"
+  "pic": "app/korea/people/p-isabu.webp",
+  "face": [
+   0.51,
+   0.24,
+   0.112
+  ]
  },
  {
   "id": "p-baekgyeol",
@@ -254,7 +299,12 @@
   "more": [],
   "review_note": "이름·생몰년이 알려지지 않았고 영해 박씨 족보는 박문량이라 적는 등 기록이 갈려요. 대백과가 악기를 '가야금'과 '거문고'로 섞어 적어서 본문에는 '악기'라고만 썼어요. 방아악(대악)은 후대에 그렇게 불렸다고 '전해져요'.",
   "reviewed": true,
-  "pic": "app/korea/people/p-baekgyeol.webp"
+  "pic": "app/korea/people/p-baekgyeol.webp",
+  "face": [
+   0.503,
+   0.212,
+   0.138
+  ]
  },
  {
   "id": "p-eulji-mundeok",
@@ -278,7 +328,12 @@
   ],
   "more": [],
   "reviewed": true,
-  "pic": "app/korea/people/p-eulji-mundeok.webp"
+  "pic": "app/korea/people/p-eulji-mundeok.webp",
+  "face": [
+   0.502,
+   0.251,
+   0.137
+  ]
  },
  {
   "id": "p-jinheung",
@@ -304,7 +359,12 @@
   "more": [],
   "review_note": "태어난 해가 534년(또는 526년)으로 기록이 달라요. 대백과 첫 숫자인 534년을 썼어요.",
   "reviewed": true,
-  "pic": "app/korea/people/p-jinheung.webp"
+  "pic": "app/korea/people/p-jinheung.webp",
+  "face": [
+   0.506,
+   0.295,
+   0.166
+  ]
  },
  {
   "id": "p-ureuk",
@@ -329,7 +389,12 @@
   "more": [],
   "review_note": "우륵이 속한 가야는 대가야로 추정된다고 해요(대백과). 생몰년은 알려지지 않았어요.",
   "reviewed": true,
-  "pic": "app/korea/people/p-ureuk.webp"
+  "pic": "app/korea/people/p-ureuk.webp",
+  "face": [
+   0.511,
+   0.288,
+   0.187
+  ]
  },
  {
   "id": "p-muryeong",
@@ -352,7 +417,12 @@
   "more": [],
   "review_note": "무령왕릉(공주 송산리 고분군) 발굴은 이번 근거에서 열어 보지 않아 본문과 사건에 넣지 않았어요. 필요하면 추가 조사해요.",
   "reviewed": true,
-  "pic": "app/korea/people/p-muryeong.webp"
+  "pic": "app/korea/people/p-muryeong.webp",
+  "face": [
+   0.502,
+   0.28,
+   0.175
+  ]
  },
  {
   "id": "p-seondeok",
@@ -378,7 +448,12 @@
   "more": [],
   "review_note": "첨성대가 선덕 여왕 때 세워졌다는 점은 기존 사건 목록(632년)을 따랐고, 대백과 선덕여왕 항목 요약에는 첨성대가 나오지 않아요. 첫 여왕이라는 표현도 이 항목에서 직접 확인하지 못했어요.",
   "reviewed": true,
-  "pic": "app/korea/people/p-seondeok.webp"
+  "pic": "app/korea/people/p-seondeok.webp",
+  "face": [
+   0.503,
+   0.301,
+   0.148
+  ]
  },
  {
   "id": "p-taejong-muyeol",
@@ -403,7 +478,12 @@
   "more": [],
   "review_note": "대백과 개설·가계 위주로 확인했고, 백제 정벌은 의자왕 항목(나당연합군)과 문무왕 항목(660년 소정방과 연합)으로 교차 확인했어요.",
   "reviewed": true,
-  "pic": "app/korea/people/p-taejong-muyeol.webp"
+  "pic": "app/korea/people/p-taejong-muyeol.webp",
+  "face": [
+   0.496,
+   0.316,
+   0.168
+  ]
  },
  {
   "id": "p-uija",
@@ -430,7 +510,12 @@
   "more": [],
   "review_note": "평가가 엇갈릴 수 있는 일화(마지막 모습 등)는 이번 근거에서 확인하지 못해 본문에 넣지 않았어요.",
   "reviewed": true,
-  "pic": "app/korea/people/p-uija.webp"
+  "pic": "app/korea/people/p-uija.webp",
+  "face": [
+   0.503,
+   0.277,
+   0.173
+  ]
  },
  {
   "id": "p-gyebaek",
@@ -456,7 +541,12 @@
   "more": [],
   "review_note": "대백과가 전하는 처자를 직접 죽였다는 대목은 폭력 장면이라 본문에 넣지 않았어요.",
   "reviewed": true,
-  "pic": "app/korea/people/p-gyebaek.webp"
+  "pic": "app/korea/people/p-gyebaek.webp",
+  "face": [
+   0.492,
+   0.268,
+   0.103
+  ]
  },
  {
   "id": "p-gwanchang",
@@ -483,7 +573,12 @@
   "more": [],
   "review_note": "결말(붙잡혔다가 돌려보내진 뒤의 일)은 폭력 장면이라 본문에서 뺐어요. 나이는 대백과 생몰년(645~660)에서 계산한 값이에요.",
   "reviewed": true,
-  "pic": "app/korea/people/p-gwanchang.webp"
+  "pic": "app/korea/people/p-gwanchang.webp",
+  "face": [
+   0.496,
+   0.303,
+   0.131
+  ]
  },
  {
   "id": "p-gim-yusin",
@@ -510,7 +605,12 @@
   ],
   "more": [],
   "reviewed": true,
-  "pic": "app/korea/people/p-gim-yusin.webp"
+  "pic": "app/korea/people/p-gim-yusin.webp",
+  "face": [
+   0.513,
+   0.193,
+   0.092
+  ]
  },
  {
   "id": "p-munmu",
@@ -536,7 +636,12 @@
   "more": [],
   "review_note": "'죽어서 바다의 용이 되어 나라를 지키겠다' 이야기는 이번 근거에서 확인하지 않아 쓰지 않았어요.  시대(남북국)는 프로젝트 시대 구분(676년~)을 따랐어요.",
   "reviewed": true,
-  "pic": "app/korea/people/p-munmu.webp"
+  "pic": "app/korea/people/p-munmu.webp",
+  "face": [
+   0.504,
+   0.282,
+   0.164
+  ]
  },
  {
   "id": "p-wonhyo",
@@ -561,7 +666,12 @@
   "more": [],
   "review_note": "대백과 '원효' 항목은 검색 목록에 안 잡혀서 주소를 직접 찾아 확인했어요(E0040908). 해골 물 이야기 등 설화는 쓰지 않았어요.",
   "reviewed": true,
-  "pic": "app/korea/people/p-wonhyo.webp"
+  "pic": "app/korea/people/p-wonhyo.webp",
+  "face": [
+   0.504,
+   0.264,
+   0.239
+  ]
  },
  {
   "id": "p-hyecho",
@@ -584,7 +694,12 @@
   "more": [],
   "review_note": "여행 경로와 책 발견 경위는 이번 근거에서 자세히 확인하지 않아 간단히만 썼어요.",
   "reviewed": true,
-  "pic": "app/korea/people/p-hyecho.webp"
+  "pic": "app/korea/people/p-hyecho.webp",
+  "face": [
+   0.52,
+   0.224,
+   0.109
+  ]
  },
  {
   "id": "p-uisang",
@@ -607,7 +722,12 @@
   "more": [],
   "review_note": "대백과에 같은 이름의 잡지 항목(E0043251)이 있어 인물 항목(E0043250)으로 확인했어요.",
   "reviewed": true,
-  "pic": "app/korea/people/p-uisang.webp"
+  "pic": "app/korea/people/p-uisang.webp",
+  "face": [
+   0.454,
+   0.235,
+   0.127
+  ]
  },
  {
   "id": "p-seolchong",
@@ -629,7 +749,12 @@
   "more": [],
   "review_note": "'설총이 이두를 만들었다'는 설은 틀린 것으로 대백과가 설명해요. 그래서 '정리했다'로 썼어요. 출생은 654~660년 사이로 보며 655년은 대백과 기본정보 값이에요.",
   "reviewed": true,
-  "pic": "app/korea/people/p-seolchong.webp"
+  "pic": "app/korea/people/p-seolchong.webp",
+  "face": [
+   0.492,
+   0.227,
+   0.157
+  ]
  },
  {
   "id": "p-gim-daeseong",
@@ -654,7 +779,12 @@
   "more": [],
   "review_note": "불국사·석굴암 창건 설화(전생 이야기)가 있어 '전해져요'로 썼어요. 석굴암은 이번 근거에서 확인하지 못했어요.",
   "reviewed": true,
-  "pic": "app/korea/people/p-gim-daeseong.webp"
+  "pic": "app/korea/people/p-gim-daeseong.webp",
+  "face": [
+   0.512,
+   0.332,
+   0.227
+  ]
  },
  {
   "id": "p-dae-joyeong",
@@ -680,7 +810,12 @@
   "more": [],
   "review_note": "대백과 항목은 「고왕」(발해 제1대)이에요. 아버지·건국 과정에 대해 『구당서』와 『오대회요』 기록이 달라요. 발해 건국 위치는 동모산(지금의 중국 지린성 돈화 일대) 대략 위치로 표시했어요.",
   "reviewed": true,
-  "pic": "app/korea/people/p-dae-joyeong.webp"
+  "pic": "app/korea/people/p-dae-joyeong.webp",
+  "face": [
+   0.51,
+   0.307,
+   0.141
+  ]
  },
  {
   "id": "p-jang-bogo",
@@ -706,7 +841,12 @@
   "more": [],
   "review_note": "청해진 설치(828년)는 기존 사건을 따랐어요. 해적 소탕과 정치 참여, 죽음에 이른 경위는 본문에서 뺐어요.",
   "reviewed": true,
-  "pic": "app/korea/people/p-jang-bogo.webp"
+  "pic": "app/korea/people/p-jang-bogo.webp",
+  "face": [
+   0.506,
+   0.203,
+   0.133
+  ]
  },
  {
   "id": "p-choe-chiwon",
@@ -730,7 +870,12 @@
   "more": [],
   "review_note": "대백과가 쓰는 시대 표기가 '통일신라'라 남북국시대 안에 두었어요. 사망 연도는 알려져 있지 않아요(대백과 요약에는 없음).",
   "reviewed": true,
-  "pic": "app/korea/people/p-choe-chiwon.webp"
+  "pic": "app/korea/people/p-choe-chiwon.webp",
+  "face": [
+   0.504,
+   0.21,
+   0.136
+  ]
  },
  {
   "id": "p-wang-geon",
@@ -757,7 +902,12 @@
   "more": [],
   "review_note": "대백과 항목 제목은 「태조」(묘호). 이름은 왕건.",
   "reviewed": true,
-  "pic": "app/korea/people/p-wang-geon.webp"
+  "pic": "app/korea/people/p-wang-geon.webp",
+  "face": [
+   0.507,
+   0.272,
+   0.184
+  ]
  },
  {
   "id": "p-seohui",
@@ -783,7 +933,12 @@
   ],
   "more": [],
   "reviewed": true,
-  "pic": "app/korea/people/p-seohui.webp"
+  "pic": "app/korea/people/p-seohui.webp",
+  "face": [
+   0.499,
+   0.256,
+   0.183
+  ]
  },
  {
   "id": "p-gang-gamchan",
@@ -810,7 +965,12 @@
   "more": [],
   "review_note": "대백과는 1018년 침공과 귀주에서의 큰 승리를 함께 서술. 귀주 대첩을 1019년으로 가르치는 책도 있어 연도 확인 권장.",
   "reviewed": true,
-  "pic": "app/korea/people/p-gang-gamchan.webp"
+  "pic": "app/korea/people/p-gang-gamchan.webp",
+  "face": [
+   0.504,
+   0.36,
+   0.202
+  ]
  },
  {
   "id": "p-choe-chung",
@@ -834,7 +994,12 @@
   ],
   "more": [],
   "reviewed": true,
-  "pic": "app/korea/people/p-choe-chung.webp"
+  "pic": "app/korea/people/p-choe-chung.webp",
+  "face": [
+   0.53,
+   0.353,
+   0.215
+  ]
  },
  {
   "id": "p-yun-gwan",
@@ -860,7 +1025,12 @@
   "more": [],
   "review_note": "출생 연도는 대백과에 '미상'. 9성을 곧 돌려주게 되어 관직에서 물러난 일은 본문에 넣지 않음.",
   "reviewed": true,
-  "pic": "app/korea/people/p-yun-gwan.webp"
+  "pic": "app/korea/people/p-yun-gwan.webp",
+  "face": [
+   0.526,
+   0.245,
+   0.098
+  ]
  },
  {
   "id": "p-jeong-jungbu",
@@ -886,7 +1056,12 @@
   "more": [],
   "review_note": "대백과 정중부 항목 본문 페이지가 서버 오류로 열리지 않아, 검색 결과의 항목 요약문으로 확인함. 출생 연도 미확인(null). 평가가 엇갈리는 인물이라 사실만 간단히 씀.",
   "reviewed": true,
-  "pic": "app/korea/people/p-jeong-jungbu.webp"
+  "pic": "app/korea/people/p-jeong-jungbu.webp",
+  "face": [
+   0.485,
+   0.25,
+   0.154
+  ]
  },
  {
   "id": "p-gim-busik",
@@ -913,7 +1088,12 @@
   "more": [],
   "review_note": "대백과 김부식 항목 본문이 서버 오류로 열리지 않아 검색 결과 요약문으로 확인. 요약문에는 '인종의 명으로 50권 삼국사기 편찬'까지만 있고 편찬 해(1145년)는 확인 못 함(통설). 묘청의 난 진압 등 평가가 엇갈리는 점은 본문에서 뺌.",
   "reviewed": true,
-  "pic": "app/korea/people/p-gim-busik.webp"
+  "pic": "app/korea/people/p-gim-busik.webp",
+  "face": [
+   0.503,
+   0.265,
+   0.182
+  ]
  },
  {
   "id": "p-i-gyubo",
@@ -936,7 +1116,12 @@
   "more": [],
   "review_note": "대백과는 무신 정권에 봉사한 입신출세주의자·보신주의자라는 평가도 소개함. 본문에는 넣지 않음.",
   "reviewed": true,
-  "pic": "app/korea/people/p-i-gyubo.webp"
+  "pic": "app/korea/people/p-i-gyubo.webp",
+  "face": [
+   0.507,
+   0.318,
+   0.175
+  ]
  },
  {
   "id": "p-gangjwa-chilhyeon",
@@ -972,7 +1157,12 @@
   "more": [],
   "review_note": "일곱 명의 생몰년은 열어 보지 못해 생략. 이인로·임춘 항목 본문은 서버 오류로 못 열었고 검색 결과 요약만 확인. 시대는 '고려 후기'로만 표기.",
   "reviewed": true,
-  "pic": "app/korea/people/p-gangjwa-chilhyeon.webp"
+  "pic": "app/korea/people/p-gangjwa-chilhyeon.webp",
+  "face": [
+   0.658,
+   0.333,
+   0.1
+  ]
  },
  {
   "id": "p-jinul",
@@ -996,7 +1186,12 @@
   ],
   "more": [],
   "reviewed": true,
-  "pic": "app/korea/people/p-jinul.webp"
+  "pic": "app/korea/people/p-jinul.webp",
+  "face": [
+   0.501,
+   0.224,
+   0.165
+  ]
  },
  {
   "id": "p-uicheon",
@@ -1022,7 +1217,12 @@
   ],
   "more": [],
   "reviewed": true,
-  "pic": "app/korea/people/p-uicheon.webp"
+  "pic": "app/korea/people/p-uicheon.webp",
+  "face": [
+   0.508,
+   0.26,
+   0.184
+  ]
  },
  {
   "id": "p-gim-yunhu",
@@ -1047,7 +1247,12 @@
   "more": [],
   "review_note": "대백과 본문에서 출생·사망 연도 확인 못 함(null).",
   "reviewed": true,
-  "pic": "app/korea/people/p-gim-yunhu.webp"
+  "pic": "app/korea/people/p-gim-yunhu.webp",
+  "face": [
+   0.505,
+   0.22,
+   0.176
+  ]
  },
  {
   "id": "p-ilyeon",
@@ -1072,7 +1277,12 @@
   "more": [],
   "review_note": "삼국유사 집필 시작은 1277년 즈음(청도 운문사 시기)이라 대백과 요약에 있으나 완성 연도는 확인 못 해 사건 카드는 만들지 않음.",
   "reviewed": true,
-  "pic": "app/korea/people/p-ilyeon.webp"
+  "pic": "app/korea/people/p-ilyeon.webp",
+  "face": [
+   0.504,
+   0.231,
+   0.198
+  ]
  },
  {
   "id": "p-choe-museon",
@@ -1099,7 +1309,12 @@
   ],
   "more": [],
   "reviewed": true,
-  "pic": "app/korea/people/p-choe-museon.webp"
+  "pic": "app/korea/people/p-choe-museon.webp",
+  "face": [
+   0.497,
+   0.286,
+   0.232
+  ]
  },
  {
   "id": "p-gongmin",
@@ -1123,7 +1338,12 @@
   ],
   "more": [],
   "reviewed": true,
-  "pic": "app/korea/people/p-gongmin.webp"
+  "pic": "app/korea/people/p-gongmin.webp",
+  "face": [
+   0.507,
+   0.261,
+   0.145
+  ]
  },
  {
   "id": "p-mun-ikjeom",
@@ -1149,7 +1369,12 @@
   ],
   "more": [],
   "reviewed": true,
-  "pic": "app/korea/people/p-mun-ikjeom.webp"
+  "pic": "app/korea/people/p-mun-ikjeom.webp",
+  "face": [
+   0.539,
+   0.27,
+   0.207
+  ]
  },
  {
   "id": "p-choe-yeong",
@@ -1177,7 +1402,12 @@
   "more": [],
   "review_note": "대백과 요약: 1388년 요동 정벌을 추진했으나 위화도 회군으로 중단되고 최영은 처형됨. 본문에는 넣지 않음.",
   "reviewed": true,
-  "pic": "app/korea/people/p-choe-yeong.webp"
+  "pic": "app/korea/people/p-choe-yeong.webp",
+  "face": [
+   0.498,
+   0.184,
+   0.109
+  ]
  },
  {
   "id": "p-jeong-mongju",
@@ -1202,7 +1432,12 @@
   "more": [],
   "review_note": "고려를 지키려다 세상을 떠난 일(선죽교 일화 등)은 본문에 넣지 않음. 조선 건국과 얽혀 평가가 엇갈리는 부분은 필요하면 more로.",
   "reviewed": true,
-  "pic": "app/korea/people/p-jeong-mongju.webp"
+  "pic": "app/korea/people/p-jeong-mongju.webp",
+  "face": [
+   0.505,
+   0.342,
+   0.24
+  ]
  },
  {
   "id": "p-yang-gyu",
@@ -1226,7 +1461,12 @@
   "more": [],
   "review_note": "생년 미상. 거란 2차 침입(1010~1011) 때 활약한 일로, 해당 사건 id가 기존 목록에 없어 events는 비워 둠(새 사건을 만들 만큼 꼭 필요하진 않다고 판단). 대백과는 구한 백성 3만여 명 등 숫자를 '기록되어 있다'고 적음.",
   "reviewed": true,
-  "pic": "app/korea/people/p-yang-gyu.webp"
+  "pic": "app/korea/people/p-yang-gyu.webp",
+  "face": [
+   0.596,
+   0.285,
+   0.109
+  ]
  },
  {
   "id": "p-taejo",
@@ -1255,7 +1495,12 @@
   ],
   "more": [],
   "reviewed": true,
-  "pic": "app/korea/people/p-taejo.webp"
+  "pic": "app/korea/people/p-taejo.webp",
+  "face": [
+   0.507,
+   0.224,
+   0.138
+  ]
  },
  {
   "id": "p-jeong-dojeon",
@@ -1282,7 +1527,12 @@
   "more": [],
   "review_note": "경복궁 설계 참여는 대백과 항목에서 확인되지 않아 한양 천도 계획(항목에 있음)만 씀.",
   "reviewed": true,
-  "pic": "app/korea/people/p-jeong-dojeon.webp"
+  "pic": "app/korea/people/p-jeong-dojeon.webp",
+  "face": [
+   0.492,
+   0.298,
+   0.192
+  ]
  },
  {
   "id": "p-jeongjong",
@@ -1308,7 +1558,12 @@
   ],
   "more": [],
   "reviewed": true,
-  "pic": "app/korea/people/p-jeongjong.webp"
+  "pic": "app/korea/people/p-jeongjong.webp",
+  "face": [
+   0.508,
+   0.322,
+   0.181
+  ]
  },
  {
   "id": "p-taejong",
@@ -1335,7 +1590,12 @@
   "more": [],
   "review_note": "공신과 외척을 많이 제거한 일 등은 어린이 글에 넣지 않음(왕권 강화로만 요약).",
   "reviewed": true,
-  "pic": "app/korea/people/p-taejong.webp"
+  "pic": "app/korea/people/p-taejong.webp",
+  "face": [
+   0.377,
+   0.281,
+   0.129
+  ]
  },
  {
   "id": "p-sejong",
@@ -1364,7 +1624,12 @@
   ],
   "more": [],
   "reviewed": true,
-  "pic": "app/korea/people/p-sejong.webp"
+  "pic": "app/korea/people/p-sejong.webp",
+  "face": [
+   0.503,
+   0.267,
+   0.189
+  ]
  },
  {
   "id": "p-i-jongmu",
@@ -1391,7 +1656,12 @@
   "more": [],
   "review_note": "대마도 정벌 연도는 '대마도 정벌' 항목(E0014343)의 1419년(세종 1)을 따름. 이종무 항목에는 '세종 즉위년'으로 적혀 연호 표기가 다름.",
   "reviewed": true,
-  "pic": "app/korea/people/p-i-jongmu.webp"
+  "pic": "app/korea/people/p-i-jongmu.webp",
+  "face": [
+   0.527,
+   0.336,
+   0.103
+  ]
  },
  {
   "id": "p-hwang-hui",
@@ -1416,7 +1686,12 @@
   "more": [],
   "review_note": "두문동 은거 이야기 등 일화는 백과에서도 사실 여부를 판단할 수 없다고 하여 본문에 넣지 않음.",
   "reviewed": true,
-  "pic": "app/korea/people/p-hwang-hui.webp"
+  "pic": "app/korea/people/p-hwang-hui.webp",
+  "face": [
+   0.502,
+   0.278,
+   0.156
+  ]
  },
  {
   "id": "p-maeng-sasaeng",
@@ -1441,7 +1716,12 @@
   "more": [],
   "review_note": "대백과: 청백하여 살림을 돌보지 않았고 소 타기를 좋아했으며, 스스로 악기를 만들어 즐겼다고 전해진다(항목에서 확인).",
   "reviewed": true,
-  "pic": "app/korea/people/p-maeng-sasaeng.webp"
+  "pic": "app/korea/people/p-maeng-sasaeng.webp",
+  "face": [
+   0.501,
+   0.321,
+   0.199
+  ]
  },
  {
   "id": "p-jang-yeongsil",
@@ -1466,7 +1746,12 @@
   "more": [],
   "review_note": "백과에는 생몰년이 적혀 있지 않음. 노비 출신 표현은 '동래현의 관노'를 쉽게 풀어 쓴 것.",
   "reviewed": true,
-  "pic": "app/korea/people/p-jang-yeongsil.webp"
+  "pic": "app/korea/people/p-jang-yeongsil.webp",
+  "face": [
+   0.509,
+   0.261,
+   0.173
+  ]
  },
  {
   "id": "p-i-cheon",
@@ -1490,7 +1775,13 @@
   ],
   "more": [],
   "review_note": "목록의 선정 이유(측우기 제작)는 열어 본 이천 항목에서 확인되지 않아 측우기 사건과는 잇지 않음. 자격루는 장영실 항목 근거(이천과 천문기기 제작 협업)로 연결.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-i-cheon.webp",
+  "face": [
+   0.506,
+   0.285,
+   0.182
+  ]
  },
  {
   "id": "p-an-gyeon",
@@ -1509,7 +1800,13 @@
    }
   ],
   "more": [],
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-an-gyeon.webp",
+  "face": [
+   0.503,
+   0.333,
+   0.175
+  ]
  },
  {
   "id": "p-munjong",
@@ -1532,7 +1829,13 @@
    }
   ],
   "more": [],
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-munjong.webp",
+  "face": [
+   0.504,
+   0.253,
+   0.137
+  ]
  },
  {
   "id": "p-danjong",
@@ -1558,7 +1861,13 @@
    }
   ],
   "more": [],
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-danjong.webp",
+  "face": [
+   0.504,
+   0.35,
+   0.163
+  ]
  },
  {
   "id": "p-sejo",
@@ -1585,7 +1894,13 @@
   ],
   "more": [],
   "review_note": "왕위를 빼앗았다는 평가(백과: 계유정난, 단종 핍박)는 본문에 '조카에게서 넘겨받아'로 완곡 처리. 부모가 아이에게 설명할 때 참고.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-sejo.webp",
+  "face": [
+   0.514,
+   0.248,
+   0.153
+  ]
  },
  {
   "id": "p-sayuksin",
@@ -1617,7 +1932,13 @@
   ],
   "more": [],
   "review_note": "이름이 '사육신'으로 굳어진 것은 남효온의 「육신전」 영향이라고 백과에 설명됨. 처형 장면은 쓰지 않음.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-sayuksin.webp",
+  "face": [
+   0.195,
+   0.377,
+   0.096
+  ]
  },
  {
   "id": "p-saengyuksin",
@@ -1649,7 +1970,13 @@
   ],
   "more": [],
   "review_note": "백과 항목의 명단은 원호(元昊)로, 목록의 '원호'와 같은 사람으로 봄. 인물마다 다른 설이 있는지는 열어 보지 않음.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-saengyuksin.webp",
+  "face": [
+   0.206,
+   0.337,
+   0.073
+  ]
  },
  {
   "id": "p-sin-sukju",
@@ -1675,7 +2002,13 @@
   ],
   "more": [],
   "review_note": "단종 폐위 뒤 세조를 섬긴 일로 평가가 엇갈림(절의 문제). 본문 미포함. 열어 본 항목의 '해동제국기' 서술에 따름.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-sin-sukju.webp",
+  "face": [
+   0.508,
+   0.292,
+   0.167
+  ]
  },
  {
   "id": "p-han-myeonghoe",
@@ -1701,7 +2034,13 @@
   ],
   "more": [],
   "review_note": "평가가 엇갈림(계유정난 협력, 사육신 처형 협조, 권세와 부, 사후 부관참시 뒤 신원). 본문은 사실 요약만.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-han-myeonghoe.webp",
+  "face": [
+   0.488,
+   0.307,
+   0.186
+  ]
  },
  {
   "id": "p-han-seokbong",
@@ -1725,7 +2064,13 @@
   ],
   "more": [],
   "review_note": "백과 표제어는 '한호'(석봉은 호). 백과는 서풍을 낮게 평한 대목도 있으나 영향력은 크다고 서술함. 어머니와 떡 썰기 일화는 근거 미확인이라 쓰지 않음.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-han-seokbong.webp",
+  "face": [
+   0.507,
+   0.329,
+   0.168
+  ]
  },
  {
   "id": "p-i-hwang",
@@ -1748,7 +2093,13 @@
    }
   ],
   "more": [],
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-i-hwang.webp",
+  "face": [
+   0.515,
+   0.264,
+   0.145
+  ]
  },
  {
   "id": "p-i-i",
@@ -1772,7 +2123,13 @@
   ],
   "more": [],
   "review_note": "십만양병설은 백과에 개혁안으로 소개되나 사실 여부에 학계 논쟁이 있는 것으로 알려져 본문에 쓰지 않음(이 부분 논쟁 자체는 이번에 열어 보지 않음).",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-i-i.webp",
+  "face": [
+   0.502,
+   0.277,
+   0.171
+  ]
  },
  {
   "id": "p-sin-saimdang",
@@ -1796,7 +2153,12 @@
   ],
   "more": [],
   "reviewed": true,
-  "pic": "app/korea/people/p-sin-saimdang.webp"
+  "pic": "app/korea/people/p-sin-saimdang.webp",
+  "face": [
+   0.501,
+   0.214,
+   0.147
+  ]
  },
  {
   "id": "p-heo-nanseolheon",
@@ -1819,7 +2181,13 @@
    }
   ],
   "more": [],
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-heo-nanseolheon.webp",
+  "face": [
+   0.514,
+   0.232,
+   0.156
+  ]
  },
  {
   "id": "p-im-kkeokjeong",
@@ -1842,7 +2210,13 @@
   ],
   "more": [],
   "review_note": "백과는 '농민무장대 반란의 주모자'로 서술하며 약탈 행위도 기록함. 소설 『임꺽정』의 의적 이미지와 역사 기록의 차이를 부모가 알고 설명하면 좋음. 폭력 장면은 쓰지 않음.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-im-kkeokjeong.webp",
+  "face": [
+   0.512,
+   0.217,
+   0.152
+  ]
  },
  {
   "id": "p-honggildong",
@@ -1864,7 +2238,13 @@
   ],
   "more": [],
   "review_note": "소설 속 인물이라 생몰년이 없어요. 작자를 허균으로 전하지만 백과사전도 확실하지 않다는 의문이 있다고 적고 있어요(본문에는 '허균이 지었다고 전해져요' 수준으로만 쓰는 것을 권해요). 책은 조선 중기 작품이나 목록의 시대를 따라 joseon2로 두었어요.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-honggildong.webp",
+  "face": [
+   0.506,
+   0.221,
+   0.174
+  ]
  },
  {
   "id": "p-hwang-jini",
@@ -1886,7 +2266,13 @@
   ],
   "more": [],
   "review_note": "직접 기록이 거의 없고 일화로 전해지는 인물. 지족선사 일화 등은 본문에 쓰지 않음.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-hwang-jini.webp",
+  "face": [
+   0.513,
+   0.267,
+   0.125
+  ]
  },
  {
   "id": "p-gwak-jaeu",
@@ -1911,7 +2297,13 @@
    }
   ],
   "more": [],
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-gwak-jaeu.webp",
+  "face": [
+   0.534,
+   0.234,
+   0.085
+  ]
  },
  {
   "id": "p-jo-heon",
@@ -1937,7 +2329,13 @@
   ],
   "more": [],
   "review_note": "백과사전은 '문신·학자·의병장'으로 소개해요. 금산 전투의 결말은 지침에 따라 본문에 쓰지 않았어요.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-jo-heon.webp",
+  "face": [
+   0.52,
+   0.367,
+   0.119
+  ]
  },
  {
   "id": "p-gim-simin",
@@ -1963,7 +2361,13 @@
   ],
   "more": [],
   "review_note": "같은 이름의 문신(E0009659)이 따로 있어요. 무신 김시민 항목을 열었어요.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-gim-simin.webp",
+  "face": [
+   0.509,
+   0.248,
+   0.124
+  ]
  },
  {
   "id": "p-i-sunsin",
@@ -1990,7 +2394,12 @@
   ],
   "more": [],
   "reviewed": true,
-  "pic": "app/korea/people/p-i-sunsin.webp"
+  "pic": "app/korea/people/p-i-sunsin.webp",
+  "face": [
+   0.535,
+   0.246,
+   0.148
+  ]
  },
  {
   "id": "p-gwon-yul",
@@ -2016,7 +2425,13 @@
   ],
   "more": [],
   "review_note": "백과사전 분류는 문신이나 장군으로 활약해 role을 '장군'으로 했어요.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-gwon-yul.webp",
+  "face": [
+   0.524,
+   0.253,
+   0.114
+  ]
  },
  {
   "id": "p-nongae",
@@ -2041,7 +2456,13 @@
   ],
   "more": [],
   "review_note": "백과사전에 따르면 논개의 이야기는 구전되다 1620년경부터 기록되기 시작해요. 순국 방식 등 자세한 장면은 아이용 글에서 뺐어요. 신분이 기생이어서 한동안 공식 표창에서 빠졌다가 18세기에 나라가 공식 인정했다는 내용은 더 볼거리로 활용할 수 있어요.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-nongae.webp",
+  "face": [
+   0.515,
+   0.242,
+   0.13
+  ]
  },
  {
   "id": "p-samhaksa",
@@ -2070,7 +2491,13 @@
   ],
   "more": [],
   "review_note": "처형 장면은 쓰지 않았어요. 홍익한이 언제 어떻게 처형되었는지는 설이 갈려요(백과사전). 척화(화해 반대) 입장은 당시에도 최명길 등 주화파와 의견이 갈렸던 만큼, 평가가 궁금하면 '더 볼거리'로 다룰 수 있어요.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-samhaksa.webp",
+  "face": [
+   0.511,
+   0.306,
+   0.12
+  ]
  },
  {
   "id": "p-heo-jun",
@@ -2097,7 +2524,12 @@
   "more": [],
   "review_note": "생년이 자료마다 달라요(허준 항목은 1539년, 같은 사전의 다른 항목은 1546년으로 적음). 항목 첫머리의 1539년을 따랐어요. 『동의보감』은 1610년 완성, 1613년 출간이에요.",
   "reviewed": true,
-  "pic": "app/korea/people/p-heo-jun.webp"
+  "pic": "app/korea/people/p-heo-jun.webp",
+  "face": [
+   0.505,
+   0.223,
+   0.133
+  ]
  },
  {
   "id": "p-an-yongbok",
@@ -2121,7 +2553,13 @@
   ],
   "more": [],
   "review_note": "백과사전은 안용복이 조정에서는 외교 분쟁을 일으킨 죄인으로 비난받았다가 18세기 이후 다시 평가되었다고 적어요. 독도 문제는 지금도 일본이 주장하는 외교 현안이라, 아이용 글은 사실만 짧게 썼어요. 일본에서 받았다는 문서의 해석은 연구자마다 달라요.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-an-yongbok.webp",
+  "face": [
+   0.502,
+   0.232,
+   0.18
+  ]
  },
  {
   "id": "p-gim-mandeok",
@@ -2147,7 +2585,13 @@
   ],
   "more": [],
   "review_note": "기녀 신분에서 상인이 된 이력은 본문에서 뺐어요. 흉년의 해가 1790년부터라는 서술과 1795년이라는 서술이 함께 있어 사건 연도는 1795년으로 했어요.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-gim-mandeok.webp",
+  "face": [
+   0.508,
+   0.248,
+   0.152
+  ]
  },
  {
   "id": "p-bak-munsu",
@@ -2171,7 +2615,13 @@
   ],
   "more": [],
   "review_note": "우리가 아는 '암행어사 박문수' 이야기 가운데 상당수는 설화예요. 백과사전은 별도로 「박문수 설화」 항목을 두어요. 동명이인(E0020692)이 따로 있어요.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-bak-munsu.webp",
+  "face": [
+   0.509,
+   0.285,
+   0.207
+  ]
  },
  {
   "id": "p-yeongjo",
@@ -2195,7 +2645,13 @@
   ],
   "more": [],
   "review_note": "영조 때 사도세자 관련 일은 아이용 글에서 뺐어요. 탕평책의 효과와 한계는 평가가 엇갈려요.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-yeongjo.webp",
+  "face": [
+   0.502,
+   0.267,
+   0.196
+  ]
  },
  {
   "id": "p-jeongjo",
@@ -2223,7 +2679,12 @@
   "more": [],
   "review_note": "백과사전은 정조가 아버지 장헌세자의 묘를 수원으로 옮기고 신도시를 건설한 뜻을 효도로 설명해요. 사도세자의 일은 아이용 글에서 뺐어요.",
   "reviewed": true,
-  "pic": "app/korea/people/p-jeongjo.webp"
+  "pic": "app/korea/people/p-jeongjo.webp",
+  "face": [
+   0.507,
+   0.332,
+   0.215
+  ]
  },
  {
   "id": "p-jeong-seon",
@@ -2247,7 +2708,13 @@
   ],
   "more": [],
   "review_note": "도화서 화원이었다는 주장도 있으나 백과사전은 집안이 사대부 출신이라고 설명해요(본문에서는 신분 언급 안 함).",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-jeong-seon.webp",
+  "face": [
+   0.506,
+   0.309,
+   0.211
+  ]
  },
  {
   "id": "p-gim-hongdo",
@@ -2274,7 +2741,12 @@
   "more": [],
   "review_note": "사망 연도는 백과사전이 '1806년 추정'으로 적어서 life에 '무렵'을 붙였어요. 동명이인 문신(E0011078)이 따로 있어요. 씨름·서당 같은 구체적인 풍속화 제목은 열어 본 항목에서 확인하지 못해 쓰지 않았어요.",
   "reviewed": true,
-  "pic": "app/korea/people/p-gim-hongdo.webp"
+  "pic": "app/korea/people/p-gim-hongdo.webp",
+  "face": [
+   0.505,
+   0.305,
+   0.198
+  ]
  },
  {
   "id": "p-sin-yunbok",
@@ -2296,7 +2768,13 @@
   ],
   "more": [],
   "review_note": "백과사전은 생몰년을 '미상'으로 적어요. 「미인도」 소장처와 서명 문제 등 작품 평가는 더 볼거리로 열 수 있어요.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-sin-yunbok.webp",
+  "face": [
+   0.508,
+   0.321,
+   0.149
+  ]
  },
  {
   "id": "p-bak-jiwon",
@@ -2320,7 +2798,13 @@
   ],
   "more": [],
   "review_note": "동명이인 독립운동가(E0021217)가 따로 있어요. 『열하일기』의 한 해(1780)는 열어 본 항목에서 확인하지 못해 사건 카드를 만들지 않았어요.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-bak-jiwon.webp",
+  "face": [
+   0.498,
+   0.267,
+   0.201
+  ]
  },
  {
   "id": "p-bak-jega",
@@ -2343,7 +2827,13 @@
    }
   ],
   "more": [],
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-bak-jega.webp",
+  "face": [
+   0.506,
+   0.269,
+   0.145
+  ]
  },
  {
   "id": "p-jeong-yakyong",
@@ -2368,7 +2858,12 @@
   "more": [],
   "review_note": "흔히 알려진 '거중기·수원 화성 설계'는 열어 본 항목에서 확인하지 못해 쓰지 않고 사건에도 잇지 않았어요. 천주교(서학)와 관련된 유배 사정은 아이용 글에서 간단히 '먼 곳에서 지내야 했다'로만 표현했어요.",
   "reviewed": true,
-  "pic": "app/korea/people/p-jeong-yakyong.webp"
+  "pic": "app/korea/people/p-jeong-yakyong.webp",
+  "face": [
+   0.498,
+   0.271,
+   0.135
+  ]
  },
  {
   "id": "p-gim-jeonghui",
@@ -2394,7 +2889,13 @@
   ],
   "more": [],
   "review_note": "세한도는 국보로 지정되어 있어요(1974년, 대백과사전 세한도 항목). 제주 유배 기간(9년)은 본문에서 간단히 처리했어요.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-gim-jeonghui.webp",
+  "face": [
+   0.505,
+   0.322,
+   0.204
+  ]
  },
  {
   "id": "p-gim-jeongho",
@@ -2420,7 +2921,13 @@
   ],
   "more": [],
   "review_note": "출생·사망 연도는 백과사전이 '1804년경~1866년 추정'으로 적어요(born/died는 그대로 두고 life에 '무렵' 표기). 생애 기록이 거의 없어 유명한 '옥에 갇혀 죽었다'는 이야기는 쓰지 않았어요. 동명이인 기업인(E0010424)이 따로 있어요.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-gim-jeongho.webp",
+  "face": [
+   0.508,
+   0.302,
+   0.161
+  ]
  },
  {
   "id": "p-gim-byeongyeon",
@@ -2446,7 +2953,13 @@
   ],
   "more": [],
   "review_note": "집안이 홍경래의 난(1811) 때 조부 김익순의 일로 폐족이 되었다는 배경은 아이용 글에 쓰지 않고 사건 연결로만 두었어요. 방랑 이유에 관한 이야기는 설화가 섞여 있어요(백과사전에 「김삿갓 설화」 항목이 따로 있음).",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-gim-byeongyeon.webp",
+  "face": [
+   0.503,
+   0.238,
+   0.206
+  ]
  },
  {
   "id": "p-hong-gyeongnae",
@@ -2472,7 +2985,13 @@
   ],
   "more": [],
   "review_note": "교과서는 이 사건을 농민 봉기로 가르치지만, 백과사전은 '반란'으로 적어요. 지역 차별·세도 정치 등 배경을 부모님이 보충해 주세요. 사망 부분은 아이용 글에서 뺐어요.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-hong-gyeongnae.webp",
+  "face": [
+   0.51,
+   0.286,
+   0.159
+  ]
  },
  {
   "id": "p-gim-daegeon",
@@ -2572,7 +3091,13 @@
   ],
   "more": [],
   "review_note": "대백과 항목명은 「유정」(법명 惟政, 사명당은 호). 1604년 일본 파견 때 포로 쇄환 등을 논의했다고 서술. 몇 명이 돌아왔는지는 열어 본 근거에서 확인하지 못해 쓰지 않음.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-samyeong.webp",
+  "face": [
+   0.52,
+   0.251,
+   0.198
+  ]
  },
  {
   "id": "p-gojong",
@@ -3008,7 +3533,13 @@
   ],
   "more": [],
   "review_note": "1896년과 1906년 두 차례 의병을 일으킴. 최후(부하의 배신으로 숨짐)는 아이용 글에서 뺐음. 평민 출신이라 연합 의병 편성에서 제외된 일은 부모가 알면 좋은 대목.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-sin-dolseok.webp",
+  "face": [
+   0.504,
+   0.29,
+   0.113
+  ]
  },
  {
   "id": "p-son-byeonghui",
@@ -3240,7 +3771,13 @@
   ],
   "more": [],
   "review_note": "평가·기념 문제로 논의가 있었으나(지식 기반, 직접 확인 못함) 본문에는 넣지 않음.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-hong-beomdo.webp",
+  "face": [
+   0.474,
+   0.272,
+   0.137
+  ]
  },
  {
   "id": "p-gim-jwajin",
@@ -3263,7 +3800,13 @@
    }
   ],
   "more": [],
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-gim-jwajin.webp",
+  "face": [
+   0.517,
+   0.173,
+   0.1
+  ]
  },
  {
   "id": "p-ji-cheongcheon",

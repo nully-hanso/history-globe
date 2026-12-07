@@ -561,7 +561,19 @@ function personPic(p, cls) {
   img.alt = '';
   img.decoding = 'async';
   img.draggable = false;
-  if (cls === 'kpic-thumb') img.loading = 'lazy';
+  if (cls === 'kpic-thumb') {
+    img.loading = 'lazy';
+    // face: [가운데 x, 가운데 y (그림 폭·높이 대비), 얼굴 폭 (그림 폭 대비)] → 동그라미에 얼굴이 크게 오게 자른다
+    const f = Array.isArray(p.face) && p.face.length === 3 && p.face.every((v) => Number.isFinite(v) && v > 0 && v < 1) ? p.face : null;
+    if (f) {
+      const w = 46 / Math.max(f[2], 0.05);            // 얼굴이 동그라미 폭의 46% (모자·머리까지 보이게)
+      const cy = f[1] - 0.35 * f[2] * (600 / 804);    // 가운데를 얼굴보다 조금 위로
+      img.classList.add('kpic-face');
+      img.style.width = `${w}%`;
+      img.style.left = `${50 - f[0] * w}%`;
+      img.style.top = `${50 - cy * w * (804 / 600)}%`;
+    }
+  }
   img.addEventListener('error', fallback, { once: true });
   img.src = versioned(src);
   box.appendChild(img);

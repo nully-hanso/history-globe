@@ -27,11 +27,11 @@ FIELDS = {"id": str, "en": str, "sex": str, "state": str, "age": str, "build": s
 PERSONA_MAX_SHARE = 0.40   # 한 state 안 한 성격 최대 비율 (5명 이상인 state만)
 STERN_MAX_SHARE = 0.20     # 단호(stern)는 더 적게
 SHARE_MIN_GROUP = 5
-PROMPT_MAX = 1100  # Flow는 1034자 테스트 설명문도 잘 받음 (2026-12-07)
+PROMPT_MAX = 1200  # Flow는 1093자 테스트 설명문도 잘 받음 (2026-12-07)
 
-# 그림체: 4등신 손그림 동화책 (2026-12-07 결정). 머리 위 8%, 얼굴 20% 높이 → 썸네일 고정 자르기.
+# 그림체: 손그림 동화책, 불투명 과슈 (2026-12-07 결정: 수채 → 과슈). 머리 위 8%, 얼굴 20% 높이 → 썸네일 고정 자르기.
 SUFFIX = ("Hand-drawn storybook illustration, about {heads} heads tall{heroic}, full body standing, slightly uneven "
-          "pencil-and-ink outlines, soft gouache and watercolor, gentle paper texture, warm colors, "
+          "pencil-and-ink outlines, rich opaque gouache painting with visible brush strokes and matte layered color, gentle paper texture, warm colors, "
           "plain soft cream background, head top 8% from top, face at 20% height, {who}, "
           "no text, no writing on any object, not copied from any portrait")
 
@@ -51,6 +51,7 @@ PERSONA_FACE = {
 # 등신(heads): 기본 4. 건장한 장군은 5 (2026-12-07 이순신 테스트: 5가 가장 건장, 6은 차이 작음).
 HEADS = (4, 5)
 BODY_5 = "with broad shoulders, a broad chest, long legs and a small head"
+BODY_5_F = "tall and strong with long legs and a small head"
 
 # 나이 → 얼굴
 AGE_FACE = {
@@ -108,7 +109,8 @@ CLOTHES = {
                 "official": "a Korean robe mixed with an early Western coat",
                 "default": "a hanbok with a black gat or an early Western suit"},
     "ilje": {"woman": "a 1920s white jeogori and long skirt",
-             "general": "an independence army uniform and cap",
+             "general": "a plain padded cotton Korean independence army jacket with cloth buttons, "
+                        "cloth leg wraps and a soft round cloth cap",
              "monk": "a Buddhist monk robe",
              "default": "a 1920s-30s Western suit or durumagi coat"},
     "modern": {"default": "a 1950s Western suit"},
@@ -209,7 +211,7 @@ def prompt(row, person):
     with_prop = prop if prop.startswith(RAW_PROP_PREFIX) else "holding " + prop
     body = ""
     if row["heads"] == 5:
-        body = BODY_5 + ", "
+        body = (BODY_5_F if row["sex"] == "f" else BODY_5) + ", "
     parts = [f"Character {row['id']}: {row['en']}",
              f"{figure(row)} {body}{AGE_FACE[row['age']]}, wearing {clothes(row, person)} in {row['color']} tones",
              row["face"], PERSONA_FACE[row["persona"]],
@@ -219,7 +221,7 @@ def prompt(row, person):
     n = row["count"]
     who = "single character" if n == 1 else ("two characters" if n == 2 else
                                              f"small group of {NUM_WORD.get(n, n)} characters")
-    heroic = ", heroic build" if row["heads"] == 5 else ""
+    heroic = ", heroic build, realistic tall adult proportions, not chibi, not childlike" if row["heads"] == 5 else ""
     text = ", ".join(parts) + ". " + SUFFIX.format(who=who, heads=row["heads"], heroic=heroic)
     if row["pose"]:  # 자세가 있으면 '그냥 서 있기' 대신 힘 있는 자세
         text = text.replace("full body standing,", "full body standing in a bold heroic stance,")
