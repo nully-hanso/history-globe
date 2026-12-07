@@ -54,6 +54,11 @@
 }
 .qbig-icon { font-size: 120px; line-height: 1.1; }
 .qbig-icon.small { font-size: 54px; }
+.qpic { position: relative; margin: 0 auto 6px; }
+.qpic img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; }
+.qpic-person { height: min(300px, 38vh); aspect-ratio: 600 / 804; max-width: 100%; border-radius: 20px; overflow: hidden; background: #f7eedb; }
+.qpic-person img { width: 100%; object-fit: cover; }
+.qpic-landmark { width: 100%; height: min(260px, 34vh); filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.35)); }
 .qbig-text { margin: 4px 0 0; font-size: 30px; font-weight: 850; }
 .qclue { margin: 8px auto 0; max-width: 560px; font-size: 21px; line-height: 1.6; text-align: left; color: #f5f8fd; word-break: keep-all; }
 .qask { margin: 16px 0 18px; font-size: 25px; font-weight: 800; word-break: keep-all; }

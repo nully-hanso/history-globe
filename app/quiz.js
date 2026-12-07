@@ -76,17 +76,27 @@ const MAKERS = {
     const pool = D.countries.map((c) => ({ iso: c.iso, name: c.name_ko }));
     const others = shuffle(pool.filter((c) => c.iso !== a.iso), r).slice(0, 2);
     const opts = shuffle([{ iso: a.iso, name: a.country_ko }, ...others], r);
-    return { kind: 'landmark', big: '🏛️', bigText: a.name_ko, ask: `${a.name_ko}${josa(a.name_ko, '은', '는')} 어느 나라에 있을까요?`, answer: a.country_ko, options: opts.map((c) => c.name), optionFlags: opts.map((c) => flagOf(c.iso)), after: null };
+    return { kind: 'landmark', big: '🏛️', img: landmarkPic(a), bigText: a.name_ko, ask: `${a.name_ko}${josa(a.name_ko, '은', '는')} 어느 나라에 있을까요?`, answer: a.country_ko, options: opts.map((c) => c.name), optionFlags: opts.map((c) => flagOf(c.iso)), after: null };
   },
   person(r) {
-    const usable = D.people.filter((p) => p.kid_text && p.role !== '이야기 속 인물' && p.role !== '모둠');
+    const usable = D.people.filter((p) => p.kid_text && p.role !== '이야기 속 인물' && p.role !== '모둠' && personPic(p));
     const a = usable[Math.floor(r() * usable.length)];
     const sameEra = usable.filter((p) => p.era === a.era && p.id !== a.id);
     const pool = sameEra.length >= 2 ? sameEra : usable.filter((p) => p.id !== a.id);
     const others = shuffle(pool, r).slice(0, 2);
-    return { kind: 'person', big: '🧑‍🏫', bigText: maskName(a), ask: '이 사람은 누구일까요?', answer: a.name_ko, options: shuffle([a, ...others], r).map((p) => p.name_ko), after: null, personId: a.id };
+    return { kind: 'person', big: '🧑‍🏫', img: personPic(a), bigText: maskName(a), ask: '이 사람은 누구일까요?', answer: a.name_ko, options: shuffle([a, ...others], r).map((p) => p.name_ko), after: null, personId: a.id };
   },
 };
+
+/** 그림 경로 검사: 같은 사이트 안의 상대 경로 그림 파일만 (없으면 null → 이모지로) */
+function safePic(s) {
+  s = typeof s === 'string' ? s.trim() : '';
+  return /^[a-z0-9][\w\-./]*\.(webp|png|jpe?g)$/i.test(s) && !s.includes('..') && !s.includes('//') ? s : null;
+}
+/** 인물 그림 (한국사 탭과 같은 그림) */
+function personPic(p) { return safePic(p.pic); }
+/** 랜드마크 그림 (랜드마크 탭 카드와 같은 장난감 모형 그림) */
+function landmarkPic(l) { return /^[a-z0-9-]+$/.test(l.id || '') ? `app/landmarks/cand/${l.id}.webp` : null; }
 
 /** 받침이 있으면 a, 없으면 b (괄호 등 한글이 아닌 끝 글자는 앞 한글로 본다) */
 function josa(word, a, b) {
@@ -182,7 +192,20 @@ function play(mode, n, seed, isDaily = false) {
     head.appendChild(dots);
     main.appendChild(head);
     const card = el('section', `qcard k-${q.kind}`);
-    card.appendChild(el('div', q.bigText ? 'qbig-icon small' : 'qbig-icon', q.big));
+    if (q.img) {
+      // 그림을 못 불러오면 원래 이모지로 바꾼다
+      const fig = el('div', `qpic qpic-${q.kind}`);
+      const img = document.createElement('img');
+      img.alt = '';
+      img.decoding = 'async';
+      img.draggable = false;
+      img.addEventListener('error', () => fig.replaceWith(el('div', 'qbig-icon small', q.big)), { once: true });
+      img.src = versioned(q.img);
+      fig.appendChild(img);
+      card.appendChild(fig);
+    } else {
+      card.appendChild(el('div', q.bigText ? 'qbig-icon small' : 'qbig-icon', q.big));
+    }
     if (q.bigText) card.appendChild(el('p', q.kind === 'person' ? 'qclue' : 'qbig-text', q.bigText));
     card.appendChild(el('h2', 'qask', q.ask));
     const opts = el('div', 'qopts');
