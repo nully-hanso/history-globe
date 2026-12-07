@@ -140,6 +140,7 @@
   "face": "short neat beard, round full face",
   "color": "crimson",
   "prop": "a big open book with plain blank pages",
+  "pose": "",
   "persona": "wise",
   "bg": "",
   "count": 1,
@@ -151,7 +152,8 @@
 - `prop`·`face`·`bg`는 영어로 짧게(설명문에 그대로 들어감). `note`는 한국어 메모.
 - `persona`: 얼굴 설정 시트의 여섯 값 중 하나. 예전 `mood` 칸은 없앴다(표정은 persona가 정함).
 - `heads`: 등신, 4 또는 5(위 '그림체').
-- 설명문은 `Character <id>:`로 시작하고 900자를 넘지 않는다(check가 검사).
+- `pose`: 비워 두면 소품을 들고 서 있는 모습. 채우면 소품 대신 이 자세가 설명문에 "commanding pose: …"로 들어가고, 서 있는 자세도 "bold heroic stance"가 된다. 지금은 이순신만: 한 팔을 뻗어 바다를 가리키며 지휘하고, 다른 손은 칼집에 든 칼에 얹고, 망토가 날림(2026-12-07 부모 선택, 깃발 자세는 흰 깃발이 항복처럼 보여 뺌). 이때 `prop`은 겹침 검사용으로만 쓴다.
+- 설명문은 `Character <id>:`로 시작하고 1100자를 넘지 않는다(check가 검사).
 - `bg`: 작은 배경 요소 하나(없으면 빈칸).
 - `count`: 그림 속 사람 수(모둠·두 사람 인물).
 - `skip`: 그림을 만들지 않을 사람(이완용).

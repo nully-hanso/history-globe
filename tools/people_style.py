@@ -23,11 +23,11 @@ BUILDS = ["small", "slim", "average", "sturdy", "round"]
 PERSONAS = ["gentle", "brave", "wise", "cheerful", "stern", "curious"]
 SEXES = ["m", "f", "group"]
 FIELDS = {"id": str, "en": str, "sex": str, "state": str, "age": str, "build": str, "heads": int, "face": str,
-          "color": str, "prop": str, "persona": str, "bg": str, "count": int, "skip": bool, "note": str}
+          "color": str, "prop": str, "pose": str, "persona": str, "bg": str, "count": int, "skip": bool, "note": str}
 PERSONA_MAX_SHARE = 0.40   # 한 state 안 한 성격 최대 비율 (5명 이상인 state만)
 STERN_MAX_SHARE = 0.20     # 단호(stern)는 더 적게
 SHARE_MIN_GROUP = 5
-PROMPT_MAX = 900  # Flow는 905자 테스트 설명문도 잘 받음 (2026-12-07)
+PROMPT_MAX = 1100  # Flow는 1034자 테스트 설명문도 잘 받음 (2026-12-07)
 
 # 그림체: 4등신 손그림 동화책 (2026-12-07 결정). 머리 위 8%, 얼굴 20% 높이 → 썸네일 고정 자르기.
 SUFFIX = ("Hand-drawn storybook illustration, about {heads} heads tall{heroic}, full body standing, slightly uneven "
@@ -212,14 +212,18 @@ def prompt(row, person):
         body = BODY_5 + ", "
     parts = [f"Character {row['id']}: {row['en']}",
              f"{figure(row)} {body}{AGE_FACE[row['age']]}, wearing {clothes(row, person)} in {row['color']} tones",
-             row["face"], PERSONA_FACE[row["persona"]], with_prop]
+             row["face"], PERSONA_FACE[row["persona"]],
+             f"commanding pose: {row['pose']}" if row["pose"] else with_prop]
     if row["bg"]:
         parts.append(f"{row['bg']} in the background")
     n = row["count"]
     who = "single character" if n == 1 else ("two characters" if n == 2 else
                                              f"small group of {NUM_WORD.get(n, n)} characters")
     heroic = ", heroic build" if row["heads"] == 5 else ""
-    return ", ".join(parts) + ". " + SUFFIX.format(who=who, heads=row["heads"], heroic=heroic)
+    text = ", ".join(parts) + ". " + SUFFIX.format(who=who, heads=row["heads"], heroic=heroic)
+    if row["pose"]:  # 자세가 있으면 '그냥 서 있기' 대신 힘 있는 자세
+        text = text.replace("full body standing,", "full body standing in a bold heroic stance,")
+    return text
 
 
 def check():
