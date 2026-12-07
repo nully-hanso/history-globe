@@ -22,29 +22,36 @@ AGES = ["child", "teen", "young", "adult", "middle", "old"]
 BUILDS = ["small", "slim", "average", "sturdy", "round"]
 PERSONAS = ["gentle", "brave", "wise", "cheerful", "stern", "curious"]
 SEXES = ["m", "f", "group"]
-FIELDS = {"id": str, "en": str, "sex": str, "state": str, "age": str, "build": str, "face": str,
+FIELDS = {"id": str, "en": str, "sex": str, "state": str, "age": str, "build": str, "heads": int, "face": str,
           "color": str, "prop": str, "persona": str, "bg": str, "count": int, "skip": bool, "note": str}
 PERSONA_MAX_SHARE = 0.40   # 한 state 안 한 성격 최대 비율 (5명 이상인 state만)
 STERN_MAX_SHARE = 0.20     # 단호(stern)는 더 적게
 SHARE_MIN_GROUP = 5
-PROMPT_MAX = 800
+PROMPT_MAX = 900  # Flow는 905자 테스트 설명문도 잘 받음 (2026-12-07)
 
 # 그림체: 4등신 손그림 동화책 (2026-12-07 결정). 머리 위 8%, 얼굴 20% 높이 → 썸네일 고정 자르기.
-SUFFIX = ("Hand-drawn storybook illustration, about 4 heads tall, full body standing, slightly uneven "
+SUFFIX = ("Hand-drawn storybook illustration, about {heads} heads tall{heroic}, full body standing, slightly uneven "
           "pencil-and-ink outlines, soft gouache and watercolor, gentle paper texture, warm colors, "
           "plain soft cream background, head top 8% from top, face at 20% height, {who}, "
           "no text, no writing on any object, not copied from any portrait")
 
 # 얼굴 설정 시트: 성격 → 눈·눈썹·입 (PEOPLE-STYLE.md '얼굴 설정 시트')
 PERSONA_FACE = {
-    "gentle": "soft slightly droopy round eyes, softly curved thin eyebrows, small kind closed smile",
+    # 2026-12-07 부모 선택: 온화 A (처진 눈은 우울해 보여서 뺌)
+    "gentle": "warm gentle eyes with softly lifted outer corners, relaxed curved eyebrows, "
+              "warm smile with lifted rosy cheeks",
     "brave": "large bright eyes with a steady forward gaze, thick straight eyebrows slanting slightly upward, "
              "firm confident closed mouth",
-    "wise": "calm narrow almond eyes, long smooth eyebrows, faint thoughtful smile",
+    # 2026-12-07 부모 선택: 사려 깊음 A
+    "wise": "calm almond eyes smiling at the corners, long smooth eyebrows, gentle knowing smile",
     "cheerful": "crescent smiling eyes, high arched eyebrows, wide open happy smile showing a little teeth",
     "stern": "slightly upturned focused eyes, thick eyebrows, straight calm mouth, resolute, not angry",
     "curious": "wide round sparkling eyes, raised eyebrows, small open mouth, a small surprised-happy look",
 }
+# 등신(heads): 기본 4. 건장한 장군은 5 (2026-12-07 이순신 테스트: 5가 가장 건장, 6은 차이 작음).
+HEADS = (4, 5)
+BODY_5 = "with broad shoulders, a broad chest, long legs and a small head"
+
 # 나이 → 얼굴
 AGE_FACE = {
     "child": "age 7, round chubby face, big eyes",
@@ -200,15 +207,19 @@ def figure(row):
 def prompt(row, person):
     prop = row["prop"]
     with_prop = prop if prop.startswith(RAW_PROP_PREFIX) else "holding " + prop
+    body = ""
+    if row["heads"] == 5:
+        body = BODY_5 + ", "
     parts = [f"Character {row['id']}: {row['en']}",
-             f"{figure(row)} {AGE_FACE[row['age']]}, wearing {clothes(row, person)} in {row['color']} tones",
+             f"{figure(row)} {body}{AGE_FACE[row['age']]}, wearing {clothes(row, person)} in {row['color']} tones",
              row["face"], PERSONA_FACE[row["persona"]], with_prop]
     if row["bg"]:
         parts.append(f"{row['bg']} in the background")
     n = row["count"]
     who = "single character" if n == 1 else ("two characters" if n == 2 else
                                              f"small group of {NUM_WORD.get(n, n)} characters")
-    return ", ".join(parts) + ". " + SUFFIX.format(who=who)
+    heroic = ", heroic build" if row["heads"] == 5 else ""
+    return ", ".join(parts) + ". " + SUFFIX.format(who=who, heads=row["heads"], heroic=heroic)
 
 
 def check():
@@ -228,7 +239,7 @@ def check():
         for k, t in FIELDS.items():
             if not isinstance(r[k], t) or (t is int and isinstance(r[k], bool)):
                 errors.append(f"{tag}: {k} 형식이 {t.__name__}이 아님")
-        for k, allowed in (("state", STATES), ("age", AGES), ("build", BUILDS), ("persona", PERSONAS), ("sex", SEXES)):
+        for k, allowed in (("heads", HEADS), ("state", STATES), ("age", AGES), ("build", BUILDS), ("persona", PERSONAS), ("sex", SEXES)):
             if r[k] not in allowed:
                 errors.append(f"{tag}: {k}={r[k]!r} 허용값 아님")
         for k in ("en", "face", "color", "prop"):
