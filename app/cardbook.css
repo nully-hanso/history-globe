@@ -187,5 +187,8 @@
   #cardBox:not([hidden]) { animation: cb-fade 0.3s ease-out; }
 }
 @keyframes cb-fade { from { background-color: rgba(5, 10, 25, 0); } }
+/* 닫는 중: 바탕은 걷히고 아래 단추 줄은 먼저 사라진다 */
+#cardBox.closing { background-color: rgba(5, 10, 25, 0); -webkit-backdrop-filter: none; backdrop-filter: none; transition: background-color 0.3s ease-in; pointer-events: none; }
+#cardBox.closing .cardbox-bar { opacity: 0; transition: opacity 0.15s; }
 .cbpic-main, .cbpic-lent { will-change: transform; }
 .cbshelf::-webkit-scrollbar { display: none; }
