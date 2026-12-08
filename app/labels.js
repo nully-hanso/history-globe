@@ -176,95 +176,74 @@ export function textWidth(text, font, sizePx) {
   return w;
 }
 
-// ---- 핀 이름표 자리(겹치면 옆으로 빼고 선으로 잇기) ----
-// 자리 후보: 핀 바로 아래 → 위 → 오른쪽 → 왼쪽 → (선으로 잇는) 조금 먼 8방향 → 더 먼 8방향.
-// 가까운 4자리는 선 없이, 먼 자리는 핀 점에서 이름표 가장자리까지 선(lead)을 긋는다.
-const PIN_GAP = 14; // 점 가운데에서 이름표까지(가까운 자리)
-const LEAD_R = [44, 72, 104]; // 먼 자리: 점 가운데에서 이름표 가장자리까지 거리(px)
-const LEAD_DIRS = [90, 30, 150, -30, -150, -90, 0, 180].map((d) => [Math.cos((d * Math.PI) / 180), Math.sin((d * Math.PI) / 180)]);
+// ---- 핀 묶기와 이름표 자리 ----
+// 화면에서 가까운 핀은 숫자 묶음 핀 하나로(globe.js), 이름표는 혼자 선 핀 바로 옆에만 붙인다(긴 연결선 없음).
+const PIN_GAP = 14; // 점 가운데에서 이름표까지
+const DIAG = 0.72;
 
-/** 이름표 가운데 자리 후보 [dx, dy, lead] (화면 y는 아래가 +) */
+/** 이름표 가운데 자리 후보 [dx, dy] (화면 y는 아래가 +): 아래 → 위 → 오른쪽 → 왼쪽 → 네 대각선 */
 export function pinLabelSpots(w, h) {
-  const out = [
-    [0, PIN_GAP + h / 2, false],
-    [0, -(PIN_GAP + h / 2), false],
-    [PIN_GAP + w / 2, 0, false],
-    [-(PIN_GAP + w / 2), 0, false],
+  const g = PIN_GAP * DIAG;
+  return [
+    [0, PIN_GAP + h / 2],
+    [0, -(PIN_GAP + h / 2)],
+    [PIN_GAP + w / 2, 0],
+    [-(PIN_GAP + w / 2), 0],
+    [g + w / 2, g + h / 2],
+    [-(g + w / 2), g + h / 2],
+    [g + w / 2, -(g + h / 2)],
+    [-(g + w / 2), -(g + h / 2)],
   ];
-  for (const r of LEAD_R) {
-    for (const [cx, cy] of LEAD_DIRS) out.push([Math.round(cx * r) + Math.sign(Math.round(cx * 100)) * (w / 2), Math.round(cy * r) + Math.sign(Math.round(cy * 100)) * (h / 2), true]);
-  }
-  return out;
 }
 
 /**
  * 핀 이름표 놓기(앞 순서부터). 핀 점·이미 놓은 이름표·화면 밖과 겹치지 않는 첫 후보를 고른다.
  * @param labels [{ x, y, w, h, force }] 핀 화면 자리와 이름표 크기(null이면 건너뜀). force면 자리가 없어도 아래에 둔다
  * @param dots [{ x, y }] 모든 보이는 핀 점, dotBox 점 둘레(px), bounds { w, h } 화면 크기
- * @returns [{ dx, dy, lead } | null] dx·dy = 핀에서 이름표 가운데까지
+ * @returns [{ dx, dy } | null] dx·dy = 핀에서 이름표 가운데까지
  */
 export function placePinLabels(labels, dots, dotBox, bounds, pad = 3) {
-  const placed = dots.map((d) => ({ l: d.x - dotBox / 2, r: d.x + dotBox / 2, t: d.y - dotBox / 2, b: d.y + dotBox / 2 }));
-  const hits = (r) => placed.some((p) => r.l < p.r && r.r > p.l && r.t < p.b && r.b > p.t);
+  // 점 자리(cx, cy를 적어 둬서 이름표 자기 점은 막지 않게. 자기 점과의 간격은 PIN_GAP이 정한다)
+  const placed = dots.map((d) => ({ l: d.x - dotBox / 2, r: d.x + dotBox / 2, t: d.y - dotBox / 2, b: d.y + dotBox / 2, cx: d.x, cy: d.y }));
   return labels.map((b) => {
     if (!b) return null;
-    for (const [dx, dy, lead] of pinLabelSpots(b.w, b.h)) {
+    const hits = (r) => placed.some((p) => !(p.cx === b.x && p.cy === b.y) && r.l < p.r && r.r > p.l && r.t < p.b && r.b > p.t);
+    for (const [dx, dy] of pinLabelSpots(b.w, b.h)) {
       const cx = b.x + dx;
       const cy = b.y + dy;
       const r = { l: cx - b.w / 2 - pad, r: cx + b.w / 2 + pad, t: cy - b.h / 2 - pad, b: cy + b.h / 2 + pad };
       if (bounds && (r.l < 0 || r.t < 0 || r.r > bounds.w || r.b > bounds.h)) continue;
       if (hits(r)) continue;
       placed.push(r);
-      return { dx, dy, lead };
+      return { dx, dy };
     }
     if (!b.force) return null;
     const dy = PIN_GAP + b.h / 2;
     placed.push({ l: b.x - b.w / 2, r: b.x + b.w / 2, t: b.y + dy - b.h / 2, b: b.y + dy + b.h / 2 });
-    return { dx: 0, dy, lead: false };
+    return { dx: 0, dy };
   });
 }
 
-/** 선: 점 가장자리(반지름 r0)에서 이름표 가장자리까지. { len, angle(도) } */
-export function leadLine(dx, dy, w, h, r0 = 10) {
-  const d = Math.hypot(dx, dy);
-  if (d < 1) return { len: 0, angle: 0 };
-  // 이름표 가운데에서 가장자리까지 같은 방향 거리
-  const s = Math.min(dx ? (w / 2) / Math.abs(dx) : Infinity, dy ? (h / 2) / Math.abs(dy) : Infinity);
-  return { len: Math.max(0, d * (1 - Math.min(1, s)) - r0), angle: (Math.atan2(dy, dx) * 180) / Math.PI };
-}
-
 /**
- * 거의 같은 자리의 핀(화면에서 minDist보다 가까움)을 둥글게 벌려 놓는다. 점마다 { px, py } 옮김.
- * 묶음의 첫 핀 자리를 가운데로, 위에서부터 시계 방향으로 고르게 놓는다. 혼자인 핀은 { 0, 0 }.
+ * 화면에서 minDist보다 가까운 핀끼리 묶는다(사슬로 이어지면 한 묶음). 묶음마다 핀 번호 목록.
+ * 혼자인 핀도 [i] 하나짜리 묶음으로 돌려준다. 순서는 처음 나온 핀 순서.
  */
-export function spreadClusters(points, minDist = 22) {
+export function clusterPoints(points, minDist = 34) {
   const n = points.length;
-  const group = new Array(n).fill(-1);
+  const seen = new Array(n).fill(false);
   const groups = [];
   for (let i = 0; i < n; i++) {
-    if (group[i] >= 0) continue;
+    if (seen[i]) continue;
+    seen[i] = true;
     const g = [i];
-    group[i] = groups.length;
-    // 묶음에 든 핀 중 하나와 가까우면 같은 묶음(사슬)
     for (let k = 0; k < g.length; k++) {
       const a = points[g[k]];
       for (let j = i + 1; j < n; j++) {
-        if (group[j] >= 0) continue;
-        if (Math.hypot(points[j].x - a.x, points[j].y - a.y) < minDist) { group[j] = groups.length; g.push(j); }
+        if (seen[j]) continue;
+        if (Math.hypot(points[j].x - a.x, points[j].y - a.y) < minDist) { seen[j] = true; g.push(j); }
       }
     }
     groups.push(g);
   }
-  const out = points.map(() => ({ px: 0, py: 0 }));
-  for (const g of groups) {
-    if (g.length < 2) continue;
-    const cx = g.reduce((s, i) => s + points[i].x, 0) / g.length;
-    const cy = g.reduce((s, i) => s + points[i].y, 0) / g.length;
-    const r = Math.max(minDist * 0.75, (minDist * g.length) / (2 * Math.PI) + 4);
-    g.forEach((i, k) => {
-      const a = -Math.PI / 2 + (2 * Math.PI * k) / g.length;
-      out[i] = { px: Math.round(cx + r * Math.cos(a) - points[i].x), py: Math.round(cy + r * Math.sin(a) - points[i].y) };
-    });
-  }
-  return out;
+  return groups;
 }
