@@ -91,3 +91,125 @@ feature.properties:
 - 화면은 `data/manifest.json`을 읽고, 현재 연도에 맞는 조각만 불러온다.
 - 데이터가 아직 없으면 `dev-fixtures/`의 작은 견본으로 돌아가야 한다(화면 담당이 만든다).
 - 이름 표시 순서: 큐레이션 설명의 `name_ko` → `names.json` → 영어 `name`.
+
+---
+
+# 카드 (2026-12 재설계, 초안 — 확정 전)
+
+설계 문서: 「세계사 지구본 카드 구조 재설계안」. 카드 4종(사건·인물·나라·장소)이 같은 뼈대를 쓴다.
+**이 절과 `content/cards/`, `data/cards.json`의 형식은 '카드 데이터 기반' 담당만 고친다.** 다른 담당은 읽기만 하고, 필드가 더 필요하면 요청한다.
+
+## 파일과 흐름
+```
+content/cards/events.json   ┐
+content/cards/people.json   │  손으로 고치는 원본 (카드 배열, id 순서는 자유)
+content/cards/nations.json  │
+content/cards/places.json   ┘
+        │  python3 -I tools/build_cards.py      (검사: tools/validate_cards.py)
+        ├─▶ data/cards.json            화면이 읽는 합본 (반대 방향 링크·계산 필드 포함)
+        └─▶ 옛 형식 파일(아래 '옮기는 동안')  지금 화면이 그대로 돌게
+```
+- 원본으로 옮긴 뒤에는 **옛 형식 파일을 손으로 고치지 않는다**(다음 빌드 때 덮인다). 검토 표시(`reviewed`)·그림(`pic`, `face`)도 `content/cards/`에 쓴다.
+
+## 공통 필드 (4종 모두)
+```json
+{
+  "id": "e-salsu-612",
+  "type": "event",
+  "name_ko": "살수 대첩",
+  "when":  { "from": 612, "to": 612, "text": "612년", "basis": null },
+  "where": { "lat": 39.6, "lng": 125.6, "region": "korea", "text": "청천강 하류(대략)" },
+  "kid_text": "6살에게 읽어 주는 2~3문장, 해요체",
+  "hidden": [ { "text": "을지문덕", "to": "p-eulji-mundeok" } ],
+  "pic": null,
+  "links": [ { "to": "n-goguryeo", "rel": "…" } ],
+  "tags": ["era:samguk", "page:korea"],
+  "sources": [ { "title": "한국민족문화대백과사전 「살수대첩」", "url": "https://…" } ],
+  "more": [],
+  "reviewed": false,
+  "review_note": null
+}
+```
+| 필드 | 규칙 |
+|---|---|
+| `id` | 접두사 `e-` 사건, `p-` 인물, `n-` 나라, `l-` 장소 + 영문 소문자·숫자·하이픈. **지금 쓰는 사건·인물 id는 그대로.** 랜드마크는 지금 id 앞에 `l-`. 한 번 정한 id는 바꾸지 않는다(링크가 끊긴다). |
+| `type` | `event` · `person` · `nation` · `place`. id 접두사와 맞아야 한다. |
+| `name_ko` | 한국 교과서 표기. |
+| `when` | `from`/`to`는 정수 연도(기원전 음수, 0년 없음, 양 끝 포함). 모르면 `null`(인물 생몰년 등). 한 해면 `from = to`. `text`는 아이에게 보이는 말("기원전 2560년 무렵"), `basis`는 그 숫자를 고른 근거(부모용). 자연 장소는 `when: null`. |
+| `where` | `lat`/`lng` 소수점 3자리까지. `region`은 `korea` `east-asia` `south-asia` `middle-east` `europe` `africa` `americas` `oceania` 중 하나. 인물은 주된 활동지 한 곳, 나라는 수도(없으면 중심). `text`는 위치 설명(선택). |
+| `kid_text` | 2~3문장, 해요체. 전설은 "~라고 전해져요". |
+| `hidden` | 카드를 뒤집었을 때 가려 둘 말 **2~3개**. `text`는 `kid_text` 안에 글자 그대로 있어야 하고 서로 겹치지 않는다. `to`는 그 말이 가리키는 다른 카드 id(되도록 채움, 맞는 카드가 없으면 `null`). 비어 있으면(`[]`) 가리기 없이 보인다. |
+| `pic` | 그림 경로. 없어도 공개할 수 있다(`null`). 흑백은 화면이 만든다(컬러 원본만 저장). |
+| `links` | 손으로 잇는 관계. **한쪽에만 적는다**(아래 rel 표의 방향대로). 반대쪽은 빌드가 만든다. 카드당 6개 안팎. |
+| `tags` | `era:<한국사 시대 id>`, `song:100`·`song:40`, `page:korea`(지금 한국사 화면에 나오는 것) 등. 목록은 `content/cards/tags.json`. |
+| `sources` | `{title, url}` 배열. 직접 열어 본 주소만. |
+| `more` | '더 볼거리' `{title, url, kind, note}` (지금 형식 그대로). |
+| `reviewed`, `review_note` | 지금 규칙 그대로(`false`면 `?dev=1`에서만 보임). |
+
+시간 축('같은 때 다른 곳')과 장소 축('이곳에서는')은 **저장하지 않고** `when`·`where`로 계산한다.
+
+## 종류별 필드
+**사건 `event`** — 공통만.
+
+**인물 `person`**
+```json
+{ "hanja": "乙支文德", "role": "장군", "face": [0.5, 0.24, 0.16], "members": null }
+```
+- `when.from`/`to` = 태어난 해/죽은 해, `when.text` = 지금의 `life`.
+- `face` = 그림 안 얼굴 자리 `[x, y, 반지름]`(0~1). `members` = 묶음 인물(사육신 등)의 이름 목록, 아니면 `null`.
+- `hanja`는 한자 또는 원어 이름(세계 인물).
+
+**나라 `nation`** — 역사 속 나라와 오늘의 나라를 한 종류로.
+```json
+{ "qids": ["Q28370"], "iso": null, "capital_ko": null,
+  "period": "기원전 37년 ~ 668년", "influence_note": null, "wiki_ko": "https://ko.wikipedia.org/wiki/고구려",
+  "lineage": null }
+```
+- `qids` = 지구본 영토와 잇는 위키데이터 번호(여러 개 가능: 돌궐처럼 데이터가 둘로 나뉜 경우). 영토가 없으면 `[]`.
+- `iso`·`capital_ko` = 오늘의 나라만(국기는 `iso`로 화면이 찾는다).
+- `lineage` = **교과서가 계보로 가르치는 나라만** 손으로 잇는 하위 연표. 오늘의 나라 카드에 옛 나라 id를 시간 순서로 적는다(예: 대한민국 → `["n-gojoseon", "n-buyeo", "n-goguryeo", "n-baekje", "n-silla", "n-gaya", "n-balhae", "n-goryeo", "n-joseon", "n-daehan-empire"]`). 겹치는 시대가 있으면 그대로 적고 화면이 줄을 나눈다. 나머지는 `null`.
+- 사라진 나라의 **'지금은 어느 나라 땅'**은 저장하지 않는다. 빌드가 `where` 좌표가 오늘 어느 나라 안인지 계산해 `now_in`에 넣는다.
+
+**장소 `place`**
+```json
+{ "kind": "built", "fact": null, "note": "한 줄", "place_text": "대한민국 경주", "iso": "KR", "model": null }
+```
+- `kind`: `built`(지은 것) / `nature`(자연, `when: null`, 대신 `fact`).
+- 지금 `landmarks.json`의 `year`·`yearText`·`yearBasis` → `when.from`·`when.text`·`when.basis`. `era`(신라 등) → `tags`.
+- `model` = 3D 모형 경로(있는 4곳만).
+- 사건과 겹치던 10곳(피라미드·만리장성·병마용·콜로세움·파르테논·에펠탑·파나마 운하·불국사·경복궁·화성)은 장소 카드 하나로 합쳤다. 옛 사건 id는 `aliases`에 남겨 옛 링크가 그대로 찾아온다: `"aliases": ["e-giza-pyramid-2560"]`.
+
+## links와 rel (8개)
+| rel | 방향 (적는 쪽 → 가리키는 쪽) | 화면 말 (앞 / 반대쪽) | 예 |
+|---|---|---|---|
+| `founded` | 인물 → 나라 | 세웠어요 / 세운 사람 | 왕건 → 고려 |
+| `ruled` | 인물 → 나라 | 다스렸어요 / 다스린 사람 | 세종 → 조선 |
+| `led` | 인물 → 사건 | 이끌었어요 / 이끈 사람 | 이순신 → 한산도 대첩 |
+| `took_part` | 인물 → 사건 | 함께했어요 / 함께한 사람 | 유관순 → 3·1 운동 |
+| `made` | 인물 → 사건 | 만들었어요 / 만든 사람 | 세종 → 훈민정음 창제 |
+| `built` | 인물·나라 → 장소 | 지었어요 / 지은 사람·나라 | 김대성 → 불국사 |
+| `happened_at` | 사건 → 장소 | 여기서 일어났어요 / 여기서 일어난 일 | 3·1 운동 → 탑골 공원 |
+| `met` | 인물 → 인물 | 만났어요·겨뤘어요 (양쪽 같음) | 을지문덕 → 수 양제 |
+- 목록 밖 rel, 방향이 틀린 종류 짝은 검사에서 오류다. rel을 늘리려면 이 표부터 고친다.
+- 링크 하나는 확인할 사실 하나다. 근거가 카드의 `sources`에 없으면 링크에 `"source": {title, url}`을 붙인다.
+
+## data/cards.json (빌드 결과, 화면이 읽는 것)
+```json
+{ "built": "2026-12-08", "rels": { "led": { "ko": "이끌었어요", "back_ko": "이끈 사람" } },
+  "tags": { "era:goryeo": { "name": "고려", "from": 918, "to": 1391, "color": "#…" } },
+  "cards": [ { …원본 필드…, "back": [ { "from": "p-yi-sun-sin", "rel": "led" } ], "now_in": "n-korea" } ] }
+```
+- `back` = 다른 카드가 이 카드를 가리킨 링크(빌드가 만듦). `now_in` = 좌표가 오늘 속한 나라 카드 id(계산, 바다·모름은 `null`).
+- `aliases`로 들어온 옛 id도 찾을 수 있게 `"alias": { "e-giza-pyramid-2560": "l-giza-pyramid" }` 표를 함께 둔다.
+
+## 검사 (tools/validate_cards.py) — 오류면 빌드 중단
+- id 겹침·접두사·형식, `type`과 접두사 불일치
+- `links[].to`, `hidden[].to`, `lineage`, `aliases`가 없는 id를 가리킴
+- rel 목록 밖, 종류 짝 틀림, 같은 링크 두 번
+- 연도: `from > to`, 0년. 인물이 태어나기 전이나 죽은 뒤의 사건에 `led`/`took_part`/`made`(오류). 인물이 살던 때와 나라의 때가 겹치지 않는 `founded`/`ruled`(오류). 생몰년이 `null`이면 그 검사는 건너뛴다.
+- `hidden[].text`가 `kid_text`에 없음, 4개 이상(경고)
+- `region`·`tags`가 목록 밖, 좌표 범위 밖
+- 경고만: `where` 비어 있음, `sources` 비어 있음, `hidden` 비어 있음
+
+## 옮기는 동안 (옛 형식 파일)
+`build_cards.py`가 지금 화면이 읽는 파일을 **지금과 같은 모양 그대로** 계속 만든다: `content/events.json`, `content/korea/events.json`(`page:korea` 태그), `content/korea/people.json`, `content/descriptions.json`, `content/quiz/countries.json`, `content/landmarks.json`. 장소로 합친 10곳은 옛 `events.json`에도 사건으로 다시 써 준다. 화면이 모두 `data/cards.json`으로 옮겨지면 이 출력을 끈다.
