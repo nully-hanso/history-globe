@@ -127,7 +127,8 @@ function grayCanvas(img, w, h, fit) {
  *   names: { id: name_ko } lookup이 없을 때 쓰는 이름표
  *   rels: rel 화면 말 표(없으면 RELS)
  *   placeholder(card): 그림 없을 때 넣을 요소(실루엣·아이콘). 없으면 종류 글자.
- *   onOpenCard(id): 열린 문을 눌렀을 때
+ *   onOpenCard(id): 열린 문·이어진 카드를 눌렀을 때
+ *   linksOf(card): 이어진 카드 묶음 [{key,title,items:[{id,word,type}]}] (app/cardlinks.js)
  *   onCollect(id): 처음 컬러가 되었을 때
  */
 export function createCard(card, opts = {}) {
@@ -435,22 +436,45 @@ export function createCard(card, opts = {}) {
     renderRelated();
   }
 
-  // 숨은 말을 모두 찾으면 '이어진 카드'(links + back)를 보여 준다.
-  // 먼저 보이면 숨은 말의 답이 드러나므로 다 찾은 뒤에만.
+  // 이어진 카드: 처음부터 보인다(카드 하나에서 다른 카드로 넘나들기).
+  // 묶음은 opts.linksOf(card)가 주면 그것(저장된 관계 + 때·곳 계산, app/cardlinks.js), 없으면 저장된 관계만.
+  // 아직 안 연 가린 말의 답이 되는 카드(그 말로 이어지는 카드, 이름이 그 말과 겹치는 카드)는 열 때까지 숨긴다.
   const related = el('div', 'hcard-related');
+  const TO_KO = { event: '사건', person: '인물', nation: '나라', place: '장소' };
+  function relatedGroups() {
+    if (opts.linksOf) return opts.linksOf(card) || [];
+    const items = relatedOf(card, rels).map((r) => {
+      const c = opts.lookup && opts.lookup(r.id);
+      return { id: r.id, word: r.word, type: c ? c.type : '' };
+    });
+    return items.length ? [{ key: 'rel', title: '이어진 카드', items: items.slice(0, MAX_RELATED) }] : [];
+  }
+  function spoils(id) {
+    const name = nameOf(id) || '';
+    return hidden.some((h, i) => {
+      if (st.opened.has(i)) return false;
+      if (h.to && h.to === id) return true;
+      const t = (h.text || '').trim();
+      return t.length >= 2 && name.length >= 2 && (name.includes(t) || t.includes(name));
+    });
+  }
   function renderRelated() {
     related.replaceChildren();
-    if (!hidden.every((_, i) => st.opened.has(i))) return;
-    const doorIds = new Set(hidden.map((h) => h.to).filter(Boolean));
-    const items = relatedOf(card, rels).filter((r) => !doorIds.has(r.id) && nameOf(r.id));
-    if (!items.length) return;
-    related.append(el('div', 'hcard-related-t', '이어진 카드'));
-    for (const r of items.slice(0, MAX_RELATED)) {
-      const b = el('button', 'hcard-rel');
-      b.type = 'button';
-      b.append(el('span', 'hcard-rel-w', r.word), el('span', 'hcard-rel-n', nameOf(r.id)));
-      b.addEventListener('click', () => opts.onOpenCard && opts.onOpenCard(r.id));
-      related.append(b);
+    const doorIds = new Set(hidden.filter((h, i) => h.to && st.opened.has(i)).map((h) => h.to));
+    for (const g of relatedGroups()) {
+      const items = g.items.filter((r) => !doorIds.has(r.id) && nameOf(r.id) && !spoils(r.id));
+      if (!items.length) continue;
+      const box = el('div', `hcard-relgroup g-${g.key}`);
+      box.append(el('div', 'hcard-related-t', g.title));
+      for (const r of items) {
+        const b = el('button', `hcard-rel to-${r.type || 'x'}`);
+        b.type = 'button';
+        b.setAttribute('aria-label', `${r.word} ${nameOf(r.id)} ${TO_KO[r.type] || ''} 카드 보기`.trim());
+        b.append(el('span', 'hcard-rel-w', r.word), el('span', 'hcard-rel-n', nameOf(r.id)));
+        b.addEventListener('click', () => opts.onOpenCard && opts.onOpenCard(r.id));
+        box.append(b);
+      }
+      related.append(box);
     }
   }
 
@@ -508,7 +532,16 @@ export function createCard(card, opts = {}) {
   }
   foot.append(flipBack);
 
-  back.prepend(bhead, text, allDone, doors, related, foot);
+  // 글·문·이어진 카드는 가운데 칸에서 위아래로 밀어 본다(카드 크기는 그대로)
+  const bbody = el('div', 'hcard-bbody');
+  bbody.append(text, allDone, doors, related);
+  // 아래에 더 있으면 끝을 흐리게(밀어 보라는 표시)
+  const markMore = () => bbody.classList.toggle('more-below', bbody.scrollTop + bbody.clientHeight < bbody.scrollHeight - 4);
+  bbody.addEventListener('scroll', markMore, { passive: true });
+  if (typeof ResizeObserver === 'function') new ResizeObserver(markMore).observe(bbody);
+  const relObs = new MutationObserver(markMore);
+  relObs.observe(related, { childList: true });
+  back.prepend(bhead, bbody, foot);
 
   function setFlipped(on) {
     root.classList.toggle('flipped', on);

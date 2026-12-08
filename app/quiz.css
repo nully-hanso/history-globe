@@ -588,3 +588,75 @@
 .qretry { margin: 0 0 6px; font-size: 15px; font-weight: 800; color: var(--q-accent); word-break: keep-all; }
 .qtile-due { font-size: 12.5px; color: var(--q-text-soft); }
 .qtile:not(.locked) .qtile-due { color: var(--q-ink-soft); }
+
+/* ---------- 끝 화면: 이번에 나온 카드 다시 보기 ---------- */
+.qagain { margin: 14px 0 6px; }
+.qagain-t { margin: 0 0 8px; font-size: 16px; font-weight: 800; color: var(--q-accent); }
+.qagain-strip { display: flex; gap: 10px; overflow-x: auto; padding: 6px 4px 10px; justify-content: safe center; touch-action: pan-x; -webkit-overflow-scrolling: touch; }
+.qagain-tile { flex: none; width: 118px; }
+.qagain-tile.was-wrong { box-shadow: 0 0 0 3px var(--q-wrong); }
+.qrow-small { margin-top: 10px; }
+.qrow-small .qbtn { min-height: 48px; font-size: 16px; padding: 0 18px; }
+
+/* 퀴즈 안 큰 카드: 나라 카드 아래 '옛날에는 어땠을까?' */
+.cardbox-slot.has-extra {
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+  max-height: calc(100dvh - 150px); overflow-y: auto; overscroll-behavior: contain; padding: 4px 4px 10px;
+}
+.cardbox-extra.qera-box {
+  width: min(480px, 86vw); padding: 12px 14px; border-radius: 18px;
+  background: rgba(14, 24, 60, 0.92); border: 2px solid var(--q-gold-soft);
+}
+.cardbox-extra .qera-map { min-height: 160px; }
+
+/* ---------- 폰 세로: 그림 위, 묻는 글·보기·다음 아래 한 줄로 ---------- */
+/* 위 '촘촘히' 묶음(.qstage 50% 2단)이 760px 규칙을 덮던 것을 여기서 다시 덮는다 */
+@media (max-width: 760px) and (orientation: portrait), (max-width: 560px) {
+  .qplay { gap: 6px; }
+  .qprogress { gap: 8px; }
+  .qquit { width: 44px; height: 44px; min-height: 44px; font-size: 20px; flex: none; }
+  .qdots { gap: 4px; padding: 5px 8px; min-width: 0; }
+  .qdot { width: 13px; height: 13px; font-size: 11px; }
+  .qcount { white-space: nowrap; font-size: 15px; }
+  .qstage, .qstage.is-answer { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 12px; padding: 4px 0; }
+  .qq-left { height: 100%; }
+  .qq-pic { padding: 12px; border-radius: 26px; }
+  .qq-flag { width: min(240px, 64vw); }
+  .qq-portrait { height: min(100%, 36vh); }
+  .qq-landmark { max-height: 34vh; }
+  .qq-side { justify-content: flex-start; gap: 10px; }
+  .qask { font-size: 22px; text-align: center; margin: 0; }
+  .qclue { font-size: 15px; -webkit-line-clamp: 3; }
+  .qopts { gap: 9px; }
+  .qopt { min-height: 56px; font-size: 19px; padding: 0 54px 0 16px; }
+  .qq-side .qa-badge { padding: 8px 12px; }
+  .qq-side .qa-mark { width: 40px; height: 40px; font-size: 22px; }
+  .qq-side .qa-text { font-size: 20px; }
+  .qa-row .ghost { min-height: 60px; padding: 0 16px; font-size: 17px; }
+  .qa-row .next { min-height: 60px; font-size: 24px; }
+  .qcv.in-stage .qcv-name { font-size: 22px; padding: 4px 20px; }
+  .qresult { padding: 18px 12px; }
+}
+
+/* ---------- 가로 폰(낮은 화면): 2단 그대로, 글·보기를 높이에 맞춰 줄인다 ---------- */
+@media (max-height: 500px) and (orientation: landscape) {
+  .qplay { gap: 4px; }
+  .qquit { width: 40px; height: 40px; min-height: 40px; font-size: 18px; }
+  .qdot { width: 12px; height: 12px; font-size: 10px; }
+  .qstage, .qstage.is-answer { grid-template-columns: 42% minmax(0, 1fr); gap: 14px; padding: 2px 4px; }
+  .qq-pic { padding: 8px; border-radius: 20px; }
+  .qq-flag { width: min(220px, 100%); }
+  .qq-side { gap: 6px; }
+  .qask { font-size: 19px; }
+  .qclue { font-size: 14px; padding: 6px 10px; -webkit-line-clamp: 2; }
+  .qopts { gap: 5px; }
+  .qopt { min-height: 42px; font-size: 17px; border-radius: 14px; }
+  .qq-side .qa-badge { padding: 2px 10px; }
+  .qq-side .qa-mark { width: 30px; height: 30px; font-size: 17px; }
+  .qq-side .qa-text { font-size: 17px; }
+  .qa-row { margin-top: 0; }
+  .qa-row .ghost, .qa-row .next { min-height: 44px; }
+  .qrosette { transform: scale(0.7); transform-origin: top right; }
+  .qa-row .next { font-size: 20px; }
+  .qcv.in-stage .qcv-name { font-size: 19px; }
+}

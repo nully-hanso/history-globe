@@ -17,6 +17,7 @@ import { createChronicle, filterOf } from './chronicle.js';
 import { createCardPeek } from './cardpeek.js';
 import { silhouetteSvg } from './nopic.js';
 import { createCardBox } from './cardbox.js';
+import { makeLinker } from './cardlinks.js';
 import { createModelViewer, hasModel } from './model3d.js';
 import { cardSpan } from './cardsdata.js';
 // 3D 랜드마크(landmarks3d.js)는 지구본 화면에서 뺐다: 따로 테마 화면에서 다시 쓴다
@@ -768,6 +769,7 @@ function setupViewSwitch() {
   cardBox = createCardBox($('cardBox'), {
     lookup: (id) => data.cardById(id),
     rels: () => data.cardRels,
+    linksOf: makeLinker(() => data.cards.values(), { rels: data.cardRels, visible: (c) => c.reviewed === true || DEV }),
     hasModel,
     onModel: (c) => modelViewer.open(c),
     onGlobe: (c) => { cardBox.close(); showCardOnGlobe(c); },

@@ -371,20 +371,49 @@
   box-shadow: 0 0 0 1px rgba(42, 36, 25, 0.2);
 }
 
-/* 이어진 카드(숨은 말을 다 찾은 뒤) */
-.hcard-related { display: flex; flex-wrap: wrap; gap: calc(var(--w) * 0.016); margin-top: calc(var(--w) * 0.03); }
+/* 뒷면 가운데 칸: 글·문·이어진 카드. 넘치면 이 칸만 위아래로 민다 */
+.hcard-bbody {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  flex-direction: column;
+  margin: 0 calc(var(--w) * -0.02);
+  padding: 0 calc(var(--w) * 0.02) calc(var(--w) * 0.02);
+  scrollbar-width: thin;
+}
+.hcard-bbody .hcard-doors { margin-top: 0; }
+.hcard-bbody.more-below {
+  -webkit-mask-image: linear-gradient(#000 82%, transparent);
+          mask-image: linear-gradient(#000 82%, transparent);
+}
+
+/* 이어진 카드: 묶음(이어진 카드 / 그때 그곳 / 같은 때 다른 곳)마다 한 줄 제목 + 칩.
+   칩 왼쪽 색 띠 = 가는 카드의 종류 색(인물 주황, 사건 파랑, 나라 초록, 장소 황토) */
+.hcard-related { display: flex; flex-direction: column; gap: calc(var(--w) * 0.03); margin-top: calc(var(--w) * 0.05); }
 .hcard-related:empty { display: none; }
-.hcard-related-t { width: 100%; font-size: calc(var(--w) * 0.026); font-weight: 800; color: var(--ink-dim); }
+.hcard-relgroup { display: flex; flex-wrap: wrap; gap: calc(var(--w) * 0.016); }
+.hcard-related-t { width: 100%; font-size: calc(var(--w) * 0.03); font-weight: 800; color: var(--ink-dim); }
 .hcard-rel {
+  --to: #8a7d66;
   display: flex; flex-direction: column; align-items: flex-start;
+  text-align: left;
   background: #fffaf0 !important;
-  box-shadow: 0 0 0 1.5px var(--tc-soft) inset;
+  box-shadow: 0 0 0 1.5px rgba(42, 36, 25, 0.14) inset, calc(var(--w) * 0.012) 0 0 0 var(--to) inset;
   border-radius: calc(var(--w) * 0.018) !important;
-  padding: 0.45em 0.8em !important;
+  padding: 0.5em 0.85em 0.5em 1.1em !important;
+  min-height: calc(var(--w) * 0.09);
   animation: hcard-pop 0.5s ease-out;
 }
-.hcard-rel-w { font-size: calc(var(--w) * 0.022); color: var(--tc); font-weight: 700; }
-.hcard-rel-n { font-size: calc(var(--w) * 0.03); font-weight: 800; }
+.hcard-rel.to-person { --to: #c4572f; }
+.hcard-rel.to-event  { --to: #2f5d8a; }
+.hcard-rel.to-nation { --to: #2c7a6c; }
+.hcard-rel.to-place  { --to: #8a6d1f; }
+.hcard-rel:active { transform: scale(0.96); }
+.hcard-rel-w { font-size: calc(var(--w) * 0.024); color: var(--to); font-weight: 700; }
+.hcard-rel-n { font-size: calc(var(--w) * 0.033); font-weight: 800; line-height: 1.25; }
 
 /* 보이지 않는 면은 누르지 못하게(뒷면이 앞면 단추를 가로채지 않게) */
 .hcard:not(.flipped) .hcard-back,

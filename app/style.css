@@ -1564,3 +1564,13 @@ a.home-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
   .chr-head { flex: none; flex-wrap: nowrap; margin: 0; padding: 0 2px; }
   .chr-filters { flex: none; margin: 0; }
 }
+/* 큰 카드 단추 줄: 좁은 화면에서는 두 줄로 */
+.cardbox-bar { flex-wrap: wrap; justify-content: center; max-width: 96vw; }
+@media (max-width: 560px) { .cardbox-btn { min-height: 44px; padding: 0 14px; font-size: 15px; } }
+/* 가로 폰(낮은 화면): 카드 옆에 단추를 세로로 세워 카드를 화면 높이만큼 */
+@media (max-height: 500px) and (orientation: landscape) {
+  .cardbox { flex-direction: row; gap: 12px; }
+  .cardbox .hcard { --w: min(480px, calc((100dvh - 20px) * 5 / 7)); }
+  .cardbox-bar { flex-direction: column; flex-wrap: nowrap; max-width: 40vw; }
+  .cardbox-btn { min-height: 42px; font-size: 15px; padding: 0 14px; }
+}
