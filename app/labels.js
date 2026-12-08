@@ -180,7 +180,7 @@ export function textWidth(text, font, sizePx) {
 // 자리 후보: 핀 바로 아래 → 위 → 오른쪽 → 왼쪽 → (선으로 잇는) 조금 먼 8방향 → 더 먼 8방향.
 // 가까운 4자리는 선 없이, 먼 자리는 핀 점에서 이름표 가장자리까지 선(lead)을 긋는다.
 const PIN_GAP = 14; // 점 가운데에서 이름표까지(가까운 자리)
-const LEAD_R = [44, 72]; // 먼 자리: 점 가운데에서 이름표 가장자리까지 거리(px)
+const LEAD_R = [44, 72, 104]; // 먼 자리: 점 가운데에서 이름표 가장자리까지 거리(px)
 const LEAD_DIRS = [90, 30, 150, -30, -150, -90, 0, 180].map((d) => [Math.cos((d * Math.PI) / 180), Math.sin((d * Math.PI) / 180)]);
 
 /** 이름표 가운데 자리 후보 [dx, dy, lead] (화면 y는 아래가 +) */
@@ -231,4 +231,40 @@ export function leadLine(dx, dy, w, h, r0 = 10) {
   // 이름표 가운데에서 가장자리까지 같은 방향 거리
   const s = Math.min(dx ? (w / 2) / Math.abs(dx) : Infinity, dy ? (h / 2) / Math.abs(dy) : Infinity);
   return { len: Math.max(0, d * (1 - Math.min(1, s)) - r0), angle: (Math.atan2(dy, dx) * 180) / Math.PI };
+}
+
+/**
+ * 거의 같은 자리의 핀(화면에서 minDist보다 가까움)을 둥글게 벌려 놓는다. 점마다 { px, py } 옮김.
+ * 묶음의 첫 핀 자리를 가운데로, 위에서부터 시계 방향으로 고르게 놓는다. 혼자인 핀은 { 0, 0 }.
+ */
+export function spreadClusters(points, minDist = 22) {
+  const n = points.length;
+  const group = new Array(n).fill(-1);
+  const groups = [];
+  for (let i = 0; i < n; i++) {
+    if (group[i] >= 0) continue;
+    const g = [i];
+    group[i] = groups.length;
+    // 묶음에 든 핀 중 하나와 가까우면 같은 묶음(사슬)
+    for (let k = 0; k < g.length; k++) {
+      const a = points[g[k]];
+      for (let j = i + 1; j < n; j++) {
+        if (group[j] >= 0) continue;
+        if (Math.hypot(points[j].x - a.x, points[j].y - a.y) < minDist) { group[j] = groups.length; g.push(j); }
+      }
+    }
+    groups.push(g);
+  }
+  const out = points.map(() => ({ px: 0, py: 0 }));
+  for (const g of groups) {
+    if (g.length < 2) continue;
+    const cx = g.reduce((s, i) => s + points[i].x, 0) / g.length;
+    const cy = g.reduce((s, i) => s + points[i].y, 0) / g.length;
+    const r = Math.max(minDist * 0.75, (minDist * g.length) / (2 * Math.PI) + 4);
+    g.forEach((i, k) => {
+      const a = -Math.PI / 2 + (2 * Math.PI * k) / g.length;
+      out[i] = { px: Math.round(cx + r * Math.cos(a) - points[i].x), py: Math.round(cy + r * Math.sin(a) - points[i].y) };
+    });
+  }
+  return out;
 }

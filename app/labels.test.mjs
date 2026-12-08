@@ -23,3 +23,13 @@ assert.ok(edge[0].dy < 0);
 const ln = leadLine(60, 0, 80, 19);
 assert.equal(Math.round(ln.len), 10); assert.equal(ln.angle, 0);
 console.log('labels: 핀 이름표 자리 — 통과');
+
+// 같은 자리 핀 두 개는 벌려 놓는다(점끼리 22px 이상)
+import { spreadClusters } from './labels.js';
+const pts = [{ x: 100, y: 100 }, { x: 100, y: 100 }, { x: 300, y: 300 }];
+const sp = spreadClusters(pts, 22);
+const p0 = { x: 100 + sp[0].px, y: 100 + sp[0].py };
+const p1 = { x: 100 + sp[1].px, y: 100 + sp[1].py };
+assert.ok(Math.hypot(p0.x - p1.x, p0.y - p1.y) >= 22, '벌림');
+assert.deepEqual(sp[2], { px: 0, py: 0 }, '혼자인 핀은 그대로');
+console.log('labels: 같은 자리 핀 벌리기 — 통과');

@@ -750,6 +750,8 @@ a.home-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
   border: 2px solid #fff;
   /* 노랑·주황 나라 위에서도 보이게 흰 테두리 바깥에 진한 남색 테 */
   box-shadow: 0 0 0 2px rgba(23, 35, 63, 0.85), 0 2px 6px rgba(0, 0, 0, 0.45);
+  /* 같은 자리 핀은 globe.js가 --px·--py만큼 벌려 놓는다 */
+  transform: translate(var(--px, 0px), var(--py, 0px)) scale(var(--ds, 1));
   transition: transform 0.15s;
 }
 
@@ -769,7 +771,7 @@ a.home-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
   display: none;
 }
 
-.pin.selected .pin-dot { background: #fff; transform: scale(1.25); box-shadow: 0 0 0 2px #17233f, 0 0 0 5px rgba(255, 210, 122, 0.9), 0 2px 6px rgba(0, 0, 0, 0.45); }
+.pin.selected .pin-dot { --ds: 1.25; background: #fff; box-shadow: 0 0 0 2px #17233f, 0 0 0 5px rgba(255, 210, 122, 0.9), 0 2px 6px rgba(0, 0, 0, 0.45); }
 .pin.selected .pin-label { display: block; }
 /* 이름을 놓을 자리가 있는 핀은 이름을 늘 보인다(작게). 고른 핀은 위의 큰 이름 */
 .pin.labeled .pin-label { display: block; font-size: 12.5px; font-weight: 600; padding: 1px 7px; background: rgba(10, 20, 42, 0.72); }
@@ -778,8 +780,8 @@ a.home-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 .pin-line {
   display: none;
   position: absolute;
-  left: 50%;
-  top: 50%;
+  left: calc(50% + var(--px, 0px));
+  top: calc(50% + var(--py, 0px));
   width: var(--ll, 0px);
   height: 2px;
   margin-top: -1px;
@@ -791,6 +793,33 @@ a.home-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
   pointer-events: none;
 }
 .pin.lead.labeled .pin-line { display: block; }
+/* 벌려 놓은 핀: 제자리 작은 점 + 옮긴 점까지 선 */
+.pin-stem {
+  display: none;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--sl, 0px);
+  height: 2px;
+  margin-top: -1px;
+  background: rgba(10, 20, 42, 0.85);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.55);
+  transform-origin: 0 50%;
+  transform: rotate(var(--sa, 0deg));
+  pointer-events: none;
+}
+.pin-stem::before {
+  content: "";
+  position: absolute;
+  left: -3px;
+  top: -2px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffd27a;
+  box-shadow: 0 0 0 1.5px rgba(23, 35, 63, 0.9);
+}
+.pin.spread .pin-stem { display: block; }
 
 /* 나라 이름표 (globe.gl HTML 층). 바깥 요소의 transform·display·z-index는 CSS2DRenderer가 매 프레임 쓴다.
    탭을 막지 않게 pointer-events: none. 겹쳐서 숨길 때는 .off(클래스 display:none: 인라인 display=''일 때만 먹는다) */

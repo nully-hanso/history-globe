@@ -13,7 +13,7 @@
 import { GLOBE, DEV } from './config.js';
 import { toyColor, colorKey, rgba, assignToyColors } from './colors.js';
 import { d3Geometry, itemBBox, itemArea } from './geo.js';
-import { placeGreedy, textWidth, placePinLabels, leadLine } from './labels.js';
+import { placeGreedy, textWidth, placePinLabels, leadLine, spreadClusters } from './labels.js';
 
 const RELATION_COLOR = 'rgba(40, 52, 90, 0.85)'; // 밝은 장난감 지구본 위에서 보이도록 진한 남색 점선
 const BORDER_COLOR = 'rgba(255, 255, 255, 0.9)'; // 나라 경계: 흰 선
@@ -28,6 +28,7 @@ const LABEL_ALT = 0.01;
 const LABEL_FONT = '600 14px "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif';
 const LABEL_FONT_SEL = '700 16px "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif';
 const PIN_BOX = 30; // 핀 점 둘레(px): 이름표가 이 자리를 덮지 않게
+const PIN_SPREAD = 22; // 화면에서 이보다 가까운 핀은 점을 벌려 놓는다
 // 핀 이름(.pin-label) 자리: 핀(44px) 위쪽 끝에서 36px 아래 = 점 가운데에서 14px 아래부터. style.css와 맞춘다
 const PIN_LABEL_TOP = 14;
 const PIN_LABEL_FONT = '600 12.5px "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif';
@@ -271,7 +272,10 @@ export function createGlobe(container, handlers) {
     // 이름표를 옆으로 뺐을 때 점과 잇는 선(layoutLabels가 길이·각도를 정한다)
     const line = document.createElement('span');
     line.className = 'pin-line';
-    el.append(line, dot, label);
+    // 같은 자리 핀을 벌려 놓았을 때 제자리(작은 점)와 옮긴 점을 잇는 짧은 선
+    const stem = document.createElement('span');
+    stem.className = 'pin-stem';
+    el.append(stem, line, dot, label);
     el.style.pointerEvents = 'auto';
     // 지구본 쪽 클릭 처리로 넘어가지 않게 막는다
     el.addEventListener('pointerdown', (e) => e.stopPropagation());
@@ -368,7 +372,18 @@ export function createGlobe(container, handlers) {
       const p = g.getScreenCoords(pin.lat, pin.lng, PIN_ALT);
       shown.push({ pin, x: p.x, y: p.y, sel: pin.el.classList.contains('selected') });
     }
-    const order = shown.slice().sort((a, b) => b.sel - a.sel);
+    // 거의 같은 자리의 핀은 점을 둥글게 벌려 놓고(누를 수 있게), 제자리와 짧은 선으로 잇는다
+    const spread = spreadClusters(shown, PIN_SPREAD);
+    shown.forEach((o, i) => {
+      o.px = spread[i].px; o.py = spread[i].py;
+      setPinSpread(o.pin, o.px, o.py);
+      o.x += o.px; o.y += o.py; // 이제부터 x·y는 점 자리
+    });
+    // 고른 핀 → 고른 핀 가까운 핀 → 화면 가운데 가까운 핀 순서로 이름 자리를 준다(보고 있는 곳이 먼저)
+    const selPt = shown.find((o) => o.sel);
+    const focus = selPt ? { x: selPt.x, y: selPt.y } : { x: bounds.w / 2, y: bounds.h / 2 };
+    const dist = (o) => Math.hypot(o.x - focus.x, o.y - focus.y);
+    const order = shown.slice().sort((a, b) => (b.sel - a.sel) || (dist(a) - dist(b)));
     let budget = PIN_LABELS_MAX;
     const want = order.map((o) => {
       if (!o.sel && budget <= 0) return null;
@@ -383,7 +398,7 @@ export function createGlobe(container, handlers) {
     const obstacles = shown.map((o) => ({ x: o.x, y: o.y, w: PIN_BOX, h: PIN_BOX }));
     order.forEach((o, i) => {
       const at = spots[i];
-      setPinLabel(o.pin, at, o.w, o.h);
+      setPinLabel(o.pin, at, o.w, o.h, o.px, o.py);
       if (at) obstacles.push({ x: o.x + at.dx, y: o.y + at.dy, w: o.w, h: o.h });
     });
     const boxes = labelList.map((o) => {
@@ -396,17 +411,30 @@ export function createGlobe(container, handlers) {
   }
 
   /** 핀 이름표 자리 쓰기. at이 null이면 이름을 숨긴다(고른 핀은 CSS가 늘 보인다) */
-  function setPinLabel(pin, at, w, h) {
+  function setPinLabel(pin, at, w, h, px = 0, py = 0) {
     const el = pin.el;
     el.classList.toggle('labeled', !!at);
     el.classList.toggle('lead', !!(at && at.lead));
     if (!at) return;
-    el.style.setProperty('--lx', `${Math.round(at.dx)}px`);
-    el.style.setProperty('--ly', `${Math.round(at.dy)}px`);
+    el.style.setProperty('--lx', `${Math.round(px + at.dx)}px`);
+    el.style.setProperty('--ly', `${Math.round(py + at.dy)}px`);
     if (at.lead) {
       const ln = leadLine(at.dx, at.dy, w, h);
       el.style.setProperty('--ll', `${Math.round(ln.len)}px`);
       el.style.setProperty('--la', `${ln.angle.toFixed(1)}deg`);
+    }
+  }
+
+  /** 점 옮김(--px, --py)과 제자리에서 점까지 짧은 선(--sl 길이, --sa 각도) */
+  function setPinSpread(pin, px, py) {
+    const el = pin.el;
+    const on = !!(px || py);
+    el.classList.toggle('spread', on);
+    el.style.setProperty('--px', `${px}px`);
+    el.style.setProperty('--py', `${py}px`);
+    if (on) {
+      el.style.setProperty('--sl', `${Math.max(0, Math.round(Math.hypot(px, py) - 9))}px`);
+      el.style.setProperty('--sa', `${((Math.atan2(py, px) * 180) / Math.PI).toFixed(1)}deg`);
     }
   }
 
