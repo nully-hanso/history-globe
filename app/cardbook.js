@@ -51,6 +51,33 @@ function zoomFrom(from, target, ms = 420) {
   setTimeout(done, ms + 100);
 }
 
+/**
+ * 줄어들며 사라지기: target을 제자리에서 to(그림 자리)까지 줄인다. 끝나면 풀리는 Promise.
+ */
+function zoomTo(target, to, ms = 360) {
+  if (reduceMotion || !target || !to) return Promise.resolve();
+  const a = target.getBoundingClientRect();
+  const b = to.getBoundingClientRect();
+  if (!a.width || !b.width || !a.height) return Promise.resolve();
+  const s = Math.max(0.05, Math.min(b.width / a.width, b.height / a.height));
+  const dx = b.left + b.width / 2 - (a.left + a.width / 2);
+  const dy = b.top + b.height / 2 - (a.top + a.height / 2);
+  return new Promise((resolve) => {
+    target.style.transformOrigin = '50% 50%';
+    target.style.transition = `transform ${ms}ms cubic-bezier(0.5, 0, 0.75, 0.2), opacity ${ms}ms ease-in`;
+    void target.offsetWidth;
+    target.style.transform = `translate(${dx}px, ${dy}px) scale(${s})`;
+    target.style.opacity = '0.2';
+    target.addEventListener('transitionend', () => resolve(), { once: true });
+    setTimeout(resolve, ms + 80);
+  });
+}
+
+/** 지금 무대의 그림 자리(큰 카드가 돌아갈 곳) */
+function stagePicEl() {
+  return $('cbpic').querySelector('.cbpic-main img, .cbpic-lent, .cbpic-ph');
+}
+
 /** 큰 카드를 from 자리에서 커지며 연다 */
 function openBig(c, from) {
   cardBox.open(c);
@@ -327,7 +354,7 @@ function renderInfo(c) {
   const acts = el('div', 'cbacts');
   const openBtn = el('button', 'cardbox-btn primary', '🃏 카드 열기');
   openBtn.type = 'button';
-  openBtn.addEventListener('click', () => openBig(c, $('cbpic').querySelector('.cbpic-main img, .cbpic-lent, .cbpic-ph') || openBtn));
+  openBtn.addEventListener('click', () => openBig(c, stagePicEl() || openBtn));
   acts.append(openBtn);
   const w = c.where;
   if (w && Number.isFinite(w.lat) && Number.isFinite(w.lng)) {
@@ -457,6 +484,11 @@ async function main() {
     onModel: (c) => modelViewer.open(c),
     onGlobe: (c) => { location.href = `index.html?card=${encodeURIComponent(c.id)}`; },
     onShow: () => {},
+    // 닫을 때: 큰 카드 안에서 다른 카드로 건너갔으면 그 카드를 무대에 놓고, 무대 그림 자리로 줄어든다
+    beforeClose: (cardEl, id) => {
+      if (id && id !== state.id && lookup(id)) select(id);
+      return zoomTo(cardEl.querySelector('.hcard') || cardEl, stagePicEl());
+    },
   });
   // 큰 카드가 닫히면(hidden) 모음 상태를 다시 읽는다
   new MutationObserver(() => { if ($('cardBox').hidden) afterCardBox(); })

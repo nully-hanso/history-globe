@@ -14,7 +14,7 @@ function el(tag, cls, text) {
 
 /**
  * @param root 비어 있는 상자 요소(hidden)
- * @param h { lookup(id)→카드|null, rels()→rel 말 표, onGlobe(card), onShow(id), hasModel(card), onModel(card) }
+ * @param h { lookup(id)→카드|null, rels()→rel 말 표, onGlobe(card), onShow(id), hasModel(card), onModel(card), beforeClose(cardEl, id)→Promise }
  */
 export function createCardBox(root, h) {
   root.classList.add('cardbox');
@@ -64,10 +64,25 @@ export function createCardBox(root, h) {
     closeBtn.focus({ preventScroll: true });
   }
 
-  function close() {
+  // h.beforeClose(cardEl) → Promise: 닫기 전 움직임(카드 모아보기의 '제자리로 줄어들기'). 없으면 바로 닫는다.
+  let closing = false;
+  function finish() {
     root.hidden = true;
+    root.classList.remove('closing');
     slot.replaceChildren();
     current = null;
+    closing = false;
+  }
+  function close() {
+    if (root.hidden || closing) return;
+    const cardEl = slot.firstElementChild;
+    if (!h.beforeClose || !cardEl) { finish(); return; }
+    closing = true;
+    root.classList.add('closing');
+    let p;
+    try { p = Promise.resolve(h.beforeClose(cardEl, current && current.id)); } catch { p = Promise.resolve(); }
+    // 움직임이 멈춰도 닫히게 안전망
+    Promise.race([p, new Promise((r) => setTimeout(r, 900))]).catch(() => {}).then(finish);
   }
 
   backBtn.addEventListener('click', () => {
