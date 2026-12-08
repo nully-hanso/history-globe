@@ -10004,7 +10004,13 @@
       }
     ],
     "images": [],
-    "links": [],
+    "links": [
+      {
+        "to": "n-china",
+        "rel": "related",
+        "note": "공자가 살던 노나라는 지금의 중국 산둥성 땅이에요"
+      }
+    ],
     "tags": [
       "world:china"
     ],
@@ -10115,6 +10121,15 @@
       {
         "to": "e-zhang-qian-silkroad-139",
         "rel": "led"
+      },
+      {
+        "to": "n-han",
+        "rel": "served"
+      },
+      {
+        "to": "n-xiongnu",
+        "rel": "related",
+        "note": "서쪽으로 가는 길에 흉노에게 붙잡혀 10년쯤 지냈어요"
       }
     ],
     "tags": [
@@ -10128,7 +10143,7 @@
     ],
     "more": [],
     "reviewed": false,
-    "review_note": "브리태니커는 출발을 기원전 138년으로 적고, 지금 사건 카드는 -139예요(사전마다 139/138이 갈려요). n-han에 took_part는 rel 정의(인물→사건)와 안 맞아서 1번 형식 확정 때 빼거나 바꿔야 해요.",
+    "review_note": "브리태니커는 출발을 기원전 138년으로 적고, 지금 사건 카드는 -139예요(사전마다 139/138이 갈려요).",
     "hanja": "張騫",
     "role": "사신·탐험가",
     "members": null
@@ -10165,6 +10180,10 @@
       {
         "to": "e-cai-lun-paper-105",
         "rel": "made"
+      },
+      {
+        "to": "n-han",
+        "rel": "served"
       }
     ],
     "tags": [
@@ -10227,6 +10246,11 @@
       {
         "to": "p-zheng-he",
         "rel": "met"
+      },
+      {
+        "to": "e-zheng-he-1405",
+        "rel": "related",
+        "note": "영락제의 명령으로 정화의 바다 원정이 시작되었어요"
       }
     ],
     "tags": [
@@ -10281,6 +10305,10 @@
       {
         "to": "e-zheng-he-1405",
         "rel": "led"
+      },
+      {
+        "to": "n-ming",
+        "rel": "served"
       }
     ],
     "tags": [
@@ -10331,6 +10359,11 @@
       {
         "to": "n-mongol-empire",
         "rel": "founded"
+      },
+      {
+        "to": "n-mongolia",
+        "rel": "related",
+        "note": "지금의 몽골 땅(바이칼호 가까이)에서 태어났어요"
       }
     ],
     "tags": [
@@ -10389,6 +10422,20 @@
       {
         "to": "n-yuan",
         "rel": "founded"
+      },
+      {
+        "to": "n-mongol-empire",
+        "rel": "ruled"
+      },
+      {
+        "to": "p-genghis-khan",
+        "rel": "related",
+        "note": "칭기즈 칸의 손자예요"
+      },
+      {
+        "to": "n-goryeo",
+        "rel": "related",
+        "note": "1274년과 1281년 일본 원정 때 고려에 군사와 배를 내게 했어요"
       }
     ],
     "tags": [
@@ -10555,6 +10602,11 @@
       {
         "to": "n-edo",
         "rel": "founded"
+      },
+      {
+        "to": "n-joseon",
+        "rel": "related",
+        "note": "도요토미 히데요시의 조선 침략(임진왜란)에는 나서지 않았어요"
       }
     ],
     "tags": [
@@ -10609,7 +10661,18 @@
       }
     ],
     "images": [],
-    "links": [],
+    "links": [
+      {
+        "to": "n-nepal",
+        "rel": "related",
+        "note": "태어난 룸비니는 지금의 네팔 땅이에요"
+      },
+      {
+        "to": "n-india",
+        "rel": "related",
+        "note": "처음 가르침을 편 사르나트는 지금의 인도 땅이에요"
+      }
+    ],
     "tags": [
       "world:south-asia"
     ],
@@ -10662,6 +10725,11 @@
       {
         "to": "n-maurya",
         "rel": "ruled"
+      },
+      {
+        "to": "p-buddha",
+        "rel": "related",
+        "note": "석가모니의 가르침(불교)을 따르고 널리 퍼뜨렸어요"
       }
     ],
     "tags": [
@@ -10770,7 +10838,17 @@
       }
     ],
     "images": [],
-    "links": [],
+    "links": [
+      {
+        "to": "n-india",
+        "rel": "from"
+      },
+      {
+        "to": "n-united-kingdom",
+        "rel": "related",
+        "note": "인도를 다스리던 영국에 때리거나 싸우지 않는 방법으로 맞섰어요"
+      }
+    ],
     "tags": [
       "world:south-asia"
     ],
@@ -10877,6 +10955,11 @@
       {
         "to": "l-angkor-wat",
         "rel": "built"
+      },
+      {
+        "to": "n-dai-viet",
+        "rel": "related",
+        "note": "대월(베트남)을 여러 번 치러 갔지만 이기지 못했어요"
       }
     ],
     "tags": [
@@ -10931,6 +11014,10 @@
       {
         "to": "l-hue-imperial-city",
         "rel": "built"
+      },
+      {
+        "to": "n-vietnam",
+        "rel": "from"
       }
     ],
     "tags": [
@@ -11097,7 +11184,13 @@
       }
     ],
     "images": [],
-    "links": [],
+    "links": [
+      {
+        "to": "n-saudi-arabia",
+        "rel": "related",
+        "note": "태어난 메카와 세상을 떠난 메디나는 지금의 사우디아라비아 땅이에요"
+      }
+    ],
     "tags": [
       "world:west-asia"
     ],
@@ -11428,6 +11521,16 @@
       {
         "to": "p-augustus",
         "rel": "met"
+      },
+      {
+        "to": "n-roman-republic",
+        "rel": "related",
+        "note": "로마 장군 카이사르·안토니우스와 손잡았고, 옥타비아누스에게 졌어요"
+      },
+      {
+        "to": "e-alexandria-331",
+        "rel": "related",
+        "note": "알렉산드리아에서 이집트를 다스렸고, 그곳에서 세상을 떠났어요"
       }
     ],
     "tags": [
@@ -11482,6 +11585,11 @@
       {
         "to": "n-aksum",
         "rel": "ruled"
+      },
+      {
+        "to": "n-ethiopia",
+        "rel": "related",
+        "note": "악숨 왕국은 지금의 에티오피아 북쪽에 있었어요"
       }
     ],
     "tags": [
@@ -11540,6 +11648,11 @@
       {
         "to": "n-mali-empire",
         "rel": "ruled"
+      },
+      {
+        "to": "n-egypt",
+        "rel": "related",
+        "note": "메카 가는 길에 들른 카이로에서 금을 많이 써서 금값이 떨어졌어요"
       }
     ],
     "tags": [
@@ -11598,6 +11711,16 @@
       {
         "to": "l-parthenon",
         "rel": "built"
+      },
+      {
+        "to": "n-greece",
+        "rel": "related",
+        "note": "페리클레스가 이끈 아테네는 지금 그리스의 수도예요"
+      },
+      {
+        "to": "n-achaemenid",
+        "rel": "related",
+        "note": "페르시아 군대가 부순 아크로폴리스를 다시 지었어요"
       }
     ],
     "tags": [
@@ -11652,6 +11775,11 @@
       {
         "to": "p-alexander",
         "rel": "met"
+      },
+      {
+        "to": "n-macedon",
+        "rel": "related",
+        "note": "마케도니아 궁정에서 알렉산드로스 왕자를 가르쳤어요"
       }
     ],
     "tags": [
@@ -11714,6 +11842,11 @@
       {
         "to": "p-aristotle",
         "rel": "met"
+      },
+      {
+        "to": "n-achaemenid",
+        "rel": "related",
+        "note": "페르시아(아케메네스 왕조)를 정복했어요"
       }
     ],
     "tags": [
@@ -11772,6 +11905,11 @@
       {
         "to": "p-cleopatra-7",
         "rel": "met"
+      },
+      {
+        "to": "n-roman-republic",
+        "rel": "related",
+        "note": "로마 공화정 끝에 권력을 잡아, 로마가 황제의 나라가 되었어요"
       }
     ],
     "tags": [
@@ -11880,7 +12018,13 @@
       }
     ],
     "images": [],
-    "links": [],
+    "links": [
+      {
+        "to": "n-roman-empire",
+        "rel": "related",
+        "note": "예수님은 로마가 다스리던 유다 땅에서 사셨고, 로마 총독 빌라도 때 돌아가셨어요"
+      }
+    ],
     "tags": [
       "world:mediterranean"
     ],
@@ -11933,6 +12077,11 @@
       {
         "to": "n-roman-empire",
         "rel": "ruled"
+      },
+      {
+        "to": "n-byzantine",
+        "rel": "related",
+        "note": "그가 옮긴 도읍 콘스탄티노폴리스가 비잔티움 제국의 중심이 되었어요"
       }
     ],
     "tags": [
@@ -12041,6 +12190,15 @@
       {
         "to": "e-gutenberg-bible-1455",
         "rel": "made"
+      },
+      {
+        "to": "n-holy-roman-empire",
+        "rel": "from"
+      },
+      {
+        "to": "e-jikji-1377",
+        "rel": "related",
+        "note": "우리나라 『직지』(1377)는 구텐베르크 성경(1455)보다 78년 먼저 금속 활자로 찍었어요"
       }
     ],
     "tags": [
@@ -12099,6 +12257,10 @@
       {
         "to": "p-columbus",
         "rel": "met"
+      },
+      {
+        "to": "n-spain",
+        "rel": "from"
       }
     ],
     "tags": [
@@ -12157,6 +12319,14 @@
       {
         "to": "p-isabella-1",
         "rel": "met"
+      },
+      {
+        "to": "n-italy",
+        "rel": "from"
+      },
+      {
+        "to": "n-spanish-empire",
+        "rel": "served"
       }
     ],
     "tags": [
@@ -12211,7 +12381,26 @@
       }
     ],
     "images": [],
-    "links": [],
+    "links": [
+      {
+        "to": "e-magellan-voyage-1522",
+        "rel": "led",
+        "note": "1519년 출발과 항해를 이끌었지만, 한 바퀴를 마치기 전인 1521년 필리핀에서 세상을 떠났어요"
+      },
+      {
+        "to": "n-portugal",
+        "rel": "from"
+      },
+      {
+        "to": "n-spanish-empire",
+        "rel": "served"
+      },
+      {
+        "to": "n-philippines",
+        "rel": "related",
+        "note": "필리핀 막탄섬 사람들과 싸우다 세상을 떠났어요"
+      }
+    ],
     "tags": [
       "world:europe"
     ],
@@ -12223,7 +12412,7 @@
     ],
     "more": [],
     "reviewed": false,
-    "review_note": "필리핀 막탄섬 사람들과 싸우다 죽었어요(막탄의 지도자 라푸라푸는 필리핀에서 영웅이에요). 돌아온 빅토리아호의 선장은 엘카노예요. 사건 카드(1522년, 한 바퀴를 마친 해)는 마젤란이 죽은 뒤라 검사 규칙상 links에서 뺐고, 가릴 말 '한 바퀴'로만 이었어요. 출발(1519) 사건 카드를 따로 두면 led로 이을 수 있어요.",
+    "review_note": "필리핀 막탄섬 사람들과 싸우다 죽었어요(막탄의 지도자 라푸라푸는 필리핀에서 영웅이에요). 돌아온 빅토리아호의 선장은 엘카노예요.",
     "hanja": "Fernão de Magalhães",
     "role": "탐험가",
     "members": null
@@ -12264,6 +12453,10 @@
       {
         "to": "e-galileo-telescope-1609",
         "rel": "made"
+      },
+      {
+        "to": "n-italy",
+        "rel": "from"
       }
     ],
     "tags": [
@@ -12318,6 +12511,10 @@
       {
         "to": "e-watt-steam-engine-1769",
         "rel": "made"
+      },
+      {
+        "to": "n-united-kingdom",
+        "rel": "from"
       }
     ],
     "tags": [
@@ -12372,6 +12569,10 @@
       {
         "to": "l-statue-of-liberty",
         "rel": "built"
+      },
+      {
+        "to": "n-france",
+        "rel": "from"
       }
     ],
     "tags": [
@@ -12430,6 +12631,11 @@
       {
         "to": "l-machu-picchu",
         "rel": "built"
+      },
+      {
+        "to": "n-peru",
+        "rel": "related",
+        "note": "잉카의 도읍 쿠스코는 지금의 페루에 있어요"
       }
     ],
     "tags": [
@@ -12488,6 +12694,11 @@
       {
         "to": "n-usa",
         "rel": "founded"
+      },
+      {
+        "to": "n-united-kingdom",
+        "rel": "related",
+        "note": "미국이 영국에서 독립할 때 군대를 이끌었어요"
       }
     ],
     "tags": [
@@ -12596,6 +12807,10 @@
       {
         "to": "e-otis-elevator-1854",
         "rel": "made"
+      },
+      {
+        "to": "n-usa",
+        "rel": "from"
       }
     ],
     "tags": [
@@ -12654,6 +12869,10 @@
       {
         "to": "e-wright-flyer-1903",
         "rel": "made"
+      },
+      {
+        "to": "n-usa",
+        "rel": "from"
       }
     ],
     "tags": [
@@ -12707,6 +12926,10 @@
       {
         "to": "e-apollo11-1969",
         "rel": "took_part"
+      },
+      {
+        "to": "n-usa",
+        "rel": "from"
       }
     ],
     "tags": [
