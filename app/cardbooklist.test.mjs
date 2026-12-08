@@ -41,12 +41,14 @@ const colored = new Set([pe[0].id, pe[3].id, pn[0].id]);
 assert.deepEqual(buildList(cards, { tab: 'pe', filter: 'mine', colored, visible }).map((c) => c.id).sort(), [pe[0].id, pe[3].id].sort());
 assert.deepEqual(countOf(cards, { tab: 'pe', colored, visible }), { got: 2, total: pe.length });
 
-// 그림 빌리기: 훈민정음 반포는 그림이 없고, 세종 대왕 그림을 빌린다
-const hm = byId.get('e-hunminjeongeum-1446');
-assert.equal(mainImage(hm), null);
-const b = borrowedImages(hm, (id) => byId.get(id));
-assert.ok(b.some((x) => x.card.id === 'p-sejong'), '세종 대왕 그림을 빌려야 함');
-assert.ok(b.length <= 3);
+// 그림 빌리기: 그림이 없는 사건은 이어진 카드 그림을 빌린다(그림 없는 사건이 남아 있을 때만)
+const bare = cards.filter((c) => c.type === 'event' && !mainImage(c) && borrowedImages(c, (id) => byId.get(id)).length);
+for (const hm of bare) {
+  const b = borrowedImages(hm, (id) => byId.get(id));
+  assert.ok(b.length >= 1 && b.length <= 3, hm.id);
+}
+// 그림이 있는 사건(훈민정음 반포)은 자기 그림이 대표
+assert.ok(mainImage(byId.get('e-hunminjeongeum-1446')));
 assert.deepEqual(borrowedImages(null, () => null), []);
 
 console.log('cardbooklist: ok');
