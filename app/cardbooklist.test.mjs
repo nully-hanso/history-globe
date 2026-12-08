@@ -9,37 +9,44 @@ const byId = new Map(cards.map((c) => [c.id, c]));
 const visible = (c) => c.reviewed === true;
 
 // 묶음 나누기
-assert.equal(tabOf({ type: 'person' }), 'pe');
-assert.equal(tabOf({ type: 'event' }), 'pe');
-assert.equal(tabOf({ type: 'place' }), 'pn');
-assert.equal(tabOf({ type: 'nation' }), 'pn');
+assert.equal(tabOf({ type: 'person' }), 'person');
+assert.equal(tabOf({ type: 'event' }), 'event');
+assert.equal(tabOf({ type: 'place' }), 'place');
+assert.equal(tabOf({ type: 'nation' }), 'nation');
 
-// 인물·사건: 종류가 맞고, 때 순서
-const pe = buildList(cards, { tab: 'pe', visible, tags: raw.tags });
+// 인물: 종류가 맞고, 때 순서 (옛 'pe'는 인물로)
+const pe = buildList(cards, { tab: 'person', visible, tags: raw.tags });
 assert.ok(pe.length > 100);
-assert.ok(pe.every((c) => c.type === 'person' || c.type === 'event'));
+assert.ok(pe.every((c) => c.type === 'person'));
+assert.deepEqual(buildList(cards, { tab: 'pe', visible, tags: raw.tags }).map((c) => c.id), pe.map((c) => c.id));
+const ev = buildList(cards, { tab: 'event', visible, tags: raw.tags });
+assert.ok(ev.length > 50 && ev.every((c) => c.type === 'event'));
 const ys = pe.map((c) => c.when && Number.isInteger(c.when.from) ? c.when.from : null).filter((y) => y != null);
 for (let i = 1; i < ys.length; i++) assert.ok(ys[i - 1] <= ys[i], `때 순서: ${ys[i - 1]} > ${ys[i]}`);
 
 // 한국 + 세계 = 모두
-const k = buildList(cards, { tab: 'pe', filter: 'korea', visible });
-const w = buildList(cards, { tab: 'pe', filter: 'world', visible });
-assert.equal(k.length + w.length, pe.length);
+const k = buildList(cards, { tab: 'event', filter: 'korea', visible });
+const w = buildList(cards, { tab: 'event', filter: 'world', visible });
+assert.equal(k.length + w.length, ev.length); // 세계 인물 50명은 아직 검토 전이라 인물 '세계'는 비어 있을 수 있다
 assert.ok(k.length > 0 && w.length > 0);
 
-// 장소·나라: 우리나라가 앞
-const pn = buildList(cards, { tab: 'pn', visible });
-assert.ok(pn.every((c) => c.type === 'place' || c.type === 'nation'));
+// 장소: 우리나라가 앞, 건축 + 자연 = 모두
+const pn = buildList(cards, { tab: 'place', visible });
+assert.ok(pn.every((c) => c.type === 'place'));
 assert.equal(pn[0].where && pn[0].where.region, 'korea');
-const nat = buildList(cards, { tab: 'pn', filter: 'nation', visible });
-const bu = buildList(cards, { tab: 'pn', filter: 'built', visible });
-const na = buildList(cards, { tab: 'pn', filter: 'nature', visible });
-assert.equal(nat.length + bu.length + na.length, pn.length);
+const bu = buildList(cards, { tab: 'place', filter: 'built', visible });
+const na = buildList(cards, { tab: 'place', filter: 'nature', visible });
+assert.equal(bu.length + na.length, pn.length);
+// 나라: 우리나라가 앞, 한국 + 세계 = 모두
+const nat = buildList(cards, { tab: 'nation', visible });
+assert.ok(nat.every((c) => c.type === 'nation'));
+assert.equal(nat[0].where && nat[0].where.region, 'korea');
+assert.equal(buildList(cards, { tab: 'nation', filter: 'korea', visible }).length + buildList(cards, { tab: 'nation', filter: 'world', visible }).length, nat.length);
 
 // 내 모음
 const colored = new Set([pe[0].id, pe[3].id, pn[0].id]);
-assert.deepEqual(buildList(cards, { tab: 'pe', filter: 'mine', colored, visible }).map((c) => c.id).sort(), [pe[0].id, pe[3].id].sort());
-assert.deepEqual(countOf(cards, { tab: 'pe', colored, visible }), { got: 2, total: pe.length });
+assert.deepEqual(buildList(cards, { tab: 'person', filter: 'mine', colored, visible }).map((c) => c.id).sort(), [pe[0].id, pe[3].id].sort());
+assert.deepEqual(countOf(cards, { tab: 'person', colored, visible }), { got: 2, total: pe.length });
 
 // 그림 빌리기: 훈민정음 반포는 그림이 없고, 세종 대왕 그림을 빌린다
 const hm = byId.get('e-hunminjeongeum-1446');

@@ -1,25 +1,38 @@
 // 카드 모아보기(cards.html)의 목록 계산. 화면(DOM) 없이 시험할 수 있게 따로 둔다.
-// - 두 묶음: 인물·사건(pe) / 장소·나라(pn).
-// - 거르개: pe = 모두·한국·세계·내 모음, pn = 모두·건축·자연·나라·내 모음.
+// - 네 묶음(사용자 요청 2026-12-08): 인물 / 사건 / 장소 / 나라.
+// - 거르개: 인물·사건 = 시대순·한국·세계·내 모음, 장소 = 대륙·건축·자연·내 모음, 나라 = 대륙·한국·세계·내 모음.
 // - 그림이 없는 사건·나라 카드는 이어진 카드의 그림(인물 얼굴, 장소 그림)을 빌려 큰 그림 자리에 쓴다.
 
 export const TABS = {
-  pe: { label: '인물·사건', types: ['person', 'event'] },
-  pn: { label: '장소·나라', types: ['place', 'nation'] },
+  person: { label: '인물', types: ['person'] },
+  event: { label: '사건', types: ['event'] },
+  place: { label: '장소', types: ['place'] },
+  nation: { label: '나라', types: ['nation'] },
 };
+/** 장소·나라는 대륙 순서로 줄 세우고 대륙 이름표를 단다 */
+export const BY_REGION = new Set(['place', 'nation']);
+/** 옛 주소·저장값(?tab=pe|pn) */
+export const OLD_TABS = { pe: 'person', pn: 'place' };
 
+const TIME_FILTERS = [
+  { id: 'all', label: '시대순' },
+  { id: 'korea', label: '한국' },
+  { id: 'world', label: '세계' },
+  { id: 'mine', label: '내 모음' },
+];
 export const FILTERS = {
-  pe: [
-    { id: 'all', label: '시대순' },
-    { id: 'korea', label: '한국' },
-    { id: 'world', label: '세계' },
-    { id: 'mine', label: '내 모음' },
-  ],
-  pn: [
+  person: TIME_FILTERS,
+  event: TIME_FILTERS,
+  place: [
     { id: 'all', label: '대륙' },
     { id: 'built', label: '건축' },
     { id: 'nature', label: '자연' },
-    { id: 'nation', label: '나라' },
+    { id: 'mine', label: '내 모음' },
+  ],
+  nation: [
+    { id: 'all', label: '대륙' },
+    { id: 'korea', label: '한국' },
+    { id: 'world', label: '세계' },
     { id: 'mine', label: '내 모음' },
   ],
 };
@@ -71,7 +84,7 @@ function isKorea(card) {
  * @param o { tab, filter, colored: Set(id), visible(card)→bool, tags }
  */
 export function buildList(cards, o = {}) {
-  const tab = TABS[o.tab] ? o.tab : 'pe';
+  const tab = TABS[o.tab] ? o.tab : TABS[OLD_TABS[o.tab]] ? OLD_TABS[o.tab] : 'person';
   const types = TABS[tab].types;
   const filter = o.filter || 'all';
   const colored = o.colored || new Set();
@@ -89,7 +102,7 @@ export function buildList(cards, o = {}) {
     out.push(c);
   }
   const byTime = (a, b) => startYear(a, tags) - startYear(b, tags) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
-  if (tab === 'pn') out.sort((a, b) => regionRank(a) - regionRank(b) || byTime(a, b));
+  if (BY_REGION.has(tab)) out.sort((a, b) => regionRank(a) - regionRank(b) || byTime(a, b));
   else out.sort(byTime);
   return out;
 }
