@@ -13,7 +13,9 @@ import { checkVersion, preventPageGestures, setupAttribution, setupMoreMenu, sho
 import { pickLabels, labelAnchor, setAnchorHints } from './labels.js';
 import { createSearch } from './search.js';
 import { pickRelated, regionOf } from './related.js';
-import { createListView } from './listview.js';
+import { createChronicle } from './chronicle.js';
+import { createCardBox } from './cardbox.js';
+import { cardSpan } from './cardsdata.js';
 // 3D 랜드마크(landmarks3d.js)는 지구본 화면에서 뺐다: 따로 테마 화면에서 다시 쓴다
 
 // index.html의 감시 타이머에게 "모듈이 제대로 실행됨"을 알린다(못 받으면 12초 뒤 오류 안내)
@@ -238,9 +240,9 @@ function keepSelection(force = false) {
 function showIdle(animate = true) {
   panel.show({
     kicker: '세계사 지구본',
-    title: '나라를 눌러 보세요',
-    text: viewMode === 'list' ? '목록에서 나라나 사건을 누르면 이야기가 나와요.' : '지구본에서 색칠된 나라를 누르면 이야기가 나와요.',
-    note: '아래 막대를 끌면 옛날로, 지금으로 갈 수 있어요.',
+    title: viewMode === 'list' ? '카드를 눌러 보세요' : '나라를 눌러 보세요',
+    text: viewMode === 'list' ? '연표에서 사건·인물·나라·장소를 누르면 카드가 열려요.' : '지구본에서 색칠된 나라를 누르면 이야기가 나와요.',
+    note: viewMode === 'list' ? '아래 막대의 창을 넓히면 더 긴 시간을 한눈에 볼 수 있어요.' : '아래 막대를 끌면 옛날로, 지금으로 갈 수 있어요.',
   }, animate);
   panel.setRelated([]);
 }
@@ -610,24 +612,30 @@ async function applyDeepLink() {
   selectPolity(same[0], { lat: alat, lng: alng });
 }
 
-// ---- 목록 보기 ----
+// ---- 연표 보기 (지구본 ↔ 연표, 연도 막대·고른 것은 같이 쓴다) ----
 const VIEW_KEY = 'hg-view';
 let viewMode = 'globe';
-let listView = null;
+let chronicle = null;
+let cardBox = null;
 
-function syncListSelection() {
-  if (!listView) return;
-  let key = null;
-  if (selection && selection.kind === 'polity' && selection.item) key = `p:${selection.item.qid || selection.item.id}`;
-  else if (selection && selection.kind === 'event') key = `e:${selection.id}`;
-  listView.setSelected(key);
+/** 지금 고른 것의 카드 id(사건·장소 핀은 그 id, 나라는 설명의 카드 id) */
+function selectedCardId() {
+  if (selection && selection.kind === 'event') return selection.id;
+  if (selection && selection.kind === 'polity' && selection.item) {
+    const d = data && data.descFor(selection.item.qid);
+    return d && d.id ? d.id : null;
+  }
+  return null;
 }
 
-/** 목록 다시 그리기: 목록을 켤 때와 막대에서 손을 뗄 때만 */
+function syncListSelection() {
+  if (chronicle) chronicle.setSelected(selectedCardId());
+}
+
+/** 연표 다시 그리기: 연표를 켤 때와 막대에서 손을 뗄 때만 */
 function renderList() {
-  if (viewMode !== 'list' || !listView || !data || !visible.ready) return;
-  const year = timeline.year;
-  listView.render(visible.polities, data.eventsNear(year, eventWindow(timeline.span)), formatYear(year));
+  if (viewMode !== 'list' || !chronicle || !data) return;
+  chronicle.render([...data.cards.values()], timeline.window, timeline.year, data.cardTags);
   syncListSelection();
 }
 
@@ -644,23 +652,45 @@ function setView(mode, save = true) {
   renderList();
 }
 
+/** 카드의 때·곳으로 지구본에서 보기: 핀이면 핀을, 나라면 그 영토를, 인물이면 그 자리로 */
+async function showCardOnGlobe(card) {
+  setView('globe');
+  const pin = data.eventById(card.id);
+  if (pin) { goToResult({ kind: 'event', id: pin.id }); return; }
+  const span = cardSpan(card, data.cardTags);
+  const qid = card.type === 'nation' && Array.isArray(card.qids) ? card.qids[0] : null;
+  const w = card.where;
+  const hasPt = w && Number.isFinite(w.lat) && Number.isFinite(w.lng);
+  if (!span) { if (hasPt) flyToPoint(w.lat, w.lng, 1.5); return; }
+  // 나라는 기간 가운데, 인물은 태어난 해(없으면 아는 해)
+  const y = card.type === 'nation' ? midYear(span[0], span[1]) : span[0];
+  if (qid && hasPt) {
+    await goToResult({ kind: 'polity', qid, en: undefined, ko: card.name_ko, from: span[0], to: span[1], best: y, lat: w.lat, lng: w.lng });
+    return;
+  }
+  const seq = ++jumpSeq;
+  if (selection) clearSelection(false);
+  if (y !== timeline.year) timeline.jumpTo(y);
+  await settleYear();
+  if (seq !== jumpSeq) return;
+  if (hasPt) flyToPoint(w.lat, w.lng, 1.4);
+}
+
+function midYear(a, b) {
+  const y = Math.round((a + b) / 2);
+  return y === 0 ? 1 : y;
+}
+
 function setupViewSwitch() {
-  listView = createListView($('listview'), {
-    anchor: labelAnchor,
-    area: itemArea,
-    name: (p) => data.displayName(p),
-    curated: curatedQid,
-    period: (p) => periodLine(p, data.descFor(p.qid)),
-    eventSub: (ev) => `${kindWord(ev)} · ${formatYear(ev.year)}`,
-    onPolity: (item, coords) => {
-      if (!visible.polities.includes(item)) { renderList(); return; }
-      flyToPoint(coords.lat, coords.lng, Math.max(1.4, Math.min(1.8, 1.2 + Math.sqrt(itemArea(item)) * 1.2)));
-      selectPolity(item, coords);
-    },
-    onEvent: (ev) => {
-      flyToPoint(ev.lat, ev.lng, 1.5);
-      selectEvent(ev.id);
-    },
+  chronicle = createChronicle($('listview'), {
+    visible: (c) => c.reviewed === true || DEV,
+    onCard: (c) => openCard(c.id),
+  });
+  cardBox = createCardBox($('cardBox'), {
+    lookup: (id) => data.cardById(id),
+    rels: () => data.cardRels,
+    onGlobe: (c) => { cardBox.close(); showCardOnGlobe(c); },
+    onShow: (id) => chronicle.setSelected(id),
   });
   $('viewSwitch').addEventListener('click', (e) => {
     const b = e.target.closest('button[data-view]');
@@ -669,6 +699,12 @@ function setupViewSwitch() {
   let saved = 'globe';
   try { saved = localStorage.getItem(VIEW_KEY) || 'globe'; } catch (e) { /* 지구본으로 */ }
   setView(saved, false);
+}
+
+/** 카드 한 장 크게 열기(연표에서 누를 때) */
+function openCard(id) {
+  const c = data && data.cardById(id);
+  if (c) cardBox.open(c);
 }
 
 /** 화면이 안 보이거나 목록 보기일 때는 지구본 그리기를 멈춘다(배터리) */

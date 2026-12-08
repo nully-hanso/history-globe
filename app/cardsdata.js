@@ -76,7 +76,7 @@ export function cardsToDescriptions(cards) {
 
 /**
  * cards.json 전체를 읽어 화면용으로 나눈다. 모양이 틀리면 null(옛 파일로 돌아간다).
- * @returns { pins[], descriptions: Map(qid→설명), byId: Map(id→카드), alias: Map(옛 id→새 id) } | null
+ * @returns { pins[], descriptions: Map(qid→설명), byId: Map(id→카드), alias: Map(옛 id→새 id), rels, tags } | null
  */
 export function readCards(raw) {
   if (!raw || typeof raw !== 'object' || !Array.isArray(raw.cards) || !raw.cards.length) return null;
@@ -89,5 +89,25 @@ export function readCards(raw) {
   if (raw.alias && typeof raw.alias === 'object') {
     for (const [from, to] of Object.entries(raw.alias)) if (typeof to === 'string' && byId.has(to)) alias.set(from, to);
   }
-  return { pins, descriptions: cardsToDescriptions(byId.values()), byId, alias };
+  const obj = (o) => (o && typeof o === 'object' && !Array.isArray(o) ? o : {});
+  return { pins, descriptions: cardsToDescriptions(byId.values()), byId, alias, rels: obj(raw.rels), tags: obj(raw.tags) };
+}
+
+/**
+ * 연표에 놓을 때(정수 연도 [from, to]). 인물 생몰년이 하나만 있으면 그 해, 둘 다 없으면 시대 태그 기간.
+ * 놓을 수 없으면 null.
+ */
+export function cardSpan(c, tags = {}) {
+  const w = c && c.when;
+  const ok = (y) => Number.isInteger(y) && y !== 0;
+  if (w && (ok(w.from) || ok(w.to))) {
+    const a = ok(w.from) ? w.from : w.to;
+    const b = ok(w.to) ? w.to : a;
+    return a <= b ? [a, b] : [b, a];
+  }
+  for (const t of (c && Array.isArray(c.tags) ? c.tags : [])) {
+    const e = tags[t];
+    if (typeof t === 'string' && t.startsWith('era:') && e && ok(e.from) && ok(e.to)) return [e.from, e.to];
+  }
+  return null;
 }

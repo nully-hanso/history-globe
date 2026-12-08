@@ -195,6 +195,8 @@ class DataStore {
 
     this.cards = cards ? cards.byId : new Map(); // id → 카드(합본이 없으면 비어 있다)
     this.alias = cards ? cards.alias : new Map(); // 옛 사건 id → 장소 카드 id
+    this.cardRels = cards ? cards.rels : {}; // rel 화면 말
+    this.cardTags = cards ? cards.tags : {}; // 태그 정의(시대 기간·색)
     this.descriptions = cards ? cards.descriptions : new Map();
     if (!cards) for (const d of desc.list) if (validDescription(d)) this.descriptions.set(d.qid, d);
     this.events = (cards ? cards.pins : events.list).filter(validEvent);
@@ -403,6 +405,12 @@ class DataStore {
 
   eventsNear(year, half) {
     return this.events.filter((e) => (e.reviewed === true || DEV) && Math.abs(yearDiff(e.year, year)) <= half);
+  }
+
+  /** 카드 찾기(옛 id도). 검토 전이면 ?dev=1에서만 */
+  cardById(id) {
+    const c = this.cards.get(this.alias.get(id) || id);
+    return c && (c.reviewed === true || DEV) ? c : null;
   }
 
   /** 핀 찾기. 장소로 합친 옛 사건 id도 찾아온다 */
