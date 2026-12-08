@@ -104,6 +104,11 @@ def keep_form(derived_sources, snap):
     return derived_sources
 
 
+# 카드 지역 → 퀴즈 대륙 (app/quizcards.js CONTINENT 와 같게)
+QUIZ_CONTINENT = {"korea": "아시아", "east-asia": "아시아", "south-asia": "아시아", "middle-east": "아시아",
+                  "europe": "유럽", "africa": "아프리카", "americas": "아메리카", "oceania": "오세아니아"}
+
+
 def assemble(leg, key, derived_by_key):
     out = []
     for k in leg["order"]:
@@ -206,6 +211,10 @@ def legacy_files(cards, by):
         if c.get("period"):  # 역사 나라와 합친 카드: 퀴즈 글·자리는 옛 파일 것을 쓴다
             d.pop("kid_text")
             d.pop("center")
+        if c["iso"] not in lq["order"]:  # 새로 생긴 나라: 대륙을 app/quizcards.js 와 같은 규칙으로
+            d = {"iso": d["iso"], "name_ko": d["name_ko"], "capital_ko": d["capital_ko"],
+                 "region": QUIZ_CONTINENT.get(cwh.get("region")), **{k: v for k, v in d.items()
+                                                                     if k in ("kid_text", "center")}}
         qq[c["iso"]] = d
     countries = assemble(lq, "iso", qq)
     top = {}

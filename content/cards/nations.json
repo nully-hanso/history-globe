@@ -7267,5 +7267,48 @@
     "period": null,
     "influence_note": null,
     "lineage": null
+  },
+  {
+    "id": "n-south-africa",
+    "type": "nation",
+    "name_ko": "남아프리카 공화국",
+    "when": null,
+    "where": {
+      "lat": -29.0,
+      "lng": 24.0,
+      "region": "africa",
+      "text": "나라 가운데(대략)"
+    },
+    "kid_text": "아프리카 대륙의 가장 남쪽에 있는 나라예요. 오랫동안 피부색으로 사람을 나누던 법이 있었는데, 1990년대에 그 법을 없애고 모두가 함께 투표하게 되었어요.",
+    "hidden": [
+      {
+        "text": "가장 남쪽",
+        "to": null
+      },
+      {
+        "text": "피부색",
+        "to": "p-mandela"
+      }
+    ],
+    "images": [],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "Britannica Students 「Nelson Mandela」",
+        "url": "https://kids.britannica.com/students/article/Nelson-Mandela/275660"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "만델라 카드를 이으려고 새로 만든 오늘의 나라 카드예요. 국기·지도 그림은 아직 없어요. '모두가 함께 투표'는 1994년 선거를 뜻하는 널리 알려진 사실로 썼어요(열어 본 학생판은 1994년 4월 선거·만델라 당선까지만 적음).",
+    "qids": [
+      "Q258"
+    ],
+    "iso": "ZA",
+    "capital_ko": "프리토리아",
+    "period": null,
+    "influence_note": null,
+    "lineage": null
   }
 ]
