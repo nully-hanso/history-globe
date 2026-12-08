@@ -80,6 +80,19 @@ export function splitText(text, hidden) {
   return out;
 }
 
+/** 덮개에서 불투명한 점의 자리(바이트 위치) 목록. 긁은 정도는 이 점들만 보고 잰다. */
+function sampleCells(ctx, w, h, step = 12) {
+  const d = ctx.getImageData(0, 0, w, h).data;
+  const out = [];
+  for (let y = step / 2; y < h; y += step) {
+    for (let x = step / 2; x < w; x += step) {
+      const at = (Math.floor(y) * w + Math.floor(x)) * 4;
+      if (d[at + 3] >= 40) out.push(at);
+    }
+  }
+  return out;
+}
+
 /** 이미지 한 장을 흑백 캔버스로(긁기 덮개). 같은 출처 그림만. */
 function grayCanvas(img, w, h, fit) {
   const c = document.createElement('canvas');
@@ -183,7 +196,7 @@ export function createCard(card, opts = {}) {
       if (im && im.placeholder_text) ph.append(el('span', 'hcard-ph-note', im.placeholder_text));
       else ph.append(opts.placeholder ? opts.placeholder(card) : el('span', 'hcard-ph-letter', TYPE_KO[card.type]));
       view.append(ph);
-      if (!images.length) setupScratch(ph, null);
+      if (i === mainIdx) setupScratch(ph, null);
     } else {
       const img = new Image();
       img.className = 'hcard-img';
@@ -220,6 +233,8 @@ export function createCard(card, opts = {}) {
         ctx.fillRect(0, 0, w, h);
       }
       scratch = { canvas, ctx, w, h, dpr, img, last: null, moves: 0 };
+      // 처음에 덮여 있던(불투명한) 점만 센다. 장소 모형처럼 투명 바탕이 많으면 그 바탕은 '이미 긁힌 것'이 아니다
+      if (img) scratch.cells = sampleCells(ctx, w, h);
     };
     if (!img || img.complete) requestAnimationFrame(ready);
     else img.addEventListener('load', ready, { once: true });
@@ -254,17 +269,12 @@ export function createCard(card, opts = {}) {
   }
 
   function clearedRatio() {
-    const { ctx, w, h } = scratch;
-    const step = 12;
+    const { ctx, w, h, cells } = scratch;
+    if (!cells || !cells.length) return 1;
     const d = ctx.getImageData(0, 0, w, h).data;
-    let seen = 0, clear = 0;
-    for (let y = step / 2; y < h; y += step) {
-      for (let x = step / 2; x < w; x += step) {
-        seen++;
-        if (d[(Math.floor(y) * w + Math.floor(x)) * 4 + 3] < 40) clear++;
-      }
-    }
-    return clear / seen;
+    let clear = 0;
+    for (const at of cells) if (d[at + 3] < 40) clear++;
+    return clear / cells.length;
   }
 
   function finishColor() {
@@ -314,7 +324,11 @@ export function createCard(card, opts = {}) {
   stage.addEventListener('pointercancel', end);
 
   // 앞면 그림을 그냥 누르면(긁을 때가 아니면) 뒤집는다
-  stage.addEventListener('click', () => { if (!canScratch() && !moved) setFlipped(true); });
+  stage.addEventListener('click', () => {
+    if (moved) return;
+    if (!canScratch()) setFlipped(true);
+    else { hint.classList.remove('go'); void hint.offsetWidth; hint.classList.add('go'); } // 긁을 때: 안내를 한 번 더 흔든다
+  });
   flipBtn.addEventListener('click', () => setFlipped(true));
 
   // 미리보기(갤러리): 2장 이상일 때만
@@ -384,6 +398,9 @@ export function createCard(card, opts = {}) {
     chips.push(chip);
   }
   if (!hidden.length) text.classList.add('plain');
+  // 글 안에 없거나 앞의 말과 겹쳐 덮개를 못 만든 말은 이미 찾은 것으로 친다(검사가 막지만, 놀이가 멈추지 않게)
+  const chipped = new Set(chips.map((c) => Number(c.dataset.index)));
+  hidden.forEach((_, i) => { if (!chipped.has(i)) st.opened.add(i); });
 
   const allDone = el('button', 'hcard-alldone');
   allDone.type = 'button';
