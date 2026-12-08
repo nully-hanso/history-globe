@@ -13,6 +13,18 @@ const TYPE_KO = { event: '사건', person: '인물', nation: '나라', place: '�
 const KIND_KO = {
   photo: '사진', portrait: '초상화', artwork: '옛 그림', relic: '유물', map: '지도', illustration: '그림',
 };
+// rel 화면 말(CONTRACT.md 'links와 rel'). data/cards.json의 rels가 있으면 그것을 쓴다.
+export const RELS = {
+  founded: { ko: '세웠어요', back_ko: '세운 사람' },
+  ruled: { ko: '다스렸어요', back_ko: '다스린 사람' },
+  led: { ko: '이끌었어요', back_ko: '이끈 사람' },
+  took_part: { ko: '함께했어요', back_ko: '함께한 사람' },
+  made: { ko: '만들었어요', back_ko: '만든 사람' },
+  built: { ko: '지었어요', back_ko: '지은 사람·나라' },
+  happened_at: { ko: '여기서 일어났어요', back_ko: '여기서 일어난 일' },
+  met: { ko: '만났어요', back_ko: '만났어요' },
+};
+const MAX_RELATED = 6;
 const CLEAR_AT = 0.55; // 이만큼 긁으면 나머지는 저절로 컬러
 const HOLD_MS = 1200;  // 어른 확인 길게 누르기
 
@@ -69,12 +81,12 @@ export function splitText(text, hidden) {
 }
 
 /** 이미지 한 장을 흑백 캔버스로(긁기 덮개). 같은 출처 그림만. */
-function grayCanvas(img, w, h) {
+function grayCanvas(img, w, h, fit) {
   const c = document.createElement('canvas');
   c.width = w; c.height = h;
   const ctx = c.getContext('2d', { willReadFrequently: true });
-  // object-fit: cover 와 같은 자르기
-  const r = Math.max(w / img.naturalWidth, h / img.naturalHeight);
+  // object-fit(cover/contain)과 같은 자리에 그린다
+  const r = (fit === 'contain' ? Math.min : Math.max)(w / img.naturalWidth, h / img.naturalHeight);
   const dw = img.naturalWidth * r;
   const dh = img.naturalHeight * r;
   ctx.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh);
@@ -82,6 +94,7 @@ function grayCanvas(img, w, h) {
   const p = d.data;
   for (let k = 0; k < p.length; k += 4) {
     // 살짝 바랜 종이 느낌의 흑백(완전 회색보다 따뜻하게)
+    if (p[k + 3] === 0) continue; // 투명한 곳(장소 모형 그림 바탕)은 그대로
     const y = 0.299 * p[k] + 0.587 * p[k + 1] + 0.114 * p[k + 2];
     const v = 28 + y * 0.84;
     p[k] = v + 6; p[k + 1] = v + 3; p[k + 2] = v - 4;
@@ -95,7 +108,9 @@ function grayCanvas(img, w, h) {
  * @param {object} card  CONTRACT 형식 카드
  * @param {object} opts
  *   base: 이미지 경로 앞에 붙일 말(데모 페이지가 app/ 안에 있을 때 '../')
- *   names: { id: name_ko } 문이 가리키는 카드 이름(없으면 id)
+ *   lookup(id): 다른 카드 찾기(문·이어진 카드의 이름). card.data.js의 index.get
+ *   names: { id: name_ko } lookup이 없을 때 쓰는 이름표
+ *   rels: rel 화면 말 표(없으면 RELS)
  *   placeholder(card): 그림 없을 때 넣을 요소(실루엣·아이콘). 없으면 종류 글자.
  *   onOpenCard(id): 열린 문을 눌렀을 때
  *   onCollect(id): 처음 컬러가 되었을 때
@@ -103,12 +118,18 @@ function grayCanvas(img, w, h) {
 export function createCard(card, opts = {}) {
   const base = opts.base || '';
   const names = opts.names || {};
+  const rels = opts.rels || RELS;
+  const nameOf = (id) => {
+    const c = opts.lookup && opts.lookup(id);
+    return (c && c.name_ko) || names[id] || null;
+  };
+  const fit = card.type === 'place' ? 'contain' : 'cover'; // 장소 모형 그림은 투명 바탕이라 자르지 않는다
   const st = loadState(card.id);
   const hidden = card.hidden || [];
   const images = (card.images || []).filter((im) => im.main || (im.use || []).includes('gallery'));
   const mainIdx = Math.max(0, images.findIndex((im) => im.main));
 
-  const root = el('div', `hcard t-${card.type}`);
+  const root = el('div', `hcard t-${card.type} fit-${fit}`);
   root.dataset.id = card.id;
   const flip = el('div', 'hcard-flip');
   const front = el('section', 'hcard-face hcard-front');
@@ -129,8 +150,15 @@ export function createCard(card, opts = {}) {
   const title = el('div', 'hcard-title');
   title.append(el('h2', 'hcard-name', card.name_ko));
   if (card.hanja) title.append(el('span', 'hcard-hanja', card.hanja));
-  const sub = [card.role, card.when && card.when.text].filter(Boolean).join(' · ');
-  const meta = el('div', 'hcard-meta', sub);
+  if (card.type === 'nation' && card.iso) {
+    const flag = new Image();
+    flag.className = 'hcard-flag';
+    flag.alt = '';
+    flag.src = `${base}app/flags/${String(card.iso).toLowerCase()}.svg`;
+    flag.onerror = () => flag.remove();
+    title.prepend(flag);
+  }
+  const meta = el('div', 'hcard-meta', metaLine(card));
 
   const thumbs = el('div', 'hcard-thumbs');
   const flipBtn = el('button', 'hcard-flipbtn');
@@ -162,7 +190,7 @@ export function createCard(card, opts = {}) {
       img.alt = im.caption || card.name_ko;
       img.src = base + im.src;
       img.draggable = false;
-      if (im.face) img.style.objectPosition = `${im.face[0] * 100}% ${Math.min(100, im.face[1] * 100 + 10)}%`;
+      if (im.face && fit === 'cover') img.style.objectPosition = `${im.face[0] * 100}% ${Math.min(100, im.face[1] * 100 + 10)}%`;
       view.append(img);
       if (i === mainIdx) setupScratch(img, img);
     }
@@ -185,7 +213,7 @@ export function createCard(card, opts = {}) {
       const h = Math.max(1, Math.round(r.height * dpr));
       canvas.width = w; canvas.height = h;
       const ctx = canvas.getContext('2d', { willReadFrequently: true });
-      if (img) ctx.drawImage(grayCanvas(img, w, h), 0, 0);
+      if (img) ctx.drawImage(grayCanvas(img, w, h, fit), 0, 0);
       else {
         // 빈 자리: 그림 자체를 CSS로 회색 처리하고, 덮개는 종이 결만
         ctx.fillStyle = 'rgba(232, 226, 214, 0.0)';
@@ -372,10 +400,30 @@ export function createCard(card, opts = {}) {
       const d = el('button', 'hcard-door');
       d.type = 'button';
       d.innerHTML = '<span class="hcard-door-ic" aria-hidden="true"></span>';
-      d.append(el('span', null, names[h.to] || h.text));
+      d.append(el('span', null, nameOf(h.to) || h.text));
       d.addEventListener('click', () => opts.onOpenCard && opts.onOpenCard(h.to));
       doors.append(d);
     });
+    renderRelated();
+  }
+
+  // 숨은 말을 모두 찾으면 '이어진 카드'(links + back)를 보여 준다.
+  // 먼저 보이면 숨은 말의 답이 드러나므로 다 찾은 뒤에만.
+  const related = el('div', 'hcard-related');
+  function renderRelated() {
+    related.replaceChildren();
+    if (!hidden.every((_, i) => st.opened.has(i))) return;
+    const doorIds = new Set(hidden.map((h) => h.to).filter(Boolean));
+    const items = relatedOf(card, rels).filter((r) => !doorIds.has(r.id) && nameOf(r.id));
+    if (!items.length) return;
+    related.append(el('div', 'hcard-related-t', '이어진 카드'));
+    for (const r of items.slice(0, MAX_RELATED)) {
+      const b = el('button', 'hcard-rel');
+      b.type = 'button';
+      b.append(el('span', 'hcard-rel-w', r.word), el('span', 'hcard-rel-n', nameOf(r.id)));
+      b.addEventListener('click', () => opts.onOpenCard && opts.onOpenCard(r.id));
+      related.append(b);
+    }
   }
 
   function renderDots() {
@@ -432,7 +480,7 @@ export function createCard(card, opts = {}) {
   }
   foot.append(flipBack);
 
-  back.prepend(bhead, text, allDone, doors, foot);
+  back.prepend(bhead, text, allDone, doors, related, foot);
 
   function setFlipped(on) {
     root.classList.toggle('flipped', on);
@@ -448,4 +496,34 @@ export function createCard(card, opts = {}) {
     flip: setFlipped,
     get state() { return { opened: [...st.opened], colored: st.colored }; },
   };
+}
+
+/** 앞면 이름 아래 한 줄(종류마다 다름) */
+export function metaLine(card) {
+  const w = card.when && card.when.text;
+  const at = card.where && card.where.text;
+  switch (card.type) {
+    case 'person': return [card.role, w].filter(Boolean).join(' · ');
+    case 'event': return [w, at].filter(Boolean).join(' · ');
+    case 'nation': return [card.period || w, card.capital_ko && `수도 ${card.capital_ko}`].filter(Boolean).join(' · ');
+    case 'place': return [card.place_text, w || card.fact].filter(Boolean).join(' · ');
+    default: return w || '';
+  }
+}
+
+/** 이 카드에 이어진 카드: 내가 적은 links(앞 말) + 남이 나를 가리킨 back(반대쪽 말) */
+export function relatedOf(card, rels = RELS) {
+  const out = [];
+  const seen = new Set();
+  for (const l of card.links || []) {
+    if (!l.to || seen.has(l.to)) continue;
+    seen.add(l.to);
+    out.push({ id: l.to, rel: l.rel, word: (rels[l.rel] && rels[l.rel].ko) || '' });
+  }
+  for (const b of card.back || []) {
+    if (!b.from || seen.has(b.from)) continue;
+    seen.add(b.from);
+    out.push({ id: b.from, rel: b.rel, word: (rels[b.rel] && rels[b.rel].back_ko) || '' });
+  }
+  return out;
 }

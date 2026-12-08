@@ -352,3 +352,37 @@
   .hcard-flip, .hcard-hide-lid { transition-duration: 0.01s; }
   .hcard-hide, .hcard-hint.go { animation: none !important; }
 }
+
+/* ===== 종류별 차이 ===== */
+/* 장소: 모형 그림이 투명 바탕이라 자르지 않고 가운데에 */
+.hcard.fit-contain .hcard-img { object-fit: contain; padding: 4%; }
+.hcard.fit-contain .hcard-stage {
+  background: radial-gradient(70% 60% at 50% 60%, #fffaf0, var(--paper-2));
+}
+/* 나라: 이름 앞 국기(오늘의 나라만) */
+.hcard-flag {
+  align-self: center;
+  height: calc(var(--w) * 0.06);
+  width: auto;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px rgba(42, 36, 25, 0.2);
+}
+
+/* 이어진 카드(숨은 말을 다 찾은 뒤) */
+.hcard-related { display: flex; flex-wrap: wrap; gap: calc(var(--w) * 0.016); margin-top: calc(var(--w) * 0.03); }
+.hcard-related:empty { display: none; }
+.hcard-related-t { width: 100%; font-size: calc(var(--w) * 0.026); font-weight: 800; color: var(--ink-dim); }
+.hcard-rel {
+  display: flex; flex-direction: column; align-items: flex-start;
+  background: #fffaf0 !important;
+  box-shadow: 0 0 0 1.5px var(--tc-soft) inset;
+  border-radius: calc(var(--w) * 0.018) !important;
+  padding: 0.45em 0.8em !important;
+  animation: hcard-pop 0.5s ease-out;
+}
+.hcard-rel-w { font-size: calc(var(--w) * 0.022); color: var(--tc); font-weight: 700; }
+.hcard-rel-n { font-size: calc(var(--w) * 0.03); font-weight: 800; }
+
+/* 보이지 않는 면은 누르지 못하게(뒷면이 앞면 단추를 가로채지 않게) */
+.hcard:not(.flipped) .hcard-back,
+.hcard.flipped .hcard-front { pointer-events: none; }
