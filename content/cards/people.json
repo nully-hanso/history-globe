@@ -2927,8 +2927,30 @@
     ],
     "images": [
       {
-        "src": "app/korea/people/p-jinul.webp",
+        "src": "app/img/p-jinul/main.webp",
         "main": true,
+        "kind": "portrait",
+        "made": {
+          "year": null,
+          "text": "1780 진영"
+        },
+        "after": true,
+        "caption": "지눌",
+        "holder": "송광사",
+        "source": {
+          "title": "위키미디어 커먼스 File:Jinul.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Jinul.jpg"
+        },
+        "license": "public-domain",
+        "credit": "송광사 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/korea/people/p-jinul.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -3292,8 +3314,30 @@
     ],
     "images": [
       {
-        "src": "app/korea/people/p-gongmin.webp",
+        "src": "app/img/p-gongmin/main.webp",
         "main": true,
+        "kind": "portrait",
+        "made": {
+          "year": null,
+          "text": "원본 고려 말 추정, 1916 유리건판"
+        },
+        "after": null,
+        "caption": "공민왕",
+        "holder": "화장사(개성)",
+        "source": {
+          "title": "위키미디어 커먼스 File:화장사_봉안_공민왕_어진_유리건판_촬영.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:화장사_봉안_공민왕_어진_유리건판_촬영.jpg"
+        },
+        "license": "public-domain",
+        "credit": "화장사(개성) 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/korea/people/p-gongmin.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -3437,8 +3481,30 @@
     ],
     "images": [
       {
-        "src": "app/korea/people/p-choe-yeong.webp",
+        "src": "app/img/p-choe-yeong/main.webp",
         "main": true,
+        "kind": "portrait",
+        "made": {
+          "year": null,
+          "text": "미확인"
+        },
+        "after": true,
+        "caption": "최영",
+        "holder": "국가유산청",
+        "source": {
+          "title": "위키미디어 커먼스 File:최영_초상.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:최영_초상.jpg"
+        },
+        "license": "공공누리 제1유형",
+        "credit": "국가유산청 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/korea/people/p-choe-yeong.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -3521,8 +3587,30 @@
     ],
     "images": [
       {
-        "src": "app/korea/people/p-jeong-mongju.webp",
+        "src": "app/img/p-jeong-mongju/main.webp",
         "main": true,
+        "kind": "portrait",
+        "made": {
+          "year": null,
+          "text": "1880 이한철"
+        },
+        "after": true,
+        "caption": "정몽주",
+        "holder": "경기도박물관(보물)",
+        "source": {
+          "title": "위키미디어 커먼스 File:Jeong_Mong-ju.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Jeong_Mong-ju.jpg"
+        },
+        "license": "public-domain",
+        "credit": "경기도박물관(보물) 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/korea/people/p-jeong-mongju.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -3653,8 +3741,30 @@
     ],
     "images": [
       {
-        "src": "app/korea/people/p-taejo.webp",
+        "src": "app/img/p-taejo/main.webp",
         "main": true,
+        "kind": "portrait",
+        "made": {
+          "year": null,
+          "text": "1872 이모본(원본 조선 초)"
+        },
+        "after": true,
+        "caption": "태조 이성계",
+        "holder": "전주 경기전(국보)",
+        "source": {
+          "title": "위키미디어 커먼스 File:King_Taejo_Yi_02.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:King_Taejo_Yi_02.jpg"
+        },
+        "license": "public-domain",
+        "credit": "전주 경기전(국보) 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/korea/people/p-taejo.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -4869,8 +4979,30 @@
     ],
     "images": [
       {
-        "src": "app/korea/people/p-sin-sukju.webp",
+        "src": "app/img/p-sin-sukju/main.webp",
         "main": true,
+        "kind": "portrait",
+        "made": {
+          "year": null,
+          "text": "1475 이전"
+        },
+        "after": false,
+        "caption": "신숙주",
+        "holder": "고령 신씨 문중(보물)",
+        "source": {
+          "title": "위키미디어 커먼스 File:Joseon-Portrait_of_Shin_Sukju.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Joseon-Portrait_of_Shin_Sukju.jpg"
+        },
+        "license": "public-domain",
+        "credit": "고령 신씨 문중(보물) 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/korea/people/p-sin-sukju.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -6317,8 +6449,30 @@
     ],
     "images": [
       {
-        "src": "app/korea/people/p-bak-munsu.webp",
+        "src": "app/img/p-bak-munsu/main.webp",
         "main": true,
+        "kind": "portrait",
+        "made": {
+          "year": null,
+          "text": "1750 무렵"
+        },
+        "after": false,
+        "caption": "박문수",
+        "holder": "국가유산청(보물 제1189-2호)",
+        "source": {
+          "title": "위키미디어 커먼스 File:박문수_초상_(보물_제1189-2호).jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:박문수_초상_(보물_제1189-2호).jpg"
+        },
+        "license": "공공누리 제1유형",
+        "credit": "국가유산청(보물) 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/korea/people/p-bak-munsu.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -6383,8 +6537,30 @@
     ],
     "images": [
       {
-        "src": "app/korea/people/p-yeongjo.webp",
+        "src": "app/img/p-yeongjo/main.webp",
         "main": true,
+        "kind": "portrait",
+        "made": {
+          "year": null,
+          "text": "1744 원본, 1900 이모본"
+        },
+        "after": true,
+        "caption": "영조",
+        "holder": "국립고궁박물관(보물)",
+        "source": {
+          "title": "위키미디어 커먼스 File:Korea-Yeongjo-King_of_Joseon_Dynasty-1900.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Korea-Yeongjo-King_of_Joseon_Dynasty-1900.jpg"
+        },
+        "license": "public-domain",
+        "credit": "국립고궁박물관(보물) 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/korea/people/p-yeongjo.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -6831,8 +7007,30 @@
     ],
     "images": [
       {
-        "src": "app/korea/people/p-bak-jega.webp",
+        "src": "app/img/p-bak-jega/main.webp",
         "main": true,
+        "kind": "portrait",
+        "made": {
+          "year": null,
+          "text": "1790 나빙"
+        },
+        "after": false,
+        "caption": "박제가",
+        "holder": "원본 소재 미확인",
+        "source": {
+          "title": "위키미디어 커먼스 File:Park_Chega.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Park_Chega.jpg"
+        },
+        "license": "public-domain",
+        "credit": "원본 소재 미확인 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/korea/people/p-bak-jega.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -6972,8 +7170,30 @@
     ],
     "images": [
       {
-        "src": "app/korea/people/p-gim-jeonghui.webp",
+        "src": "app/img/p-gim-jeonghui/main.webp",
         "main": true,
+        "kind": "portrait",
+        "made": {
+          "year": null,
+          "text": "1857 이한철"
+        },
+        "after": false,
+        "caption": "김정희",
+        "holder": "국립중앙박물관(보물)",
+        "source": {
+          "title": "위키미디어 커먼스 File:KimJeong-hui.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:KimJeong-hui.jpg"
+        },
+        "license": "public-domain",
+        "credit": "국립중앙박물관(보물) 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/korea/people/p-gim-jeonghui.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -7263,8 +7483,31 @@
     ],
     "images": [
       {
-        "src": "app/korea/people/p-gim-daegeon.webp",
+        "src": "app/img/p-gim-daegeon/main.webp",
         "main": true,
+        "kind": "artwork",
+        "made": {
+          "year": 2020,
+          "text": "당진시·한국콘텐츠진흥원 김대건 신부 캐릭터(2020)"
+        },
+        "after": true,
+        "caption": "성 김대건 안드레아 신부",
+        "holder": "당진시",
+        "source": {
+          "title": "당진시 김대건 신부 캐릭터 메뉴얼북(성인 기본형)",
+          "url": "https://www.dangjin.go.kr/kor/sub04_01_08_02.do"
+        },
+        "license": "공공누리 제4유형",
+        "credit": "당진시 · 한국콘텐츠진흥원 「김대건 신부 캐릭터」(2020), 공공누리 제4유형",
+        "face": null,
+        "use": [
+          "gallery"
+        ],
+        "no_alter": true
+      },
+      {
+        "src": "app/korea/people/p-gim-daegeon.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -7412,8 +7655,30 @@
     ],
     "images": [
       {
-        "src": "app/korea/people/p-heungseon-daewongun.webp",
+        "src": "app/img/p-heungseon-daewongun/main.webp",
         "main": true,
+        "kind": "photo",
+        "made": {
+          "year": null,
+          "text": "1898 이전 촬영"
+        },
+        "after": false,
+        "caption": "흥선 대원군",
+        "holder": "헐버트 『The Passing of Korea』",
+        "source": {
+          "title": "위키미디어 커먼스 File:Heungseon_Daewongun_Portrait.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Heungseon_Daewongun_Portrait.jpg"
+        },
+        "license": "public-domain",
+        "credit": "헐버트 『The Passing of Korea』 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/korea/people/p-heungseon-daewongun.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -7482,8 +7747,30 @@
     ],
     "images": [
       {
-        "src": "app/korea/people/p-samyeong.webp",
+        "src": "app/img/p-samyeong/main.webp",
         "main": true,
+        "kind": "portrait",
+        "made": {
+          "year": null,
+          "text": "조선 후기"
+        },
+        "after": true,
+        "caption": "사명 대사",
+        "holder": "범어사",
+        "source": {
+          "title": "위키미디어 커먼스 File:범어사_사명대사_진영.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:범어사_사명대사_진영.jpg"
+        },
+        "license": "public-domain",
+        "credit": "범어사 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/korea/people/p-samyeong.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -7552,8 +7839,30 @@
     ],
     "images": [
       {
-        "src": "app/korea/people/p-gojong.webp",
+        "src": "app/img/p-gojong/main.webp",
         "main": true,
+        "kind": "photo",
+        "made": {
+          "year": null,
+          "text": "1884 촬영(퍼시벌 로웰)"
+        },
+        "after": false,
+        "caption": "고종",
+        "holder": "보스턴 미술관",
+        "source": {
+          "title": "위키미디어 커먼스 File:Emperor_Gojong_of_the_Korean_Empire_by_Percival_Lowell,_1884.png",
+          "url": "https://commons.wikimedia.org/wiki/File:Emperor_Gojong_of_the_Korean_Empire_by_Percival_Lowell,_1884.png"
+        },
+        "license": "public-domain",
+        "credit": "보스턴 미술관 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/korea/people/p-gojong.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -7717,8 +8026,30 @@
     ],
     "images": [
       {
-        "src": "app/korea/people/p-choe-ikhyeon.webp",
+        "src": "app/img/p-choe-ikhyeon/main.webp",
         "main": true,
+        "kind": "portrait",
+        "made": {
+          "year": null,
+          "text": "1905 채용신 그림"
+        },
+        "after": false,
+        "caption": "최익현",
+        "holder": "공유마당(보물)",
+        "source": {
+          "title": "위키미디어 커먼스 File:Portraits_for_Choe_Ik-Hyeon_by_Chae_Yong-sin.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Portraits_for_Choe_Ik-Hyeon_by_Chae_Yong-sin.jpg"
+        },
+        "license": "public-domain",
+        "credit": "공유마당(보물) 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/korea/people/p-choe-ikhyeon.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -7788,8 +8119,30 @@
     ],
     "images": [
       {
-        "src": "app/korea/people/p-jeon-bongjun.webp",
+        "src": "app/img/p-jeon-bongjun/main.webp",
         "main": true,
+        "kind": "photo",
+        "made": {
+          "year": null,
+          "text": "1895-02-27"
+        },
+        "after": false,
+        "caption": "전봉준",
+        "holder": "무라카미 덴신 촬영",
+        "source": {
+          "title": "위키미디어 커먼스 File:Jeon_Bong-jun_under_arrest_(27_February_1895).jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Jeon_Bong-jun_under_arrest_(27_February_1895).jpg"
+        },
+        "license": "public-domain",
+        "credit": "무라카미 덴신 촬영 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/korea/people/p-jeon-bongjun.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -7859,8 +8212,30 @@
     ],
     "images": [
       {
-        "src": "app/korea/people/p-gim-okgyun.webp",
+        "src": "app/img/p-gim-okgyun/main.webp",
         "main": true,
+        "kind": "photo",
+        "made": {
+          "year": null,
+          "text": "1911 공표"
+        },
+        "after": false,
+        "caption": "김옥균",
+        "holder": "서울역사아카이브",
+        "source": {
+          "title": "위키미디어 커먼스 File:KimOkkyun.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:KimOkkyun.jpg"
+        },
+        "license": "공공누리 제1유형",
+        "credit": "서울역사아카이브 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/korea/people/p-gim-okgyun.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -7930,8 +8305,30 @@
     ],
     "images": [
       {
-        "src": "app/korea/people/p-yu-gilgyun.webp",
+        "src": "app/img/p-yu-gilgyun/main.webp",
         "main": true,
+        "kind": "photo",
+        "made": {
+          "year": null,
+          "text": "1939 이전"
+        },
+        "after": false,
+        "caption": "유길준",
+        "holder": "미상",
+        "source": {
+          "title": "위키미디어 커먼스 File:Yu_Kil-chun.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Yu_Kil-chun.jpg"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/korea/people/p-yu-gilgyun.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -7995,8 +8392,30 @@
     ],
     "images": [
       {
-        "src": "app/korea/people/p-seo-jaepil.webp",
+        "src": "app/img/p-seo-jaepil/main.webp",
         "main": true,
+        "kind": "photo",
+        "made": {
+          "year": null,
+          "text": "1920"
+        },
+        "after": false,
+        "caption": "서재필",
+        "holder": "독립기념관",
+        "source": {
+          "title": "위키미디어 커먼스 File:미국에서의_서재필_박사.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:미국에서의_서재필_박사.jpg"
+        },
+        "license": "public-domain",
+        "credit": "독립기념관 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/korea/people/p-seo-jaepil.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -8069,8 +8488,30 @@
     ],
     "images": [
       {
-        "src": "app/korea/people/p-ju-sigyeong.webp",
+        "src": "app/img/p-ju-sigyeong/main.webp",
         "main": true,
+        "kind": "portrait",
+        "made": {
+          "year": null,
+          "text": "1915 이전"
+        },
+        "after": false,
+        "caption": "주시경",
+        "holder": "『주시경선생유고』",
+        "source": {
+          "title": "위키미디어 커먼스 File:Ju_Si-gyeong_1876-1914_portrait_from_周時經先生遺稿.png",
+          "url": "https://commons.wikimedia.org/wiki/File:Ju_Si-gyeong_1876-1914_portrait_from_周時經先生遺稿.png"
+        },
+        "license": "public-domain",
+        "credit": "『주시경선생유고』 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/korea/people/p-ju-sigyeong.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -8140,8 +8581,30 @@
     ],
     "images": [
       {
-        "src": "app/korea/people/p-ji-seogyeong.webp",
+        "src": "app/img/p-ji-seogyeong/main.webp",
         "main": true,
+        "kind": "photo",
+        "made": {
+          "year": null,
+          "text": "1938 이전"
+        },
+        "after": false,
+        "caption": "지석영",
+        "holder": "미상",
+        "source": {
+          "title": "위키미디어 커먼스 File:지석영.jpeg",
+          "url": "https://commons.wikimedia.org/wiki/File:지석영.jpeg"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/korea/people/p-ji-seogyeong.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -8211,8 +8674,30 @@
     ],
     "images": [
       {
-        "src": "app/korea/people/p-bak-eseuteo.webp",
+        "src": "app/img/p-bak-eseuteo/main.webp",
         "main": true,
+        "kind": "photo",
+        "made": {
+          "year": null,
+          "text": "1900 무렵"
+        },
+        "after": false,
+        "caption": "박에스더",
+        "holder": "로제타 홀 저서",
+        "source": {
+          "title": "위키미디어 커먼스 File:EstherKimPakMD.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:EstherKimPakMD.jpg"
+        },
+        "license": "public-domain",
+        "credit": "로제타 홀 저서 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/korea/people/p-bak-eseuteo.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -8285,8 +8770,30 @@
     ],
     "images": [
       {
-        "src": "app/korea/people/p-heobeoteu.webp",
+        "src": "app/img/p-heobeoteu/main.webp",
         "main": true,
+        "kind": "photo",
+        "made": {
+          "year": null,
+          "text": "1907"
+        },
+        "after": false,
+        "caption": "헐버트",
+        "holder": "미상(언론 게재본)",
+        "source": {
+          "title": "위키미디어 커먼스 File:Homer_Bezaleel_Hulbert.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Homer_Bezaleel_Hulbert.jpg"
+        },
+        "license": "public-domain",
+        "credit": "미상(언론 게재본) 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/korea/people/p-heobeoteu.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -8367,8 +8874,30 @@
     ],
     "images": [
       {
-        "src": "app/korea/people/p-i-jun.webp",
+        "src": "app/img/p-i-jun/main.webp",
         "main": true,
+        "kind": "photo",
+        "made": {
+          "year": null,
+          "text": "1907 무렵 헤이그 특사 단체 사진"
+        },
+        "after": false,
+        "caption": "헤이그 특사 세 분(이준·이상설·이위종)",
+        "holder": "미상(블로그 재게재본)",
+        "source": {
+          "title": "위키미디어 커먼스 File:Hague_Secret_Emissary_Affair.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Hague_Secret_Emissary_Affair.jpg"
+        },
+        "license": "public-domain",
+        "credit": "미상(블로그 재게재본) 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/korea/people/p-i-jun.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -8450,8 +8979,30 @@
     ],
     "images": [
       {
-        "src": "app/korea/people/p-i-sangseol.webp",
+        "src": "app/img/p-i-sangseol/main.webp",
         "main": true,
+        "kind": "photo",
+        "made": {
+          "year": null,
+          "text": "1907 무렵 헤이그 특사 단체 사진"
+        },
+        "after": false,
+        "caption": "헤이그 특사 세 분(이준·이상설·이위종)",
+        "holder": "미상",
+        "source": {
+          "title": "위키미디어 커먼스 File:Hague_Secret_Emissary_Affair.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Hague_Secret_Emissary_Affair.jpg"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/korea/people/p-i-sangseol.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -8525,8 +9076,30 @@
     ],
     "images": [
       {
-        "src": "app/korea/people/p-an-junggeun.webp",
+        "src": "app/img/p-an-junggeun/main.webp",
         "main": true,
+        "kind": "photo",
+        "made": {
+          "year": null,
+          "text": "1910 이전"
+        },
+        "after": false,
+        "caption": "안중근",
+        "holder": "미상",
+        "source": {
+          "title": "위키미디어 커먼스 File:An_Jung-geun.JPG",
+          "url": "https://commons.wikimedia.org/wiki/File:An_Jung-geun.JPG"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/korea/people/p-an-junggeun.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -8660,8 +9233,30 @@
     ],
     "images": [
       {
-        "src": "app/korea/people/p-i-wijong.webp",
+        "src": "app/img/p-i-wijong/main.webp",
         "main": true,
+        "kind": "photo",
+        "made": {
+          "year": null,
+          "text": "1907 무렵 헤이그 특사 단체 사진"
+        },
+        "after": false,
+        "caption": "헤이그 특사 세 분(이준·이상설·이위종)",
+        "holder": "미상",
+        "source": {
+          "title": "위키미디어 커먼스 File:Hague_Secret_Emissary_Affair.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Hague_Secret_Emissary_Affair.jpg"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/korea/people/p-i-wijong.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -8801,8 +9396,30 @@
     ],
     "images": [
       {
-        "src": "app/korea/people/p-son-byeonghui.webp",
+        "src": "app/img/p-son-byeonghui/main.webp",
         "main": true,
+        "kind": "photo",
+        "made": {
+          "year": null,
+          "text": "미상"
+        },
+        "after": false,
+        "caption": "손병희",
+        "holder": "미상(블로그 게재본)",
+        "source": {
+          "title": "위키미디어 커먼스 File:SonByeongHui.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:SonByeongHui.jpg"
+        },
+        "license": "public-domain",
+        "credit": "미상(블로그 게재본) 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/korea/people/p-son-byeonghui.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -8876,8 +9493,30 @@
     ],
     "images": [
       {
-        "src": "app/korea/people/p-yu-gwansun.webp",
+        "src": "app/img/p-yu-gwansun/main.webp",
         "main": true,
+        "kind": "photo",
+        "made": {
+          "year": null,
+          "text": "1920 무렵 일제 인물카드"
+        },
+        "after": false,
+        "caption": "유관순",
+        "holder": "일제 기록",
+        "source": {
+          "title": "위키미디어 커먼스 File:Ryu_Gwan-sun.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Ryu_Gwan-sun.jpg"
+        },
+        "license": "public-domain",
+        "credit": "일제 기록 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/korea/people/p-yu-gwansun.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -8951,8 +9590,30 @@
     ],
     "images": [
       {
-        "src": "app/korea/people/p-an-changho.webp",
+        "src": "app/img/p-an-changho/main.webp",
         "main": true,
+        "kind": "photo",
+        "made": {
+          "year": null,
+          "text": "1910년대 추정"
+        },
+        "after": false,
+        "caption": "안창호",
+        "holder": "미상",
+        "source": {
+          "title": "위키미디어 커먼스 File:Ahn_Changho.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Ahn_Changho.jpg"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/korea/people/p-an-changho.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -9030,8 +9691,30 @@
     ],
     "images": [
       {
-        "src": "app/korea/people/p-bang-jeonghwan.webp",
+        "src": "app/img/p-bang-jeonghwan/main.webp",
         "main": true,
+        "kind": "photo",
+        "made": {
+          "year": null,
+          "text": "1938 이전"
+        },
+        "after": false,
+        "caption": "방정환",
+        "holder": "미상(언론 게재본)",
+        "source": {
+          "title": "위키미디어 커먼스 File:방정환.JPG",
+          "url": "https://commons.wikimedia.org/wiki/File:방정환.JPG"
+        },
+        "license": "public-domain",
+        "credit": "미상(언론 게재본) 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/korea/people/p-bang-jeonghwan.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -9101,8 +9784,30 @@
     ],
     "images": [
       {
-        "src": "app/korea/people/p-han-yongun.webp",
+        "src": "app/img/p-han-yongun/main.webp",
         "main": true,
+        "kind": "photo",
+        "made": {
+          "year": null,
+          "text": "1937"
+        },
+        "after": false,
+        "caption": "한용운",
+        "holder": "미상",
+        "source": {
+          "title": "위키미디어 커먼스 File:1937_한용운.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:1937_한용운.jpg"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/korea/people/p-han-yongun.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -9175,8 +9880,30 @@
     ],
     "images": [
       {
-        "src": "app/korea/people/p-bak-eunsik.webp",
+        "src": "app/img/p-bak-eunsik/main.webp",
         "main": true,
+        "kind": "photo",
+        "made": {
+          "year": null,
+          "text": "1938 이전"
+        },
+        "after": false,
+        "caption": "박은식",
+        "holder": "미상",
+        "source": {
+          "title": "위키미디어 커먼스 File:박은식.JPG",
+          "url": "https://commons.wikimedia.org/wiki/File:박은식.JPG"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/korea/people/p-bak-eunsik.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -9245,8 +9972,30 @@
     ],
     "images": [
       {
-        "src": "app/korea/people/p-sin-chaeho.webp",
+        "src": "app/img/p-sin-chaeho/main.webp",
         "main": true,
+        "kind": "photo",
+        "made": {
+          "year": null,
+          "text": "1938 이전"
+        },
+        "after": false,
+        "caption": "신채호",
+        "holder": "독립운동정보시스템",
+        "source": {
+          "title": "위키미디어 커먼스 File:단재신채호.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:단재신채호.jpg"
+        },
+        "license": "public-domain",
+        "credit": "독립운동정보시스템 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/korea/people/p-sin-chaeho.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -9324,8 +10073,30 @@
     ],
     "images": [
       {
-        "src": "app/korea/people/p-i-hoeyeong.webp",
+        "src": "app/img/p-i-hoeyeong/main.webp",
         "main": true,
+        "kind": "photo",
+        "made": {
+          "year": null,
+          "text": "1920년대"
+        },
+        "after": false,
+        "caption": "이회영",
+        "holder": "미상(카페 게재본)",
+        "source": {
+          "title": "위키미디어 커먼스 File:Lee_Hoe-yeong.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Lee_Hoe-yeong.jpg"
+        },
+        "license": "public-domain",
+        "credit": "미상(카페 게재본) 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/korea/people/p-i-hoeyeong.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -9399,8 +10170,30 @@
     ],
     "images": [
       {
-        "src": "app/korea/people/p-hong-beomdo.webp",
+        "src": "app/img/p-hong-beomdo/main.webp",
         "main": true,
+        "kind": "photo",
+        "made": {
+          "year": null,
+          "text": "1921"
+        },
+        "after": false,
+        "caption": "홍범도",
+        "holder": "독립기념관",
+        "source": {
+          "title": "위키미디어 커먼스 File:Hong_Beom-do_1921.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Hong_Beom-do_1921.jpg"
+        },
+        "license": "public-domain",
+        "credit": "독립기념관 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/korea/people/p-hong-beomdo.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -9474,8 +10267,30 @@
     ],
     "images": [
       {
-        "src": "app/korea/people/p-gim-jwajin.webp",
+        "src": "app/img/p-gim-jwajin/main.webp",
         "main": true,
+        "kind": "photo",
+        "made": {
+          "year": null,
+          "text": "1930 이전"
+        },
+        "after": false,
+        "caption": "김좌진",
+        "holder": "국가기록원",
+        "source": {
+          "title": "위키미디어 커먼스 File:KimChwajin_(cropped).png",
+          "url": "https://commons.wikimedia.org/wiki/File:KimChwajin_(cropped).png"
+        },
+        "license": "public-domain",
+        "credit": "국가기록원 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/korea/people/p-gim-jwajin.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -9548,8 +10363,30 @@
     ],
     "images": [
       {
-        "src": "app/korea/people/p-ji-cheongcheon.webp",
+        "src": "app/img/p-ji-cheongcheon/main.webp",
         "main": true,
+        "kind": "photo",
+        "made": {
+          "year": null,
+          "text": "1940"
+        },
+        "after": false,
+        "caption": "지청천",
+        "holder": "『이범석 장군 회고록』",
+        "source": {
+          "title": "위키미디어 커먼스 File:韩国光复军总司令池青天将军.JPG",
+          "url": "https://commons.wikimedia.org/wiki/File:韩国光复军总司令池青天将军.JPG"
+        },
+        "license": "public-domain",
+        "credit": "『이범석 장군 회고록』 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/korea/people/p-ji-cheongcheon.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -9626,8 +10463,30 @@
     ],
     "images": [
       {
-        "src": "app/korea/people/p-gim-gu.webp",
+        "src": "app/img/p-gim-gu/main.webp",
         "main": true,
+        "kind": "photo",
+        "made": {
+          "year": null,
+          "text": "1949"
+        },
+        "after": false,
+        "caption": "김구",
+        "holder": "미상(언론 게재본)",
+        "source": {
+          "title": "위키미디어 커먼스 File:Kim_Gu_in_1949.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Kim_Gu_in_1949.jpg"
+        },
+        "license": "public-domain",
+        "credit": "미상(언론 게재본) 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/korea/people/p-gim-gu.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -9714,8 +10573,30 @@
     ],
     "images": [
       {
-        "src": "app/korea/people/p-i-bongchang.webp",
+        "src": "app/img/p-i-bongchang/main.webp",
         "main": true,
+        "kind": "photo",
+        "made": {
+          "year": null,
+          "text": "1931 추정"
+        },
+        "after": false,
+        "caption": "이봉창",
+        "holder": "『백범 김구 사진자료집』",
+        "source": {
+          "title": "위키미디어 커먼스 File:이봉창.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:이봉창.jpg"
+        },
+        "license": "public-domain",
+        "credit": "『백범 김구 사진자료집』 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/korea/people/p-i-bongchang.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -9793,8 +10674,30 @@
     ],
     "images": [
       {
-        "src": "app/korea/people/p-yun-bonggil.webp",
+        "src": "app/img/p-yun-bonggil/main.webp",
         "main": true,
+        "kind": "photo",
+        "made": {
+          "year": null,
+          "text": "1932-04-26"
+        },
+        "after": false,
+        "caption": "윤봉길",
+        "holder": "국사편찬위원회",
+        "source": {
+          "title": "위키미디어 커먼스 File:사진1(윤봉길_선서장면).jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:사진1(윤봉길_선서장면).jpg"
+        },
+        "license": "public-domain",
+        "credit": "국사편찬위원회 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/korea/people/p-yun-bonggil.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -9864,8 +10767,30 @@
     ],
     "images": [
       {
-        "src": "app/korea/people/p-na-seokju.webp",
+        "src": "app/img/p-na-seokju/main.webp",
         "main": true,
+        "kind": "photo",
+        "made": {
+          "year": null,
+          "text": "1938 이전"
+        },
+        "after": false,
+        "caption": "나석주",
+        "holder": "미상",
+        "source": {
+          "title": "위키미디어 커먼스 File:나석주.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:나석주.jpg"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/korea/people/p-na-seokju.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -9938,8 +10863,30 @@
     ],
     "images": [
       {
-        "src": "app/korea/people/p-i-yuksa.webp",
+        "src": "app/img/p-i-yuksa/main.webp",
         "main": true,
+        "kind": "photo",
+        "made": {
+          "year": null,
+          "text": "1941"
+        },
+        "after": false,
+        "caption": "이육사",
+        "holder": "이육사문학관",
+        "source": {
+          "title": "위키미디어 커먼스 File:Yiyuksa_264.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Yiyuksa_264.jpg"
+        },
+        "license": "CC BY 3.0",
+        "credit": "이육사문학관 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/korea/people/p-i-yuksa.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -10003,8 +10950,30 @@
     ],
     "images": [
       {
-        "src": "app/korea/people/p-yun-dongju.webp",
+        "src": "app/img/p-yun-dongju/main.webp",
         "main": true,
+        "kind": "photo",
+        "made": {
+          "year": null,
+          "text": "1942"
+        },
+        "after": false,
+        "caption": "윤동주",
+        "holder": "미상(언론 게재본)",
+        "source": {
+          "title": "위키미디어 커먼스 File:Yoon_Dong-ju.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Yoon_Dong-ju.jpg"
+        },
+        "license": "public-domain",
+        "credit": "미상(언론 게재본) 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/korea/people/p-yun-dongju.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -10209,8 +11178,30 @@
     ],
     "images": [
       {
-        "src": "app/korea/people/p-nam-jahyeon.webp",
+        "src": "app/img/p-nam-jahyeon/main.webp",
         "main": true,
+        "kind": "photo",
+        "made": {
+          "year": null,
+          "text": "1938 이전"
+        },
+        "after": false,
+        "caption": "남자현",
+        "holder": "미상",
+        "source": {
+          "title": "위키미디어 커먼스 File:남자현.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:남자현.jpg"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/korea/people/p-nam-jahyeon.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -10279,8 +11270,30 @@
     ],
     "images": [
       {
-        "src": "app/korea/people/p-gim-maria.webp",
+        "src": "app/img/p-gim-maria/main.webp",
         "main": true,
+        "kind": "photo",
+        "made": {
+          "year": null,
+          "text": "1944 이전"
+        },
+        "after": false,
+        "caption": "김마리아",
+        "holder": "미상",
+        "source": {
+          "title": "위키미디어 커먼스 File:Maria-Kim-1.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Maria-Kim-1.jpg"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/korea/people/p-gim-maria.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -10505,8 +11518,30 @@
     ],
     "images": [
       {
-        "src": "app/korea/people/p-gwon-giok.webp",
+        "src": "app/img/p-gwon-giok/main.webp",
         "main": true,
+        "kind": "photo",
+        "made": {
+          "year": null,
+          "text": "1928"
+        },
+        "after": false,
+        "caption": "권기옥",
+        "holder": "미상(블로그 게재본)",
+        "source": {
+          "title": "위키미디어 커먼스 File:Kwon_Ki-ok1928.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Kwon_Ki-ok1928.jpg"
+        },
+        "license": "public-domain",
+        "credit": "미상(블로그 게재본) 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/korea/people/p-gwon-giok.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -10575,8 +11610,30 @@
     ],
     "images": [
       {
-        "src": "app/korea/people/p-na-hyeseok.webp",
+        "src": "app/img/p-na-hyeseok/main.webp",
         "main": true,
+        "kind": "photo",
+        "made": {
+          "year": null,
+          "text": "일제강점기"
+        },
+        "after": false,
+        "caption": "나혜석",
+        "holder": "미상",
+        "source": {
+          "title": "위키미디어 커먼스 File:나혜석-Na_Hye-seok.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:나혜석-Na_Hye-seok.jpg"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/korea/people/p-na-hyeseok.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -10714,8 +11771,30 @@
     ],
     "images": [
       {
-        "src": "app/korea/people/p-na-un-gyu.webp",
+        "src": "app/img/p-na-un-gyu/main.webp",
         "main": true,
+        "kind": "photo",
+        "made": {
+          "year": null,
+          "text": "1938 이전"
+        },
+        "after": false,
+        "caption": "나운규",
+        "holder": "미상",
+        "source": {
+          "title": "위키미디어 커먼스 File:Na_Woon-gyu.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Na_Woon-gyu.jpg"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/korea/people/p-na-un-gyu.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -10788,8 +11867,30 @@
     ],
     "images": [
       {
-        "src": "app/korea/people/p-son-gijeong.webp",
+        "src": "app/img/p-son-gijeong/main.webp",
         "main": true,
+        "kind": "photo",
+        "made": {
+          "year": null,
+          "text": "1936-08-09"
+        },
+        "after": false,
+        "caption": "손기정",
+        "holder": "아사히신문",
+        "source": {
+          "title": "위키미디어 커먼스 File:Sohn_Kee-chung_1936.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Sohn_Kee-chung_1936.jpg"
+        },
+        "license": "public-domain",
+        "credit": "아사히신문 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/korea/people/p-son-gijeong.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -10866,8 +11967,30 @@
     ],
     "images": [
       {
-        "src": "app/korea/people/p-i-sangnyong.webp",
+        "src": "app/img/p-i-sangnyong/main.webp",
         "main": true,
+        "kind": "photo",
+        "made": {
+          "year": null,
+          "text": "1938 이전"
+        },
+        "after": false,
+        "caption": "이상룡",
+        "holder": "미상(언론 게재본)",
+        "source": {
+          "title": "위키미디어 커먼스 File:이상룡.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:이상룡.jpg"
+        },
+        "license": "public-domain",
+        "credit": "미상(언론 게재본) 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/korea/people/p-i-sangnyong.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -10936,8 +12059,30 @@
     ],
     "images": [
       {
-        "src": "app/korea/people/p-choe-yongsin.webp",
+        "src": "app/img/p-choe-yongsin/main.webp",
         "main": true,
+        "kind": "photo",
+        "made": {
+          "year": null,
+          "text": "1938 이전"
+        },
+        "after": false,
+        "caption": "최용신",
+        "holder": "미상(언론 게재본)",
+        "source": {
+          "title": "위키미디어 커먼스 File:최용신.JPG",
+          "url": "https://commons.wikimedia.org/wiki/File:최용신.JPG"
+        },
+        "license": "public-domain",
+        "credit": "미상(언론 게재본) 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/korea/people/p-choe-yongsin.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -11081,8 +12226,30 @@
     ],
     "images": [
       {
-        "src": "app/korea/people/p-yeo-unhyeong.webp",
+        "src": "app/img/p-yeo-unhyeong/main.webp",
         "main": true,
+        "kind": "photo",
+        "made": {
+          "year": null,
+          "text": "1947-05"
+        },
+        "after": false,
+        "caption": "여운형",
+        "holder": "몽양기념사업회",
+        "source": {
+          "title": "위키미디어 커먼스 File:Yuh_Woon-Hyung.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Yuh_Woon-Hyung.jpg"
+        },
+        "license": "CC0",
+        "credit": "몽양기념사업회 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/korea/people/p-yeo-unhyeong.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -11155,8 +12322,30 @@
     ],
     "images": [
       {
-        "src": "app/korea/people/p-u-jangchun.webp",
+        "src": "app/img/p-u-jangchun/main.webp",
         "main": true,
+        "kind": "photo",
+        "made": {
+          "year": null,
+          "text": "1940년대"
+        },
+        "after": false,
+        "caption": "우장춘",
+        "holder": "미상",
+        "source": {
+          "title": "위키미디어 커먼스 File:Woo_Jang-chun_as_an_adult_man_in_his_40s,_taken_when_he_was_in_Japan.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Woo_Jang-chun_as_an_adult_man_in_his_40s,_taken_when_he_was_in_Japan.jpg"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/korea/people/p-u-jangchun.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -11295,8 +12484,30 @@
     ],
     "images": [
       {
-        "src": "app/korea/people/p-yu-ilhan.webp",
+        "src": "app/img/p-yu-ilhan/main.webp",
         "main": true,
+        "kind": "photo",
+        "made": {
+          "year": null,
+          "text": "1926"
+        },
+        "after": false,
+        "caption": "유일한",
+        "holder": "본인 저서",
+        "source": {
+          "title": "위키미디어 커먼스 File:Ilhan_New_and_Mary_Woo_New.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Ilhan_New_and_Mary_Woo_New.jpg"
+        },
+        "license": "public-domain",
+        "credit": "본인 저서 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/korea/people/p-yu-ilhan.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
