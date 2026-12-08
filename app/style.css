@@ -1253,15 +1253,13 @@ a.home-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 .chronicle { padding-right: 8px; }
 .chr-head {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  margin: 4px 4px 10px; position: sticky; top: 0; z-index: 3;
-  padding: 6px 4px; background: var(--bg-1);
+  margin: 4px 4px 10px; padding: 6px 4px;
 }
 .chr-range { font-size: 20px; font-weight: 800; color: var(--text-dim); font-variant-numeric: tabular-nums; }
 .chr-legend { display: flex; gap: 10px; font-size: 14px; color: var(--text-dim); }
 .chr-key::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; background: var(--tc); vertical-align: 0; }
 .chr-filters {
   display: flex; flex-wrap: wrap; gap: 8px; margin: -6px 4px 12px; padding: 4px;
-  position: sticky; top: 46px; z-index: 3; background: var(--bg-1);
 }
 .chr-filter {
   min-height: 44px; padding: 6px 16px; border-radius: 999px; font: inherit; font-size: 15.5px; font-weight: 700;
@@ -1274,9 +1272,20 @@ a.home-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
   border: 1px solid var(--line); background: var(--glass);
 }
 .chr-lane.r-korea { border-color: rgba(255, 216, 160, 0.45); }
-.chr-lane-name { margin: 0 14px 6px; font-size: 17px; font-weight: 800; color: var(--accent); }
+.chr-lane-name {
+  display: flex; align-items: center; gap: 8px; margin: 0 6px 6px; padding: 4px 8px; min-height: 36px;
+  border: 0; background: none; font: inherit; font-size: 17px; font-weight: 800; color: var(--accent); cursor: pointer;
+}
+.chr-lane-arrow::before { content: "▾"; display: inline-block; transition: transform 0.2s; }
+.chr-lane.closed { padding-bottom: 2px; }
+.chr-lane.closed .chr-lane-name { margin-bottom: 0; }
+.chr-lane.closed .chr-lane-arrow::before { transform: rotate(-90deg); }
 .chr-track { position: relative; margin: 0 4px; }
-.chr-now { position: absolute; top: -4px; bottom: -2px; width: 2px; margin-left: -1px; background: rgba(255, 216, 160, 0.55); border-radius: 1px; }
+.chr-now {
+  position: absolute; top: -4px; bottom: -2px; width: 24px; margin-left: -12px; z-index: 2; cursor: ew-resize; touch-action: none;
+}
+.chr-now::before { content: ""; position: absolute; left: 11px; top: 0; bottom: 0; width: 2px; background: rgba(255, 216, 160, 0.75); border-radius: 1px; }
+.chr-grid { position: absolute; top: -4px; bottom: -2px; width: 1px; background: rgba(255, 255, 255, 0.06); pointer-events: none; }
 .chr-chip, .chr-span, .chr-key { --tc: #8fb3e0; }
 .t-event { --tc: #7fb0e6; }
 .t-person { --tc: #f09a76; }
@@ -1440,4 +1449,19 @@ a.home-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
   .cards.evbar .evgroup-body[hidden] { display: none; }
   .evgroup + .evgroup { margin-top: 0; margin-left: 6px; }
   .evgroup-head { writing-mode: horizontal-tb; white-space: nowrap; }
+}
+
+/* 연표 다루기: 위(범위·종류·거르개)는 붙어 있고, 아래 세부 연도 눈금과 노란 손잡이 */
+.chronicle { touch-action: pan-y; overscroll-behavior: contain; display: flex; flex-direction: column; }
+.chr-top { flex: none; position: sticky; top: 0; z-index: 4; background: var(--bg-1); padding-bottom: 2px; }
+.chr-body { flex: 1 0 auto; }
+.chr-key { border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; min-height: 34px; background: var(--glass); color: var(--text); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.chr-key[aria-pressed="false"] { opacity: 0.4; text-decoration: line-through; }
+.chr-axis { flex: none; position: sticky; bottom: 0; z-index: 4; height: 44px; background: linear-gradient(transparent, var(--bg-1) 30%); }
+.chr-axis-in { position: relative; height: 100%; margin: 0 5px; border-top: 1px solid var(--line); }
+.chr-tick { position: absolute; top: 8px; transform: translateX(-50%); font-size: 13px; font-weight: 600; color: var(--text-dim); white-space: nowrap; font-variant-numeric: tabular-nums; pointer-events: none; }
+.chr-knob {
+  position: absolute; top: 4px; transform: translateX(-50%); z-index: 2; padding: 4px 12px; border-radius: 999px;
+  background: #ffd8a0; color: #1a1206; font-size: 14px; font-weight: 800; white-space: nowrap; cursor: ew-resize; touch-action: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
 }
