@@ -757,6 +757,7 @@ function midYear(a, b) {
   return y === 0 ? 1 : y;
 }
 
+let linker = null;
 function setupViewSwitch() {
   chronicle = createChronicle($('listview'), {
     setWindow: (from, to) => timeline.setWindow(from, to),
@@ -769,7 +770,8 @@ function setupViewSwitch() {
   cardBox = createCardBox($('cardBox'), {
     lookup: (id) => data.cardById(id),
     rels: () => data.cardRels,
-    linksOf: makeLinker(() => data.cards.values(), { rels: data.cardRels, visible: (c) => c.reviewed === true || DEV }),
+    // data는 아직 읽는 중일 수 있다(여기는 boot에서 data보다 먼저 불린다) → 처음 열 때 만든다
+    linksOf: (c) => (linker ||= makeLinker(() => data.cards.values(), { rels: data.cardRels, visible: (x) => x.reviewed === true || DEV }))(c),
     hasModel,
     onModel: (c) => modelViewer.open(c),
     onGlobe: (c) => { cardBox.close(); showCardOnGlobe(c); },
