@@ -8,7 +8,7 @@ import { formatYear, addYears, toIndex } from './years.js';
 import { normalizeMore, normalizeSources, makeLongPressLink } from './panel.js';
 import { checkVersion, preventPageGestures, enableDragScroll } from './shell.js';
 import { colorFor, rgba, strokeOf } from './colors.js';
-import { sealSvg } from './seal.js';
+import { silhouetteSvg } from './nopic.js';
 
 const SVGNS = 'http://www.w3.org/2000/svg';
 const $ = (id) => document.getElementById(id);
@@ -537,7 +537,7 @@ function wireTrack() {
 
 // ---------- 인물 ----------
 // 인물 탭: 왼쪽(폰은 위) '무대'에 고른 인물 한 명을 크게, 오른쪽(폰은 아래) 목록에서 고른다.
-// 그림은 인물 기록의 pic(예: app/korea/people/p-sejong.webp)에서. 없거나 못 불러오면 이름 인장(app/seal.js).
+// 그림은 인물 기록의 pic(예: app/korea/people/p-sejong.webp)에서. 없거나 못 불러오면 온몸 실루엣(app/nopic.js).
 
 /** pic 값 검사: 같은 사이트 안의 상대 경로 그림 파일만 */
 function picOf(p) {
@@ -545,7 +545,7 @@ function picOf(p) {
   return /^[a-z0-9][\w\-./]*\.(webp|png|jpe?g)$/i.test(s) && !s.includes('..') && !s.includes('//') ? s : null;
 }
 
-/** 인물 그림(또는 이름 인장). cls: 'kpic-stage'(무대) | 'kpic-thumb'(목록) */
+/** 인물 그림(또는 실루엣). cls: 'kpic-stage'(무대) | 'kpic-thumb'(목록) */
 function personPic(p, cls) {
   const era = eraById(p.era);
   const box = el('span', `kpic ${cls}`);
@@ -554,7 +554,7 @@ function personPic(p, cls) {
   const fallback = () => {
     box.textContent = '';
     box.classList.add('nopic');
-    box.appendChild(sealSvg(p.name_ko, { rough: cls !== 'kpic-thumb' }));
+    box.appendChild(silhouetteSvg({ color: `color-mix(in srgb, ${era ? era.color : '#8a7560'} 70%, #3a2a1a)` }));
   };
   const src = picOf(p);
   if (!src) { fallback(); return box; }
