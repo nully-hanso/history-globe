@@ -85,7 +85,7 @@ export const FILTERS = [
 ];
 export const filterOf = (id) => FILTERS.find((f) => f[0] === id) || FILTERS[0];
 
-const TYPES_KEY = 'hg-chr-off-types';
+const TYPES_KEY = 'hg-off-types'; // 지구본 위 종류 단추와 같은 기록
 const LANES_KEY = 'hg-chr-closed-lanes';
 function loadSet(key) {
   try { const v = JSON.parse(localStorage.getItem(key)); return new Set(Array.isArray(v) ? v : []); } catch (e) { return new Set(); }

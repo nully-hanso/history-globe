@@ -542,9 +542,27 @@ export function createGlobe(container, handlers) {
       return add(...objs);
     };
   }
+  // 쌓인 타일 비우기: 돌리는 동안에 비우면 모든 타일이 한꺼번에 사라졌다 다시 와서 깜빡인다.
+  // 그래서 손을 떼고 잠시 뒤(움직임이 없을 때)에만, 많이 쌓였을 때만 비운다.
+  let trimTimer = 0;
   function trimTiles() {
-    const eng = findTileEngine();
-    if (eng && eng.children.length > GLOBE.maxTileMeshes + 1) g.globeTileEngineClearCache();
+    clearTimeout(trimTimer);
+    trimTimer = setTimeout(() => {
+      const eng = findTileEngine();
+      if (eng && eng.children.length > GLOBE.maxTileMeshes + 1) g.globeTileEngineClearCache();
+    }, 2500);
+  }
+
+  // 카메라 가까운 면(near): globe.gl은 0.05로 고정한다. 멀리서 보면 깊이 정밀도가 모자라
+  // 나라 면(0.0006R)과 바다 덮개(0.0013R) 사이가 0.07 단위인데 깊이 칸은 약 0.15 단위라 둘이 번갈아 보이며 깜빡였다.
+  // 카메라와 지표 사이 거리에 맞춰 near를 키워 정밀도를 되찾는다(가까이 가면 다시 작아진다).
+  function fitNear() {
+    const cam = g.camera();
+    const R = g.getGlobeRadius();
+    const near = Math.max(0.05, (cam.position.length() - R) * 0.3);
+    if (Math.abs(cam.near - near) / cam.near < 0.05) return;
+    cam.near = near;
+    cam.updateProjectionMatrix();
   }
 
   function resize(w, h, offsetX, offsetY = 0) {
@@ -553,11 +571,17 @@ export function createGlobe(container, handlers) {
 
   // 카메라 움직임 알림: globe.gl onZoom은 하나만 받으므로 여기서 나눠 준다
   const zoomFns = [];
-  const emitZoom = (pov) => { aimLight(); trimTiles(); updateDash(pov); for (const fn of zoomFns) fn(pov); };
+  const emitZoom = (pov) => { aimLight(); fitNear(); trimTiles(); updateDash(pov); for (const fn of zoomFns) fn(pov); };
   g.onZoom(emitZoom);
   let flyTimer = 0;
 
   function flyTo(pov, ms = GLOBE.cameraMs) {
+    // 날아가는 동안에는 onZoom이 없다: 가까이 갈 곳에 맞춰 near를 미리 줄여 둔다(지표가 잘리지 않게)
+    if (pov && Number.isFinite(pov.altitude)) {
+      const cam = g.camera();
+      const near = Math.max(0.05, pov.altitude * g.getGlobeRadius() * 0.3);
+      if (near < cam.near) { cam.near = near; cam.updateProjectionMatrix(); }
+    }
     g.pointOfView(pov, ms);
     aimLight();
     // 프로그램으로 옮길 때는 onZoom이 오지 않는다: 다 옮긴 뒤 한 번 알린다(이름표 다시 고르기 등)

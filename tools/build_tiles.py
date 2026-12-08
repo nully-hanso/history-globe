@@ -7,6 +7,8 @@
 
 - 원본: Natural Earth 1:10m 벡터(땅 ne_10m_land, 작은 섬 ne_10m_minor_islands, 호수 ne_10m_lakes).
   raw/ne10m/ 에 두거나 --src 로 폴더를 준다. 없으면 받는 방법을 알려 주고 멈춘다.
+- 호수는 넓이 LAKE_MIN_KM2(기본 2000㎢) 이상인 자연 호수만 그린다. 저수지(Reservoir)는 뺀다(요즘 만든 것이고,
+  작은 호수는 지구본에서 파란 얼룩으로만 보여서. 2026-12-08 사용자 요청). --lake-min 으로 바꾼다.
 - 산·숲·고도 표현은 넣지 않는다(2026-12-08 사용자 결정). 해안선만 고운 선으로 그린다.
 - 웹 메르카토르 z/x/y, 512px WebP(globe.gl 타일 엔진은 고도로 단계를 고르므로 512px이면 한 단계 더 선명).
 - 2배로 그려 줄여서(안티에일리어싱) 해안선이 계단지지 않게 한다.
@@ -37,6 +39,34 @@ NE_URL = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/
 FILES = ["ne_10m_land", "ne_10m_minor_islands", "ne_10m_lakes"]
 
 
+LAKE_MIN_KM2 = 2000
+R_KM = 6371.0
+
+
+def ring_km2(r):
+    """경위도 고리 넓이(㎢, 구면 근사)"""
+    a = 0.0
+    for i in range(len(r) - 1):
+        x1, y1 = r[i][:2]
+        x2, y2 = r[i + 1][:2]
+        a += math.radians(x2 - x1) * (2 + math.sin(math.radians(y1)) + math.sin(math.radians(y2)))
+    return abs(a * R_KM * R_KM / 2)
+
+
+def features(src, name, lake_min):
+    """원본 한 파일의 feature들. 호수는 큰 자연 호수만"""
+    d = json.load(open(os.path.join(src, name + ".geojson"), encoding="utf-8"))
+    for f in d["features"]:
+        if "lakes" in name:
+            pr = f.get("properties") or {}
+            if pr.get("featurecla") == "Reservoir":
+                continue
+            km2 = sum(ring_km2(p[0]) - sum(ring_km2(h) for h in p[1:]) for p in polys(f["geometry"]))
+            if km2 < lake_min:
+                continue
+        yield f
+
+
 def log(*a):
     print(*a, flush=True)
 
@@ -49,7 +79,7 @@ def polys(geom):
     return []
 
 
-def load(src):
+def load(src, lake_min=LAKE_MIN_KM2):
     """[(kind, [ring ndarray(N,2) in unit merc], bbox, area)] kind: 'land' | 'lake'"""
     shapes = []
     for name in FILES:
@@ -57,8 +87,7 @@ def load(src):
         if not os.path.exists(path):
             sys.exit(f"없음: {path}\n받기: curl -o {path} {NE_URL}{name}.geojson")
         kind = "lake" if "lakes" in name else "land"
-        d = json.load(open(path, encoding="utf-8"))
-        for f in d["features"]:
+        for f in features(src, name, lake_min):
             for p in polys(f["geometry"]):
                 rings = []
                 for r in p:
@@ -76,15 +105,14 @@ def load(src):
     return shapes
 
 
-def render_base(src, w):
+def render_base(src, w, lake_min=LAKE_MIN_KM2):
     """빈 타일 자리 밑에 깔 정거원통 그림(w×w/2). 타일이 오기 전·지운 직후에 검은 구멍 대신 보인다."""
     m = Image.new("L", (w * SS, w * SS // 2), 0)
     dr = ImageDraw.Draw(m)
     sx = w * SS / 360.0
     for name in FILES:
         kind = "lake" if "lakes" in name else "land"
-        d = json.load(open(os.path.join(src, name + ".geojson"), encoding="utf-8"))
-        for f in d["features"]:
+        for f in features(src, name, lake_min):
             for p in polys(f["geometry"]):
                 for i, r in enumerate(p):
                     if len(r) < 3:
@@ -128,10 +156,11 @@ def main():
     ap.add_argument("--max-zoom", type=int, default=6)
     ap.add_argument("--base-only", action="store_true", help="밑바탕 그림(base.webp)만 다시 만든다")
     ap.add_argument("--src", default=os.path.join(ROOT, "raw", "ne10m"))
+    ap.add_argument("--lake-min", type=float, default=LAKE_MIN_KM2, help="이보다 작은 호수(㎢)는 그리지 않는다")
     a = ap.parse_args()
     t0 = time.time()
     log("[1] 원본 읽기", a.src)
-    shapes = load(a.src)
+    shapes = load(a.src, a.lake_min)
     os.makedirs(OUT, exist_ok=True)
     same = {}  # 바다뿐·땅뿐 타일은 같은 바이트를 쓴다
     stats = []
@@ -174,12 +203,13 @@ def main():
             f"{cnt['bytes'] / 1024 / 1024:.2f} MB  ({time.time() - t0:.0f}s)")
     if a.base_only:
         stats = json.load(open(os.path.join(OUT, "meta.json"), encoding="utf-8"))["stats"]
-    base = render_base(a.src, BASE_W)
+    base = render_base(a.src, BASE_W, a.lake_min)
     base.save(os.path.join(OUT, "base.webp"), "WEBP", quality=QUALITY, method=6)
     log(f"  base.webp {BASE_W}x{BASE_W // 2} {os.path.getsize(os.path.join(OUT, 'base.webp')) / 1024:.0f} KB")
     meta = {
         "source": "Natural Earth 1:10m (ne_10m_land, ne_10m_minor_islands, ne_10m_lakes)",
         "projection": "web-mercator", "tile": TILE, "minZoom": 0, "maxZoom": a.max_zoom,
+        "lakes": f"자연 호수 {a.lake_min:g}㎢ 이상(저수지 빼고)",
         "base": "base.webp", "sea": "#%02X%02X%02X" % SEA, "land": "#%02X%02X%02X" % LAND, "stats": stats,
     }
     json.dump(meta, open(os.path.join(OUT, "meta.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)

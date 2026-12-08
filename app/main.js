@@ -141,23 +141,26 @@ function doUpdate() {
   visible = v;
 
   // 지구본: 목록이 바뀔 때만, 끄는 동안에는 180ms에 한 번까지
-  if (globe.needsFeatures(v.polities, v.relations)) {
+  // 종류 단추로 나라를 끄면 나라 면·이름표 없이 핀만
+  const pols = offKinds.has('nation') ? [] : v.polities;
+  const rels = offKinds.has('nation') ? [] : v.relations;
+  if (globe.needsFeatures(pols, rels)) {
     const now = performance.now();
     const wait = dragging ? featGate.wait(now) : 0;
     if (wait === 0) {
       clearTimeout(featTimer);
       featTimer = 0;
       featGate.mark(now);
-      globe.setFeatures(v.polities, v.relations);
-      shownPolities = v.polities;
+      globe.setFeatures(pols, rels);
+      shownPolities = pols;
       requestLabels(); // 나라 목록이 바뀐 때만. 끄는 동안에는 requestLabels가 미뤄 두고 손을 뗄 때 한 번 한다
     } else if (!featTimer) {
       featTimer = setTimeout(() => { featTimer = 0; requestUpdate(); }, wait);
     }
   }
-  const events = data.pinsNear(year, eventWindow(timeline.span));
+  const events = data.pinsNear(year, eventWindow(timeline.span)).filter((e) => !offKinds.has(e.kind));
   globe.setEvents(events);
-  eventBar.render(events.concat(peopleAt(year)));
+  eventBar.render(offKinds.has('person') ? events : events.concat(peopleAt(year)));
   // 고른 사건이 보이는 범위를 벗어나면 선택을 푼다
   if (selection && selection.kind === 'event' && !events.some((e) => e.id === selection.id)) clearSelection();
 
@@ -245,8 +248,10 @@ function keepSelection(force = false) {
 function showIdle(animate = true) {
   panel.show({
     kicker: '세계사 지구본',
-    title: viewMode === 'list' ? '카드를 눌러 보세요' : '나라를 눌러 보세요',
-    text: viewMode === 'list' ? '연표에서 사건·인물·나라·장소를 누르면 카드가 열려요.' : '지구본에서 색칠된 나라를 누르면 이야기가 나와요.',
+    title: viewMode === 'list' ? '카드를 눌러 보세요' : offKinds.has('nation') ? '핀을 눌러 보세요' : '나라를 눌러 보세요',
+    text: viewMode === 'list' ? '연표에서 사건·인물·나라·장소를 누르면 카드가 열려요.'
+      : offKinds.has('nation') ? '지구본의 핀이나 왼쪽 목록을 누르면 이야기가 나와요. 위의 \'나라\' 단추로 나라를 다시 켤 수 있어요.'
+        : '지구본에서 색칠된 나라를 누르면 이야기가 나와요.',
     note: viewMode === 'list' ? '연표를 옆으로 밀면 옛날·지금으로, 두 손가락으로 벌리면 더 긴 시간이 보여요. 노란 선은 끌어서 옮겨요.' : '아래 막대를 끌면 옛날로, 지금으로 갈 수 있어요.',
   }, animate);
   panel.setRelated([]);
@@ -817,6 +822,35 @@ function syncRunning() {
 
 const KOREA_POV = { lat: 37.4, lng: 127.6, altitude: 0.8 };
 
+// ---- 보이는 종류 켜고 끄기(지구본 위 단추). 연표의 종류 단추와 같은 기록(hg-off-types)을 쓴다 ----
+const KINDS = [['nation', '나라'], ['event', '사건'], ['place', '장소'], ['nature', '자연'], ['person', '인물']];
+const OFF_KEY = 'hg-off-types';
+const offKinds = (() => {
+  try { const v = JSON.parse(localStorage.getItem(OFF_KEY)); return new Set(Array.isArray(v) ? v : []); } catch (e) { return new Set(); }
+})();
+function setupKindBar() {
+  const root = $('kindbar');
+  if (!root) return;
+  for (const [k, label] of KINDS) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = `kindbtn k-${k}`;
+    b.textContent = label;
+    const sync = () => b.setAttribute('aria-pressed', offKinds.has(k) ? 'false' : 'true');
+    sync();
+    b.addEventListener('click', () => {
+      if (offKinds.has(k)) offKinds.delete(k); else offKinds.add(k);
+      try { localStorage.setItem(OFF_KEY, JSON.stringify([...offKinds])); } catch (e) { /* 이번만 */ }
+      sync();
+      if (k === 'nation' && selection && selection.kind === 'polity') clearSelection();
+      else if (k === 'nation' && !selection) showIdle(false);
+      requestUpdate();
+      requestLabels();
+    });
+    root.appendChild(b);
+  }
+}
+
 /** 그해에 살았던 인물(사건 버튼 줄의 '인물' 무리). 인물은 지구본 핀이 없다 */
 let peopleCache = { year: null, list: [] };
 function peopleAt(year) {
@@ -1004,6 +1038,7 @@ async function boot() {
   panel = createPanel($('panel'));
   showIdle();
   setupLabelToggle();
+  setupKindBar();
   $('cards').classList.add('evbar');
   $('cards').setAttribute('aria-label', '그해 사건');
   eventBar = createEventBar($('cards'), {
@@ -1026,6 +1061,7 @@ async function boot() {
       onClusterTap: (ids, pt) => openClusterPop(ids, pt),
       // 탭한 자리의 나라를 직접 찾는다. 없으면(바다 등) 선택을 푼다
       onTap: (coords, screen) => {
+        if (offKinds.has('nation')) { clearSelection(); return; }
         const near = smallPolityNear(screen);
         if (near) { selectPolity(near.item, near.coords); return; }
         const hit = coords && polityAt(coords);

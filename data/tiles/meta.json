@@ -4,6 +4,7 @@
  "tile": 512,
  "minZoom": 0,
  "maxZoom": 6,
+ "lakes": "자연 호수 2000㎢ 이상(저수지 빼고)",
  "base": "base.webp",
  "sea": "#3088D2",
  "land": "#F3E9D2",
@@ -14,7 +15,7 @@
    "sea": 0,
    "land": 0,
    "coast": 1,
-   "bytes": 46124
+   "bytes": 38816
   },
   {
    "z": 1,
@@ -22,7 +23,7 @@
    "sea": 0,
    "land": 0,
    "coast": 4,
-   "bytes": 113622
+   "bytes": 95836
   },
   {
    "z": 2,
@@ -30,7 +31,7 @@
    "sea": 0,
    "land": 0,
    "coast": 16,
-   "bytes": 274540
+   "bytes": 235330
   },
   {
    "z": 3,
@@ -38,31 +39,31 @@
    "sea": 3,
    "land": 4,
    "coast": 57,
-   "bytes": 657880
+   "bytes": 573752
   },
   {
    "z": 4,
    "files": 256,
    "sea": 43,
-   "land": 29,
-   "coast": 184,
-   "bytes": 1561972
+   "land": 31,
+   "coast": 182,
+   "bytes": 1376202
   },
   {
    "z": 5,
    "files": 1024,
    "sea": 330,
-   "land": 160,
-   "coast": 534,
-   "bytes": 3700060
+   "land": 193,
+   "coast": 501,
+   "bytes": 3279060
   },
   {
    "z": 6,
    "files": 4096,
    "sea": 1786,
-   "land": 870,
-   "coast": 1440,
-   "bytes": 8918330
+   "land": 1034,
+   "coast": 1276,
+   "bytes": 7968410
   }
  ]
 }
