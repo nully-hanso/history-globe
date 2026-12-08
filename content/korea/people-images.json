@@ -954,21 +954,21 @@
     "kind": "artwork",
     "made": {
       "year": null,
-      "text": "951 무렵 청동상"
+      "text": "고려 시대 청동 태조상(개성 출토)"
     },
     "after": false,
-    "holder": "개성 출토",
+    "holder": "한국문화유산정책연구소",
     "source": {
       "title": "위키미디어 커먼스 File:Taejo_of_Goryeo.jpg",
       "url": "https://commons.wikimedia.org/wiki/File:Taejo_of_Goryeo.jpg"
     },
-    "license": "출처 표시(커먼스 표기 확인 필요)",
-    "credit": "개성 출토 소장",
+    "license": "Attribution only",
+    "credit": "한국문화유산정책연구소 (Korea Cultural Heritage Policy Research Institute) · 출처 표시 조건",
     "face": null,
     "use": [
       "gallery"
     ],
-    "note": "라이선스 정확한 이름 확인"
+    "caption": "왕건 청동상"
   },
   {
     "id": "p-jinul",

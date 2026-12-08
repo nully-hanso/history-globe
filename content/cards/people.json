@@ -2256,8 +2256,30 @@
     ],
     "images": [
       {
-        "src": "app/korea/people/p-wang-geon.webp",
+        "src": "app/img/p-wang-geon/main.webp",
         "main": true,
+        "kind": "artwork",
+        "made": {
+          "year": null,
+          "text": "고려 시대 청동 태조상(개성 출토)"
+        },
+        "after": false,
+        "caption": "왕건 청동상",
+        "holder": "한국문화유산정책연구소",
+        "source": {
+          "title": "위키미디어 커먼스 File:Taejo_of_Goryeo.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Taejo_of_Goryeo.jpg"
+        },
+        "license": "Attribution only",
+        "credit": "한국문화유산정책연구소 (Korea Cultural Heritage Policy Research Institute) · 출처 표시 조건",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/korea/people/p-wang-geon.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
