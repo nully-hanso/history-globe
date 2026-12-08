@@ -1,0 +1,129 @@
+"""카드 도구 공용 함수 (migrate_cards / build_cards / validate_cards).
+
+CONTRACT.md '카드' 절이 형식의 기준이다.
+"""
+import json
+import os
+import re
+
+TOOLS = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(TOOLS)
+CARDS = os.path.join(ROOT, "content", "cards")
+LEGACY = os.path.join(CARDS, "_legacy")
+KINDS = {"event": "events", "person": "people", "nation": "nations", "place": "places"}
+PREFIX = {"event": "e-", "person": "p-", "nation": "n-", "place": "l-"}
+REGIONS = ["korea", "east-asia", "south-asia", "middle-east", "europe", "africa", "americas", "oceania"]
+
+# rel: (적는 쪽 종류들, 가리키는 쪽 종류들, 화면 말, 반대쪽 화면 말)
+RELS = {
+    "founded": ({"person"}, {"nation"}, "세웠어요", "세운 사람"),
+    "ruled": ({"person"}, {"nation"}, "다스렸어요", "다스린 사람"),
+    "led": ({"person"}, {"event"}, "이끌었어요", "이끈 사람"),
+    "took_part": ({"person"}, {"event"}, "함께했어요", "함께한 사람"),
+    "made": ({"person"}, {"event"}, "만들었어요", "만든 사람"),
+    "built": ({"person", "nation"}, {"place"}, "지었어요", "지은 사람·나라"),
+    "happened_at": ({"event"}, {"place"}, "여기서 일어났어요", "여기서 일어난 일"),
+    "met": ({"person"}, {"person"}, "만났어요·겨뤘어요", "만났어요·겨뤘어요"),
+}
+LICENSES = {"public-domain", "CC0", "CC BY 4.0", "CC BY-SA 4.0", "CC BY 3.0", "CC BY-SA 3.0", "CC BY 2.0",
+            "CC BY-SA 2.0", "공공누리 제1유형", "공공누리 제2유형", "공공누리 제3유형", "공공누리 제4유형", "own"}
+IMAGE_KINDS = {"photo", "portrait", "artwork", "relic", "map", "illustration"}
+IMAGE_USES = {"gallery", "coloring", "sticker"}
+MORE_KINDS = {"encyclopedia", "museum", "heritage", "official", "video", "view", "map", "paper", "wiki"}
+
+
+def load(path, default=None):
+    if not os.path.exists(path):
+        return default
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def save(path, data, indent=2):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=indent)
+        f.write("\n")
+
+
+def load_cards():
+    """content/cards/*.json → 카드 목록(파일 순서)."""
+    out = []
+    for kind, name in KINDS.items():
+        for c in load(os.path.join(CARDS, name + ".json"), []) or []:
+            out.append(c)
+    return out
+
+
+def region_of(lat, lng):
+    """좌표 → 지역 id. 손으로 고친 값이 있으면 그것을 쓴다(이 함수는 처음 채울 때만)."""
+    if lat is None or lng is None:
+        return None
+    if 33 <= lat <= 43.5 and 124 <= lng <= 131.5:
+        return "korea"
+    if lng < -30:
+        return "americas"
+    if (lat < -10 and lng >= 110) or lng >= 165 or lng <= -150:
+        return "oceania"
+    if 26 <= lng <= 66 and 12 <= lat <= 44 and not ((lng < 34.25 or (lng < 34.9 and lat < 29.6)) and lat < 31.6) and not (lng < 38.6 and lat < 22.5) and not (lng < 43.3 and lat < 15.5) and not (lat > 41.2 and lng < 41):
+        return "middle-east"
+    # 지중해 북쪽 기슭(이베리아 남부, 시칠리아, 몰타, 크레타)은 유럽
+    if (lat >= 36 and -20 <= lng < -5.3) or (lat >= 36.6 and -5.3 <= lng < -0.5) or \
+            (lat >= 36.6 and 12 <= lng <= 16) or (lat >= 35.8 and 14 <= lng <= 14.6) or \
+            (lat >= 34.8 and 23 <= lng <= 26.5):
+        return "europe"
+    if lat < 37.5 and -20 <= lng < 52:
+        return "africa"
+    if lat >= 35 and -25 <= lng < 60:
+        return "europe"
+    if 60 <= lng < 100 and lat < 37:
+        return "south-asia"
+    if 92 <= lng <= 128 and (lat < 21.5 if lng < 116 else lat < 19.5) and lat > -11:
+        return "south-asia"
+    return "east-asia"
+
+
+def year_text(y):
+    if y is None:
+        return None
+    return f"기원전 {-y}년" if y < 0 else f"{y}년"
+
+
+URL_RE = re.compile(r"https?://\S+")
+
+
+def norm_source(s):
+    """옛 근거(글자 또는 dict) → {title, url[, publisher]}."""
+    if isinstance(s, dict):
+        out = {"title": s.get("title") or "", "url": s.get("url")}
+        if s.get("publisher"):
+            out["publisher"] = s["publisher"]
+        for k, v in s.items():
+            if k not in out and k not in ("title", "url", "publisher"):
+                out[k] = v
+        return out
+    m = URL_RE.search(s)
+    url = m.group(0) if m else None
+    title = (s[: m.start()] + s[m.end():]).strip() if m else s.strip()
+    return {"title": title, "url": url}
+
+
+def point_in_ring(lng, lat, ring):
+    inside = False
+    n = len(ring)
+    j = n - 1
+    for i in range(n):
+        xi, yi = ring[i][0], ring[i][1]
+        xj, yj = ring[j][0], ring[j][1]
+        if (yi > lat) != (yj > lat) and lng < (xj - xi) * (lat - yi) / ((yj - yi) or 1e-12) + xi:
+            inside = not inside
+        j = i
+    return inside
+
+
+def point_in_geom(lng, lat, geom):
+    polys = geom["coordinates"] if geom["type"] == "MultiPolygon" else [geom["coordinates"]]
+    for poly in polys:
+        if poly and point_in_ring(lng, lat, poly[0]) and not any(point_in_ring(lng, lat, h) for h in poly[1:]):
+            return True
+    return False

@@ -1,0 +1,17 @@
+{
+  "note": "카드 tags에 쓸 수 있는 말. era:는 content/korea/eras.json의 id를 그대로 쓴다.",
+  "prefixes": {
+    "era": "한국사 시대",
+    "song": "노래(100명, 40명)",
+    "page": "지금 그 화면에 나오는 것(옮기는 동안)"
+  },
+  "values": {
+    "song": [
+      "100",
+      "40"
+    ],
+    "page": [
+      "korea"
+    ]
+  }
+}
