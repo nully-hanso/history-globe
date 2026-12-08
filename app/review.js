@@ -269,7 +269,7 @@ function appUrl(it) {
   const p = new URLSearchParams();
   p.set('dev', '1');
   const o = it.obj;
-  if (it.kind === 'landmark') return 'landmarks.html';
+  if (it.kind === 'landmark') { p.set('card', `l-${o.id}`); return `index.html?${p}`; }
   if (it.kind === 'event') {
     p.set('event', o.id);
   } else {

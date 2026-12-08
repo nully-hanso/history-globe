@@ -14,7 +14,7 @@ function el(tag, cls, text) {
 
 /**
  * @param root 비어 있는 상자 요소(hidden)
- * @param h { lookup(id)→카드|null, rels()→rel 말 표, onGlobe(card), onShow(id) }
+ * @param h { lookup(id)→카드|null, rels()→rel 말 표, onGlobe(card), onShow(id), hasModel(card), onModel(card) }
  */
 export function createCardBox(root, h) {
   root.classList.add('cardbox');
@@ -24,9 +24,10 @@ export function createCardBox(root, h) {
   const bar = el('div', 'cardbox-bar');
   const backBtn = el('button', 'cardbox-btn', '◀ 뒤로');
   const globeBtn = el('button', 'cardbox-btn primary', '🌏 지구본에서 보기');
+  const modelBtn = el('button', 'cardbox-btn', '🧊 3D로 돌려 보기');
   const closeBtn = el('button', 'cardbox-btn', '닫기');
-  for (const b of [backBtn, globeBtn, closeBtn]) b.type = 'button';
-  bar.append(backBtn, globeBtn, closeBtn);
+  for (const b of [backBtn, globeBtn, modelBtn, closeBtn]) b.type = 'button';
+  bar.append(backBtn, globeBtn, modelBtn, closeBtn);
   root.append(slot, bar);
 
   let current = null;
@@ -48,6 +49,7 @@ export function createCardBox(root, h) {
     root.setAttribute('aria-label', card.name_ko);
     backBtn.hidden = !history.length;
     globeBtn.hidden = !hasPlace(card);
+    modelBtn.hidden = !(h.hasModel && h.hasModel(card));
     if (h.onShow) h.onShow(card.id);
   }
 
@@ -74,6 +76,7 @@ export function createCardBox(root, h) {
     if (c) show(c);
   });
   globeBtn.addEventListener('click', () => { if (current) h.onGlobe(current); });
+  modelBtn.addEventListener('click', () => { if (current && h.onModel) h.onModel(current); });
   closeBtn.addEventListener('click', close);
   root.addEventListener('click', (e) => { if (e.target === root) close(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !root.hidden) close(); });

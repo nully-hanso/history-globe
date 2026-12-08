@@ -1,6 +1,6 @@
 // data/cards.json(카드 4종 합본) → 지구본 화면이 쓰는 모양.
 // - 사건 카드와 '지은 장소' 카드(때가 있는 것)는 그해 지구본 핀이 된다(kind: 'event' | 'place').
-//   자연 장소(when 없음)와 인물은 핀으로 찍지 않는다(인물은 활동지가 대략이라서).
+//   자연 장소(when 없음)는 어느 해에나 보이는 핀(kind: 'nature', year: null). 인물은 핀으로 찍지 않는다(활동지가 대략이라서).
 // - 나라 카드는 qids로 지구본 영토와 이어져 나라 설명이 된다(옛 descriptions.json과 같은 모양).
 // - 옛 사건 id(장소로 합친 10곳)는 alias 표로 찾아온다.
 // 순수 함수만 둔다(시험: node app/cardsdata.test.mjs).
@@ -24,17 +24,19 @@ function validCard(c) {
 /** 카드 하나 → 핀(사건 모양). 핀이 될 수 없으면 null */
 export function cardToPin(c) {
   if (!validCard(c)) return null;
-  if (c.type !== 'event' && !(c.type === 'place' && c.kind !== 'nature')) return null;
+  const nature = c.type === 'place' && c.kind === 'nature';
+  if (c.type !== 'event' && c.type !== 'place') return null;
   const w = c.when;
   const p = c.where;
-  if (!w || !Number.isInteger(w.from) || w.from === 0) return null;
+  // 자연 장소는 때가 없어도 핀(언제나 있는 곳). 나머지는 정수 연도가 있어야 한다
+  if (!nature && (!w || !Number.isInteger(w.from) || w.from === 0)) return null;
   if (!p || !finite(p.lat) || !finite(p.lng) || Math.abs(p.lat) > 90 || Math.abs(p.lng) > 180) return null;
   return {
     id: c.id,
-    kind: c.type === 'place' ? 'place' : 'event',
+    kind: nature ? 'nature' : c.type === 'place' ? 'place' : 'event',
     name_ko: c.name_ko,
-    year: w.from,
-    yearText: str(w.text),
+    year: nature ? null : w.from,
+    yearText: nature ? '언제나 있는 곳' : str(w.text),
     lat: p.lat,
     lng: p.lng,
     region: str(p.region),
@@ -76,21 +78,25 @@ export function cardsToDescriptions(cards) {
 
 /**
  * cards.json 전체를 읽어 화면용으로 나눈다. 모양이 틀리면 null(옛 파일로 돌아간다).
- * @returns { pins[], descriptions: Map(qid→설명), byId: Map(id→카드), alias: Map(옛 id→새 id), rels, tags } | null
+ * @returns { pins[](때 있는 핀), nature[](자연 장소 핀), descriptions: Map(qid→설명), byId: Map(id→카드), alias: Map(옛 id→새 id), rels, tags } | null
  */
 export function readCards(raw) {
   if (!raw || typeof raw !== 'object' || !Array.isArray(raw.cards) || !raw.cards.length) return null;
   const byId = new Map();
   for (const c of raw.cards) if (validCard(c) && !byId.has(c.id)) byId.set(c.id, c);
   const pins = [];
-  for (const c of byId.values()) { const pin = cardToPin(c); if (pin) pins.push(pin); }
+  const nature = [];
+  for (const c of byId.values()) {
+    const pin = cardToPin(c);
+    if (pin) (pin.kind === 'nature' ? nature : pins).push(pin);
+  }
   pins.sort((a, b) => a.year - b.year || (a.id < b.id ? -1 : 1));
   const alias = new Map();
   if (raw.alias && typeof raw.alias === 'object') {
     for (const [from, to] of Object.entries(raw.alias)) if (typeof to === 'string' && byId.has(to)) alias.set(from, to);
   }
   const obj = (o) => (o && typeof o === 'object' && !Array.isArray(o) ? o : {});
-  return { pins, descriptions: cardsToDescriptions(byId.values()), byId, alias, rels: obj(raw.rels), tags: obj(raw.tags) };
+  return { pins, nature, descriptions: cardsToDescriptions(byId.values()), byId, alias, rels: obj(raw.rels), tags: obj(raw.tags) };
 }
 
 /**

@@ -15,6 +15,9 @@ assert.ok(r.pins.every((p) => Number.isInteger(p.year) && p.year !== 0));
 assert.ok(r.pins.some((p) => p.id === 'l-cheomseongdae' && p.kind === 'place'));
 assert.ok(r.pins.some((p) => p.id === 'e-salsu-612' || p.card.tags.includes('page:korea')), '한국사 사건도 핀');
 
+// 자연 장소는 따로(어느 해에나)
+assert.ok(r.nature.length > 0 && r.nature.every((p) => p.kind === 'nature' && p.year === null));
+
 // 옛 사건 id → 장소
 assert.equal(r.alias.get('e-giza-pyramid-2560'), 'l-giza-pyramid');
 assert.ok(r.pins.some((p) => p.id === 'l-giza-pyramid'));

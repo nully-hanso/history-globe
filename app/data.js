@@ -200,6 +200,7 @@ class DataStore {
     this.descriptions = cards ? cards.descriptions : new Map();
     if (!cards) for (const d of desc.list) if (validDescription(d)) this.descriptions.set(d.qid, d);
     this.events = (cards ? cards.pins : events.list).filter(validEvent);
+    this.nature = cards ? cards.nature : []; // 자연 장소 핀(어느 해에나)
     this.eras = eras.list.filter(validEra);
     this.contentSources = { descriptions: desc.source, events: events.source, eras: eras.source };
   }
@@ -413,9 +414,14 @@ class DataStore {
     return c && (c.reviewed === true || DEV) ? c : null;
   }
 
+  /** 지구본 핀: 그해 근처 사건·장소 + 자연 장소(언제나) */
+  pinsNear(year, half) {
+    return this.eventsNear(year, half).concat(this.nature.filter((e) => e.reviewed === true || DEV));
+  }
+
   /** 핀 찾기. 장소로 합친 옛 사건 id도 찾아온다 */
   eventById(id) {
     const real = this.alias.get(id) || id;
-    return this.events.find((e) => e.id === real) || null;
+    return this.events.find((e) => e.id === real) || this.nature.find((e) => e.id === real) || null;
   }
 }

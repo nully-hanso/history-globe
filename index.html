@@ -43,7 +43,7 @@
     (function () {
       var v = '?v=' + encodeURIComponent(BUILD);
       // 앱 모듈도 BUILD마다 새 주소로. 새 모듈 파일을 만들면 여기에 꼭 더한다.
-      var mods = ['main', 'config', 'years', 'data', 'globe', 'timeline', 'cards', 'panel', 'shell', 'colors', 'relations', 'geo', 'gate', 'labels', 'match', 'search', 'related', 'landmarks3d', 'cardsdata', 'chronicle', 'cardbox', 'card'];
+      var mods = ['main', 'config', 'years', 'data', 'globe', 'timeline', 'cards', 'panel', 'shell', 'colors', 'relations', 'geo', 'gate', 'labels', 'match', 'search', 'related', 'landmarks3d', 'cardsdata', 'chronicle', 'cardbox', 'card', 'model3d'];
       // three: 3D 랜드마크(GLB) 읽기용. globe.gl 안에 묶인 three와 같은 판(r185)으로 고정한다
       var map = { imports: {
         'hg/main': './app/main.js' + v,
@@ -191,6 +191,7 @@
 
   <!-- 찾기: 패널 자리 위, 화면 위쪽(키보드에 가리지 않게) -->
   <div id="cardBox" hidden></div>
+  <div id="modelBox" hidden></div>
 
   <div class="search-backdrop" id="search" hidden>
     <div class="search-sheet" role="dialog" aria-modal="true" aria-label="찾기">

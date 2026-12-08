@@ -498,8 +498,8 @@ function cardBack(ref, box) {
     if (full.line) box.appendChild(el('p', 'qcv-text', full.line));
     if (full.note && full.note !== full.line) box.appendChild(el('p', 'qcv-text dim', full.note));
     if (full.fact) box.appendChild(el('p', 'qcv-text dim', full.fact));
-    const a = el('a', 'qbtn qcv-link', '랜드마크 더 알아보기 →');
-    a.href = `landmarks.html?l=${encodeURIComponent(l.id)}`;
+    const a = el('a', 'qbtn qcv-link', '장소 카드 보기 →');
+    a.href = `index.html?card=${encodeURIComponent(`l-${l.id}`)}`;
     a.target = '_blank';
     a.rel = 'noopener';
     box.appendChild(a);
