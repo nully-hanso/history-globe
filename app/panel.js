@@ -257,18 +257,20 @@ export function createPanel(root) {
   }
 
   /**
-   * @param c { key, kicker, badge, title, period, influence, text, note, more, evidence, link, sources, dev, actions }
+   * @param c { key, kicker, badge, peek(작은 카드 요소), title, period, influence, text, note, more, evidence, link, sources, dev, actions }
    *   actions: [{ label, onClick, primary }] 글 아래 큰 단추(카드로 보기, 3D로 돌려 보기 등)
    *   key: 같은 key로 다시 부르면 더 볼거리·근거 목록은 그대로 둔다(펼친 상태 유지). 없으면 늘 새로 그린다.
    * @param animate false면 살짝 깜빡이는 효과 없이 바꾼다(연도를 끄는 동안)
    */
   function show(c, animate = true) {
-    setText(el.kicker, c.kicker);
+    setText(el.kicker, c.peek ? '' : c.kicker); // 작은 카드에 종류 표시가 있다
     setText(el.badge, c.badge);
-    setText(el.title, c.title);
-    setText(el.period, c.period);
+    // 카드가 있으면 작은 카드(이름·때·글이 들어 있다)가 제목·기간·글 자리를 대신한다
+    renderPeek(c.peek);
+    setText(el.title, c.peek ? '' : c.title);
+    setText(el.period, c.peek ? '' : c.period);
     setText(el.influence, c.influence);
-    setText(el.text, c.text);
+    setText(el.text, c.peek ? '' : c.text);
     setText(el.note, c.note);
     renderActions(c.actions);
     const same = c.key != null && c.key === lastKey;
@@ -292,6 +294,17 @@ export function createPanel(root) {
     // 앱이 뒤로 가 있으면 애니메이션이 멈춰 흐린 채 남을 수 있다 → 끝나면(또는 0.5초 뒤) 반드시 뗀다
     clearTimeout(fadeTimer);
     fadeTimer = setTimeout(() => root.classList.remove('fade'), 500);
+  }
+  // 작은 카드 자리(제목 앞). 없으면 비운다
+  let peekEl = null;
+  function renderPeek(node) {
+    if (!peekEl) {
+      peekEl = document.createElement('div');
+      peekEl.className = 'panel-peek';
+      el.title.before(peekEl);
+    }
+    peekEl.replaceChildren(...(node ? [node] : []));
+    peekEl.hidden = !node;
   }
   // 글 아래 큰 단추 줄(없으면 숨김). 요소가 없으면 글 바로 뒤에 만든다
   let actionsEl = root.querySelector('.panel-actions');

@@ -14,6 +14,8 @@ import { pickLabels, labelAnchor, setAnchorHints } from './labels.js';
 import { createSearch } from './search.js';
 import { pickRelated, regionOf } from './related.js';
 import { createChronicle, filterOf } from './chronicle.js';
+import { createCardPeek } from './cardpeek.js';
+import { silhouetteSvg } from './nopic.js';
 import { createCardBox } from './cardbox.js';
 import { createModelViewer, hasModel } from './model3d.js';
 import { cardSpan } from './cardsdata.js';
@@ -155,7 +157,7 @@ function doUpdate() {
   }
   const events = data.pinsNear(year, eventWindow(timeline.span));
   globe.setEvents(events);
-  eventBar.render(events);
+  eventBar.render(events.concat(peopleAt(year)));
   // 고른 사건이 보이는 범위를 벗어나면 선택을 푼다
   if (selection && selection.kind === 'event' && !events.some((e) => e.id === selection.id)) clearSelection();
 
@@ -330,16 +332,34 @@ function showPolity(item, coords, animate = true) {
     sources: sourcesLine(item),
     dev: DEV ? `${item.id} · ${item.qid || 'QID 없음'} · ${item.name}` : '',
     actions: d && d.id ? cardActions(d.id) : null,
+    peek: d && d.id && curated ? peekFor(d.id) : null,
   }, animate);
   // 끄는 동안(animate=false)에는 손을 뗄 때(commit) 한 번에 고른다
   if (animate || !timeline.dragging) refreshRelated();
+}
+
+/** 옆 창 작은 카드: 같은 카드면 만든 것을 다시 쓴다(연도를 끄는 동안 다시 만들면 열린 말 효과가 끊긴다) */
+let peekCache = { id: null, node: null };
+function peekFor(id) {
+  const c = id && data.cardById(id);
+  if (!c) return null;
+  if (peekCache.id !== c.id) {
+    peekCache = {
+      id: c.id,
+      node: createCardPeek(c, {
+        onOpen: (to) => openCard(to),
+        placeholder: (card) => (card.type === 'person' ? silhouetteSvg() : null),
+      }),
+    };
+  }
+  return peekCache.node;
 }
 
 /** 패널 단추: 카드로 보기(+ 3D 모형이 있으면 돌려 보기) */
 function cardActions(id) {
   const c = data.cardById(id);
   if (!c) return null;
-  const out = [{ label: '🃏 카드로 보기', primary: true, onClick: () => openCard(c.id) }];
+  const out = [{ label: '🃏 큰 카드로 보기', primary: true, onClick: () => openCard(c.id) }];
   if (hasModel(c)) out.push({ label: '🧊 3D로 돌려 보기', onClick: () => modelViewer.open(c) });
   return out;
 }
@@ -362,6 +382,7 @@ function showEvent(ev) {
     link: ev.wiki_ko || wikiSearch(ev.name_ko),
     dev: DEV ? ev.id : '',
     actions: shown ? cardActions(ev.id) : null,
+    peek: shown ? peekFor(ev.id) : null,
   });
   refreshRelated();
 }
@@ -661,7 +682,7 @@ let modelViewer = null;
 
 /** 지금 고른 것의 카드 id(사건·장소 핀은 그 id, 나라는 설명의 카드 id) */
 function selectedCardId() {
-  if (selection && selection.kind === 'event') return selection.id;
+  if (selection && (selection.kind === 'event' || selection.kind === 'card')) return selection.id;
   if (selection && selection.kind === 'polity' && selection.item) {
     const d = data && data.descFor(selection.item.qid);
     return d && d.id ? d.id : null;
@@ -725,7 +746,7 @@ function midYear(a, b) {
 function setupViewSwitch() {
   chronicle = createChronicle($('listview'), {
     visible: (c) => c.reviewed === true || DEV,
-    onCard: (c) => openCard(c.id),
+    onCard: (c) => showCardInPanel(c), // 가운데 팝업 대신 옆 창에(사용자 요청)
   });
   modelViewer = createModelViewer($('modelBox'), { versioned });
   cardBox = createCardBox($('cardBox'), {
@@ -749,6 +770,29 @@ function setupViewSwitch() {
 }
 
 /** 카드 한 장 크게 열기(연표에서 누를 때) */
+/** 연표에서 고른 카드: 옆 창에 작은 카드로. '지구본에서 보기'로 그 때·곳에 간다 */
+function showCardInPanel(c) {
+  const shown = c.reviewed === true || DEV;
+  selection = { kind: 'card', id: c.id };
+  syncListSelection();
+  const actions = cardActions(c.id) || [];
+  const w = c.where;
+  if (w && Number.isFinite(w.lat) && Number.isFinite(w.lng)) {
+    actions.splice(1, 0, { label: '🌏 지구본에서 보기', onClick: () => showCardOnGlobe(c) });
+  }
+  panel.show({
+    key: `c:${c.id}`,
+    badge: c.reviewed !== true ? '검토 전' : '',
+    title: c.name_ko,
+    text: shown ? c.kid_text : '',
+    peek: shown ? peekFor(c.id) : null,
+    actions,
+    dev: DEV ? c.id : '',
+  });
+  relatedItems = [];
+  panel.setRelated([]);
+}
+
 function openCard(id) {
   const c = data && data.cardById(id);
   if (c) cardBox.open(c);
@@ -763,8 +807,29 @@ function syncRunning() {
 
 const KOREA_POV = { lat: 37.4, lng: 127.6, altitude: 0.8 };
 
+/** 그해에 살았던 인물(사건 버튼 줄의 '인물' 무리). 인물은 지구본 핀이 없다 */
+let peopleCache = { year: null, list: [] };
+function peopleAt(year) {
+  if (peopleCache.year === year) return peopleCache.list;
+  const out = [];
+  for (const c of data.cards.values()) {
+    if (c.type !== 'person' || !(c.reviewed === true || DEV)) continue;
+    const span = cardSpan(c, data.cardTags);
+    if (!span || year < span[0] || year > span[1]) continue;
+    const w = c.where || {};
+    out.push({
+      id: c.id, kind: 'person', name_ko: c.name_ko, year: span[0], card: c,
+      yearText: c.role || formatRange(span[0], span[1]),
+      lat: Number.isFinite(w.lat) ? w.lat : null, lng: Number.isFinite(w.lng) ? w.lng : null,
+    });
+  }
+  peopleCache = { year, list: out };
+  return out;
+}
+
 /** 한반도 언저리(우리나라 사건을 버튼 줄 앞에 둔다) */
 function isKoreaPoint(lat, lng) {
+  if (lat == null || lng == null) return false;
   return lat > 33 && lat < 43.5 && lng > 124 && lng < 131.5;
 }
 
@@ -787,6 +852,7 @@ function openClusterPop(ids, pt) {
     isKorea: (p) => isKoreaPoint(p.lat, p.lng),
     yearText: (p) => p.yearText || (p.year != null ? formatYear(p.year) : ''),
     onPick: (p) => selectEvent(p.id),
+    groups: false,
   });
   bar.render(pins);
   const zoom = document.createElement('button');
@@ -905,7 +971,6 @@ async function boot() {
   $('build').textContent = BUILD;
   checkVersion();
   preventPageGestures();
-  enableDragScroll($('cards'));
   setupAttribution();
   setupMoreMenu();
 
@@ -934,7 +999,11 @@ async function boot() {
   eventBar = createEventBar($('cards'), {
     isKorea: (pin) => isKoreaPoint(pin.lat, pin.lng),
     yearText: (pin) => pin.yearText || (pin.year != null ? formatYear(pin.year) : ''),
-    onPick: (pin) => { flyToPoint(pin.lat, pin.lng, 1.5); selectEvent(pin.id); },
+    onPick: (it) => {
+      if (it.kind === 'person') { showCardInPanel(it.card); eventBar.setSelected(it.id); return; }
+      flyToPoint(it.lat, it.lng, 1.5);
+      selectEvent(it.id);
+    },
   });
 
   if (!globalThis.Globe || !globalThis.d3 || typeof globalThis.d3.geoContains !== 'function') {

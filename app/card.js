@@ -41,6 +41,8 @@ function saveState(id, st) {
   all[id] = { opened: [...st.opened], colored: st.colored };
   try { localStorage.setItem(STORE, JSON.stringify(all)); } catch { /* 저장 못 해도 놀이는 계속 */ }
 }
+/** 옆 창 카드(cardpeek.js)가 큰 카드와 같은 기록을 쓰게 */
+export { loadState as loadCardState, saveState as saveCardState };
 /** 모음 화면용: 컬러로 만든 카드 id 목록 */
 export function coloredIds() {
   return Object.entries(loadAll()).filter(([, s]) => s.colored).map(([id]) => id);

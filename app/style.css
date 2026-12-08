@@ -1371,3 +1371,73 @@ a.home-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 .cluster-pop[hidden] { display: none; }
 .cluster-pop .evbtn { width: 100%; }
 .cluster-pop .cluster-zoom { min-height: 40px; border-radius: 12px; border: 1px dashed var(--line); background: none; color: var(--text-dim); font-size: 14px; font-weight: 700; }
+
+/* ---- 옆 창 작은 카드 (app/cardpeek.js). 가린 말 모양은 card.css의 .hcard-hide와 같게 ---- */
+.panel-peek { margin: 4px 0 10px; }
+.peek { --tc: #c4572f; }
+.peek.t-event { --tc: #3f7fc4; }
+.peek.t-place { --tc: #b8892c; }
+.peek.t-nation { --tc: #2f9c86; }
+.peek-pic {
+  position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; padding: 0; overflow: hidden;
+  border-radius: 16px; border: 3px solid var(--tc); background: #f7f1e6; cursor: pointer;
+}
+.peek-pic img { width: 100%; height: 100%; display: block; filter: grayscale(1) sepia(0.15); transition: filter 0.6s; }
+.peek-pic img.fit-cover { object-fit: cover; object-position: 50% 20%; }
+.peek-pic img.fit-contain { object-fit: contain; }
+.peek.colored .peek-pic img { filter: none; }
+.peek-pic svg { width: 100%; height: 100%; }
+.peek-ph { display: grid; place-items: center; height: 100%; font-size: 48px; font-weight: 900; color: var(--tc); opacity: 0.4; }
+.peek-type {
+  position: absolute; left: 10px; top: 10px; padding: 2px 10px; border-radius: 999px;
+  font-size: 13px; font-weight: 800; color: #fff; background: var(--tc);
+}
+.peek-hint {
+  position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); white-space: nowrap;
+  padding: 3px 12px; border-radius: 999px; font-size: 13.5px; font-weight: 700; color: #2a2419;
+  background: rgba(255, 250, 240, 0.92);
+}
+.peek.ready .peek-hint { background: #ffb347; animation: hcard-wiggle 2.4s ease-in-out infinite; }
+.peek-name { margin: 12px 0 2px; font-size: 26px; font-weight: 850; line-height: 1.2; }
+.peek-meta { margin: 0 0 8px; font-size: 15px; color: var(--text-dim); }
+.peek-text { margin: 0; font-size: 19px; line-height: 1.7; }
+.peek-hide {
+  position: relative; display: inline-block; vertical-align: baseline; line-height: 1.3; margin: 0;
+  padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer;
+}
+.peek-hide-word { position: relative; padding: 0 0.06em; font-weight: 800; color: transparent; transition: color 0.3s 0.15s; }
+.peek-hide-lid {
+  position: absolute; inset: -0.08em -0.05em; border-radius: 0.3em;
+  background: repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.22) 0 6px, transparent 6px 12px), var(--tc);
+  transition: transform 0.4s, opacity 0.4s;
+}
+.peek-hide-lid::after { content: "?"; position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-weight: 900; }
+.peek-hide:not(.open) { animation: hcard-wiggle 3.2s ease-in-out infinite; }
+.peek-hide.open .peek-hide-lid { transform: rotate(-8deg) translate(-10%, -80%) scale(0.9); opacity: 0; pointer-events: none; }
+.peek-hide.open .peek-hide-word { color: #ffd8a0; }
+.peek-hide.open.door .peek-hide-word { text-decoration: underline 2px; text-underline-offset: 4px; }
+@keyframes hcard-wiggle { 0%, 88%, 100% { transform: none; } 92% { transform: rotate(-3deg); } 96% { transform: rotate(3deg); } }
+.peek-pic.no-img { aspect-ratio: 5 / 2; }
+.peek-pic.no-img .peek-ph { font-size: 34px; }
+.peek-pic.no-img svg { height: 100%; width: auto; margin: 0 auto; display: block; }
+/* 연표 보기: 연표 자체가 고른 기간을 가로로 펼치므로 아래 확대 막대(손잡이)는 숨기고 전체 막대 하나만 쓴다 */
+.app.mode-list .timeline .detail-row { display: none; }
+/* 사건 버튼 줄 무리(접었다 폈다) */
+.evgroup, .evgroup-body { display: flex; flex-direction: column; gap: 8px; }
+.evgroup-body[hidden] { display: none; }
+.evgroup + .evgroup { margin-top: 6px; }
+.evgroup-head {
+  display: flex; align-items: center; justify-content: space-between; min-height: 40px; padding: 4px 12px;
+  border-radius: 12px; border: 1px solid var(--line); background: rgba(10, 20, 42, 0.78);
+  font: inherit; font-size: 15px; font-weight: 800; color: var(--accent); cursor: pointer;
+}
+.evgroup-arrow::before { content: "▾"; display: inline-block; transition: transform 0.2s; }
+.evgroup.closed .evgroup-arrow::before { transform: rotate(-90deg); }
+.evbtn.k-person .evbtn-sub::before { content: "● "; color: #f09a76; }
+@media (max-width: 900px), (max-height: 560px) {
+  .cards.evbar .evgroup { flex-direction: row; align-items: stretch; }
+  .cards.evbar .evgroup-body { display: flex; gap: 8px; }
+  .cards.evbar .evgroup-body[hidden] { display: none; }
+  .evgroup + .evgroup { margin-top: 0; margin-left: 6px; }
+  .evgroup-head { writing-mode: horizontal-tb; white-space: nowrap; }
+}
