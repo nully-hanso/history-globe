@@ -38,7 +38,10 @@ RELS = {
 # 인물이 살아 있을 때 일어난 일이어야 하는 관계
 ALIVE_RELS = {"led", "took_part", "made", "opposed", "lived_through", "in_reign"}
 LICENSES = {"public-domain", "CC0", "CC BY 4.0", "CC BY-SA 4.0", "CC BY 3.0", "CC BY-SA 3.0", "CC BY 2.0",
-            "CC BY-SA 2.0", "공공누리 제1유형", "공공누리 제2유형", "공공누리 제3유형", "공공누리 제4유형", "own"}
+            "CC BY-SA 2.0", "CC BY-ND 4.0", "CC BY-NC-ND 4.0", "공공누리 제1유형", "공공누리 제2유형",
+            "공공누리 제3유형", "공공누리 제4유형", "own"}
+# 고치지 말고 그대로 써야 하는 이용 조건(변경 금지): 이미지에 no_alter: true가 있어야 쓸 수 있다
+NO_ALTER_LICENSES = {"공공누리 제3유형", "공공누리 제4유형", "CC BY-ND 4.0", "CC BY-NC-ND 4.0"}
 IMAGE_KINDS = {"photo", "portrait", "artwork", "relic", "map", "illustration"}
 IMAGE_USES = {"gallery", "coloring", "sticker"}
 MORE_KINDS = {"encyclopedia", "museum", "heritage", "official", "video", "view", "map", "paper", "wiki"}

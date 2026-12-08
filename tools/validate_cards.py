@@ -14,7 +14,7 @@ import sys
 sys.dont_write_bytecode = True
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from cards_lib import (ALIVE_RELS, CARDS, IMAGE_KINDS, IMAGE_USES, LICENSES, MORE_KINDS, PREFIX, REGIONS, RELS, ROOT,  # noqa
+from cards_lib import (ALIVE_RELS, CARDS, IMAGE_KINDS, NO_ALTER_LICENSES, IMAGE_USES, LICENSES, MORE_KINDS, PREFIX, REGIONS, RELS, ROOT,  # noqa
                        load, load_cards)
 
 ID_RE = re.compile(r"^[a-z]-[a-z0-9]+(-[a-z0-9]+)*$")
@@ -120,6 +120,11 @@ def validate(cards):
                 E.append(f"{cid}: 이미지 kind '{im.get('kind')}'는 목록 밖")
             if im.get("license") not in LICENSES:
                 E.append(f"{cid}: 이미지 {src} 이용 조건 '{im.get('license')}'가 목록 밖이거나 비었어요")
+            if im.get("license") in NO_ALTER_LICENSES:
+                if im.get("no_alter") is not True:
+                    E.append(f"{cid}: 이미지 {src}는 '{im['license']}'(변경 금지)라 no_alter: true가 있어야 해요")
+                if set(im.get("use") or []) & {"coloring", "sticker"}:
+                    E.append(f"{cid}: 이미지 {src}는 변경 금지라 색칠공부·스티커로 쓸 수 없어요")
             if not set(im.get("use") or []) or not set(im.get("use")) <= IMAGE_USES:
                 E.append(f"{cid}: 이미지 {src} use는 gallery·coloring·sticker 중에서")
             if im.get("license") != "own" and not (im.get("source") or {}).get("url"):
