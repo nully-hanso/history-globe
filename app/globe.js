@@ -23,8 +23,9 @@ const RELATION_STROKE = 2.4; // 굵은 선(1px 선은 나라 색 위에서 안 �
 const RESAMPLE_STEP = 0.5; // 도
 const SHORT_RING = RESAMPLE_STEP * 12; // 이보다 짧은 링은 다시 찍지 않는다
 const PIN_LABELS_MAX = 6; // 핀이 이만큼 이하일 때만 이름을 늘 보인다
-const PIN_ALT = 0.012;
-const LABEL_ALT = 0.01;
+// 핀·이름표도 지표에 붙인다(바다 덮개 바로 위). 높이 떠 있으면 화면 가장자리에서 실제 자리보다 바깥으로 밀려 보인다
+const PIN_ALT = 0.0015;
+const LABEL_ALT = 0.0015;
 const LABEL_FONT = '600 14px "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif';
 const LABEL_FONT_SEL = '700 16px "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif';
 const PIN_BOX = 30; // 핀 점 둘레(px): 이름표가 이 자리를 덮지 않게
@@ -58,7 +59,7 @@ function relationPaths(item) {
     const id = `${item.id}#${pi}.${ri}`;
     if (total < SHORT_RING) {
       // 짧은 링: 원래 꼭짓점 그대로. 점선은 꼭짓점 순번 기준이라 대략 8토막으로 나눈다
-      out.push({ id, item, pts: ring, dash: 1 / 9, gap: 0.75 / 9 });
+      out.push({ id, item, pts: ring, dash: 1 / 9, gap: 0.75 / 9, total });
       return;
     }
     const pts = [];
@@ -70,8 +71,7 @@ function relationPaths(item) {
       pts.push(d3.geoInterpolate(ring[seg], ring[seg + 1])(Math.min(1, Math.max(0, f))));
     }
     pts.push(pts[0]);
-    const dashDeg = Math.min(1.1, total / 18);
-    out.push({ id, item, pts, dash: dashDeg / total, gap: (dashDeg * 0.75) / total });
+    out.push({ id, item, pts, total, resampled: true });
   }));
   item._paths = out;
   return out;
@@ -97,6 +97,18 @@ export function createGlobe(container, handlers) {
     return it.id === selectedId ? rgba(lift(c, 0.22), GLOBE.selectedCapAlpha) : rgba(c, GLOBE.capAlpha);
   };
   const strokeColor = () => BORDER_COLOR;
+  // 점선 길이: 고도에 맞춰 바꾼다(화면에서 길이가 거의 같게). globe.gl 점선은 경로 길이에 대한 비율이고,
+  // 다시 찍은 링은 점 간격이 고르므로 비율 = 토막 길이(도) / 링 길이(도).
+  let dashDeg = 1.1;
+  const dashLen = (p) => (p.resampled ? Math.min(dashDeg, p.total / 18) / p.total : p.dash);
+  const dashGap = (p) => (p.resampled ? (Math.min(dashDeg, p.total / 18) * 0.75) / p.total : p.gap);
+  function updateDash(pov) {
+    const raw = Math.max(0.02, Math.min(1.1, pov.altitude * GLOBE.dashPerAltitude));
+    const q = Math.pow(2, Math.round(Math.log2(raw) * 2) / 2); // √2 단계로만 바꾼다(매 움직임마다 다시 그리지 않게)
+    if (q === dashDeg) return;
+    dashDeg = q;
+    g.pathDashLength((p) => dashLen(p)).pathDashGap((p) => dashGap(p)); // 새 함수 → 다시 계산
+  }
   const altitude = (it) => (it.id === selectedId ? GLOBE.selectedAltitude : it.korea ? GLOBE.koreaAltitude : GLOBE.polityAltitude);
 
   const dpr = Math.min(2, window.devicePixelRatio || 1); // D22
@@ -136,8 +148,8 @@ export function createGlobe(container, handlers) {
     .pathStroke((p) => (p.sel ? SELECT_STROKE : RELATION_STROKE))
     .pathColor((p) => (p.sel ? SELECT_OUTLINE : RELATION_COLOR))
     .pathPointAlt((pt) => (pt.length > 2 ? pt[2] : GLOBE.relationAltitude)) // 고른 나라 둘레 점은 [경도, 위도, 고도]
-    .pathDashLength('dash')
-    .pathDashGap('gap')
+    .pathDashLength(dashLen)
+    .pathDashGap(dashGap)
     .pathTransitionDuration(0)
     .pathLabel(() => '')
     // 사건 핀 + 나라 이름표 (한 층)
@@ -228,7 +240,7 @@ export function createGlobe(container, handlers) {
     polys.forEach((poly, pi) => {
       const ring = poly[0];
       if (!Array.isArray(ring) || ring.length < 3) return;
-      const alt = GLOBE.selectedAltitude + 0.0015;
+      const alt = GLOBE.selectedOutlineAltitude;
       out.push({ id: `sel:${item.id}#${pi}`, sel: true, pts: ring.map((c) => [c[0], c[1], alt]), dash: 1, gap: 0 });
     });
     item._outline = out;
@@ -406,13 +418,63 @@ export function createGlobe(container, handlers) {
     }
   }
 
+  // ---- 바다 덮개 타일 ----
+  // globe.gl 2.46.2 타일 엔진: 카메라 고도로 단계를 고르고(8/2^i ≤ 고도), 웹 메르카토르 z/x/y를 읽는다.
+  // 타일은 바다만 불투명하고 땅은 투명하다(tools/build_tiles.py). 타일 층 전체를 나라 면보다 위(GLOBE.seaMaskAltitude)로
+  // 띄워서, 바다로 삐져나온 나라 면을 가리고 해안선을 타일이 그리게 한다. 투명한 땅 자리는 alphaTest로 버려서
+  // 깊이도 안 쓰므로 아래 나라 면이 그대로 보인다.
+  // 타일을 켜면 globe.gl이 바탕 구(globeImageUrl)를 숨긴다. 대신 타일 엔진 안의 검은 안쪽 구에
+  // 바탕 구 재질(두 색 밑바탕 그림)을 입혀서, 나라가 없는 땅과 타일이 오기 전 자리에 보이게 한다(소스로 확인).
+  let tileEngine = null;
+  function findTileEngine() {
+    if (tileEngine) return tileEngine;
+    g.scene().traverse((o) => { if (!tileEngine && 'thresholds' in o && 'tileUrl' in o && o.isGroup) tileEngine = o; });
+    return tileEngine;
+  }
+  function setTiles(t, version) {
+    g.globeImageUrl(version(t.base)); // 밑바탕 그림 → 바탕 구 재질(globeMaterial)에 읽힌다
+    g.globeTileEngineUrl((x, y, l) => version(`${t.dir}${l}/${x}/${y}.webp`))
+      .globeTileEngineMaxLevel(t.maxLevel);
+    const eng = findTileEngine();
+    if (!eng) { if (DEV) console.warn('[globe] 타일 엔진을 못 찾음'); return; }
+    const back = eng.children.find((o) => o.isMesh && o.material && o.material.isMeshBasicMaterial);
+    if (back) {
+      back.material = g.globeMaterial();
+      back.rotation.y = -Math.PI / 2; // 바탕 구와 같은 방향(본초 자오선이 Z축)
+      // 안쪽 구는 지표보다 조금 아래(0.995R)에 둔다. 지표에 붙이면 큰 나라 면의 평평한 삼각형이 그 아래로 파고들어
+      // 땅색 얼룩이 보인다. 밑바탕은 해안 근처가 넓게 땅색이고 바다는 덮개가 그리므로, 낮아서 생기는 어긋남은 안 보인다.
+      back.scale.setScalar(0.995 / (0.99 * (1 + GLOBE.seaMaskAltitude)));
+    }
+    eng.scale.setScalar(1 + GLOBE.seaMaskAltitude);
+    g.globeCurvatureResolution(GLOBE.tileCurvatureDeg); // 타일이 곡면을 따라 휘는 간격(기본 4°는 늘어짐이 나라 면 높이만큼 커서)
+    // 타일 엔진은 그림을 다 읽은 타일을 add()로 붙인다: 그때 재질을 '땅은 버리기'로 바꾼다
+    const add = eng.add.bind(eng);
+    eng.add = (...objs) => {
+      for (const o of objs) {
+        const m = o && o !== back && o.material;
+        if (m && m.map) {
+          m.alphaTest = 0.5; m.transparent = false; m.needsUpdate = true;
+          // 확대하면 엔진은 아래 단계 타일을 depthWrite=false로 뒤에 남긴다. 덮개에서는 그 거친 바다가
+          // 고운 타일의 투명한 땅 자리로 비쳐 보이므로, 뒤로 밀린 타일은 아예 그리지 않는다.
+          let dw = m.depthWrite;
+          Object.defineProperty(m, 'depthWrite', { get: () => dw, set: (v) => { dw = v; m.visible = v !== false; }, configurable: true });
+        }
+      }
+      return add(...objs);
+    };
+  }
+  function trimTiles() {
+    const eng = findTileEngine();
+    if (eng && eng.children.length > GLOBE.maxTileMeshes + 1) g.globeTileEngineClearCache();
+  }
+
   function resize(w, h, offsetX, offsetY = 0) {
     g.width(w).height(h).globeOffset([offsetX, offsetY]);
   }
 
   // 카메라 움직임 알림: globe.gl onZoom은 하나만 받으므로 여기서 나눠 준다
   const zoomFns = [];
-  const emitZoom = (pov) => { aimLight(); for (const fn of zoomFns) fn(pov); };
+  const emitZoom = (pov) => { aimLight(); trimTiles(); updateDash(pov); for (const fn of zoomFns) fn(pov); };
   g.onZoom(emitZoom);
   let flyTimer = 0;
 
@@ -425,7 +487,7 @@ export function createGlobe(container, handlers) {
   }
 
   return {
-    setFeatures, needsFeatures, setEvents, setLabels, setSelected, setSelectedEvent, setTexture, resize, flyTo,
+    setFeatures, needsFeatures, setEvents, setLabels, setSelected, setSelectedEvent, setTexture, setTiles, resize, flyTo,
     pointOfView: () => g.pointOfView(),
     /** 경도·위도 → 지구본 칸 안 화면 좌표 {x, y} */
     screenOf: (lat, lng) => g.getScreenCoords(lat, lng, 0),

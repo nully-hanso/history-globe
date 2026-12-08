@@ -205,7 +205,8 @@ content/cards/places.json   ┘
 | `kind` | `photo`(사진) · `portrait`(초상화·영정) · `artwork`(그 밖의 옛 그림·조각) · `relic`(유물·유적 사진) · `map`(지도) · `illustration`(우리가 만든 그림). |
 | `made`, `after` | 이미지를 만든 때. `after: true` = 그 사람·일보다 **나중에 만든 것**(상상해서 그린 영정, 후대 그림). 화면은 `after`인 이미지에 "나중에 그린 그림" 표시를 붙인다. 당대 것이면 `false`, 모르면 `null`. |
 | `caption`, `holder` | 아이에게 보일 이름, 소장처(박물관 등). |
-| `source`, `license`, `credit` | 가져온 곳, 이용 조건(`public-domain`, `CC BY 4.0`, `CC BY-SA 4.0`, `공공누리 제1유형`, `own` 등 목록 안에서), 화면에 밝힐 말. 이용 조건을 확인하지 못한 이미지는 넣지 않는다. |
+| `source`, `license`, `credit` | 가져온 곳, 이용 조건(`public-domain`, `CC BY 4.0`, `CC BY-SA 4.0`, `공공누리 제1유형`~`제4유형`, `own` 등 `tools/cards_lib.py`의 목록 안에서. 공공누리 제2·4유형과 NC는 상업적 이용 금지), 화면에 밝힐 말. 이용 조건을 확인하지 못한 이미지는 넣지 않는다. |
+| `no_alter` | `true`면 화면이 **원본 그대로** 보인다: 흑백·긁기·자르기·색 바꾸기 없이 컬러 원본, 비율 그대로(남는 자리는 여백). 이용 조건이 변경 금지(공공누리 제3·4유형, CC BY-ND·BY-NC-ND)인 이미지는 이 칸이 `true`여야 하고, 색칠공부·스티커로 쓸 수 없다. 다른 이미지는 빼거나 `false`. 예: 김대건 신부 — 당진시 캐릭터(공공누리 제4유형) |
 | `face` | 얼굴 자리 `[x, y, 반지름]`(0~1). 인물 이미지에만, 모르면 `null`. |
 | `use` | `gallery`(카드 갤러리) · `coloring`(색칠공부) · `sticker`(스티커). **당대 그림이 없는 인물은 Flow 그림을 대표(`main`)로 쓴다**(`["gallery", "coloring", "sticker"]`). 교과서·박물관 이미지를 찾으면 그것을 대표로 바꾸고 Flow 그림은 색칠공부·스티커로 남긴다. |
 

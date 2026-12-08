@@ -141,8 +141,11 @@ export function createCard(card, opts = {}) {
   const hidden = card.hidden || [];
   const images = (card.images || []).filter((im) => im.main || (im.use || []).includes('gallery'));
   const mainIdx = Math.max(0, images.findIndex((im) => im.main));
+  // 원본 그대로 보여야 하는 대표 이미지(공식 캐릭터 등): 흑백·긁기 없이 컬러로.
+  // 이때 완료 표현은 '찾았어요' 별 표시(모음에는 똑같이 들어간다).
+  const noAlter = !!(images[mainIdx] && images[mainIdx].no_alter);
 
-  const root = el('div', `hcard t-${card.type} fit-${fit}`);
+  const root = el('div', `hcard t-${card.type} fit-${fit}${noAlter ? ' no-alter' : ''}`);
   root.dataset.id = card.id;
   const flip = el('div', 'hcard-flip');
   const front = el('section', 'hcard-face hcard-front');
@@ -199,13 +202,14 @@ export function createCard(card, opts = {}) {
       if (i === mainIdx) setupScratch(ph, null);
     } else {
       const img = new Image();
-      img.className = 'hcard-img';
+      // no_alter: 자르지도 바꾸지도 않는다(비율 그대로, 남는 자리는 여백)
+      img.className = im.no_alter ? 'hcard-img whole' : 'hcard-img';
       img.alt = im.caption || card.name_ko;
       img.src = base + im.src;
       img.draggable = false;
-      if (im.face && fit === 'cover') img.style.objectPosition = `${im.face[0] * 100}% ${Math.min(100, im.face[1] * 100 + 10)}%`;
+      if (im.face && fit === 'cover' && !im.no_alter) img.style.objectPosition = `${im.face[0] * 100}% ${Math.min(100, im.face[1] * 100 + 10)}%`;
       view.append(img);
-      if (i === mainIdx) setupScratch(img, img);
+      if (i === mainIdx && !noAlter) setupScratch(img, img);
     }
     badge.hidden = !(im && im.after);
     credit.textContent = im ? [im.caption, im.credit || im.holder].filter(Boolean).join(' · ') : '';
@@ -240,7 +244,7 @@ export function createCard(card, opts = {}) {
     else img.addEventListener('load', ready, { once: true });
   }
 
-  function canScratch() { return !st.colored && hidden.every((_, i) => st.opened.has(i)) && shown === mainIdx; }
+  function canScratch() { return !noAlter && !st.colored && hidden.every((_, i) => st.opened.has(i)) && shown === mainIdx; }
 
   function scratchAt(x, y) {
     const s = scratch;
@@ -279,13 +283,14 @@ export function createCard(card, opts = {}) {
 
   function finishColor() {
     if (st.colored) return;
+    if (noAlter) root.classList.add('just-found');
     st.colored = true;
     saveState(card.id, st);
     root.classList.add('colored', 'just-colored');
     paintPlaceholder(1);
     coin.hidden = true;
     if (scratch) scratch.canvas.classList.add('gone');
-    setTimeout(() => root.classList.remove('just-colored'), 1600);
+    setTimeout(() => root.classList.remove('just-colored', 'just-found'), 1600);
     updateHint();
     if (opts.onCollect) opts.onCollect(card.id);
   }
@@ -340,6 +345,7 @@ export function createCard(card, opts = {}) {
       if (im.src) {
         const t = new Image();
         t.src = base + im.src;
+        if (im.no_alter) t.className = 'whole';
         t.alt = '';
         t.draggable = false;
         b.append(t);
@@ -355,8 +361,8 @@ export function createCard(card, opts = {}) {
     hint.className = 'hcard-hint';
     if (st.colored || shown !== mainIdx) { hint.textContent = ''; return; }
     if (left > 0) {
-      hint.textContent = `뒷면의 숨은 말 ${left}개를 찾으면 색이 돌아와요`;
-    } else {
+      hint.textContent = noAlter ? `뒷면의 숨은 말 ${left}개를 찾아요` : `뒷면의 숨은 말 ${left}개를 찾으면 색이 돌아와요`;
+    } else if (!noAlter) {
       hint.textContent = '동전으로 긁어서 색을 찾아요!';
       hint.classList.add('go');
     }
@@ -388,6 +394,7 @@ export function createCard(card, opts = {}) {
         updateHint();
         if (hidden.every((_, i) => st.opened.has(i)) && !st.colored) {
           // 다 찾았으면 잠깐 뒤 앞면으로
+          if (noAlter) finishColor(); // 긁기 없이 바로 완료
           setTimeout(() => { allDone.hidden = false; }, 500);
         }
         return;
@@ -404,7 +411,9 @@ export function createCard(card, opts = {}) {
 
   const allDone = el('button', 'hcard-alldone');
   allDone.type = 'button';
-  allDone.innerHTML = '<span class="hcard-coin-ic" aria-hidden="true"></span><span>모두 찾았어요! 앞면을 긁어 볼까요?</span>';
+  allDone.innerHTML = noAlter
+    ? '<span class="hcard-star-ic" aria-hidden="true"></span><span>모두 찾았어요! 앞면을 볼까요?</span>'
+    : '<span class="hcard-coin-ic" aria-hidden="true"></span><span>모두 찾았어요! 앞면을 긁어 볼까요?</span>';
   allDone.hidden = true;
   allDone.addEventListener('click', () => { allDone.hidden = true; setFlipped(false); });
 
@@ -506,6 +515,7 @@ export function createCard(card, opts = {}) {
 
   renderDots();
   showImage(mainIdx);
+  if (noAlter && !st.colored && hidden.every((_, i) => st.opened.has(i))) finishColor();
   if (!images.length) paintPlaceholder(st.colored ? 1 : 0);
 
   return {

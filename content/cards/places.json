@@ -16,7 +16,16 @@
       "text": null
     },
     "kid_text": "하늘의 별을 살피던 곳으로 알려진 돌탑이에요.",
-    "hidden": [],
+    "hidden": [
+      {
+        "text": "하늘의 별",
+        "to": null
+      },
+      {
+        "text": "돌탑",
+        "to": null
+      }
+    ],
     "images": [
       {
         "src": "app/landmarks/cand/cheomseongdae.webp",
@@ -82,7 +91,16 @@
       "text": null
     },
     "kid_text": "10원짜리 동전에 있는 탑이에요. 돌사자가 네 마리 있었는데 지금은 한 마리만 남았어요.",
-    "hidden": [],
+    "hidden": [
+      {
+        "text": "10원짜리 동전",
+        "to": null
+      },
+      {
+        "text": "돌사자",
+        "to": null
+      }
+    ],
     "images": [
       {
         "src": "app/landmarks/cand/dabotap.webp",
@@ -144,7 +162,16 @@
       "text": null
     },
     "kid_text": "알록달록한 양파 모양 지붕이 아홉 개나 있어요.",
-    "hidden": [],
+    "hidden": [
+      {
+        "text": "양파 모양 지붕",
+        "to": null
+      },
+      {
+        "text": "아홉 개",
+        "to": null
+      }
+    ],
     "images": [
       {
         "src": "app/landmarks/cand/stbasil.webp",
@@ -204,7 +231,20 @@
       "text": null
     },
     "kid_text": "쌍둥이 탑과 둥근 장미창이 있는 성당이에요. 빅토르 위고가 1831년에 이 성당을 무대로 『노트르담 드 파리』라는 소설을 썼어요. 종을 치는 콰지모도가 나오는 이야기예요. 이 소설 덕분에 사람들이 낡은 성당을 다시 아끼게 되어 크게 고쳤어요.",
-    "hidden": [],
+    "hidden": [
+      {
+        "text": "장미창",
+        "to": null
+      },
+      {
+        "text": "빅토르 위고",
+        "to": null
+      },
+      {
+        "text": "콰지모도",
+        "to": null
+      }
+    ],
     "images": [
       {
         "src": "app/landmarks/cand/notredame.webp",
@@ -562,7 +602,20 @@
       "text": null
     },
     "kid_text": "로마 사람들이 지은 아주 큰 원형 경기장으로, 80년에 문을 열었어요. 5만 명 넘게 들어갈 수 있었고, 뜨거운 햇볕을 가리는 커다란 천 지붕도 펼칠 수 있었어요. 2,000년 가까이 지난 지금도 로마에 서 있어요.",
-    "hidden": [],
+    "hidden": [
+      {
+        "text": "원형 경기장",
+        "to": null
+      },
+      {
+        "text": "80년",
+        "to": null
+      },
+      {
+        "text": "5만 명",
+        "to": null
+      }
+    ],
     "images": [
       {
         "src": "app/landmarks/cand/colosseum.webp",
@@ -628,7 +681,16 @@
       "text": null
     },
     "kid_text": "짓는 도중에 땅이 물러서 한쪽으로 기울어진 종탑이에요. 더 기울지 않게 땅을 고쳐서 지금도 서 있어요.",
-    "hidden": [],
+    "hidden": [
+      {
+        "text": "땅이 물러서",
+        "to": null
+      },
+      {
+        "text": "종탑",
+        "to": null
+      }
+    ],
     "images": [
       {
         "src": "app/landmarks/cand/pisa-tower.webp",
@@ -826,7 +888,16 @@
       "text": null
     },
     "kid_text": "빅벤은 원래 시계탑 안에 있는 커다란 종의 별명이에요. 탑의 진짜 이름은 엘리자베스 타워예요. 지금도 한 시간마다 종이 울려요.",
-    "hidden": [],
+    "hidden": [
+      {
+        "text": "종의 별명",
+        "to": null
+      },
+      {
+        "text": "엘리자베스 타워",
+        "to": null
+      }
+    ],
     "images": [
       {
         "src": "app/landmarks/cand/big-ben.webp",
@@ -886,7 +957,16 @@
       "text": null
     },
     "kid_text": "아주 옛날 사람들이 커다란 돌을 둥글게 세워 만든 곳이에요. 해가 가장 긴 날에 돌 사이로 해가 떠오르게 놓여 있어요. 왜 만들었는지는 아직 다 밝혀지지 않았어요.",
-    "hidden": [],
+    "hidden": [
+      {
+        "text": "둥글게",
+        "to": null
+      },
+      {
+        "text": "해가 가장 긴 날",
+        "to": null
+      }
+    ],
     "images": [
       {
         "src": "app/landmarks/cand/stonehenge.webp",
@@ -1015,7 +1095,16 @@
       "text": null
     },
     "kid_text": "샌프란시스코 바다 입구를 가로지르는 커다란 다리예요. 다리 색은 안개 속에서도 잘 보이는 주황빛이에요.",
-    "hidden": [],
+    "hidden": [
+      {
+        "text": "샌프란시스코",
+        "to": null
+      },
+      {
+        "text": "주황빛",
+        "to": null
+      }
+    ],
     "images": [
       {
         "src": "app/landmarks/cand/golden-gate.webp",
@@ -1075,7 +1164,16 @@
       "text": null
     },
     "kid_text": "1년 남짓 만에 지은 102층 건물이에요. 40년 가까이 세계에서 가장 높은 건물이었어요.",
-    "hidden": [],
+    "hidden": [
+      {
+        "text": "1년 남짓",
+        "to": null
+      },
+      {
+        "text": "102층",
+        "to": null
+      }
+    ],
     "images": [
       {
         "src": "app/landmarks/cand/empire-state.webp",
@@ -1265,7 +1363,16 @@
       "text": null
     },
     "kid_text": "조개껍데기나 배의 돛을 닮은 하얀 지붕이 있는 공연장이에요. 바닷가에 서 있어요.",
-    "hidden": [],
+    "hidden": [
+      {
+        "text": "조개껍데기",
+        "to": null
+      },
+      {
+        "text": "공연장",
+        "to": null
+      }
+    ],
     "images": [
       {
         "src": "app/landmarks/cand/sydney-opera.webp",
@@ -1325,7 +1432,16 @@
       "text": null
     },
     "kid_text": "잉카 사람들이 높은 산 위에 돌로 지은 마을이에요. 돌을 아주 꼭 맞게 깎아 쌓아서 틈이 거의 없어요.",
-    "hidden": [],
+    "hidden": [
+      {
+        "text": "잉카",
+        "to": "n-inca"
+      },
+      {
+        "text": "높은 산 위",
+        "to": null
+      }
+    ],
     "images": [
       {
         "src": "app/landmarks/cand/machu-picchu.webp",
@@ -1385,7 +1501,16 @@
       "text": null
     },
     "kid_text": "남태평양 외딴 섬 라파누이 사람들이 돌을 깎아 만든 커다란 얼굴 석상이에요. 섬에 900개쯤 있다고 알려져 있어요.",
-    "hidden": [],
+    "hidden": [
+      {
+        "text": "라파누이",
+        "to": null
+      },
+      {
+        "text": "900개",
+        "to": null
+      }
+    ],
     "images": [
       {
         "src": "app/landmarks/cand/moai.webp",
@@ -1445,7 +1570,16 @@
       "text": null
     },
     "kid_text": "가우디라는 건축가가 설계한 성당이에요. 1882년부터 140년 넘게 짓고 있어요. 2026년에 가장 높은 가운데 탑이 다 올라갔어요.",
-    "hidden": [],
+    "hidden": [
+      {
+        "text": "가우디",
+        "to": null
+      },
+      {
+        "text": "1882년",
+        "to": null
+      }
+    ],
     "images": [
       {
         "src": "app/landmarks/cand/sagrada-familia.webp",
@@ -1574,7 +1708,16 @@
       "text": null
     },
     "kid_text": "산꼭대기에서 두 팔을 활짝 벌리고 도시를 내려다보는 커다란 조각상이에요. 받침대를 빼고도 높이가 30미터나 돼요.",
-    "hidden": [],
+    "hidden": [
+      {
+        "text": "두 팔",
+        "to": null
+      },
+      {
+        "text": "30미터",
+        "to": null
+      }
+    ],
     "images": [
       {
         "src": "app/landmarks/cand/christ-redeemer.webp",
@@ -1630,7 +1773,16 @@
       "text": null
     },
     "kid_text": "아메리카 대륙의 좁은 땅을 가로질러 대서양과 태평양을 잇는 물길을 만들었어요. 배는 '갑문'이라는 물 계단을 지나며 엘리베이터처럼 위아래로 오르내려요. 남아메리카를 빙 돌아가던 먼 뱃길이 아주 짧아졌어요.",
-    "hidden": [],
+    "hidden": [
+      {
+        "text": "대서양과 태평양",
+        "to": null
+      },
+      {
+        "text": "갑문",
+        "to": null
+      }
+    ],
     "images": [
       {
         "src": "app/landmarks/cand/panama-canal.webp",
@@ -1941,7 +2093,16 @@
       "text": null
     },
     "kid_text": "서울 남산 꼭대기에 있는 탑이에요. 텔레비전과 라디오 방송 전파를 보내려고 세웠어요. 전망대에 오르면 서울이 한눈에 보여요.",
-    "hidden": [],
+    "hidden": [
+      {
+        "text": "남산",
+        "to": null
+      },
+      {
+        "text": "방송 전파",
+        "to": null
+      }
+    ],
     "images": [
       {
         "src": "app/landmarks/cand/namsan-tower.webp",
@@ -2003,7 +2164,16 @@
       "text": null
     },
     "kid_text": "123층, 높이 555미터로 우리나라에서 가장 높은 건물이에요.",
-    "hidden": [],
+    "hidden": [
+      {
+        "text": "123층",
+        "to": null
+      },
+      {
+        "text": "555미터",
+        "to": null
+      }
+    ],
     "images": [
       {
         "src": "app/landmarks/cand/lotte-tower.webp",
@@ -2061,7 +2231,16 @@
       "text": null
     },
     "kid_text": "높이 634미터로 세계에서 가장 높은 탑이에요. 텔레비전 전파를 보내는 일을 해요.",
-    "hidden": [],
+    "hidden": [
+      {
+        "text": "634미터",
+        "to": null
+      },
+      {
+        "text": "텔레비전 전파",
+        "to": null
+      }
+    ],
     "images": [
       {
         "src": "app/landmarks/cand/tokyo-skytree.webp",
@@ -2125,7 +2304,16 @@
       "text": null
     },
     "kid_text": "나바테아 사람들이 분홍빛 바위 절벽을 깎아 만든 도시예요. 좁은 바위 골짜기를 지나면 바위를 통째로 깎은 커다란 건물이 나타나요.",
-    "hidden": [],
+    "hidden": [
+      {
+        "text": "나바테아",
+        "to": null
+      },
+      {
+        "text": "분홍빛 바위",
+        "to": null
+      }
+    ],
     "images": [
       {
         "src": "app/landmarks/cand/petra.webp",
@@ -2250,7 +2438,16 @@
       "text": null
     },
     "kid_text": "똑같이 생긴 88층 건물 두 채가 하늘다리로 이어져 있어요. 한때 세계에서 가장 높은 건물이었어요.",
-    "hidden": [],
+    "hidden": [
+      {
+        "text": "88층",
+        "to": null
+      },
+      {
+        "text": "하늘다리",
+        "to": null
+      }
+    ],
     "images": [
       {
         "src": "app/landmarks/cand/petronas-towers.webp",
@@ -2306,7 +2503,16 @@
       "text": null
     },
     "kid_text": "높은 건물 세 채 꼭대기에 커다란 배 모양 정원이 얹혀 있어요. 꼭대기에는 수영장도 있어요.",
-    "hidden": [],
+    "hidden": [
+      {
+        "text": "배 모양 정원",
+        "to": null
+      },
+      {
+        "text": "수영장",
+        "to": null
+      }
+    ],
     "images": [
       {
         "src": "app/landmarks/cand/marina-bay-sands.webp",
@@ -2366,7 +2572,16 @@
       "text": null
     },
     "kid_text": "1,500년 가까이 된 건물로, 커다란 둥근 지붕이 유명해요. 처음엔 성당이었고, 나중에 모스크가 되었어요.",
-    "hidden": [],
+    "hidden": [
+      {
+        "text": "둥근 지붕",
+        "to": null
+      },
+      {
+        "text": "모스크",
+        "to": null
+      }
+    ],
     "images": [
       {
         "src": "app/landmarks/cand/hagia-sophia.webp",
@@ -2421,7 +2636,16 @@
       "text": null
     },
     "kid_text": "아주 옛날 화산이 뿜은 재가 굳어 바위가 되고, 비와 바람에 깎여 버섯이나 굴뚝 모양 바위가 생겼어요. 옛사람들은 바위를 파서 집과 교회를 만들었어요.",
-    "hidden": [],
+    "hidden": [
+      {
+        "text": "화산",
+        "to": null
+      },
+      {
+        "text": "버섯이나 굴뚝 모양",
+        "to": null
+      }
+    ],
     "images": [
       {
         "src": "app/landmarks/cand/cappadocia.webp",
@@ -2477,7 +2701,16 @@
       "text": null
     },
     "kid_text": "페르시아의 다리우스 1세가 짓기 시작한 궁전 도시예요. 계단 벽에는 여러 나라 사람들이 선물을 들고 오는 모습이 새겨져 있어요.",
-    "hidden": [],
+    "hidden": [
+      {
+        "text": "페르시아",
+        "to": "n-achaemenid"
+      },
+      {
+        "text": "다리우스 1세",
+        "to": null
+      }
+    ],
     "images": [
       {
         "src": "app/landmarks/cand/persepolis.webp",
@@ -2602,7 +2835,16 @@
       "text": null
     },
     "kid_text": "람세스 2세가 바위산을 깎아 만든 신전이에요. 입구에 왕의 커다란 석상 네 개가 앉아 있어요. 댐 때문에 물에 잠길 뻔하자 여러 나라가 힘을 모아 통째로 옮겼어요.",
-    "hidden": [],
+    "hidden": [
+      {
+        "text": "람세스 2세",
+        "to": null
+      },
+      {
+        "text": "통째로 옮겼어요",
+        "to": null
+      }
+    ],
     "images": [
       {
         "src": "app/landmarks/cand/abu-simbel.webp",
@@ -2661,7 +2903,16 @@
       "text": null
     },
     "kid_text": "아프리카에서 가장 높은 산이에요. 적도 가까이 있는데도 꼭대기에 눈과 얼음이 있어요.",
-    "hidden": [],
+    "hidden": [
+      {
+        "text": "아프리카에서 가장 높은 산",
+        "to": null
+      },
+      {
+        "text": "눈과 얼음",
+        "to": null
+      }
+    ],
     "images": [
       {
         "src": "app/landmarks/cand/kilimanjaro.webp",
@@ -2716,7 +2967,16 @@
       "text": null
     },
     "kid_text": "잠비아와 짐바브웨 사이를 흐르는 잠베지강이 떨어지는 커다란 폭포예요. 물보라가 연기처럼 피어올라 '천둥 치는 연기'라는 이름으로도 불려요.",
-    "hidden": [],
+    "hidden": [
+      {
+        "text": "잠베지강",
+        "to": null
+      },
+      {
+        "text": "천둥 치는 연기",
+        "to": null
+      }
+    ],
     "images": [
       {
         "src": "app/landmarks/cand/victoria-falls.webp",
@@ -2771,7 +3031,16 @@
       "text": null
     },
     "kid_text": "아프리카 북쪽에 있는 세계에서 가장 큰 더운 사막이에요. 넓이가 남한의 약 90배나 돼요. 아주 오래전에는 풀밭과 호수가 있던 때도 있었어요.",
-    "hidden": [],
+    "hidden": [
+      {
+        "text": "가장 큰 더운 사막",
+        "to": null
+      },
+      {
+        "text": "90배",
+        "to": null
+      }
+    ],
     "images": [
       {
         "src": "app/landmarks/cand/sahara.webp",
@@ -2826,7 +3095,16 @@
       "text": null
     },
     "kid_text": "꼭대기가 탁자처럼 평평한 산이에요. 구름이 산 위를 덮으면 '식탁보를 깔았다'고 말해요.",
-    "hidden": [],
+    "hidden": [
+      {
+        "text": "탁자처럼",
+        "to": null
+      },
+      {
+        "text": "식탁보",
+        "to": null
+      }
+    ],
     "images": [
       {
         "src": "app/landmarks/cand/table-mountain.webp",
@@ -2881,7 +3159,16 @@
       "text": null
     },
     "kid_text": "호주 한가운데 사막에 우뚝 솟은 커다란 붉은 바위예요. 원주민 아난구 사람들에게 아주 소중한 곳이라, 2019년부터는 바위에 올라가지 않기로 했어요.",
-    "hidden": [],
+    "hidden": [
+      {
+        "text": "붉은 바위",
+        "to": null
+      },
+      {
+        "text": "아난구",
+        "to": null
+      }
+    ],
     "images": [
       {
         "src": "app/landmarks/cand/uluru.webp",
@@ -2940,7 +3227,16 @@
       "text": null
     },
     "kid_text": "작은 산호들이 오랜 세월 쌓여 만든 세계에서 가장 큰 산호초예요. 알록달록한 물고기와 바다거북이 살아요.",
-    "hidden": [],
+    "hidden": [
+      {
+        "text": "산호초",
+        "to": null
+      },
+      {
+        "text": "바다거북",
+        "to": null
+      }
+    ],
     "images": [
       {
         "src": "app/landmarks/cand/great-barrier-reef.webp",
@@ -2995,7 +3291,16 @@
       "text": null
     },
     "kid_text": "아주 옛날 빙하가 깎아 만든 깊은 골짜기에 바닷물이 들어온 곳이에요. 높은 절벽에서 폭포가 쏟아져요.",
-    "hidden": [],
+    "hidden": [
+      {
+        "text": "빙하",
+        "to": null
+      },
+      {
+        "text": "폭포",
+        "to": null
+      }
+    ],
     "images": [
       {
         "src": "app/landmarks/cand/milford-sound.webp",
@@ -3050,7 +3355,16 @@
       "text": null
     },
     "kid_text": "콜로라도강이 아주 오랫동안 땅을 깎아 만든 깊은 골짜기예요. 절벽에 줄무늬처럼 보이는 바위층마다 지구의 오랜 역사가 담겨 있어요.",
-    "hidden": [],
+    "hidden": [
+      {
+        "text": "콜로라도강",
+        "to": null
+      },
+      {
+        "text": "바위층",
+        "to": null
+      }
+    ],
     "images": [
       {
         "src": "app/landmarks/cand/grand-canyon.webp",
@@ -3421,7 +3735,16 @@
       "text": null
     },
     "kid_text": "바다 위에 크고 작은 돌섬이 1,600개쯤 솟아 있는 곳이에요. '하롱'은 '용이 내려왔다'는 뜻이에요.",
-    "hidden": [],
+    "hidden": [
+      {
+        "text": "1,600개",
+        "to": null
+      },
+      {
+        "text": "용이 내려왔다",
+        "to": null
+      }
+    ],
     "images": [
       {
         "src": "app/landmarks/cand/ha-long-bay.webp",
@@ -3476,7 +3799,16 @@
       "text": null
     },
     "kid_text": "뾰족한 피라미드처럼 생긴 알프스의 산이에요. 빙하가 산의 여러 면을 깎아서 이런 모양이 됐어요. 1865년에 처음으로 사람이 꼭대기에 올랐어요.",
-    "hidden": [],
+    "hidden": [
+      {
+        "text": "피라미드처럼",
+        "to": null
+      },
+      {
+        "text": "1865년",
+        "to": null
+      }
+    ],
     "images": [
       {
         "src": "app/landmarks/cand/matterhorn.webp",
@@ -3536,7 +3868,16 @@
       "text": null
     },
     "kid_text": "101층, 높이 508미터의 아주 높은 건물이에요. 건물 꼭대기 쪽에 커다란 쇠공이 매달려 있어서, 바람이 세게 불어도 건물이 덜 흔들리게 도와줘요.",
-    "hidden": [],
+    "hidden": [
+      {
+        "text": "508미터",
+        "to": null
+      },
+      {
+        "text": "쇠공",
+        "to": null
+      }
+    ],
     "images": [
       {
         "src": "app/landmarks/cand/taipei-101.webp",
@@ -3600,7 +3941,16 @@
       "text": null
     },
     "kid_text": "이푸가오 사람들이 높은 산비탈을 깎아 계단처럼 만든 논이에요. 산에서 흘러내리는 물을 논마다 차례로 끌어와 벼를 키워요. 조상에게 배운 방법으로 지금도 농사를 지어요.",
-    "hidden": [],
+    "hidden": [
+      {
+        "text": "이푸가오",
+        "to": null
+      },
+      {
+        "text": "계단처럼",
+        "to": null
+      }
+    ],
     "images": [
       {
         "src": "app/landmarks/cand/banaue-rice-terraces.webp",
@@ -3737,7 +4087,16 @@
       "text": null
     },
     "kid_text": "'새벽 사원'이라는 뜻의 이름을 가진 방콕의 절이에요. 짜오프라야강 옆에 우뚝 선 큰 탑은 알록달록한 도자기 조각과 조개껍데기로 꾸며져 있어요.",
-    "hidden": [],
+    "hidden": [
+      {
+        "text": "새벽 사원",
+        "to": null
+      },
+      {
+        "text": "짜오프라야강",
+        "to": null
+      }
+    ],
     "images": [
       {
         "src": "app/landmarks/cand/wat-arun.webp",
@@ -3797,7 +4156,16 @@
       "text": null
     },
     "kid_text": "돌을 층층이 쌓아 만든 아주 큰 불교 사원이에요. 계단을 따라 올라가면 벽마다 이야기가 새겨진 조각이 이어지고, 꼭대기에는 종 모양 탑 72개 안에 부처님 상이 앉아 있어요.",
-    "hidden": [],
+    "hidden": [
+      {
+        "text": "불교 사원",
+        "to": null
+      },
+      {
+        "text": "72개",
+        "to": null
+      }
+    ],
     "images": [
       {
         "src": "app/landmarks/cand/borobudur.webp",
@@ -3857,7 +4225,16 @@
       "text": null
     },
     "kid_text": "옛날 바간 왕국 사람들이 넓은 들판에 절과 탑을 1만 개 넘게 지었어요. 지금도 3,500개 넘게 남아 있어서, 높은 곳에서 내려다보면 탑이 끝없이 펼쳐져 보여요.",
-    "hidden": [],
+    "hidden": [
+      {
+        "text": "바간 왕국",
+        "to": null
+      },
+      {
+        "text": "1만 개",
+        "to": null
+      }
+    ],
     "images": [
       {
         "src": "app/landmarks/cand/bagan.webp",
@@ -3982,7 +4359,16 @@
       "text": null
     },
     "kid_text": "마야 사람들이 지은 계단 피라미드예요. 네 면의 계단과 꼭대기를 합하면 365개로, 1년의 날 수와 같다고 알려져 있어요. 봄과 가을의 어느 날 해 질 녘에는 계단 옆에 뱀이 기어 내려오는 듯한 그림자가 생겨요.",
-    "hidden": [],
+    "hidden": [
+      {
+        "text": "마야",
+        "to": "n-maya"
+      },
+      {
+        "text": "365개",
+        "to": null
+      }
+    ],
     "images": [
       {
         "src": "app/landmarks/cand/chichen-itza.webp",
@@ -4106,7 +4492,16 @@
       "text": null
     },
     "kid_text": "대만 동쪽 산속에서 리우강이 아주 오랜 세월 동안 단단한 대리석을 깎아 만든 깊은 골짜기예요. 양쪽 절벽이 하늘 높이 솟아 있고, 강물은 푸른 옥빛이에요.",
-    "hidden": [],
+    "hidden": [
+      {
+        "text": "대리석",
+        "to": null
+      },
+      {
+        "text": "옥빛",
+        "to": null
+      }
+    ],
     "images": [
       {
         "src": "app/landmarks/cand/taroko-gorge.webp",
@@ -4345,7 +4740,16 @@
       "text": null
     },
     "kid_text": "볼리비아의 높은 고원에 소금이 하얗게 깔린 아주 넓은 땅이에요. 비가 와서 물이 얇게 고이면 하늘이 땅에 그대로 비쳐 커다란 거울처럼 보여요.",
-    "hidden": [],
+    "hidden": [
+      {
+        "text": "볼리비아",
+        "to": null
+      },
+      {
+        "text": "거울",
+        "to": null
+      }
+    ],
     "images": [
       {
         "src": "app/landmarks/cand/uyuni-salt-flat.webp",
@@ -4400,7 +4804,16 @@
       "text": null
     },
     "kid_text": "베네수엘라 밀림 속, 꼭대기가 탁자처럼 평평한 바위산에서 떨어지는 폭포예요. 한 번에 끊기지 않고 떨어지는 폭포 가운데 세계에서 가장 높아요.",
-    "hidden": [],
+    "hidden": [
+      {
+        "text": "베네수엘라",
+        "to": null
+      },
+      {
+        "text": "가장 높아요",
+        "to": null
+      }
+    ],
     "images": [
       {
         "src": "app/landmarks/cand/angel-falls.webp",
@@ -4455,7 +4868,20 @@
       "text": null
     },
     "kid_text": "에콰도르 본토에서 멀리 떨어진 바다 위 화산섬들이에요. 커다란 땅거북처럼 이곳에만 사는 동물이 많아요. 다윈은 이 섬의 동물들을 보고 생물이 어떻게 변해 왔는지 생각했어요.",
-    "hidden": [],
+    "hidden": [
+      {
+        "text": "에콰도르",
+        "to": null
+      },
+      {
+        "text": "땅거북",
+        "to": null
+      },
+      {
+        "text": "다윈",
+        "to": null
+      }
+    ],
     "images": [
       {
         "src": "app/landmarks/cand/galapagos.webp",
