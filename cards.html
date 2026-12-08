@@ -19,7 +19,7 @@
   <!-- index.html과 같은 방식: BUILD가 바뀌면 모듈·CSS 주소가 모두 바뀐다. index.html의 BUILD와 같게 올린다. -->
   <script async src="https://cdn.jsdelivr.net/npm/es-module-shims@1.10.1/dist/es-module-shims.js"></script>
   <script>
-    const BUILD = "2026.12.09-10";
+    const BUILD = "2026.12.09-12";
     window.HG_BUILD = BUILD;
     (function () {
       var v = '?v=' + encodeURIComponent(BUILD);
@@ -58,6 +58,8 @@
 
     <!-- 큰 그림(왼쪽) + 이야기(오른쪽). cardbook.js가 채운다 -->
     <main class="cbstage" id="cbstage">
+      <!-- 3D 모형이 있는 장소: 그림 칸 안에서 돌려 보기(cbpic 아래 깔림) -->
+      <div class="cbmodel" id="cbmodel" hidden></div>
       <section class="cbpic" id="cbpic" aria-label="카드 그림"></section>
       <article class="cbinfo scroll" id="cbinfo" aria-live="polite"></article>
       <button type="button" class="cbnav prev" id="cbprev" aria-label="앞 카드">‹</button>

@@ -52,10 +52,28 @@
   background: rgba(255, 250, 240, 0.94); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15); pointer-events: none;
 }
 .cbpic-hint.ready { background: #ffb347; animation: hcard-wiggle 2.4s ease-in-out infinite; }
+.cbpic-3dbar { position: absolute; right: 14px; top: 12px; display: flex; gap: 8px; z-index: 2; }
 .cbpic-3d {
-  position: absolute; right: 14px; top: 12px; min-height: 46px; padding: 0 16px; border-radius: 23px;
+  min-height: 46px; padding: 0 16px; border-radius: 23px;
   font-size: 16px; font-weight: 850; border: 0; background: #1d1f5e; color: #fff;
 }
+
+/* 그림 칸 안 3D: 같은 칸(grid 1·1)에 깔고, 모형이 올라오면 그림만 감춘다. 단추·안내는 위에 남는다 */
+.cbpic, .cbmodel { grid-area: 1 / 1; }
+.cbinfo { grid-area: 1 / 2; }
+.cbmodel.model3d-inline {
+  position: relative; inset: auto; z-index: 0; min-height: 0;
+  background: radial-gradient(ellipse at 50% 45%, #ffffff 0%, #d9d4c7 100%);
+}
+.cbmodel[hidden] { display: none; }
+.cbmodel .model3d-stage { position: absolute; inset: 0; }
+.cbmodel .model3d-hint { display: none; }
+.cbmodel .model3d-msg { color: #6b5a3e; font-weight: 700; }
+.cbmodel:not(.colored) .model3d-canvas { filter: grayscale(1); }
+.cbpic { z-index: 1; }
+.cbpic.has3d { background: none; pointer-events: none; }
+.cbpic.has3d .cbpic-main { visibility: hidden; }
+.cbpic.has3d .cbpic-3dbar, .cbpic.has3d .cbpic-hint { pointer-events: auto; }
 
 /* 그림이 없는 카드: 국기 + 이어진 카드 그림 */
 .cbpic-lent { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 48px 20px 60px; max-width: 100%; }
@@ -151,6 +169,7 @@
 /* ---- 세로 화면·좁은 화면: 그림 위, 이야기 아래 ---- */
 @media (orientation: portrait), (max-width: 760px) {
   .cbstage { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
+  .cbinfo { grid-area: 2 / 1; }
   .cbnav { top: 25%; }
   .cbnav.next { left: auto; right: 8px; }
 }
