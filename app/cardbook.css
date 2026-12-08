@@ -192,3 +192,25 @@
 #cardBox.closing .cardbox-bar { opacity: 0; transition: opacity 0.15s; }
 .cbpic-main, .cbpic-lent { will-change: transform; }
 .cbshelf::-webkit-scrollbar { display: none; }
+
+/* ---- 나라: 그 시대 지도 조각(app/nationmap.js) ---- */
+.nmap { position: relative; width: 100%; height: 100%; }
+.nmap-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.nmap-cap {
+  position: absolute; right: 12px; bottom: 12px; padding: 3px 10px; border-radius: 9px;
+  font-size: 13px; font-weight: 800; background: rgba(29, 31, 94, 0.78); color: #fff;
+}
+.cbpic-map .nmap { position: absolute; inset: 0; }
+.cbpic-map .nmap-cap { bottom: 56px; }
+.cbpic:not(.colored) .cbpic-map .nmap-canvas,
+.cbthumb:not(.colored) .cbthumb-pic .nmap-canvas { filter: grayscale(1) contrast(1.05); }
+.cbpic-flag-corner {
+  position: absolute; left: 14px; top: 14px; height: 64px; border-radius: 6px; z-index: 1;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.3); border: 2px solid #fff; pointer-events: none;
+}
+.cbthumb-pic .nmap { width: 100%; height: 100%; }
+/* 큰 카드의 빈 자리: 긁은 만큼 색(card.css의 --ph-color) */
+.hcard-ph > .nmap { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hcard-ph > .nmap .nmap-canvas { filter: grayscale(calc(1 - var(--ph-color))); }
+.hcard.colored .hcard-ph > .nmap .nmap-canvas { filter: none; }
+.hcard-ph > .nmap .nmap-cap { bottom: auto; top: 10px; }
