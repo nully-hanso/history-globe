@@ -263,6 +263,7 @@ export function createPanel(root) {
    * @param animate false면 살짝 깜빡이는 효과 없이 바꾼다(연도를 끄는 동안)
    */
   function show(c, animate = true) {
+    root.classList.toggle('is-idle', !!c.idle); // 아무것도 고르지 않은 안내(좁은 화면 연표에서 작게)
     setText(el.kicker, c.peek ? '' : c.kicker); // 작은 카드에 종류 표시가 있다
     setText(el.badge, c.badge);
     // 카드가 있으면 작은 카드(이름·때·글이 들어 있다)가 제목·기간·글 자리를 대신한다

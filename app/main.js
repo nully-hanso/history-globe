@@ -247,6 +247,7 @@ function keepSelection(force = false) {
 // ---- 패널 ----
 function showIdle(animate = true) {
   panel.show({
+    idle: true,
     kicker: '세계사 지구본',
     title: viewMode === 'list' ? '카드를 눌러 보세요' : offKinds.has('nation') ? '핀을 눌러 보세요' : '나라를 눌러 보세요',
     text: viewMode === 'list' ? '연표에서 사건·인물·나라·장소를 누르면 카드가 열려요.'
@@ -965,8 +966,10 @@ function layout() {
     // 세로: 지구본 칸은 패널 위쪽만(CSS). 위의 대륙 버튼 줄만큼 조금 아래로
     oy = (nav.bottom - sr.top) / 2;
   } else {
-    // 가로: 왼쪽 대륙 버튼, 오른쪽 설명 패널 → 그 사이 가운데
-    ox = ((nav.right - sr.left) - (sr.right - pan.left)) / 2;
+    // 가로: 왼쪽 사건 버튼 줄, 오른쪽 설명 패널 → 그 사이 가운데.
+    // 낮은 가로 폰에선 버튼 줄이 위에 가로로 눕는다(CSS) → 왼쪽 자리를 차지하지 않는다
+    const left = nav.height > nav.width ? nav.right - sr.left : 0;
+    ox = (left - (sr.right - pan.left)) / 2;
   }
   globe.resize(w, h, ox, oy);
   stage.style.setProperty('--globe-cx', `${(w / 2 + ox).toFixed(0)}px`); // 상태 글자를 지구본 가운데에

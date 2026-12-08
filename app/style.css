@@ -1366,7 +1366,7 @@ a.home-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 .evbtn.k-place .evbtn-sub::before, .evbtn.k-nature .evbtn-sub::before { content: "■ "; color: #e6c36a; }
 .evbtn.k-event .evbtn-sub::before { content: "● "; color: #ffd27a; }
 .evbar-empty { margin: 8px 4px; font-size: 14px; color: var(--text-dim); }
-@media (max-width: 900px), (max-height: 560px) {
+@media (max-width: 900px), (max-height: 560px), (orientation: portrait) {
   .cards.evbar { bottom: auto; width: auto; overflow-y: hidden; overflow-x: auto; touch-action: pan-x; -webkit-mask-image: none; mask-image: none; }
   .evbtn { min-height: 44px; padding: 4px 12px; }
 }
@@ -1443,7 +1443,7 @@ a.home-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 .evgroup-arrow::before { content: "▾"; display: inline-block; transition: transform 0.2s; }
 .evgroup.closed .evgroup-arrow::before { transform: rotate(-90deg); }
 .evbtn.k-person .evbtn-sub::before { content: "● "; color: #f09a76; }
-@media (max-width: 900px), (max-height: 560px) {
+@media (max-width: 900px), (max-height: 560px), (orientation: portrait) {
   .cards.evbar .evgroup { flex-direction: row; align-items: stretch; }
   .cards.evbar .evgroup-body { display: flex; gap: 8px; }
   .cards.evbar .evgroup-body[hidden] { display: none; }
@@ -1484,7 +1484,62 @@ a.home-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 .kindbtn.k-person { --kc: #f09a76; }
 .kindbtn[aria-pressed="false"] { opacity: 0.45; text-decoration: line-through; }
 .app.mode-list .kindbar { display: none; }
-@media (max-width: 900px), (max-height: 560px) {
+@media (max-width: 900px), (max-height: 560px), (orientation: portrait) {
   .kindbar { top: auto; bottom: 8px; left: 8px; max-width: calc(100% - 16px); }
   .kindbtn { min-height: 34px; padding: 3px 10px; font-size: 13px; }
+}
+
+/* ==== 휴대폰·좁은 세로 화면 손보기 ====
+   - 사건 버튼 줄: 무리 안 버튼이 세로로 쌓이고 무리 제목이 긴 기둥이 되어 지구본을 가리던 것 → 한 줄로 옆으로 밀기
+   - 종류 단추: 옆 창 밑에 깔려 글을 가리던 것 → 옆 창 바로 위 한 줄
+   - 작은 카드: 그림이 옆 창을 다 차지해 이름이 안 보이던 것 → 그림 왼쪽, 이름 오른쪽, 글은 아래
+   - 연표: 종류 단추 글자가 세로로 깨지던 것, 위 거르개가 너무 높던 것, 빈 안내 창이 연표를 반쯤 가리던 것 */
+@media (max-width: 900px), (max-height: 560px), (orientation: portrait) {
+  .cards.evbar .evgroup { align-items: center; }
+  .cards.evbar .evgroup-body { flex-direction: row; }
+  .cards.evbar .evgroup-head { flex: none; min-height: 44px; }
+  .cards.evbar .evbtn { white-space: nowrap; min-height: 44px; }
+}
+@media (orientation: portrait) {
+  .cards.evbar { flex-wrap: nowrap; justify-content: flex-start; }
+  .kindbar { bottom: calc(40% + 18px); flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; touch-action: pan-x; }
+  .kindbar::-webkit-scrollbar { display: none; }
+  .kindbtn { flex: none; }
+  .app.mode-list .panel.is-idle { height: 132px; }
+  .app.mode-list .panel.is-idle .panel-head, .app.mode-list .panel.is-idle .panel-note { display: none; }
+  .app.mode-list:has(.panel.is-idle) .listview { bottom: calc(132px + 20px); }
+}
+@media (max-width: 600px) {
+  .kindbar { bottom: calc(34% + 12px); left: 8px; right: 8px; max-width: none; gap: 5px; }
+  .kindbtn { padding: 3px 9px; }
+  .app.mode-list .panel.is-idle { height: 112px; }
+  .app.mode-list:has(.panel.is-idle) .listview { bottom: calc(112px + 14px); }
+
+  .panel-peek .peek { display: grid; grid-template-columns: 42% minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 12px; align-items: start; }
+  .panel-peek .peek-pic, .panel-peek .peek-pic.no-img { grid-row: 1 / span 2; aspect-ratio: 1; border-width: 2px; border-radius: 14px; }
+  .panel-peek .peek-pic.no-img .peek-ph { font-size: 26px; }
+  .panel-peek .peek-type { left: 6px; top: 6px; padding: 1px 8px; font-size: 12px; }
+  .panel-peek .peek-hint { bottom: 6px; left: 6px; right: 6px; transform: none; width: fit-content; margin: 0 auto; white-space: normal; text-align: center; line-height: 1.25; padding: 2px 8px; font-size: 12px; }
+  .panel-peek .peek-name { margin: 2px 0 4px; font-size: 22px; }
+  .panel-peek .peek-meta { margin: 0; font-size: 14px; }
+  .panel-peek .peek-text { grid-column: 1 / -1; margin-top: 10px; font-size: 17px; line-height: 1.6; }
+
+  .chr-head { flex-wrap: wrap; gap: 6px 10px; margin: 2px 2px 6px; padding: 4px 2px; }
+  .chr-range { font-size: 17px; white-space: nowrap; }
+  .chr-legend { gap: 6px; }
+  .chr-key { white-space: nowrap; padding: 3px 9px; font-size: 13.5px; }
+  .chr-filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 2px 8px; padding: 2px; gap: 6px; }
+  .chr-filters::-webkit-scrollbar { display: none; }
+  .chr-filter { flex: none; min-height: 40px; padding: 4px 13px; font-size: 14.5px; }
+}
+/* 가로로 든 폰: 사건 버튼 줄을 무리마다 한 줄씩 쌓지 않고 위에 한 줄로, 오른쪽 옆 창과 겹치지 않게 */
+@media (max-height: 560px) and (orientation: landscape) {
+  .cards.evbar { flex-direction: row; flex-wrap: nowrap; left: 10px; right: calc(clamp(280px, 27vw, 370px) + 24px); top: 8px; }
+  .kindbar { left: 10px; max-width: calc(100% - clamp(280px, 27vw, 370px) - 34px); flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .kindbar::-webkit-scrollbar { display: none; }
+  .kindbtn { flex: none; }
+}
+/* 가로로 든 폰: 아래 연도 막대가 화면 높이의 40%를 먹던 것 → 조금 얇게 */
+@media (max-height: 430px) and (orientation: landscape) {
+  .overview { height: 34px; margin-bottom: 4px; }
 }
