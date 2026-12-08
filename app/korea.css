@@ -262,23 +262,21 @@
 .kpic { position: relative; display: grid; place-items: center; overflow: hidden; }
 .kpic-img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
 .kpic-img.kpic-face { position: absolute; height: auto; max-width: none; object-fit: fill; }
-.kpic-syl { display: grid; place-items: center; font-weight: 800; color: #fff; line-height: 1; }
+/* 그림이 없을 때: 이름 인장(app/seal.js). 붉은 바탕에 이름을 하얗게 새긴 도장 */
+.seal { display: block; overflow: visible; }
+.seal-ink { fill: #b3332b; }
+.seal-cut { fill: #f7eedb; stroke: #f7eedb; }
 
 .kpic-stage { position: absolute; inset: 0; background: #f7eedb; }
 .kpic-stage.nopic { background: radial-gradient(circle at 50% 42%, #fff8ea 0%, #f7eedb 55%, #ecdcbc 100%); }
-.kpic-stage .kpic-syl {
-  width: 74%; aspect-ratio: 1; border-radius: 50%;
-  background: color-mix(in srgb, var(--era) 78%, #000);
-  box-shadow: inset 0 0 0 6px rgba(255, 255, 255, 0.22), 0 10px 24px rgba(60, 40, 10, 0.25);
-  font-size: 120px; font-size: 36cqw;
-}
+.kpic-stage .seal { width: 58%; height: auto; filter: drop-shadow(0 2px 1px rgba(90, 30, 20, 0.18)); }
 
 .kpic-thumb {
   flex: none; width: 54px; height: 54px; border-radius: 50%;
   background: #f7eedb; border: 2px solid color-mix(in srgb, var(--era) 80%, #fff);
 }
-.kpic-thumb.nopic { background: color-mix(in srgb, var(--era) 75%, #000); }
-.kpic-thumb .kpic-syl { font-size: 23px; }
+.kpic-thumb.nopic { background: #f7eedb; }
+.kpic-thumb .seal { width: 64%; height: auto; }
 
 /* 글 칸: 넘치면 칸 안에서만 민다. 짧으면 세로 가운데 */
 .kstage-info {
@@ -388,7 +386,6 @@
   .kstage { height: auto; grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 14px; }
   .kstage-pic { container-type: normal; }
   .kstage-frame { width: min(100%, 320px); max-height: none; }
-  .kpic-stage .kpic-syl { font-size: 110px; font-size: 36cqw; }
   .kstage-info { overflow: visible; padding-right: 0; }
   .kstage .panel-title.kstage-name { margin-top: 4px; font-size: 28px; }
   .kstage .panel-text { font-size: 19px; line-height: 1.55; }

@@ -229,6 +229,9 @@
 .qface img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
 .qface img.qface-crop { inset: auto; height: auto; max-width: none; object-fit: fill; }
 .qface .qpic-fallback { font-size: 60%; color: #5a4630; font-weight: 800; }
+.qface.nopic .seal { width: 64%; height: auto; display: block; }
+.qface .seal-ink { fill: #b3332b; }
+.qface .seal-cut { fill: #f7eedb; stroke: #f7eedb; }
 .qface-md { width: 64px; flex: none; }
 
 /* ---------- 시대 지도 ---------- */

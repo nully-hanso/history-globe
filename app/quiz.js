@@ -8,6 +8,7 @@
 
 import { versioned } from './config.js';
 import { checkVersion, preventPageGestures } from './shell.js';
+import { sealSvg } from './seal.js';
 
 const $ = (id) => document.getElementById(id);
 const KEY = 'hg-quiz';
@@ -164,7 +165,7 @@ function faceNode(p, cls = '') {
   const box = el('span', `qface ${cls}`);
   box.setAttribute('aria-hidden', 'true');
   const src = personPic(p);
-  if (!src) { box.appendChild(el('span', 'qpic-fallback', p.name_ko.slice(0, 1))); return box; }
+  if (!src) { box.classList.add('nopic'); box.appendChild(sealSvg(p.name_ko, { rough: false })); return box; }
   const img = document.createElement('img');
   img.alt = '';
   img.decoding = 'async';
@@ -178,7 +179,7 @@ function faceNode(p, cls = '') {
     img.style.left = `${50 - f[0] * w}%`;
     img.style.top = `${50 - cy * w * (804 / 600)}%`;
   }
-  img.addEventListener('error', () => { img.remove(); box.appendChild(el('span', 'qpic-fallback', p.name_ko.slice(0, 1))); }, { once: true });
+  img.addEventListener('error', () => { img.remove(); box.classList.add('nopic'); box.appendChild(sealSvg(p.name_ko, { rough: false })); }, { once: true });
   img.src = versioned(src);
   box.appendChild(img);
   return box;
