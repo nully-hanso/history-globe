@@ -419,7 +419,8 @@ def step_coast(simplified):
         write_json(src, fc(batch))
         run_mapshaper(["-i", src, fields, "-clip", land, "-o", res, "format=geojson", "precision=0.001"],
                       quiet=True)
-        return {f["properties"]["id"]: f.get("geometry") for f in read_json(res)["features"]}
+        # 결과가 비면 mapshaper는 빈 GeometryCollection을 쓴다(features 없음)
+        return {f["properties"]["id"]: f.get("geometry") for f in read_json(res).get("features", [])}
 
     clipped = {}
     for i in range(0, len(feats), COAST_BATCH):
