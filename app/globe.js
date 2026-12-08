@@ -23,8 +23,9 @@ const RELATION_STROKE = 2.4; // 굵은 선(1px 선은 나라 색 위에서 안 �
 const RESAMPLE_STEP = 0.5; // 도
 const SHORT_RING = RESAMPLE_STEP * 12; // 이보다 짧은 링은 다시 찍지 않는다
 const PIN_LABELS_MAX = 6; // 핀이 이만큼 이하일 때만 이름을 늘 보인다
-const PIN_ALT = 0.012;
-const LABEL_ALT = 0.01;
+// 핀·이름표도 지표에 붙인다(바다 덮개 바로 위). 높이 떠 있으면 화면 가장자리에서 실제 자리보다 바깥으로 밀려 보인다
+const PIN_ALT = 0.0015;
+const LABEL_ALT = 0.0015;
 const LABEL_FONT = '600 14px "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif';
 const LABEL_FONT_SEL = '700 16px "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif';
 const PIN_BOX = 30; // 핀 점 둘레(px): 이름표가 이 자리를 덮지 않게
@@ -440,8 +441,9 @@ export function createGlobe(container, handlers) {
     if (back) {
       back.material = g.globeMaterial();
       back.rotation.y = -Math.PI / 2; // 바탕 구와 같은 방향(본초 자오선이 Z축)
-      // 안쪽 구(0.99R)를 지표 바로 위(1.0002R)로: 나라 면 아래, 다른 층과 높이가 거의 같아 어긋남(시차)이 없다
-      back.scale.setScalar(1.0002 / (0.99 * (1 + GLOBE.seaMaskAltitude)));
+      // 안쪽 구는 지표보다 조금 아래(0.995R)에 둔다. 지표에 붙이면 큰 나라 면의 평평한 삼각형이 그 아래로 파고들어
+      // 땅색 얼룩이 보인다. 밑바탕은 해안 근처가 넓게 땅색이고 바다는 덮개가 그리므로, 낮아서 생기는 어긋남은 안 보인다.
+      back.scale.setScalar(0.995 / (0.99 * (1 + GLOBE.seaMaskAltitude)));
     }
     eng.scale.setScalar(1 + GLOBE.seaMaskAltitude);
     g.globeCurvatureResolution(GLOBE.tileCurvatureDeg); // 타일이 곡면을 따라 휘는 간격(기본 4°는 늘어짐이 나라 면 높이만큼 커서)
