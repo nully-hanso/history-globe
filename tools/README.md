@@ -8,9 +8,16 @@
 프로젝트 폴더(`history-globe/`)에서:
 
 ```bash
+python3 -I tools/build_korea_globe.py  # 지구본용 한국사 영토(해안 쪽만 넓힘). build_data 앞뒤 어디서든, 바뀌면 다시
 python3 -I tools/build_data.py      # 전체 다시 만들기 (위키데이터는 캐시 사용, 약 1분)
 python3 -I tools/validate_data.py   # 검사 (RESULT: OK 가 나와야 함)
+python3 -I tools/build_tiles.py     # 바다 덮개 타일 (해안선이 바뀔 때만, 약 3분)
 ```
+
+- **바다 덮개 타일(2026-12-08):** 지구본의 해안선은 `data/tiles/`의 타일이 그립니다. 바다만 불투명한 타일을
+  나라 면보다 위에 띄워서 바다로 삐져나온 나라 면을 가립니다. 그래서 `build_data.py`는 해안을 자르지 않습니다
+  (옛 방식은 `--coast-clip`). 원본: `raw/ne10m/`에 Natural Earth 1:10m `ne_10m_land`, `ne_10m_minor_islands`,
+  `ne_10m_lakes`, `ne_10m_coastline` geojson (github.com/nvkelso/natural-earth-vector 의 geojson/ 폴더).
 
 - **한국사 데이터(`data/korea/korea.geojson`)가 생기거나 바뀌면 위 두 줄을 그대로 다시 실행**하면 됩니다.
   파일이 없으면 자르기 단계는 건너뛰고 로그에 알려 줍니다.

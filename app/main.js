@@ -846,9 +846,10 @@ async function boot() {
   document.addEventListener('visibilitychange', () => { syncRunning(); if (!document.hidden) checkVersion(); });
   syncRunning();
 
-  // 지형 그림 (없으면 바다색 구)
-  loadImage(versioned(PATHS.relief)).then((img) => {
-    globe.setTexture(img ? versioned(PATHS.relief) : null);
+  // 바탕: 두 색 타일(밑바탕 그림을 먼저 읽어 본다. 없으면 바다색 구)
+  loadImage(versioned(PATHS.tiles.base)).then((img) => {
+    if (img) globe.setTiles(PATHS.tiles, versioned);
+    else globe.setTexture(null);
     reliefDone = true;
     splashStep();
     if (featuresDone) splashReady();
