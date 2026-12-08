@@ -94,7 +94,7 @@ feature.properties:
 
 ---
 
-# 카드 (2026-12 재설계, 초안 — 확정 전)
+# 카드 (2026-12 재설계, 2026-12-08 확정)
 
 설계 문서: 「세계사 지구본 카드 구조 재설계안」. 카드 4종(사건·인물·나라·장소)이 같은 뼈대를 쓴다.
 **이 절과 `content/cards/`, `data/cards.json`의 형식은 '카드 데이터 기반' 담당만 고친다.** 다른 담당은 읽기만 하고, 필드가 더 필요하면 요청한다.
@@ -143,7 +143,7 @@ content/cards/places.json   ┘
 | `links` | 손으로 잇는 관계. **한쪽에만 적는다**(아래 rel 표의 방향대로). 반대쪽은 빌드가 만든다. 카드당 6개 안팎. |
 | `tags` | `era:<한국사 시대 id>`, `song:100`·`song:40`, `page:korea`(지금 한국사 화면에 나오는 것) 등. 목록은 `content/cards/tags.json`. |
 | `sources` | `{title, url}` 배열. 직접 열어 본 주소만. |
-| `more` | '더 볼거리' `{title, url, kind, note}` (지금 형식 그대로). |
+| `more` | '더 자세히 보기' 바깥 링크 `{title, url, kind, note}`. `kind`: `encyclopedia`(사전) · `museum`(박물관·소장처) · `video`(EBS 등 영상) · `map` · `heritage`(국가유산·유네스코) · `wiki`. 카드당 3개 안팎, 직접 열어 본 주소만. 아이가 바로 열지 않게 화면은 부모 확인(길게 누르기 등) 뒤에 연다. 나라의 옛 `wiki_ko`는 여기로 옮긴다(`kind: wiki`). |
 | `reviewed`, `review_note` | 지금 규칙 그대로(`false`면 `?dev=1`에서만 보임). |
 
 시간 축('같은 때 다른 곳')과 장소 축('이곳에서는')은 **저장하지 않고** `when`·`where`로 계산한다.
@@ -162,7 +162,7 @@ content/cards/places.json   ┘
 **나라 `nation`** — 역사 속 나라와 오늘의 나라를 한 종류로.
 ```json
 { "qids": ["Q28370"], "iso": null, "capital_ko": null,
-  "period": "기원전 37년 ~ 668년", "influence_note": null, "wiki_ko": "https://ko.wikipedia.org/wiki/고구려",
+  "period": "기원전 37년 ~ 668년", "influence_note": null,
   "lineage": null }
 ```
 - `qids` = 지구본 영토와 잇는 위키데이터 번호(여러 개 가능: 돌궐처럼 데이터가 둘로 나뉜 경우). 영토가 없으면 `[]`.
