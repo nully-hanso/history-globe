@@ -114,7 +114,7 @@
 .cbfilter[aria-pressed="true"] { background: #fff; color: #1d1f5e; }
 .cbshelf {
   flex: none; display: flex; gap: 10px; align-items: stretch; overflow-x: auto; overflow-y: hidden;
-  padding: 4px 2px 8px; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch;
+  padding: 4px 2px 8px; -webkit-overflow-scrolling: touch; scrollbar-width: none; cursor: grab;
 }
 .cbshelf-sep {
   flex: none; writing-mode: vertical-rl; align-self: center; font-size: 13px; font-weight: 800;
@@ -123,7 +123,6 @@
 .cbthumb {
   flex: none; width: 96px; display: flex; flex-direction: column; align-items: center; gap: 2px;
   padding: 6px 6px 7px; border-radius: 14px; border: 3px solid transparent; background: #fbf6ea; color: #2a2419;
-  scroll-snap-align: center;
 }
 .cbthumb.on { border-color: #ffd54a; }
 .cbthumb.t-event { background: #ffe7c2; }
@@ -163,3 +162,11 @@
   .cbinfo-name { font-size: 24px; }
   .cbinfo-text { font-size: 17px; }
 }
+
+/* 큰 카드: 어두운 바탕은 스르르, 카드는 cardbook.js가 그림 자리에서 키운다 */
+@media (prefers-reduced-motion: no-preference) {
+  #cardBox:not([hidden]) { animation: cb-fade 0.3s ease-out; }
+}
+@keyframes cb-fade { from { background-color: rgba(5, 10, 25, 0); } }
+.cbpic-main, .cbpic-lent { will-change: transform; }
+.cbshelf::-webkit-scrollbar { display: none; }

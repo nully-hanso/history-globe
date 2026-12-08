@@ -59,14 +59,14 @@
     <!-- 큰 그림(왼쪽) + 이야기(오른쪽). cardbook.js가 채운다 -->
     <main class="cbstage" id="cbstage">
       <section class="cbpic" id="cbpic" aria-label="카드 그림"></section>
-      <article class="cbinfo" id="cbinfo" aria-live="polite"></article>
+      <article class="cbinfo scroll" id="cbinfo" aria-live="polite"></article>
       <button type="button" class="cbnav prev" id="cbprev" aria-label="앞 카드">‹</button>
       <button type="button" class="cbnav next" id="cbnext" aria-label="다음 카드">›</button>
     </main>
 
     <!-- 거르개 + 카드 줄(옆으로 밀기) -->
-    <div class="cbfilters" id="cbfilters" role="group" aria-label="거르기"></div>
-    <nav class="cbshelf" id="cbshelf" aria-label="카드 고르기"></nav>
+    <div class="cbfilters scroll-x" id="cbfilters" role="group" aria-label="거르기"></div>
+    <nav class="cbshelf scroll-x" id="cbshelf" aria-label="카드 고르기"></nav>
   </div>
   <div id="cardBox" hidden></div>
   <div id="modelBox" hidden></div>
