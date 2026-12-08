@@ -9975,5 +9975,2754 @@
     "hanja": "李仲燮",
     "role": "예술가",
     "members": null
+  },
+  {
+    "id": "p-confucius",
+    "type": "person",
+    "name_ko": "공자",
+    "when": {
+      "from": -551,
+      "to": -479,
+      "text": "기원전 551~기원전 479년",
+      "basis": null
+    },
+    "where": {
+      "lat": 35.6,
+      "lng": 116.99,
+      "region": "east-asia",
+      "text": null
+    },
+    "kid_text": "공자는 지금으로부터 2천5백 년쯤 전 중국 노나라에서 살았던 선생님이에요. 사람을 아끼는 따뜻한 마음과 부모님을 공경하는 일, 꾸준히 배우는 일이 중요하다고 가르쳤어요. 제자들이 공자의 말을 모아 『논어』라는 책을 만들었고, 이 가르침은 우리나라에도 오래도록 큰 영향을 주었어요.",
+    "hidden": [
+      {
+        "text": "노나라",
+        "to": null
+      },
+      {
+        "text": "『논어』",
+        "to": null
+      }
+    ],
+    "images": [],
+    "links": [],
+    "tags": [
+      "world:china"
+    ],
+    "sources": [
+      {
+        "title": "Britannica 「Confucius」",
+        "url": "https://www.britannica.com/biography/Confucius"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": "★ 지금 이을 카드가 없어요. 나라 카드 '주나라(춘추 시대)' 또는 장소 카드 '취푸 공자 사당'을 더하자고 제안했어요. 『논어』는 공자가 죽은 뒤 제자들이 오랜 시간에 걸쳐 엮었어요(브리태니커). '우리나라에도 영향'은 조선이 유교 나라였다는 교과서 상식으로 쓴 문장이라 따로 근거를 열지는 않았어요.",
+    "hanja": "孔子 (본래 이름 공구 孔丘)",
+    "role": "선생님·사상가",
+    "members": null
+  },
+  {
+    "id": "p-qin-shi-huang",
+    "type": "person",
+    "name_ko": "진시황",
+    "when": {
+      "from": -259,
+      "to": -210,
+      "text": "기원전 259 무렵~기원전 210년",
+      "basis": null
+    },
+    "where": {
+      "lat": 34.38,
+      "lng": 108.9,
+      "region": "east-asia",
+      "text": null
+    },
+    "kid_text": "진시황은 여러 나라로 나뉘어 있던 중국을 처음으로 하나로 합친 임금이에요. 글자와 길이·무게를 재는 단위를 하나로 맞추고, 북쪽에 있던 성벽들을 이어 만리장성을 쌓았어요. 넓은 나라를 한 가지 규칙으로 묶었다는 평가를 받지만, 생각이 다른 책을 불태우고 학자들을 벌주어서 무서운 임금이었다는 평가도 받아요.",
+    "hidden": [
+      {
+        "text": "하나로 합친",
+        "to": null
+      },
+      {
+        "text": "만리장성",
+        "to": "l-great-wall"
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "n-qin",
+        "rel": "founded"
+      },
+      {
+        "to": "l-great-wall",
+        "rel": "built"
+      },
+      {
+        "to": "l-terracotta-army",
+        "rel": "built"
+      }
+    ],
+    "tags": [
+      "world:china"
+    ],
+    "sources": [
+      {
+        "title": "Britannica 「Qin Shi Huang」",
+        "url": "https://www.britannica.com/biography/Qin-Shi-Huang"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": "학자를 벌준 일(갱유)은 브리태니커도 '460명이 처형되었다고 전해진다'고 전해 들은 이야기로 적어요. 본문은 '벌주어서'로 완곡하게 썼어요. 진나라 카드 id(n-qin)는 1번 형식 확정 뒤 맞춰야 해요.",
+    "hanja": "秦始皇 (본래 이름 영정 嬴政)",
+    "role": "황제",
+    "members": null
+  },
+  {
+    "id": "p-zhang-qian",
+    "type": "person",
+    "name_ko": "장건",
+    "when": {
+      "from": null,
+      "to": -114,
+      "text": "?~기원전 114년",
+      "basis": null
+    },
+    "where": {
+      "lat": 34.27,
+      "lng": 108.94,
+      "region": "east-asia",
+      "text": null
+    },
+    "kid_text": "장건은 한나라 황제의 명령을 받고 서쪽 먼 나라를 찾아 떠난 사신이에요. 가는 길에 흉노에게 붙잡혀 10년 동안 갇혀 있었지만, 끝내 서쪽 나라들을 둘러보고 13년 만에 돌아왔어요. 장건 덕분에 서쪽의 좋은 말과 포도 같은 식물이 중국에 들어오고, 동쪽과 서쪽을 잇는 길이 열렸어요.",
+    "hidden": [
+      {
+        "text": "흉노",
+        "to": null
+      },
+      {
+        "text": "포도",
+        "to": null
+      },
+      {
+        "text": "한나라",
+        "to": "n-han"
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "e-zhang-qian-silkroad-139",
+        "rel": "led"
+      }
+    ],
+    "tags": [
+      "world:china"
+    ],
+    "sources": [
+      {
+        "title": "Britannica 「Zhang Qian」",
+        "url": "https://www.britannica.com/biography/Zhang-Qian"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": "브리태니커는 출발을 기원전 138년으로 적고, 지금 사건 카드는 -139예요(사전마다 139/138이 갈려요). n-han에 took_part는 rel 정의(인물→사건)와 안 맞아서 1번 형식 확정 때 빼거나 바꿔야 해요.",
+    "hanja": "張騫",
+    "role": "사신·탐험가",
+    "members": null
+  },
+  {
+    "id": "p-cai-lun",
+    "type": "person",
+    "name_ko": "채륜",
+    "when": {
+      "from": 62,
+      "to": 121,
+      "text": "62 무렵~121년",
+      "basis": null
+    },
+    "where": {
+      "lat": 34.62,
+      "lng": 112.45,
+      "region": "east-asia",
+      "text": null
+    },
+    "kid_text": "채륜은 한나라 궁궐에서 일하던 관리예요. 나무껍질, 삼베 부스러기, 헌 헝겊, 낡은 그물을 물에 불려 종이를 만드는 방법을 황제에게 바쳤어요. 가볍고 값싼 종이 덕분에 많은 사람이 글을 쓰고 책을 만들 수 있게 되었어요.",
+    "hidden": [
+      {
+        "text": "한나라",
+        "to": "n-han"
+      },
+      {
+        "text": "종이",
+        "to": "e-cai-lun-paper-105"
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "e-cai-lun-paper-105",
+        "rel": "made"
+      }
+    ],
+    "tags": [
+      "world:china"
+    ],
+    "sources": [
+      {
+        "title": "Britannica 「Cai Lun」",
+        "url": "https://www.britannica.com/biography/Cai-Lun"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": "채륜보다 앞선 종이 조각이 발굴되어, 채륜은 '처음 만든 사람'보다 '좋은 방법으로 정리해 널리 퍼뜨린 사람'으로 보는 견해가 많아요. 본문은 '방법을 바쳤어요'로 썼어요.",
+    "hanja": "蔡倫",
+    "role": "관리·발명가",
+    "members": null
+  },
+  {
+    "id": "p-yongle",
+    "type": "person",
+    "name_ko": "영락제",
+    "when": {
+      "from": 1360,
+      "to": 1424,
+      "text": "1360~1424년",
+      "basis": null
+    },
+    "where": {
+      "lat": 39.92,
+      "lng": 116.39,
+      "region": "east-asia",
+      "text": null
+    },
+    "kid_text": "영락제는 명나라의 세 번째 황제예요. 도읍을 난징에서 베이징으로 옮기고 자금성이라는 큰 궁궐을 지었으며, 정화에게 큰 배를 이끌고 먼 바다로 나가게 했어요. 나라를 크게 일으킨 황제로 꼽히지만, 조카인 황제에게 맞서 싸워 황제 자리를 차지했어요.",
+    "hidden": [
+      {
+        "text": "베이징",
+        "to": null
+      },
+      {
+        "text": "자금성",
+        "to": "l-forbidden-city"
+      },
+      {
+        "text": "정화",
+        "to": "p-zheng-he"
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "n-ming",
+        "rel": "ruled"
+      },
+      {
+        "to": "l-forbidden-city",
+        "rel": "built"
+      },
+      {
+        "to": "p-zheng-he",
+        "rel": "met"
+      }
+    ],
+    "tags": [
+      "world:china"
+    ],
+    "sources": [
+      {
+        "title": "Britannica 「Yongle」 요약",
+        "url": "https://www.britannica.com/summary/Yongle"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": "1402년 조카 건문제에게 반란을 일으켜 황제가 되었어요(평가가 갈리는 점이라 본문에 담백하게 넣었어요). 1만 1천 권짜리 『영락대전』도 만들게 했어요.",
+    "hanja": "永樂帝 (본래 이름 주체 朱棣)",
+    "role": "황제",
+    "members": null
+  },
+  {
+    "id": "p-zheng-he",
+    "type": "person",
+    "name_ko": "정화",
+    "when": {
+      "from": 1371,
+      "to": 1433,
+      "text": "1371 무렵~1433년",
+      "basis": null
+    },
+    "where": {
+      "lat": 32.06,
+      "lng": 118.78,
+      "region": "east-asia",
+      "text": null
+    },
+    "kid_text": "정화는 명나라의 뱃길 대장이에요. 1405년부터 일곱 번이나 큰 배를 이끌고 동남아시아와 인도를 지나 아프리카 바닷가까지 다녀왔어요. 첫 항해에는 '보물선'이라 불린 커다란 배 60여 척과 작은 배 200여 척, 사람 2만 7천여 명이 함께했어요.",
+    "hidden": [
+      {
+        "text": "명나라",
+        "to": "n-ming"
+      },
+      {
+        "text": "일곱 번",
+        "to": null
+      },
+      {
+        "text": "아프리카",
+        "to": null
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "e-zheng-he-1405",
+        "rel": "led"
+      }
+    ],
+    "tags": [
+      "world:china"
+    ],
+    "sources": [
+      {
+        "title": "Britannica Kids 「Zheng He」",
+        "url": "https://kids.britannica.com/students/article/Zheng-He/606364"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": "이슬람교를 믿는 회족 집안 출신이에요. 항해 중 기린을 데려왔다는 이야기는 유명하지만 열어 본 자료에 없어 넣지 않았어요.",
+    "hanja": "鄭和",
+    "role": "뱃길 대장",
+    "members": null
+  },
+  {
+    "id": "p-genghis-khan",
+    "type": "person",
+    "name_ko": "칭기즈 칸",
+    "when": {
+      "from": 1162,
+      "to": 1227,
+      "text": "1162 무렵~1227년",
+      "basis": null
+    },
+    "where": {
+      "lat": 47.9,
+      "lng": 106.9,
+      "region": "east-asia",
+      "text": null
+    },
+    "kid_text": "칭기즈 칸의 본래 이름은 테무진이에요. 서로 다투던 몽골 초원의 부족들을 하나로 묶어 1206년 몽골 제국을 세웠어요. 작은 군대로 큰 나라들을 이긴 뛰어난 지도자로 꼽히지만, 싸움에서 이긴 뒤 도시를 부수고 많은 사람을 해쳐서 두려운 정복자로도 기억돼요.",
+    "hidden": [
+      {
+        "text": "테무진",
+        "to": null
+      },
+      {
+        "text": "몽골 제국",
+        "to": "n-mongol-empire"
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "n-mongol-empire",
+        "rel": "founded"
+      }
+    ],
+    "tags": [
+      "world:mongol-tibet-japan"
+    ],
+    "sources": [
+      {
+        "title": "Britannica 「Genghis Khan」",
+        "url": "https://www.britannica.com/biography/Genghis-Khan"
+      },
+      {
+        "title": "Britannica 「Genghis Khan: Legacy」",
+        "url": "https://www.britannica.com/biography/Genghis-Khan/Legacy"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": "태어난 해는 1155, 1162, 1167년 설이 있어 '무렵'으로 썼어요. 몽골에서는 나라를 세운 영웅으로 높이 평가해요(이 점은 열어 본 브리태니커 쪽에는 없어 본문에 넣지 않았어요). 활동지 좌표는 지금의 울란바토르 근처로 대략 잡았어요.",
+    "hanja": "Чингис хаан (본래 이름 테무진)",
+    "role": "황제",
+    "members": null
+  },
+  {
+    "id": "p-kublai-khan",
+    "type": "person",
+    "name_ko": "쿠빌라이 칸",
+    "when": {
+      "from": 1215,
+      "to": 1294,
+      "text": "1215~1294년",
+      "basis": null
+    },
+    "where": {
+      "lat": 39.9,
+      "lng": 116.4,
+      "region": "east-asia",
+      "text": null
+    },
+    "kid_text": "쿠빌라이 칸은 칭기즈 칸의 손자예요. 1271년 나라 이름을 원나라로 정하고, 지금의 베이징을 도읍으로 삼아 중국 전체를 다스렸어요. 마르코 폴로 같은 다른 나라 사람도 관리로 쓸 만큼 넓게 사람을 받아들였지만, 고려에 일본을 치러 갈 군사와 배를 내게 해서 고려 사람들이 큰 고생을 했어요.",
+    "hidden": [
+      {
+        "text": "원나라",
+        "to": "n-yuan"
+      },
+      {
+        "text": "마르코 폴로",
+        "to": null
+      },
+      {
+        "text": "고려",
+        "to": "n-goryeo"
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "n-yuan",
+        "rel": "founded"
+      }
+    ],
+    "tags": [
+      "world:mongol-tibet-japan"
+    ],
+    "sources": [
+      {
+        "title": "Britannica 「Kublai Khan」",
+        "url": "https://www.britannica.com/biography/Kublai-Khan"
+      },
+      {
+        "title": "Britannica 「Yuan dynasty」",
+        "url": "https://www.britannica.com/topic/Yuan-dynasty"
+      },
+      {
+        "title": "한국민족문화대백과사전 「여원연합군」",
+        "url": "https://encykorea.aks.ac.kr/Article/E0066625"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": "1274년·1281년 두 번의 일본 원정은 원나라의 요구로 고려군이 함께 갔고, 태풍으로 실패했어요(대백과). 1274년 고려 세자(뒤의 충렬왕)가 쿠빌라이의 딸과 혼인해 고려가 원의 사위 나라가 되었어요. 한국사 인물에는 충렬왕이 없어서 met 링크는 걸지 않았어요.",
+    "hanja": "忽必烈 (원 세조)",
+    "role": "황제",
+    "members": null
+  },
+  {
+    "id": "p-songtsen-gampo",
+    "type": "person",
+    "name_ko": "송첸캄포",
+    "when": {
+      "from": null,
+      "to": 649,
+      "text": "?~649년",
+      "basis": null
+    },
+    "where": {
+      "lat": 29.65,
+      "lng": 91.13,
+      "region": "east-asia",
+      "text": null
+    },
+    "kid_text": "송첸캄포는 티베트 고원에 토번이라는 큰 나라를 일으킨 왕이에요. 도읍을 라싸로 옮겼는데, 라싸는 지금까지도 티베트의 중심 도시예요. 이 왕 때 불교가 궁궐의 종교가 되었어요.",
+    "hidden": [
+      {
+        "text": "토번",
+        "to": "n-tibetan-empire"
+      },
+      {
+        "text": "라싸",
+        "to": null
+      },
+      {
+        "text": "불교",
+        "to": null
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "n-tibetan-empire",
+        "rel": "founded"
+      }
+    ],
+    "tags": [
+      "world:mongol-tibet-japan"
+    ],
+    "sources": [
+      {
+        "title": "EBSCO Research Starters 「Songtsän Gampo」",
+        "url": "https://ebsco.com/research-starters/history/songtsan-gampo"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": "태어난 해는 자료마다 달라 비웠어요. 당나라 문성 공주와 혼인한 이야기, 티베트 문자를 만들게 한 이야기는 유명하지만 열어 본 자료에 없어 넣지 않았어요. 브리태니커 항목은 찾지 못해 EBSCO를 썼어요.",
+    "hanja": "སྲོང་བཙན་སྒམ་པོ",
+    "role": "왕",
+    "members": null
+  },
+  {
+    "id": "p-minamoto-yoritomo",
+    "type": "person",
+    "name_ko": "미나모토노 요리토모",
+    "when": {
+      "from": 1147,
+      "to": 1199,
+      "text": "1147~1199년",
+      "basis": null
+    },
+    "where": {
+      "lat": 35.32,
+      "lng": 139.55,
+      "region": "east-asia",
+      "text": null
+    },
+    "kid_text": "미나모토노 요리토모는 일본의 무사 집안 사람이에요. 1185년 경쟁하던 다이라 집안을 이기고, 1192년 무사들의 우두머리인 '쇼군'이 되었어요. 가마쿠라에 무사 정부(막부)를 세웠는데, 천황은 그대로 두고 무사가 나라를 다스리는 방식이 이때부터 이어졌어요.",
+    "hidden": [
+      {
+        "text": "쇼군",
+        "to": null
+      },
+      {
+        "text": "가마쿠라",
+        "to": "n-kamakura"
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "n-kamakura",
+        "rel": "founded"
+      }
+    ],
+    "tags": [
+      "world:mongol-tibet-japan"
+    ],
+    "sources": [
+      {
+        "title": "Britannica 「Minamoto Yoritomo」 요약",
+        "url": "https://www.britannica.com/summary/Minamoto-Yoritomo"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": null,
+    "hanja": "源頼朝",
+    "role": "쇼군(무사 우두머리)",
+    "members": null
+  },
+  {
+    "id": "p-tokugawa-ieyasu",
+    "type": "person",
+    "name_ko": "도쿠가와 이에야스",
+    "when": {
+      "from": 1543,
+      "to": 1616,
+      "text": "1543~1616년",
+      "basis": null
+    },
+    "where": {
+      "lat": 35.68,
+      "lng": 139.76,
+      "region": "east-asia",
+      "text": null
+    },
+    "kid_text": "도쿠가와 이에야스는 일본의 무사 우두머리예요. 1600년 세키가하라 싸움에서 이기고 1603년 쇼군이 되어, 에도(지금의 도쿄)에 막부를 세웠어요. 이때부터 264년 동안 일본에는 큰 전쟁이 없는 시대가 이어졌어요.",
+    "hidden": [
+      {
+        "text": "세키가하라",
+        "to": null
+      },
+      {
+        "text": "에도",
+        "to": "n-edo"
+      },
+      {
+        "text": "264년",
+        "to": null
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "n-edo",
+        "rel": "founded"
+      }
+    ],
+    "tags": [
+      "world:mongol-tibet-japan"
+    ],
+    "sources": [
+      {
+        "title": "Britannica 「Tokugawa Ieyasu」 요약",
+        "url": "https://britannica.com/summary/Tokugawa-Ieyasu"
+      },
+      {
+        "title": "Britannica Kids 「Tokugawa Ieyasu」",
+        "url": "https://kids.britannica.com/students/article/Tokugawa-Ieyasu/277378"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": "브리태니커는 그가 도요토미 히데요시의 조선 침략(임진왜란)에는 나서지 않았다고 적어요. 임진왜란 뒤 조선과 다시 국교를 맺은 일(통신사)은 열어 본 자료에 없어 넣지 않았어요. '큰 전쟁이 없는'은 브리태니커 키즈의 '264년' 서술을 풀어 쓴 말이에요.",
+    "hanja": "徳川家康",
+    "role": "쇼군",
+    "members": null
+  },
+  {
+    "id": "p-buddha",
+    "type": "person",
+    "name_ko": "석가모니",
+    "when": {
+      "from": null,
+      "to": null,
+      "text": "기원전 6~5세기 무렵",
+      "basis": null
+    },
+    "where": {
+      "lat": 27.48,
+      "lng": 83.28,
+      "region": "east-asia",
+      "text": null
+    },
+    "kid_text": "석가모니는 지금의 네팔 룸비니에서 왕자로 태어났어요. 늙고 아프고 죽는 사람을 보고 궁궐을 떠나, 오랫동안 공부한 끝에 보리수 아래에서 깨달음을 얻었어요. '부처'는 '깨달은 사람'이라는 뜻이고, 석가모니의 가르침은 불교가 되어 우리나라에도 전해졌어요.",
+    "hidden": [
+      {
+        "text": "룸비니",
+        "to": null
+      },
+      {
+        "text": "보리수",
+        "to": null
+      },
+      {
+        "text": "깨달은 사람",
+        "to": null
+      }
+    ],
+    "images": [],
+    "links": [],
+    "tags": [
+      "world:south-asia"
+    ],
+    "sources": [
+      {
+        "title": "Britannica 「Buddha」 요약",
+        "url": "https://britannica.com/summary/Buddha-founder-of-Buddhism"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": "★ 지금 이을 카드가 없어요(장소 카드 '보드가야 마하보디 사원' 제안). 태어난 해는 학설이 기원전 6~4세기로 넓어 '무렵'으로 썼어요. 불교가 우리나라에 전해진 일은 한국사 카드(삼국 시대 불교 수용)와 이을 수 있어요.",
+    "hanja": "Siddhārtha Gautama (고타마 싯다르타)",
+    "role": "불교를 연 사람",
+    "members": null
+  },
+  {
+    "id": "p-ashoka",
+    "type": "person",
+    "name_ko": "아소카 왕",
+    "when": {
+      "from": -304,
+      "to": -232,
+      "text": "기원전 304 무렵~기원전 232 무렵",
+      "basis": null
+    },
+    "where": {
+      "lat": 25.61,
+      "lng": 85.14,
+      "region": "east-asia",
+      "text": null
+    },
+    "kid_text": "아소카 왕은 인도 마우리아 제국의 왕이에요. 칼링가라는 나라와 큰 전쟁을 치른 뒤로는 다시 정복 전쟁을 하지 않기로 하고, 불교의 가르침대로 나라를 다스리려 했어요. 바른 가르침을 바위와 돌기둥에 새겨 나라 곳곳에 세웠고, 다른 종교도 너그럽게 받아들였어요.",
+    "hidden": [
+      {
+        "text": "마우리아 제국",
+        "to": "n-maurya"
+      },
+      {
+        "text": "칼링가",
+        "to": null
+      },
+      {
+        "text": "돌기둥",
+        "to": null
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "n-maurya",
+        "rel": "ruled"
+      }
+    ],
+    "tags": [
+      "world:south-asia"
+    ],
+    "sources": [
+      {
+        "title": "Britannica 「Ashoka」 요약",
+        "url": "https://www.britannica.com/summary/Ashoka"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": "브리태니커는 칼링가 정복을 '피비린내 나는(bloody)' 전쟁으로 적어요. 본문은 '큰 전쟁을 치른 뒤'로 썼어요. 돌기둥 꼭대기 사자상이 지금 인도 국가 문장이라는 이야기는 열어 본 요약에 없어 넣지 않았어요.",
+    "hanja": "Aśoka",
+    "role": "왕",
+    "members": null
+  },
+  {
+    "id": "p-shah-jahan",
+    "type": "person",
+    "name_ko": "샤 자한",
+    "when": {
+      "from": 1592,
+      "to": 1666,
+      "text": "1592~1666년",
+      "basis": null
+    },
+    "where": {
+      "lat": 27.17,
+      "lng": 78.04,
+      "region": "east-asia",
+      "text": null
+    },
+    "kid_text": "샤 자한은 인도 무굴 제국의 황제예요. 가장 사랑한 왕비 뭄타즈 마할이 세상을 떠나자, 왕비를 기리려고 하얀 대리석으로 타지마할을 지었어요. 델리에는 붉은 돌로 커다란 성(붉은 요새)도 지었지만, 늙어서는 아들에게 황제 자리를 빼앗기고 아그라 성에 갇혀 지냈어요.",
+    "hidden": [
+      {
+        "text": "무굴 제국",
+        "to": "n-mughal"
+      },
+      {
+        "text": "타지마할",
+        "to": "l-taj-mahal"
+      },
+      {
+        "text": "붉은 요새",
+        "to": null
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "n-mughal",
+        "rel": "ruled"
+      },
+      {
+        "to": "l-taj-mahal",
+        "rel": "built"
+      }
+    ],
+    "tags": [
+      "world:south-asia"
+    ],
+    "sources": [
+      {
+        "title": "Britannica 「Shah Jahān」",
+        "url": "https://www.britannica.com/biography/Shah-Jahan"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": "'하얀 대리석'은 타지마할 장소 카드의 상식이고 열어 본 인물 항목에는 없어요. 아들 아우랑제브가 1658년 황제가 된 뒤 죽을 때까지 아그라 성에 가뒀어요(브리태니커).",
+    "hanja": "Shāh Jahān",
+    "role": "황제",
+    "members": null
+  },
+  {
+    "id": "p-gandhi",
+    "type": "person",
+    "name_ko": "마하트마 간디",
+    "when": {
+      "from": 1869,
+      "to": 1948,
+      "text": "1869~1948년",
+      "basis": null
+    },
+    "where": {
+      "lat": 28.61,
+      "lng": 77.21,
+      "region": "east-asia",
+      "text": null
+    },
+    "kid_text": "간디는 영국의 다스림을 받던 인도가 스스로 서도록 앞장선 사람이에요. 때리거나 싸우지 않고 법을 따르지 않는 방법으로 맞섰고, 1930년에는 바닷가까지 걸어가 소금을 만들며 영국의 소금 법에 항의했어요. 사람들은 간디를 '위대한 영혼'이라는 뜻의 '마하트마'라고 불러요.",
+    "hidden": [
+      {
+        "text": "영국",
+        "to": null
+      },
+      {
+        "text": "소금",
+        "to": null
+      },
+      {
+        "text": "마하트마",
+        "to": null
+      }
+    ],
+    "images": [],
+    "links": [],
+    "tags": [
+      "world:south-asia"
+    ],
+    "sources": [
+      {
+        "title": "Britannica 「Mahatma Gandhi」 요약",
+        "url": "https://www.britannica.com/summary/Mahatma-Gandhi"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": "★ 지금 이을 카드가 없어요(사건 카드 '인도 독립 1947' 또는 '소금 행진 1930' 제안). 1948년 총에 맞아 세상을 떠났어요(본문에서 뺌). 인도와 파키스탄이 나뉘어 독립한 것을 몹시 안타까워했어요. 3·1 운동과 같은 비폭력 저항이라 한국사 카드와 이을 거리가 있어요.",
+    "hanja": "Mohandas Karamchand Gandhi",
+    "role": "독립운동가",
+    "members": null
+  },
+  {
+    "id": "p-anawrahta",
+    "type": "person",
+    "name_ko": "아노라타 왕",
+    "when": {
+      "from": null,
+      "to": 1077,
+      "text": "1044~1077년 다스림",
+      "basis": null
+    },
+    "where": {
+      "lat": 21.17,
+      "lng": 94.86,
+      "region": "east-asia",
+      "text": null
+    },
+    "kid_text": "아노라타는 지금의 미얀마 땅을 처음으로 하나로 합친 왕이에요. 불교를 깊이 믿어서 백성들에게도 불교를 널리 퍼뜨렸어요. 도읍 바간은 이때부터 탑과 사원이 아주 많은 도시가 되었어요.",
+    "hidden": [
+      {
+        "text": "미얀마",
+        "to": null
+      },
+      {
+        "text": "불교",
+        "to": null
+      },
+      {
+        "text": "바간",
+        "to": "l-bagan"
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "l-bagan",
+        "rel": "built"
+      }
+    ],
+    "tags": [
+      "world:southeast-asia"
+    ],
+    "sources": [
+      {
+        "title": "Britannica 「Anawrahta」",
+        "url": "https://www.britannica.com/biography/Anawrahta"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": "태어난 해는 알려지지 않았어요. 믿은 불교는 상좌부 불교예요. 바간의 탑 수천 개는 여러 왕이 2백여 년에 걸쳐 지었으니, built 링크는 '바간을 탑의 도시로 만들기 시작한 왕'의 뜻이에요.",
+    "hanja": "Anawrahta",
+    "role": "왕",
+    "members": null
+  },
+  {
+    "id": "p-suryavarman-2",
+    "type": "person",
+    "name_ko": "수리야바르만 2세",
+    "when": {
+      "from": null,
+      "to": 1150,
+      "text": "?~1150 무렵",
+      "basis": null
+    },
+    "where": {
+      "lat": 13.41,
+      "lng": 103.87,
+      "region": "east-asia",
+      "text": null
+    },
+    "kid_text": "수리야바르만 2세는 지금의 캄보디아에 있던 크메르 제국의 왕이에요. 왕이 된 지 얼마 안 되어 앙코르 와트를 짓기 시작했고, 이 큰 사원은 왕이 죽은 뒤에야 완성되었어요. 이웃 나라들과 여러 번 전쟁을 벌였지만 늘 이기지는 못했어요.",
+    "hidden": [
+      {
+        "text": "크메르 제국",
+        "to": "n-khmer"
+      },
+      {
+        "text": "앙코르 와트",
+        "to": "l-angkor-wat"
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "n-khmer",
+        "rel": "ruled"
+      },
+      {
+        "to": "l-angkor-wat",
+        "rel": "built"
+      }
+    ],
+    "tags": [
+      "world:southeast-asia"
+    ],
+    "sources": [
+      {
+        "title": "Britannica 「Suryavarman II」",
+        "url": "https://www.britannica.com/biography/Suryavarman-II"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": "앙코르 와트는 힌두교 비슈누 신에게 바친 사원이고, 왕이 죽은 뒤 왕의 무덤이 되었어요. 대월(베트남)과의 싸움은 실패, 참파는 한때 차지했어요.",
+    "hanja": "Sūryavarman II",
+    "role": "왕",
+    "members": null
+  },
+  {
+    "id": "p-gia-long",
+    "type": "person",
+    "name_ko": "자롱 황제",
+    "when": {
+      "from": 1762,
+      "to": 1820,
+      "text": "1762~1820년",
+      "basis": null
+    },
+    "where": {
+      "lat": 16.47,
+      "lng": 107.58,
+      "region": "east-asia",
+      "text": null
+    },
+    "kid_text": "자롱 황제는 베트남 응우옌 왕조를 세운 첫 황제예요. 오랜 싸움 끝에 1802년 경쟁자들을 이기고 황제가 되었어요. 고향 후에에 커다란 궁궐과 성을 지었는데, 지금은 세계유산이 되었어요.",
+    "hidden": [
+      {
+        "text": "응우옌 왕조",
+        "to": null
+      },
+      {
+        "text": "1802년",
+        "to": null
+      },
+      {
+        "text": "후에",
+        "to": "l-hue-imperial-city"
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "l-hue-imperial-city",
+        "rel": "built"
+      }
+    ],
+    "tags": [
+      "world:southeast-asia"
+    ],
+    "sources": [
+      {
+        "title": "Britannica 「Gia Long」",
+        "url": "https://www.britannica.com/biography/Gia-Long"
+      },
+      {
+        "title": "UNESCO 「Complex of Hué Monuments」(장소 카드 근거)",
+        "url": "https://whc.unesco.org/en/list/678/"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": "'후에에 궁궐과 성을 지었다'는 브리태니커 인물 항목에는 없고, 후에 황성 장소 카드의 근거(유네스코 세계유산 목록 678)에 기대었어요. 프랑스 용병의 도움을 받아 나라를 얻었다는 점은 뒤에 프랑스가 베트남을 차지하는 일과 이어져 평가가 갈려요.",
+    "hanja": "Gia Long (응우옌푹아인)",
+    "role": "황제",
+    "members": null
+  },
+  {
+    "id": "p-hammurabi",
+    "type": "person",
+    "name_ko": "함무라비 왕",
+    "when": {
+      "from": null,
+      "to": -1750,
+      "text": "기원전 18세기",
+      "basis": null
+    },
+    "where": {
+      "lat": 32.54,
+      "lng": 44.42,
+      "region": "middle-east",
+      "text": null
+    },
+    "kid_text": "함무라비는 메소포타미아의 도시 바빌론을 다스린 왕이에요. 여러 도시 나라들을 하나로 합치고, 사람들이 지켜야 할 법을 모아 '함무라비 법전'을 만들었어요. 왕은 이 법으로 백성을 공정하게 다스리고 싶어 했어요.",
+    "hidden": [
+      {
+        "text": "바빌론",
+        "to": "n-babylonia"
+      },
+      {
+        "text": "함무라비 법전",
+        "to": "e-hammurabi-code-1754"
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "n-babylonia",
+        "rel": "ruled"
+      },
+      {
+        "to": "e-hammurabi-code-1754",
+        "rel": "made"
+      }
+    ],
+    "tags": [
+      "world:west-asia"
+    ],
+    "sources": [
+      {
+        "title": "Britannica 「Hammurabi」 요약",
+        "url": "https://www.britannica.com/summary/Hammurabi"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": "생몰년은 확실하지 않아 '기원전 18세기'로 썼어요. 메소포타미아를 합칠 때 14년 가까이 전쟁을 했고, 강물을 막거나 터서 적을 물리치기도 했어요(브리태니커). '눈에는 눈' 같은 법 내용은 사건 카드 쪽 글과 겹치지 않게 뺐어요.",
+    "hanja": "Hammurabi",
+    "role": "왕",
+    "members": null
+  },
+  {
+    "id": "p-darius-1",
+    "type": "person",
+    "name_ko": "다리우스 1세",
+    "when": {
+      "from": -550,
+      "to": -486,
+      "text": "기원전 550~기원전 486년",
+      "basis": null
+    },
+    "where": {
+      "lat": 29.93,
+      "lng": 52.89,
+      "region": "middle-east",
+      "text": null
+    },
+    "kid_text": "다리우스 1세는 페르시아의 왕이에요. 넓은 나라를 여러 지역으로 나누어 다스리고, 돈과 무게를 재는 단위를 하나로 맞추고, 페르세폴리스라는 궁전 도시를 세웠어요. 다른 민족의 종교를 존중한 솜씨 좋은 왕으로 꼽히지만, 힘으로 왕 자리에 올랐고 그리스를 치러 갔다가 마라톤에서 아테네 군대에 졌어요.",
+    "hidden": [
+      {
+        "text": "페르시아",
+        "to": "n-achaemenid"
+      },
+      {
+        "text": "페르세폴리스",
+        "to": "l-persepolis"
+      },
+      {
+        "text": "마라톤",
+        "to": null
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "n-achaemenid",
+        "rel": "ruled"
+      },
+      {
+        "to": "l-persepolis",
+        "rel": "built"
+      }
+    ],
+    "tags": [
+      "world:west-asia"
+    ],
+    "sources": [
+      {
+        "title": "Britannica 「Darius I」 요약",
+        "url": "https://www.britannica.com/summary/Darius-I"
+      },
+      {
+        "title": "Britannica 「Darius I: Darius as an administrator」",
+        "url": "https://britannica.com/biography/Darius-I/Darius-as-an-administrator"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": "왕이 될 때 바르디야를 죽이고 자리를 차지했어요(본인은 바르디야가 가짜라고 주장). 본문은 '힘으로 왕 자리에 올랐고'로만 썼어요. 마라톤 전투(기원전 490년)는 아테네가 이긴 싸움이에요.",
+    "hanja": "Dārayavauš",
+    "role": "왕",
+    "members": null
+  },
+  {
+    "id": "p-muhammad",
+    "type": "person",
+    "name_ko": "무함마드",
+    "when": {
+      "from": 570,
+      "to": 632,
+      "text": "570 무렵~632년",
+      "basis": null
+    },
+    "where": {
+      "lat": 21.42,
+      "lng": 39.83,
+      "region": "middle-east",
+      "text": null
+    },
+    "kid_text": "무함마드는 아라비아의 메카에서 태어나 이슬람교를 연 사람이에요. 하느님의 말씀을 전해 받았다고 가르쳤고, 그 말씀을 모은 책이 『꾸란』이에요. 많은 이슬람교 사람들은 신이 아닌 것을 섬기게 될까 봐 무함마드의 얼굴을 그리지 않아서, 이 카드에도 그림을 넣지 않았어요.",
+    "hidden": [
+      {
+        "text": "메카",
+        "to": null
+      },
+      {
+        "text": "『꾸란』",
+        "to": null
+      }
+    ],
+    "images": [],
+    "links": [],
+    "tags": [
+      "world:west-asia"
+    ],
+    "sources": [
+      {
+        "title": "Britannica 「Muhammad」 요약",
+        "url": "https://www.britannica.com/summary/Muhammad"
+      },
+      {
+        "title": "Britannica 「Why are images of Muhammad generally prohibited in Islam?」",
+        "url": "https://britannica.com/question/Why-are-images-of-Muhammad-generally-prohibited-in-Islam"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": "★ 지금 이을 카드가 없어요(장소 카드 '메카 카바' 제안). ⚠ '하느님'은 사용자 표기 원칙(가톨릭)에 맞췄어요. 이슬람교에서는 '알라'라고 부르는데, 아랍어로 '하느님'이라는 뜻이라 같은 말로 써도 틀리지 않아요. '알라'로 바꾸실지 정해 주세요. 622년 메디나로 옮겨 간 해(헤지라)가 이슬람 달력의 시작이에요. 그림을 그리지 않는 까닭은 브리태니커가 '우상 숭배로 여기기 때문, 모든 이슬람교도가 그런 것은 아님'이라고 적은 것을 풀어 썼어요.",
+    "hanja": "Muḥammad",
+    "role": "이슬람교를 연 예언자",
+    "members": null
+  },
+  {
+    "id": "p-justinian-1",
+    "type": "person",
+    "name_ko": "유스티니아누스 1세",
+    "when": {
+      "from": 483,
+      "to": 565,
+      "text": "483~565년",
+      "basis": null
+    },
+    "where": {
+      "lat": 41.01,
+      "lng": 28.98,
+      "region": "middle-east",
+      "text": null
+    },
+    "kid_text": "유스티니아누스 1세는 비잔티움 제국(동로마 제국)의 황제예요. 오래된 로마의 법을 모아 정리한 법전을 만들게 했고, 콘스탄티노폴리스(지금의 이스탄불)에 커다란 둥근 지붕을 얹은 아야 소피아 성당을 지었어요. 옛 로마 땅을 되찾으려 아프리카와 이탈리아에서 오랫동안 전쟁을 벌였어요.",
+    "hidden": [
+      {
+        "text": "비잔티움 제국",
+        "to": "n-byzantine"
+      },
+      {
+        "text": "법전",
+        "to": null
+      },
+      {
+        "text": "아야 소피아",
+        "to": "l-hagia-sophia"
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "n-byzantine",
+        "rel": "ruled"
+      },
+      {
+        "to": "l-hagia-sophia",
+        "rel": "built"
+      }
+    ],
+    "tags": [
+      "world:west-asia"
+    ],
+    "sources": [
+      {
+        "title": "Britannica 「Justinian I」 요약",
+        "url": "https://www.britannica.com/summary/Justinian-I"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": "이탈리아 전쟁은 20년 넘게 이어졌어요. 532년 큰 반란이 났을 때 황후 테오도라가 함께 진압했어요. '둥근 지붕'은 장소 카드 상식이에요.",
+    "hanja": "Justinianus",
+    "role": "황제",
+    "members": null
+  },
+  {
+    "id": "p-harun-al-rashid",
+    "type": "person",
+    "name_ko": "하룬 알라시드",
+    "when": {
+      "from": 763,
+      "to": 809,
+      "text": "763 무렵~809년",
+      "basis": null
+    },
+    "where": {
+      "lat": 33.31,
+      "lng": 44.36,
+      "region": "middle-east",
+      "text": null
+    },
+    "kid_text": "하룬 알라시드는 아바스 왕조의 다섯 번째 칼리파(임금)예요. 이 무렵 이슬람 세계는 가장 부유하고 학문도 크게 발달했어요. 『천일야화(아라비안나이트)』 이야기에 지혜롭고 공정한 임금으로 자주 나와요.",
+    "hidden": [
+      {
+        "text": "아바스 왕조",
+        "to": "n-abbasid"
+      },
+      {
+        "text": "『천일야화(아라비안나이트)』",
+        "to": null
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "n-abbasid",
+        "rel": "ruled"
+      }
+    ],
+    "tags": [
+      "world:west-asia"
+    ],
+    "sources": [
+      {
+        "title": "Britannica 「Harun al-Rashid」 요약",
+        "url": "https://www.britannica.com/summary/Harun-al-Rashid"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": "브리태니커는 실제로는 '위대한 통치자도, 뛰어난 인물도 아니었다'고 적어요. 이야기 속 모습과 실제가 다르다는 점은 부모용으로만 남겼어요. 활동지는 도읍 바그다드로 잡았는데 열어 본 요약에는 바그다드가 없어요(아바스 왕조 도읍은 교과서 상식).",
+    "hanja": "Hārūn al-Rashīd",
+    "role": "칼리파(임금)",
+    "members": null
+  },
+  {
+    "id": "p-suleiman-1",
+    "type": "person",
+    "name_ko": "술레이만 1세",
+    "when": {
+      "from": 1494,
+      "to": 1566,
+      "text": "1494~1566년",
+      "basis": null
+    },
+    "where": {
+      "lat": 41.01,
+      "lng": 28.96,
+      "region": "middle-east",
+      "text": null
+    },
+    "kid_text": "술레이만 1세는 오스만 제국의 술탄(임금)으로 46년 동안 나라를 다스렸어요. 법을 정리해서 '법을 세운 왕'이라는 뜻의 카누니라고 불리고, 건축가 시난과 함께 이스탄불에 아름다운 모스크를 지었어요. 나라가 가장 힘센 때를 이끌었다는 평가를 받지만, 유럽 쪽으로 땅을 넓히려 큰 전쟁을 여러 번 벌였고 자기 아들 두 명을 처형하게 하기도 했어요.",
+    "hidden": [
+      {
+        "text": "오스만 제국",
+        "to": "n-ottoman"
+      },
+      {
+        "text": "카누니",
+        "to": null
+      },
+      {
+        "text": "이스탄불",
+        "to": null
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "n-ottoman",
+        "rel": "ruled"
+      }
+    ],
+    "tags": [
+      "world:west-asia"
+    ],
+    "sources": [
+      {
+        "title": "Britannica 「Süleyman the Magnificent」",
+        "url": "https://www.britannica.com/biography/Suleyman-the-Magnificent"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": "'카누니(법을 세운 사람)' 별명의 뜻은 브리태니커 열어 본 부분에 설명이 없어서 다른 근거로 한 번 더 확인할게요. 아들 무스타파(1553)와 바예지드(1561)를 처형하게 한 일은 '너무 무거우면 빼도 되는' 문장이에요. 빈 포위(1529)는 실패했어요.",
+    "hanja": "Süleyman (카누니)",
+    "role": "술탄(임금)",
+    "members": null
+  },
+  {
+    "id": "p-khufu",
+    "type": "person",
+    "name_ko": "쿠푸 왕",
+    "when": {
+      "from": null,
+      "to": null,
+      "text": "기원전 26~25세기",
+      "basis": null
+    },
+    "where": {
+      "lat": 29.98,
+      "lng": 31.13,
+      "region": "africa",
+      "text": null
+    },
+    "kid_text": "쿠푸는 고대 이집트의 파라오(왕)예요. 기자에 자기 무덤으로 대피라미드를 짓게 했는데, 돌덩이를 200만 개 넘게 쌓은 그때 세상에서 가장 큰 건물이었어요. 이집트 사람들은 쿠푸를 지혜로운 왕으로 기억했지만, 2천 년 뒤 그리스의 역사가는 백성을 힘들게 한 왕이라고 적었어요.",
+    "hidden": [
+      {
+        "text": "파라오",
+        "to": null
+      },
+      {
+        "text": "대피라미드",
+        "to": "l-giza-pyramid"
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "n-egypt-old-kingdom",
+        "rel": "ruled"
+      },
+      {
+        "to": "l-giza-pyramid",
+        "rel": "built"
+      }
+    ],
+    "tags": [
+      "world:africa"
+    ],
+    "sources": [
+      {
+        "title": "Britannica Kids 「Khufu」",
+        "url": "https://kids.britannica.com/students/article/Khufu/630626"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": "그리스 역사가는 헤로도토스예요. 지금 학자들은 헤로도토스 이야기 가운데 일부를 믿지 않아요(브리태니커 키즈). 사건 카드와 장소 카드가 둘 다 있어 두 링크를 걸었는데, 1번 스레드에서 겹치는 10곳을 장소로 합치면 e- 링크는 빠져요.",
+    "hanja": "Khufu (그리스 이름 케옵스)",
+    "role": "파라오(왕)",
+    "members": null
+  },
+  {
+    "id": "p-ramses-2",
+    "type": "person",
+    "name_ko": "람세스 2세",
+    "when": {
+      "from": null,
+      "to": -1213,
+      "text": "기원전 1279~1213년 다스림",
+      "basis": null
+    },
+    "where": {
+      "lat": 22.34,
+      "lng": 31.63,
+      "region": "africa",
+      "text": null
+    },
+    "kid_text": "람세스 2세는 고대 이집트에서 아주 오래 나라를 다스린 파라오예요. 이웃 나라 히타이트와 카데시에서 싸웠지만 승부가 나지 않자, 나중에 평화 조약을 맺었어요. 바위산을 깎아 아부심벨 신전을 짓는 등 큰 건물을 많이 남겼어요.",
+    "hidden": [
+      {
+        "text": "히타이트",
+        "to": null
+      },
+      {
+        "text": "평화 조약",
+        "to": null
+      },
+      {
+        "text": "아부심벨",
+        "to": "l-abu-simbel"
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "n-egypt-new-kingdom",
+        "rel": "ruled"
+      },
+      {
+        "to": "l-abu-simbel",
+        "rel": "built"
+      }
+    ],
+    "tags": [
+      "world:africa"
+    ],
+    "sources": [
+      {
+        "title": "Britannica 「Ramses II」 요약",
+        "url": "https://www.britannica.com/summary/Ramses-II-king-of-Egypt"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": "평화 조약은 기원전 1258년이에요. 기록에 남은 가장 오래된 평화 조약 가운데 하나로 자주 소개되지만, 열어 본 요약에는 그 말이 없어 넣지 않았어요.",
+    "hanja": "Ramses II",
+    "role": "파라오(왕)",
+    "members": null
+  },
+  {
+    "id": "p-cleopatra-7",
+    "type": "person",
+    "name_ko": "클레오파트라 7세",
+    "when": {
+      "from": -69,
+      "to": -30,
+      "text": "기원전 69~기원전 30년",
+      "basis": null
+    },
+    "where": {
+      "lat": 31.2,
+      "lng": 29.92,
+      "region": "africa",
+      "text": null
+    },
+    "kid_text": "클레오파트라는 고대 이집트의 마지막 여왕이에요. 로마의 힘센 장군 카이사르, 안토니우스와 손을 잡고 이집트를 지키려 했어요. 하지만 기원전 31년 악티움 바다 싸움에서 옥타비아누스(뒤의 아우구스투스)에게 졌고, 이집트는 로마 땅이 되었어요.",
+    "hidden": [
+      {
+        "text": "마지막 여왕",
+        "to": null
+      },
+      {
+        "text": "카이사르",
+        "to": null
+      },
+      {
+        "text": "옥타비아누스",
+        "to": "p-augustus"
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "p-augustus",
+        "rel": "met"
+      }
+    ],
+    "tags": [
+      "world:africa"
+    ],
+    "sources": [
+      {
+        "title": "Britannica 「Cleopatra」 요약",
+        "url": "https://www.britannica.com/summary/Cleopatra-queen-of-Egypt"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": "마케도니아 혈통 프톨레마이오스 왕조의 마지막 왕이에요. 기원전 30년 스스로 목숨을 끊었어요(본문에서 뺌). '이집트는 로마 땅이 되었어요'는 열어 본 요약에 없는 교과서 상식이라 한 번 더 확인할게요. 이을 나라 카드(프톨레마이오스 왕조)가 없어 met 하나뿐이에요.",
+    "hanja": "Kleopatra",
+    "role": "여왕",
+    "members": null
+  },
+  {
+    "id": "p-ezana",
+    "type": "person",
+    "name_ko": "에자나 왕",
+    "when": {
+      "from": null,
+      "to": null,
+      "text": "303 무렵~350 무렵 다스림",
+      "basis": null
+    },
+    "where": {
+      "lat": 14.13,
+      "lng": 38.72,
+      "region": "africa",
+      "text": null
+    },
+    "kid_text": "에자나는 지금의 에티오피아 북쪽에 있던 악숨 왕국의 왕이에요. 시리아에서 온 그리스도인 프루멘티우스의 영향으로 그리스도교를 받아들였어요. 그래서 악숨의 동전에 새기던 달과 해 무늬가 십자가로 바뀌었어요.",
+    "hidden": [
+      {
+        "text": "악숨 왕국",
+        "to": "n-aksum"
+      },
+      {
+        "text": "그리스도교",
+        "to": null
+      },
+      {
+        "text": "십자가",
+        "to": null
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "n-aksum",
+        "rel": "ruled"
+      }
+    ],
+    "tags": [
+      "world:africa"
+    ],
+    "sources": [
+      {
+        "title": "Britannica 「Ezana」",
+        "url": "https://www.britannica.com/biography/Ezana"
+      },
+      {
+        "title": "EBSCO Research Starters 「Ezana of Aksum」",
+        "url": "https://www.ebsco.com/research-starters/religion-and-philosophy/ezana-aksum"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": "초등·EBS 수준에서는 잘 나오지 않는 인물이에요(아프리카 그리스도교 왕국을 보여 주려고 넣었어요). 그리스도교를 받아들인 해는 333년 무렵이고, 자료는 '아마도 프루멘티우스가'라고 조심스럽게 적어요. 프루멘티우스는 에티오피아 교회의 첫 주교예요.",
+    "hanja": "Ezana",
+    "role": "왕",
+    "members": null
+  },
+  {
+    "id": "p-mansa-musa",
+    "type": "person",
+    "name_ko": "만사 무사",
+    "when": {
+      "from": null,
+      "to": 1337,
+      "text": "?~1337 무렵",
+      "basis": null
+    },
+    "where": {
+      "lat": 16.77,
+      "lng": -3.0,
+      "region": "africa",
+      "text": null
+    },
+    "kid_text": "만사 무사는 서아프리카 말리 제국의 황제예요. 1324년 6만 명쯤 되는 사람들과 함께 메카로 순례를 떠났는데, 가는 길에 금을 너무 많이 써서 이집트 카이로의 금값이 떨어질 정도였어요. 팀북투에 큰 모스크를 지었고, 팀북투는 큰 장사 도시가 되었어요.",
+    "hidden": [
+      {
+        "text": "말리 제국",
+        "to": "n-mali-empire"
+      },
+      {
+        "text": "메카",
+        "to": null
+      },
+      {
+        "text": "팀북투",
+        "to": null
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "n-mali-empire",
+        "rel": "ruled"
+      }
+    ],
+    "tags": [
+      "world:africa"
+    ],
+    "sources": [
+      {
+        "title": "Britannica 「Mūsā I of Mali」 요약",
+        "url": "https://www.britannica.com/summary/Musa-I-of-Mali"
+      },
+      {
+        "title": "Britannica 「What happened on Musa I's pilgrimage?」",
+        "url": "https://britannica.com/question/What-happened-on-Musa-Is-pilgrimage"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": "죽은 해는 1332년 또는 1337년으로 자료가 갈려요. 카이로 금값이 10~25% 떨어져 12년 넘게 영향을 받았다고 해요(브리태니커).",
+    "hanja": "Mansa Mūsā",
+    "role": "황제",
+    "members": null
+  },
+  {
+    "id": "p-pericles",
+    "type": "person",
+    "name_ko": "페리클레스",
+    "when": {
+      "from": -495,
+      "to": -429,
+      "text": "기원전 495 무렵~기원전 429년",
+      "basis": null
+    },
+    "where": {
+      "lat": 37.97,
+      "lng": 23.73,
+      "region": "europe",
+      "text": null
+    },
+    "kid_text": "페리클레스는 고대 그리스 아테네를 이끈 정치가예요. 시민들이 함께 나라 일을 정하는 민주 정치를 더 넓혔어요. 페르시아와의 전쟁으로 부서진 아크로폴리스 언덕을 다시 꾸미게 했는데, 이때 파르테논 신전이 지어졌어요.",
+    "hidden": [
+      {
+        "text": "아테네",
+        "to": null
+      },
+      {
+        "text": "민주 정치",
+        "to": null
+      },
+      {
+        "text": "파르테논",
+        "to": "l-parthenon"
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "l-parthenon",
+        "rel": "built"
+      }
+    ],
+    "tags": [
+      "world:mediterranean"
+    ],
+    "sources": [
+      {
+        "title": "Britannica 「Pericles」 요약",
+        "url": "https://www.britannica.com/summary/Pericles-Athenian-statesman"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": "브리태니커 요약은 페리클레스가 아크로폴리스를 다시 지었다고 적지만 파르테논을 '그가 지었다'고 꼭 집어 말하지는 않아요. 본문은 '이때 지어졌어요'로 썼어요. 그리스 도시들의 공동 금고를 아테네 공사에 쓴 점은 당시에도 비판받았어요. 기원전 429년 전염병으로 죽었어요. 아테네 나라 카드가 없어 나라 링크는 없어요.",
+    "hanja": "Περικλῆς",
+    "role": "정치가·장군",
+    "members": null
+  },
+  {
+    "id": "p-aristotle",
+    "type": "person",
+    "name_ko": "아리스토텔레스",
+    "when": {
+      "from": -384,
+      "to": -322,
+      "text": "기원전 384~기원전 322년",
+      "basis": null
+    },
+    "where": {
+      "lat": 37.98,
+      "lng": 23.73,
+      "region": "europe",
+      "text": null
+    },
+    "kid_text": "아리스토텔레스는 고대 그리스의 학자예요. 플라톤에게 배웠고, 어린 알렉산드로스 왕자를 가르쳤으며, 아테네에 '리케이온'이라는 학교를 세웠어요. 동물과 식물, 생각하는 법, 좋은 삶과 나라 다스리기까지 거의 모든 것을 연구했어요.",
+    "hidden": [
+      {
+        "text": "플라톤",
+        "to": null
+      },
+      {
+        "text": "알렉산드로스",
+        "to": "p-alexander"
+      },
+      {
+        "text": "리케이온",
+        "to": null
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "p-alexander",
+        "rel": "met"
+      }
+    ],
+    "tags": [
+      "world:mediterranean"
+    ],
+    "sources": [
+      {
+        "title": "Britannica 「Aristotle」 요약",
+        "url": "https://www.britannica.com/summary/Aristotle"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": "동물 연구는 19세기까지 그를 넘어선 사람이 없었다고 해요(브리태니커). 이을 사건·장소 카드가 없어 알렉산드로스와의 met 하나뿐이에요.",
+    "hanja": "Ἀριστοτέλης",
+    "role": "철학자·학자",
+    "members": null
+  },
+  {
+    "id": "p-alexander",
+    "type": "person",
+    "name_ko": "알렉산드로스 대왕",
+    "when": {
+      "from": -356,
+      "to": -323,
+      "text": "기원전 356~기원전 323년",
+      "basis": null
+    },
+    "where": {
+      "lat": 40.76,
+      "lng": 22.52,
+      "region": "europe",
+      "text": null
+    },
+    "kid_text": "알렉산드로스는 마케도니아의 왕으로, 어릴 때 학자 아리스토텔레스에게 배웠어요. 그리스에서 이집트와 페르시아를 지나 인도 가까이까지 정복하고, 이집트 바닷가에 알렉산드리아라는 도시를 세웠어요. 그리스의 말과 문화를 멀리까지 퍼뜨렸다는 평가를 받지만, 자기에게 맞선 도시를 무너뜨리고 페르시아 궁전을 불태운 정복자이기도 해요.",
+    "hidden": [
+      {
+        "text": "마케도니아",
+        "to": "n-macedon"
+      },
+      {
+        "text": "아리스토텔레스",
+        "to": "p-aristotle"
+      },
+      {
+        "text": "알렉산드리아",
+        "to": "e-alexandria-331"
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "n-macedon",
+        "rel": "ruled"
+      },
+      {
+        "to": "e-alexandria-331",
+        "rel": "made"
+      },
+      {
+        "to": "p-aristotle",
+        "rel": "met"
+      }
+    ],
+    "tags": [
+      "world:mediterranean"
+    ],
+    "sources": [
+      {
+        "title": "Britannica Kids 「Alexander the Great」",
+        "url": "https://kids.britannica.com/students/article/Alexander-the-Great/272799"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": "⚠ 브리태니커는 알렉산드리아를 세운 해를 기원전 332년으로 적어요. 지금 사건 카드는 -331(e-alexandria-331)이라 카드 데이터 쪽에서 확인이 필요해요(사전마다 332/331이 갈려요). 무너뜨린 도시는 테베예요. 32살에 바빌론에서 죽었어요.",
+    "hanja": "Ἀλέξανδρος",
+    "role": "왕",
+    "members": null
+  },
+  {
+    "id": "p-augustus",
+    "type": "person",
+    "name_ko": "아우구스투스",
+    "when": {
+      "from": -63,
+      "to": 14,
+      "text": "기원전 63~기원후 14년",
+      "basis": null
+    },
+    "where": {
+      "lat": 41.89,
+      "lng": 12.49,
+      "region": "europe",
+      "text": null
+    },
+    "kid_text": "아우구스투스는 로마의 첫 황제로 여겨지는 사람이에요. 본래 이름은 옥타비아누스이고, 카이사르의 양아들이었어요. 기원전 31년 악티움 싸움에서 이긴 뒤 로마를 다스리며 길과 건물을 많이 지었고, 그 뒤로 오랫동안 '로마의 평화'라 불리는 시대가 이어졌어요.",
+    "hidden": [
+      {
+        "text": "옥타비아누스",
+        "to": null
+      },
+      {
+        "text": "악티움",
+        "to": null
+      },
+      {
+        "text": "로마의 평화",
+        "to": null
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "n-roman-empire",
+        "rel": "founded"
+      },
+      {
+        "to": "p-cleopatra-7",
+        "rel": "met"
+      }
+    ],
+    "tags": [
+      "world:mediterranean"
+    ],
+    "sources": [
+      {
+        "title": "Britannica 「Augustus」 요약",
+        "url": "https://www.britannica.com/summary/Augustus-Roman-emperor"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": "기원전 27년 '아우구스투스' 칭호를 받은 해를 로마 제국의 시작으로 봐요. 예수님이 그의 다스림 때 태어나셨어요(루카 2장, 카드 사이 이야깃거리). 8월(August)이 그의 이름에서 왔다는 이야기는 열어 본 요약에 없어 넣지 않았어요.",
+    "hanja": "Augustus (본래 이름 옥타비아누스)",
+    "role": "황제",
+    "members": null
+  },
+  {
+    "id": "p-vespasian",
+    "type": "person",
+    "name_ko": "베스파시아누스",
+    "when": {
+      "from": 9,
+      "to": 79,
+      "text": "9~79년",
+      "basis": null
+    },
+    "where": {
+      "lat": 41.89,
+      "lng": 12.49,
+      "region": "europe",
+      "text": null
+    },
+    "kid_text": "베스파시아누스는 로마의 황제예요. 70년 무렵 로마 한가운데에 커다란 원형 경기장인 콜로세움을 짓기 시작했어요. 그는 완성을 보지 못했고, 아들 티투스 황제가 80년에 문을 열었어요.",
+    "hidden": [
+      {
+        "text": "로마",
+        "to": "n-roman-empire"
+      },
+      {
+        "text": "콜로세움",
+        "to": "l-colosseum"
+      },
+      {
+        "text": "티투스",
+        "to": null
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "n-roman-empire",
+        "rel": "ruled"
+      },
+      {
+        "to": "l-colosseum",
+        "rel": "built"
+      }
+    ],
+    "tags": [
+      "world:mediterranean"
+    ],
+    "sources": [
+      {
+        "title": "Britannica 「Who built the Colosseum?」",
+        "url": "https://www.britannica.com/question/Who-built-the-Colosseum"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": "콜로세움을 짓는 데 아들 티투스가 예루살렘을 쳐서 얻은 재물을 썼어요(70년, 브리태니커). 예수님 카드와 이어지는 아픈 역사라 부모용으로만 남겼어요. 인물 항목 자체는 열지 않았고 생몰년은 위키백과 상식이라 한 번 더 확인할게요.",
+    "hanja": "Vespasianus",
+    "role": "황제",
+    "members": null
+  },
+  {
+    "id": "p-jesus",
+    "type": "person",
+    "name_ko": "예수",
+    "when": {
+      "from": -4,
+      "to": 30,
+      "text": "기원전 4년 무렵~기원후 30년 무렵",
+      "basis": null
+    },
+    "where": {
+      "lat": 31.7,
+      "lng": 35.2,
+      "region": "middle-east",
+      "text": null
+    },
+    "kid_text": "예수님은 로마가 다스리던 유다 땅 베들레헴에서 마리아의 아들로 태어나셨어요. 서른 살 무렵부터 열두 사도와 함께 다니며 하느님 나라를 전하고 아픈 사람들을 고쳐 주셨어요. 십자가에서 돌아가셨다가 사흘 만에 다시 살아나셨다고 그리스도인들은 믿어요.",
+    "hidden": [
+      {
+        "text": "베들레헴",
+        "to": null
+      },
+      {
+        "text": "열두 사도",
+        "to": null
+      },
+      {
+        "text": "하느님 나라",
+        "to": null
+      }
+    ],
+    "images": [],
+    "links": [],
+    "tags": [
+      "world:mediterranean"
+    ],
+    "sources": [
+      {
+        "title": "Britannica 「Jesus」 요약",
+        "url": "https://www.britannica.com/summary/Jesus"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": "★ 지금 이을 카드가 없어요(장소 카드 '예루살렘' 또는 '베들레헴 예수 성탄 성당' 제안). ⚠ 다른 인물은 '~했어요'로 쓰는데 예수님만 높임말('예수님', '~하셨어요')을 썼어요. 가톨릭 가정에서 아이가 듣는 말투에 맞춘 선택이에요. 다른 종교 인물(석가모니, 무함마드)과 말투를 맞출지 정해 주세요. 태어난 해는 헤로데 왕이 죽은 기원전 4년 전, 돌아가신 해는 빌라도 총독 때(28~30년)예요.",
+    "hanja": "Ἰησοῦς",
+    "role": "그리스도교의 중심",
+    "members": null
+  },
+  {
+    "id": "p-constantine-1",
+    "type": "person",
+    "name_ko": "콘스탄티누스 1세",
+    "when": {
+      "from": 280,
+      "to": 337,
+      "text": "280 무렵~337년",
+      "basis": null
+    },
+    "where": {
+      "lat": 41.01,
+      "lng": 28.98,
+      "region": "middle-east",
+      "text": null
+    },
+    "kid_text": "콘스탄티누스 1세는 그리스도교를 믿은 첫 로마 황제예요. 313년 밀라노 칙령으로 그리스도인들이 자유롭게 신앙을 가질 수 있게 했어요. 도읍을 비잔티움으로 옮기고 이름을 콘스탄티노폴리스로 바꾸었는데, 이 도시가 지금의 이스탄불이에요.",
+    "hidden": [
+      {
+        "text": "밀라노 칙령",
+        "to": null
+      },
+      {
+        "text": "콘스탄티노폴리스",
+        "to": null
+      },
+      {
+        "text": "이스탄불",
+        "to": null
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "n-roman-empire",
+        "rel": "ruled"
+      }
+    ],
+    "tags": [
+      "world:mediterranean"
+    ],
+    "sources": [
+      {
+        "title": "Britannica 「Constantine I」 요약",
+        "url": "https://www.britannica.com/summary/Constantine-I-Roman-emperor"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": "326년 아내와 큰아들을 죽게 했는데 까닭은 알려지지 않았어요(본문에서 뺌). 니케아 공의회를 소집했어요. 도읍 옮긴 해는 자료마다 324(이름을 바꿈)/330(봉헌)으로 달라 본문에는 해를 쓰지 않았어요. 활동지는 콘스탄티노폴리스로 잡았어요(region은 config 규칙상 middle-east가 맞는지 1번 스레드 확인 필요).",
+    "hanja": "Constantinus",
+    "role": "황제",
+    "members": null
+  },
+  {
+    "id": "p-charlemagne",
+    "type": "person",
+    "name_ko": "카롤루스 대제",
+    "when": {
+      "from": 747,
+      "to": 814,
+      "text": "747 무렵~814년",
+      "basis": null
+    },
+    "where": {
+      "lat": 50.78,
+      "lng": 6.08,
+      "region": "europe",
+      "text": null
+    },
+    "kid_text": "카롤루스 대제는 프랑크 왕국의 왕이에요. 지금의 프랑스와 독일, 이탈리아 북쪽까지 이르는 넓은 땅을 다스렸고, 800년 크리스마스에 로마에서 황제의 관을 받았어요. 학자와 시인들을 불러 모아 공부와 신앙을 다시 일으켰어요.",
+    "hidden": [
+      {
+        "text": "프랑크 왕국",
+        "to": "n-francia"
+      },
+      {
+        "text": "800년",
+        "to": null
+      },
+      {
+        "text": "황제의 관",
+        "to": null
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "n-francia",
+        "rel": "ruled"
+      }
+    ],
+    "tags": [
+      "world:europe"
+    ],
+    "sources": [
+      {
+        "title": "Britannica 「Charlemagne」 요약",
+        "url": "https://www.britannica.com/summary/Charlemagne"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": "'지금의 프랑스·독일·이탈리아 북쪽'은 열어 본 요약에 없는 교과서 상식이라 한 번 더 확인할게요. 작센족과 오랜 전쟁 끝에 804년 그들을 이기고 그리스도교를 믿게 했어요(억지 개종이라는 비판이 있어요).",
+    "hanja": "Carolus Magnus (샤를마뉴)",
+    "role": "왕·황제",
+    "members": null
+  },
+  {
+    "id": "p-gutenberg",
+    "type": "person",
+    "name_ko": "구텐베르크",
+    "when": {
+      "from": 1395,
+      "to": 1468,
+      "text": "1395 무렵~1468년",
+      "basis": null
+    },
+    "where": {
+      "lat": 50.0,
+      "lng": 8.27,
+      "region": "europe",
+      "text": null
+    },
+    "kid_text": "구텐베르크는 독일 마인츠에서 금속 활자로 책을 찍는 방법을 만든 사람이에요. 글자 틀, 금속 합금, 포도 짜는 기계를 고친 인쇄기, 기름 섞은 잉크까지 함께 만들어 냈어요. 그가 찍은 성경은 유럽에서 금속 활자로 찍은 첫 책이에요.",
+    "hidden": [
+      {
+        "text": "마인츠",
+        "to": null
+      },
+      {
+        "text": "금속 활자",
+        "to": null
+      },
+      {
+        "text": "성경",
+        "to": "e-gutenberg-bible-1455"
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "e-gutenberg-bible-1455",
+        "rel": "made"
+      }
+    ],
+    "tags": [
+      "world:europe"
+    ],
+    "sources": [
+      {
+        "title": "Britannica 「Johannes Gutenberg」 요약",
+        "url": "https://www.britannica.com/summary/Johannes-Gutenberg"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": "⚠ 브리태니커는 구텐베르크 성경을 '세계 처음' 금속 활자 책이라고 적지만, 우리나라 『직지』(1377)가 더 먼저예요. 그래서 본문은 '유럽에서 첫 책'으로 고쳐 썼어요. 직지 사건 카드(e-jikji-1377)와 '같은 때 다른 곳' 이야기로 이으면 좋아요. 돈을 댄 푸스트에게 1455년 인쇄소를 빼앗겼어요.",
+    "hanja": "Johannes Gutenberg",
+    "role": "발명가·인쇄공",
+    "members": null
+  },
+  {
+    "id": "p-isabella-1",
+    "type": "person",
+    "name_ko": "이사벨 1세",
+    "when": {
+      "from": 1451,
+      "to": 1504,
+      "text": "1451~1504년",
+      "basis": null
+    },
+    "where": {
+      "lat": 40.42,
+      "lng": -3.7,
+      "region": "europe",
+      "text": null
+    },
+    "kid_text": "이사벨 1세는 스페인 카스티야의 여왕이에요. 아라곤의 페르난도 왕과 결혼해 두 나라를 함께 다스렸고, 1492년 콜럼버스의 항해를 도왔어요. 스페인을 하나로 묶은 여왕으로 꼽히지만, 같은 해 유대인들을 나라 밖으로 내쫓는 일에도 함께했어요.",
+    "hidden": [
+      {
+        "text": "카스티야",
+        "to": null
+      },
+      {
+        "text": "콜럼버스",
+        "to": "p-columbus"
+      },
+      {
+        "text": "유대인",
+        "to": null
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "n-spanish-empire",
+        "rel": "ruled"
+      },
+      {
+        "to": "p-columbus",
+        "rel": "met"
+      }
+    ],
+    "tags": [
+      "world:europe"
+    ],
+    "sources": [
+      {
+        "title": "Britannica 「Isabella I」 요약",
+        "url": "https://www.britannica.com/summary/Isabella-I-queen-of-Spain"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": "1492년 스페인의 마지막 이슬람 왕국 그라나다를 차지했어요. 유대인 추방은 종교 재판소(이단 심문)와 함께 이루어졌어요. 가톨릭에서는 '가톨릭 공동 왕'이라 불리는 인물이라 평가가 특히 갈려요. 스페인 제국 카드는 1492년부터라 ruled가 걸쳐요.",
+    "hanja": "Isabel I de Castilla",
+    "role": "여왕",
+    "members": null
+  },
+  {
+    "id": "p-columbus",
+    "type": "person",
+    "name_ko": "크리스토퍼 콜럼버스",
+    "when": {
+      "from": 1451,
+      "to": 1506,
+      "text": "1451 무렵~1506년",
+      "basis": null
+    },
+    "where": {
+      "lat": 37.39,
+      "lng": -5.98,
+      "region": "europe",
+      "text": null
+    },
+    "kid_text": "콜럼버스는 이탈리아 제노바에서 태어난 뱃사람이에요. 스페인 왕과 여왕의 도움을 받아 1492년부터 네 번 대서양을 건넜고, 자기가 아시아에 닿았다고 믿었어요. 용감한 항해로 유럽과 아메리카를 이어 주었다는 평가를 받지만, 그곳에 살던 원주민을 노예로 삼고 거칠게 다스려서 비판도 받아요.",
+    "hidden": [
+      {
+        "text": "제노바",
+        "to": null
+      },
+      {
+        "text": "1492년",
+        "to": "e-columbus-1492"
+      },
+      {
+        "text": "원주민",
+        "to": null
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "e-columbus-1492",
+        "rel": "led"
+      },
+      {
+        "to": "p-isabella-1",
+        "rel": "met"
+      }
+    ],
+    "tags": [
+      "world:europe"
+    ],
+    "sources": [
+      {
+        "title": "Britannica 「Christopher Columbus: Legacy」",
+        "url": "https://www.britannica.com/biography/Christopher-Columbus/Legacy"
+      },
+      {
+        "title": "Britannica 「Christopher Columbus Timeline」",
+        "url": "https://britannica.com/summary/Christopher-Columbus-Timeline"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": "세 번째 항해 끝(1500년)에 다스림이 나쁘다는 고발로 사슬에 묶여 스페인으로 돌려보내졌어요. 브리태니커는 '요즘은 발견보다 만남(encounter)이라고 부른다'고 적어요. 활동지 좌표는 출항지 쪽 스페인 세비야로 대략 잡았어요.",
+    "hanja": "Cristoforo Colombo",
+    "role": "탐험가",
+    "members": null
+  },
+  {
+    "id": "p-magellan",
+    "type": "person",
+    "name_ko": "마젤란",
+    "when": {
+      "from": 1480,
+      "to": 1521,
+      "text": "1480 무렵~1521년",
+      "basis": null
+    },
+    "where": {
+      "lat": 37.39,
+      "lng": -5.98,
+      "region": "europe",
+      "text": null
+    },
+    "kid_text": "마젤란은 스페인 왕을 위해 일한 포르투갈의 뱃사람이에요. 1519년 배 다섯 척으로 떠나 남아메리카 끝의 좁은 바닷길을 지나고, 아주 잔잔한 큰 바다에 '태평양'이라는 이름을 붙였어요. 마젤란은 필리핀에서 세상을 떠났지만, 남은 배 한 척이 1522년 스페인으로 돌아와 처음으로 지구를 한 바퀴 돌았어요.",
+    "hidden": [
+      {
+        "text": "포르투갈",
+        "to": null
+      },
+      {
+        "text": "태평양",
+        "to": null
+      },
+      {
+        "text": "한 바퀴",
+        "to": "e-magellan-voyage-1522"
+      }
+    ],
+    "images": [],
+    "links": [],
+    "tags": [
+      "world:europe"
+    ],
+    "sources": [
+      {
+        "title": "Britannica 「Ferdinand Magellan」 요약",
+        "url": "https://www.britannica.com/summary/Ferdinand-Magellan"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": "필리핀 막탄섬 사람들과 싸우다 죽었어요(막탄의 지도자 라푸라푸는 필리핀에서 영웅이에요). 돌아온 빅토리아호의 선장은 엘카노예요. 사건 카드(1522년, 한 바퀴를 마친 해)는 마젤란이 죽은 뒤라 검사 규칙상 links에서 뺐고, 가릴 말 '한 바퀴'로만 이었어요. 출발(1519) 사건 카드를 따로 두면 led로 이을 수 있어요.",
+    "hanja": "Fernão de Magalhães",
+    "role": "탐험가",
+    "members": null
+  },
+  {
+    "id": "p-galileo",
+    "type": "person",
+    "name_ko": "갈릴레오 갈릴레이",
+    "when": {
+      "from": 1564,
+      "to": 1642,
+      "text": "1564~1642년",
+      "basis": null
+    },
+    "where": {
+      "lat": 43.72,
+      "lng": 10.4,
+      "region": "europe",
+      "text": null
+    },
+    "kid_text": "갈릴레이는 이탈리아의 과학자예요. 1609년부터 망원경으로 하늘을 보고 달 표면이 울퉁불퉁하고, 은하수가 별로 이루어져 있고, 목성에 달이 있다는 것을 알아냈어요. 지구가 해 둘레를 돈다고 주장했다가 교회 재판을 받았고, 그 뒤로 평생 집 밖에 나가지 못했어요.",
+    "hidden": [
+      {
+        "text": "망원경",
+        "to": "e-galileo-telescope-1609"
+      },
+      {
+        "text": "목성",
+        "to": null
+      },
+      {
+        "text": "교회 재판",
+        "to": null
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "e-galileo-telescope-1609",
+        "rel": "made"
+      }
+    ],
+    "tags": [
+      "world:europe"
+    ],
+    "sources": [
+      {
+        "title": "Britannica 「Galileo」 요약",
+        "url": "https://www.britannica.com/summary/Galileo-Galilei"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": "재판은 1633년이에요. 가톨릭 교회는 1992년 요한 바오로 2세 교황 때 갈릴레이 재판이 잘못이었다고 인정했는데, 열어 본 요약에 없어 본문에 넣지 않았어요(넣고 싶으시면 근거를 찾아 넣을게요).",
+    "hanja": "Galileo Galilei",
+    "role": "과학자",
+    "members": null
+  },
+  {
+    "id": "p-james-watt",
+    "type": "person",
+    "name_ko": "제임스 와트",
+    "when": {
+      "from": 1736,
+      "to": 1819,
+      "text": "1736~1819년",
+      "basis": null
+    },
+    "where": {
+      "lat": 52.48,
+      "lng": -1.9,
+      "region": "europe",
+      "text": null
+    },
+    "kid_text": "제임스 와트는 스코틀랜드의 기술자예요. 1769년 원래 있던 증기 기관을 고쳐 연료를 훨씬 덜 쓰고 힘은 세게 만들었어요. 와트의 증기 기관이 공장과 기차를 움직이면서 산업 혁명이 빨라졌고, 전구에 쓰는 '와트(W)'라는 단위도 그의 이름에서 왔어요.",
+    "hidden": [
+      {
+        "text": "스코틀랜드",
+        "to": null
+      },
+      {
+        "text": "증기 기관",
+        "to": "e-watt-steam-engine-1769"
+      },
+      {
+        "text": "와트(W)",
+        "to": null
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "e-watt-steam-engine-1769",
+        "rel": "made"
+      }
+    ],
+    "tags": [
+      "world:europe"
+    ],
+    "sources": [
+      {
+        "title": "Britannica 「James Watt」 요약",
+        "url": "https://www.britannica.com/summary/James-Watt"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": "증기 기관을 처음 만든 사람은 뉴커먼이고, 와트는 '분리 응축기'로 크게 고친 사람이에요. '기차를 움직였다'는 와트 이후의 일을 묶어 말한 것이라, 정확히 하려면 '공장'만 남겨도 돼요.",
+    "hanja": "James Watt",
+    "role": "기술자·발명가",
+    "members": null
+  },
+  {
+    "id": "p-eiffel",
+    "type": "person",
+    "name_ko": "귀스타브 에펠",
+    "when": {
+      "from": 1832,
+      "to": 1923,
+      "text": "1832~1923년",
+      "basis": null
+    },
+    "where": {
+      "lat": 48.86,
+      "lng": 2.29,
+      "region": "europe",
+      "text": null
+    },
+    "kid_text": "귀스타브 에펠은 쇠로 다리를 잘 짓던 프랑스의 기술자예요. 미국 뉴욕에 있는 자유의 여신상 안쪽의 쇠 뼈대를 설계했어요. 1889년 파리 박람회 때 2년 만에 에펠탑을 세웠는데, 처음에는 놀라는 사람만큼 걱정하는 사람도 많았어요.",
+    "hidden": [
+      {
+        "text": "자유의 여신상",
+        "to": "l-statue-of-liberty"
+      },
+      {
+        "text": "에펠탑",
+        "to": "l-eiffel-tower"
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "l-eiffel-tower",
+        "rel": "built"
+      },
+      {
+        "to": "l-statue-of-liberty",
+        "rel": "built"
+      }
+    ],
+    "tags": [
+      "world:europe"
+    ],
+    "sources": [
+      {
+        "title": "Britannica Kids 「Gustave Eiffel」",
+        "url": "https://kids.britannica.com/students/article/Gustave-Eiffel/322273"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": "1889년 박람회는 프랑스 혁명 100주년 기념이었어요. 자유의 여신상 겉모습은 바르톨디가 만들었고 에펠은 속 뼈대예요(built 링크의 뜻을 1번 스레드에서 정할 때 참고).",
+    "hanja": "Gustave Eiffel",
+    "role": "기술자",
+    "members": null
+  },
+  {
+    "id": "p-pachacuti",
+    "type": "person",
+    "name_ko": "파차쿠티",
+    "when": {
+      "from": null,
+      "to": 1471,
+      "text": "1438~1471년 다스림",
+      "basis": null
+    },
+    "where": {
+      "lat": -13.53,
+      "lng": -71.97,
+      "region": "americas",
+      "text": null
+    },
+    "kid_text": "파차쿠티는 남아메리카 안데스산맥의 잉카를 큰 나라로 키운 임금이에요. 지금의 페루 남쪽에서 에콰도르 키토까지 땅을 넓혔고, 도읍 쿠스코의 모습을 새로 짰다고 전해져요. 높은 산 위의 돌 마을 마추픽추도 파차쿠티가 지었다고 알려져 있어요.",
+    "hidden": [
+      {
+        "text": "잉카",
+        "to": "n-inca"
+      },
+      {
+        "text": "쿠스코",
+        "to": null
+      },
+      {
+        "text": "마추픽추",
+        "to": "l-machu-picchu"
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "n-inca",
+        "rel": "founded"
+      },
+      {
+        "to": "l-machu-picchu",
+        "rel": "built"
+      }
+    ],
+    "tags": [
+      "world:americas"
+    ],
+    "sources": [
+      {
+        "title": "Britannica 「Pachacuti Inca Yupanqui」",
+        "url": "https://www.britannica.com/biography/Pachacuti-Inca-Yupanqui"
+      },
+      {
+        "title": "UNESCO 「Historic Sanctuary of Machu Picchu」(장소 카드 근거)",
+        "url": "https://whc.unesco.org/en/list/274/"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": "잉카 제국 카드가 1438년부터라 founded로 걸었어요(그가 '잉카 국가의 빠른 확장을 시작했다', 브리태니커). 마추픽추와의 연결은 랜드마크 카드 근거(유네스코·브리태니커 장소 항목)에 기댔어요. 정복으로 넓힌 나라라 전쟁 서술은 '땅을 넓혔고'로만 썼어요.",
+    "hanja": "Pachacuti Inca Yupanqui",
+    "role": "황제",
+    "members": null
+  },
+  {
+    "id": "p-george-washington",
+    "type": "person",
+    "name_ko": "조지 워싱턴",
+    "when": {
+      "from": 1732,
+      "to": 1799,
+      "text": "1732~1799년",
+      "basis": null
+    },
+    "where": {
+      "lat": 38.71,
+      "lng": -77.09,
+      "region": "americas",
+      "text": null
+    },
+    "kid_text": "조지 워싱턴은 미국이 영국에서 독립할 때 군대를 이끈 장군이에요. 1789년 미국의 첫 대통령이 되었고, 두 번 대통령을 한 뒤 스스로 물러나 '나라의 아버지'라고 불려요. 하지만 그의 농장에서는 노예로 붙잡힌 흑인들이 일했어요.",
+    "hidden": [
+      {
+        "text": "독립",
+        "to": null
+      },
+      {
+        "text": "첫 대통령",
+        "to": "n-usa"
+      },
+      {
+        "text": "나라의 아버지",
+        "to": null
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "n-usa",
+        "rel": "founded"
+      }
+    ],
+    "tags": [
+      "world:americas"
+    ],
+    "sources": [
+      {
+        "title": "Britannica 「George Washington」 요약",
+        "url": "https://www.britannica.com/summary/George-Washington"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": "노예를 1752년 18명 물려받아 1760년 49명이 되었어요. 브리태니커는 그가 노예제를 못마땅하게 여겼다고도 적어요. 유언으로 노예를 풀어 준 일은 열어 본 요약에 없어 넣지 않았어요(넣으면 평가가 덜 한쪽으로 기울어요).",
+    "hanja": "George Washington",
+    "role": "장군·대통령",
+    "members": null
+  },
+  {
+    "id": "p-abraham-lincoln",
+    "type": "person",
+    "name_ko": "에이브러햄 링컨",
+    "when": {
+      "from": 1809,
+      "to": 1865,
+      "text": "1809~1865년",
+      "basis": null
+    },
+    "where": {
+      "lat": 38.9,
+      "lng": -77.04,
+      "region": "americas",
+      "text": null
+    },
+    "kid_text": "링컨은 켄터키의 통나무집에서 태어나 미국의 16번째 대통령이 되었어요. 미국 남쪽과 북쪽이 갈라져 싸운 남북 전쟁 동안 나라를 이끌었고, 1863년 노예를 풀어 준다는 선언을 했어요. 정직하다고 해서 '정직한 에이브'라는 별명으로도 불렸어요.",
+    "hidden": [
+      {
+        "text": "통나무집",
+        "to": null
+      },
+      {
+        "text": "남북 전쟁",
+        "to": null
+      },
+      {
+        "text": "정직한 에이브",
+        "to": null
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "n-usa",
+        "rel": "ruled"
+      }
+    ],
+    "tags": [
+      "world:americas"
+    ],
+    "sources": [
+      {
+        "title": "Britannica 「Abraham Lincoln」 요약",
+        "url": "https://britannica.com/summary/Abraham-Lincoln"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": "전쟁이 끝나고 닷새 뒤 1865년 총에 맞아 세상을 떠났어요(본문에서 뺌). 브리태니커는 그가 노예제에 도덕적으로 반대했지만 노예 폐지 운동가는 아니었고, 노예 해방 선언은 북부를 묶고 다른 나라 여론을 움직이려는 뜻도 있었다고 적어요. 이을 사건 카드(남북 전쟁)가 없어요.",
+    "hanja": "Abraham Lincoln",
+    "role": "대통령",
+    "members": null
+  },
+  {
+    "id": "p-elisha-otis",
+    "type": "person",
+    "name_ko": "엘리샤 오티스",
+    "when": {
+      "from": 1811,
+      "to": 1861,
+      "text": "1811~1861년",
+      "basis": null
+    },
+    "where": {
+      "lat": 40.75,
+      "lng": -73.99,
+      "region": "americas",
+      "text": null
+    },
+    "kid_text": "오티스는 미국의 발명가예요. 엘리베이터가 갑자기 떨어지지 않도록 붙잡아 주는 안전장치를 만들었고, 뉴욕 박람회에서 사람들 앞에 직접 보여 주었어요. 그 덕분에 사람이 안심하고 엘리베이터를 탈 수 있게 되어, 아주 높은 건물도 지을 수 있게 되었어요.",
+    "hidden": [
+      {
+        "text": "엘리베이터",
+        "to": null
+      },
+      {
+        "text": "안전장치",
+        "to": "e-otis-elevator-1854"
+      },
+      {
+        "text": "높은 건물",
+        "to": null
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "e-otis-elevator-1854",
+        "rel": "made"
+      }
+    ],
+    "tags": [
+      "world:americas"
+    ],
+    "sources": [
+      {
+        "title": "Britannica Kids 「Elisha Graves Otis」",
+        "url": "https://kids.britannica.com/students/article/Elisha-Graves-Otis/626822"
+      },
+      {
+        "title": "Britannica 「safety elevator」",
+        "url": "https://www.britannica.com/topic/safety-elevator"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": "브리태니커는 안전장치를 1853년에 내놓았다고 적고, 사건 카드는 1854년(뉴욕 크리스털 팰리스 박람회 시연) 기준이에요. 밧줄을 잘라 보였다는 유명한 장면은 열어 본 자료에 없어 넣지 않았어요.",
+    "hanja": "Elisha Graves Otis",
+    "role": "발명가",
+    "members": null
+  },
+  {
+    "id": "p-wright-brothers",
+    "type": "person",
+    "name_ko": "라이트 형제",
+    "when": {
+      "from": 1867,
+      "to": 1948,
+      "text": "윌버 1867~1912년, 오빌 1871~1948년",
+      "basis": null
+    },
+    "where": {
+      "lat": 36.01,
+      "lng": -75.67,
+      "region": "americas",
+      "text": null
+    },
+    "kid_text": "라이트 형제는 미국의 윌버와 오빌 형제예요. 자전거를 만들어 판 돈으로 비행기를 연구했어요. 1903년 12월 17일, 동생 오빌이 엔진 달린 비행기를 타고 12초 동안 하늘을 날았고, 같은 날 형 윌버는 59초를 날았어요.",
+    "hidden": [
+      {
+        "text": "자전거",
+        "to": null
+      },
+      {
+        "text": "12초",
+        "to": "e-wright-flyer-1903"
+      },
+      {
+        "text": "59초",
+        "to": null
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "e-wright-flyer-1903",
+        "rel": "made"
+      }
+    ],
+    "tags": [
+      "world:americas"
+    ],
+    "sources": [
+      {
+        "title": "Britannica 「Wright brothers」 요약",
+        "url": "https://www.britannica.com/summary/Wright-brothers"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": "두 사람을 묶은 카드예요(한국사 '사육신'처럼). 날았던 곳은 노스캐롤라이나 키티호크 가까운 킬데빌힐스예요.",
+    "hanja": "Wilbur & Orville Wright",
+    "role": "발명가(형제)",
+    "members": [
+      "윌버 라이트",
+      "오빌 라이트"
+    ]
+  },
+  {
+    "id": "p-neil-armstrong",
+    "type": "person",
+    "name_ko": "닐 암스트롱",
+    "when": {
+      "from": 1930,
+      "to": 2012,
+      "text": "1930~2012년",
+      "basis": null
+    },
+    "where": {
+      "lat": 28.57,
+      "lng": -80.65,
+      "region": "americas",
+      "text": null
+    },
+    "kid_text": "닐 암스트롱은 미국의 우주 비행사예요. 1969년 7월 20일 아폴로 11호를 타고 가서 사람으로는 처음으로 달에 발을 디뎠어요. 그때 '한 사람에게는 작은 한 걸음이지만, 인류에게는 커다란 도약'이라는 말을 남겼어요.",
+    "hidden": [
+      {
+        "text": "아폴로 11호",
+        "to": "e-apollo11-1969"
+      },
+      {
+        "text": "달",
+        "to": null
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "e-apollo11-1969",
+        "rel": "took_part"
+      }
+    ],
+    "tags": [
+      "world:americas"
+    ],
+    "sources": [
+      {
+        "title": "Britannica 「Neil Armstrong」 요약",
+        "url": "https://www.britannica.com/summary/Neil-Armstrong"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": "함께 간 버즈 올드린(달에 함께 내림), 마이클 콜린스(궤도에 남음)는 열어 본 요약에 없어 넣지 않았어요. 활동지 좌표는 발사장(케네디 우주 센터)으로 잡았어요.",
+    "hanja": "Neil Armstrong",
+    "role": "우주 비행사",
+    "members": null
   }
 ]
