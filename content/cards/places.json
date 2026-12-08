@@ -5017,8 +5017,8 @@
       }
     ],
     "more": [],
-    "reviewed": false,
-    "review_note": null,
+    "reviewed": true,
+    "review_note": "2026-12-09 검토: 사실 확인해 공개.",
     "kind": "built",
     "fact": null,
     "note": "공자를 기리려고 세운 사당이에요",
@@ -5137,7 +5137,7 @@
       "region": "middle-east",
       "text": null
     },
-    "kid_text": "베들레헴에 있는 아주 오래된 성당이에요. 예수님이 태어나셨다고 전해 오는 동굴 위에 339년 처음 지었고, 불에 탄 뒤 6세기에 다시 지었어요. 크리스마스가 되면 세계 곳곳의 사람들이 이곳을 떠올려요.",
+    "kid_text": "베들레헴에 있는 아주 오래된 성당이에요. 예수님이 태어나셨다고 전해 오는 동굴 위에 339년 처음 지었고, 부서진 뒤 6세기에 다시 지었어요. 크리스마스가 되면 세계 곳곳의 사람들이 이곳을 떠올려요.",
     "hidden": [
       {
         "text": "예수님",
@@ -5158,8 +5158,8 @@
       }
     ],
     "more": [],
-    "reviewed": false,
-    "review_note": null,
+    "reviewed": true,
+    "review_note": "2026-12-09 검토: 첫 성당은 529년 사마리아인 봉기 때 크게 부서졌다고 전해져 '불에 탄 뒤'를 '부서진 뒤'로 고쳤어요.",
     "kind": "built",
     "fact": null,
     "note": "예수님이 태어나셨다고 전해 오는 곳에 세운 성당이에요",
@@ -5184,7 +5184,7 @@
       "region": "europe",
       "text": null
     },
-    "kid_text": "카롤루스 대제가 궁전 옆에 지은 팔각형 성당이에요. 카롤루스는 814년 세상을 떠나 이곳에 묻혔어요. 그 뒤 700년 넘게 독일 왕들이 이곳에서 왕관을 받았어요.",
+    "kid_text": "카롤루스 대제가 궁전 옆에 지은 팔각형 성당이에요. 카롤루스는 814년 세상을 떠나 이곳에 묻혔어요. 그 뒤 936년부터 1531년까지 600년 가까이 독일 왕들이 이곳에서 왕관을 받았어요.",
     "hidden": [
       {
         "text": "카롤루스 대제",
@@ -5201,8 +5201,8 @@
       }
     ],
     "more": [],
-    "reviewed": false,
-    "review_note": null,
+    "reviewed": true,
+    "review_note": "2026-12-09 검토: 대관식은 936~1531년(약 600년, 왕 31명). 원래 '700년 넘게'를 고쳤어요(아헨 대성당 공식 누리집·아헨시 기록).",
     "kind": "built",
     "fact": null,
     "note": "카롤루스 대제가 궁전 성당으로 지었어요",
@@ -5248,8 +5248,8 @@
       }
     ],
     "more": [],
-    "reviewed": false,
-    "review_note": null,
+    "reviewed": true,
+    "review_note": "2026-12-09 검토: 사실 확인해 공개.",
     "kind": "built",
     "fact": null,
     "note": "술레이만 1세를 위해 건축가 시난이 지었어요",
@@ -5393,8 +5393,8 @@
       }
     ],
     "more": [],
-    "reviewed": false,
-    "review_note": null,
+    "reviewed": true,
+    "review_note": "2026-12-09 검토: 사실 확인해 공개.",
     "kind": "built",
     "fact": null,
     "note": "요리토모가 지금 자리로 옮겨 세웠어요",
