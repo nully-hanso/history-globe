@@ -148,12 +148,13 @@ function slideMap(dir, edge) {
   root.classList.add(`${edge ? 'kbump' : 'kslide'}-${dir > 0 ? 'next' : 'prev'}`);
 }
 
-function wireSwipe() {
-  const box = $('map');
+/** 가로로 뚜렷하게 밀면(60px 넘게, 세로의 1.5배 넘게, 0.7초 안에) onSwipe(방향) — 밀고 난 직후 클릭은 삼킨다. */
+function makeSwipe(box, onSwipe, canSwipe) {
   let sw = null;
   let eatClickUntil = 0;
   box.addEventListener('pointerdown', (e) => {
-    if (!e.isPrimary || e.button > 0) { sw = null; return; } // 두 손가락이면 넘기지 않는다
+    eatClickUntil = 0; // 이전 밀기의 클릭 무시가 새로 누르는 손가락을 막지 않게
+    if (!e.isPrimary || e.button > 0 || !canSwipe(e)) { sw = null; return; } // 두 손가락이면 넘기지 않는다
     sw = { id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp };
   });
   const end = (e) => {
@@ -162,10 +163,10 @@ function wireSwipe() {
     const dy = e.clientY - sw.y;
     const dt = e.timeStamp - sw.t;
     sw = null;
-    if (e.type !== 'pointerup' || S.tab !== 'map') return;
+    if (e.type !== 'pointerup') return;
     if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5 && dt < 700) {
       eatClickUntil = performance.now() + 400;
-      stepEra(dx < 0 ? 1 : -1);
+      onSwipe(dx < 0 ? 1 : -1);
     }
   };
   box.addEventListener('pointerup', end);
@@ -173,6 +174,10 @@ function wireSwipe() {
   box.addEventListener('click', (e) => {
     if (performance.now() < eatClickUntil) { e.stopPropagation(); e.preventDefault(); }
   }, true);
+}
+
+function wireSwipe() {
+  makeSwipe($('map'), stepEra, () => S.tab === 'map');
 }
 
 // ---------- 지도 ----------
@@ -763,30 +768,7 @@ function stepPerson(dir) {
 
 /** 인물 무대 좌우 밀기(가로로 뚜렷할 때만) + 화살표 키 */
 function wirePersonSwipe() {
-  const box = $('pStage');
-  let sw = null;
-  let eatClickUntil = 0;
-  box.addEventListener('pointerdown', (e) => {
-    if (!e.isPrimary || e.button > 0 || e.target.closest('.kstep')) { sw = null; return; }
-    sw = { id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp };
-  });
-  const end = (e) => {
-    if (!sw || e.pointerId !== sw.id) return;
-    const dx = e.clientX - sw.x;
-    const dy = e.clientY - sw.y;
-    const dt = e.timeStamp - sw.t;
-    sw = null;
-    if (e.type !== 'pointerup' || S.tab !== 'people') return;
-    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5 && dt < 2000) {
-      eatClickUntil = performance.now() + 400;
-      stepPerson(dx < 0 ? 1 : -1);
-    }
-  };
-  box.addEventListener('pointerup', end);
-  box.addEventListener('pointercancel', end);
-  box.addEventListener('click', (e) => {
-    if (performance.now() < eatClickUntil) { e.stopPropagation(); e.preventDefault(); }
-  }, true);
+  makeSwipe($('pStage'), stepPerson, (e) => S.tab === 'people' && !e.target.closest('.kstep'));
   document.addEventListener('keydown', (e) => {
     if (S.tab !== 'people' || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
     if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;

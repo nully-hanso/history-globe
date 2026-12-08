@@ -67,6 +67,7 @@ CORE_OVERRIDE = {
     'NO': [4.3, 57.8, 31.5, 71.3],   # 스발바르 제외
 }
 
+# app/colors.js 의 PALETTE_HEX·hash32 와 같게 유지할 것 (keep in sync with app/colors.js)
 PALETTE_HEX = ['#FF8A80', '#FFB74D', '#FFE066', '#AEEA7F', '#5FD3B5', '#64C3F5',
                '#8E9CFF', '#C59BFF', '#FF9AD5', '#F4A988', '#9ED8C3', '#D6C2FF']
 NP = len(PALETTE_HEX)
@@ -339,23 +340,8 @@ def path_d(rings):
 
 
 # ---------------------------------------------------------------- 자료 읽기
-RAW_CLIO = ROOT / 'raw' / 'cliopatria' / 'extracted' / 'cliopatria.geojson'
-# data/chunks 에서 본토 조각이 통째로 빠진 나라(섬 3개만 남음): 원본 Cliopatria 에서 모양을 되살린다.
-RAW_PATCH_QIDS = {'Q668': 1947}   # 인도: 1947년부터
-
-
 class Chunks:
-    patch = {}
-
-    def __init__(self, need_patch=False):
-        if need_patch and RAW_CLIO.exists():
-            d = json.load(open(RAW_CLIO, encoding='utf-8'))
-            for f in d['features']:
-                p = f['properties']
-                q = p.get('Wikidata')
-                if q in RAW_PATCH_QIDS and p.get('FromYear', 0) >= RAW_PATCH_QIDS[q] and f.get('geometry'):
-                    Chunks.patch[(q, p['FromYear'], p['ToYear'])] = f['geometry']
-            del d
+    def __init__(self):
         m = json.load(open(DATA / 'manifest.json', encoding='utf-8'))
         self.list = m['chunks']
         kg = json.load(open(DATA / 'korea' / 'korea.geojson', encoding='utf-8'))
@@ -375,8 +361,6 @@ class Chunks:
             return None
         qid = p.get('qid') if isinstance(p.get('qid'), str) and QID_RE.match(p.get('qid')) else None
         rid = str(p.get('id'))
-        if qid and (qid, p.get('from'), p.get('to')) in Chunks.patch:
-            f = dict(f, geometry=Chunks.patch[(qid, p['from'], p['to'])])
         return {
             'id': ('korea:' + rid) if is_korea else rid, 'qid': qid, 'name': p.get('name') or '',
             'name_ko': p.get('name_ko') if is_korea else None,
@@ -880,7 +864,7 @@ def main():
     countries = load_countries(only)
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
-    chunks = Chunks(need_patch=('IN' in countries))
+    chunks = Chunks()
     namer = Namer()
 
     print('1) 지금 나라·상자 찾기', file=sys.stderr)

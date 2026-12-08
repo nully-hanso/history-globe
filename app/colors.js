@@ -1,3 +1,4 @@
+// keep in sync with tools/build_regions.py (PALETTE_HEX, hash32) — 시대 지도 색 배정이 같아야 한다.
 // 나라마다 늘 같은 색: qid(없으면 id)를 해시해 고른다.
 // colorFor = 예전 파스텔(한국사 화면 등), toyColor = 지구본·목록의 장난감 지구본 팔레트(이웃끼리 다른 색).
 

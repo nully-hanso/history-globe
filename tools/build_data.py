@@ -393,6 +393,7 @@ def step_land():
 COAST_BATCH = 250          # features per mapshaper -clip run (see step_coast)
 COAST_RETRY_RATIO = 0.8    # clipped/original area below this -> re-clip that feature alone
 COAST_RETRY_MIN_KM2 = 2000.0
+COAST_RETRY_SMALL_KM2 = PART_MIN_KM2  # step_coast retries from here up (smaller ones are dropped by the cleanup anyway)
 
 
 def step_coast(simplified):
@@ -428,7 +429,7 @@ def step_coast(simplified):
     for f in feats:
         fid = f["properties"]["id"]
         a = geom_area_km2(f["geometry"])
-        if a < COAST_RETRY_MIN_KM2:
+        if a < COAST_RETRY_SMALL_KM2:
             continue
         g = clipped.get(fid)
         if g and geom_area_km2(g) >= COAST_RETRY_RATIO * a:

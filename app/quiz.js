@@ -35,6 +35,7 @@ function loadStore() {
   if (!Array.isArray(s.boards.free.items)) s.boards.free.items = [];
   if (typeof s.boards.free.bg !== 'string') s.boards.free.bg = 'sky';
   if (!Number.isInteger(s.seq)) s.seq = s.picks.length;
+  if (!Array.isArray(s.pending)) s.pending = null; // 아직 못 고른 스티커 후보(결과 화면에서 나가도 남는다)
   s.v = STORE_V;
   return s;
 }
@@ -124,13 +125,12 @@ function nearOthers(pool, answer, n, key, regionOf, r) {
 function flagOf(iso) {
   return String.fromCodePoint(...[...iso].map((c) => 0x1f1e6 + c.charCodeAt(0) - 65));
 }
-const FLAGS = { ok: false };
 /** 국기 그림(app/flags/xx.svg). 없으면 이모지 국기 */
 function flagNode(iso, cls = '') {
   const box = el('span', `qflag ${cls}`);
   box.setAttribute('aria-hidden', 'true');
   const emoji = () => { box.textContent = flagOf(iso); box.classList.add('emoji'); };
-  if (!FLAGS.ok || !/^[A-Z]{2}$/.test(iso || '')) { emoji(); return box; }
+  if (!/^[A-Z]{2}$/.test(iso || '')) { emoji(); return box; }
   const img = document.createElement('img');
   img.alt = '';
   img.decoding = 'async';
@@ -341,20 +341,12 @@ function backRow(title, onBack, backText = '퀴즈 처음으로') {
 // ---------- 시대 지도(app/regions) ----------
 const REG = { index: null, cache: new Map() };
 const COLOR_RE = /^(#[0-9a-f]{3,8}|rgba?\([\d\s.,%]+\)|hsla?\([\d\s.,%deg]+\))$/i;
-function regionListed(iso) {
-  const ix = REG.index;
-  if (!ix || typeof ix !== 'object') return false; // 목록(app/regions/index.json)이 없으면 시대 지도 칸을 숨긴다
-  const lc = iso.toLowerCase();
-  const list = Array.isArray(ix) ? ix : (ix.countries || ix.items || ix.regions || Object.keys(ix));
-  return list.some((x) => (typeof x === 'string' ? x : x && x.iso || '').toLowerCase() === lc);
-}
+function regionListed(iso) { return !!REG.index?.[iso]; }
 function bboxCenter(b) {
-  let w; let s; let e; let n;
-  if (Array.isArray(b) && b.length === 4) [w, s, e, n] = b.map(Number);
-  else if (b && typeof b === 'object') ({ west: w, south: s, east: e, north: n } = b);
-  if (![w, s, e, n].every(Number.isFinite)) return null;
-  if (Math.abs(s) > 90 || Math.abs(n) > 90) return null;
-  return { lat: (s + n) / 2, lng: (w + e) / 2 };
+  if (!Array.isArray(b) || b.length !== 4) return null;
+  const [w, so, e, n] = b.map(Number);
+  if (![w, so, e, n].every(Number.isFinite) || Math.abs(so) > 90 || Math.abs(n) > 90) return null;
+  return { lat: (so + n) / 2, lng: (w + e) / 2 };
 }
 async function getRegion(iso) {
   if (!/^[A-Z]{2}$/.test(iso || '') || !regionListed(iso)) return null;
@@ -489,7 +481,7 @@ function cardBack(ref, box) {
     map.appendChild(el('p', 'qera-loading', ''));
     box.append(info, map);
     box.classList.add('has-map');
-    eraMap(c, map).then(() => { if (!map.isConnected) box.classList.remove('has-map'); });
+    eraMap(c, map).then(() => { if (!map.isConnected && !box.querySelector('.qera')) box.classList.remove('has-map'); });
   } else if (ref.kind === 'landmark') {
     const l = landmarkBy(ref.id);
     const full = D.lmFull.get(l.id) || {};
@@ -594,10 +586,19 @@ function confirmBox(text, sub, yes, no, onYes) {
 }
 
 // ---------- 처음 화면 ----------
+function moreBtn(icon, name, sub, fn, label) {
+  const b = el('button', 'qmore-btn');
+  b.type = 'button';
+  if (label) b.setAttribute('aria-label', label);
+  b.append(el('span', 'qmore-icon', icon), el('span', 'qmore-name', name), el('span', 'qmore-sub', sub));
+  b.addEventListener('click', fn);
+  return b;
+}
 function totalCards() { return D.countries.length + D.landmarks.length + D.people.length; }
 function home() {
   const main = screen('is-home');
   const wrap = el('div', 'qhome');
+  pendingPick(wrap);
   const daily = el('section', 'qdaily');
   const done = store.daily === today();
   const dtext = el('div', 'qdaily-text');
@@ -619,18 +620,10 @@ function home() {
 
   const got = store.cards.country.length + store.cards.landmark.length + store.cards.person.length;
   const more = el('div', 'qmore');
-  const tile = (icon, name, sub, fn, label) => {
-    const b = el('button', 'qmore-btn');
-    b.type = 'button';
-    b.setAttribute('aria-label', label);
-    b.append(el('span', 'qmore-icon', icon), el('span', 'qmore-name', name), el('span', 'qmore-sub', sub));
-    b.addEventListener('click', fn);
-    return b;
-  };
   more.append(
-    tile('🃏', '카드 모음', `${got} / ${totalCards()}장`, () => collection('country'), `카드 모음, ${got}장 모았어요`),
-    tile('📒', '오답노트', store.wrong.length ? `${store.wrong.length}개` : '비어 있어요', noteBook, `오답노트, ${store.wrong.length}개`),
-    tile('⭐', '스티커 책', `${store.picks.length + store.stickers.length}개`, stickerBook, '스티커 책'),
+    moreBtn('🃏', '카드 모음', `${got} / ${totalCards()}장`, () => collection('country'), `카드 모음, ${got}장 모았어요`),
+    moreBtn('📒', '오답노트', store.wrong.length ? `${store.wrong.length}개` : '비어 있어요', noteBook, `오답노트, ${store.wrong.length}개`),
+    moreBtn('⭐', '스티커 책', `${store.picks.length + store.stickers.length}개`, stickerBook, '스티커 책'),
   );
   wrap.appendChild(more);
   wrap.appendChild(el('p', 'qnote', '10문제 중 7개 이상 맞히면 스티커를 하나 골라요.'));
@@ -764,7 +757,7 @@ function play(mode, n, seed, isDaily = false) {
     card.appendChild(sr);
     let earn = false;
     if (isDaily && store.daily !== today()) { store.daily = today(); saveStore(); earn = true; }
-    else if (!isDaily && score >= need) earn = true;
+    else if (!isDaily && mode !== 'note' && score >= need) earn = true;
     const pickArea = el('div', 'qpick');
     card.appendChild(pickArea);
     const row = el('div', 'qrow');
@@ -774,12 +767,15 @@ function play(mode, n, seed, isDaily = false) {
       if (uniq.length) {
         const owned = (c) => store.picks.some((p) => p.kind === c.kind && p.id === c.id);
         const fresh = uniq.filter((c) => !owned(c));
-        stickerChoice(pickArea, (fresh.length ? fresh : uniq).slice(0, 10));
+        const refs = (fresh.length ? fresh : uniq).slice(0, 10).map((c) => ({ kind: c.kind, id: c.id }));
+        store.pending = refs;
+        saveStore();
+        stickerChoice(pickArea, refs);
       } else {
         const got = giveEmoji();
         pickArea.append(stickerNode(got, 'qsticker-new'), el('p', 'qresult-sub', '보너스 스티커를 받았어요!'));
       }
-    } else if (!isDaily) {
+    } else if (!isDaily && mode !== 'note') {
       pickArea.appendChild(el('p', 'qresult-sub', `${qs.length}문제 중 ${need}개 이상 맞히면 스티커를 받아요. 다시 해 볼까요?`));
     }
     if (!isDaily && mode !== 'note') row.appendChild(btn('qbtn big', '한 번 더', () => play(mode, n)));
@@ -819,6 +815,16 @@ function tapOption(b, onAnswer, shownAt) {
   b.addEventListener('click', (e) => { if (e.detail === 0 && performance.now() - shownAt >= 350) onAnswer(); });
 }
 
+/** 못 고르고 나간 스티커가 있으면 host 맨 앞에 고르기 칸을 먼저 보여 준다. */
+function pendingPick(host) {
+  if (!store.pending) return;
+  const refs = store.pending.filter((r) => r && refExists(r));
+  if (!refs.length) { store.pending = null; saveStore(); return; }
+  const area = el('div', 'qpick');
+  stickerChoice(area, refs);
+  host.appendChild(area);
+}
+
 /** 이번 판에 맞힌 카드 중에서 스티커 하나 고르기 */
 function stickerChoice(host, refs) {
   host.appendChild(el('p', 'qpick-title', '스티커를 하나 골라요!'));
@@ -831,6 +837,8 @@ function stickerChoice(host, refs) {
     b.append(stickerNode(st, 'qst-lg'), el('span', 'qpick-name', refName(ref)));
     b.addEventListener('click', () => {
       const got = givePick(ref);
+      store.pending = null;
+      saveStore();
       host.textContent = '';
       host.append(stickerNode(got, 'qsticker-new'), el('p', 'qresult-sub', `${refName(ref)} 스티커를 받았어요!`),
         btn('qbtn', '스티커판에 붙이러 가기', stickerBook));
@@ -937,20 +945,14 @@ function stickerBook() {
   const main = screen('is-list');
   const wrap = el('div', 'qlist');
   wrap.appendChild(backRow('스티커 책', home));
+  pendingPick(wrap);
   const all = allStickers().filter(stickerUsable);
   wrap.appendChild(el('p', 'qnote-lead', `모은 스티커 ${all.length}개`));
   const boards = el('div', 'qboards');
-  const bb = (icon, name, sub, fn) => {
-    const b = el('button', 'qmore-btn');
-    b.type = 'button';
-    b.append(el('span', 'qmore-icon', icon), el('span', 'qmore-name', name), el('span', 'qmore-sub', sub));
-    b.addEventListener('click', fn);
-    return b;
-  };
   boards.append(
-    bb('🗺️', '지도판', '나라·랜드마크를 제자리에', () => board('map')),
-    bb('📜', '시대판', '인물을 그 시대에', () => board('era')),
-    bb('🎨', '자유판', '마음대로 꾸미기', () => board('free')),
+    moreBtn('🗺️', '지도판', '나라·랜드마크를 제자리에', () => board('map')),
+    moreBtn('📜', '시대판', '인물을 그 시대에', () => board('era')),
+    moreBtn('🎨', '자유판', '마음대로 꾸미기', () => board('free')),
   );
   wrap.appendChild(boards);
   const grid = el('div', 'qbook');
@@ -1060,7 +1062,7 @@ function boardShell(kind, title) {
   return { bar, area, surface, tray };
 }
 /** 판을 영역 안에 비율 맞춰 넣는다 */
-function fitBoard(area, surface, ratio) {
+function fitBoard(area, surface, ratio, onFit) {
   const fit = () => {
     if (!surface.isConnected) { window.removeEventListener('resize', fit); return; }
     const r = area.getBoundingClientRect();
@@ -1069,6 +1071,7 @@ function fitBoard(area, surface, ratio) {
     if (h > r.height) { h = r.height; w = h * ratio; }
     surface.style.width = `${Math.floor(w)}px`;
     surface.style.height = `${Math.floor(h)}px`;
+    if (onFit) onFit();
   };
   fit();
   window.addEventListener('resize', fit);
@@ -1234,7 +1237,8 @@ function freeBoard() {
     pick.appendChild(x);
   }
   bar.appendChild(pick);
-  fitBoard(area, surface, 1.9);
+  const views = new Set(); // 판 크기가 바뀌면 이모지 글자 크기를 다시 맞춘다
+  fitBoard(area, surface, 1.9, () => views.forEach((v) => layout(v)));
   const bin = el('div', 'qbin', '🗑️');
   bin.setAttribute('aria-label', '휴지통: 여기로 끌면 떼어져요');
   surface.appendChild(bin);
@@ -1272,6 +1276,7 @@ function freeBoard() {
     node.setAttribute('role', 'img');
     node.setAttribute('aria-label', `${stickerLabel(st)} 스티커`);
     const v = { it, node };
+    views.add(v);
     layout(v);
     surface.insertBefore(node, bin);
     const ptrs = new Map();
@@ -1310,6 +1315,7 @@ function freeBoard() {
       bin.classList.remove('over');
       if (overBin) {
         F.items = F.items.filter((x) => x !== it);
+        views.delete(v);
         node.remove();
         select(null);
         saveStore();
@@ -1366,11 +1372,8 @@ async function boot() {
     $('status').hidden = false;
     return;
   }
-  // 국기 그림·시대 지도 목록이 있는지 (없으면 이모지 국기, 시대 지도 칸은 숨김)
-  await Promise.all([
-    fetch(versioned('app/flags/kr.svg'), { method: 'HEAD' }).then((r) => { FLAGS.ok = r.ok; }).catch(() => {}),
-    fetch(versioned('app/regions/index.json')).then((r) => (r.ok ? r.json() : null)).then((j) => { REG.index = j; }).catch(() => {}),
-  ]);
+  // 시대 지도 목록이 있는지 (없으면 시대 지도 칸은 숨김)
+  await fetch(versioned('app/regions/index.json')).then((r) => (r.ok ? r.json() : null)).then((j) => { REG.index = j; }).catch(() => {});
   home();
 }
 

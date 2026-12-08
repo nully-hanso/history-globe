@@ -83,6 +83,40 @@ def check_geometry(fid, g, stats):
                     stats["precision_bad"] += 1
 
 
+REGION_LIMIT = 60 * 1024
+
+
+def check_regions():
+    """Every quiz country needs app/regions/<iso>.json: < 60 KB, non-empty modern path, last stop 2024, sane stop count."""
+    cpath = os.path.join(ROOT, "content", "quiz", "countries.json")
+    if not os.path.exists(cpath):
+        return
+    n = 0
+    for c in json.load(open(cpath, encoding="utf-8"))["countries"]:
+        iso = c["iso"].lower()
+        p = os.path.join(ROOT, "app", "regions", iso + ".json")
+        if not os.path.exists(p):
+            err("regions/%s.json missing" % iso)
+            continue
+        size = os.path.getsize(p)
+        if size >= REGION_LIMIT:
+            err("regions/%s.json is %.1f KB (limit 60)" % (iso, size / 1024))
+        try:
+            d = json.load(open(p, encoding="utf-8"))
+        except ValueError as e:
+            err("regions/%s.json invalid JSON: %s" % (iso, e))
+            continue
+        stops = d.get("stops")
+        if not isinstance(d.get("modern"), str) or not d["modern"].strip():
+            err("regions/%s.json: empty modern path" % iso)
+        if not isinstance(stops, list) or not 3 <= len(stops) <= 14:
+            err("regions/%s.json: odd stop count %s" % (iso, len(stops) if isinstance(stops, list) else stops))
+        elif stops[-1].get("year") != 2024:
+            err("regions/%s.json: last stop year is %s, expected 2024" % (iso, stops[-1].get("year")))
+        n += 1
+    print("regions: %d/%d country files checked" % (n, len(json.load(open(cpath, encoding="utf-8"))["countries"])))
+
+
 def main():
     man_path = os.path.join(DATA, "manifest.json")
     if not os.path.exists(man_path):
@@ -224,6 +258,8 @@ def main():
     kpath = os.path.join(DATA, man.get("korea", "korea/korea.geojson"))
     if not os.path.exists(kpath):
         warn("manifest.korea -> %s does not exist yet (Korea teammate)" % os.path.relpath(kpath, ROOT))
+
+    check_regions()
 
     # --- summary
     types = {}
