@@ -30,7 +30,8 @@ function setupCanvas(canvas) {
 }
 
 function roundRect(ctx, x, y, w, h, r) {
-  const rr = Math.min(r, w / 2, h / 2);
+  w = Math.max(0, w); h = Math.max(0, h); // 막대가 숨겨져(연표 보기) 폭이 0일 때
+  const rr = Math.max(0, Math.min(r, w / 2, h / 2));
   ctx.beginPath();
   ctx.moveTo(x + rr, y);
   ctx.arcTo(x + w, y, x + w, y + h, rr);
