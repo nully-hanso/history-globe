@@ -9,8 +9,8 @@ Steps (see tools/README.md for the Korean description):
   1. unzip     raw/*.zip -> raw/*/extracted/          (skipped if already extracted)
   2. normalize Cliopatria -> CONTRACT properties {id,qid,name,type,from,to}
   3. simplify  mapshaper (Visvalingam weighted, keep-shapes) on the whole layer
-  3b. coast    clip to land traced from the NE1 relief, so coasts match the globe texture
-               (Cliopatria coasts are a ~7 km staircase; very visible in Europe). Parts fully at sea stay as they were.
+  3b. coast    (--coast-clip only) clip to land traced from the NE1 relief. Off by default since 2026-12-08:
+               the globe's sea-mask tiles (tools/build_tiles.py) cover the ~7 km Cliopatria coast staircase.
   4. korea     time-aware clip of data/korea/korea.geojson (D18), skipped if missing
   5. clean     drop tiny parts/holes, round to 0.01 deg
   6. chunk     data/chunks/*.json + data/manifest.json
@@ -885,6 +885,9 @@ def main():
                     help="overlap: drop korea-QID features only in overlapping years; trim (default): also drop leftovers within TRIM_GAP_YEARS of the korea span; all: drop in every year")
     ap.add_argument("--offline", action="store_true", help="do not call Wikidata (use cache only)")
     ap.add_argument("--skip-relief", action="store_true")
+    ap.add_argument("--coast-clip", action="store_true",
+                    help="NE1 땅 마스크로 해안을 자른다(옛 방식). 기본은 자르지 않는다: 지구본의 바다 덮개 타일"
+                         "(tools/build_tiles.py)이 나라 면 위에서 해안선을 그린다(2026-12-08)")
     ap.add_argument("--relief-quality", type=int, default=82)
     ap.add_argument("--reuse-simplified", action="store_true",
                     help="reuse raw/work/02_simplified.geojson (skip normalize+simplify)")
@@ -899,7 +902,9 @@ def main():
     else:
         log("[2-3] reusing", os.path.relpath(simplified, ROOT))
     feats = read_json(simplified)["features"]
-    coast = step_coast(simplified)
+    coast = step_coast(simplified) if args.coast_clip else {}
+    if not args.coast_clip:
+        log("[3b] coast clip skipped (바다 덮개 타일이 해안을 그림)")
     kept = 0
     for f in feats:  # 바다에만 있던 조각(작은 섬 나라)은 자르지 않고 그대로 둔다
         g = coast.get(f["properties"].get("id"))

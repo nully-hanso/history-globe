@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""지구본 바탕 타일(바다·땅 두 색)을 만든다.
+"""지구본 바다 덮개 타일을 만든다(바다는 불투명 파랑, 땅은 투명).
+
+- 타일은 나라 면보다 조금 위에 떠서 바다 쪽으로 삐져나온 나라 면을 가린다. 그래서 해안선은 나라 자료가
+  아니라 이 타일이 그린다(나라 면을 고운 해안선으로 자르면 자료가 47MB → 264MB로 늘어서 이렇게 함).
+  땅 자리는 투명이라 아래의 나라 면, 나라가 없는 곳은 밑바탕 구(base.webp, 두 색)가 보인다.
 
 - 원본: Natural Earth 1:10m 벡터(땅 ne_10m_land, 작은 섬 ne_10m_minor_islands, 호수 ne_10m_lakes).
   raw/ne10m/ 에 두거나 --src 로 폴더를 준다. 없으면 받는 방법을 알려 주고 멈춘다.
@@ -17,7 +21,7 @@ import sys
 import time
 
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data", "tiles")
@@ -90,6 +94,8 @@ def render_base(src, w):
                     outer = i == 0
                     dr.polygon(pts, fill=(255 if kind == "land" else 0) if outer else (0 if kind == "land" else 255))
     m = m.resize((w, w // 2), Image.LANCZOS)
+    # 땅을 2px(약 40km) 넓힌다: 나라 면과 고운 해안선 사이 틈(덮개 타일은 투명)이 바다색이 아니라 땅색으로 보이게
+    m = m.filter(ImageFilter.MaxFilter(5))
     return Image.composite(Image.new("RGB", m.size, LAND), Image.new("RGB", m.size, SEA), m)
 
 
@@ -119,6 +125,7 @@ def render_block(shapes, z, bx, by, bn):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--max-zoom", type=int, default=6)
+    ap.add_argument("--base-only", action="store_true", help="밑바탕 그림(base.webp)만 다시 만든다")
     ap.add_argument("--src", default=os.path.join(ROOT, "raw", "ne10m"))
     a = ap.parse_args()
     t0 = time.time()
@@ -127,9 +134,9 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     same = {}  # 바다뿐·땅뿐 타일은 같은 바이트를 쓴다
     stats = []
-    sea_img = Image.new("RGB", (TILE, TILE), SEA)
-    land_img = Image.new("RGB", (TILE, TILE), LAND)
-    for z in range(a.max_zoom + 1):
+    sea_img = Image.new("RGBA", (TILE, TILE), SEA + (255,))
+    land_img = Image.new("RGBA", (TILE, TILE), SEA + (0,))  # 땅은 투명. 색 면은 바다색 하나로 두어 압축이 작다(alphaTest라 섞이지 않음)
+    for z in ([] if a.base_only else range(a.max_zoom + 1)):
         n = 2 ** z
         bn = min(n, BLOCK)
         cnt = {"files": 0, "sea": 0, "land": 0, "coast": 0, "bytes": 0}
@@ -148,20 +155,24 @@ def main():
                         if hi == 0 or lo == 255:
                             kind = "sea" if hi == 0 else "land"
                             if kind not in same:
-                                (sea_img if kind == "sea" else land_img).save(path, "WEBP", quality=QUALITY, method=6)
+                                (sea_img if kind == "sea" else land_img).save(path, "WEBP", quality=QUALITY, method=4,
+                                                                              alpha_quality=100)
                                 same[kind] = open(path, "rb").read()
                             else:
                                 open(path, "wb").write(same[kind])
                             cnt[kind] += 1
                         else:
                             tm = tm.resize((TILE, TILE), Image.LANCZOS)
-                            Image.composite(land_img, sea_img, tm).save(path, "WEBP", quality=QUALITY, method=6)
+                            Image.composite(land_img, sea_img, tm).save(path, "WEBP", quality=QUALITY, method=4,
+                                                                        alpha_quality=100)
                             cnt["coast"] += 1
                         cnt["files"] += 1
                         cnt["bytes"] += os.path.getsize(path)
         stats.append({"z": z, **cnt})
         log(f"  z{z}: {cnt['files']}장 (바다 {cnt['sea']}, 땅 {cnt['land']}, 해안 {cnt['coast']}) "
             f"{cnt['bytes'] / 1024 / 1024:.2f} MB  ({time.time() - t0:.0f}s)")
+    if a.base_only:
+        stats = json.load(open(os.path.join(OUT, "meta.json"), encoding="utf-8"))["stats"]
     base = render_base(a.src, BASE_W)
     base.save(os.path.join(OUT, "base.webp"), "WEBP", quality=QUALITY, method=6)
     log(f"  base.webp {BASE_W}x{BASE_W // 2} {os.path.getsize(os.path.join(OUT, 'base.webp')) / 1024:.0f} KB")

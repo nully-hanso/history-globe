@@ -22,7 +22,7 @@ export const PATHS = {
   real: { data: 'data/', content: 'content/' },
   fixture: { data: 'dev-fixtures/data/', content: 'dev-fixtures/content/' },
   relief: 'data/relief_toy.webp', // 장난감 지구본 바탕(맑은 파랑 바다 + 크림색 땅). 퀴즈·랜드마크가 쓴다. 원본 위성 지형은 data/relief.webp
-  // 세계 지구본 바탕: 바다·땅 두 색 타일(tools/build_tiles.py, Natural Earth 1:10m 해안선, 웹 메르카토르 512px)
+  // 세계 지구본: 바다 덮개 타일(바다만 불투명) + 밑바탕 두 색 그림(tools/build_tiles.py, Natural Earth 1:10m 해안선, 웹 메르카토르 512px)
   tiles: { dir: 'data/tiles/', base: 'data/tiles/base.webp', maxLevel: 6 },
   koreaSources: 'data/korea/SOURCES.md',
   attribution: 'data/ATTRIBUTION.md',
@@ -56,6 +56,8 @@ export const GLOBE = {
   // 같은 확대 단계에서 돌아다니면 타일이 계속 쌓인다(globe.gl은 줌 아웃할 때만 지움).
   // 512px 타일 한 장 ≈ 1.3MB(그래픽 메모리) → 이만큼 넘으면 한 번 비운다(빈 자리는 밑바탕 구가 잠깐 보임)
   maxTileMeshes: 90,
+  // 바다 덮개 타일 높이: 나라 면(0.005~0.008)과 관계 점선(0.007)보다 위. 해안선은 이 타일이 그린다
+  seaMaskAltitude: 0.009,
 };
 
 /** 사건 핀이 보이는 범위(±햇수): 확대 막대 폭에 따라 */

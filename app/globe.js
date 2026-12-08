@@ -406,10 +406,13 @@ export function createGlobe(container, handlers) {
     }
   }
 
-  // ---- 타일 바탕(바다·땅 두 색) ----
+  // ---- 바다 덮개 타일 ----
   // globe.gl 2.46.2 타일 엔진: 카메라 고도로 단계를 고르고(8/2^i ≤ 고도), 웹 메르카토르 z/x/y를 읽는다.
+  // 타일은 바다만 불투명하고 땅은 투명하다(tools/build_tiles.py). 타일 층 전체를 나라 면보다 위(GLOBE.seaMaskAltitude)로
+  // 띄워서, 바다로 삐져나온 나라 면을 가리고 해안선을 타일이 그리게 한다. 투명한 땅 자리는 alphaTest로 버려서
+  // 깊이도 안 쓰므로 아래 나라 면이 그대로 보인다.
   // 타일을 켜면 globe.gl이 바탕 구(globeImageUrl)를 숨긴다. 대신 타일 엔진 안의 검은 안쪽 구(0.99R)에
-  // 바탕 구 재질을 입혀서, 타일이 오기 전·지운 직후 빈 자리에 검정 대신 거친 지도가 보이게 한다(소스로 확인).
+  // 바탕 구 재질(두 색 밑바탕 그림)을 입혀서, 나라가 없는 땅과 타일이 오기 전 자리에 보이게 한다(소스로 확인).
   let tileEngine = null;
   function findTileEngine() {
     if (tileEngine) return tileEngine;
@@ -421,11 +424,29 @@ export function createGlobe(container, handlers) {
     g.globeTileEngineUrl((x, y, l) => version(`${t.dir}${l}/${x}/${y}.webp`))
       .globeTileEngineMaxLevel(t.maxLevel);
     const eng = findTileEngine();
-    const back = eng && eng.children.find((o) => o.isMesh && o.material && o.material.isMeshBasicMaterial);
+    if (!eng) { if (DEV) console.warn('[globe] 타일 엔진을 못 찾음'); return; }
+    const back = eng.children.find((o) => o.isMesh && o.material && o.material.isMeshBasicMaterial);
     if (back) {
       back.material = g.globeMaterial();
       back.rotation.y = -Math.PI / 2; // 바탕 구와 같은 방향(본초 자오선이 Z축)
-    } else if (DEV) console.warn('[globe] 타일 엔진 안쪽 구를 못 찾음');
+      back.scale.setScalar(1 / (1 + GLOBE.seaMaskAltitude)); // 엔진을 키워도 안쪽 구는 제자리(0.99R)
+    }
+    eng.scale.setScalar(1 + GLOBE.seaMaskAltitude);
+    // 타일 엔진은 그림을 다 읽은 타일을 add()로 붙인다: 그때 재질을 '땅은 버리기'로 바꾼다
+    const add = eng.add.bind(eng);
+    eng.add = (...objs) => {
+      for (const o of objs) {
+        const m = o && o !== back && o.material;
+        if (m && m.map) {
+          m.alphaTest = 0.5; m.transparent = false; m.needsUpdate = true;
+          // 확대하면 엔진은 아래 단계 타일을 depthWrite=false로 뒤에 남긴다. 덮개에서는 그 거친 바다가
+          // 고운 타일의 투명한 땅 자리로 비쳐 보이므로, 뒤로 밀린 타일은 아예 그리지 않는다.
+          let dw = m.depthWrite;
+          Object.defineProperty(m, 'depthWrite', { get: () => dw, set: (v) => { dw = v; m.visible = v !== false; }, configurable: true });
+        }
+      }
+      return add(...objs);
+    };
   }
   function trimTiles() {
     const eng = findTileEngine();
