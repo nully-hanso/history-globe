@@ -66,6 +66,9 @@ let list = [];
 let colored = new Set();
 let cardBox = null;
 let modelViewer = null;
+let inlineModel = null; // 그림 칸 안 3D
+let modelFor = null;    // 지금 칸 안에 올린 카드 id
+let picMode = false;    // 사용자가 '그림으로'를 골랐으면 3D를 띄우지 않는다(묶음 안에서 유지)
 
 const visible = (c) => c.reviewed === true || DEV;
 const lookup = (id) => {
@@ -256,12 +259,49 @@ function renderPic(c) {
   else { hint.textContent = '그림을 눌러 색 찾기'; hint.classList.add('ready'); }
   box.append(hint);
 
+  // 3D 모형: 그림 칸 안에서 바로 돌린다. '그림으로'·'크게' 단추
   if (hasModel(c)) {
-    const m = el('button', 'cbpic-3d', '🧊 3D로 돌려 보기');
-    m.type = 'button';
-    m.addEventListener('click', () => modelViewer.open(c));
-    box.append(m);
+    const bar = el('div', 'cbpic-3dbar');
+    const toggle = el('button', 'cbpic-3d', picMode ? '🧊 3D로 돌려 보기' : '🖼 그림으로');
+    toggle.type = 'button';
+    toggle.addEventListener('click', () => { picMode = !picMode; modelFor = null; renderPic(c); });
+    bar.append(toggle);
+    if (!picMode) {
+      const big = el('button', 'cbpic-3d', '⤢ 크게');
+      big.type = 'button';
+      big.setAttribute('aria-label', '3D 모형 크게 보기');
+      big.addEventListener('click', () => modelViewer.open(c));
+      bar.append(big);
+    }
+    box.append(bar);
   }
+  show3d(hasModel(c) && !picMode ? c : null, isColored);
+}
+
+/** 그림 칸 안 3D 켜고 끄기. 같은 카드면 다시 읽지 않는다 */
+function show3d(c, isColored) {
+  const host = $('cbmodel');
+  host.classList.toggle('colored', !!isColored);
+  if (!c) {
+    if (modelFor) { inlineModel.close(); modelFor = null; }
+    host.hidden = true;
+    $('cbpic').classList.remove('has3d');
+    return;
+  }
+  if (modelFor === c.id) {
+    if (!host.hidden && host.dataset.ready === c.id) {
+      $('cbpic').classList.add('has3d');
+      setBadge3d();
+    }
+    return;
+  }
+  modelFor = c.id;
+  host.dataset.ready = '';
+  inlineModel.open(c);
+}
+function setBadge3d() {
+  const b = $('cbpic').querySelector('.cbpic-after');
+  if (b) b.textContent = '3D · 손가락으로 돌려 보기';
 }
 
 // ---------- 이야기 ----------
@@ -417,7 +457,10 @@ function afterCardBox() {
 function setupSwipe() {
   const stage = $('cbstage');
   let start = null;
-  stage.addEventListener('pointerdown', (e) => { start = { x: e.clientX, y: e.clientY, t: performance.now() }; });
+  stage.addEventListener('pointerdown', (e) => {
+    // 3D 모형을 돌리는 손가락은 카드 넘기기가 아니다
+    start = e.target.closest('.model3d') ? null : { x: e.clientX, y: e.clientY, t: performance.now() };
+  });
   stage.addEventListener('pointerup', (e) => {
     if (!start) return;
     const dx = e.clientX - start.x;
@@ -450,6 +493,23 @@ async function main() {
   const alias = raw.alias || {};
 
   modelViewer = createModelViewer($('modelBox'), { versioned });
+  inlineModel = createModelViewer($('cbmodel'), {
+    versioned,
+    inline: true,
+    zoom: 1.18, // 칸이 낮아 꼭대기가 잘리지 않게 조금 물러서서
+    onReady: (c) => {
+      if (c.id !== modelFor) return;
+      $('cbmodel').dataset.ready = c.id;
+      $('cbpic').classList.add('has3d');
+      setBadge3d();
+    },
+    onFail: (c) => {
+      if (c.id !== modelFor) return;
+      inlineModel.close();
+      $('cbmodel').hidden = true;
+      $('cbpic').classList.remove('has3d');
+    },
+  });
   cardBox = createCardBox($('cardBox'), {
     lookup,
     rels: () => rels,
