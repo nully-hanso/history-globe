@@ -1,0 +1,2076 @@
+{
+  "order": [
+    "Q28405",
+    "Q28511",
+    "Q28370",
+    "Q28428",
+    "Q28456",
+    "Q28084",
+    "Q28322",
+    "Q715257",
+    "Q28208",
+    "Q28179",
+    "Q28233",
+    "Q884",
+    "Q423",
+    "Q7183",
+    "Q7209",
+    "Q7405",
+    "Q9683",
+    "Q7462",
+    "Q12557",
+    "Q7313",
+    "Q9903",
+    "Q8733",
+    "Q736839",
+    "Q205662",
+    "Q177819",
+    "Q389688",
+    "Q2277",
+    "Q12544",
+    "Q12560",
+    "Q28573",
+    "Q698239",
+    "Q699871",
+    "Q188836",
+    "Q15146034",
+    "Q2431480",
+    "Q4958",
+    "Q5066",
+    "Q7427",
+    "Q430309",
+    "Q1154406",
+    "Q188712",
+    "Q128938",
+    "Q62943",
+    "Q11774",
+    "Q33296",
+    "Q201705",
+    "Q234197",
+    "Q35355",
+    "Q10914393",
+    "Q47690",
+    "Q180568",
+    "Q241790",
+    "Q139377",
+    "Q184536",
+    "Q12536",
+    "Q8575586",
+    "Q161205",
+    "Q83958",
+    "Q17167",
+    "Q146246",
+    "Q12548",
+    "Q179876",
+    "Q174193",
+    "Q70972",
+    "Q80702",
+    "Q34266",
+    "Q15180",
+    "Q28567",
+    "Q2608489",
+    "Q30",
+    "Q205466",
+    "Q503585",
+    "Q484104",
+    "Q15242873"
+  ],
+  "keys": {
+    "Q28405": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "more",
+      "review_note",
+      "evidence"
+    ],
+    "Q28511": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "more",
+      "evidence"
+    ],
+    "Q28370": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "more",
+      "review_note",
+      "evidence"
+    ],
+    "Q28428": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "evidence"
+    ],
+    "Q28456": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "evidence"
+    ],
+    "Q28084": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "more",
+      "evidence"
+    ],
+    "Q28322": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "more",
+      "review_note",
+      "evidence"
+    ],
+    "Q715257": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "more",
+      "evidence"
+    ],
+    "Q28208": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "more",
+      "evidence"
+    ],
+    "Q28179": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "more",
+      "evidence"
+    ],
+    "Q28233": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "review_note",
+      "evidence"
+    ],
+    "Q884": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "more",
+      "review_note",
+      "evidence"
+    ],
+    "Q423": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "more",
+      "review_note",
+      "evidence"
+    ],
+    "Q7183": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "evidence"
+    ],
+    "Q7209": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "more",
+      "review_note",
+      "evidence"
+    ],
+    "Q7405": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "evidence"
+    ],
+    "Q9683": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "review_note",
+      "evidence"
+    ],
+    "Q7462": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "evidence"
+    ],
+    "Q12557": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "more",
+      "review_note",
+      "evidence"
+    ],
+    "Q7313": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "review_note",
+      "evidence"
+    ],
+    "Q9903": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "evidence"
+    ],
+    "Q8733": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "more",
+      "review_note",
+      "evidence"
+    ],
+    "Q736839": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "more",
+      "evidence"
+    ],
+    "Q205662": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "review_note",
+      "evidence"
+    ],
+    "Q177819": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "more",
+      "review_note",
+      "evidence"
+    ],
+    "Q389688": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "more",
+      "evidence"
+    ],
+    "Q2277": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "more",
+      "evidence"
+    ],
+    "Q12544": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "more",
+      "review_note",
+      "evidence"
+    ],
+    "Q12560": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "review_note",
+      "evidence"
+    ],
+    "Q28573": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "more",
+      "review_note",
+      "evidence"
+    ],
+    "Q698239": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "more",
+      "review_note",
+      "evidence"
+    ],
+    "Q699871": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "evidence"
+    ],
+    "Q188836": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "more",
+      "review_note",
+      "evidence"
+    ],
+    "Q15146034": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "more",
+      "review_note",
+      "evidence"
+    ],
+    "Q2431480": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "evidence",
+      "more",
+      "review_note"
+    ],
+    "Q4958": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "more",
+      "evidence"
+    ],
+    "Q5066": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "review_note",
+      "evidence"
+    ],
+    "Q7427": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "evidence"
+    ],
+    "Q430309": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "evidence",
+      "review_note"
+    ],
+    "Q1154406": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "more",
+      "review_note",
+      "evidence"
+    ],
+    "Q188712": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "more",
+      "evidence"
+    ],
+    "Q128938": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "more",
+      "evidence"
+    ],
+    "Q62943": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "evidence",
+      "review_note"
+    ],
+    "Q11774": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "evidence",
+      "more",
+      "review_note"
+    ],
+    "Q33296": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "evidence",
+      "review_note"
+    ],
+    "Q201705": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "evidence",
+      "review_note"
+    ],
+    "Q234197": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "evidence",
+      "more",
+      "review_note"
+    ],
+    "Q35355": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "more",
+      "review_note",
+      "evidence"
+    ],
+    "Q10914393": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "evidence"
+    ],
+    "Q47690": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "more",
+      "review_note",
+      "evidence"
+    ],
+    "Q180568": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "more",
+      "evidence"
+    ],
+    "Q241790": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "more",
+      "review_note",
+      "evidence"
+    ],
+    "Q139377": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "more",
+      "review_note",
+      "evidence"
+    ],
+    "Q184536": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "more",
+      "review_note",
+      "evidence"
+    ],
+    "Q12536": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "evidence"
+    ],
+    "Q8575586": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "evidence"
+    ],
+    "Q161205": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "evidence"
+    ],
+    "Q83958": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "evidence"
+    ],
+    "Q17167": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "evidence"
+    ],
+    "Q146246": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "evidence"
+    ],
+    "Q12548": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "more",
+      "evidence"
+    ],
+    "Q179876": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "evidence"
+    ],
+    "Q174193": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "more",
+      "review_note",
+      "evidence"
+    ],
+    "Q70972": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "review_note",
+      "evidence"
+    ],
+    "Q80702": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "more",
+      "review_note",
+      "evidence"
+    ],
+    "Q34266": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "review_note",
+      "evidence"
+    ],
+    "Q15180": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "evidence"
+    ],
+    "Q28567": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "more",
+      "review_note",
+      "evidence"
+    ],
+    "Q2608489": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "more",
+      "review_note",
+      "evidence"
+    ],
+    "Q30": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "more",
+      "evidence"
+    ],
+    "Q205466": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "more",
+      "review_note",
+      "evidence"
+    ],
+    "Q503585": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "more",
+      "review_note",
+      "evidence"
+    ],
+    "Q484104": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "more",
+      "review_note",
+      "evidence"
+    ],
+    "Q15242873": [
+      "qid",
+      "name_ko",
+      "period",
+      "kid_text",
+      "wiki_ko",
+      "influence_note",
+      "reviewed",
+      "more",
+      "review_note",
+      "evidence"
+    ]
+  },
+  "extra": {
+    "Q28405": {
+      "__orig_sources": [
+        {
+          "title": "고조선",
+          "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+          "url": "https://encykorea.aks.ac.kr/Article/E0003937"
+        },
+        {
+          "title": "단군 신화",
+          "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+          "url": "https://encykorea.aks.ac.kr/Article/E0013553"
+        },
+        {
+          "title": "주요사업 소개 — 한국 고중세사 연구",
+          "publisher": "동북아역사재단",
+          "url": "https://www.nahf.or.kr/web/portal/contents/AA010101"
+        }
+      ]
+    },
+    "Q28511": {
+      "__orig_sources": [
+        {
+          "title": "부여",
+          "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+          "url": "https://encykorea.aks.ac.kr/Article/E0024368"
+        },
+        {
+          "title": "주요사업 소개 — 한국 고중세사 연구",
+          "publisher": "동북아역사재단",
+          "url": "https://www.nahf.or.kr/web/portal/contents/AA010101"
+        }
+      ]
+    },
+    "Q28370": {
+      "__orig_sources": [
+        {
+          "title": "고구려",
+          "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+          "url": "https://encykorea.aks.ac.kr/Article/E0003323"
+        },
+        {
+          "title": "주요사업 소개 — 한국 고중세사 연구",
+          "publisher": "동북아역사재단",
+          "url": "https://www.nahf.or.kr/web/portal/contents/AA010101"
+        }
+      ]
+    },
+    "Q28428": {
+      "__orig_sources": [
+        {
+          "title": "백제",
+          "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+          "url": "https://encykorea.aks.ac.kr/Article/E0022355"
+        }
+      ]
+    },
+    "Q28456": {
+      "__orig_sources": [
+        {
+          "title": "신라",
+          "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+          "url": "https://encykorea.aks.ac.kr/Article/E0032800"
+        }
+      ]
+    },
+    "Q28084": {
+      "__orig_sources": [
+        {
+          "title": "가야",
+          "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+          "url": "https://encykorea.aks.ac.kr/Article/E0000257"
+        }
+      ]
+    },
+    "Q28322": {
+      "__orig_sources": [
+        {
+          "title": "발해",
+          "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+          "url": "https://encykorea.aks.ac.kr/Article/E0021626"
+        },
+        {
+          "title": "주요사업 소개 — 한국 고중세사 연구",
+          "publisher": "동북아역사재단",
+          "url": "https://www.nahf.or.kr/web/portal/contents/AA010101"
+        }
+      ]
+    },
+    "Q715257": {
+      "__orig_sources": [
+        {
+          "title": "나당전쟁",
+          "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+          "url": "https://encykorea.aks.ac.kr/Article/E0011307"
+        },
+        {
+          "title": "발해",
+          "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+          "url": "https://encykorea.aks.ac.kr/Article/E0021626"
+        }
+      ]
+    },
+    "Q28208": {
+      "__orig_sources": [
+        {
+          "title": "고려",
+          "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+          "url": "https://encykorea.aks.ac.kr/Article/E0003424"
+        },
+        {
+          "title": "원간섭기",
+          "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+          "url": "https://encykorea.aks.ac.kr/Article/E0070275"
+        }
+      ]
+    },
+    "Q28179": {
+      "__orig_sources": [
+        {
+          "title": "조선",
+          "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+          "url": "https://encykorea.aks.ac.kr/Article/E0051904"
+        },
+        {
+          "title": "세종실록 23년 8월 18일 임오 4번째 기사(호조, 서운관에 측우기 설치 건의)",
+          "publisher": "국사편찬위원회 조선왕조실록",
+          "url": "https://sillok.history.go.kr/id/kda_12308018_004"
+        }
+      ]
+    },
+    "Q28233": {
+      "__orig_sources": [
+        {
+          "title": "대한제국",
+          "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+          "url": "https://encykorea.aks.ac.kr/Article/E0015187"
+        }
+      ]
+    },
+    "Q884": {
+      "__orig_sources": [
+        {
+          "title": "대한민국",
+          "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+          "url": "https://encykorea.aks.ac.kr/Article/E0015002"
+        }
+      ]
+    },
+    "Q423": {
+      "__orig_sources": [
+        {
+          "title": "남북기본합의서와 비핵화공동선언",
+          "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+          "url": "https://encykorea.aks.ac.kr/Article/E0011928"
+        },
+        {
+          "title": "북한",
+          "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+          "url": "https://encykorea.aks.ac.kr/Article/E0024785"
+        }
+      ]
+    },
+    "Q7183": {
+      "__orig_sources": [
+        {
+          "title": "만리장성",
+          "publisher": "한국어 위키백과(보조 근거)",
+          "url": "https://ko.wikipedia.org/wiki/만리장성"
+        },
+        {
+          "title": "Terracotta Army",
+          "publisher": "영어 위키백과(보조 근거)",
+          "url": "https://en.wikipedia.org/wiki/Terracotta_Army"
+        },
+        {
+          "title": "진나라",
+          "publisher": "한국어 위키백과(보조 근거)",
+          "url": "https://ko.wikipedia.org/wiki/진나라"
+        }
+      ]
+    },
+    "Q7209": {
+      "__orig_sources": [
+        {
+          "title": "종이",
+          "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+          "url": "https://encykorea.aks.ac.kr/Article/E0052996"
+        },
+        {
+          "title": "한나라",
+          "publisher": "한국어 위키백과(보조 근거)",
+          "url": "https://ko.wikipedia.org/wiki/한나라"
+        }
+      ]
+    },
+    "Q7405": {
+      "__orig_sources": [
+        {
+          "title": "살수대첩",
+          "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+          "url": "https://encykorea.aks.ac.kr/Article/E0026415"
+        }
+      ]
+    },
+    "Q9683": {
+      "__orig_sources": [
+        {
+          "title": "안시성 전투",
+          "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+          "url": "https://encykorea.aks.ac.kr/Article/E0034848"
+        },
+        {
+          "title": "나당전쟁",
+          "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+          "url": "https://encykorea.aks.ac.kr/Article/E0011307"
+        }
+      ]
+    },
+    "Q7462": {
+      "__orig_sources": [
+        {
+          "title": "Jiaozi (currency)",
+          "publisher": "영어 위키백과(보조 근거)",
+          "url": "https://en.wikipedia.org/wiki/Jiaozi_(currency)"
+        },
+        {
+          "title": "서희",
+          "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+          "url": "https://encykorea.aks.ac.kr/Article/E0028321"
+        }
+      ]
+    },
+    "Q12557": {
+      "__orig_sources": [
+        {
+          "title": "몽고",
+          "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+          "url": "https://encykorea.aks.ac.kr/Article/E0018774"
+        },
+        {
+          "title": "강화천도",
+          "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+          "url": "https://encykorea.aks.ac.kr/Article/E0001532"
+        }
+      ]
+    },
+    "Q7313": {
+      "__orig_sources": [
+        {
+          "title": "몽고",
+          "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+          "url": "https://encykorea.aks.ac.kr/Article/E0018774"
+        },
+        {
+          "title": "원나라",
+          "publisher": "한국어 위키백과(보조 근거)",
+          "url": "https://ko.wikipedia.org/wiki/원나라"
+        }
+      ]
+    },
+    "Q9903": {
+      "__orig_sources": [
+        {
+          "title": "몽고",
+          "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+          "url": "https://encykorea.aks.ac.kr/Article/E0018774"
+        },
+        {
+          "title": "정화의 원정",
+          "publisher": "한국어 위키백과(보조 근거)",
+          "url": "https://ko.wikipedia.org/wiki/정화의_원정"
+        }
+      ]
+    },
+    "Q8733": {
+      "__orig_sources": [
+        {
+          "title": "병자호란",
+          "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+          "url": "https://encykorea.aks.ac.kr/Article/E0023151"
+        },
+        {
+          "title": "Puyi",
+          "publisher": "영어 위키백과(보조 근거)",
+          "url": "https://en.wikipedia.org/wiki/Puyi"
+        }
+      ]
+    },
+    "Q736839": {
+      "__orig_sources": [
+        {
+          "title": "안용복(주석: 막부)",
+          "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+          "url": "https://encykorea.aks.ac.kr/Article/E0034915"
+        },
+        {
+          "title": "가마쿠라 막부",
+          "publisher": "한국어 위키백과(보조 근거)",
+          "url": "https://ko.wikipedia.org/wiki/가마쿠라_막부"
+        },
+        {
+          "title": "Kōtoku-in",
+          "publisher": "영어 위키백과(보조 근거)",
+          "url": "https://en.wikipedia.org/wiki/Kamakura_Daibutsu"
+        }
+      ]
+    },
+    "Q205662": {
+      "__orig_sources": [
+        {
+          "title": "통신사",
+          "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+          "url": "https://encykorea.aks.ac.kr/Article/E0059354"
+        }
+      ]
+    },
+    "Q177819": {
+      "__orig_sources": [
+        {
+          "title": "Old Kingdom | Egyptian history",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/topic/Old-Kingdom-Egyptian-history"
+        },
+        {
+          "title": "이집트 고왕국",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/이집트_고왕국"
+        }
+      ]
+    },
+    "Q389688": {
+      "__orig_sources": [
+        {
+          "title": "Achaemenid Empire",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/topic/Achaemenian-Empire"
+        },
+        {
+          "title": "아케메네스 제국",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/아케메네스_제국"
+        }
+      ]
+    },
+    "Q2277": {
+      "__orig_sources": [
+        {
+          "title": "Roman Empire",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/place/Roman-Empire"
+        },
+        {
+          "title": "로마 제국",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/로마_제국"
+        }
+      ]
+    },
+    "Q12544": {
+      "__orig_sources": [
+        {
+          "title": "Byzantine Empire",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/place/Byzantine-Empire"
+        },
+        {
+          "title": "동로마 제국",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/동로마_제국"
+        }
+      ]
+    },
+    "Q12560": {
+      "__orig_sources": [
+        {
+          "title": "Ottoman Empire",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/place/Ottoman-Empire"
+        },
+        {
+          "title": "오스만 제국",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/오스만_제국"
+        }
+      ]
+    },
+    "Q28573": {
+      "__orig_sources": [
+        {
+          "title": "Inca",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/topic/Inca"
+        },
+        {
+          "title": "Tahuantinsuyu",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/place/Tahuantinsuyu"
+        },
+        {
+          "title": "잉카 제국",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/잉카_제국"
+        },
+        {
+          "title": "Inca Empire",
+          "publisher": "English Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Inca_Empire"
+        }
+      ]
+    },
+    "Q698239": {
+      "__orig_sources": [
+        {
+          "title": "후백제",
+          "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+          "url": "https://encykorea.aks.ac.kr/Article/E0065738"
+        }
+      ]
+    },
+    "Q699871": {
+      "__orig_sources": [
+        {
+          "title": "태봉",
+          "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+          "url": "https://encykorea.aks.ac.kr/Article/E0058942"
+        }
+      ]
+    },
+    "Q188836": {
+      "__orig_sources": [
+        {
+          "title": "위만조선(주석: 흉노)",
+          "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+          "url": "https://encykorea.aks.ac.kr/Article/E0041138"
+        },
+        {
+          "title": "흉노",
+          "publisher": "한국어 위키백과(보조 근거)",
+          "url": "https://ko.wikipedia.org/wiki/흉노"
+        }
+      ]
+    },
+    "Q15146034": {
+      "__orig_sources": [
+        {
+          "title": "고구려",
+          "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+          "url": "https://encykorea.aks.ac.kr/Article/E0003323"
+        },
+        {
+          "title": "돌궐 제국",
+          "publisher": "한국어 위키백과(보조 근거)",
+          "url": "https://ko.wikipedia.org/wiki/돌궐_제국"
+        }
+      ]
+    },
+    "Q2431480": {
+      "__orig_sources": [
+        {
+          "title": "舊唐書 토번전 — 태종이 문성공주를 농찬(弄讚)에게 시집보냄",
+          "publisher": "동북아역사재단 동북아역사넷(중국정사외국전 역주)",
+          "url": "https://contents.nahf.or.kr/item/level.do?levelId=jo.k_0016_0196_0050"
+        },
+        {
+          "title": "舊唐書 토번전 — 기종롱찬의 송주 공격(634~)과 역주",
+          "publisher": "동북아역사재단 동북아역사넷",
+          "url": "https://contents.nahf.or.kr/item/level.do?levelId=jo.k_0016_0196_0040"
+        },
+        {
+          "title": "舊唐書 토번전 — 토번의 기후 및 풍속",
+          "publisher": "동북아역사재단 동북아역사넷",
+          "url": "https://contents.nahf.or.kr/item/level.do?levelId=jo.k_0016_0196_0030"
+        }
+      ]
+    },
+    "Q4958": {
+      "__orig_sources": [
+        {
+          "title": "거란",
+          "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+          "url": "https://encykorea.aks.ac.kr/Article/E0001805"
+        },
+        {
+          "title": "서희",
+          "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+          "url": "https://encykorea.aks.ac.kr/Article/E0028321"
+        },
+        {
+          "title": "구주대첩(귀주 대첩)",
+          "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+          "url": "https://encykorea.aks.ac.kr/Article/E0006043"
+        }
+      ]
+    },
+    "Q5066": {
+      "__orig_sources": [
+        {
+          "title": "여진",
+          "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+          "url": "https://encykorea.aks.ac.kr/Article/E0036518"
+        }
+      ]
+    },
+    "Q7427": {
+      "__orig_sources": [
+        {
+          "title": "Tangut script",
+          "publisher": "영어 위키백과(보조 근거)",
+          "url": "https://en.wikipedia.org/wiki/Tangut_script"
+        },
+        {
+          "title": "서하",
+          "publisher": "한국어 위키백과(보조 근거)",
+          "url": "https://ko.wikipedia.org/wiki/서하"
+        }
+      ]
+    },
+    "Q430309": {
+      "__orig_sources": [
+        {
+          "title": "Văn Miếu – Quốc Tử Giám: Biểu tượng văn hóa Việt Nam",
+          "publisher": "베트남 국립역사박물관(Bảo tàng Lịch sử Quốc gia)",
+          "url": "https://baotanglichsu.vn/vi/Articles/3096/17507/van-mieu-quoc-tu-giam-bieu-tuong-van-hoa-viet-nam.html"
+        },
+        {
+          "title": "Lịch sử di tích (유적의 역사)",
+          "publisher": "문묘-국자감 관리 기관 공식 누리집(vanmieu.gov.vn)",
+          "url": "https://vanmieu.gov.vn/vi/introduction/site-history"
+        }
+      ]
+    },
+    "Q1154406": {
+      "__orig_sources": [
+        {
+          "title": "일본",
+          "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+          "url": "https://encykorea.aks.ac.kr/Article/E0047193"
+        },
+        {
+          "title": "통신사",
+          "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+          "url": "https://encykorea.aks.ac.kr/Article/E0059354"
+        },
+        {
+          "title": "Kinkaku-ji",
+          "publisher": "영어 위키백과(보조 근거)",
+          "url": "https://en.wikipedia.org/wiki/Kinkaku-ji"
+        }
+      ]
+    },
+    "Q188712": {
+      "__orig_sources": [
+        {
+          "title": "한일합병",
+          "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+          "url": "https://encykorea.aks.ac.kr/Article/E0061925"
+        },
+        {
+          "title": "일본",
+          "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+          "url": "https://encykorea.aks.ac.kr/Article/E0047193"
+        },
+        {
+          "title": "Shimbashi Station",
+          "publisher": "영어 위키백과(보조 근거)",
+          "url": "https://en.wikipedia.org/wiki/Shimbashi_Station"
+        }
+      ]
+    },
+    "Q128938": {
+      "__orig_sources": [
+        {
+          "title": "Shang dynasty",
+          "publisher": "영어 위키백과(보조 근거)",
+          "url": "https://en.wikipedia.org/wiki/Shang_dynasty"
+        },
+        {
+          "title": "상나라",
+          "publisher": "한국어 위키백과(보조 근거)",
+          "url": "https://ko.wikipedia.org/wiki/상나라"
+        }
+      ]
+    },
+    "Q62943": {
+      "__orig_sources": [
+        {
+          "title": "인도의 통일(역대 세계사 교과서)",
+          "publisher": "국사편찬위원회 우리역사넷",
+          "url": "https://contents.history.go.kr/front/ta/print.do?levelId=ta_h32_0030_0020_0020_0050"
+        },
+        {
+          "title": "Dhauligiri Hills",
+          "publisher": "인도 정부 관광부 Incredible India",
+          "url": "https://incredibleindia.gov.in/en/odisha/bhubaneswar/dhauligiri-hills"
+        },
+        {
+          "title": "Sarnath Museum",
+          "publisher": "인도 정부 관광부 Incredible India",
+          "url": "https://www.incredibleindia.gov.in/en/uttar-pradesh/varanasi/sarnath-museum"
+        },
+        {
+          "title": "World Heritage Sites – Buddhist Monuments at Sanchi",
+          "publisher": "인도 고고학조사국(ASI)",
+          "url": "https://asi.nic.in/pages/WorldHeritageBuddhistMonumentsatSanchi"
+        }
+      ]
+    },
+    "Q11774": {
+      "__orig_sources": [
+        {
+          "title": "Aryabhata I — Biography",
+          "publisher": "MacTutor History of Mathematics (세인트앤드루스 대학교)",
+          "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Aryabhata_I/"
+        },
+        {
+          "title": "A history of Zero",
+          "publisher": "MacTutor History of Mathematics (세인트앤드루스 대학교)",
+          "url": "https://mathshistory.st-andrews.ac.uk/HistTopics/Zero/"
+        },
+        {
+          "title": "인도의 문화(역대 세계사 교과서)",
+          "publisher": "국사편찬위원회 우리역사넷",
+          "url": "https://contents.history.go.kr/front/ta/print.do?levelId=ta_h32_0050_0040_0010_0020"
+        },
+        {
+          "title": "고대 인도와 중앙 아시아(역대 국사교과서)",
+          "publisher": "국사편찬위원회 우리역사넷",
+          "url": "https://contents.history.go.kr/front/ta/print.do?levelId=ta_m21_0030_0020_0010"
+        }
+      ]
+    },
+    "Q33296": {
+      "__orig_sources": [
+        {
+          "title": "World Heritage Sites – Agra – Taj Mahal",
+          "publisher": "인도 고고학조사국(ASI)",
+          "url": "https://asi.nic.in/pages/WorldHeritageAgra"
+        },
+        {
+          "title": "무굴 제국과 인도(역대 세계사 교과서)",
+          "publisher": "국사편찬위원회 우리역사넷",
+          "url": "https://contents.history.go.kr/front/ta/print.do?levelId=ta_h32_0070_0010_0020_0040"
+        }
+      ]
+    },
+    "Q201705": {
+      "__orig_sources": [
+        {
+          "title": "The Angkor/Khmer Empire (802–1431)",
+          "publisher": "오스트레일리아 국립도서관(NLA) Digital Classroom",
+          "url": "https://library.gov.au/learn/digital-classroom/angkorkhmer-empire-802-1431/rise-angkor-and-khmer-empire"
+        },
+        {
+          "title": "Building Angkor",
+          "publisher": "오스트레일리아 국립도서관(NLA) Digital Classroom",
+          "url": "https://library.gov.au/learn/digital-classroom/angkorkhmer-empire-802-1431/building-angkor"
+        },
+        {
+          "title": "Largest religious structure",
+          "publisher": "Guinness World Records",
+          "url": "https://www.guinnessworldrecords.com/world-records/largest-religious-structure"
+        },
+        {
+          "title": "동남 아시아의 발전(역대 세계사 교과서)",
+          "publisher": "국사편찬위원회 우리역사넷",
+          "url": "https://contents.history.go.kr/front/ta/print.do?levelId=ta_h32_0050_0040_0020_0010"
+        }
+      ]
+    },
+    "Q234197": {
+      "__orig_sources": [
+        {
+          "title": "동남 아시아의 발전(역대 세계사 교과서)",
+          "publisher": "국사편찬위원회 우리역사넷",
+          "url": "https://contents.history.go.kr/front/ta/print.do?levelId=ta_h32_0050_0040_0020_0010"
+        },
+        {
+          "title": "중국문헌을 통해본 중세 동남아의 불교문화(I): 법현과 의정의 저술을 중심으로 (주수완, 『수완나부미』 2-1, 2010)",
+          "publisher": "부산외대 아세안연구원 / KoreaScience(KISTI)",
+          "url": "https://koreascience.or.kr/article/JAKO201014436757867.page"
+        }
+      ]
+    },
+    "Q35355": {
+      "__orig_sources": [
+        {
+          "title": "Sumer",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/place/Sumer"
+        },
+        {
+          "title": "수메르",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/수메르"
+        }
+      ]
+    },
+    "Q10914393": {
+      "__orig_sources": [
+        {
+          "title": "Neo-Assyrian empire",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/place/Neo-Assyrian-Empire"
+        },
+        {
+          "title": "신아시리아 제국",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/신아시리아_제국"
+        }
+      ]
+    },
+    "Q47690": {
+      "__orig_sources": [
+        {
+          "title": "Babylonia",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/place/Babylonia"
+        },
+        {
+          "title": "이슈타르의 문",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/이슈타르의_문"
+        },
+        {
+          "title": "바빌로니아",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/바빌로니아"
+        }
+      ]
+    },
+    "Q180568": {
+      "__orig_sources": [
+        {
+          "title": "New Kingdom | Egyptian history",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/topic/New-Kingdom-Egyptian-history"
+        },
+        {
+          "title": "이집트 신왕국",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/이집트_신왕국"
+        }
+      ]
+    },
+    "Q241790": {
+      "__orig_sources": [
+        {
+          "title": "Kingdom of Kush",
+          "publisher": "English Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Kingdom_of_Kush"
+        },
+        {
+          "title": "쿠시 왕국",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/쿠시_왕국"
+        }
+      ]
+    },
+    "Q139377": {
+      "__orig_sources": [
+        {
+          "title": "Aksum",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/place/Aksum-ancient-kingdom-Africa"
+        },
+        {
+          "title": "Aksumite currency",
+          "publisher": "English Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Aksumite_currency"
+        },
+        {
+          "title": "악숨 왕국",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/악숨_왕국"
+        }
+      ]
+    },
+    "Q184536": {
+      "__orig_sources": [
+        {
+          "title": "Mali | Empire",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/place/Mali-historical-empire-Africa"
+        },
+        {
+          "title": "말리 제국",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/말리_제국"
+        }
+      ]
+    },
+    "Q12536": {
+      "__orig_sources": [
+        {
+          "title": "Abbasid caliphate",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/topic/Abbasid-caliphate"
+        },
+        {
+          "title": "아바스 칼리파국",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/아바스_칼리파국"
+        }
+      ]
+    },
+    "Q8575586": {
+      "__orig_sources": [
+        {
+          "title": "Umayyad dynasty",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/topic/Umayyad-dynasty-Islamic-history"
+        },
+        {
+          "title": "우마이야 칼리파국",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/우마이야_칼리파국"
+        }
+      ]
+    },
+    "Q161205": {
+      "__orig_sources": [
+        {
+          "title": "Safavid dynasty",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/topic/Safavid-dynasty"
+        },
+        {
+          "title": "Naqsh-e Jahan Square",
+          "publisher": "English Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Naqsh-e_Jahan_Square"
+        },
+        {
+          "title": "사파비 왕조",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/사파비_왕조"
+        }
+      ]
+    },
+    "Q83958": {
+      "__orig_sources": [
+        {
+          "title": "Macedonia (ancient kingdom)",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/place/Macedonia-ancient-kingdom-Europe"
+        },
+        {
+          "title": "Bucephalus",
+          "publisher": "English Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Bucephalus"
+        },
+        {
+          "title": "마케도니아 왕국",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/마케도니아_왕국"
+        }
+      ]
+    },
+    "Q17167": {
+      "__orig_sources": [
+        {
+          "title": "Roman Republic",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/place/Roman-Republic"
+        },
+        {
+          "title": "로마 공화국",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/로마_공화국"
+        }
+      ]
+    },
+    "Q146246": {
+      "__orig_sources": [
+        {
+          "title": "Carolingian minuscule",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/art/Carolingian-minuscule"
+        },
+        {
+          "title": "Francia",
+          "publisher": "English Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Francia"
+        },
+        {
+          "title": "프랑크 왕국",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/프랑크_왕국"
+        }
+      ]
+    },
+    "Q12548": {
+      "__orig_sources": [
+        {
+          "title": "Holy Roman Empire",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/place/Holy-Roman-Empire"
+        },
+        {
+          "title": "신성 로마 제국",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/신성_로마_제국"
+        }
+      ]
+    },
+    "Q179876": {
+      "__orig_sources": [
+        {
+          "title": "Tower of London",
+          "publisher": "English Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Tower_of_London"
+        },
+        {
+          "title": "잉글랜드 왕국",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/잉글랜드_왕국"
+        }
+      ]
+    },
+    "Q174193": {
+      "__orig_sources": [
+        {
+          "title": "Stockton and Darlington Railway",
+          "publisher": "English Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Stockton_and_Darlington_Railway"
+        },
+        {
+          "title": "그레이트브리튼 아일랜드 연합왕국",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/그레이트브리튼_아일랜드_연합왕국"
+        }
+      ]
+    },
+    "Q70972": {
+      "__orig_sources": [
+        {
+          "title": "Kingdom of France",
+          "publisher": "English Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Kingdom_of_France"
+        },
+        {
+          "title": "Notre-Dame de Paris",
+          "publisher": "English Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Notre-Dame_de_Paris"
+        },
+        {
+          "title": "프랑스 왕국",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/프랑스_왕국"
+        }
+      ]
+    },
+    "Q80702": {
+      "__orig_sources": [
+        {
+          "title": "Spanish Empire",
+          "publisher": "English Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Spanish_Empire"
+        },
+        {
+          "title": "Columbian exchange",
+          "publisher": "English Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Columbian_exchange"
+        },
+        {
+          "title": "콜럼버스의 교환",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/콜럼버스의_교환"
+        },
+        {
+          "title": "스페인 제국",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/스페인_제국"
+        }
+      ]
+    },
+    "Q34266": {
+      "__orig_sources": [
+        {
+          "title": "Russian Empire",
+          "publisher": "English Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Russian_Empire"
+        },
+        {
+          "title": "Trans-Siberian Railway",
+          "publisher": "English Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Trans-Siberian_Railway"
+        },
+        {
+          "title": "러시아 제국",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/러시아_제국"
+        }
+      ]
+    },
+    "Q15180": {
+      "__orig_sources": [
+        {
+          "title": "Soviet Union",
+          "publisher": "English Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Soviet_Union"
+        },
+        {
+          "title": "소련",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/소련"
+        },
+        {
+          "title": "Sputnik and the Origins of the Space Age",
+          "publisher": "NASA History",
+          "url": "https://www.nasa.gov/history/sputnik/sputorig.html"
+        }
+      ]
+    },
+    "Q28567": {
+      "__orig_sources": [
+        {
+          "title": "Maya civilization",
+          "publisher": "English Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Maya_civilization"
+        },
+        {
+          "title": "마야 문명",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/마야_문명"
+        }
+      ]
+    },
+    "Q2608489": {
+      "__orig_sources": [
+        {
+          "title": "Aztec Empire",
+          "publisher": "English Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Aztec_Empire"
+        },
+        {
+          "title": "Chinampa",
+          "publisher": "English Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Chinampa"
+        },
+        {
+          "title": "Coat of arms of Mexico",
+          "publisher": "English Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Coat_of_arms_of_Mexico"
+        },
+        {
+          "title": "Columbian exchange",
+          "publisher": "English Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Columbian_exchange"
+        }
+      ]
+    },
+    "Q30": {
+      "__orig_sources": [
+        {
+          "title": "미국",
+          "publisher": "한국민족문화대백과사전(한국학중앙연구원)",
+          "url": "https://encykorea.aks.ac.kr/Article/E0019890"
+        },
+        {
+          "title": "Statue of Liberty",
+          "publisher": "English Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Statue_of_Liberty"
+        },
+        {
+          "title": "미국",
+          "publisher": "한국어 위키백과",
+          "url": "https://ko.wikipedia.org/wiki/미국"
+        }
+      ]
+    },
+    "Q205466": {
+      "__orig_sources": [
+        {
+          "title": "동돌궐",
+          "publisher": "한국어 위키백과(보조 근거)",
+          "url": "https://ko.wikipedia.org/wiki/동돌궐"
+        },
+        {
+          "title": "서돌궐",
+          "publisher": "한국어 위키백과(보조 근거)",
+          "url": "https://ko.wikipedia.org/wiki/서돌궐"
+        },
+        {
+          "title": "Eastern Turkic Khaganate",
+          "publisher": "영어 위키백과(보조 근거)",
+          "url": "https://en.wikipedia.org/wiki/Eastern_Turkic_Khaganate"
+        },
+        {
+          "title": "위키데이터 Q205466",
+          "publisher": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q205466"
+        }
+      ]
+    },
+    "Q503585": {
+      "__orig_sources": [
+        {
+          "title": "일제강점기",
+          "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+          "url": "https://encykorea.aks.ac.kr/Article/E0047318"
+        },
+        {
+          "title": "3·1운동",
+          "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+          "url": "https://encykorea.aks.ac.kr/Article/E0026772"
+        },
+        {
+          "title": "대한민국 임시정부",
+          "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+          "url": "https://encykorea.aks.ac.kr/Article/E0015017"
+        },
+        {
+          "title": "1. 대한 민국 정부의 수립 (4차 중학교 국사)",
+          "publisher": "국사편찬위원회 우리역사넷",
+          "url": "https://contents.history.go.kr/mobile/ta/view.do?levelId=ta_m42_0060_0010"
+        }
+      ]
+    },
+    "Q484104": {
+      "__orig_sources": [
+        {
+          "title": "미군정청",
+          "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+          "url": "https://encykorea.aks.ac.kr/Article/E0019891"
+        },
+        {
+          "title": "미소군정기",
+          "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+          "url": "https://encykorea.aks.ac.kr/Article/E0019962"
+        },
+        {
+          "title": "광복 직후의 국내 정세 (7차 고등학교 국사)",
+          "publisher": "국사편찬위원회 우리역사넷",
+          "url": "https://contents.history.go.kr/mobile/ta/view.do?levelId=ta_h71_0040_0050_0040_0010"
+        },
+        {
+          "title": "광복 후 대한민국 정부 수립 (재미있는 초등역사)",
+          "publisher": "국사편찬위원회 우리역사넷",
+          "url": "https://contents.history.go.kr/mobile/eh/view.do?levelId=eh_r0382_0010&code=ganada"
+        }
+      ]
+    },
+    "Q15242873": {
+      "__orig_sources": [
+        {
+          "title": "미소군정기",
+          "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+          "url": "https://encykorea.aks.ac.kr/Article/E0019962"
+        },
+        {
+          "title": "대한민국",
+          "publisher": "한국학중앙연구원 한국민족문화대백과사전",
+          "url": "https://encykorea.aks.ac.kr/Article/E0015002"
+        },
+        {
+          "title": "1. 광복과 분단 (6차 중학교 국사)",
+          "publisher": "국사편찬위원회 우리역사넷",
+          "url": "https://contents.history.go.kr/mobile/ta/view.do?levelId=ta_m62_0080_0010"
+        },
+        {
+          "title": "광복 후 대한민국 정부 수립 (재미있는 초등역사)",
+          "publisher": "국사편찬위원회 우리역사넷",
+          "url": "https://contents.history.go.kr/mobile/eh/view.do?levelId=eh_r0382_0010&code=ganada"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,1157 @@
+{
+  "order": [
+    "e-giza-pyramid-2560",
+    "e-great-wall-qin-214",
+    "e-zhang-qian-silkroad-139",
+    "e-colosseum-80",
+    "e-gwanggaeto-stele-414",
+    "e-salsu-612",
+    "e-samguk-unification-676",
+    "e-tripitaka-koreana-1251",
+    "e-jikji-1377",
+    "e-hunminjeongeum-1446",
+    "e-gutenberg-bible-1455",
+    "e-columbus-1492",
+    "e-hansando-1592",
+    "e-apollo11-1969",
+    "e-seoul-olympics-1988",
+    "e-cheomseongdae-632",
+    "e-bulguksa-751",
+    "e-cheonghaejin-828",
+    "e-gyeongbokgung-1395",
+    "e-cheugugi-1441",
+    "e-hwaseong-1796",
+    "e-daedongyeojido-1861",
+    "e-gyeonginseon-1899",
+    "e-cuneiform-3200",
+    "e-hammurabi-code-1754",
+    "e-olympia-776",
+    "e-parthenon-432",
+    "e-alexandria-331",
+    "e-terracotta-army-210",
+    "e-cai-lun-paper-105",
+    "e-zheng-he-1405",
+    "e-magellan-voyage-1522",
+    "e-galileo-telescope-1609",
+    "e-watt-steam-engine-1769",
+    "e-otis-elevator-1854",
+    "e-eiffel-tower-1889",
+    "e-wright-flyer-1903",
+    "e-panama-canal-1914",
+    "e-sputnik-1957",
+    "e-www-1991",
+    "e-gukchae-bosang-1907",
+    "e-samil-1919",
+    "e-provisional-government-1919",
+    "e-cheongsanri-1920",
+    "e-yuksip-1926",
+    "e-gwangju-students-1929",
+    "e-yun-bonggil-1932",
+    "e-liberation-army-1940",
+    "e-liberation-1945",
+    "e-moscow-conference-1945",
+    "e-joint-commission-1946",
+    "e-north-south-talks-1948",
+    "e-jeju-43-1948",
+    "e-rok-government-1948",
+    "e-yungwan-9seong-1107"
+  ],
+  "keys": {
+    "e-giza-pyramid-2560": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "reviewed"
+    ],
+    "e-great-wall-qin-214": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "reviewed",
+      "review_note"
+    ],
+    "e-zhang-qian-silkroad-139": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "reviewed",
+      "more",
+      "review_note"
+    ],
+    "e-colosseum-80": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "reviewed",
+      "review_note"
+    ],
+    "e-gwanggaeto-stele-414": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "reviewed",
+      "more"
+    ],
+    "e-salsu-612": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "reviewed",
+      "review_note"
+    ],
+    "e-samguk-unification-676": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "reviewed",
+      "more",
+      "review_note"
+    ],
+    "e-tripitaka-koreana-1251": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "reviewed",
+      "more",
+      "review_note"
+    ],
+    "e-jikji-1377": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "reviewed",
+      "more"
+    ],
+    "e-hunminjeongeum-1446": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "reviewed",
+      "more",
+      "review_note"
+    ],
+    "e-gutenberg-bible-1455": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "reviewed",
+      "more"
+    ],
+    "e-columbus-1492": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "reviewed",
+      "more",
+      "review_note"
+    ],
+    "e-hansando-1592": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "reviewed"
+    ],
+    "e-apollo11-1969": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "reviewed",
+      "review_note"
+    ],
+    "e-seoul-olympics-1988": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "reviewed"
+    ],
+    "e-cheomseongdae-632": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "reviewed",
+      "more",
+      "review_note"
+    ],
+    "e-bulguksa-751": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "reviewed",
+      "more",
+      "review_note"
+    ],
+    "e-cheonghaejin-828": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "reviewed"
+    ],
+    "e-gyeongbokgung-1395": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "reviewed"
+    ],
+    "e-cheugugi-1441": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "reviewed",
+      "review_note"
+    ],
+    "e-hwaseong-1796": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "reviewed"
+    ],
+    "e-daedongyeojido-1861": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "reviewed"
+    ],
+    "e-gyeonginseon-1899": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "reviewed"
+    ],
+    "e-cuneiform-3200": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "reviewed",
+      "more",
+      "review_note"
+    ],
+    "e-hammurabi-code-1754": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "reviewed",
+      "more"
+    ],
+    "e-olympia-776": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "reviewed"
+    ],
+    "e-parthenon-432": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "reviewed"
+    ],
+    "e-alexandria-331": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "reviewed"
+    ],
+    "e-terracotta-army-210": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "reviewed"
+    ],
+    "e-cai-lun-paper-105": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "reviewed"
+    ],
+    "e-zheng-he-1405": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "reviewed",
+      "more"
+    ],
+    "e-magellan-voyage-1522": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "reviewed",
+      "more",
+      "review_note"
+    ],
+    "e-galileo-telescope-1609": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "reviewed"
+    ],
+    "e-watt-steam-engine-1769": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "reviewed"
+    ],
+    "e-otis-elevator-1854": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "reviewed"
+    ],
+    "e-eiffel-tower-1889": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "reviewed",
+      "review_note"
+    ],
+    "e-wright-flyer-1903": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "reviewed",
+      "more",
+      "review_note"
+    ],
+    "e-panama-canal-1914": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "reviewed",
+      "more"
+    ],
+    "e-sputnik-1957": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "reviewed"
+    ],
+    "e-www-1991": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "reviewed",
+      "more",
+      "review_note"
+    ],
+    "e-gukchae-bosang-1907": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-samil-1919": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "reviewed"
+    ],
+    "e-provisional-government-1919": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "more",
+      "review_note",
+      "reviewed"
+    ],
+    "e-cheongsanri-1920": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "more",
+      "review_note",
+      "reviewed"
+    ],
+    "e-yuksip-1926": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-gwangju-students-1929": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-yun-bonggil-1932": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-liberation-army-1940": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-liberation-1945": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-moscow-conference-1945": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "more",
+      "review_note",
+      "reviewed"
+    ],
+    "e-joint-commission-1946": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-north-south-talks-1948": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-jeju-43-1948": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "more",
+      "review_note",
+      "reviewed"
+    ],
+    "e-rok-government-1948": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-yungwan-9seong-1107": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "more",
+      "review_note",
+      "reviewed"
+    ]
+  },
+  "extra": {
+    "e-giza-pyramid-2560": {
+      "name_ko": "기자의 대피라미드",
+      "year": -2560,
+      "lat": 29.98,
+      "lng": 31.13,
+      "sources": [
+        "한국어 위키백과 「기자의 대피라미드」 https://ko.wikipedia.org/wiki/기자의_대피라미드"
+      ],
+      "reviewed": true
+    },
+    "e-great-wall-qin-214": {
+      "name_ko": "진시황, 만리장성을 잇다",
+      "year": -214,
+      "lat": 40.35,
+      "lng": 116.01,
+      "sources": [
+        "한국어 위키백과 「만리장성」 https://ko.wikipedia.org/wiki/만리장성",
+        "영어 위키백과 「Badaling」(핀 좌표) https://en.wikipedia.org/wiki/Badaling"
+      ],
+      "reviewed": true,
+      "review_note": "핀은 명나라 때 성벽인 바다링(팔달령)에 있고, 설명 셋째 문장이 '명나라 때 다시 쌓은 것'이라고 밝혀서 README ⚠️ 우려는 해결된다."
+    },
+    "e-zhang-qian-silkroad-139": {
+      "__orig_sources": [
+        "한국어 위키백과 「장건」 https://ko.wikipedia.org/wiki/장건",
+        "한국어 위키백과 「비단길」 https://ko.wikipedia.org/wiki/비단길"
+      ]
+    },
+    "e-colosseum-80": {
+      "name_ko": "콜로세움 완공",
+      "year": 80,
+      "lat": 41.89,
+      "lng": 12.49,
+      "sources": [
+        "한국어 위키백과 「콜로세움」 https://ko.wikipedia.org/wiki/콜로세움"
+      ],
+      "reviewed": true,
+      "review_note": "이름이 '콜로세움 완공'인데 엄밀히는 80년에 문을 열고 82년에 맨 위층을 마저 지었어요. 본문은 '문을 열었어요'라서 정확해요."
+    },
+    "e-gwanggaeto-stele-414": {
+      "__orig_sources": [
+        "한국민족문화대백과사전 「광개토왕릉비」 https://encykorea.aks.ac.kr/Article/E0005058",
+        "한국어 위키백과 「광개토대왕릉비」 https://ko.wikipedia.org/wiki/광개토대왕릉비"
+      ]
+    },
+    "e-salsu-612": {
+      "__orig_sources": [
+        "한국민족문화대백과사전 「살수대첩」 https://encykorea.aks.ac.kr/Article/E0026415",
+        "한국어 위키백과 「살수 대첩」 https://ko.wikipedia.org/wiki/살수_대첩"
+      ]
+    },
+    "e-samguk-unification-676": {
+      "__orig_sources": [
+        "한국민족문화대백과사전 「삼국통일」 https://encykorea.aks.ac.kr/Article/E0026483",
+        "한국민족문화대백과사전 「나당전쟁」 https://encykorea.aks.ac.kr/Article/E0011307"
+      ]
+    },
+    "e-tripitaka-koreana-1251": {
+      "__orig_sources": [
+        "한국민족문화대백과사전 「합천 해인사 대장경판」 https://encykorea.aks.ac.kr/Article/E0062711",
+        "한국어 위키백과 「합천 해인사 대장경판」 https://ko.wikipedia.org/wiki/합천_해인사_대장경판"
+      ]
+    },
+    "e-jikji-1377": {
+      "__orig_sources": [
+        "한국민족문화대백과사전 「직지심체요절 권하」 https://encykorea.aks.ac.kr/Article/E0071845",
+        "한국어 위키백과 「직지심체요절」 https://ko.wikipedia.org/wiki/직지심체요절"
+      ]
+    },
+    "e-hunminjeongeum-1446": {
+      "__orig_sources": [
+        "한국민족문화대백과사전 「훈민정음」 https://encykorea.aks.ac.kr/Article/E0065805",
+        "한국어 위키백과 「훈민정음」 https://ko.wikipedia.org/wiki/훈민정음"
+      ]
+    },
+    "e-gutenberg-bible-1455": {
+      "__orig_sources": [
+        "한국어 위키백과 「구텐베르크 성경」 https://ko.wikipedia.org/wiki/구텐베르크_성경",
+        "한국민족문화대백과사전 「직지심체요절 권하」 https://encykorea.aks.ac.kr/Article/E0071845"
+      ]
+    },
+    "e-columbus-1492": {
+      "__orig_sources": [
+        "한국어 위키백과 「크리스토퍼 콜럼버스」 https://ko.wikipedia.org/wiki/크리스토퍼_콜럼버스",
+        "한국어 위키백과 「산살바도르섬」 https://ko.wikipedia.org/wiki/산살바도르섬"
+      ]
+    },
+    "e-hansando-1592": {
+      "__orig_sources": [
+        "한국민족문화대백과사전 「한산도대첩」 https://encykorea.aks.ac.kr/Article/E0061676",
+        "한국어 위키백과 「한산도 대첩」 https://ko.wikipedia.org/wiki/한산도_대첩"
+      ]
+    },
+    "e-apollo11-1969": {
+      "__orig_sources": [
+        "NASA 「Apollo 11」 https://www.nasa.gov/mission/apollo-11/",
+        "한국어 위키백과 「아폴로 11호」 https://ko.wikipedia.org/wiki/아폴로_11호"
+      ]
+    },
+    "e-seoul-olympics-1988": {
+      "__orig_sources": [
+        "한국민족문화대백과사전 「서울올림픽대회」 https://encykorea.aks.ac.kr/Article/E0028046",
+        "한국어 위키백과 「1988년 하계 올림픽」 https://ko.wikipedia.org/wiki/1988년_하계_올림픽"
+      ]
+    },
+    "e-cheomseongdae-632": {
+      "__orig_sources": [
+        "한국민족문화대백과사전 「경주 첨성대」 https://encykorea.aks.ac.kr/Article/E0002925",
+        "한국어 위키백과 「첨성대」 https://ko.wikipedia.org/wiki/첨성대"
+      ]
+    },
+    "e-bulguksa-751": {
+      "name_ko": "불국사와 석굴암을 크게 짓다",
+      "year": 751,
+      "lat": 35.79,
+      "lng": 129.33,
+      "sources": [
+        "한국민족문화대백과사전 「경주 불국사」 https://encykorea.aks.ac.kr/Article/E0024933",
+        "한국어 위키백과 「불국사」 https://ko.wikipedia.org/wiki/불국사"
+      ],
+      "reviewed": true,
+      "more": [
+        {
+          "title": "경주 불국사 (한국민족문화대백과사전)",
+          "url": "https://encykorea.aks.ac.kr/Article/E0024933",
+          "kind": "encyclopedia",
+          "note": "석가탑에서 나온 문서를 근거로 742년(경덕왕 즉위년)에 두 탑 공사를 시작했다고 보는 견해를 볼 수 있어요"
+        }
+      ],
+      "review_note": "연도는 교과서에 가장 널리 쓰이는 『삼국유사』의 751년이고, 본문도 '『삼국유사』에 전해져요'라고 출처를 밝혔어요. 742년 착공설은 '더 볼거리'에 있어요."
+    },
+    "e-cheonghaejin-828": {
+      "__orig_sources": [
+        "한국민족문화대백과사전 「완도 청해진 유적」 https://encykorea.aks.ac.kr/Article/E0048392",
+        "한국어 위키백과 「청해진」 https://ko.wikipedia.org/wiki/청해진"
+      ]
+    },
+    "e-gyeongbokgung-1395": {
+      "name_ko": "경복궁을 짓다",
+      "year": 1395,
+      "lat": 37.58,
+      "lng": 126.98,
+      "sources": [
+        "한국민족문화대백과사전 「경복궁」 https://encykorea.aks.ac.kr/Article/E0002434",
+        "한국어 위키백과 「경복궁」 https://ko.wikipedia.org/wiki/경복궁"
+      ],
+      "reviewed": true
+    },
+    "e-cheugugi-1441": {
+      "__orig_sources": [
+        "국사편찬위원회 조선왕조실록 「세종실록 23년 4월 29일」 https://sillok.history.go.kr/id/kda_12304029_001",
+        "국사편찬위원회 조선왕조실록 「세종실록 23년 8월 18일 — 호조에서 서운관에 측우기를 설치할 것을 건의하다」 https://sillok.history.go.kr/id/kda_12308018_004",
+        "한국어 위키백과 「측우기」 https://ko.wikipedia.org/wiki/측우기"
+      ]
+    },
+    "e-hwaseong-1796": {
+      "name_ko": "수원 화성 완성",
+      "year": 1796,
+      "lat": 37.28,
+      "lng": 127.01,
+      "sources": [
+        "한국민족문화대백과사전 「수원 화성」 https://encykorea.aks.ac.kr/Article/E0064671",
+        "한국어 위키백과 「수원 화성」 https://ko.wikipedia.org/wiki/수원_화성"
+      ],
+      "reviewed": true
+    },
+    "e-daedongyeojido-1861": {
+      "__orig_sources": [
+        "한국민족문화대백과사전 「대동여지도」 https://encykorea.aks.ac.kr/Article/E0014266",
+        "한국어 위키백과 「대동여지도」 https://ko.wikipedia.org/wiki/대동여지도"
+      ]
+    },
+    "e-gyeonginseon-1899": {
+      "__orig_sources": [
+        "한국민족문화대백과사전 「경인선」 https://encykorea.aks.ac.kr/Article/E0002748",
+        "한국어 위키백과 「경인선」 https://ko.wikipedia.org/wiki/경인선"
+      ]
+    },
+    "e-cuneiform-3200": {
+      "__orig_sources": [
+        "한국어 위키백과 「쐐기 문자」 https://ko.wikipedia.org/wiki/쐐기_문자"
+      ]
+    },
+    "e-hammurabi-code-1754": {
+      "__orig_sources": [
+        "한국어 위키백과 「함무라비 법전」 https://ko.wikipedia.org/wiki/함무라비_법전"
+      ]
+    },
+    "e-olympia-776": {
+      "__orig_sources": [
+        "한국어 위키백과 「고대 올림픽」 https://ko.wikipedia.org/wiki/고대_올림픽"
+      ]
+    },
+    "e-parthenon-432": {
+      "name_ko": "파르테논 신전 완성",
+      "year": -432,
+      "lat": 37.97,
+      "lng": 23.73,
+      "sources": [
+        "한국어 위키백과 「파르테논 신전」 https://ko.wikipedia.org/wiki/파르테논_신전"
+      ],
+      "reviewed": true
+    },
+    "e-alexandria-331": {
+      "__orig_sources": [
+        "한국어 위키백과 「알렉산드리아」 https://ko.wikipedia.org/wiki/알렉산드리아"
+      ]
+    },
+    "e-terracotta-army-210": {
+      "name_ko": "진시황의 병마용",
+      "year": -210,
+      "lat": 34.39,
+      "lng": 109.27,
+      "sources": [
+        "한국어 위키백과 「병마용」 https://ko.wikipedia.org/wiki/병마용",
+        "한국어 위키백과 「진시황릉」 https://ko.wikipedia.org/wiki/진시황릉"
+      ],
+      "reviewed": true
+    },
+    "e-cai-lun-paper-105": {
+      "__orig_sources": [
+        "한국어 위키백과 「채륜」 https://ko.wikipedia.org/wiki/채륜",
+        "한국민족문화대백과사전 「종이」 https://encykorea.aks.ac.kr/Article/E0052996"
+      ]
+    },
+    "e-zheng-he-1405": {
+      "__orig_sources": [
+        "한국어 위키백과 「정화의 원정」 https://ko.wikipedia.org/wiki/정화의_원정"
+      ]
+    },
+    "e-magellan-voyage-1522": {
+      "__orig_sources": [
+        "한국어 위키백과 「페르디난드 마젤란」 https://ko.wikipedia.org/wiki/페르디난드_마젤란"
+      ]
+    },
+    "e-galileo-telescope-1609": {
+      "__orig_sources": [
+        "한국어 위키백과 「갈릴레오 갈릴레이」 https://ko.wikipedia.org/wiki/갈릴레오_갈릴레이"
+      ]
+    },
+    "e-watt-steam-engine-1769": {
+      "__orig_sources": [
+        "한국어 위키백과 「제임스 와트」 https://ko.wikipedia.org/wiki/제임스_와트"
+      ]
+    },
+    "e-otis-elevator-1854": {
+      "__orig_sources": [
+        "한국어 위키백과 「엘리샤 오티스」 https://ko.wikipedia.org/wiki/엘리샤_오티스"
+      ]
+    },
+    "e-eiffel-tower-1889": {
+      "name_ko": "에펠탑 완공",
+      "year": 1889,
+      "lat": 48.86,
+      "lng": 2.29,
+      "sources": [
+        "한국어 위키백과 「에펠탑」 https://ko.wikipedia.org/wiki/에펠탑"
+      ],
+      "reviewed": true,
+      "review_note": "높이 324미터는 안테나를 더한 한때의 값이라, 1889년 완공 때 높이(공식 누리집 약 312미터)로 고쳤어요. 지금은 안테나까지 약 330미터예요."
+    },
+    "e-wright-flyer-1903": {
+      "__orig_sources": [
+        "한국어 위키백과 「라이트 형제」 https://ko.wikipedia.org/wiki/라이트_형제"
+      ]
+    },
+    "e-panama-canal-1914": {
+      "name_ko": "파나마 운하 개통",
+      "year": 1914,
+      "lat": 9.08,
+      "lng": -79.68,
+      "sources": [
+        "한국어 위키백과 「파나마 운하」 https://ko.wikipedia.org/wiki/파나마_운하"
+      ],
+      "reviewed": true,
+      "more": [
+        {
+          "title": "Panama Canal",
+          "url": "https://www.britannica.com/topic/Panama-Canal",
+          "kind": "encyclopedia",
+          "note": "운하는 미국이 지어 오래 관리했고, 1999년 12월 31일 파나마가 모든 관리권을 돌려받았어요."
+        }
+      ]
+    },
+    "e-sputnik-1957": {
+      "__orig_sources": [
+        "한국어 위키백과 「스푸트니크 1호」 https://ko.wikipedia.org/wiki/스푸트니크_1호"
+      ]
+    },
+    "e-www-1991": {
+      "__orig_sources": [
+        "한국어 위키백과 「월드 와이드 웹」 https://ko.wikipedia.org/wiki/월드_와이드_웹",
+        "한국어 위키백과 「팀 버너스리」 https://ko.wikipedia.org/wiki/팀_버너스리"
+      ]
+    },
+    "e-gukchae-bosang-1907": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「국채보상운동」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0006527"
+        }
+      ]
+    },
+    "e-samil-1919": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「3·1운동」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0026772"
+        },
+        {
+          "title": "국사편찬위원회 우리역사넷 「독립 운동의 전개」(한국문화사 14)",
+          "url": "https://contents.history.go.kr/mobile/km/view.do?levelId=km_014_0070_0060_0010"
+        }
+      ]
+    },
+    "e-provisional-government-1919": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「대한민국 임시정부」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0015017"
+        },
+        {
+          "title": "국사편찬위원회 우리역사넷 「대한 민국 임시 정부의 수립과 활동」(4차 고등학교 국사)",
+          "url": "https://contents.history.go.kr/mobile/ta/view.do?levelId=ta_h42_0040_0030_0040"
+        }
+      ]
+    },
+    "e-cheongsanri-1920": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「청산리대첩」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0056468"
+        },
+        {
+          "title": "한국민족문화대백과사전 「봉오동전투」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0023974"
+        }
+      ]
+    },
+    "e-yuksip-1926": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「6·10만세운동」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0042124"
+        }
+      ]
+    },
+    "e-gwangju-students-1929": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「광주학생운동」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0005301"
+        },
+        {
+          "title": "한국민족문화대백과사전 「학생독립운동기념일」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0060871"
+        }
+      ]
+    },
+    "e-yun-bonggil-1932": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「훙커우공원 의거」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0065823"
+        },
+        {
+          "title": "한국민족문화대백과사전 「윤봉길」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0042345"
+        }
+      ]
+    },
+    "e-liberation-army-1940": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「한국광복군」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0005134"
+        }
+      ]
+    },
+    "e-liberation-1945": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「8·15광복」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0059769"
+        },
+        {
+          "title": "국사편찬위원회 우리역사넷 「1. 광복과 분단」(6차 중학교 국사)",
+          "url": "https://contents.history.go.kr/mobile/ta/view.do?levelId=ta_m62_0080_0010"
+        }
+      ]
+    },
+    "e-moscow-conference-1945": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「모스크바 삼상회의」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0066402"
+        },
+        {
+          "title": "국사편찬위원회 우리역사넷 「신탁 통치 문제」(7차 중학교 국사)",
+          "url": "https://contents.history.go.kr/mobile/ta/view.do?levelId=ta_m71_0110_0010_0020_0020"
+        },
+        {
+          "title": "국사편찬위원회 우리역사넷 「광복 후 대한민국 정부 수립」(재미있는 초등역사)",
+          "url": "https://contents.history.go.kr/mobile/eh/view.do?levelId=eh_r0382_0010&code=ganada"
+        }
+      ]
+    },
+    "e-joint-commission-1946": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「미소공동위원회」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0019961"
+        },
+        {
+          "title": "한국민족문화대백과사전 「덕수궁」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0015361"
+        },
+        {
+          "title": "국사편찬위원회 우리역사넷 「광복 후 대한민국 정부 수립」(재미있는 초등역사)",
+          "url": "https://contents.history.go.kr/mobile/eh/view.do?levelId=eh_r0382_0010&code=ganada"
+        }
+      ]
+    },
+    "e-north-south-talks-1948": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「남북협상」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0011936"
+        },
+        {
+          "title": "국사편찬위원회 우리역사넷 「광복 후 대한민국 정부 수립」(재미있는 초등역사)",
+          "url": "https://contents.history.go.kr/mobile/eh/view.do?levelId=eh_r0382_0010&code=ganada"
+        }
+      ]
+    },
+    "e-jeju-43-1948": {
+      "__orig_sources": [
+        {
+          "title": "제주4·3평화재단 「제주 4·3사건 진상조사보고서」(정부 보고서의 정의 소개)",
+          "url": "https://jeju43peace.or.kr/kor/sub01_01_01.do"
+        },
+        {
+          "title": "한국민족문화대백과사전 「제주4·3사건」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0051439"
+        },
+        {
+          "title": "국사편찬위원회 우리역사넷 「광복 후 대한민국 정부 수립」(재미있는 초등역사)",
+          "url": "https://contents.history.go.kr/mobile/eh/view.do?levelId=eh_r0382_0010&code=ganada"
+        }
+      ]
+    },
+    "e-rok-government-1948": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「5·10 총선거」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0038395"
+        },
+        {
+          "title": "한국민족문화대백과사전 「대한민국」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0015002"
+        },
+        {
+          "title": "국사편찬위원회 우리역사넷 「광복 후 대한민국 정부 수립」(재미있는 초등역사)",
+          "url": "https://contents.history.go.kr/mobile/eh/view.do?levelId=eh_r0382_0010&code=ganada"
+        },
+        {
+          "title": "국가기록원 오늘의 기록 「1948년 정부수립 경축식」",
+          "url": "https://theme.archives.go.kr/next/daily/viewMain.do?selectDay=20120815"
+        }
+      ]
+    },
+    "e-yungwan-9seong-1107": {
+      "__orig_sources": [
+        {
+          "title": "우리역사넷 교과서 용어해설 「9성」(국사편찬위원회)",
+          "url": "https://contents.history.go.kr/front/tg/view.do?treeId=0100&levelId=tg_002_1050"
+        },
+        {
+          "title": "우리역사넷 「윤관의 9성 설치」 1107년(국사편찬위원회)",
+          "url": "https://contents.history.go.kr/mobile/kc/view.do?levelId=kc_i201250&code=kc_age_20"
+        },
+        {
+          "title": "한국민족문화대백과사전 「구성(九城)」(송용덕 집필)",
+          "url": "https://encykorea.aks.ac.kr/Article/E0005847"
+        },
+        {
+          "title": "우리역사넷 7차 중학교 국사 「동북 9성의 축조」",
+          "url": "https://contents.history.go.kr/mobile/mid/ta_m71_0050_0010_0030_0030"
+        }
+      ]
+    }
+  }
+}

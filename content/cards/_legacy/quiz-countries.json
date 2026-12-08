@@ -1,0 +1,679 @@
+{
+  "order": [
+    "KR",
+    "JP",
+    "CN",
+    "MN",
+    "VN",
+    "TH",
+    "PH",
+    "ID",
+    "MY",
+    "IN",
+    "PK",
+    "NP",
+    "IR",
+    "IQ",
+    "SA",
+    "TR",
+    "KZ",
+    "GB",
+    "FR",
+    "DE",
+    "IT",
+    "ES",
+    "PT",
+    "GR",
+    "RU",
+    "UA",
+    "PL",
+    "CZ",
+    "HU",
+    "AT",
+    "BE",
+    "NL",
+    "DK",
+    "SE",
+    "NO",
+    "FI",
+    "IE",
+    "EG",
+    "MA",
+    "KE",
+    "ET",
+    "NG",
+    "GH",
+    "US",
+    "CA",
+    "MX",
+    "CU",
+    "BR",
+    "AR",
+    "CL",
+    "PE",
+    "CO",
+    "AU",
+    "NZ"
+  ],
+  "keys": {
+    "KR": [
+      "iso",
+      "name_ko",
+      "capital_ko",
+      "region",
+      "kid_text",
+      "center"
+    ],
+    "JP": [
+      "iso",
+      "name_ko",
+      "capital_ko",
+      "region",
+      "kid_text",
+      "center"
+    ],
+    "CN": [
+      "iso",
+      "name_ko",
+      "capital_ko",
+      "region",
+      "kid_text",
+      "center"
+    ],
+    "MN": [
+      "iso",
+      "name_ko",
+      "capital_ko",
+      "region",
+      "kid_text",
+      "center"
+    ],
+    "VN": [
+      "iso",
+      "name_ko",
+      "capital_ko",
+      "region",
+      "kid_text",
+      "center"
+    ],
+    "TH": [
+      "iso",
+      "name_ko",
+      "capital_ko",
+      "region",
+      "kid_text",
+      "center"
+    ],
+    "PH": [
+      "iso",
+      "name_ko",
+      "capital_ko",
+      "region",
+      "kid_text",
+      "center"
+    ],
+    "ID": [
+      "iso",
+      "name_ko",
+      "capital_ko",
+      "region",
+      "kid_text",
+      "center"
+    ],
+    "MY": [
+      "iso",
+      "name_ko",
+      "capital_ko",
+      "region",
+      "kid_text",
+      "center"
+    ],
+    "IN": [
+      "iso",
+      "name_ko",
+      "capital_ko",
+      "region",
+      "kid_text",
+      "center"
+    ],
+    "PK": [
+      "iso",
+      "name_ko",
+      "capital_ko",
+      "region",
+      "kid_text",
+      "center"
+    ],
+    "NP": [
+      "iso",
+      "name_ko",
+      "capital_ko",
+      "region",
+      "kid_text",
+      "center"
+    ],
+    "IR": [
+      "iso",
+      "name_ko",
+      "capital_ko",
+      "region",
+      "kid_text",
+      "center"
+    ],
+    "IQ": [
+      "iso",
+      "name_ko",
+      "capital_ko",
+      "region",
+      "kid_text",
+      "center"
+    ],
+    "SA": [
+      "iso",
+      "name_ko",
+      "capital_ko",
+      "region",
+      "kid_text",
+      "center"
+    ],
+    "TR": [
+      "iso",
+      "name_ko",
+      "capital_ko",
+      "region",
+      "kid_text",
+      "center"
+    ],
+    "KZ": [
+      "iso",
+      "name_ko",
+      "capital_ko",
+      "region",
+      "kid_text",
+      "center"
+    ],
+    "GB": [
+      "iso",
+      "name_ko",
+      "capital_ko",
+      "region",
+      "kid_text",
+      "center"
+    ],
+    "FR": [
+      "iso",
+      "name_ko",
+      "capital_ko",
+      "region",
+      "kid_text",
+      "center"
+    ],
+    "DE": [
+      "iso",
+      "name_ko",
+      "capital_ko",
+      "region",
+      "kid_text",
+      "center"
+    ],
+    "IT": [
+      "iso",
+      "name_ko",
+      "capital_ko",
+      "region",
+      "kid_text",
+      "center"
+    ],
+    "ES": [
+      "iso",
+      "name_ko",
+      "capital_ko",
+      "region",
+      "kid_text",
+      "center"
+    ],
+    "PT": [
+      "iso",
+      "name_ko",
+      "capital_ko",
+      "region",
+      "kid_text",
+      "center"
+    ],
+    "GR": [
+      "iso",
+      "name_ko",
+      "capital_ko",
+      "region",
+      "kid_text",
+      "center"
+    ],
+    "RU": [
+      "iso",
+      "name_ko",
+      "capital_ko",
+      "region",
+      "kid_text",
+      "center"
+    ],
+    "UA": [
+      "iso",
+      "name_ko",
+      "capital_ko",
+      "region",
+      "kid_text",
+      "center"
+    ],
+    "PL": [
+      "iso",
+      "name_ko",
+      "capital_ko",
+      "region",
+      "kid_text",
+      "center"
+    ],
+    "CZ": [
+      "iso",
+      "name_ko",
+      "capital_ko",
+      "region",
+      "kid_text",
+      "center"
+    ],
+    "HU": [
+      "iso",
+      "name_ko",
+      "capital_ko",
+      "region",
+      "kid_text",
+      "center"
+    ],
+    "AT": [
+      "iso",
+      "name_ko",
+      "capital_ko",
+      "region",
+      "kid_text",
+      "center"
+    ],
+    "BE": [
+      "iso",
+      "name_ko",
+      "capital_ko",
+      "region",
+      "kid_text",
+      "center"
+    ],
+    "NL": [
+      "iso",
+      "name_ko",
+      "capital_ko",
+      "region",
+      "kid_text",
+      "center"
+    ],
+    "DK": [
+      "iso",
+      "name_ko",
+      "capital_ko",
+      "region",
+      "kid_text",
+      "center"
+    ],
+    "SE": [
+      "iso",
+      "name_ko",
+      "capital_ko",
+      "region",
+      "kid_text",
+      "center"
+    ],
+    "NO": [
+      "iso",
+      "name_ko",
+      "capital_ko",
+      "region",
+      "kid_text",
+      "center"
+    ],
+    "FI": [
+      "iso",
+      "name_ko",
+      "capital_ko",
+      "region",
+      "kid_text",
+      "center"
+    ],
+    "IE": [
+      "iso",
+      "name_ko",
+      "capital_ko",
+      "region",
+      "kid_text",
+      "center"
+    ],
+    "EG": [
+      "iso",
+      "name_ko",
+      "capital_ko",
+      "region",
+      "kid_text",
+      "center"
+    ],
+    "MA": [
+      "iso",
+      "name_ko",
+      "capital_ko",
+      "region",
+      "kid_text",
+      "center"
+    ],
+    "KE": [
+      "iso",
+      "name_ko",
+      "capital_ko",
+      "region",
+      "kid_text",
+      "center"
+    ],
+    "ET": [
+      "iso",
+      "name_ko",
+      "capital_ko",
+      "region",
+      "kid_text",
+      "center"
+    ],
+    "NG": [
+      "iso",
+      "name_ko",
+      "capital_ko",
+      "region",
+      "kid_text",
+      "center"
+    ],
+    "GH": [
+      "iso",
+      "name_ko",
+      "capital_ko",
+      "region",
+      "kid_text",
+      "center"
+    ],
+    "US": [
+      "iso",
+      "name_ko",
+      "capital_ko",
+      "region",
+      "kid_text",
+      "center"
+    ],
+    "CA": [
+      "iso",
+      "name_ko",
+      "capital_ko",
+      "region",
+      "kid_text",
+      "center"
+    ],
+    "MX": [
+      "iso",
+      "name_ko",
+      "capital_ko",
+      "region",
+      "kid_text",
+      "center"
+    ],
+    "CU": [
+      "iso",
+      "name_ko",
+      "capital_ko",
+      "region",
+      "kid_text",
+      "center"
+    ],
+    "BR": [
+      "iso",
+      "name_ko",
+      "capital_ko",
+      "region",
+      "kid_text",
+      "center"
+    ],
+    "AR": [
+      "iso",
+      "name_ko",
+      "capital_ko",
+      "region",
+      "kid_text",
+      "center"
+    ],
+    "CL": [
+      "iso",
+      "name_ko",
+      "capital_ko",
+      "region",
+      "kid_text",
+      "center"
+    ],
+    "PE": [
+      "iso",
+      "name_ko",
+      "capital_ko",
+      "region",
+      "kid_text",
+      "center"
+    ],
+    "CO": [
+      "iso",
+      "name_ko",
+      "capital_ko",
+      "region",
+      "kid_text",
+      "center"
+    ],
+    "AU": [
+      "iso",
+      "name_ko",
+      "capital_ko",
+      "region",
+      "kid_text",
+      "center"
+    ],
+    "NZ": [
+      "iso",
+      "name_ko",
+      "capital_ko",
+      "region",
+      "kid_text",
+      "center"
+    ]
+  },
+  "extra": {
+    "KR": {
+      "region": "아시아",
+      "kid_text": "우리가 사는 나라예요. 한글이라는 우리 글자를 쓰고, 김치와 한복이 유명해요. 사계절이 뚜렷해서 봄에는 꽃이, 가을에는 단풍이 예뻐요.",
+      "center": [
+        36.5,
+        127.8
+      ]
+    },
+    "JP": {
+      "region": "아시아"
+    },
+    "CN": {
+      "region": "아시아"
+    },
+    "MN": {
+      "region": "아시아"
+    },
+    "VN": {
+      "region": "아시아"
+    },
+    "TH": {
+      "region": "아시아"
+    },
+    "PH": {
+      "region": "아시아"
+    },
+    "ID": {
+      "region": "아시아"
+    },
+    "MY": {
+      "region": "아시아"
+    },
+    "IN": {
+      "region": "아시아"
+    },
+    "PK": {
+      "region": "아시아"
+    },
+    "NP": {
+      "region": "아시아"
+    },
+    "IR": {
+      "region": "아시아"
+    },
+    "IQ": {
+      "region": "아시아"
+    },
+    "SA": {
+      "region": "아시아"
+    },
+    "TR": {
+      "region": "아시아"
+    },
+    "KZ": {
+      "region": "아시아"
+    },
+    "GB": {
+      "region": "유럽"
+    },
+    "FR": {
+      "region": "유럽"
+    },
+    "DE": {
+      "region": "유럽"
+    },
+    "IT": {
+      "region": "유럽"
+    },
+    "ES": {
+      "region": "유럽"
+    },
+    "PT": {
+      "region": "유럽"
+    },
+    "GR": {
+      "region": "유럽"
+    },
+    "RU": {
+      "region": "유럽"
+    },
+    "UA": {
+      "region": "유럽"
+    },
+    "PL": {
+      "region": "유럽"
+    },
+    "CZ": {
+      "region": "유럽"
+    },
+    "HU": {
+      "region": "유럽"
+    },
+    "AT": {
+      "region": "유럽"
+    },
+    "BE": {
+      "region": "유럽"
+    },
+    "NL": {
+      "region": "유럽"
+    },
+    "DK": {
+      "region": "유럽"
+    },
+    "SE": {
+      "region": "유럽"
+    },
+    "NO": {
+      "region": "유럽"
+    },
+    "FI": {
+      "region": "유럽"
+    },
+    "IE": {
+      "region": "유럽"
+    },
+    "EG": {
+      "region": "아프리카"
+    },
+    "MA": {
+      "region": "아프리카"
+    },
+    "KE": {
+      "region": "아프리카"
+    },
+    "ET": {
+      "region": "아프리카"
+    },
+    "NG": {
+      "region": "아프리카"
+    },
+    "GH": {
+      "region": "아프리카"
+    },
+    "US": {
+      "region": "아메리카",
+      "kid_text": "북아메리카에 있는 큰 나라예요. 50개의 주가 모여 한 나라를 이루어요. 뉴욕에 있는 자유의 여신상이 유명해요.",
+      "center": [
+        39.5,
+        -98.5
+      ]
+    },
+    "CA": {
+      "region": "아메리카"
+    },
+    "MX": {
+      "region": "아메리카"
+    },
+    "CU": {
+      "region": "아메리카"
+    },
+    "BR": {
+      "region": "아메리카"
+    },
+    "AR": {
+      "region": "아메리카"
+    },
+    "CL": {
+      "region": "아메리카"
+    },
+    "PE": {
+      "region": "아메리카"
+    },
+    "CO": {
+      "region": "아메리카"
+    },
+    "AU": {
+      "region": "오세아니아"
+    },
+    "NZ": {
+      "region": "오세아니아"
+    }
+  },
+  "top": {
+    "note": "수도·랜드마크 위치는 널리 확립된 사실만 골랐다. 표기는 외교부 국가 정보(튀르키예, 키이우 등)를 따른다. 법으로 정한 수도가 없는 스위스는 뺐고, 네덜란드는 헌법상 수도 암스테르담. kid_text는 6살에게 읽어 주는 2~3문장(널리 알려진 사실만). center는 [위도, 경도] 대략의 나라 가운데(지도판 자리·지구본 이동용, regions 자료가 있으면 그 bbox 가운데를 쓴다).",
+    "extra_names": {
+      "KH": "캄보디아",
+      "PA": "파나마",
+      "JO": "요르단"
+    }
+  },
+  "top_keys": [
+    "note",
+    "countries",
+    "extra_names"
+  ]
+}

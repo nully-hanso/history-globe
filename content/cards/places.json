@@ -1,0 +1,4561 @@
+[
+  {
+    "id": "l-cheomseongdae",
+    "type": "place",
+    "name_ko": "첨성대",
+    "when": {
+      "from": 632,
+      "to": 632,
+      "text": "632~647년 무렵(선덕여왕 때)",
+      "basis": "정확한 해는 몰라요. 선덕여왕 재위(632~647) 첫해를 정렬용으로 씀"
+    },
+    "where": {
+      "lat": 35.835,
+      "lng": 129.219,
+      "region": "korea",
+      "text": null
+    },
+    "kid_text": "하늘의 별을 살피던 곳으로 알려진 돌탑이에요.",
+    "hidden": [],
+    "images": [
+      {
+        "src": "app/landmarks/cand/cheomseongdae.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "첨성대",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [
+      "era:samguk"
+    ],
+    "sources": [
+      {
+        "title": "국가유산포털 「경주 첨성대」(국보)",
+        "url": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaKdcd=11&ccbaAsno=00310000&ccbaCtcd=37"
+      },
+      {
+        "title": "한국민족문화대백과사전 「경주 첨성대」",
+        "url": "https://encykorea.aks.ac.kr/Article/E0002925"
+      },
+      {
+        "title": "UNESCO 세계유산 #976",
+        "url": "https://whc.unesco.org/en/list/976/"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "yearText '632~647년 무렵(선덕여왕 때)'는 한국민족문화대백과 '선덕여왕 때(재위 632~647) 축조'와 맞아요. 좌표·이름·국보 정보 확인, line은 '~로 알려진'으로 부드럽게 되어 있어 그대로 둬요.",
+    "kind": "built",
+    "fact": null,
+    "note": "선덕여왕 때 하늘을 살피려고 지었어요",
+    "place_text": "대한민국 경주",
+    "iso": "KR",
+    "model": "app/models/cheomseongdae.glb",
+    "aliases": []
+  },
+  {
+    "id": "l-dabotap",
+    "type": "place",
+    "name_ko": "다보탑",
+    "when": {
+      "from": 751,
+      "to": 751,
+      "text": "751년",
+      "basis": "『삼국유사』의 불국사 창건 해(지은 해로 널리 쓰는 값)"
+    },
+    "where": {
+      "lat": 35.79,
+      "lng": 129.332,
+      "region": "korea",
+      "text": null
+    },
+    "kid_text": "10원짜리 동전에 있는 탑이에요. 돌사자가 네 마리 있었는데 지금은 한 마리만 남았어요.",
+    "hidden": [],
+    "images": [
+      {
+        "src": "app/landmarks/cand/dabotap.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "다보탑",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [
+      "era:nambuk"
+    ],
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 「경주 불국사」",
+        "url": "https://encykorea.aks.ac.kr/Article/E0024933"
+      },
+      {
+        "title": "UNESCO 세계유산 #736",
+        "url": "https://whc.unesco.org/en/list/736/"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "바꾼 것 없음. 751년은 『삼국유사』 기록이고, 석가탑에서 나온 문서로 742년에 두 탑 공사를 시작했다는 견해도 있어요. 돌사자는 일제강점기에 세 마리가 사라졌다고 전해져요.",
+    "kind": "built",
+    "fact": null,
+    "note": "김대성이 불국사를 지을 때 세웠어요",
+    "place_text": "대한민국 경주 불국사",
+    "iso": "KR",
+    "model": "app/models/dabotap.glb",
+    "aliases": []
+  },
+  {
+    "id": "l-stbasil",
+    "type": "place",
+    "name_ko": "성 바실리 대성당",
+    "when": {
+      "from": 1555,
+      "to": 1555,
+      "text": "1555~1561년",
+      "basis": "짓기 시작한 해"
+    },
+    "where": {
+      "lat": 55.753,
+      "lng": 37.623,
+      "region": "europe",
+      "text": null
+    },
+    "kid_text": "알록달록한 양파 모양 지붕이 아홉 개나 있어요.",
+    "hidden": [],
+    "images": [
+      {
+        "src": "app/landmarks/cand/stbasil.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "성 바실리 대성당",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "UNESCO 세계유산 #545",
+        "url": "https://whc.unesco.org/en/list/545/"
+      },
+      {
+        "title": "Britannica 「Saint Basil’s Cathedral」",
+        "url": "https://www.britannica.com/topic/Saint-Basils-Cathedral"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "바꾼 것 없음. '아홉 개'는 처음 지은 교회 아홉 채의 지붕 수예요. 나중에 종탑과 작은 교회가 더해져 지붕을 10~11개로 세는 자료도 있어요. 지금 같은 화려한 색은 17세기 무렵 칠한 거예요. '큰 승리'는 1552년 카잔 점령이에요.",
+    "kind": "built",
+    "fact": null,
+    "note": "이반 4세가 큰 승리를 기념해 지었어요",
+    "place_text": "러시아 모스크바 붉은 광장",
+    "iso": "RU",
+    "model": "app/models/stbasil.glb",
+    "aliases": []
+  },
+  {
+    "id": "l-notredame",
+    "type": "place",
+    "name_ko": "노트르담 대성당",
+    "when": {
+      "from": 1163,
+      "to": 1163,
+      "text": "1163~1345년",
+      "basis": "짓기 시작한 해"
+    },
+    "where": {
+      "lat": 48.853,
+      "lng": 2.35,
+      "region": "europe",
+      "text": null
+    },
+    "kid_text": "쌍둥이 탑과 둥근 장미창이 있는 성당이에요. 빅토르 위고가 1831년에 이 성당을 무대로 『노트르담 드 파리』라는 소설을 썼어요. 종을 치는 콰지모도가 나오는 이야기예요. 이 소설 덕분에 사람들이 낡은 성당을 다시 아끼게 되어 크게 고쳤어요.",
+    "hidden": [],
+    "images": [
+      {
+        "src": "app/landmarks/cand/notredame.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "노트르담 대성당",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "UNESCO 세계유산 #600",
+        "url": "https://whc.unesco.org/en/list/600/"
+      },
+      {
+        "title": "Britannica 「Notre-Dame de Paris」",
+        "url": "https://www.britannica.com/topic/Notre-Dame-de-Paris"
+      },
+      {
+        "title": "Britannica 「Notre-Dame de Paris」(소설, 1831)",
+        "url": "https://www.britannica.com/topic/Notre-Dame-de-Paris-novel-by-Hugo"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "2026-12-06 부모 요청: 불 이야기 대신 빅토르 위고 소설 이야기. 1831년 출간, 소설이 복원(1844년~ 비올레르뒤크) 여론을 일으킨 것은 Britannica 등에서 확인.",
+    "kind": "built",
+    "fact": null,
+    "note": "180년 넘게 걸려 지었어요",
+    "place_text": "프랑스 파리",
+    "iso": "FR",
+    "model": "app/models/notredame.glb",
+    "aliases": []
+  },
+  {
+    "id": "l-giza-pyramid",
+    "type": "place",
+    "name_ko": "기자의 대피라미드",
+    "when": {
+      "from": -2560,
+      "to": -2560,
+      "text": "기원전 2560년경",
+      "basis": "완성 무렵(학자마다 수십 년 차이)"
+    },
+    "where": {
+      "lat": 29.979,
+      "lng": 31.134,
+      "region": "africa",
+      "text": null
+    },
+    "kid_text": "이집트 쿠푸 왕의 무덤으로, 커다란 돌덩이를 200만 개 넘게 쌓아 만들었어요. 처음 지었을 때 높이가 약 146미터로, 아파트 50층쯤 되는 높이였어요. 세계 7대 불가사의 가운데 지금까지 남아 있는 유일한 건축물이에요.",
+    "hidden": [
+      {
+        "text": "이집트",
+        "to": "n-egypt-old-kingdom"
+      },
+      {
+        "text": "유일한",
+        "to": "p-yu-ilhan"
+      }
+    ],
+    "images": [
+      {
+        "src": "app/landmarks/cand/giza-pyramid.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "기자의 대피라미드",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "UNESCO 세계유산 #86",
+        "url": "https://whc.unesco.org/en/list/86/"
+      },
+      {
+        "title": "Britannica 「Pyramids of Giza」",
+        "url": "https://www.britannica.com/topic/Pyramids-of-Giza"
+      },
+      {
+        "title": "한국어 위키백과 「기자의 대피라미드」",
+        "url": "https://ko.wikipedia.org/wiki/기자의_대피라미드"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "가벼운 검토: note·era·yearText(쿠푸 왕 무덤, 고왕국 제4왕조, 기원전 2560년경) 이상 없음.",
+    "kind": "built",
+    "fact": null,
+    "note": "쿠푸 왕이 자기 무덤으로 지었어요",
+    "place_text": "이집트 기자",
+    "iso": "EG",
+    "model": null,
+    "aliases": [
+      "e-giza-pyramid-2560"
+    ]
+  },
+  {
+    "id": "l-great-wall",
+    "type": "place",
+    "name_ko": "만리장성",
+    "when": {
+      "from": -214,
+      "to": -214,
+      "text": "기원전 214년 무렵(진나라 때 이어 쌓음)",
+      "basis": "진시황이 성벽을 이어 붙인 무렵. 성벽은 그 전부터 명나라 때까지 쌓았어요"
+    },
+    "where": {
+      "lat": 40.359,
+      "lng": 116.02,
+      "region": "east-asia",
+      "text": null
+    },
+    "kid_text": "진시황은 북쪽의 흉노를 막으려고, 여러 나라가 따로 쌓았던 성벽들을 길게 이어 붙였어요. 그래서 '만 리(아주 먼 거리)나 되는 긴 성'이라는 뜻의 만리장성이 되었어요. 지금 사진에서 많이 보는 벽돌 성벽은 훨씬 뒤 명나라 때 다시 쌓은 거예요.",
+    "hidden": [
+      {
+        "text": "흉노",
+        "to": "n-xiongnu"
+      },
+      {
+        "text": "명나라",
+        "to": "n-ming"
+      }
+    ],
+    "images": [
+      {
+        "src": "app/landmarks/cand/great-wall.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "만리장성",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "UNESCO 세계유산 #438",
+        "url": "https://whc.unesco.org/en/list/438/"
+      },
+      {
+        "title": "한국어 위키백과 「만리장성」",
+        "url": "https://ko.wikipedia.org/wiki/만리장성"
+      },
+      {
+        "title": "영어 위키백과 「Badaling」(핀 좌표)",
+        "url": "https://en.wikipedia.org/wiki/Badaling"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "가벼운 검토: 진나라 때 기원전 214년 무렵 성벽을 이어 쌓은 것, 북방 침입 방어 목적 이상 없음.",
+    "kind": "built",
+    "fact": null,
+    "note": "북쪽에서 쳐들어오는 사람들을 막으려고 쌓았어요",
+    "place_text": "중국 베이징 바다링",
+    "iso": "CN",
+    "model": null,
+    "aliases": [
+      "e-great-wall-qin-214"
+    ]
+  },
+  {
+    "id": "l-terracotta-army",
+    "type": "place",
+    "name_ko": "진시황의 병마용",
+    "when": {
+      "from": -210,
+      "to": -210,
+      "text": "기원전 210년 무렵",
+      "basis": "진시황이 묻힌 해(무덤 공사는 기원전 246년쯤부터)"
+    },
+    "where": {
+      "lat": 34.385,
+      "lng": 109.273,
+      "region": "east-asia",
+      "text": null
+    },
+    "kid_text": "진나라 시황제의 무덤 곁에 흙으로 구운 병사와 말 인형 수천 개를 줄 맞춰 묻었어요. 병사마다 얼굴과 머리 모양이 조금씩 달라요. 2천 년 넘게 땅속에 있다가 1974년 우물을 파던 농부들이 우연히 발견했어요.",
+    "hidden": [
+      {
+        "text": "진나라",
+        "to": "n-qin"
+      }
+    ],
+    "images": [
+      {
+        "src": "app/landmarks/cand/terracotta-army.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "진시황의 병마용",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "UNESCO 세계유산 #441",
+        "url": "https://whc.unesco.org/en/list/441/"
+      },
+      {
+        "title": "한국어 위키백과 「병마용」",
+        "url": "https://ko.wikipedia.org/wiki/병마용"
+      },
+      {
+        "title": "한국어 위키백과 「진시황릉」",
+        "url": "https://ko.wikipedia.org/wiki/진시황릉"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "가벼운 검토: 진시황 무덤(기원전 210년 무렵)을 지키는 병마용, 진나라 이상 없음.",
+    "kind": "built",
+    "fact": null,
+    "note": "진시황의 무덤을 지키라고 만들어 묻었어요",
+    "place_text": "중국 시안",
+    "iso": "CN",
+    "model": null,
+    "aliases": [
+      "e-terracotta-army-210"
+    ]
+  },
+  {
+    "id": "l-forbidden-city",
+    "type": "place",
+    "name_ko": "자금성",
+    "when": {
+      "from": 1406,
+      "to": 1406,
+      "text": "1406~1420년",
+      "basis": "짓기 시작한 해"
+    },
+    "where": {
+      "lat": 39.916,
+      "lng": 116.397,
+      "region": "east-asia",
+      "text": null
+    },
+    "kid_text": "명나라와 청나라 황제들이 500년 가까이 살던 궁궐이에요. 지붕이 황제를 뜻하는 노란색 기와로 덮여 있어요. 지금은 고궁 박물원이라는 박물관이에요.",
+    "hidden": [
+      {
+        "text": "명나라",
+        "to": "n-ming"
+      },
+      {
+        "text": "청나라",
+        "to": "n-qing"
+      }
+    ],
+    "images": [
+      {
+        "src": "app/landmarks/cand/forbidden-city.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "자금성",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "UNESCO 세계유산 #439",
+        "url": "https://whc.unesco.org/en/list/439/"
+      },
+      {
+        "title": "고궁박물원(The Palace Museum) 공식 누리집",
+        "url": "https://en.dpm.org.cn/"
+      },
+      {
+        "title": "Britannica 「Forbidden City」",
+        "url": "https://www.britannica.com/topic/Forbidden-City"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "1406~1420년 건설, 1420~1912년 명·청 황궁(약 490년), 노란 기와, 1925년부터 고궁박물원 모두 확인했어요. 고궁박물원 공식 누리집을 출처에 더했어요.",
+    "kind": "built",
+    "fact": null,
+    "note": "명나라 영락제가 새 궁궐로 지었어요",
+    "place_text": "중국 베이징",
+    "iso": "CN",
+    "model": null,
+    "aliases": []
+  },
+  {
+    "id": "l-colosseum",
+    "type": "place",
+    "name_ko": "콜로세움",
+    "when": {
+      "from": 80,
+      "to": 80,
+      "text": "72~80년 무렵",
+      "basis": "문을 연 해(짓기 시작은 70~72년 무렵)"
+    },
+    "where": {
+      "lat": 41.89,
+      "lng": 12.492,
+      "region": "europe",
+      "text": null
+    },
+    "kid_text": "로마 사람들이 지은 아주 큰 원형 경기장으로, 80년에 문을 열었어요. 5만 명 넘게 들어갈 수 있었고, 뜨거운 햇볕을 가리는 커다란 천 지붕도 펼칠 수 있었어요. 2,000년 가까이 지난 지금도 로마에 서 있어요.",
+    "hidden": [],
+    "images": [
+      {
+        "src": "app/landmarks/cand/colosseum.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "콜로세움",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "UNESCO 세계유산 #91",
+        "url": "https://whc.unesco.org/en/list/91/"
+      },
+      {
+        "title": "콜로세움 고고학 공원 공식 누리집",
+        "url": "https://colosseo.it/en/"
+      },
+      {
+        "title": "한국어 위키백과 「콜로세움」",
+        "url": "https://ko.wikipedia.org/wiki/콜로세움"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "가벼운 검토: 베스파시아누스 착공(70~72년 무렵), 티투스 80년 개장, 로마 제국 이상 없음.",
+    "kind": "built",
+    "fact": null,
+    "note": "베스파시아누스 황제가 짓기 시작하고 아들 티투스 황제 때 문을 열었어요",
+    "place_text": "이탈리아 로마",
+    "iso": "IT",
+    "model": null,
+    "aliases": [
+      "e-colosseum-80"
+    ]
+  },
+  {
+    "id": "l-pisa-tower",
+    "type": "place",
+    "name_ko": "피사의 사탑",
+    "when": {
+      "from": 1173,
+      "to": 1173,
+      "text": "1173~1372년",
+      "basis": "짓기 시작한 해"
+    },
+    "where": {
+      "lat": 43.723,
+      "lng": 10.396,
+      "region": "europe",
+      "text": null
+    },
+    "kid_text": "짓는 도중에 땅이 물러서 한쪽으로 기울어진 종탑이에요. 더 기울지 않게 땅을 고쳐서 지금도 서 있어요.",
+    "hidden": [],
+    "images": [
+      {
+        "src": "app/landmarks/cand/pisa-tower.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "피사의 사탑",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "UNESCO 세계유산 #395",
+        "url": "https://whc.unesco.org/en/list/395/"
+      },
+      {
+        "title": "Opera della Primaziale Pisana(피사 대성당 관리처)",
+        "url": "https://www.opapisa.it/en/"
+      },
+      {
+        "title": "Britannica 「Leaning Tower of Pisa」",
+        "url": "https://www.britannica.com/topic/Leaning-Tower-of-Pisa"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "1173년 착공, 1372년 종루 완성, 공사 중 무른 땅 때문에 기울기 시작, 1990~2001년 보강 공사로 기울기를 줄인 것 확인했어요.",
+    "kind": "built",
+    "fact": null,
+    "note": "피사 대성당의 종탑으로 지었어요",
+    "place_text": "이탈리아 피사",
+    "iso": "IT",
+    "model": null,
+    "aliases": []
+  },
+  {
+    "id": "l-parthenon",
+    "type": "place",
+    "name_ko": "파르테논 신전",
+    "when": {
+      "from": -432,
+      "to": -432,
+      "text": "기원전 447~432년",
+      "basis": "완성한 해(짓기 시작은 기원전 447년)"
+    },
+    "where": {
+      "lat": 37.971,
+      "lng": 23.727,
+      "region": "europe",
+      "text": null
+    },
+    "kid_text": "그리스 아테네의 언덕 아크로폴리스에 아테나 여신을 모시려고 지은 대리석 신전이에요. 기원전 447년에 짓기 시작해 15년쯤 걸려 완성했어요. 굵은 돌기둥이 줄지어 선 모습이 지금도 남아 있어요.",
+    "hidden": [
+      {
+        "text": "그리스",
+        "to": "n-greece"
+      }
+    ],
+    "images": [
+      {
+        "src": "app/landmarks/cand/parthenon.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "파르테논 신전",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "UNESCO 세계유산 #404",
+        "url": "https://whc.unesco.org/en/list/404/"
+      },
+      {
+        "title": "한국어 위키백과 「파르테논 신전」",
+        "url": "https://ko.wikipedia.org/wiki/파르테논_신전"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "가벼운 검토: 기원전 447~432년, 아테나 여신, 고대 아테네 이상 없음.",
+    "kind": "built",
+    "fact": null,
+    "note": "아테나 여신을 모시려고 지었어요",
+    "place_text": "그리스 아테네 아크로폴리스",
+    "iso": "GR",
+    "model": null,
+    "aliases": [
+      "e-parthenon-432"
+    ]
+  },
+  {
+    "id": "l-eiffel-tower",
+    "type": "place",
+    "name_ko": "에펠탑",
+    "when": {
+      "from": 1889,
+      "to": 1889,
+      "text": "1887~1889년",
+      "basis": "완성한 해(짓기 시작은 1887년)"
+    },
+    "where": {
+      "lat": 48.858,
+      "lng": 2.294,
+      "region": "europe",
+      "text": null
+    },
+    "kid_text": "프랑스 혁명 100주년을 맞아 열린 파리 만국 박람회를 기념해 세운 철탑이에요. 처음 높이가 약 312미터로, 1930년까지 세계에서 가장 높은 건축물이었어요. 처음엔 보기 싫다는 사람도 많았지만 지금은 파리의 상징이에요.",
+    "hidden": [
+      {
+        "text": "프랑스",
+        "to": "n-france"
+      }
+    ],
+    "images": [
+      {
+        "src": "app/landmarks/cand/eiffel-tower.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "에펠탑",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "에펠탑 공식 누리집",
+        "url": "https://www.toureiffel.paris/en"
+      },
+      {
+        "title": "한국어 위키백과 「에펠탑」",
+        "url": "https://ko.wikipedia.org/wiki/에펠탑"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "가벼운 검토: 1887~1889년, 1889년 파리 만국 박람회, 에펠의 회사, 제3공화국 이상 없음.",
+    "kind": "built",
+    "fact": null,
+    "note": "1889년 파리 만국 박람회를 위해 귀스타브 에펠의 회사가 세웠어요",
+    "place_text": "프랑스 파리",
+    "iso": "FR",
+    "model": null,
+    "aliases": [
+      "e-eiffel-tower-1889"
+    ]
+  },
+  {
+    "id": "l-big-ben",
+    "type": "place",
+    "name_ko": "빅벤",
+    "when": {
+      "from": 1843,
+      "to": 1843,
+      "text": "1843~1859년",
+      "basis": "탑을 짓기 시작한 해"
+    },
+    "where": {
+      "lat": 51.501,
+      "lng": -0.125,
+      "region": "europe",
+      "text": null
+    },
+    "kid_text": "빅벤은 원래 시계탑 안에 있는 커다란 종의 별명이에요. 탑의 진짜 이름은 엘리자베스 타워예요. 지금도 한 시간마다 종이 울려요.",
+    "hidden": [],
+    "images": [
+      {
+        "src": "app/landmarks/cand/big-ben.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "빅벤",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "UK Parliament 「Big Ben」",
+        "url": "https://www.parliament.uk/bigben"
+      },
+      {
+        "title": "UNESCO 세계유산 #426",
+        "url": "https://whc.unesco.org/en/list/426/"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "1843년 9월 주춧돌·착공, 1859년 시계·종 완성, 빅벤은 원래 종 이름, 2012년 '엘리자베스 타워'로 이름 바뀜 확인했어요.",
+    "kind": "built",
+    "fact": null,
+    "note": "불탄 국회의사당을 다시 지으면서 시계탑을 세웠어요",
+    "place_text": "영국 런던 웨스트민스터",
+    "iso": "GB",
+    "model": null,
+    "aliases": []
+  },
+  {
+    "id": "l-stonehenge",
+    "type": "place",
+    "name_ko": "스톤헨지",
+    "when": {
+      "from": -3000,
+      "to": -3000,
+      "text": "기원전 3000년경~기원전 1500년경",
+      "basis": "처음 만든 무렵(큰 돌은 기원전 2500년경 세움)"
+    },
+    "where": {
+      "lat": 51.179,
+      "lng": -1.826,
+      "region": "europe",
+      "text": null
+    },
+    "kid_text": "아주 옛날 사람들이 커다란 돌을 둥글게 세워 만든 곳이에요. 해가 가장 긴 날에 돌 사이로 해가 떠오르게 놓여 있어요. 왜 만들었는지는 아직 다 밝혀지지 않았어요.",
+    "hidden": [],
+    "images": [
+      {
+        "src": "app/landmarks/cand/stonehenge.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "스톤헨지",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "English Heritage 「Stonehenge」",
+        "url": "https://www.english-heritage.org.uk/visit/places/stonehenge/"
+      },
+      {
+        "title": "UNESCO 세계유산 #373",
+        "url": "https://whc.unesco.org/en/list/373/"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "English Heritage 기준 처음 만든 때 기원전 3000년경, 큰 돌 기원전 2500년경, 기원전 1500년경까지 고쳐 씀, 하지 해돋이 방향으로 놓인 것 확인했어요. 목적은 '다 밝혀지지 않았어요'로 이미 부드럽게 되어 있어요.",
+    "kind": "built",
+    "fact": null,
+    "note": "아주 옛날 사람들이 오랜 세월에 걸쳐 만들었어요",
+    "place_text": "영국 솔즈베리 평원",
+    "iso": "GB",
+    "model": null,
+    "aliases": []
+  },
+  {
+    "id": "l-statue-of-liberty",
+    "type": "place",
+    "name_ko": "자유의 여신상",
+    "when": {
+      "from": 1886,
+      "to": 1886,
+      "text": "1886년",
+      "basis": "세워서 공개한 해(프랑스에서 1875~1884년에 만듦)"
+    },
+    "where": {
+      "lat": 40.689,
+      "lng": -74.045,
+      "region": "americas",
+      "text": null
+    },
+    "kid_text": "프랑스 사람들이 미국에 우정의 선물로 보낸 커다란 동상이에요. 오른손에 횃불을 높이 들고 있어요.",
+    "hidden": [
+      {
+        "text": "프랑스",
+        "to": "n-france"
+      },
+      {
+        "text": "미국",
+        "to": "n-usa"
+      }
+    ],
+    "images": [
+      {
+        "src": "app/landmarks/cand/statue-of-liberty.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "자유의 여신상",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "미국 국립공원청 「Statue of Liberty National Monument」",
+        "url": "https://www.nps.gov/stli/"
+      },
+      {
+        "title": "UNESCO 세계유산 #307",
+        "url": "https://whc.unesco.org/en/list/307/"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "1886년 제막, 프랑스에서 1875~1884년 제작, 우정의 선물(독립 100주년 기념), 오른손 횃불 모두 미국 국립공원청 자료와 맞아요.",
+    "kind": "built",
+    "fact": null,
+    "note": "프랑스가 미국 독립 100주년을 기념해 선물했어요",
+    "place_text": "미국 뉴욕",
+    "iso": "US",
+    "model": null,
+    "aliases": []
+  },
+  {
+    "id": "l-golden-gate",
+    "type": "place",
+    "name_ko": "금문교",
+    "when": {
+      "from": 1933,
+      "to": 1933,
+      "text": "1933~1937년",
+      "basis": "짓기 시작한 해"
+    },
+    "where": {
+      "lat": 37.82,
+      "lng": -122.478,
+      "region": "americas",
+      "text": null
+    },
+    "kid_text": "샌프란시스코 바다 입구를 가로지르는 커다란 다리예요. 다리 색은 안개 속에서도 잘 보이는 주황빛이에요.",
+    "hidden": [],
+    "images": [
+      {
+        "src": "app/landmarks/cand/golden-gate.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "금문교",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "Golden Gate Bridge 공식 누리집",
+        "url": "https://www.goldengate.org/"
+      },
+      {
+        "title": "Britannica 「Golden Gate Bridge」",
+        "url": "https://www.britannica.com/topic/Golden-Gate-Bridge"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "1933년 1월 착공, 1937년 5월 개통, 색 이름 '인터내셔널 오렌지'(안개 속에서 잘 보이는 점도 고른 이유) 확인했어요.",
+    "kind": "built",
+    "fact": null,
+    "note": "바다 건너 두 땅을 이으려고 지었어요",
+    "place_text": "미국 샌프란시스코",
+    "iso": "US",
+    "model": null,
+    "aliases": []
+  },
+  {
+    "id": "l-empire-state",
+    "type": "place",
+    "name_ko": "엠파이어 스테이트 빌딩",
+    "when": {
+      "from": 1930,
+      "to": 1930,
+      "text": "1930~1931년",
+      "basis": "짓기 시작한 해"
+    },
+    "where": {
+      "lat": 40.748,
+      "lng": -73.986,
+      "region": "americas",
+      "text": null
+    },
+    "kid_text": "1년 남짓 만에 지은 102층 건물이에요. 40년 가까이 세계에서 가장 높은 건물이었어요.",
+    "hidden": [],
+    "images": [
+      {
+        "src": "app/landmarks/cand/empire-state.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "엠파이어 스테이트 빌딩",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "Empire State Building 공식 누리집 「History」",
+        "url": "https://www.esbnyc.com/about/history"
+      },
+      {
+        "title": "Britannica 「Empire State Building」",
+        "url": "https://www.britannica.com/topic/Empire-State-Building"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "1930년 3월 착공, 1931년 5월 1일 개장(약 410일), 102층 확인했어요. 세계 최고층에서 내려온 해는 1970~1972년으로 자료마다 달라 '40년 가까이'는 맞는 표현이에요.",
+    "kind": "built",
+    "fact": null,
+    "note": "1년 남짓 만에 빠르게 지었어요",
+    "place_text": "미국 뉴욕",
+    "iso": "US",
+    "model": null,
+    "aliases": []
+  },
+  {
+    "id": "l-taj-mahal",
+    "type": "place",
+    "name_ko": "타지마할",
+    "when": {
+      "from": 1631,
+      "to": 1631,
+      "text": "1631~1648년",
+      "basis": "짓기 시작한 해(UNESCO 기준. 1632년으로 쓰는 책도 있어요)"
+    },
+    "where": {
+      "lat": 27.175,
+      "lng": 78.042,
+      "region": "south-asia",
+      "text": null
+    },
+    "kid_text": "무굴 제국의 황제가 사랑하던 왕비를 기리려고 지은 하얀 대리석 무덤이에요. 앞의 긴 연못에 건물이 거울처럼 비쳐요.",
+    "hidden": [
+      {
+        "text": "무굴 제국",
+        "to": "n-mughal"
+      }
+    ],
+    "images": [
+      {
+        "src": "app/landmarks/cand/taj-mahal.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "타지마할",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "UNESCO 세계유산 #252",
+        "url": "https://whc.unesco.org/en/list/252/"
+      },
+      {
+        "title": "Britannica 「Taj Mahal」",
+        "url": "https://www.britannica.com/topic/Taj-Mahal"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "UNESCO 기준 1631~1648년 건설, 샤자한이 왕비 뭄타즈 마할을 기려 지은 흰 대리석 무덤, 앞쪽 긴 연못 확인했어요.",
+    "kind": "built",
+    "fact": null,
+    "note": "샤자한 황제가 세상을 떠난 왕비를 기리려고 지었어요",
+    "place_text": "인도 아그라",
+    "iso": "IN",
+    "model": null,
+    "aliases": []
+  },
+  {
+    "id": "l-angkor-wat",
+    "type": "place",
+    "name_ko": "앙코르 와트",
+    "when": {
+      "from": 1113,
+      "to": 1113,
+      "text": "12세기 전반",
+      "basis": "수리아바르만 2세가 왕이 된 해(공사가 이 무렵 시작)"
+    },
+    "where": {
+      "lat": 13.412,
+      "lng": 103.867,
+      "region": "south-asia",
+      "text": null
+    },
+    "kid_text": "크메르 제국의 왕이 지은 커다란 돌 사원이에요. 벽마다 이야기가 조각되어 있어요. 캄보디아 국기에도 그려져 있어요.",
+    "hidden": [
+      {
+        "text": "크메르 제국",
+        "to": "n-khmer"
+      }
+    ],
+    "images": [
+      {
+        "src": "app/landmarks/cand/angkor-wat.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "앙코르 와트",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "UNESCO 세계유산 #668",
+        "url": "https://whc.unesco.org/en/list/668/"
+      },
+      {
+        "title": "Britannica 「Angkor Wat」",
+        "url": "https://www.britannica.com/topic/Angkor-Wat"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "수리아바르만 2세(재위 1113년~) 때 12세기 전반 건설, 힌두교 사원으로 시작해 뒤에 불교 사원, 벽 부조, 캄보디아 국기 그림 확인했어요.",
+    "kind": "built",
+    "fact": null,
+    "note": "크메르 제국의 수리아바르만 2세가 사원으로 지었어요",
+    "place_text": "캄보디아 시엠레아프",
+    "iso": "KH",
+    "model": null,
+    "aliases": []
+  },
+  {
+    "id": "l-sydney-opera",
+    "type": "place",
+    "name_ko": "시드니 오페라 하우스",
+    "when": {
+      "from": 1959,
+      "to": 1959,
+      "text": "1959~1973년",
+      "basis": "짓기 시작한 해"
+    },
+    "where": {
+      "lat": -33.857,
+      "lng": 151.215,
+      "region": "oceania",
+      "text": null
+    },
+    "kid_text": "조개껍데기나 배의 돛을 닮은 하얀 지붕이 있는 공연장이에요. 바닷가에 서 있어요.",
+    "hidden": [],
+    "images": [
+      {
+        "src": "app/landmarks/cand/sydney-opera.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "시드니 오페라 하우스",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "UNESCO 세계유산 #166",
+        "url": "https://whc.unesco.org/en/list/166/"
+      },
+      {
+        "title": "Sydney Opera House 공식 누리집",
+        "url": "https://www.sydneyoperahouse.com/"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "1959년 착공, 1973년 10월 개관, 예른 웃손 설계, 돛 모양 하얀 지붕 확인했어요.",
+    "kind": "built",
+    "fact": null,
+    "note": "덴마크 건축가 예른 웃손이 설계했어요",
+    "place_text": "오스트레일리아 시드니",
+    "iso": "AU",
+    "model": null,
+    "aliases": []
+  },
+  {
+    "id": "l-machu-picchu",
+    "type": "place",
+    "name_ko": "마추픽추",
+    "when": {
+      "from": 1450,
+      "to": 1450,
+      "text": "1450년 무렵",
+      "basis": "지은 무렵(최근 연구는 1420년 무렵부터 사람이 살았다고 봐요)"
+    },
+    "where": {
+      "lat": -13.163,
+      "lng": -72.545,
+      "region": "americas",
+      "text": null
+    },
+    "kid_text": "잉카 사람들이 높은 산 위에 돌로 지은 마을이에요. 돌을 아주 꼭 맞게 깎아 쌓아서 틈이 거의 없어요.",
+    "hidden": [],
+    "images": [
+      {
+        "src": "app/landmarks/cand/machu-picchu.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "마추픽추",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "UNESCO 세계유산 #274",
+        "url": "https://whc.unesco.org/en/list/274/"
+      },
+      {
+        "title": "Britannica 「Machu Picchu」",
+        "url": "https://www.britannica.com/place/Machu-Picchu"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "15세기 중반 파차쿠티 때 지은 것으로 알려짐(1450년 무렵), 2021년 연구는 1420년 무렵부터 사람이 살았다고 봄 확인했어요. '~알려져 있어요' 표현 유지.",
+    "kind": "built",
+    "fact": null,
+    "note": "잉카의 왕 파차쿠티가 지었다고 알려져 있어요",
+    "place_text": "페루 쿠스코 지방",
+    "iso": "PE",
+    "model": null,
+    "aliases": []
+  },
+  {
+    "id": "l-moai",
+    "type": "place",
+    "name_ko": "모아이 석상",
+    "when": {
+      "from": 1250,
+      "to": 1250,
+      "text": "1250~1500년 무렵",
+      "basis": "많이 만든 시기의 시작 무렵(추정)"
+    },
+    "where": {
+      "lat": -27.126,
+      "lng": -109.277,
+      "region": "americas",
+      "text": null
+    },
+    "kid_text": "남태평양 외딴 섬 라파누이 사람들이 돌을 깎아 만든 커다란 얼굴 석상이에요. 섬에 900개쯤 있다고 알려져 있어요.",
+    "hidden": [],
+    "images": [
+      {
+        "src": "app/landmarks/cand/moai.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "모아이 석상",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "UNESCO 세계유산 #715",
+        "url": "https://whc.unesco.org/en/list/715/"
+      },
+      {
+        "title": "National Geographic 「Easter Island」",
+        "url": "https://www.nationalgeographic.com/history/archaeology/easter-island/"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "석상 수는 자료마다 800~1,000개로 달라요(채석장에 묻힌 것도 있음). '900개가 넘게' → '900개쯤 있다고 알려져 있어요'로 고쳤어요. 칠레 땅, 좌표(아후 통가리키 부근)와 1250~1500년 무렵 확인.",
+    "kind": "built",
+    "fact": null,
+    "note": "섬 사람들이 조상을 기리려고 만들었다고 여겨져요",
+    "place_text": "칠레 라파누이(이스터섬)",
+    "iso": "CL",
+    "model": null,
+    "aliases": []
+  },
+  {
+    "id": "l-sagrada-familia",
+    "type": "place",
+    "name_ko": "사그라다 파밀리아",
+    "when": {
+      "from": 1882,
+      "to": 1882,
+      "text": "1882년~지금도 짓는 중",
+      "basis": "짓기 시작한 해"
+    },
+    "where": {
+      "lat": 41.404,
+      "lng": 2.174,
+      "region": "europe",
+      "text": null
+    },
+    "kid_text": "가우디라는 건축가가 설계한 성당이에요. 1882년부터 140년 넘게 짓고 있어요. 2026년에 가장 높은 가운데 탑이 다 올라갔어요.",
+    "hidden": [],
+    "images": [
+      {
+        "src": "app/landmarks/cand/sagrada-familia.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "사그라다 파밀리아",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "UNESCO 세계유산 #320",
+        "url": "https://whc.unesco.org/en/list/320/"
+      },
+      {
+        "title": "Basílica de la Sagrada Família 공식 누리집",
+        "url": "https://sagradafamilia.org/en/"
+      },
+      {
+        "title": "Catalan News 「Sagrada Família reaches final height of 172.5 metres」",
+        "url": "https://www.catalannews.com/society-science/item/sagrada-familia-reaches-1725-metres"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "1882년 착공, 2026년 2월 20일 '예수 그리스도의 탑' 십자가를 얹어 172.5미터로 바깥 공사 끝남(세계에서 가장 높은 성당), 안쪽 공사는 계속 중인 것 확인했어요.",
+    "kind": "built",
+    "fact": null,
+    "note": "건축가 가우디가 평생을 바쳐 설계했어요",
+    "place_text": "스페인 바르셀로나",
+    "iso": "ES",
+    "model": null,
+    "aliases": []
+  },
+  {
+    "id": "l-brandenburg-gate",
+    "type": "place",
+    "name_ko": "브란덴부르크 문",
+    "when": {
+      "from": 1788,
+      "to": 1788,
+      "text": "1788~1791년",
+      "basis": "짓기 시작한 해"
+    },
+    "where": {
+      "lat": 52.516,
+      "lng": 13.378,
+      "region": "europe",
+      "text": null
+    },
+    "kid_text": "꼭대기에 말 네 마리가 끄는 수레 조각이 있는 문이에요. 독일이 다시 하나가 된 것을 상징해요.",
+    "hidden": [
+      {
+        "text": "독일",
+        "to": "n-germany"
+      }
+    ],
+    "images": [
+      {
+        "src": "app/landmarks/cand/brandenburg-gate.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "브란덴부르크 문",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "Britannica 「Brandenburg Gate」",
+        "url": "https://www.britannica.com/topic/Brandenburg-Gate"
+      },
+      {
+        "title": "베를린시 공식 누리집 「Brandenburg Gate」",
+        "url": "https://www.berlin.de/en/attractions-and-sights/3560266-3104052-brandenburger-tor.en.html"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "1788~1791년 랑한스 설계, 프리드리히 빌헬름 2세 때, 1793년 말 네 마리 수레(콰드리가) 올림, 1989년 장벽 붕괴 뒤 통일의 상징이 된 것 확인했어요(베를린시 공식 누리집).",
+    "kind": "built",
+    "fact": null,
+    "note": "프로이센 왕 프리드리히 빌헬름 2세 때 도시의 문으로 세웠어요",
+    "place_text": "독일 베를린",
+    "iso": "DE",
+    "model": null,
+    "aliases": []
+  },
+  {
+    "id": "l-christ-redeemer",
+    "type": "place",
+    "name_ko": "구세주 그리스도상(리우데자네이루)",
+    "when": {
+      "from": 1926,
+      "to": 1926,
+      "text": "1926~1931년",
+      "basis": "공사를 시작한 해(1922년에 주춧돌을 놓음)"
+    },
+    "where": {
+      "lat": -22.952,
+      "lng": -43.211,
+      "region": "americas",
+      "text": null
+    },
+    "kid_text": "산꼭대기에서 두 팔을 활짝 벌리고 도시를 내려다보는 커다란 조각상이에요. 받침대를 빼고도 높이가 30미터나 돼요.",
+    "hidden": [],
+    "images": [
+      {
+        "src": "app/landmarks/cand/christ-redeemer.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "구세주 그리스도상(리우데자네이루)",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "Britannica 「Christ the Redeemer」",
+        "url": "https://www.britannica.com/topic/Christ-the-Redeemer"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "1922년 착공, 1926~1931년 본 공사, 1931년 완성, 조각상 30미터·받침대 약 8미터 확인했어요. 30미터가 받침대 뺀 높이임을 line에 밝혔어요.",
+    "kind": "built",
+    "fact": null,
+    "note": "코르코바두산 꼭대기에 세운 커다란 조각상이에요",
+    "place_text": "브라질 리우데자네이루",
+    "iso": "BR",
+    "model": null,
+    "aliases": []
+  },
+  {
+    "id": "l-panama-canal",
+    "type": "place",
+    "name_ko": "파나마 운하",
+    "when": {
+      "from": 1914,
+      "to": 1914,
+      "text": "1904~1914년",
+      "basis": "문을 연 해(미국 공사 1904년 시작. 프랑스가 1881년에 먼저 시도)"
+    },
+    "where": {
+      "lat": 9.08,
+      "lng": -79.68,
+      "region": "americas",
+      "text": null
+    },
+    "kid_text": "아메리카 대륙의 좁은 땅을 가로질러 대서양과 태평양을 잇는 물길을 만들었어요. 배는 '갑문'이라는 물 계단을 지나며 엘리베이터처럼 위아래로 오르내려요. 남아메리카를 빙 돌아가던 먼 뱃길이 아주 짧아졌어요.",
+    "hidden": [],
+    "images": [
+      {
+        "src": "app/landmarks/cand/panama-canal.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "파나마 운하",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "Britannica 「Panama Canal」",
+        "url": "https://www.britannica.com/topic/Panama-Canal"
+      },
+      {
+        "title": "Panama Canal Authority",
+        "url": "https://pancanal.com/en/"
+      },
+      {
+        "title": "한국어 위키백과 「파나마 운하」",
+        "url": "https://ko.wikipedia.org/wiki/파나마_운하"
+      }
+    ],
+    "more": [
+      {
+        "title": "Panama Canal",
+        "url": "https://www.britannica.com/topic/Panama-Canal",
+        "kind": "encyclopedia",
+        "note": "운하는 미국이 지어 오래 관리했고, 1999년 12월 31일 파나마가 모든 관리권을 돌려받았어요."
+      }
+    ],
+    "reviewed": true,
+    "review_note": "가벼운 검토: 미국이 1904~1914년 건설, 운하 지대를 관리(1999년 파나마로 이양), 대서양·태평양 연결 이상 없음.",
+    "kind": "built",
+    "fact": null,
+    "note": "대서양과 태평양을 잇는 뱃길을 만들려고 팠어요",
+    "place_text": "파나마",
+    "iso": "PA",
+    "model": null,
+    "aliases": [
+      "e-panama-canal-1914"
+    ]
+  },
+  {
+    "id": "l-bulguksa",
+    "type": "place",
+    "name_ko": "불국사",
+    "when": {
+      "from": 751,
+      "to": 751,
+      "text": "751년",
+      "basis": "『삼국유사』의 창건 해(742년 착공설도 있음)"
+    },
+    "where": {
+      "lat": 35.79,
+      "lng": 129.332,
+      "region": "korea",
+      "text": null
+    },
+    "kid_text": "신라의 김대성이 토함산에 불국사와 석굴암을 크게 짓기 시작했다고 『삼국유사』에 전해져요. 불국사 마당에는 다보탑과 석가탑이 나란히 서 있고, 석굴암에는 돌로 만든 커다란 부처님이 앉아 계세요. 둘 다 유네스코 세계유산이에요.",
+    "hidden": [
+      {
+        "text": "신라",
+        "to": "n-silla"
+      },
+      {
+        "text": "김대성",
+        "to": "p-gim-daeseong"
+      },
+      {
+        "text": "다보탑",
+        "to": "l-dabotap"
+      }
+    ],
+    "images": [
+      {
+        "src": "app/landmarks/cand/bulguksa.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "불국사",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [
+      "era:nambuk"
+    ],
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 「경주 불국사」",
+        "url": "https://encykorea.aks.ac.kr/Article/E0024933"
+      },
+      {
+        "title": "UNESCO 세계유산 #736",
+        "url": "https://whc.unesco.org/en/list/736/"
+      },
+      {
+        "title": "한국어 위키백과 「불국사」",
+        "url": "https://ko.wikipedia.org/wiki/불국사"
+      }
+    ],
+    "more": [
+      {
+        "title": "경주 불국사 (한국민족문화대백과사전)",
+        "url": "https://encykorea.aks.ac.kr/Article/E0024933",
+        "kind": "encyclopedia",
+        "note": "석가탑에서 나온 문서를 근거로 742년(경덕왕 즉위년)에 두 탑 공사를 시작했다고 보는 견해를 볼 수 있어요"
+      }
+    ],
+    "reviewed": true,
+    "review_note": "가벼운 검토: 통일 신라 751년 김대성이 짓기 시작했다고 '전해져요'로 누그러뜨려 있어 이상 없음.",
+    "kind": "built",
+    "fact": null,
+    "note": "김대성이 짓기 시작했다고 전해져요",
+    "place_text": "대한민국 경주",
+    "iso": "KR",
+    "model": null,
+    "aliases": [
+      "e-bulguksa-751"
+    ]
+  },
+  {
+    "id": "l-gyeongbokgung",
+    "type": "place",
+    "name_ko": "경복궁",
+    "when": {
+      "from": 1395,
+      "to": 1395,
+      "text": "1395년",
+      "basis": "완성한 해(1394년 공사 시작)"
+    },
+    "where": {
+      "lat": 37.58,
+      "lng": 126.977,
+      "region": "korea",
+      "text": null
+    },
+    "kid_text": "조선을 세운 태조 이성계가 한양으로 도읍을 옮기고 지은 으뜸 궁궐이에요. '경복'은 왕과 백성이 큰 복을 누리라는 뜻이에요. 임진왜란 때 불탔다가, 1865년부터 다시 짓기 시작해 1867년에 완성했어요.",
+    "hidden": [
+      {
+        "text": "조선",
+        "to": "n-joseon"
+      },
+      {
+        "text": "태조 이성계",
+        "to": "p-taejo"
+      }
+    ],
+    "images": [
+      {
+        "src": "app/landmarks/cand/gyeongbokgung.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "경복궁",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [
+      "era:joseon1"
+    ],
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 「경복궁」",
+        "url": "https://encykorea.aks.ac.kr/Article/E0002434"
+      },
+      {
+        "title": "한국어 위키백과 「경복궁」",
+        "url": "https://ko.wikipedia.org/wiki/경복궁"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "가벼운 검토: 조선 태조가 한양에 1395년 완공(1394년 착공) 이상 없음.",
+    "kind": "built",
+    "fact": null,
+    "note": "태조 이성계가 새 도읍 한양에 지었어요",
+    "place_text": "대한민국 서울",
+    "iso": "KR",
+    "model": null,
+    "aliases": [
+      "e-gyeongbokgung-1395"
+    ]
+  },
+  {
+    "id": "l-hwaseong",
+    "type": "place",
+    "name_ko": "수원 화성",
+    "when": {
+      "from": 1796,
+      "to": 1796,
+      "text": "1794~1796년",
+      "basis": "완성한 해(1794년 공사 시작)"
+    },
+    "where": {
+      "lat": 37.287,
+      "lng": 127.012,
+      "region": "korea",
+      "text": null
+    },
+    "kid_text": "정조 임금이 수원에 쌓은 튼튼하고 아름다운 성이에요. 정약용은 도르래로 무거운 돌을 쉽게 들어 올리는 기계 '거중기'를 만들어 공사를 도왔어요. 성을 쌓은 과정을 그림과 글로 꼼꼼히 남긴 책 덕분에 지금도 옛 모습대로 고칠 수 있어요.",
+    "hidden": [
+      {
+        "text": "정조",
+        "to": "p-jeongjo"
+      },
+      {
+        "text": "정약용",
+        "to": "p-jeong-yakyong"
+      }
+    ],
+    "images": [
+      {
+        "src": "app/landmarks/cand/hwaseong.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "수원 화성",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [
+      "era:joseon2"
+    ],
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 「수원 화성」",
+        "url": "https://encykorea.aks.ac.kr/Article/E0064671"
+      },
+      {
+        "title": "UNESCO 세계유산 #817",
+        "url": "https://whc.unesco.org/en/list/817/"
+      },
+      {
+        "title": "한국어 위키백과 「수원 화성」",
+        "url": "https://ko.wikipedia.org/wiki/수원_화성"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "가벼운 검토: 정조 때 1794~1796년 축성, 신도시 수원 방어 이상 없음.",
+    "kind": "built",
+    "fact": null,
+    "note": "정조 임금이 새 도시 수원을 지키려고 쌓았어요",
+    "place_text": "대한민국 수원",
+    "iso": "KR",
+    "model": null,
+    "aliases": [
+      "e-hwaseong-1796"
+    ]
+  },
+  {
+    "id": "l-namsan-tower",
+    "type": "place",
+    "name_ko": "N서울타워",
+    "when": {
+      "from": 1969,
+      "to": 1969,
+      "text": "1969~1975년",
+      "basis": "짓기 시작한 해(1980년부터 누구나 올라감)"
+    },
+    "where": {
+      "lat": 37.551,
+      "lng": 126.988,
+      "region": "korea",
+      "text": null
+    },
+    "kid_text": "서울 남산 꼭대기에 있는 탑이에요. 텔레비전과 라디오 방송 전파를 보내려고 세웠어요. 전망대에 오르면 서울이 한눈에 보여요.",
+    "hidden": [],
+    "images": [
+      {
+        "src": "app/landmarks/cand/namsan-tower.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "N서울타워",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [
+      "era:daehan"
+    ],
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 「남산서울타워」",
+        "url": "https://encykorea.aks.ac.kr/Article/E0028071"
+      },
+      {
+        "title": "N서울타워 공식 누리집",
+        "url": "https://www.seoultower.co.kr/"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "1969년 착공(허가 8월·공사 12월), 1975년 완공, 1980년 10월 일반 공개, 2005년 'N서울타워'로 이름 변경을 한국민족문화대백과·서울시 자료로 확인했어요. 좌표·글 이상 없음.",
+    "kind": "built",
+    "fact": null,
+    "note": "텔레비전과 라디오 전파를 보내려고 세웠어요",
+    "place_text": "대한민국 서울 남산",
+    "iso": "KR",
+    "model": null,
+    "aliases": []
+  },
+  {
+    "id": "l-lotte-tower",
+    "type": "place",
+    "name_ko": "롯데월드타워",
+    "when": {
+      "from": 2010,
+      "to": 2010,
+      "text": "2010~2017년",
+      "basis": "건축 허가와 본공사가 시작된 해(2010년 11월)"
+    },
+    "where": {
+      "lat": 37.513,
+      "lng": 127.103,
+      "region": "korea",
+      "text": null
+    },
+    "kid_text": "123층, 높이 555미터로 우리나라에서 가장 높은 건물이에요.",
+    "hidden": [],
+    "images": [
+      {
+        "src": "app/landmarks/cand/lotte-tower.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "롯데월드타워",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [
+      "era:daehan"
+    ],
+    "sources": [
+      {
+        "title": "CTBUH Skyscraper Center 「Lotte World Tower」",
+        "url": "https://www.skyscrapercenter.com/building/lotte-world-tower/88"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "123층·555미터, 2010년 11월 건축허가·착공, 2016년 12월 준공, 2017년 4월 3일 개장을 확인했어요(554.5미터 표기도 있지만 공식 수치는 555미터).",
+    "kind": "built",
+    "fact": null,
+    "note": "7년쯤 걸려 지어 2017년에 문을 열었어요",
+    "place_text": "대한민국 서울 잠실",
+    "iso": "KR",
+    "model": null,
+    "aliases": []
+  },
+  {
+    "id": "l-tokyo-skytree",
+    "type": "place",
+    "name_ko": "도쿄 스카이트리",
+    "when": {
+      "from": 2008,
+      "to": 2008,
+      "text": "2008~2012년",
+      "basis": "짓기 시작한 해"
+    },
+    "where": {
+      "lat": 35.71,
+      "lng": 139.811,
+      "region": "east-asia",
+      "text": null
+    },
+    "kid_text": "높이 634미터로 세계에서 가장 높은 탑이에요. 텔레비전 전파를 보내는 일을 해요.",
+    "hidden": [],
+    "images": [
+      {
+        "src": "app/landmarks/cand/tokyo-skytree.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "도쿄 스카이트리",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "TOKYO SKYTREE 공식 누리집",
+        "url": "https://www.tokyo-skytree.jp/en/"
+      },
+      {
+        "title": "Guinness World Records 「Tallest tower」",
+        "url": "https://www.guinnessworldrecords.com/world-records/68955-tallest-tower"
+      },
+      {
+        "title": "Britannica 「Tokyo Sky Tree」",
+        "url": "https://www.britannica.com/topic/Tokyo-Sky-Tree"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "2008년 7월 착공, 2012년 2월 완공(5월 개장), 높이 634미터, 기네스 '세계에서 가장 높은 탑'(2011년 인증)을 확인했어요.",
+    "kind": "built",
+    "fact": null,
+    "note": "방송 전파를 보내려고 세운 탑이에요",
+    "place_text": "일본 도쿄",
+    "iso": "JP",
+    "model": null,
+    "aliases": []
+  },
+  {
+    "id": "l-petra",
+    "type": "place",
+    "name_ko": "페트라",
+    "when": {
+      "from": -200,
+      "to": -200,
+      "text": "기원전 2세기 무렵부터",
+      "basis": "나바테아 사람들이 살았다는 고고학 증거가 나오는 무렵(기원전 4세기설도 있음)"
+    },
+    "where": {
+      "lat": 30.322,
+      "lng": 35.451,
+      "region": "middle-east",
+      "text": null
+    },
+    "kid_text": "나바테아 사람들이 분홍빛 바위 절벽을 깎아 만든 도시예요. 좁은 바위 골짜기를 지나면 바위를 통째로 깎은 커다란 건물이 나타나요.",
+    "hidden": [],
+    "images": [
+      {
+        "src": "app/landmarks/cand/petra.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "페트라",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "UNESCO 세계유산 #326",
+        "url": "https://whc.unesco.org/en/list/326/"
+      },
+      {
+        "title": "Britannica 「Petra」",
+        "url": "https://www.britannica.com/place/Petra-ancient-city-Jordan"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "나바테아 왕국의 수도, 바위를 깎은 도시, 좁은 협곡(시크) 끝의 알카즈네를 UNESCO로 확인했어요. 시작 해는 '무렵'으로 이미 누그러뜨려져 있어요.",
+    "kind": "built",
+    "fact": null,
+    "note": "나바테아 사람들이 왕국의 수도로 삼았어요",
+    "place_text": "요르단 와디무사",
+    "iso": "JO",
+    "model": null,
+    "aliases": []
+  },
+  {
+    "id": "l-burj-khalifa",
+    "type": "place",
+    "name_ko": "부르즈 할리파",
+    "when": {
+      "from": 2004,
+      "to": 2004,
+      "text": "2004~2010년",
+      "basis": "짓기 시작한 해"
+    },
+    "where": {
+      "lat": 25.197,
+      "lng": 55.274,
+      "region": "middle-east",
+      "text": null
+    },
+    "kid_text": "높이 828미터로 세계에서 가장 높은 건물이에요. 롯데월드타워보다 270미터쯤 더 높아요.",
+    "hidden": [
+      {
+        "text": "롯데월드타워",
+        "to": "l-lotte-tower"
+      }
+    ],
+    "images": [
+      {
+        "src": "app/landmarks/cand/burj-khalifa.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "부르즈 할리파",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "Britannica 「Burj Khalifa」",
+        "url": "https://www.britannica.com/topic/Burj-Khalifa"
+      },
+      {
+        "title": "Guinness World Records 「Burj Khalifa: The tallest building in the world」",
+        "url": "https://www.guinnessworldrecords.com/records/hall-of-fame/burj-khalifa-tallest-building-in-the-world"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "높이 828미터, 2004년 착공(1월 터파기·9월 본공사), 2010년 1월 4일 개장을 기네스·Britannica로 확인했어요. 롯데월드타워(555m)와 차이 273미터라 '270미터쯤' 맞아요.",
+    "kind": "built",
+    "fact": null,
+    "note": "사막 도시 두바이에 세계에서 가장 높은 건물로 지었어요",
+    "place_text": "아랍에미리트 두바이",
+    "iso": "AE",
+    "model": null,
+    "aliases": []
+  },
+  {
+    "id": "l-petronas-towers",
+    "type": "place",
+    "name_ko": "페트로나스 트윈 타워",
+    "when": {
+      "from": 1993,
+      "to": 1993,
+      "text": "1993~1998년",
+      "basis": "짓기 시작한 해"
+    },
+    "where": {
+      "lat": 3.158,
+      "lng": 101.712,
+      "region": "south-asia",
+      "text": null
+    },
+    "kid_text": "똑같이 생긴 88층 건물 두 채가 하늘다리로 이어져 있어요. 한때 세계에서 가장 높은 건물이었어요.",
+    "hidden": [],
+    "images": [
+      {
+        "src": "app/landmarks/cand/petronas-towers.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "페트로나스 트윈 타워",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "Britannica 「Petronas Twin Towers」",
+        "url": "https://www.britannica.com/topic/Petronas-Twin-Towers"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "88층 두 채, 41·42층 하늘다리, 1993년 착공·1998년 완공(1999년 공식 개관), 1998~2004년 세계 최고층을 확인했어요.",
+    "kind": "built",
+    "fact": null,
+    "note": "말레이시아 석유 회사의 건물로 지었어요",
+    "place_text": "말레이시아 쿠알라룸푸르",
+    "iso": "MY",
+    "model": null,
+    "aliases": []
+  },
+  {
+    "id": "l-marina-bay-sands",
+    "type": "place",
+    "name_ko": "마리나 베이 샌즈",
+    "when": {
+      "from": 2007,
+      "to": 2007,
+      "text": "2007~2010년",
+      "basis": "짓기 시작한 해"
+    },
+    "where": {
+      "lat": 1.283,
+      "lng": 103.86,
+      "region": "south-asia",
+      "text": null
+    },
+    "kid_text": "높은 건물 세 채 꼭대기에 커다란 배 모양 정원이 얹혀 있어요. 꼭대기에는 수영장도 있어요.",
+    "hidden": [],
+    "images": [
+      {
+        "src": "app/landmarks/cand/marina-bay-sands.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "마리나 베이 샌즈",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "Marina Bay Sands 공식 누리집",
+        "url": "https://www.marinabaysands.com/"
+      },
+      {
+        "title": "Safdie Architects 「Marina Bay Sands」",
+        "url": "https://www.safdiearchitects.com/projects/marina-bay-sands-hotel-and-skypark"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "2007년 2월 착공, 2010년 4월 부분 개장(6월 정식 개장), 55층 건물 세 채 위 57층 스카이파크와 수영장을 확인했어요.",
+    "kind": "built",
+    "fact": null,
+    "note": "호텔과 전시장이 있는 건물로 지었어요",
+    "place_text": "싱가포르",
+    "iso": "SG",
+    "model": null,
+    "aliases": []
+  },
+  {
+    "id": "l-hagia-sophia",
+    "type": "place",
+    "name_ko": "아야 소피아",
+    "when": {
+      "from": 532,
+      "to": 532,
+      "text": "532~537년",
+      "basis": "짓기 시작한 해"
+    },
+    "where": {
+      "lat": 41.009,
+      "lng": 28.98,
+      "region": "middle-east",
+      "text": null
+    },
+    "kid_text": "1,500년 가까이 된 건물로, 커다란 둥근 지붕이 유명해요. 처음엔 성당이었고, 나중에 모스크가 되었어요.",
+    "hidden": [],
+    "images": [
+      {
+        "src": "app/landmarks/cand/hagia-sophia.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "아야 소피아",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "UNESCO 세계유산 #356",
+        "url": "https://whc.unesco.org/en/list/356/"
+      },
+      {
+        "title": "Britannica 「Hagia Sophia」",
+        "url": "https://www.britannica.com/topic/Hagia-Sophia"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "유스티니아누스 황제가 532~537년에 성당으로 지었고 1453년 모스크가 된 것을 UNESCO·Britannica로 확인했어요. 아이 글은 종교 평가 없이 사실만 담았어요.",
+    "kind": "built",
+    "fact": null,
+    "note": "유스티니아누스 황제가 큰 성당으로 지었어요",
+    "place_text": "튀르키예 이스탄불",
+    "iso": "TR",
+    "model": null,
+    "aliases": []
+  },
+  {
+    "id": "l-cappadocia",
+    "type": "place",
+    "name_ko": "카파도키아",
+    "when": null,
+    "where": {
+      "lat": 38.643,
+      "lng": 34.829,
+      "region": "middle-east",
+      "text": null
+    },
+    "kid_text": "아주 옛날 화산이 뿜은 재가 굳어 바위가 되고, 비와 바람에 깎여 버섯이나 굴뚝 모양 바위가 생겼어요. 옛사람들은 바위를 파서 집과 교회를 만들었어요.",
+    "hidden": [],
+    "images": [
+      {
+        "src": "app/landmarks/cand/cappadocia.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "카파도키아",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "UNESCO 세계유산 #357",
+        "url": "https://whc.unesco.org/en/list/357/"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "화산재가 굳은 응회암이 침식되어 생긴 바위 기둥(요정의 굴뚝)과 바위를 파서 만든 집·교회를 UNESCO로 확인했어요. 좌표는 괴레메.",
+    "kind": "nature",
+    "fact": "화산재가 굳은 바위가 깎여 생긴 버섯 모양 바위 기둥",
+    "note": "화산이 뿜은 재가 굳어 바위가 되고, 비바람에 깎였어요",
+    "place_text": "튀르키예 중부 괴레메",
+    "iso": "TR",
+    "model": null,
+    "aliases": []
+  },
+  {
+    "id": "l-persepolis",
+    "type": "place",
+    "name_ko": "페르세폴리스",
+    "when": {
+      "from": -518,
+      "to": -518,
+      "text": "기원전 518년 무렵",
+      "basis": "짓기 시작한 무렵"
+    },
+    "where": {
+      "lat": 29.935,
+      "lng": 52.891,
+      "region": "middle-east",
+      "text": null
+    },
+    "kid_text": "페르시아의 다리우스 1세가 짓기 시작한 궁전 도시예요. 계단 벽에는 여러 나라 사람들이 선물을 들고 오는 모습이 새겨져 있어요.",
+    "hidden": [],
+    "images": [
+      {
+        "src": "app/landmarks/cand/persepolis.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "페르세폴리스",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "UNESCO 세계유산 #114",
+        "url": "https://whc.unesco.org/en/list/114/"
+      },
+      {
+        "title": "Britannica 「Persepolis」",
+        "url": "https://www.britannica.com/place/Persepolis"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "UNESCO가 '기원전 518년 다리우스 1세가 세움'이라 적고 있고, 아파다나 계단에 여러 나라 사절이 선물을 들고 오는 부조가 있는 것을 확인했어요.",
+    "kind": "built",
+    "fact": null,
+    "note": "다리우스 1세가 왕의 도시로 짓기 시작했어요",
+    "place_text": "이란 시라즈 근처",
+    "iso": "IR",
+    "model": null,
+    "aliases": []
+  },
+  {
+    "id": "l-ziggurat-of-ur",
+    "type": "place",
+    "name_ko": "우르의 지구라트",
+    "when": {
+      "from": -2100,
+      "to": -2100,
+      "text": "기원전 2100년경",
+      "basis": "지은 무렵(우르남무 왕 때)"
+    },
+    "where": {
+      "lat": 30.963,
+      "lng": 46.103,
+      "region": "middle-east",
+      "text": null
+    },
+    "kid_text": "수메르 사람들이 흙벽돌을 계단처럼 층층이 쌓아 만든 커다란 신전이에요. 꼭대기에 달의 신을 모셨어요.",
+    "hidden": [
+      {
+        "text": "수메르",
+        "to": "n-sumer"
+      }
+    ],
+    "images": [
+      {
+        "src": "app/landmarks/cand/ziggurat-of-ur.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "우르의 지구라트",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "UNESCO 세계유산 #1481",
+        "url": "https://whc.unesco.org/en/list/1481/"
+      },
+      {
+        "title": "Britannica 「Ur」",
+        "url": "https://www.britannica.com/place/Ur"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "우르 제3왕조 우르남무 왕이 기원전 21세기 무렵 달의 신 난나를 위해 흙벽돌로 지은 것, 우르가 UNESCO #1481에 포함된 것을 확인했어요.",
+    "kind": "built",
+    "fact": null,
+    "note": "우르남무 왕이 달의 신 난나를 모시려고 지었어요",
+    "place_text": "이라크 나시리야 근처",
+    "iso": "IQ",
+    "model": null,
+    "aliases": []
+  },
+  {
+    "id": "l-abu-simbel",
+    "type": "place",
+    "name_ko": "아부심벨 신전",
+    "when": {
+      "from": -1264,
+      "to": -1264,
+      "text": "기원전 1264년 무렵",
+      "basis": "짓기 시작한 무렵(추정, 약 20년 걸림)"
+    },
+    "where": {
+      "lat": 22.337,
+      "lng": 31.626,
+      "region": "africa",
+      "text": null
+    },
+    "kid_text": "람세스 2세가 바위산을 깎아 만든 신전이에요. 입구에 왕의 커다란 석상 네 개가 앉아 있어요. 댐 때문에 물에 잠길 뻔하자 여러 나라가 힘을 모아 통째로 옮겼어요.",
+    "hidden": [],
+    "images": [
+      {
+        "src": "app/landmarks/cand/abu-simbel.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "아부심벨 신전",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "UNESCO 세계유산 #88",
+        "url": "https://whc.unesco.org/en/list/88/"
+      },
+      {
+        "title": "UNESCO 「The Rescue of Nubian Monuments: Abu Simbel」",
+        "url": "https://whc.unesco.org/en/story-abu-simbel"
+      },
+      {
+        "title": "Britannica 「Abu Simbel」",
+        "url": "https://www.britannica.com/place/Abu-Simbel"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "람세스 2세, 기원전 1264년 무렵, 입구의 좌상 네 개, 1964~1968년 아스완 하이댐 때문에 조각내어 약 65미터 위로 옮긴 국제 구조 작업을 UNESCO·Britannica로 확인했어요.",
+    "kind": "built",
+    "fact": null,
+    "note": "람세스 2세가 바위산을 깎아 지었어요",
+    "place_text": "이집트 아스완 남쪽",
+    "iso": "EG",
+    "model": null,
+    "aliases": []
+  },
+  {
+    "id": "l-kilimanjaro",
+    "type": "place",
+    "name_ko": "킬리만자로산",
+    "when": null,
+    "where": {
+      "lat": -3.076,
+      "lng": 37.353,
+      "region": "africa",
+      "text": null
+    },
+    "kid_text": "아프리카에서 가장 높은 산이에요. 적도 가까이 있는데도 꼭대기에 눈과 얼음이 있어요.",
+    "hidden": [],
+    "images": [
+      {
+        "src": "app/landmarks/cand/kilimanjaro.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "킬리만자로산",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "UNESCO 세계유산 #403 Kilimanjaro National Park",
+        "url": "https://whc.unesco.org/en/list/403/"
+      },
+      {
+        "title": "Britannica 「Kilimanjaro」",
+        "url": "https://www.britannica.com/place/Kilimanjaro"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "높이 5,895미터(Britannica, 우후루 봉), 좌표·유네스코 번호 확인. 꼭대기 빙하는 줄고 있지만 아직 남아 있어 문장은 그대로 둠.",
+    "kind": "nature",
+    "fact": "높이 약 5,895미터 · 아프리카에서 가장 높은 산",
+    "note": "화산이 쌓여 만들어진 산이에요",
+    "place_text": "탄자니아 북부",
+    "iso": "TZ",
+    "model": null,
+    "aliases": []
+  },
+  {
+    "id": "l-victoria-falls",
+    "type": "place",
+    "name_ko": "빅토리아 폭포",
+    "when": null,
+    "where": {
+      "lat": -17.925,
+      "lng": 25.857,
+      "region": "africa",
+      "text": null
+    },
+    "kid_text": "잠비아와 짐바브웨 사이를 흐르는 잠베지강이 떨어지는 커다란 폭포예요. 물보라가 연기처럼 피어올라 '천둥 치는 연기'라는 이름으로도 불려요.",
+    "hidden": [],
+    "images": [
+      {
+        "src": "app/landmarks/cand/victoria-falls.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "빅토리아 폭포",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "UNESCO 세계유산 #509 Mosi-oa-Tunya / Victoria Falls",
+        "url": "https://whc.unesco.org/en/list/509/"
+      },
+      {
+        "title": "Britannica 「Victoria Falls」",
+        "url": "https://www.britannica.com/place/Victoria-Falls-waterfall-Zambia-Zimbabwe"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "폭 1,708미터·높이 108미터 확인(약 1.7킬로미터·최대 약 108미터). '모시오아툰야(천둥 치는 연기)' 이름과 유네스코 #509 확인.",
+    "kind": "nature",
+    "fact": "폭 약 1.7킬로미터 · 높이 최대 약 108미터",
+    "note": "잠베지강이 바위 틈으로 떨어지며 생긴 폭포예요",
+    "place_text": "잠비아·짐바브웨 국경(잠베지강)",
+    "iso": "ZM",
+    "model": null,
+    "aliases": []
+  },
+  {
+    "id": "l-sahara",
+    "type": "place",
+    "name_ko": "사하라 사막",
+    "when": null,
+    "where": {
+      "lat": 23.0,
+      "lng": 13.0,
+      "region": "africa",
+      "text": null
+    },
+    "kid_text": "아프리카 북쪽에 있는 세계에서 가장 큰 더운 사막이에요. 넓이가 남한의 약 90배나 돼요. 아주 오래전에는 풀밭과 호수가 있던 때도 있었어요.",
+    "hidden": [],
+    "images": [
+      {
+        "src": "app/landmarks/cand/sahara.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "사하라 사막",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "Britannica 「Sahara」",
+        "url": "https://www.britannica.com/place/Sahara-desert-Africa"
+      },
+      {
+        "title": "Guinness World Records 「Largest hot desert」",
+        "url": "https://www.guinnessworldrecords.com/world-records/largest-desert"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "넓이는 자료마다 약 860만~920만 제곱킬로미터라 '약 900만'으로 둠(남한의 약 86~92배라 '약 90배'도 맞음). 세계에서 가장 큰 더운 사막 확인.",
+    "kind": "nature",
+    "fact": "넓이 약 900만 제곱킬로미터 · 세계에서 가장 큰 더운 사막",
+    "note": "비가 아주 적게 내려 모래와 돌로 덮인 땅이에요",
+    "place_text": "아프리카 북부 여러 나라",
+    "iso": null,
+    "model": null,
+    "aliases": []
+  },
+  {
+    "id": "l-table-mountain",
+    "type": "place",
+    "name_ko": "테이블 마운틴",
+    "when": null,
+    "where": {
+      "lat": -33.963,
+      "lng": 18.409,
+      "region": "africa",
+      "text": null
+    },
+    "kid_text": "꼭대기가 탁자처럼 평평한 산이에요. 구름이 산 위를 덮으면 '식탁보를 깔았다'고 말해요.",
+    "hidden": [],
+    "images": [
+      {
+        "src": "app/landmarks/cand/table-mountain.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "테이블 마운틴",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "City of Cape Town 「Cape Town's mountains」",
+        "url": "https://www.capetown.gov.za/Explore%20and%20enjoy/nature-and-outdoors/mountains-and-hiking/cape-towns-mountains"
+      },
+      {
+        "title": "UNESCO 세계유산 #1007 Cape Floral Region Protected Areas",
+        "url": "https://whc.unesco.org/en/list/1007/"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "가장 높은 곳(매클리어 비컨)은 케이프타운시 자료 1,086미터라 1,085→약 1,086미터로 고침. 유네스코 #1007(케이프 식물 지역) 확인.",
+    "kind": "nature",
+    "fact": "높이 약 1,086미터 · 꼭대기가 탁자처럼 평평",
+    "note": "단단한 사암층이 오랜 세월 깎여 평평한 꼭대기가 남았어요",
+    "place_text": "남아프리카 공화국 케이프타운",
+    "iso": "ZA",
+    "model": null,
+    "aliases": []
+  },
+  {
+    "id": "l-uluru",
+    "type": "place",
+    "name_ko": "울루루",
+    "when": null,
+    "where": {
+      "lat": -25.344,
+      "lng": 131.036,
+      "region": "oceania",
+      "text": null
+    },
+    "kid_text": "호주 한가운데 사막에 우뚝 솟은 커다란 붉은 바위예요. 원주민 아난구 사람들에게 아주 소중한 곳이라, 2019년부터는 바위에 올라가지 않기로 했어요.",
+    "hidden": [],
+    "images": [
+      {
+        "src": "app/landmarks/cand/uluru.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "울루루",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "Parks Australia 「Amazing facts」",
+        "url": "https://parksaustralia.gov.au/uluru/discover/highlights/amazing-facts"
+      },
+      {
+        "title": "Parks Australia 「Uluru climb closure」",
+        "url": "https://parksaustralia.gov.au/uluru/discover/culture/uluru-climb"
+      },
+      {
+        "title": "UNESCO 세계유산 #447",
+        "url": "https://whc.unesco.org/en/list/447/"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "높이 348미터(주변 평지 기준, Parks Australia) 확인. 오르기 금지는 2019년 10월 26일, 아난구에게 소중한 곳이라는 존중하는 표현 그대로 둠.",
+    "kind": "nature",
+    "fact": "높이 약 348미터 · 사막 한가운데 솟은 붉은 바위",
+    "note": "땅속 사암층이 솟아오른 뒤 주변이 깎여 나가고 남았어요",
+    "place_text": "오스트레일리아 노던 준주",
+    "iso": "AU",
+    "model": null,
+    "aliases": []
+  },
+  {
+    "id": "l-great-barrier-reef",
+    "type": "place",
+    "name_ko": "그레이트 배리어 리프",
+    "when": null,
+    "where": {
+      "lat": -18.287,
+      "lng": 147.7,
+      "region": "oceania",
+      "text": null
+    },
+    "kid_text": "작은 산호들이 오랜 세월 쌓여 만든 세계에서 가장 큰 산호초예요. 알록달록한 물고기와 바다거북이 살아요.",
+    "hidden": [],
+    "images": [
+      {
+        "src": "app/landmarks/cand/great-barrier-reef.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "그레이트 배리어 리프",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "Great Barrier Reef Marine Park Authority 「Reef facts」",
+        "url": "https://www.gbrmpa.gov.au/learn/reef-facts"
+      },
+      {
+        "title": "UNESCO 세계유산 #154",
+        "url": "https://whc.unesco.org/en/list/154/"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "길이 약 2,300킬로미터(GBRMPA) 확인. 옮겨진 www2 주소를 공식 'Reef facts' 페이지로 고침.",
+    "kind": "nature",
+    "fact": "길이 약 2,300킬로미터 · 세계에서 가장 큰 산호초 지대",
+    "note": "작은 산호가 오랜 세월 쌓여 만들어졌어요",
+    "place_text": "오스트레일리아 퀸즐랜드 앞바다",
+    "iso": "AU",
+    "model": null,
+    "aliases": []
+  },
+  {
+    "id": "l-milford-sound",
+    "type": "place",
+    "name_ko": "밀퍼드 사운드",
+    "when": null,
+    "where": {
+      "lat": -44.641,
+      "lng": 167.897,
+      "region": "oceania",
+      "text": null
+    },
+    "kid_text": "아주 옛날 빙하가 깎아 만든 깊은 골짜기에 바닷물이 들어온 곳이에요. 높은 절벽에서 폭포가 쏟아져요.",
+    "hidden": [],
+    "images": [
+      {
+        "src": "app/landmarks/cand/milford-sound.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "밀퍼드 사운드",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "뉴질랜드 자연보전부(DOC) 「Milford Road/Milford Sound area」",
+        "url": "https://www.doc.govt.nz/milfordroad"
+      },
+      {
+        "title": "UNESCO 세계유산 #551 Te Wahipounamu",
+        "url": "https://whc.unesco.org/en/list/551/"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "피오르 길이 약 15킬로미터 확인(16킬로미터는 해양보호구역 길이). DOC 주소 정상 작동, 유네스코 #551(테 와히포우나무) 확인.",
+    "kind": "nature",
+    "fact": "빙하가 깎은 바다 골짜기(피오르) · 길이 약 15킬로미터",
+    "note": "빙하가 깎은 골짜기에 바닷물이 들어왔어요",
+    "place_text": "뉴질랜드 남섬 피오르랜드",
+    "iso": "NZ",
+    "model": null,
+    "aliases": []
+  },
+  {
+    "id": "l-grand-canyon",
+    "type": "place",
+    "name_ko": "그랜드 캐니언",
+    "when": null,
+    "where": {
+      "lat": 36.107,
+      "lng": -112.113,
+      "region": "americas",
+      "text": null
+    },
+    "kid_text": "콜로라도강이 아주 오랫동안 땅을 깎아 만든 깊은 골짜기예요. 절벽에 줄무늬처럼 보이는 바위층마다 지구의 오랜 역사가 담겨 있어요.",
+    "hidden": [],
+    "images": [
+      {
+        "src": "app/landmarks/cand/grand-canyon.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "그랜드 캐니언",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "미국 국립공원청 「Park Statistics」",
+        "url": "https://www.nps.gov/grca/learn/management/statistics.htm"
+      },
+      {
+        "title": "미국 국립공원청 「Frequently Asked Questions」",
+        "url": "https://www.nps.gov/grca/faqs.htm"
+      },
+      {
+        "title": "UNESCO 세계유산 #75",
+        "url": "https://whc.unesco.org/en/list/75/"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "미국 국립공원청 최신 통계는 강 길이 278마일(447킬로미터)이라 446→약 447로 고침. 깊이 1,829미터는 가장 깊은 곳 기준이라 '가장 깊은 곳'으로 밝힘.",
+    "kind": "nature",
+    "fact": "길이 약 447킬로미터 · 가장 깊은 곳 약 1.8킬로미터",
+    "note": "콜로라도강이 아주 오랫동안 땅을 깎아 만들었어요",
+    "place_text": "미국 애리조나",
+    "iso": "US",
+    "model": null,
+    "aliases": []
+  },
+  {
+    "id": "l-niagara-falls",
+    "type": "place",
+    "name_ko": "나이아가라 폭포",
+    "when": null,
+    "where": {
+      "lat": 43.08,
+      "lng": -79.074,
+      "region": "americas",
+      "text": null
+    },
+    "kid_text": "미국과 캐나다 사이 나이아가라강에 있는 폭포예요. 엄청난 물이 쏟아져서 물보라와 무지개를 자주 볼 수 있어요.",
+    "hidden": [
+      {
+        "text": "미국",
+        "to": "n-usa"
+      },
+      {
+        "text": "캐나다",
+        "to": "n-canada"
+      }
+    ],
+    "images": [
+      {
+        "src": "app/landmarks/cand/niagara-falls.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "나이아가라 폭포",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "Britannica 「Niagara Falls」",
+        "url": "https://www.britannica.com/place/Niagara-Falls-waterfall-North-America"
+      },
+      {
+        "title": "The Canadian Encyclopedia 「Niagara Falls」",
+        "url": "https://www.thecanadianencyclopedia.ca/en/article/niagara-falls"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "말발굽 폭포 폭 약 670미터(2,200피트, Britannica·캐나다 백과사전) 확인. 폭포 세 개, 빙하가 물러난 뒤 생긴 내용 확인.",
+    "kind": "nature",
+    "fact": "폭포 세 개가 모인 곳 · 가장 큰 말발굽 폭포는 폭 약 670미터",
+    "note": "빙하가 녹은 뒤 강물이 절벽을 깎으며 생겼어요",
+    "place_text": "미국·캐나다 국경(나이아가라강)",
+    "iso": "US",
+    "model": null,
+    "aliases": []
+  },
+  {
+    "id": "l-iguazu-falls",
+    "type": "place",
+    "name_ko": "이구아수 폭포",
+    "when": null,
+    "where": {
+      "lat": -25.695,
+      "lng": -54.437,
+      "region": "americas",
+      "text": null
+    },
+    "kid_text": "아르헨티나와 브라질 사이에 있는 폭포로, 수많은 폭포가 줄지어 떨어져요. 가장 큰 곳은 '악마의 목구멍'이라고 불러요.",
+    "hidden": [
+      {
+        "text": "아르헨티나",
+        "to": "n-argentina"
+      },
+      {
+        "text": "브라질",
+        "to": "n-brazil"
+      }
+    ],
+    "images": [
+      {
+        "src": "app/landmarks/cand/iguazu-falls.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "이구아수 폭포",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "UNESCO 세계유산 #303 Iguazu National Park",
+        "url": "https://whc.unesco.org/en/list/303/"
+      },
+      {
+        "title": "Britannica 「Iguaçu Falls」",
+        "url": "https://www.britannica.com/summary/Iguacu-Falls"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "폭 약 2,700미터(유네스코), 폭포 약 275개(Britannica, 물 양에 따라 달라짐) 확인. '악마의 목구멍' 좌표 확인.",
+    "kind": "nature",
+    "fact": "폭포 약 275개 · 폭 약 2.7킬로미터",
+    "note": "용암이 굳은 단단한 바위 끝에서 강물이 떨어져요",
+    "place_text": "아르헨티나·브라질 국경(이구아수강)",
+    "iso": "AR",
+    "model": null,
+    "aliases": []
+  },
+  {
+    "id": "l-everest",
+    "type": "place",
+    "name_ko": "에베레스트산",
+    "when": null,
+    "where": {
+      "lat": 27.988,
+      "lng": 86.925,
+      "region": "south-asia",
+      "text": null
+    },
+    "kid_text": "세계에서 가장 높은 산이에요. 땅덩어리끼리 밀어 올려 생긴 히말라야산맥에 있어요. 네팔에서는 '사가르마타'라고 불러요.",
+    "hidden": [
+      {
+        "text": "네팔",
+        "to": "n-nepal"
+      }
+    ],
+    "images": [
+      {
+        "src": "app/landmarks/cand/everest.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "에베레스트산",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "Britannica 「Mount Everest」",
+        "url": "https://www.britannica.com/place/Mount-Everest"
+      },
+      {
+        "title": "UNESCO 세계유산 #120 Sagarmatha National Park",
+        "url": "https://whc.unesco.org/en/list/120/"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "높이 8,848.86미터(2020년 네팔·중국 공동 발표) 확인. '사가르마타' 이름, 유네스코 #120 확인.",
+    "kind": "nature",
+    "fact": "높이 8,848.86미터 · 세계에서 가장 높은 산",
+    "note": "인도 땅덩어리가 아시아 쪽으로 밀고 들어오며 솟아올랐어요",
+    "place_text": "네팔·중국 국경(히말라야산맥)",
+    "iso": "NP",
+    "model": null,
+    "aliases": []
+  },
+  {
+    "id": "l-mount-fuji",
+    "type": "place",
+    "name_ko": "후지산",
+    "when": null,
+    "where": {
+      "lat": 35.361,
+      "lng": 138.727,
+      "region": "east-asia",
+      "text": null
+    },
+    "kid_text": "일본에서 가장 높은 산이자 화산이에요. 고깔처럼 반듯한 모양이고, 겨울에는 하얀 눈을 덮어써요. 마지막으로 불을 뿜은 것은 1707년이에요.",
+    "hidden": [
+      {
+        "text": "일본",
+        "to": "n-japan"
+      }
+    ],
+    "images": [
+      {
+        "src": "app/landmarks/cand/mount-fuji.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "후지산",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "UNESCO 세계유산 #1418",
+        "url": "https://whc.unesco.org/en/list/1418/"
+      },
+      {
+        "title": "Britannica 「Mount Fuji」",
+        "url": "https://www.britannica.com/place/Mount-Fuji"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "높이 3,776미터, 일본 최고봉인 성층화산, 마지막 분화 1707년(호에이 분화)을 UNESCO·Britannica로 확인했어요.",
+    "kind": "nature",
+    "fact": "높이 3,776미터 · 일본에서 가장 높은 산",
+    "note": "화산이 여러 번 터지며 쌓인 산이에요",
+    "place_text": "일본 시즈오카·야마나시",
+    "iso": "JP",
+    "model": null,
+    "aliases": []
+  },
+  {
+    "id": "l-baekdusan",
+    "type": "place",
+    "name_ko": "백두산",
+    "when": null,
+    "where": {
+      "lat": 42.006,
+      "lng": 128.056,
+      "region": "korea",
+      "text": null
+    },
+    "kid_text": "한반도에서 가장 높은 산으로, 북한과 중국의 국경에 있어요. 꼭대기에는 화산이 터진 자리에 물이 고인 커다란 호수 '천지'가 있어요. 애국가 첫 줄에도 나와요.",
+    "hidden": [
+      {
+        "text": "북한",
+        "to": "n-north-korea"
+      },
+      {
+        "text": "중국",
+        "to": "n-china"
+      }
+    ],
+    "images": [
+      {
+        "src": "app/landmarks/cand/baekdusan.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "백두산",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 「백두산」",
+        "url": "https://encykorea.aks.ac.kr/Article/E0022049"
+      },
+      {
+        "title": "한국민족문화대백과사전 「천지」",
+        "url": "https://encykorea.aks.ac.kr/Article/E0056039"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "한국민족문화대백과사전에서 높이 2,744미터(중국 측 2,749.6미터), 천지가 정상의 칼데라호임을 확인. '국경에 있다'는 사실만 쓰고 평가는 없어 그대로 둠.",
+    "kind": "nature",
+    "fact": "높이 2,744미터 · 한반도에서 가장 높은 산",
+    "note": "화산이 터져 만들어졌고, 꼭대기 분화구에 물이 고여 천지가 되었어요",
+    "place_text": "북한·중국 국경",
+    "iso": "KP",
+    "model": null,
+    "aliases": []
+  },
+  {
+    "id": "l-ha-long-bay",
+    "type": "place",
+    "name_ko": "하롱베이",
+    "when": null,
+    "where": {
+      "lat": 20.91,
+      "lng": 107.184,
+      "region": "south-asia",
+      "text": null
+    },
+    "kid_text": "바다 위에 크고 작은 돌섬이 1,600개쯤 솟아 있는 곳이에요. '하롱'은 '용이 내려왔다'는 뜻이에요.",
+    "hidden": [],
+    "images": [
+      {
+        "src": "app/landmarks/cand/ha-long-bay.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "하롱베이",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "UNESCO 세계유산 #672 Ha Long Bay - Cat Ba Archipelago",
+        "url": "https://whc.unesco.org/en/list/672/"
+      },
+      {
+        "title": "IUCN World Heritage Outlook 「Ha Long Bay - Cat Ba Archipelago」",
+        "url": "https://worldheritageoutlook.iucn.org/node/1128"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "유네스코·IUCN의 '섬과 바위 약 1,600개' 확인. 2023년부터 유네스코 이름은 '하롱베이-깟바 군도'지만 #672 주소는 그대로 유효. 이름 뜻은 전설로 알려진 내용.",
+    "kind": "nature",
+    "fact": "바다 위 섬과 바위 약 1,600개",
+    "note": "석회암이 오랜 세월 비와 바닷물에 깎여 생겼어요",
+    "place_text": "베트남 꽝닌",
+    "iso": "VN",
+    "model": null,
+    "aliases": []
+  },
+  {
+    "id": "l-matterhorn",
+    "type": "place",
+    "name_ko": "마터호른",
+    "when": null,
+    "where": {
+      "lat": 45.976,
+      "lng": 7.658,
+      "region": "europe",
+      "text": null
+    },
+    "kid_text": "뾰족한 피라미드처럼 생긴 알프스의 산이에요. 빙하가 산의 여러 면을 깎아서 이런 모양이 됐어요. 1865년에 처음으로 사람이 꼭대기에 올랐어요.",
+    "hidden": [],
+    "images": [
+      {
+        "src": "app/landmarks/cand/matterhorn.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "마터호른",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "Britannica 「Matterhorn」",
+        "url": "https://www.britannica.com/place/Matterhorn-mountain-Europe"
+      },
+      {
+        "title": "Zermatt 관광청 「Matterhorn」",
+        "url": "https://www.zermatt.ch/en/content/view/full/637"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "높이 4,478미터(측량값 4,477.5미터 반올림), 1865년 첫 등정 확인. Britannica 주소가 잘못돼 고침.",
+    "kind": "nature",
+    "fact": "높이 4,478미터 · 뾰족한 피라미드 모양",
+    "note": "빙하가 산의 여러 면을 깎아 뾰족해졌어요",
+    "place_text": "스위스·이탈리아 국경(알프스산맥)",
+    "iso": "CH",
+    "model": null,
+    "aliases": []
+  },
+  {
+    "id": "l-taipei-101",
+    "type": "place",
+    "name_ko": "타이베이 101",
+    "when": {
+      "from": 1999,
+      "to": 1999,
+      "text": "1999~2004년",
+      "basis": "짓기 시작한 해(Britannica 기준. 1998년 첫 삽으로 쓰는 자료도 있어요)"
+    },
+    "where": {
+      "lat": 25.034,
+      "lng": 121.565,
+      "region": "east-asia",
+      "text": null
+    },
+    "kid_text": "101층, 높이 508미터의 아주 높은 건물이에요. 건물 꼭대기 쪽에 커다란 쇠공이 매달려 있어서, 바람이 세게 불어도 건물이 덜 흔들리게 도와줘요.",
+    "hidden": [],
+    "images": [
+      {
+        "src": "app/landmarks/cand/taipei-101.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "타이베이 101",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "Britannica 「Taipei 101」",
+        "url": "https://www.britannica.com/place/Taipei-101"
+      },
+      {
+        "title": "CTBUH Skyscraper Center 「Taipei 101」",
+        "url": "https://www.skyscrapercenter.com/building/taipei-101/117"
+      },
+      {
+        "title": "Guinness World Records 「Largest tuned mass damper」",
+        "url": "https://www.guinnessworldrecords.com/world-records/774616-largest-tuned-mass-damper"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "높이 508미터·101층, 1999년 착공(Britannica)·2004년 12월 31일 개장, 87~92층 사이 660톤 쇠공(조화 질량 감쇠기, Guinness·Britannica)을 확인했어요. '세계 1위' 기간은 자료마다 2007/2010년으로 달라 문장에서 뺐어요.",
+    "kind": "built",
+    "fact": null,
+    "note": "101층 건물로, 2004년 마지막 날에 문을 열었어요",
+    "place_text": "대만 타이베이",
+    "iso": "TW",
+    "model": null,
+    "aliases": []
+  },
+  {
+    "id": "l-banaue-rice-terraces",
+    "type": "place",
+    "name_ko": "바나우에 계단식 논",
+    "when": {
+      "from": null,
+      "to": null,
+      "text": "정확한 때는 몰라요(수백 년 전~2,000년 전, 학자마다 달라요)",
+      "basis": "정렬용 임시값. 최근 고고학 연구는 약 300~400년 전, 옛 학설은 2,000년 넘게 전이라고 봐요"
+    },
+    "where": {
+      "lat": 16.92,
+      "lng": 121.06,
+      "region": "south-asia",
+      "text": null
+    },
+    "kid_text": "이푸가오 사람들이 높은 산비탈을 깎아 계단처럼 만든 논이에요. 산에서 흘러내리는 물을 논마다 차례로 끌어와 벼를 키워요. 조상에게 배운 방법으로 지금도 농사를 지어요.",
+    "hidden": [],
+    "images": [
+      {
+        "src": "app/landmarks/cand/banaue-rice-terraces.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "바나우에 계단식 논",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "Britannica 「Banaue rice terraces」",
+        "url": "https://www.britannica.com/place/Banaue-rice-terraces"
+      },
+      {
+        "title": "UNESCO 세계유산 #722 Rice Terraces of the Philippine Cordilleras",
+        "url": "https://whc.unesco.org/en/list/722/"
+      },
+      {
+        "title": "Rappler 「Ifugao rice terraces may be younger than thought」(아카바도 연구 보도)",
+        "url": "https://www.rappler.com/?p=91521"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "이푸가오족이 만든 계단식 논, 해발 약 1,500미터, 물을 끌어 쓰는 방식은 확인했어요. 다만 만든 때가 '2,000년 전'(옛 학설·Britannica)과 '300~400년 전'(최근 방사성탄소 연구)으로 크게 갈려 정렬용 year(1650)를 정할 수 없어 보류해요. 또 바나우에 논 자체는 유네스코 등재 구역이 아니에요(같은 군의 바타드·방안만 포함). 만든 때는 학설이 갈려 정렬용 year를 비우고, 연도 칸에는 \"정확한 때는 몰라요\"만 보여 줌(2026-12-06 결정).",
+    "kind": "built",
+    "fact": null,
+    "note": "이푸가오 사람들이 산비탈을 깎아 계단처럼 논을 만들었어요",
+    "place_text": "필리핀 루손섬 이푸가오주 바나우에",
+    "iso": "PH",
+    "model": null,
+    "aliases": []
+  },
+  {
+    "id": "l-hue-imperial-city",
+    "type": "place",
+    "name_ko": "후에 황성(응우옌 왕조 궁궐)",
+    "when": {
+      "from": 1804,
+      "to": 1804,
+      "text": "1804~1833년",
+      "basis": "궁궐을 짓기 시작한 해(1833년에 지금 크기로 넓힘)"
+    },
+    "where": {
+      "lat": 16.47,
+      "lng": 107.578,
+      "region": "south-asia",
+      "text": null
+    },
+    "kid_text": "베트남의 마지막 왕조인 응우옌 왕조 황제들이 살던 궁궐이에요. 중국 베이징의 자금성을 본떠 지었고, 흐엉강(향기로운 강) 가까이에 있어요.",
+    "hidden": [
+      {
+        "text": "베트남",
+        "to": "n-vietnam"
+      },
+      {
+        "text": "중국",
+        "to": "n-china"
+      },
+      {
+        "text": "자금성",
+        "to": "l-forbidden-city"
+      }
+    ],
+    "images": [
+      {
+        "src": "app/landmarks/cand/hue-imperial-city.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "후에 황성(응우옌 왕조 궁궐)",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "UNESCO 세계유산 #678 Complex of Hué Monuments",
+        "url": "https://whc.unesco.org/en/list/678/"
+      },
+      {
+        "title": "후에시 공식 관광 「Hue imperial city」",
+        "url": "https://hue.gov.vn/Visitor/Visitor-detail/tid/Hue-imperial-city/newsid/3694643F-FEB5-4930-91F2-AF1C0108C5EE/cid/E4530DE2-FB59-4737-8EA1-A854010B166C"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "1804년 자롱 황제 때 궁궐 공사 시작, 1833년 민망 황제 때 지금 크기로 확장, 자금성을 본뜸, 흐엉강 옆, 1993년 유네스코 등재를 확인했어요. 전쟁 피해 이야기는 뺐어요.",
+    "kind": "built",
+    "fact": null,
+    "note": "응우옌 왕조의 첫 황제 자롱이 새 수도에 궁궐을 짓게 했어요",
+    "place_text": "베트남 후에",
+    "iso": "VN",
+    "model": null,
+    "aliases": []
+  },
+  {
+    "id": "l-wat-arun",
+    "type": "place",
+    "name_ko": "왓 아룬(새벽 사원)",
+    "when": {
+      "from": 1851,
+      "to": 1851,
+      "text": "19세기 전반~1851년 무렵(라마 2세~3세 때)",
+      "basis": "큰 탑(프라 쁘랑)을 완성한 무렵. 라마 2세 때 시작해 라마 3세 때 마쳤고, 시작한 해는 자료마다 달라요(1842년 완성으로 쓰는 자료도 있어요)"
+    },
+    "where": {
+      "lat": 13.744,
+      "lng": 100.489,
+      "region": "south-asia",
+      "text": null
+    },
+    "kid_text": "'새벽 사원'이라는 뜻의 이름을 가진 방콕의 절이에요. 짜오프라야강 옆에 우뚝 선 큰 탑은 알록달록한 도자기 조각과 조개껍데기로 꾸며져 있어요.",
+    "hidden": [],
+    "images": [
+      {
+        "src": "app/landmarks/cand/wat-arun.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "왓 아룬(새벽 사원)",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "UNESCO 잠정목록 「Wat Arun Ratchawararam」",
+        "url": "https://whc.unesco.org/en/tentativelists/6821/"
+      },
+      {
+        "title": "Lonely Planet 「Wat Arun」",
+        "url": "https://www.lonelyplanet.com/pois/407510"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "이름 뜻(새벽, 태양신의 마부 아루나), 짜오프라야강 서쪽 톤부리, 도자기 조각·조개껍데기 장식, 라마 2세 착수·라마 3세 완성(1851년 무렵)을 확인했어요. 탑 높이는 자료마다 61~86미터로 달라 숫자는 뺐어요.",
+    "kind": "built",
+    "fact": null,
+    "note": "아유타야 시대부터 있던 절에 라마 2세·3세가 큰 탑을 높이 쌓았어요",
+    "place_text": "태국 방콕 톤부리(짜오프라야강 서쪽)",
+    "iso": "TH",
+    "model": null,
+    "aliases": []
+  },
+  {
+    "id": "l-borobudur",
+    "type": "place",
+    "name_ko": "보로부두르 사원",
+    "when": {
+      "from": 780,
+      "to": 780,
+      "text": "8세기 후반~9세기(약 780~830년 무렵)",
+      "basis": "짓기 시작한 무렵(추정, 샤일렌드라 왕조 때)"
+    },
+    "where": {
+      "lat": -7.608,
+      "lng": 110.204,
+      "region": "south-asia",
+      "text": null
+    },
+    "kid_text": "돌을 층층이 쌓아 만든 아주 큰 불교 사원이에요. 계단을 따라 올라가면 벽마다 이야기가 새겨진 조각이 이어지고, 꼭대기에는 종 모양 탑 72개 안에 부처님 상이 앉아 있어요.",
+    "hidden": [],
+    "images": [
+      {
+        "src": "app/landmarks/cand/borobudur.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "보로부두르 사원",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "UNESCO 세계유산 #592 Borobudur Temple Compounds",
+        "url": "https://whc.unesco.org/en/list/592/"
+      },
+      {
+        "title": "Britannica 「Borobudur」",
+        "url": "https://www.britannica.com/topic/Borobudur"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "8~9세기 샤일렌드라 왕조 건립(유네스코), 부조 패널 2,672개·불상 504개, 꼭대기 종 모양 탑 72개를 확인했어요. 시작 해(780년 무렵)는 추정이라 '무렵'으로 둠.",
+    "kind": "built",
+    "fact": null,
+    "note": "샤일렌드라 왕조 때 화산 돌을 쌓아 거대한 불교 사원을 지었어요",
+    "place_text": "인도네시아 자와섬 중부 마글랑",
+    "iso": "ID",
+    "model": null,
+    "aliases": []
+  },
+  {
+    "id": "l-bagan",
+    "type": "place",
+    "name_ko": "바간의 탑들",
+    "when": {
+      "from": 1044,
+      "to": 1044,
+      "text": "11~13세기",
+      "basis": "아노라타 왕이 바간 왕국을 크게 일으킨 해(1044년). 탑은 대부분 11~13세기에 지었어요"
+    },
+    "where": {
+      "lat": 21.17,
+      "lng": 94.86,
+      "region": "south-asia",
+      "text": null
+    },
+    "kid_text": "옛날 바간 왕국 사람들이 넓은 들판에 절과 탑을 1만 개 넘게 지었어요. 지금도 3,500개 넘게 남아 있어서, 높은 곳에서 내려다보면 탑이 끝없이 펼쳐져 보여요.",
+    "hidden": [],
+    "images": [
+      {
+        "src": "app/landmarks/cand/bagan.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "바간의 탑들",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "UNESCO 세계유산 #1588 Bagan",
+        "url": "https://whc.unesco.org/en/list/1588/"
+      },
+      {
+        "title": "National Geographic 「Bagan」",
+        "url": "https://nationalgeographic.com/history/history-magazine/article/buddhist-temples-bagan-kingdom-myanmar-burma"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "유네스코 등재 문서의 남아 있는 유적 3,595개, 11~13세기에 1만 개 넘게 지음, 2019년 등재, 1044년 아노라타 즉위를 확인했어요. 남은 수는 조사마다 2,200~4,000개로 달라 유네스코 수치를 따랐어요.",
+    "kind": "built",
+    "fact": null,
+    "note": "바간 왕국 사람들이 넓은 들판에 수많은 절과 탑을 세웠어요",
+    "place_text": "미얀마 만달레이 지방 바간",
+    "iso": "MM",
+    "model": null,
+    "aliases": []
+  },
+  {
+    "id": "l-great-sphinx",
+    "type": "place",
+    "name_ko": "기자의 대스핑크스",
+    "when": {
+      "from": -2500,
+      "to": -2500,
+      "text": "기원전 2500년 무렵(카프레 왕 때)",
+      "basis": "카프레 왕 재위 무렵(대부분 학자의 의견, 정확한 해는 몰라요)"
+    },
+    "where": {
+      "lat": 29.975,
+      "lng": 31.138,
+      "region": "africa",
+      "text": null
+    },
+    "kid_text": "사람 머리에 사자 몸을 한 커다란 석상으로, 기자의 대피라미드 가까이에 있어요. 길이가 약 73미터, 높이가 약 20미터나 되는데, 땅에 있던 바위를 통째로 깎아 만들었어요.",
+    "hidden": [
+      {
+        "text": "기자의 대피라미드",
+        "to": "l-giza-pyramid"
+      }
+    ],
+    "images": [
+      {
+        "src": "app/landmarks/cand/great-sphinx.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "기자의 대스핑크스",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "Britannica 「Great Sphinx of Giza」",
+        "url": "https://www.britannica.com/place/Great-Sphinx"
+      },
+      {
+        "title": "UNESCO 세계유산 #86 Memphis and its Necropolis – the Pyramid Fields from Giza to Dahshur",
+        "url": "https://whc.unesco.org/en/list/86/"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "길이 약 73미터·높이 약 20미터, 대부분 학자가 제4왕조 카프레 왕 때(기원전 2500년 무렵)로 봄, 석회암 기반암을 깎아 만듦, 대피라미드 옆 기자 대지를 확인했어요. 레드제데프 왕설도 있어 '보고 있어요'로 부드럽게 씀.",
+    "kind": "built",
+    "fact": null,
+    "note": "카프레 왕 때 바위 언덕을 깎아 만든 것으로 보고 있어요",
+    "place_text": "이집트 기자",
+    "iso": "EG",
+    "model": null,
+    "aliases": []
+  },
+  {
+    "id": "l-chichen-itza",
+    "type": "place",
+    "name_ko": "치첸이트사(엘 카스티요 피라미드)",
+    "when": {
+      "from": 900,
+      "to": 900,
+      "text": "9~12세기 무렵",
+      "basis": "지은 무렵(추정, 학자마다 달라요)"
+    },
+    "where": {
+      "lat": 20.683,
+      "lng": -88.569,
+      "region": "americas",
+      "text": null
+    },
+    "kid_text": "마야 사람들이 지은 계단 피라미드예요. 네 면의 계단과 꼭대기를 합하면 365개로, 1년의 날 수와 같다고 알려져 있어요. 봄과 가을의 어느 날 해 질 녘에는 계단 옆에 뱀이 기어 내려오는 듯한 그림자가 생겨요.",
+    "hidden": [],
+    "images": [
+      {
+        "src": "app/landmarks/cand/chichen-itza.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "치첸이트사(엘 카스티요 피라미드)",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "UNESCO 세계유산 #483 Pre-Hispanic City of Chichen-Itza",
+        "url": "https://whc.unesco.org/en/list/483/"
+      },
+      {
+        "title": "Britannica 「What's Inside the Pyramid at Chichén Itzá?」",
+        "url": "https://www.britannica.com/story/whats-inside-the-pyramid-at-chichn-itz"
+      },
+      {
+        "title": "INAH 「Chichén Itzá」",
+        "url": "https://lugares.inah.gob.mx/en/node/4335"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "네 면 91계단+꼭대기=365(National Geographic), 춘분·추분 해 질 녘 북쪽 난간의 뱀 그림자(Britannica), 높이 약 30미터를 확인했어요. 지은 때는 자료마다 8~12세기로 달라 '무렵'으로 둠.",
+    "kind": "built",
+    "fact": null,
+    "note": "마야 사람들이 깃털 달린 뱀 신 쿠쿨칸을 모시려고 지었어요",
+    "place_text": "멕시코 유카탄주",
+    "iso": "MX",
+    "model": null,
+    "aliases": []
+  },
+  {
+    "id": "l-cn-tower",
+    "type": "place",
+    "name_ko": "CN타워",
+    "when": {
+      "from": 1973,
+      "to": 1973,
+      "text": "1973~1976년",
+      "basis": "짓기 시작한 해(1976년에 문을 엶)"
+    },
+    "where": {
+      "lat": 43.643,
+      "lng": -79.387,
+      "region": "americas",
+      "text": null
+    },
+    "kid_text": "캐나다 토론토에 있는 높이 553미터의 탑이에요. 2007년까지 30년 넘게 스스로 서 있는 건축물 가운데 세계에서 가장 높았어요. 전망대에는 발밑이 훤히 보이는 유리 바닥도 있어요.",
+    "hidden": [
+      {
+        "text": "캐나다",
+        "to": "n-canada"
+      }
+    ],
+    "images": [
+      {
+        "src": "app/landmarks/cand/cn-tower.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "CN타워",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "The Canadian Encyclopedia 「CN Tower」",
+        "url": "https://thecanadianencyclopedia.ca/en/article/cn-tower"
+      },
+      {
+        "title": "Britannica 「CN Tower」",
+        "url": "https://www.britannica.com/topic/CN-Tower"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "높이 553.33미터, 1973년 2월 착공·1976년 개장, 1975~2007년 세계에서 가장 높은 자립 구조물(2007년 부르즈 할리파가 넘음), 유리 바닥 전망대를 확인했어요.",
+    "kind": "built",
+    "fact": null,
+    "note": "40개월쯤 걸려 지어 1976년에 문을 열었어요",
+    "place_text": "캐나다 토론토",
+    "iso": "CA",
+    "model": null,
+    "aliases": []
+  },
+  {
+    "id": "l-taroko-gorge",
+    "type": "place",
+    "name_ko": "타이루거 협곡",
+    "when": null,
+    "where": {
+      "lat": 24.173,
+      "lng": 121.567,
+      "region": "east-asia",
+      "text": null
+    },
+    "kid_text": "대만 동쪽 산속에서 리우강이 아주 오랜 세월 동안 단단한 대리석을 깎아 만든 깊은 골짜기예요. 양쪽 절벽이 하늘 높이 솟아 있고, 강물은 푸른 옥빛이에요.",
+    "hidden": [],
+    "images": [
+      {
+        "src": "app/landmarks/cand/taroko-gorge.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "타이루거 협곡",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "타이루거 국가공원 관리처(공식)",
+        "url": "https://www.taroko.gov.tw/"
+      },
+      {
+        "title": "Smithsonian 「Taiwan's Taroko Gorge marble walls」",
+        "url": "https://www.smithsonianmag.com/sponsored/taiwans-taroko-gorge-marble-walls-180951520/"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "리우강이 대리석을 깎아 만든 협곡, 석회 성분 때문에 옥빛으로 보이는 강물을 확인했어요. 협곡 길이는 자료마다 17~19킬로미터라 숫자는 뺐고, 좌표는 대표 구간인 옌쯔커우(제비굴) 근처예요.",
+    "kind": "nature",
+    "fact": "단단한 대리석을 강물이 깎아 만든 협곡",
+    "note": "땅속 대리석이 솟아오르고, 리우강이 오랜 세월 깎아 냈어요",
+    "place_text": "대만 화롄현 타이루거 국가공원",
+    "iso": "TW",
+    "model": null,
+    "aliases": []
+  },
+  {
+    "id": "l-chocolate-hills",
+    "type": "place",
+    "name_ko": "초콜릿 힐스",
+    "when": null,
+    "where": {
+      "lat": 9.798,
+      "lng": 124.168,
+      "region": "south-asia",
+      "text": null
+    },
+    "kid_text": "필리핀 보홀섬에 둥근 언덕이 1,200개 넘게 모여 있어요. 비가 적은 철에는 언덕을 덮은 풀이 말라 갈색이 되는데, 그 모습이 초콜릿 같아서 이런 이름이 붙었어요.",
+    "hidden": [
+      {
+        "text": "필리핀",
+        "to": "n-philippines"
+      }
+    ],
+    "images": [
+      {
+        "src": "app/landmarks/cand/chocolate-hills.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "초콜릿 힐스",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "UNESCO 잠정목록 「Chocolate Hills Natural Monument」",
+        "url": "https://whc.unesco.org/en/tentativelists/5024/"
+      },
+      {
+        "title": "National Geographic 「Soar Over the Otherworldly Chocolate Hills」",
+        "url": "https://www.nationalgeographic.com/travel/article/bohol-chocolate-hills-natural-wonder"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "언덕 수는 1,260~1,776개로 자료마다 달라 '1,200개 넘게'로 씀. 높이 대부분 30~50미터, 석회암 카르스트 지형, 건기에 풀이 말라 갈색이 됨을 확인했어요. 좌표는 카르멘 전망대.",
+    "kind": "nature",
+    "fact": "둥근 언덕 1,200개 넘게 · 대부분 높이 30~50미터",
+    "note": "바다 밑에 쌓인 석회암이 솟아오른 뒤 빗물에 녹고 깎여 생겼어요",
+    "place_text": "필리핀 보홀섬 카르멘",
+    "iso": "PH",
+    "model": null,
+    "aliases": []
+  },
+  {
+    "id": "l-gobi-desert",
+    "type": "place",
+    "name_ko": "고비 사막",
+    "when": null,
+    "where": {
+      "lat": 44.14,
+      "lng": 103.72,
+      "region": "east-asia",
+      "text": null
+    },
+    "kid_text": "몽골 남쪽과 중국 북쪽에 걸친 아주 넓은 사막이에요. 모래만 있는 게 아니라 돌밭과 풀밭이 더 많고, 겨울에는 눈이 올 만큼 추워요. 공룡 화석과 공룡알이 나온 곳으로도 유명해요.",
+    "hidden": [
+      {
+        "text": "몽골",
+        "to": "n-mongolia"
+      },
+      {
+        "text": "중국",
+        "to": "n-china"
+      }
+    ],
+    "images": [
+      {
+        "src": "app/landmarks/cand/gobi-desert.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "고비 사막",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "Britannica 「Gobi」",
+        "url": "https://www.britannica.com/place/Gobi"
+      },
+      {
+        "title": "Lonely Planet 「Bayanzag (Flaming Cliffs)」",
+        "url": "https://www.lonelyplanet.com/points-of-interest/bayanzag/1406600"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "넓이 약 129만 5천 제곱킬로미터(약 130만), 몽골 남부·중국 북부의 추운 사막, 대부분 모래가 아닌 자갈·초원, 1922년 로이 채프먼 앤드루스가 바양작에서 공룡알을 찾음을 확인했어요. 좌표는 바양작(불타는 절벽).",
+    "kind": "nature",
+    "fact": "넓이 약 130만 제곱킬로미터 · 겨울에 아주 추운 사막",
+    "note": "높은 산맥이 바다의 습기를 막아 비가 아주 적게 내려요",
+    "place_text": "몽골 남고비(바양작)",
+    "iso": "MN",
+    "model": null,
+    "aliases": []
+  },
+  {
+    "id": "l-zhangjiajie",
+    "type": "place",
+    "name_ko": "장자제(무릉원)",
+    "when": null,
+    "where": {
+      "lat": 29.333,
+      "lng": 110.5,
+      "region": "east-asia",
+      "text": null
+    },
+    "kid_text": "중국 장자제에는 돌기둥처럼 생긴 산봉우리가 3,000개 넘게 솟아 있어요. 200미터가 넘는 기둥도 많아서, 안개가 끼면 산이 구름 위에 둥둥 떠 있는 것처럼 보여요.",
+    "hidden": [
+      {
+        "text": "중국",
+        "to": "n-china"
+      }
+    ],
+    "images": [
+      {
+        "src": "app/landmarks/cand/zhangjiajie.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "장자제(무릉원)",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "UNESCO 세계유산 #640 Wulingyuan Scenic and Historic Interest Area",
+        "url": "https://whc.unesco.org/en/list/640/"
+      },
+      {
+        "title": "IUCN World Heritage Outlook 「Wulingyuan」",
+        "url": "https://worldheritageoutlook.iucn.org/node/1057"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "유네스코의 '사암 기둥과 봉우리 3,000개 넘게, 많은 것이 200미터 넘음', 1992년 등재를 확인했어요. 땅 융기와 물의 침식으로 생김.",
+    "kind": "nature",
+    "fact": "사암 기둥과 봉우리 3,000개 넘게 · 200미터 넘는 것이 많음",
+    "note": "단단한 사암이 땅이 솟고 물에 깎이면서 기둥만 남았어요",
+    "place_text": "중국 후난성 장자제",
+    "iso": "CN",
+    "model": null,
+    "aliases": []
+  },
+  {
+    "id": "l-uyuni-salt-flat",
+    "type": "place",
+    "name_ko": "우유니 소금사막",
+    "when": null,
+    "where": {
+      "lat": -20.134,
+      "lng": -67.489,
+      "region": "americas",
+      "text": null
+    },
+    "kid_text": "볼리비아의 높은 고원에 소금이 하얗게 깔린 아주 넓은 땅이에요. 비가 와서 물이 얇게 고이면 하늘이 땅에 그대로 비쳐 커다란 거울처럼 보여요.",
+    "hidden": [],
+    "images": [
+      {
+        "src": "app/landmarks/cand/uyuni-salt-flat.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "우유니 소금사막",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "Britannica 「Uyuni Salt Flat」",
+        "url": "https://www.britannica.com/place/Uyuni-Salt-Flat"
+      },
+      {
+        "title": "Guinness World Records 「Largest salt flat」",
+        "url": "https://www.guinnessworldrecords.com/world-records/82679-largest-salt-flat"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "넓이 약 10,582제곱킬로미터·해발 3,656미터(Britannica), 세계에서 가장 큰 소금 평원(Guinness, 넓이는 8,000~12,000으로 추정치가 달라 '약 1만'으로 씀)을 확인했어요.",
+    "kind": "nature",
+    "fact": "넓이 약 1만 제곱킬로미터 · 해발 약 3,656미터 · 세계에서 가장 큰 소금 평원",
+    "note": "아주 옛날 큰 호수가 마르면서 소금만 하얗게 남았어요",
+    "place_text": "볼리비아 포토시주 알티플라노 고원",
+    "iso": "BO",
+    "model": null,
+    "aliases": []
+  },
+  {
+    "id": "l-angel-falls",
+    "type": "place",
+    "name_ko": "앙헬 폭포",
+    "when": null,
+    "where": {
+      "lat": 5.968,
+      "lng": -62.536,
+      "region": "americas",
+      "text": null
+    },
+    "kid_text": "베네수엘라 밀림 속, 꼭대기가 탁자처럼 평평한 바위산에서 떨어지는 폭포예요. 한 번에 끊기지 않고 떨어지는 폭포 가운데 세계에서 가장 높아요.",
+    "hidden": [],
+    "images": [
+      {
+        "src": "app/landmarks/cand/angel-falls.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "앙헬 폭포",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "UNESCO 세계유산 #701 Canaima National Park",
+        "url": "https://whc.unesco.org/en/list/701/"
+      },
+      {
+        "title": "Britannica 「Angel Falls」",
+        "url": "https://www.britannica.com/place/Angel-Falls"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "전체 높이 979미터·한 번에 떨어지는 길이 807미터, 아우얀테푸이, 카나이마 국립공원(1994년 유네스코 등재)을 확인했어요. '전체 높이 세계 1위'는 다툼이 있어 '끊김 없이 떨어지는 폭포 중 1위'로 씀.",
+    "kind": "nature",
+    "fact": "높이 979미터 · 끊김 없이 떨어지는 길이 807미터",
+    "note": "꼭대기가 평평한 바위산(아우얀테푸이) 절벽 끝에서 물이 떨어져요",
+    "place_text": "베네수엘라 볼리바르주 카나이마 국립공원",
+    "iso": "VE",
+    "model": null,
+    "aliases": []
+  },
+  {
+    "id": "l-galapagos",
+    "type": "place",
+    "name_ko": "갈라파고스 제도",
+    "when": null,
+    "where": {
+      "lat": -0.667,
+      "lng": -90.55,
+      "region": "americas",
+      "text": null
+    },
+    "kid_text": "에콰도르 본토에서 멀리 떨어진 바다 위 화산섬들이에요. 커다란 땅거북처럼 이곳에만 사는 동물이 많아요. 다윈은 이 섬의 동물들을 보고 생물이 어떻게 변해 왔는지 생각했어요.",
+    "hidden": [],
+    "images": [
+      {
+        "src": "app/landmarks/cand/galapagos.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "갈라파고스 제도",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "UNESCO 세계유산 #1 Galápagos Islands",
+        "url": "https://whc.unesco.org/en/list/1/"
+      },
+      {
+        "title": "Britannica 「Galapagos Islands」",
+        "url": "https://www.britannica.com/summary/Galapagos-Islands"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "유네스코 목록 1번(1978년 등재), 남아메리카에서 약 1,000킬로미터(유네스코·UN, 900킬로미터로 쓰는 자료도 있음), 땅거북 등 고유종, 다윈 1835년 방문을 확인했어요. 좌표는 제도 중심.",
+    "kind": "nature",
+    "fact": "남아메리카에서 약 1,000킬로미터 떨어진 화산섬들 · 유네스코 세계유산 1번(1978년)",
+    "note": "바다 밑 화산이 솟아올라 섬이 되었어요",
+    "place_text": "에콰도르 태평양(본토에서 약 1,000킬로미터)",
+    "iso": "EC",
+    "model": null,
+    "aliases": []
+  },
+  {
+    "id": "l-perito-moreno",
+    "type": "place",
+    "name_ko": "페리토 모레노 빙하",
+    "when": null,
+    "where": {
+      "lat": -50.48,
+      "lng": -73.05,
+      "region": "americas",
+      "text": null
+    },
+    "kid_text": "아르헨티나 남쪽 끝, 산에서 호수까지 흘러내리는 거대한 얼음 강이에요. 호수 앞 얼음 벽은 폭이 5킬로미터쯤 되고, 가끔 커다란 얼음덩이가 '쿵' 하고 호수로 떨어져요.",
+    "hidden": [
+      {
+        "text": "아르헨티나",
+        "to": "n-argentina"
+      }
+    ],
+    "images": [
+      {
+        "src": "app/landmarks/cand/perito-moreno.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "페리토 모레노 빙하",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery",
+          "sticker"
+        ]
+      }
+    ],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "UNESCO 세계유산 #145 Los Glaciares National Park",
+        "url": "https://whc.unesco.org/en/list/145/"
+      },
+      {
+        "title": "IUGS 지질유산 「Perito Moreno Glacier」",
+        "url": "https://iugs-geoheritage.org/geoheritage_sites/perito-moreno-glacier/"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "넓이 약 250제곱킬로미터·길이 약 30킬로미터·앞면 폭 약 5킬로미터, 로스 글라시아레스 국립공원(유네스코 #145)을 확인했어요. 얼음 벽 높이는 60~74미터로 자료마다 달라 뺐고, '줄지 않는 빙하' 이야기는 2022년부터 후퇴 중이라 넣지 않았어요. 좌표는 관람로가 있는 빙하 앞쪽.",
+    "kind": "nature",
+    "fact": "길이 약 30킬로미터 · 얼음 벽 폭 약 5킬로미터",
+    "note": "안데스산맥에 쌓인 눈이 얼음이 되어 호수까지 천천히 흘러내려요",
+    "place_text": "아르헨티나 산타크루스주 로스 글라시아레스 국립공원",
+    "iso": "AR",
+    "model": null,
+    "aliases": []
+  }
+]
