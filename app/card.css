@@ -1,0 +1,388 @@
+/* 카드 한 장(app/card.js). 종이 카드 + 종류 색 띠. iPad에서 6살이 손가락으로 쓰는 크기. */
+
+.hcard {
+  --paper: #f7f1e6;
+  --paper-2: #efe6d4;
+  --ink: #2a2419;
+  --ink-dim: #6d6352;
+  --tc: #c4572f;          /* 종류 색 */
+  --tc-soft: #f1d9cb;
+  --ph-color: 0;          /* 빈 자리 그림이 컬러가 된 정도 0~1 */
+  --w: min(560px, 88vw, calc(88vh * 5 / 7));
+  width: var(--w);
+  aspect-ratio: 5 / 7;
+  perspective: 1600px;
+  font-family: var(--font, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif);
+  color: var(--ink);
+  -webkit-user-select: none;
+  user-select: none;
+}
+.hcard.t-event  { --tc: #2f5d8a; --tc-soft: #d3e0ee; }
+.hcard.t-person { --tc: #c4572f; --tc-soft: #f3dccf; }
+.hcard.t-nation { --tc: #2c7a6c; --tc-soft: #d2e9e3; }
+.hcard.t-place  { --tc: #8a6d1f; --tc-soft: #efe3c2; }
+
+.hcard-flip {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.3, 1.25, 0.5, 1);
+}
+.hcard.flipped .hcard-flip { transform: rotateY(180deg); }
+
+.hcard-face {
+  position: absolute;
+  inset: 0;
+  border-radius: calc(var(--w) * 0.05);
+  background:
+    radial-gradient(120% 80% at 30% 0%, rgba(255, 255, 255, 0.55), transparent 60%),
+    var(--paper);
+  box-shadow:
+    0 0 0 calc(var(--w) * 0.012) var(--tc) inset,
+    0 0 0 calc(var(--w) * 0.024) var(--paper) inset,
+    0 0 0 calc(var(--w) * 0.027) rgba(42, 36, 25, 0.14) inset,
+    0 18px 40px rgba(0, 0, 0, 0.35),
+    0 3px 8px rgba(0, 0, 0, 0.25);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  padding: calc(var(--w) * 0.06);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.hcard-back { transform: rotateY(180deg); }
+
+.hcard button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; touch-action: manipulation; }
+
+/* 종류 꼬리표 */
+.hcard-type {
+  align-self: flex-start;
+  font-size: calc(var(--w) * 0.03);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #fff;
+  background: var(--tc);
+  border-radius: 999px;
+  padding: 0.25em 0.9em;
+  margin-bottom: calc(var(--w) * 0.025);
+}
+
+/* ===== 앞면 ===== */
+.hcard-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  border-radius: calc(var(--w) * 0.03);
+  overflow: hidden;
+  background: var(--paper-2);
+  box-shadow: 0 0 0 1px rgba(42, 36, 25, 0.12) inset;
+  touch-action: none;
+}
+.hcard-view { position: absolute; inset: 0; }
+.hcard-img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.hcard-scratch {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  transition: opacity 0.9s ease;
+}
+.hcard-scratch.gone { opacity: 0; }
+
+/* 다 칠했을 때 반짝 */
+.hcard.just-colored .hcard-stage::after {
+  content: "";
+  position: absolute; inset: -20%;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.75) 50%, transparent 65%);
+  animation: hcard-shine 1.1s ease-out;
+  pointer-events: none;
+}
+@keyframes hcard-shine { from { transform: translateX(-60%); } to { transform: translateX(60%); } }
+
+/* 빈 자리(그림 없는 카드): 회색에서 긁은 만큼 종류 색으로 */
+.hcard-ph {
+  position: absolute; inset: 0;
+  display: grid; place-items: center;
+  background:
+    radial-gradient(60% 50% at 50% 45%, color-mix(in srgb, var(--tc-soft) calc(var(--ph-color) * 100%), #e4ddd0), var(--paper-2));
+}
+.hcard-ph > svg, .hcard-ph > img {
+  width: 62%; height: auto;
+  filter: grayscale(calc(1 - var(--ph-color))) opacity(calc(0.45 + var(--ph-color) * 0.55));
+  transition: filter 0.3s;
+}
+.hcard-ph-letter { font-size: calc(var(--w) * 0.16); font-weight: 900; color: var(--tc); opacity: calc(0.25 + var(--ph-color) * 0.75); }
+.hcard-ph-note { white-space: pre-line; font-size: calc(var(--w) * 0.032); color: var(--ink-dim); text-align: center; padding: 1em; line-height: 1.5; }
+
+.hcard-after {
+  position: absolute; left: 3%; top: 3%;
+  font-size: calc(var(--w) * 0.026);
+  font-weight: 700;
+  color: var(--ink);
+  background: rgba(247, 241, 230, 0.9);
+  border-radius: 999px;
+  padding: 0.3em 0.8em;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+  pointer-events: none;
+}
+.hcard-hint {
+  position: absolute; left: 50%; bottom: 4%;
+  transform: translateX(-50%);
+  max-width: 90%;
+  font-size: calc(var(--w) * 0.03);
+  font-weight: 700;
+  text-align: center;
+  color: var(--ink);
+  background: rgba(247, 241, 230, 0.92);
+  border-radius: 999px;
+  padding: 0.45em 1em;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  word-break: keep-all;
+  width: max-content;
+  pointer-events: none;
+}
+.hcard-hint:empty { display: none; }
+.hcard-hint.go { background: var(--tc); color: #fff; animation: hcard-bob 1.4s ease-in-out infinite; }
+@keyframes hcard-bob { 50% { transform: translateX(-50%) translateY(-4px); } }
+
+/* 동전 긁개 */
+.hcard-coin {
+  position: absolute; left: 0; top: 0;
+  width: calc(var(--w) * 0.15); height: calc(var(--w) * 0.15);
+  margin: calc(var(--w) * -0.075) 0 0 calc(var(--w) * -0.075);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 30%, #fff6c8 0 12%, transparent 13%),
+    radial-gradient(circle, #f2c94c 0 58%, #d9a521 59% 66%, #f2c94c 67% 100%);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35), 0 0 0 2px #b8861a inset;
+  pointer-events: none;
+}
+.hcard-coin[hidden] { display: none; }
+
+.hcard-credit {
+  min-height: 1.3em;
+  margin-top: 0.4em;
+  font-size: calc(var(--w) * 0.022);
+  color: var(--ink-dim);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.hcard-title { display: flex; align-items: baseline; gap: 0.5em; margin-top: calc(var(--w) * 0.01); }
+.hcard-name { margin: 0; font-size: calc(var(--w) * 0.085); font-weight: 900; letter-spacing: -0.02em; line-height: 1.1; }
+.hcard-hanja { font-size: calc(var(--w) * 0.035); color: var(--ink-dim); font-family: "Nanum Myeongjo", "AppleMyungjo", serif; }
+.hcard-meta { font-size: calc(var(--w) * 0.034); font-weight: 600; color: var(--ink-dim); margin-top: 0.2em; }
+
+/* 미리보기 줄 */
+.hcard-thumbs { display: flex; gap: calc(var(--w) * 0.018); margin-top: calc(var(--w) * 0.03); padding-right: calc(var(--w) * 0.14); }
+.hcard-thumb {
+  position: relative;
+  width: calc(var(--w) * 0.11); height: calc(var(--w) * 0.11);
+  border-radius: calc(var(--w) * 0.018);
+  overflow: hidden;
+  background: var(--paper-2);
+  box-shadow: 0 0 0 1px rgba(42, 36, 25, 0.18);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.hcard-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hcard-thumb.main:not(.on) img { filter: grayscale(1); }
+.hcard.colored .hcard-thumb.main img { filter: none; }
+.hcard-thumb.on { box-shadow: 0 0 0 3px var(--tc); transform: translateY(-2px); }
+.hcard-thumb-ph { display: grid; place-items: center; height: 100%; font-size: calc(var(--w) * 0.022); color: var(--ink-dim); }
+
+/* 뒤집기 단추(앞·뒤 같은 자리) */
+.hcard-flipbtn {
+  position: absolute;
+  right: calc(var(--w) * 0.05); bottom: calc(var(--w) * 0.05);
+  width: calc(var(--w) * 0.12); height: calc(var(--w) * 0.12);
+  border-radius: 50%;
+  background: var(--tc) !important;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+  display: grid; place-items: center;
+}
+.hcard-flipbtn svg { width: 50%; height: 50%; fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ===== 뒷면 ===== */
+.hcard-bhead { display: flex; align-items: center; gap: 0.6em; }
+.hcard-bhead .hcard-type { margin: 0; }
+.hcard-bname { margin: 0; font-size: calc(var(--w) * 0.05); font-weight: 900; flex: 1; }
+.hcard-dots { display: flex; gap: 6px; }
+.hcard-dots i {
+  width: calc(var(--w) * 0.03); height: calc(var(--w) * 0.03);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--tc) inset;
+  transition: background 0.3s;
+}
+.hcard-dots i.on { background: var(--tc); }
+
+.hcard-text {
+  margin: calc(var(--w) * 0.06) 0 0;
+  font-size: calc(var(--w) * 0.05);
+  line-height: 1.85;
+  font-weight: 500;
+  word-break: keep-all;
+}
+
+/* 가린 말: 종류 색 종이 띠로 덮어 둔다 */
+.hcard-hide {
+  position: relative;
+  display: inline-block;
+  vertical-align: baseline;
+  line-height: 1.3;
+  margin: 0;
+  border-radius: 0.3em;
+}
+.hcard-hide-word { position: relative; padding: 0 0.06em; font-weight: 800; color: transparent; transition: color 0.3s 0.15s; }
+.hcard-hide-lid {
+  position: absolute; inset: -0.08em -0.05em;
+  border-radius: 0.3em;
+  background:
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.22) 0 6px, transparent 6px 12px),
+    var(--tc);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.18);
+  transform-origin: left center;
+  transition: transform 0.45s cubic-bezier(0.5, 0, 0.3, 1.2), opacity 0.45s;
+}
+.hcard-hide-lid::after {
+  content: "?";
+  position: absolute; inset: 0;
+  display: grid; place-items: center;
+  color: #fff; font-weight: 900;
+}
+.hcard-hide:not(.open) { animation: hcard-wiggle 3.2s ease-in-out infinite; }
+.hcard-hide:nth-of-type(2):not(.open) { animation-delay: 0.6s; }
+.hcard-hide:nth-of-type(3):not(.open) { animation-delay: 1.2s; }
+@keyframes hcard-wiggle { 0%, 88%, 100% { transform: none; } 92% { transform: rotate(-3deg); } 96% { transform: rotate(3deg); } }
+
+.hcard-hide.open .hcard-hide-lid { transform: rotate(-8deg) translate(-10%, -80%) scale(0.9); opacity: 0; pointer-events: none; }
+.hcard-hide.open .hcard-hide-word {
+  color: var(--ink);
+  background: linear-gradient(transparent 58%, var(--tc-soft) 58% 92%, transparent 92%);
+}
+/* 다른 카드로 가는 문: 밑줄 + 작은 화살표 */
+.hcard-hide.open.door .hcard-hide-word { color: var(--tc); text-decoration: underline 2px; text-underline-offset: 0.18em; }
+.hcard-hide.open.door .hcard-hide-word::after { content: " ›"; font-weight: 900; }
+.hcard-hide.just { animation: hcard-pop 0.6s ease-out; }
+@keyframes hcard-pop { 30% { transform: scale(1.15); } }
+
+.hcard-alldone {
+  margin-top: calc(var(--w) * 0.05);
+  align-self: center;
+  display: flex; align-items: center; gap: 0.6em;
+  font-size: calc(var(--w) * 0.038) !important;
+  font-weight: 800 !important;
+  color: #fff !important;
+  background: var(--tc) !important;
+  border-radius: 999px !important;
+  padding: 0.7em 1.3em !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  animation: hcard-pop 0.6s ease-out;
+}
+.hcard-alldone[hidden] { display: none; }
+.hcard-coin-ic {
+  width: 1.4em; height: 1.4em; border-radius: 50%;
+  background: radial-gradient(circle, #f2c94c 0 58%, #d9a521 59% 66%, #f2c94c 67%);
+  box-shadow: 0 0 0 2px #b8861a inset;
+}
+
+.hcard-doors { display: flex; flex-wrap: wrap; gap: calc(var(--w) * 0.02); margin-top: auto; padding-top: calc(var(--w) * 0.04); }
+.hcard-door {
+  display: flex; align-items: center; gap: 0.5em;
+  font-size: calc(var(--w) * 0.032) !important;
+  font-weight: 800 !important;
+  background: var(--tc-soft) !important;
+  border-radius: calc(var(--w) * 0.02) !important;
+  padding: 0.55em 0.9em 0.55em 0.6em !important;
+}
+.hcard-door-ic {
+  width: 1.3em; height: 1.5em;
+  border-radius: 0.65em 0.65em 0.15em 0.15em;
+  background: var(--tc);
+  position: relative;
+}
+.hcard-door-ic::after { content: ""; position: absolute; right: 22%; top: 52%; width: 0.22em; height: 0.22em; border-radius: 50%; background: #fff; }
+
+.hcard-foot { display: flex; align-items: center; min-height: calc(var(--w) * 0.12); margin-top: calc(var(--w) * 0.04); }
+.hcard-foot .hcard-flipbtn { position: absolute; }
+.hcard-hold {
+  display: flex; align-items: center; gap: 0.5em;
+  font-size: calc(var(--w) * 0.028) !important;
+  font-weight: 700;
+  color: var(--ink-dim) !important;
+  padding: 0.5em 0 !important;
+  -webkit-touch-callout: none;
+}
+.hcard-hold-ring {
+  width: 1.6em; height: 1.6em; border-radius: 50%;
+  background: conic-gradient(var(--tc) var(--p, 0%), rgba(42, 36, 25, 0.15) 0);
+  -webkit-mask: radial-gradient(circle, transparent 52%, #000 54%);
+          mask: radial-gradient(circle, transparent 52%, #000 54%);
+}
+@property --p { syntax: "<percentage>"; inherits: true; initial-value: 0%; }
+.hcard-hold { --p: 0%; transition: --p 0.2s; }
+.hcard-hold.holding { --p: 100%; transition: --p 1.2s linear; }
+
+.hcard-sheet {
+  position: absolute; left: 4%; right: 4%; bottom: 4%;
+  background: #fffaf0;
+  border-radius: calc(var(--w) * 0.03);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  padding: calc(var(--w) * 0.04);
+  display: flex; flex-direction: column; gap: 0.5em;
+  z-index: 2;
+}
+.hcard-sheet[hidden] { display: none; }
+.hcard-sheet-t { font-size: calc(var(--w) * 0.028); font-weight: 800; color: var(--ink-dim); }
+.hcard-link {
+  display: flex; flex-direction: column;
+  text-decoration: none; color: var(--ink);
+  background: var(--paper-2);
+  border-radius: calc(var(--w) * 0.015);
+  padding: 0.7em 0.9em;
+  font-size: calc(var(--w) * 0.03);
+  font-weight: 700;
+}
+.hcard-link-n { font-weight: 500; color: var(--ink-dim); font-size: 0.85em; }
+.hcard-sheet-x { align-self: flex-end; font-size: calc(var(--w) * 0.028) !important; font-weight: 700 !important; padding: 0.4em 0.8em !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hcard-flip, .hcard-hide-lid { transition-duration: 0.01s; }
+  .hcard-hide, .hcard-hint.go { animation: none !important; }
+}
+
+/* ===== 종류별 차이 ===== */
+/* 장소: 모형 그림이 투명 바탕이라 자르지 않고 가운데에 */
+.hcard.fit-contain .hcard-img { object-fit: contain; padding: 4%; }
+.hcard.fit-contain .hcard-stage {
+  background: radial-gradient(70% 60% at 50% 60%, #fffaf0, var(--paper-2));
+}
+/* 나라: 이름 앞 국기(오늘의 나라만) */
+.hcard-flag {
+  align-self: center;
+  height: calc(var(--w) * 0.06);
+  width: auto;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px rgba(42, 36, 25, 0.2);
+}
+
+/* 이어진 카드(숨은 말을 다 찾은 뒤) */
+.hcard-related { display: flex; flex-wrap: wrap; gap: calc(var(--w) * 0.016); margin-top: calc(var(--w) * 0.03); }
+.hcard-related:empty { display: none; }
+.hcard-related-t { width: 100%; font-size: calc(var(--w) * 0.026); font-weight: 800; color: var(--ink-dim); }
+.hcard-rel {
+  display: flex; flex-direction: column; align-items: flex-start;
+  background: #fffaf0 !important;
+  box-shadow: 0 0 0 1.5px var(--tc-soft) inset;
+  border-radius: calc(var(--w) * 0.018) !important;
+  padding: 0.45em 0.8em !important;
+  animation: hcard-pop 0.5s ease-out;
+}
+.hcard-rel-w { font-size: calc(var(--w) * 0.022); color: var(--tc); font-weight: 700; }
+.hcard-rel-n { font-size: calc(var(--w) * 0.03); font-weight: 800; }
+
+/* 보이지 않는 면은 누르지 못하게(뒷면이 앞면 단추를 가로채지 않게) */
+.hcard:not(.flipped) .hcard-back,
+.hcard.flipped .hcard-front { pointer-events: none; }
