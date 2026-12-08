@@ -2485,8 +2485,30 @@
     ],
     "images": [
       {
-        "src": "app/korea/people/p-choe-chung.webp",
+        "src": "app/img/p-choe-chung/main.webp",
         "main": true,
+        "kind": "portrait",
+        "made": {
+          "year": null,
+          "text": "후대에 그린 영정"
+        },
+        "after": true,
+        "caption": "최충",
+        "holder": "문헌서원",
+        "source": {
+          "title": "위키미디어 커먼스 File:Choe_Chung.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Choe_Chung.jpg"
+        },
+        "license": "public-domain",
+        "credit": "문헌서원 소장 영정",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/korea/people/p-choe-chung.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -2578,6 +2600,28 @@
           "gallery",
           "coloring",
           "sticker"
+        ]
+      },
+      {
+        "src": "app/img/p-yun-gwan/cheokgyeong.webp",
+        "main": false,
+        "kind": "artwork",
+        "made": {
+          "year": null,
+          "text": "후대에 그린 그림(윤관의 9성 개척)"
+        },
+        "after": true,
+        "caption": "척경입비도",
+        "holder": "미상",
+        "source": {
+          "title": "위키미디어 커먼스 File:척경입비도.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:척경입비도.jpg"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
         ]
       }
     ],
@@ -2728,6 +2772,28 @@
           "gallery",
           "coloring",
           "sticker"
+        ]
+      },
+      {
+        "src": "app/img/p-gim-busik/samguk.webp",
+        "main": false,
+        "kind": "artwork",
+        "made": {
+          "year": null,
+          "text": "1145년 편찬(김부식), 이 판본은 조선 시대 인쇄"
+        },
+        "after": false,
+        "caption": "삼국사기",
+        "holder": "문화재청",
+        "source": {
+          "title": "위키미디어 커먼스 File:삼국사기_(국보_제322-2호)_01.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:삼국사기_(국보_제322-2호)_01.jpg"
+        },
+        "license": "공공누리 제1유형",
+        "credit": "문화재청 · 공공누리 제1유형",
+        "face": null,
+        "use": [
+          "gallery"
         ]
       }
     ],
@@ -3023,8 +3089,30 @@
     ],
     "images": [
       {
-        "src": "app/korea/people/p-uicheon.webp",
+        "src": "app/img/p-uicheon/main.webp",
         "main": true,
+        "kind": "portrait",
+        "made": {
+          "year": null,
+          "text": "후대에 그린 영정"
+        },
+        "after": true,
+        "caption": "의천",
+        "holder": "미상",
+        "source": {
+          "title": "위키미디어 커먼스 File:Uicheon.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Uicheon.jpg"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/korea/people/p-uicheon.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -4238,8 +4326,30 @@
     ],
     "images": [
       {
-        "src": "app/korea/people/p-hwang-hui.webp",
+        "src": "app/img/p-hwang-hui/main.webp",
         "main": true,
+        "kind": "portrait",
+        "made": {
+          "year": null,
+          "text": "조선 후기 초상"
+        },
+        "after": true,
+        "caption": "황희",
+        "holder": "미상",
+        "source": {
+          "title": "위키미디어 커먼스 File:Hwang_Hui.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Hwang_Hui.jpg"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스(공유마당 출처)",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/korea/people/p-hwang-hui.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -4394,6 +4504,28 @@
           "coloring",
           "sticker"
         ]
+      },
+      {
+        "src": "app/img/p-jang-yeongsil/angbu.webp",
+        "main": false,
+        "kind": "relic",
+        "made": {
+          "year": null,
+          "text": "조선 후기에 만든 휴대용 앙부일구(장영실의 앙부일구는 1434)"
+        },
+        "after": true,
+        "caption": "휴대용 앙부일구",
+        "holder": "국립중앙박물관",
+        "source": {
+          "title": "위키미디어 커먼스 File:휴대용_앙부일구.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:휴대용_앙부일구.jpg"
+        },
+        "license": "공공누리 제1유형",
+        "credit": "국립중앙박물관 소장 · 공공누리 제1유형",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
       }
     ],
     "links": [
@@ -4538,6 +4670,28 @@
           "gallery",
           "coloring",
           "sticker"
+        ]
+      },
+      {
+        "src": "app/img/p-an-gyeon/mongyu.webp",
+        "main": false,
+        "kind": "artwork",
+        "made": {
+          "year": null,
+          "text": "1447년 그림(안견)"
+        },
+        "after": false,
+        "caption": "몽유도원도(부분)",
+        "holder": "미상",
+        "source": {
+          "title": "위키미디어 커먼스 File:Ahn_Gyeon-Mongyu_dowondo.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Ahn_Gyeon-Mongyu_dowondo.jpg"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
         ]
       }
     ],
@@ -5167,6 +5321,28 @@
           "coloring",
           "sticker"
         ]
+      },
+      {
+        "src": "app/img/p-han-seokbong/cheonja.webp",
+        "main": false,
+        "kind": "artwork",
+        "made": {
+          "year": null,
+          "text": "16세기 글씨(한석봉)"
+        },
+        "after": false,
+        "caption": "석봉 천자문",
+        "holder": "미상",
+        "source": {
+          "title": "위키미디어 커먼스 File:Han_Ho-Cheonjamun.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Han_Ho-Cheonjamun.jpg"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
       }
     ],
     "links": [],
@@ -5376,6 +5552,28 @@
           "gallery",
           "coloring",
           "sticker"
+        ]
+      },
+      {
+        "src": "app/img/p-sin-saimdang/chochung.webp",
+        "main": false,
+        "kind": "artwork",
+        "made": {
+          "year": null,
+          "text": "조선 시대 그림(전 신사임당)"
+        },
+        "after": false,
+        "caption": "초충도",
+        "holder": "국립중앙박물관",
+        "source": {
+          "title": "위키미디어 커먼스 File:Chochungdo_03.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Chochungdo_03.jpg"
+        },
+        "license": "공공누리 제1유형",
+        "credit": "국립중앙박물관 소장 · 공공누리 제1유형",
+        "face": null,
+        "use": [
+          "gallery"
         ]
       }
     ],
@@ -6252,6 +6450,28 @@
           "coloring",
           "sticker"
         ]
+      },
+      {
+        "src": "app/img/p-heo-jun/dongui.webp",
+        "main": false,
+        "kind": "artwork",
+        "made": {
+          "year": null,
+          "text": "1613년 간행(허준)"
+        },
+        "after": false,
+        "caption": "동의보감",
+        "holder": "문화재청",
+        "source": {
+          "title": "위키미디어 커먼스 File:동의보감(319-1)_02.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:동의보감(319-1)_02.jpg"
+        },
+        "license": "공공누리 제1유형",
+        "credit": "문화재청 · 공공누리 제1유형",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
       }
     ],
     "links": [
@@ -6733,6 +6953,50 @@
           "coloring",
           "sticker"
         ]
+      },
+      {
+        "src": "app/img/p-jeong-seon/inwang.webp",
+        "main": false,
+        "kind": "artwork",
+        "made": {
+          "year": null,
+          "text": "1751년 그림(정선, 76세)"
+        },
+        "after": false,
+        "caption": "인왕제색도",
+        "holder": "미상",
+        "source": {
+          "title": "위키미디어 커먼스 File:Inwangjesaekdo.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Inwangjesaekdo.jpg"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/p-jeong-seon/geumgang.webp",
+        "main": false,
+        "kind": "artwork",
+        "made": {
+          "year": null,
+          "text": "1734년 그림(정선)"
+        },
+        "after": false,
+        "caption": "금강전도",
+        "holder": "미상",
+        "source": {
+          "title": "위키미디어 커먼스 File:Korean_painting-Geumgang_jeondo-01.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Korean_painting-Geumgang_jeondo-01.jpg"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
       }
     ],
     "links": [
@@ -6883,6 +7147,28 @@
           "coloring",
           "sticker"
         ]
+      },
+      {
+        "src": "app/img/p-sin-yunbok/wolha.webp",
+        "main": false,
+        "kind": "artwork",
+        "made": {
+          "year": null,
+          "text": "조선 후기 풍속화(신윤복)"
+        },
+        "after": false,
+        "caption": "월하정인",
+        "holder": "미상",
+        "source": {
+          "title": "위키미디어 커먼스 File:Hyewon-Wolha.jeongin-3.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Hyewon-Wolha.jeongin-3.jpg"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
       }
     ],
     "links": [],
@@ -6933,8 +7219,30 @@
     ],
     "images": [
       {
-        "src": "app/korea/people/p-bak-jiwon.webp",
+        "src": "app/img/p-bak-jiwon/main.webp",
         "main": true,
+        "kind": "portrait",
+        "made": {
+          "year": null,
+          "text": "후대에 그린 초상"
+        },
+        "after": true,
+        "caption": "박지원",
+        "holder": "미상",
+        "source": {
+          "title": "위키미디어 커먼스 File:Park_Jiwon.JPG",
+          "url": "https://commons.wikimedia.org/wiki/File:Park_Jiwon.JPG"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/korea/people/p-bak-jiwon.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -7284,6 +7592,28 @@
           "gallery",
           "coloring",
           "sticker"
+        ]
+      },
+      {
+        "src": "app/img/p-gim-jeongho/daedong.webp",
+        "main": false,
+        "kind": "map",
+        "made": {
+          "year": null,
+          "text": "1861년 지도(김정호)"
+        },
+        "after": false,
+        "caption": "대동여지도",
+        "holder": "미상",
+        "source": {
+          "title": "위키미디어 커먼스 File:Daedongyeojido-full.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Daedongyeojido-full.jpg"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
         ]
       }
     ],
