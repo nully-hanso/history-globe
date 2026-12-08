@@ -247,7 +247,7 @@ function showIdle(animate = true) {
     kicker: '세계사 지구본',
     title: viewMode === 'list' ? '카드를 눌러 보세요' : '나라를 눌러 보세요',
     text: viewMode === 'list' ? '연표에서 사건·인물·나라·장소를 누르면 카드가 열려요.' : '지구본에서 색칠된 나라를 누르면 이야기가 나와요.',
-    note: viewMode === 'list' ? '아래 막대의 창을 넓히면 더 긴 시간을 한눈에 볼 수 있어요.' : '아래 막대를 끌면 옛날로, 지금으로 갈 수 있어요.',
+    note: viewMode === 'list' ? '연표를 옆으로 밀면 옛날·지금으로, 두 손가락으로 벌리면 더 긴 시간이 보여요. 노란 선은 끌어서 옮겨요.' : '아래 막대를 끌면 옛날로, 지금으로 갈 수 있어요.',
   }, animate);
   panel.setRelated([]);
 }
@@ -695,6 +695,13 @@ function syncListSelection() {
 }
 
 /** 연표 다시 그리기: 연표를 켤 때와 막대에서 손을 뗄 때만 */
+/** 연표를 끄는 동안(창이 바뀔 때) 한 프레임에 한 번 다시 그린다 */
+let listRaf = 0;
+function requestListRender() {
+  if (viewMode !== 'list' || listRaf) return;
+  listRaf = requestAnimationFrame(() => { listRaf = 0; renderList(); });
+}
+
 function renderList() {
   if (viewMode !== 'list' || !chronicle || !data) return;
   chronicle.render([...data.cards.values()], timeline.window, timeline.year, data.cardTags);
@@ -745,6 +752,9 @@ function midYear(a, b) {
 
 function setupViewSwitch() {
   chronicle = createChronicle($('listview'), {
+    setWindow: (from, to) => timeline.setWindow(from, to),
+    moveYear: (y) => timeline.moveYear(y),
+    hold: (on) => timeline.hold(on),
     visible: (c) => c.reviewed === true || DEV,
     onCard: (c) => showCardInPanel(c), // 가운데 팝업 대신 옆 창에(사용자 요청)
   });
@@ -985,8 +995,8 @@ async function boot() {
     prevBtn: $('nudgePrev'),
     nextBtn: $('nudgeNext'),
   }, START, {
-    onYear: (y) => { setReadout(y); requestUpdate(); },
-    onWindow: () => requestUpdate(),
+    onYear: (y) => { setReadout(y); requestUpdate(); if (chronicle && viewMode === 'list') chronicle.setYear(y); },
+    onWindow: () => { requestUpdate(); requestListRender(); },
     onCommit: commit,
   });
   setReadout(START.year);

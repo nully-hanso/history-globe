@@ -90,6 +90,7 @@ export function createTimeline(els, init, cb) {
   }
 
   // ---- 상태 바꾸기 ----
+  let extHold = false; // 연표에서 끄는 중
   function setWindowIdx(a, b, fire = true) {
     const iMin = toIndex(MIN_YEAR);
     const iMax = toIndex(MAX_YEAR);
@@ -428,10 +429,19 @@ export function createTimeline(els, init, cb) {
       setYear(ny);
       cb.onCommit();
     },
+    /** 연표에서 끌기·두 손가락 줌: 창을 바로 옮긴다(onWindow). 손을 떼면 commit() */
+    setWindow(from, to) { setWindowIdx(Math.round(toIndex(from)), Math.round(toIndex(to))); },
+    /** 연표의 노란 선 끌기: 해를 바꾼다(onYear). 손을 떼면 commit() */
+    moveYear(y) { setYear(Math.round(y)); },
+    /** 바깥(연표)에서 끄는 중이라고 알린다. false로 끝낼 때 onCommit을 한 번 부른다 */
+    hold(on) {
+      extHold = !!on;
+      if (!on) cb.onCommit();
+    },
     get year() { return year; },
     get window() { return { ...win }; },
     get span() { return span(); },
     /** 손으로 끄는 중인가(막대·◀▶·화살표 키). 이때는 무거운 일을 미루고 손을 뗄 때(onCommit) 한다 */
-    get dragging() { return !!(ovDrag || dtDrag || nudging > 0 || keyHeld); },
+    get dragging() { return !!(ovDrag || dtDrag || nudging > 0 || keyHeld || extHold); },
   };
 }
