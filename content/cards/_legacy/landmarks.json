@@ -1,0 +1,2690 @@
+{
+  "order": [
+    "cheomseongdae",
+    "dabotap",
+    "stbasil",
+    "notredame",
+    "giza-pyramid",
+    "great-wall",
+    "terracotta-army",
+    "forbidden-city",
+    "colosseum",
+    "pisa-tower",
+    "parthenon",
+    "eiffel-tower",
+    "big-ben",
+    "stonehenge",
+    "statue-of-liberty",
+    "golden-gate",
+    "empire-state",
+    "taj-mahal",
+    "angkor-wat",
+    "sydney-opera",
+    "machu-picchu",
+    "moai",
+    "sagrada-familia",
+    "brandenburg-gate",
+    "christ-redeemer",
+    "panama-canal",
+    "bulguksa",
+    "gyeongbokgung",
+    "hwaseong",
+    "namsan-tower",
+    "lotte-tower",
+    "tokyo-skytree",
+    "petra",
+    "burj-khalifa",
+    "petronas-towers",
+    "marina-bay-sands",
+    "hagia-sophia",
+    "cappadocia",
+    "persepolis",
+    "ziggurat-of-ur",
+    "abu-simbel",
+    "kilimanjaro",
+    "victoria-falls",
+    "sahara",
+    "table-mountain",
+    "uluru",
+    "great-barrier-reef",
+    "milford-sound",
+    "grand-canyon",
+    "niagara-falls",
+    "iguazu-falls",
+    "everest",
+    "mount-fuji",
+    "baekdusan",
+    "ha-long-bay",
+    "matterhorn",
+    "taipei-101",
+    "banaue-rice-terraces",
+    "hue-imperial-city",
+    "wat-arun",
+    "borobudur",
+    "bagan",
+    "great-sphinx",
+    "chichen-itza",
+    "cn-tower",
+    "taroko-gorge",
+    "chocolate-hills",
+    "gobi-desert",
+    "zhangjiajie",
+    "uyuni-salt-flat",
+    "angel-falls",
+    "galapagos",
+    "perito-moreno"
+  ],
+  "keys": {
+    "cheomseongdae": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "dabotap": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "stbasil": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "notredame": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "giza-pyramid": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "event",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "great-wall": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "event",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "terracotta-army": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "event",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "forbidden-city": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "colosseum": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "event",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "pisa-tower": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "parthenon": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "event",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "eiffel-tower": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "event",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "big-ben": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "stonehenge": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "statue-of-liberty": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "golden-gate": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "empire-state": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "taj-mahal": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "angkor-wat": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "sydney-opera": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "machu-picchu": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "moai": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "sagrada-familia": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "brandenburg-gate": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "christ-redeemer": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "panama-canal": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "event",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "bulguksa": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "event",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "gyeongbokgung": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "event",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "hwaseong": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "event",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "namsan-tower": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "lotte-tower": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "tokyo-skytree": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "petra": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "burj-khalifa": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "petronas-towers": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "marina-bay-sands": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "hagia-sophia": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "cappadocia": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "persepolis": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "ziggurat-of-ur": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "abu-simbel": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "kilimanjaro": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "victoria-falls": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "sahara": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "table-mountain": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "uluru": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "great-barrier-reef": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "milford-sound": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "grand-canyon": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "niagara-falls": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "iguazu-falls": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "everest": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "mount-fuji": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "baekdusan": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "ha-long-bay": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "matterhorn": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "taipei-101": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "banaue-rice-terraces": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "hue-imperial-city": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "wat-arun": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "borobudur": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "bagan": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "great-sphinx": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "chichen-itza": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "cn-tower": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "taroko-gorge": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "chocolate-hills": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "gobi-desert": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "zhangjiajie": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "uyuni-salt-flat": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "angel-falls": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "galapagos": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "sources",
+      "reviewed",
+      "check"
+    ],
+    "perito-moreno": [
+      "id",
+      "name",
+      "country",
+      "place",
+      "iso",
+      "region",
+      "lat",
+      "lon",
+      "kind",
+      "year",
+      "yearText",
+      "yearBasis",
+      "era",
+      "fact",
+      "note",
+      "line",
+      "sources",
+      "reviewed",
+      "check"
+    ]
+  },
+  "extra": {
+    "cheomseongdae": {
+      "country": "대한민국",
+      "era": "신라",
+      "__orig_sources": [
+        {
+          "title": "국가유산포털 「경주 첨성대」(국보)",
+          "url": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaKdcd=11&ccbaAsno=00310000&ccbaCtcd=37"
+        },
+        {
+          "title": "한국민족문화대백과사전 「경주 첨성대」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0002925"
+        },
+        {
+          "title": "UNESCO 세계유산 #976",
+          "url": "https://whc.unesco.org/en/list/976/"
+        }
+      ]
+    },
+    "dabotap": {
+      "country": "대한민국",
+      "era": "통일 신라",
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「경주 불국사」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0024933"
+        },
+        {
+          "title": "UNESCO 세계유산 #736",
+          "url": "https://whc.unesco.org/en/list/736/"
+        }
+      ]
+    },
+    "stbasil": {
+      "country": "러시아",
+      "era": "러시아 차르국",
+      "__orig_sources": [
+        {
+          "title": "UNESCO 세계유산 #545",
+          "url": "https://whc.unesco.org/en/list/545/"
+        },
+        {
+          "title": "Britannica 「Saint Basil’s Cathedral」",
+          "url": "https://www.britannica.com/topic/Saint-Basils-Cathedral"
+        }
+      ]
+    },
+    "notredame": {
+      "country": "프랑스",
+      "era": "프랑스 왕국",
+      "__orig_sources": [
+        {
+          "title": "UNESCO 세계유산 #600",
+          "url": "https://whc.unesco.org/en/list/600/"
+        },
+        {
+          "title": "Britannica 「Notre-Dame de Paris」",
+          "url": "https://www.britannica.com/topic/Notre-Dame-de-Paris"
+        },
+        {
+          "title": "Britannica 「Notre-Dame de Paris」(소설, 1831)",
+          "url": "https://www.britannica.com/topic/Notre-Dame-de-Paris-novel-by-Hugo"
+        }
+      ]
+    },
+    "giza-pyramid": {
+      "country": "이집트",
+      "era": "이집트 고왕국(제4왕조)",
+      "__orig_sources": [
+        {
+          "title": "UNESCO 세계유산 #86",
+          "url": "https://whc.unesco.org/en/list/86/"
+        },
+        {
+          "title": "Britannica 「Pyramids of Giza」",
+          "url": "https://www.britannica.com/topic/Pyramids-of-Giza"
+        }
+      ],
+      "__event_only_urls": [
+        "https://ko.wikipedia.org/wiki/기자의_대피라미드"
+      ]
+    },
+    "great-wall": {
+      "country": "중국",
+      "era": "진나라",
+      "__orig_sources": [
+        {
+          "title": "UNESCO 세계유산 #438",
+          "url": "https://whc.unesco.org/en/list/438/"
+        }
+      ],
+      "__event_only_urls": [
+        "https://en.wikipedia.org/wiki/Badaling",
+        "https://ko.wikipedia.org/wiki/만리장성"
+      ]
+    },
+    "terracotta-army": {
+      "country": "중국",
+      "era": "진나라",
+      "__orig_sources": [
+        {
+          "title": "UNESCO 세계유산 #441",
+          "url": "https://whc.unesco.org/en/list/441/"
+        }
+      ],
+      "__event_only_urls": [
+        "https://ko.wikipedia.org/wiki/병마용",
+        "https://ko.wikipedia.org/wiki/진시황릉"
+      ]
+    },
+    "forbidden-city": {
+      "country": "중국",
+      "era": "명나라",
+      "__orig_sources": [
+        {
+          "title": "UNESCO 세계유산 #439",
+          "url": "https://whc.unesco.org/en/list/439/"
+        },
+        {
+          "title": "고궁박물원(The Palace Museum) 공식 누리집",
+          "url": "https://en.dpm.org.cn/"
+        },
+        {
+          "title": "Britannica 「Forbidden City」",
+          "url": "https://www.britannica.com/topic/Forbidden-City"
+        }
+      ]
+    },
+    "colosseum": {
+      "country": "이탈리아",
+      "era": "로마 제국",
+      "__orig_sources": [
+        {
+          "title": "UNESCO 세계유산 #91",
+          "url": "https://whc.unesco.org/en/list/91/"
+        },
+        {
+          "title": "콜로세움 고고학 공원 공식 누리집",
+          "url": "https://colosseo.it/en/"
+        }
+      ],
+      "__event_only_urls": [
+        "https://ko.wikipedia.org/wiki/콜로세움"
+      ]
+    },
+    "pisa-tower": {
+      "country": "이탈리아",
+      "era": "피사 공화국",
+      "__orig_sources": [
+        {
+          "title": "UNESCO 세계유산 #395",
+          "url": "https://whc.unesco.org/en/list/395/"
+        },
+        {
+          "title": "Opera della Primaziale Pisana(피사 대성당 관리처)",
+          "url": "https://www.opapisa.it/en/"
+        },
+        {
+          "title": "Britannica 「Leaning Tower of Pisa」",
+          "url": "https://www.britannica.com/topic/Leaning-Tower-of-Pisa"
+        }
+      ]
+    },
+    "parthenon": {
+      "country": "그리스",
+      "era": "아테네(고대 그리스)",
+      "__orig_sources": [
+        {
+          "title": "UNESCO 세계유산 #404",
+          "url": "https://whc.unesco.org/en/list/404/"
+        }
+      ],
+      "__event_only_urls": [
+        "https://ko.wikipedia.org/wiki/파르테논_신전"
+      ]
+    },
+    "eiffel-tower": {
+      "country": "프랑스",
+      "era": "프랑스 제3공화국",
+      "__orig_sources": [
+        {
+          "title": "에펠탑 공식 누리집",
+          "url": "https://www.toureiffel.paris/en"
+        }
+      ],
+      "__event_only_urls": [
+        "https://ko.wikipedia.org/wiki/에펠탑"
+      ]
+    },
+    "big-ben": {
+      "country": "영국",
+      "era": "영국(빅토리아 여왕 때)",
+      "__orig_sources": [
+        {
+          "title": "UK Parliament 「Big Ben」",
+          "url": "https://www.parliament.uk/bigben"
+        },
+        {
+          "title": "UNESCO 세계유산 #426",
+          "url": "https://whc.unesco.org/en/list/426/"
+        }
+      ]
+    },
+    "stonehenge": {
+      "country": "영국",
+      "era": "신석기 시대 브리튼",
+      "__orig_sources": [
+        {
+          "title": "English Heritage 「Stonehenge」",
+          "url": "https://www.english-heritage.org.uk/visit/places/stonehenge/"
+        },
+        {
+          "title": "UNESCO 세계유산 #373",
+          "url": "https://whc.unesco.org/en/list/373/"
+        }
+      ]
+    },
+    "statue-of-liberty": {
+      "country": "미국",
+      "era": "미국",
+      "__orig_sources": [
+        {
+          "title": "미국 국립공원청 「Statue of Liberty National Monument」",
+          "url": "https://www.nps.gov/stli/"
+        },
+        {
+          "title": "UNESCO 세계유산 #307",
+          "url": "https://whc.unesco.org/en/list/307/"
+        }
+      ]
+    },
+    "golden-gate": {
+      "country": "미국",
+      "era": "미국",
+      "__orig_sources": [
+        {
+          "title": "Golden Gate Bridge 공식 누리집",
+          "url": "https://www.goldengate.org/"
+        },
+        {
+          "title": "Britannica 「Golden Gate Bridge」",
+          "url": "https://www.britannica.com/topic/Golden-Gate-Bridge"
+        }
+      ]
+    },
+    "empire-state": {
+      "country": "미국",
+      "era": "미국",
+      "__orig_sources": [
+        {
+          "title": "Empire State Building 공식 누리집 「History」",
+          "url": "https://www.esbnyc.com/about/history"
+        },
+        {
+          "title": "Britannica 「Empire State Building」",
+          "url": "https://www.britannica.com/topic/Empire-State-Building"
+        }
+      ]
+    },
+    "taj-mahal": {
+      "country": "인도",
+      "era": "무굴 제국",
+      "__orig_sources": [
+        {
+          "title": "UNESCO 세계유산 #252",
+          "url": "https://whc.unesco.org/en/list/252/"
+        },
+        {
+          "title": "Britannica 「Taj Mahal」",
+          "url": "https://www.britannica.com/topic/Taj-Mahal"
+        }
+      ]
+    },
+    "angkor-wat": {
+      "country": "캄보디아",
+      "era": "크메르 제국",
+      "__orig_sources": [
+        {
+          "title": "UNESCO 세계유산 #668",
+          "url": "https://whc.unesco.org/en/list/668/"
+        },
+        {
+          "title": "Britannica 「Angkor Wat」",
+          "url": "https://www.britannica.com/topic/Angkor-Wat"
+        }
+      ]
+    },
+    "sydney-opera": {
+      "country": "오스트레일리아",
+      "era": "오스트레일리아",
+      "__orig_sources": [
+        {
+          "title": "UNESCO 세계유산 #166",
+          "url": "https://whc.unesco.org/en/list/166/"
+        },
+        {
+          "title": "Sydney Opera House 공식 누리집",
+          "url": "https://www.sydneyoperahouse.com/"
+        }
+      ]
+    },
+    "machu-picchu": {
+      "country": "페루",
+      "era": "잉카 제국",
+      "__orig_sources": [
+        {
+          "title": "UNESCO 세계유산 #274",
+          "url": "https://whc.unesco.org/en/list/274/"
+        },
+        {
+          "title": "Britannica 「Machu Picchu」",
+          "url": "https://www.britannica.com/place/Machu-Picchu"
+        }
+      ]
+    },
+    "moai": {
+      "country": "칠레",
+      "era": "라파누이(이스터섬) 사람들",
+      "__orig_sources": [
+        {
+          "title": "UNESCO 세계유산 #715",
+          "url": "https://whc.unesco.org/en/list/715/"
+        },
+        {
+          "title": "National Geographic 「Easter Island」",
+          "url": "https://www.nationalgeographic.com/history/archaeology/easter-island/"
+        }
+      ]
+    },
+    "sagrada-familia": {
+      "country": "스페인",
+      "era": "스페인 왕국",
+      "__orig_sources": [
+        {
+          "title": "UNESCO 세계유산 #320",
+          "url": "https://whc.unesco.org/en/list/320/"
+        },
+        {
+          "title": "Basílica de la Sagrada Família 공식 누리집",
+          "url": "https://sagradafamilia.org/en/"
+        },
+        {
+          "title": "Catalan News 「Sagrada Família reaches final height of 172.5 metres」",
+          "url": "https://www.catalannews.com/society-science/item/sagrada-familia-reaches-1725-metres"
+        }
+      ]
+    },
+    "brandenburg-gate": {
+      "country": "독일",
+      "era": "프로이센 왕국",
+      "__orig_sources": [
+        {
+          "title": "Britannica 「Brandenburg Gate」",
+          "url": "https://www.britannica.com/topic/Brandenburg-Gate"
+        },
+        {
+          "title": "베를린시 공식 누리집 「Brandenburg Gate」",
+          "url": "https://www.berlin.de/en/attractions-and-sights/3560266-3104052-brandenburger-tor.en.html"
+        }
+      ]
+    },
+    "christ-redeemer": {
+      "country": "브라질",
+      "era": "브라질",
+      "__orig_sources": [
+        {
+          "title": "Britannica 「Christ the Redeemer」",
+          "url": "https://www.britannica.com/topic/Christ-the-Redeemer"
+        }
+      ]
+    },
+    "panama-canal": {
+      "country": "파나마",
+      "era": "미국이 짓고 관리(파나마 운하 지대)",
+      "__orig_sources": [
+        {
+          "title": "Britannica 「Panama Canal」",
+          "url": "https://www.britannica.com/topic/Panama-Canal"
+        },
+        {
+          "title": "Panama Canal Authority",
+          "url": "https://pancanal.com/en/"
+        }
+      ],
+      "__event_only_urls": [
+        "https://ko.wikipedia.org/wiki/파나마_운하"
+      ]
+    },
+    "bulguksa": {
+      "country": "대한민국",
+      "era": "통일 신라",
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「경주 불국사」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0024933"
+        },
+        {
+          "title": "UNESCO 세계유산 #736",
+          "url": "https://whc.unesco.org/en/list/736/"
+        }
+      ],
+      "__event_only_urls": [
+        "https://ko.wikipedia.org/wiki/불국사"
+      ]
+    },
+    "gyeongbokgung": {
+      "country": "대한민국",
+      "era": "조선",
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「경복궁」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0002434"
+        }
+      ],
+      "__event_only_urls": [
+        "https://ko.wikipedia.org/wiki/경복궁"
+      ]
+    },
+    "hwaseong": {
+      "country": "대한민국",
+      "era": "조선",
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「수원 화성」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0064671"
+        },
+        {
+          "title": "UNESCO 세계유산 #817",
+          "url": "https://whc.unesco.org/en/list/817/"
+        }
+      ],
+      "__event_only_urls": [
+        "https://ko.wikipedia.org/wiki/수원_화성"
+      ]
+    },
+    "namsan-tower": {
+      "country": "대한민국",
+      "era": "대한민국",
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「남산서울타워」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0028071"
+        },
+        {
+          "title": "N서울타워 공식 누리집",
+          "url": "https://www.seoultower.co.kr/"
+        }
+      ]
+    },
+    "lotte-tower": {
+      "country": "대한민국",
+      "era": "대한민국",
+      "__orig_sources": [
+        {
+          "title": "CTBUH Skyscraper Center 「Lotte World Tower」",
+          "url": "https://www.skyscrapercenter.com/building/lotte-world-tower/88"
+        }
+      ]
+    },
+    "tokyo-skytree": {
+      "country": "일본",
+      "era": "일본",
+      "__orig_sources": [
+        {
+          "title": "TOKYO SKYTREE 공식 누리집",
+          "url": "https://www.tokyo-skytree.jp/en/"
+        },
+        {
+          "title": "Guinness World Records 「Tallest tower」",
+          "url": "https://www.guinnessworldrecords.com/world-records/68955-tallest-tower"
+        },
+        {
+          "title": "Britannica 「Tokyo Sky Tree」",
+          "url": "https://www.britannica.com/topic/Tokyo-Sky-Tree"
+        }
+      ]
+    },
+    "petra": {
+      "country": "요르단",
+      "era": "나바테아 왕국",
+      "__orig_sources": [
+        {
+          "title": "UNESCO 세계유산 #326",
+          "url": "https://whc.unesco.org/en/list/326/"
+        },
+        {
+          "title": "Britannica 「Petra」",
+          "url": "https://www.britannica.com/place/Petra-ancient-city-Jordan"
+        }
+      ]
+    },
+    "burj-khalifa": {
+      "country": "아랍에미리트",
+      "era": "아랍에미리트",
+      "__orig_sources": [
+        {
+          "title": "Britannica 「Burj Khalifa」",
+          "url": "https://www.britannica.com/topic/Burj-Khalifa"
+        },
+        {
+          "title": "Guinness World Records 「Burj Khalifa: The tallest building in the world」",
+          "url": "https://www.guinnessworldrecords.com/records/hall-of-fame/burj-khalifa-tallest-building-in-the-world"
+        }
+      ]
+    },
+    "petronas-towers": {
+      "country": "말레이시아",
+      "era": "말레이시아",
+      "__orig_sources": [
+        {
+          "title": "Britannica 「Petronas Twin Towers」",
+          "url": "https://www.britannica.com/topic/Petronas-Twin-Towers"
+        }
+      ]
+    },
+    "marina-bay-sands": {
+      "country": "싱가포르",
+      "era": "싱가포르",
+      "__orig_sources": [
+        {
+          "title": "Marina Bay Sands 공식 누리집",
+          "url": "https://www.marinabaysands.com/"
+        },
+        {
+          "title": "Safdie Architects 「Marina Bay Sands」",
+          "url": "https://www.safdiearchitects.com/projects/marina-bay-sands-hotel-and-skypark"
+        }
+      ]
+    },
+    "hagia-sophia": {
+      "country": "튀르키예",
+      "era": "비잔티움 제국",
+      "__orig_sources": [
+        {
+          "title": "UNESCO 세계유산 #356",
+          "url": "https://whc.unesco.org/en/list/356/"
+        },
+        {
+          "title": "Britannica 「Hagia Sophia」",
+          "url": "https://www.britannica.com/topic/Hagia-Sophia"
+        }
+      ]
+    },
+    "cappadocia": {
+      "country": "튀르키예",
+      "era": null,
+      "__orig_sources": [
+        {
+          "title": "UNESCO 세계유산 #357",
+          "url": "https://whc.unesco.org/en/list/357/"
+        }
+      ]
+    },
+    "persepolis": {
+      "country": "이란",
+      "era": "아케메네스 왕조 페르시아",
+      "__orig_sources": [
+        {
+          "title": "UNESCO 세계유산 #114",
+          "url": "https://whc.unesco.org/en/list/114/"
+        },
+        {
+          "title": "Britannica 「Persepolis」",
+          "url": "https://www.britannica.com/place/Persepolis"
+        }
+      ]
+    },
+    "ziggurat-of-ur": {
+      "country": "이라크",
+      "era": "우르 제3왕조(수메르)",
+      "__orig_sources": [
+        {
+          "title": "UNESCO 세계유산 #1481",
+          "url": "https://whc.unesco.org/en/list/1481/"
+        },
+        {
+          "title": "Britannica 「Ur」",
+          "url": "https://www.britannica.com/place/Ur"
+        }
+      ]
+    },
+    "abu-simbel": {
+      "country": "이집트",
+      "era": "이집트 신왕국",
+      "__orig_sources": [
+        {
+          "title": "UNESCO 세계유산 #88",
+          "url": "https://whc.unesco.org/en/list/88/"
+        },
+        {
+          "title": "UNESCO 「The Rescue of Nubian Monuments: Abu Simbel」",
+          "url": "https://whc.unesco.org/en/story-abu-simbel"
+        },
+        {
+          "title": "Britannica 「Abu Simbel」",
+          "url": "https://www.britannica.com/place/Abu-Simbel"
+        }
+      ]
+    },
+    "kilimanjaro": {
+      "country": "탄자니아",
+      "era": null,
+      "__orig_sources": [
+        {
+          "title": "UNESCO 세계유산 #403 Kilimanjaro National Park",
+          "url": "https://whc.unesco.org/en/list/403/"
+        },
+        {
+          "title": "Britannica 「Kilimanjaro」",
+          "url": "https://www.britannica.com/place/Kilimanjaro"
+        }
+      ]
+    },
+    "victoria-falls": {
+      "country": "잠비아",
+      "era": null,
+      "__orig_sources": [
+        {
+          "title": "UNESCO 세계유산 #509 Mosi-oa-Tunya / Victoria Falls",
+          "url": "https://whc.unesco.org/en/list/509/"
+        },
+        {
+          "title": "Britannica 「Victoria Falls」",
+          "url": "https://www.britannica.com/place/Victoria-Falls-waterfall-Zambia-Zimbabwe"
+        }
+      ]
+    },
+    "sahara": {
+      "country": "아프리카 북부",
+      "era": null,
+      "__orig_sources": [
+        {
+          "title": "Britannica 「Sahara」",
+          "url": "https://www.britannica.com/place/Sahara-desert-Africa"
+        },
+        {
+          "title": "Guinness World Records 「Largest hot desert」",
+          "url": "https://www.guinnessworldrecords.com/world-records/largest-desert"
+        }
+      ]
+    },
+    "table-mountain": {
+      "country": "남아프리카 공화국",
+      "era": null,
+      "__orig_sources": [
+        {
+          "title": "City of Cape Town 「Cape Town's mountains」",
+          "url": "https://www.capetown.gov.za/Explore%20and%20enjoy/nature-and-outdoors/mountains-and-hiking/cape-towns-mountains"
+        },
+        {
+          "title": "UNESCO 세계유산 #1007 Cape Floral Region Protected Areas",
+          "url": "https://whc.unesco.org/en/list/1007/"
+        }
+      ]
+    },
+    "uluru": {
+      "country": "오스트레일리아",
+      "era": null,
+      "__orig_sources": [
+        {
+          "title": "Parks Australia 「Amazing facts」",
+          "url": "https://parksaustralia.gov.au/uluru/discover/highlights/amazing-facts"
+        },
+        {
+          "title": "Parks Australia 「Uluru climb closure」",
+          "url": "https://parksaustralia.gov.au/uluru/discover/culture/uluru-climb"
+        },
+        {
+          "title": "UNESCO 세계유산 #447",
+          "url": "https://whc.unesco.org/en/list/447/"
+        }
+      ]
+    },
+    "great-barrier-reef": {
+      "country": "오스트레일리아",
+      "era": null,
+      "__orig_sources": [
+        {
+          "title": "Great Barrier Reef Marine Park Authority 「Reef facts」",
+          "url": "https://www.gbrmpa.gov.au/learn/reef-facts"
+        },
+        {
+          "title": "UNESCO 세계유산 #154",
+          "url": "https://whc.unesco.org/en/list/154/"
+        }
+      ]
+    },
+    "milford-sound": {
+      "country": "뉴질랜드",
+      "era": null,
+      "__orig_sources": [
+        {
+          "title": "뉴질랜드 자연보전부(DOC) 「Milford Road/Milford Sound area」",
+          "url": "https://www.doc.govt.nz/milfordroad"
+        },
+        {
+          "title": "UNESCO 세계유산 #551 Te Wahipounamu",
+          "url": "https://whc.unesco.org/en/list/551/"
+        }
+      ]
+    },
+    "grand-canyon": {
+      "country": "미국",
+      "era": null,
+      "__orig_sources": [
+        {
+          "title": "미국 국립공원청 「Park Statistics」",
+          "url": "https://www.nps.gov/grca/learn/management/statistics.htm"
+        },
+        {
+          "title": "미국 국립공원청 「Frequently Asked Questions」",
+          "url": "https://www.nps.gov/grca/faqs.htm"
+        },
+        {
+          "title": "UNESCO 세계유산 #75",
+          "url": "https://whc.unesco.org/en/list/75/"
+        }
+      ]
+    },
+    "niagara-falls": {
+      "country": "미국",
+      "era": null,
+      "__orig_sources": [
+        {
+          "title": "Britannica 「Niagara Falls」",
+          "url": "https://www.britannica.com/place/Niagara-Falls-waterfall-North-America"
+        },
+        {
+          "title": "The Canadian Encyclopedia 「Niagara Falls」",
+          "url": "https://www.thecanadianencyclopedia.ca/en/article/niagara-falls"
+        }
+      ]
+    },
+    "iguazu-falls": {
+      "country": "아르헨티나",
+      "era": null,
+      "__orig_sources": [
+        {
+          "title": "UNESCO 세계유산 #303 Iguazu National Park",
+          "url": "https://whc.unesco.org/en/list/303/"
+        },
+        {
+          "title": "Britannica 「Iguaçu Falls」",
+          "url": "https://www.britannica.com/summary/Iguacu-Falls"
+        }
+      ]
+    },
+    "everest": {
+      "country": "네팔",
+      "era": null,
+      "__orig_sources": [
+        {
+          "title": "Britannica 「Mount Everest」",
+          "url": "https://www.britannica.com/place/Mount-Everest"
+        },
+        {
+          "title": "UNESCO 세계유산 #120 Sagarmatha National Park",
+          "url": "https://whc.unesco.org/en/list/120/"
+        }
+      ]
+    },
+    "mount-fuji": {
+      "country": "일본",
+      "era": null,
+      "__orig_sources": [
+        {
+          "title": "UNESCO 세계유산 #1418",
+          "url": "https://whc.unesco.org/en/list/1418/"
+        },
+        {
+          "title": "Britannica 「Mount Fuji」",
+          "url": "https://www.britannica.com/place/Mount-Fuji"
+        }
+      ]
+    },
+    "baekdusan": {
+      "country": "북한",
+      "era": null,
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「백두산」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0022049"
+        },
+        {
+          "title": "한국민족문화대백과사전 「천지」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0056039"
+        }
+      ]
+    },
+    "ha-long-bay": {
+      "country": "베트남",
+      "era": null,
+      "__orig_sources": [
+        {
+          "title": "UNESCO 세계유산 #672 Ha Long Bay - Cat Ba Archipelago",
+          "url": "https://whc.unesco.org/en/list/672/"
+        },
+        {
+          "title": "IUCN World Heritage Outlook 「Ha Long Bay - Cat Ba Archipelago」",
+          "url": "https://worldheritageoutlook.iucn.org/node/1128"
+        }
+      ]
+    },
+    "matterhorn": {
+      "country": "스위스",
+      "era": null,
+      "__orig_sources": [
+        {
+          "title": "Britannica 「Matterhorn」",
+          "url": "https://www.britannica.com/place/Matterhorn-mountain-Europe"
+        },
+        {
+          "title": "Zermatt 관광청 「Matterhorn」",
+          "url": "https://www.zermatt.ch/en/content/view/full/637"
+        }
+      ]
+    },
+    "taipei-101": {
+      "country": "대만",
+      "era": "대만",
+      "__orig_sources": [
+        {
+          "title": "Britannica 「Taipei 101」",
+          "url": "https://www.britannica.com/place/Taipei-101"
+        },
+        {
+          "title": "CTBUH Skyscraper Center 「Taipei 101」",
+          "url": "https://www.skyscrapercenter.com/building/taipei-101/117"
+        },
+        {
+          "title": "Guinness World Records 「Largest tuned mass damper」",
+          "url": "https://www.guinnessworldrecords.com/world-records/774616-largest-tuned-mass-damper"
+        }
+      ]
+    },
+    "banaue-rice-terraces": {
+      "country": "필리핀",
+      "era": "이푸가오 사람들",
+      "__orig_sources": [
+        {
+          "title": "Britannica 「Banaue rice terraces」",
+          "url": "https://www.britannica.com/place/Banaue-rice-terraces"
+        },
+        {
+          "title": "UNESCO 세계유산 #722 Rice Terraces of the Philippine Cordilleras",
+          "url": "https://whc.unesco.org/en/list/722/"
+        },
+        {
+          "title": "Rappler 「Ifugao rice terraces may be younger than thought」(아카바도 연구 보도)",
+          "url": "https://www.rappler.com/?p=91521"
+        }
+      ]
+    },
+    "hue-imperial-city": {
+      "country": "베트남",
+      "era": "응우옌 왕조",
+      "__orig_sources": [
+        {
+          "title": "UNESCO 세계유산 #678 Complex of Hué Monuments",
+          "url": "https://whc.unesco.org/en/list/678/"
+        },
+        {
+          "title": "후에시 공식 관광 「Hue imperial city」",
+          "url": "https://hue.gov.vn/Visitor/Visitor-detail/tid/Hue-imperial-city/newsid/3694643F-FEB5-4930-91F2-AF1C0108C5EE/cid/E4530DE2-FB59-4737-8EA1-A854010B166C"
+        }
+      ]
+    },
+    "wat-arun": {
+      "country": "태국",
+      "era": "라따나꼬신 왕국(짜끄리 왕조)",
+      "__orig_sources": [
+        {
+          "title": "UNESCO 잠정목록 「Wat Arun Ratchawararam」",
+          "url": "https://whc.unesco.org/en/tentativelists/6821/"
+        },
+        {
+          "title": "Lonely Planet 「Wat Arun」",
+          "url": "https://www.lonelyplanet.com/pois/407510"
+        }
+      ]
+    },
+    "borobudur": {
+      "country": "인도네시아",
+      "era": "샤일렌드라 왕조",
+      "__orig_sources": [
+        {
+          "title": "UNESCO 세계유산 #592 Borobudur Temple Compounds",
+          "url": "https://whc.unesco.org/en/list/592/"
+        },
+        {
+          "title": "Britannica 「Borobudur」",
+          "url": "https://www.britannica.com/topic/Borobudur"
+        }
+      ]
+    },
+    "bagan": {
+      "country": "미얀마",
+      "era": "바간 왕국",
+      "__orig_sources": [
+        {
+          "title": "UNESCO 세계유산 #1588 Bagan",
+          "url": "https://whc.unesco.org/en/list/1588/"
+        },
+        {
+          "title": "National Geographic 「Bagan」",
+          "url": "https://nationalgeographic.com/history/history-magazine/article/buddhist-temples-bagan-kingdom-myanmar-burma"
+        }
+      ]
+    },
+    "great-sphinx": {
+      "country": "이집트",
+      "era": "이집트 고왕국(제4왕조)",
+      "__orig_sources": [
+        {
+          "title": "Britannica 「Great Sphinx of Giza」",
+          "url": "https://www.britannica.com/place/Great-Sphinx"
+        },
+        {
+          "title": "UNESCO 세계유산 #86 Memphis and its Necropolis – the Pyramid Fields from Giza to Dahshur",
+          "url": "https://whc.unesco.org/en/list/86/"
+        }
+      ]
+    },
+    "chichen-itza": {
+      "country": "멕시코",
+      "era": "마야 문명",
+      "__orig_sources": [
+        {
+          "title": "UNESCO 세계유산 #483 Pre-Hispanic City of Chichen-Itza",
+          "url": "https://whc.unesco.org/en/list/483/"
+        },
+        {
+          "title": "Britannica 「What's Inside the Pyramid at Chichén Itzá?」",
+          "url": "https://www.britannica.com/story/whats-inside-the-pyramid-at-chichn-itz"
+        },
+        {
+          "title": "INAH 「Chichén Itzá」",
+          "url": "https://lugares.inah.gob.mx/en/node/4335"
+        }
+      ]
+    },
+    "cn-tower": {
+      "country": "캐나다",
+      "era": "캐나다",
+      "__orig_sources": [
+        {
+          "title": "The Canadian Encyclopedia 「CN Tower」",
+          "url": "https://thecanadianencyclopedia.ca/en/article/cn-tower"
+        },
+        {
+          "title": "Britannica 「CN Tower」",
+          "url": "https://www.britannica.com/topic/CN-Tower"
+        }
+      ]
+    },
+    "taroko-gorge": {
+      "country": "대만",
+      "era": null,
+      "__orig_sources": [
+        {
+          "title": "타이루거 국가공원 관리처(공식)",
+          "url": "https://www.taroko.gov.tw/"
+        },
+        {
+          "title": "Smithsonian 「Taiwan's Taroko Gorge marble walls」",
+          "url": "https://www.smithsonianmag.com/sponsored/taiwans-taroko-gorge-marble-walls-180951520/"
+        }
+      ]
+    },
+    "chocolate-hills": {
+      "country": "필리핀",
+      "era": null,
+      "__orig_sources": [
+        {
+          "title": "UNESCO 잠정목록 「Chocolate Hills Natural Monument」",
+          "url": "https://whc.unesco.org/en/tentativelists/5024/"
+        },
+        {
+          "title": "National Geographic 「Soar Over the Otherworldly Chocolate Hills」",
+          "url": "https://www.nationalgeographic.com/travel/article/bohol-chocolate-hills-natural-wonder"
+        }
+      ]
+    },
+    "gobi-desert": {
+      "country": "몽골",
+      "era": null,
+      "__orig_sources": [
+        {
+          "title": "Britannica 「Gobi」",
+          "url": "https://www.britannica.com/place/Gobi"
+        },
+        {
+          "title": "Lonely Planet 「Bayanzag (Flaming Cliffs)」",
+          "url": "https://www.lonelyplanet.com/points-of-interest/bayanzag/1406600"
+        }
+      ]
+    },
+    "zhangjiajie": {
+      "country": "중국",
+      "era": null,
+      "__orig_sources": [
+        {
+          "title": "UNESCO 세계유산 #640 Wulingyuan Scenic and Historic Interest Area",
+          "url": "https://whc.unesco.org/en/list/640/"
+        },
+        {
+          "title": "IUCN World Heritage Outlook 「Wulingyuan」",
+          "url": "https://worldheritageoutlook.iucn.org/node/1057"
+        }
+      ]
+    },
+    "uyuni-salt-flat": {
+      "country": "볼리비아",
+      "era": null,
+      "__orig_sources": [
+        {
+          "title": "Britannica 「Uyuni Salt Flat」",
+          "url": "https://www.britannica.com/place/Uyuni-Salt-Flat"
+        },
+        {
+          "title": "Guinness World Records 「Largest salt flat」",
+          "url": "https://www.guinnessworldrecords.com/world-records/82679-largest-salt-flat"
+        }
+      ]
+    },
+    "angel-falls": {
+      "country": "베네수엘라",
+      "era": null,
+      "__orig_sources": [
+        {
+          "title": "UNESCO 세계유산 #701 Canaima National Park",
+          "url": "https://whc.unesco.org/en/list/701/"
+        },
+        {
+          "title": "Britannica 「Angel Falls」",
+          "url": "https://www.britannica.com/place/Angel-Falls"
+        }
+      ]
+    },
+    "galapagos": {
+      "country": "에콰도르",
+      "era": null,
+      "__orig_sources": [
+        {
+          "title": "UNESCO 세계유산 #1 Galápagos Islands",
+          "url": "https://whc.unesco.org/en/list/1/"
+        },
+        {
+          "title": "Britannica 「Galapagos Islands」",
+          "url": "https://www.britannica.com/summary/Galapagos-Islands"
+        }
+      ]
+    },
+    "perito-moreno": {
+      "country": "아르헨티나",
+      "era": null,
+      "__orig_sources": [
+        {
+          "title": "UNESCO 세계유산 #145 Los Glaciares National Park",
+          "url": "https://whc.unesco.org/en/list/145/"
+        },
+        {
+          "title": "IUGS 지질유산 「Perito Moreno Glacier」",
+          "url": "https://iugs-geoheritage.org/geoheritage_sites/perito-moreno-glacier/"
+        }
+      ]
+    }
+  }
+}

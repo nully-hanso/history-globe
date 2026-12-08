@@ -1,0 +1,1459 @@
+{
+  "order": [
+    "e-gojoseon-founding-2333",
+    "e-silla-founding-57bc",
+    "e-goguryeo-founding-37bc",
+    "e-baekje-founding-18bc",
+    "e-gaya-founding-42",
+    "e-pyeongyang-371",
+    "e-pyeongyang-move-427",
+    "e-usanguk-512",
+    "e-hangang-553",
+    "e-daegaya-562",
+    "e-hwangsanbeol-660",
+    "e-baekje-fall-660",
+    "e-balhae-698",
+    "e-goryeo-unification-936",
+    "e-seohui-talk-993",
+    "e-gwiju-1019",
+    "e-cheontae-1097",
+    "e-samguk-sagi-1145",
+    "e-mushin-1170",
+    "e-cheoinseong-1232",
+    "e-gongmin-reform-1356",
+    "e-cotton-1363",
+    "e-hongsan-1376",
+    "e-hwatong-1377",
+    "e-jinpo-1380",
+    "e-wihwado-1388",
+    "e-joseon-founding-1392",
+    "e-first-princes-1398",
+    "e-daemado-1419",
+    "e-jagyeongnu-1434",
+    "e-gyeyu-1453",
+    "e-danjong-restoration-1456",
+    "e-danjong-yeongwol-1457",
+    "e-jinju-1592",
+    "e-geumsan-1592",
+    "e-jinju-1593",
+    "e-haengju-1593",
+    "e-myeongnyang-1597",
+    "e-donguibogam-1610",
+    "e-byeongja-1636",
+    "e-ulleungdo-1693",
+    "e-ingwangjesaekdo-1751",
+    "e-gyujanggak-1776",
+    "e-jeju-famine-1795",
+    "e-hongkyeongnae-1811",
+    "e-byeongo-1846",
+    "e-donghak-1860",
+    "e-jongdu-1879",
+    "e-gapsin-1884",
+    "e-donghak-1894",
+    "e-independent-newspaper-1896",
+    "e-daehan-empire-1897",
+    "e-eulsa-1905",
+    "e-hague-1907",
+    "e-sinminhoe-1907",
+    "e-doksasinron-1908",
+    "e-harbin-1909",
+    "e-hanil-1910",
+    "e-sinheung-1911",
+    "e-ainae-1919",
+    "e-bongodong-1920",
+    "e-eorinal-1922",
+    "e-yuhan-1926",
+    "e-dongyang-1926",
+    "e-arirang-1926",
+    "e-ibongchang-1932",
+    "e-berlin-marathon-1936",
+    "e-ilgijang-1936",
+    "e-korean-war-1950",
+    "e-incheon-landing-1950",
+    "e-bokeum-hospital-1951",
+    "e-armistice-1953"
+  ],
+  "keys": {
+    "e-gojoseon-founding-2333": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-silla-founding-57bc": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-goguryeo-founding-37bc": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-baekje-founding-18bc": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-gaya-founding-42": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-pyeongyang-371": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-pyeongyang-move-427": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-usanguk-512": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-hangang-553": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-daegaya-562": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-hwangsanbeol-660": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-baekje-fall-660": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-balhae-698": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-goryeo-unification-936": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-seohui-talk-993": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-gwiju-1019": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-cheontae-1097": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-samguk-sagi-1145": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-mushin-1170": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-cheoinseong-1232": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-gongmin-reform-1356": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-cotton-1363": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-hongsan-1376": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-hwatong-1377": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-jinpo-1380": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-wihwado-1388": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-joseon-founding-1392": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-first-princes-1398": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-daemado-1419": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-jagyeongnu-1434": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-gyeyu-1453": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-danjong-restoration-1456": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-danjong-yeongwol-1457": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-jinju-1592": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-geumsan-1592": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-jinju-1593": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-haengju-1593": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-myeongnyang-1597": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-donguibogam-1610": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-byeongja-1636": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-ulleungdo-1693": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-ingwangjesaekdo-1751": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-gyujanggak-1776": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-jeju-famine-1795": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-hongkyeongnae-1811": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-byeongo-1846": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-donghak-1860": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-jongdu-1879": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-gapsin-1884": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-donghak-1894": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-independent-newspaper-1896": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-daehan-empire-1897": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-eulsa-1905": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-hague-1907": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "reviewed"
+    ],
+    "e-sinminhoe-1907": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-doksasinron-1908": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-harbin-1909": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-hanil-1910": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-sinheung-1911": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-ainae-1919": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-bongodong-1920": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-eorinal-1922": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-yuhan-1926": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-dongyang-1926": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-arirang-1926": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-ibongchang-1932": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-berlin-marathon-1936": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-ilgijang-1936": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-korean-war-1950": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-incheon-landing-1950": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-bokeum-hospital-1951": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ],
+    "e-armistice-1953": [
+      "id",
+      "name_ko",
+      "year",
+      "lat",
+      "lng",
+      "kid_text",
+      "sources",
+      "review_note",
+      "reviewed"
+    ]
+  },
+  "extra": {
+    "e-gojoseon-founding-2333": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「단군」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0013538"
+        }
+      ]
+    },
+    "e-silla-founding-57bc": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「혁거세거서간」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0063242"
+        }
+      ]
+    },
+    "e-goguryeo-founding-37bc": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「동명성왕」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0016431"
+        }
+      ]
+    },
+    "e-baekje-founding-18bc": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「온조왕」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0038871"
+        }
+      ]
+    },
+    "e-gaya-founding-42": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「수로왕」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0031325"
+        }
+      ]
+    },
+    "e-pyeongyang-371": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「근초고왕」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0007465"
+        }
+      ]
+    },
+    "e-pyeongyang-move-427": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「장수왕」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0048605"
+        }
+      ]
+    },
+    "e-usanguk-512": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「이사부」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0044524"
+        }
+      ]
+    },
+    "e-hangang-553": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「진흥왕」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0055013"
+        }
+      ]
+    },
+    "e-daegaya-562": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「진흥왕」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0055013"
+        }
+      ]
+    },
+    "e-hwangsanbeol-660": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「계백」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0003142"
+        }
+      ]
+    },
+    "e-baekje-fall-660": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「의자왕」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0043357"
+        }
+      ]
+    },
+    "e-balhae-698": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「고왕」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0003841"
+        }
+      ]
+    },
+    "e-goryeo-unification-936": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「태조」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0059032"
+        }
+      ]
+    },
+    "e-seohui-talk-993": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「서희」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0028321"
+        }
+      ]
+    },
+    "e-gwiju-1019": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「강감찬」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0000954"
+        }
+      ]
+    },
+    "e-cheontae-1097": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「의천」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0043423"
+        }
+      ]
+    },
+    "e-samguk-sagi-1145": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「김부식」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0009275"
+        }
+      ]
+    },
+    "e-mushin-1170": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「정중부」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0050935"
+        }
+      ]
+    },
+    "e-cheoinseong-1232": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「김윤후」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0010122"
+        }
+      ]
+    },
+    "e-gongmin-reform-1356": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「공민왕」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0004295"
+        }
+      ]
+    },
+    "e-cotton-1363": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「문익점」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0019627"
+        }
+      ]
+    },
+    "e-hongsan-1376": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「최영」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0057469"
+        }
+      ]
+    },
+    "e-hwatong-1377": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「최무선」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0057297"
+        }
+      ]
+    },
+    "e-jinpo-1380": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「최무선」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0057297"
+        }
+      ]
+    },
+    "e-wihwado-1388": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「태조」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0059033"
+        }
+      ]
+    },
+    "e-joseon-founding-1392": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「태조」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0059033"
+        }
+      ]
+    },
+    "e-first-princes-1398": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「정도전」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0050093"
+        }
+      ]
+    },
+    "e-daemado-1419": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「대마도 정벌」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0014343"
+        }
+      ]
+    },
+    "e-jagyeongnu-1434": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「장영실」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0048697"
+        }
+      ]
+    },
+    "e-gyeyu-1453": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「세조」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0029849"
+        }
+      ]
+    },
+    "e-danjong-restoration-1456": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「생육신」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0027525"
+        }
+      ]
+    },
+    "e-danjong-yeongwol-1457": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「단종」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0013661"
+        }
+      ]
+    },
+    "e-jinju-1592": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「김시민」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0009658"
+        },
+        {
+          "title": "한국민족문화대백과사전 「곽재우」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0004695"
+        }
+      ]
+    },
+    "e-geumsan-1592": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「조헌」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0052754"
+        }
+      ]
+    },
+    "e-jinju-1593": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「논개」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0013009"
+        }
+      ]
+    },
+    "e-haengju-1593": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「권율」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0007022"
+        }
+      ]
+    },
+    "e-myeongnyang-1597": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「이순신」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0044900"
+        }
+      ]
+    },
+    "e-donguibogam-1610": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「허준」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0063152"
+        }
+      ]
+    },
+    "e-byeongja-1636": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「척화 삼학사」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0026919"
+        }
+      ]
+    },
+    "e-ulleungdo-1693": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「안용복」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0034915"
+        }
+      ]
+    },
+    "e-ingwangjesaekdo-1751": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「정선」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0050379"
+        }
+      ]
+    },
+    "e-gyujanggak-1776": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「정조」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0050867"
+        },
+        {
+          "title": "한국민족문화대백과사전 「박제가」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0021136"
+        }
+      ]
+    },
+    "e-jeju-famine-1795": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「김만덕」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0076304"
+        }
+      ]
+    },
+    "e-hongkyeongnae-1811": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「홍경래」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0063945"
+        }
+      ]
+    },
+    "e-byeongo-1846": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「김대건」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0008902"
+        }
+      ]
+    },
+    "e-donghak-1860": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「최제우」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0057640"
+        }
+      ]
+    },
+    "e-jongdu-1879": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「지석영」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0054254"
+        }
+      ]
+    },
+    "e-gapsin-1884": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「김옥균」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0009911"
+        }
+      ]
+    },
+    "e-donghak-1894": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「전봉준」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0049437"
+        }
+      ]
+    },
+    "e-independent-newspaper-1896": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「서재필」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0028152"
+        },
+        {
+          "title": "한국민족문화대백과사전 「주시경」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0053328"
+        }
+      ]
+    },
+    "e-daehan-empire-1897": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「고종」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0003939"
+        }
+      ]
+    },
+    "e-eulsa-1905": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「헤이그특사사건」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0063241"
+        }
+      ]
+    },
+    "e-hague-1907": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「헤이그특사사건」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0063241"
+        }
+      ]
+    },
+    "e-sinminhoe-1907": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「안창호」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0035050"
+        }
+      ]
+    },
+    "e-doksasinron-1908": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「신채호」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0033432"
+        }
+      ]
+    },
+    "e-harbin-1909": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「안중근」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0035026"
+        }
+      ]
+    },
+    "e-hanil-1910": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「이완용」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0045234"
+        }
+      ]
+    },
+    "e-sinheung-1911": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「이회영」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0046635"
+        }
+      ]
+    },
+    "e-ainae-1919": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「유관순」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0041268"
+        }
+      ]
+    },
+    "e-bongodong-1920": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「홍범도」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0064093"
+        }
+      ]
+    },
+    "e-eorinal-1922": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「방정환」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0021783"
+        }
+      ]
+    },
+    "e-yuhan-1926": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「유일한」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0041773"
+        }
+      ]
+    },
+    "e-dongyang-1926": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「나석주」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0011382"
+        }
+      ]
+    },
+    "e-arirang-1926": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「나운규」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0011416"
+        }
+      ]
+    },
+    "e-ibongchang-1932": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「이봉창」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0044475"
+        }
+      ]
+    },
+    "e-berlin-marathon-1936": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「손기정」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0067205"
+        }
+      ]
+    },
+    "e-ilgijang-1936": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「손기정」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0067205"
+        }
+      ]
+    },
+    "e-korean-war-1950": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「한국전쟁」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0042143"
+        }
+      ]
+    },
+    "e-incheon-landing-1950": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「인천상륙작전」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0047085"
+        }
+      ]
+    },
+    "e-bokeum-hospital-1951": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「장기려」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0048330"
+        }
+      ]
+    },
+    "e-armistice-1953": {
+      "__orig_sources": [
+        {
+          "title": "한국민족문화대백과사전 「한국전쟁」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0042143"
+        }
+      ]
+    }
+  }
+}
