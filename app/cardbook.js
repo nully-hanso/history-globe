@@ -6,7 +6,7 @@
 // - 글은 모두 textContent로만 넣는다.
 
 import { DEV, versioned } from './config.js';
-import { checkVersion, preventPageGestures, showFatal } from './shell.js';
+import { checkVersion, preventPageGestures, showFatal, enableDragScroll } from './shell.js';
 import { splitText, metaLine, relatedOf, coloredIds, loadCardState, saveCardState, RELS } from './card.js';
 import { createCardBox } from './cardbox.js';
 import { createModelViewer, hasModel } from './model3d.js';
@@ -22,6 +22,40 @@ function el(tag, cls, text) {
   if (cls) n.className = cls;
   if (text != null) n.textContent = text;
   return n;
+}
+
+const reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+/**
+ * 커지며 나타나기: target을 from(작은 그림 자리)에서 제자리까지 키운다(FLIP).
+ * 비율은 한 가지로(그림이 찌그러지지 않게), 가운데를 맞춰 옮긴다.
+ */
+function zoomFrom(from, target, ms = 420) {
+  if (reduceMotion || !from || !target) return;
+  const a = from.getBoundingClientRect();
+  const b = target.getBoundingClientRect();
+  if (!a.width || !b.width || !b.height) return;
+  const s = Math.max(0.05, Math.min(a.width / b.width, a.height / b.height));
+  const dx = a.left + a.width / 2 - (b.left + b.width / 2);
+  const dy = a.top + a.height / 2 - (b.top + b.height / 2);
+  target.style.transition = 'none';
+  target.style.transformOrigin = '50% 50%';
+  target.style.transform = `translate(${dx}px, ${dy}px) scale(${s})`;
+  target.style.opacity = '0.6';
+  void target.offsetWidth; // 처음 자리를 그리게
+  target.style.transition = `transform ${ms}ms cubic-bezier(0.2, 0.85, 0.25, 1), opacity ${Math.round(ms * 0.6)}ms ease-out`;
+  target.style.transform = '';
+  target.style.opacity = '';
+  const done = () => { target.style.transition = ''; target.style.transformOrigin = ''; };
+  target.addEventListener('transitionend', done, { once: true });
+  setTimeout(done, ms + 100);
+}
+
+/** 큰 카드를 from 자리에서 커지며 연다 */
+function openBig(c, from) {
+  cardBox.open(c);
+  const card = $('cardBox').querySelector('.hcard');
+  zoomFrom(from, card, 460);
 }
 
 let byId = new Map();
@@ -132,7 +166,7 @@ function renderShelf() {
     b.append(pic, el('span', 'cbthumb-name', c.name_ko));
     const y = c.when && c.when.text;
     if (y) b.append(el('span', 'cbthumb-year', String(y).split('~')[0].trim()));
-    b.addEventListener('click', () => select(c.id));
+    b.addEventListener('click', () => select(c.id, { from: pic }));
     nav.append(b);
   }
   if (!list.length) nav.append(el('p', 'cbempty', state.filter === 'mine'
@@ -178,7 +212,7 @@ function renderPic(c) {
     img.src = im.src;
     img.className = c.type === 'place' ? 'fit-contain' : 'fit-cover';
     open.append(img);
-    open.addEventListener('click', () => cardBox.open(c));
+    open.addEventListener('click', () => openBig(c, img));
     box.append(open);
     if (im.after) box.append(el('span', 'cbpic-after', '나중에 그린 그림'));
   } else {
@@ -199,7 +233,7 @@ function renderPic(c) {
         img.src = l.image.src;
         img.className = l.card.type === 'place' ? 'fit-contain' : 'fit-cover';
         b.append(img, el('span', 'cbpic-face-name', l.card.name_ko));
-        b.addEventListener('click', () => select(l.card.id));
+        b.addEventListener('click', () => select(l.card.id, { from: img }));
         row.append(b);
       }
       wrap.append(row);
@@ -207,7 +241,7 @@ function renderPic(c) {
       const ph = el('button', 'cbpic-ph');
       ph.type = 'button';
       ph.append(c.type === 'person' ? silhouetteSvg({ label: c.name_ko }) : el('span', 'cbpic-ph-word', TYPE_KO[c.type] || ''));
-      ph.addEventListener('click', () => cardBox.open(c));
+      ph.addEventListener('click', () => openBig(c, ph));
       wrap.append(ph);
     }
     box.append(wrap);
@@ -234,7 +268,7 @@ function renderPic(c) {
 function renderInfo(c) {
   const box = $('cbinfo');
   box.replaceChildren();
-  box.className = `cbinfo peek t-${c.type}`;
+  box.className = `cbinfo scroll peek t-${c.type}`;
   const head = el('div', 'cbinfo-head');
   head.append(el('span', 'cbinfo-type', TYPE_KO[c.type] || ''));
   if (c.type === 'nation' && c.iso) head.append(flagImg(c, 'cbinfo-flag'));
@@ -293,7 +327,7 @@ function renderInfo(c) {
   const acts = el('div', 'cbacts');
   const openBtn = el('button', 'cardbox-btn primary', '🃏 카드 열기');
   openBtn.type = 'button';
-  openBtn.addEventListener('click', () => cardBox.open(c));
+  openBtn.addEventListener('click', () => openBig(c, $('cbpic').querySelector('.cbpic-main img, .cbpic-lent, .cbpic-ph') || openBtn));
   acts.append(openBtn);
   const w = c.where;
   if (w && Number.isFinite(w.lat) && Number.isFinite(w.lng)) {
@@ -310,7 +344,7 @@ function linkBtn(label, href) {
 }
 
 // ---------- 고르기 ----------
-function select(id, { scroll = true } = {}) {
+function select(id, { scroll = true, from = null } = {}) {
   const c = lookup(id);
   if (!c) return;
   const t = tabOf(c);
@@ -335,6 +369,8 @@ function select(id, { scroll = true } = {}) {
   renderPic(c);
   renderInfo(c);
   markShelf(scroll);
+  // 아래 줄에서 고르면 그 작은 그림 자리에서 큰 그림으로 커진다
+  if (from) zoomFrom(from, $('cbpic').querySelector('.cbpic-main, .cbpic-lent'));
   const u = new URL(location.href);
   u.searchParams.set('card', id);
   u.searchParams.delete('tab');
@@ -434,6 +470,8 @@ async function main() {
     else if (e.key === 'ArrowRight') step(1);
   });
   setupSwipe();
+  enableDragScroll($('cbshelf'));
+  enableDragScroll($('cbfilters'));
 
   const p = new URLSearchParams(location.search);
   let want = p.get('card');
