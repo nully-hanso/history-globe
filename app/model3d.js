@@ -28,12 +28,17 @@ export function hasModel(card) {
 
 /**
  * @param root 빈 상자 요소(hidden). 열면 화면을 덮는다.
- * @param opts { versioned(url)→url }
+ * @param opts { versioned(url)→url, inline: 화면을 덮지 않고 root 칸 안에서(제목·닫기 없음, Esc 안 받음),
+ *                onReady(card): 모형이 올라옴, onFail(card): 못 읽음, zoom: 처음 거리 배율(기본 1) }
  */
 export function createModelViewer(root, opts = {}) {
+  const inline = !!opts.inline;
   root.classList.add('model3d');
-  root.setAttribute('role', 'dialog');
-  root.setAttribute('aria-modal', 'true');
+  if (inline) root.classList.add('model3d-inline');
+  else {
+    root.setAttribute('role', 'dialog');
+    root.setAttribute('aria-modal', 'true');
+  }
   const stage = el('div', 'model3d-stage');
   const canvas = el('canvas', 'model3d-canvas');
   canvas.tabIndex = 0;
@@ -45,7 +50,8 @@ export function createModelViewer(root, opts = {}) {
   const closeBtn = el('button', 'cardbox-btn', '닫기');
   closeBtn.type = 'button';
   head.append(title, closeBtn);
-  root.append(head, stage);
+  if (inline) root.append(stage);
+  else root.append(head, stage);
 
   const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let three = null; // { THREE, renderer, scene, camera, target, loader }
@@ -260,12 +266,12 @@ export function createModelViewer(root, opts = {}) {
     title.textContent = card.name_ko;
     root.setAttribute('aria-label', `${card.name_ko} 3D 모형`);
     hint.classList.remove('is-gone');
-    Object.assign(view, { theta: 0.45, phi: 0.3, zoom: 1, vel: 0 });
+    Object.assign(view, { theta: 0.45, phi: 0.3, zoom: opts.zoom || 1, vel: 0 });
     say('모형을 불러오는 중…');
     try {
       if (!three) three = await init();
     } catch (e) {
-      if (my === seq) say('이 기기에서는 3D 모형을 볼 수 없어요.');
+      if (my === seq) { say('이 기기에서는 3D 모형을 볼 수 없어요.'); if (opts.onFail) opts.onFail(card); }
       return;
     }
     if (my !== seq) return;
@@ -281,10 +287,11 @@ export function createModelViewer(root, opts = {}) {
       fit();
       say('');
       wake(true);
+      if (opts.onReady) opts.onReady(card);
     }, (ev) => {
       if (my === seq && ev && ev.lengthComputable && ev.total) say(`모형을 불러오는 중… ${Math.round((ev.loaded / ev.total) * 100)}%`);
-    }, () => { if (my === seq) say('모형을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.'); });
-    canvas.focus({ preventScroll: true });
+    }, () => { if (my === seq) { say('모형을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.'); if (opts.onFail) opts.onFail(card); } });
+    if (!inline) canvas.focus({ preventScroll: true });
   }
 
   function close() {
@@ -303,7 +310,7 @@ export function createModelViewer(root, opts = {}) {
 
   closeBtn.addEventListener('click', close);
   // 카드 상자 위에 열리므로 Esc는 이것만 닫는다(먼저 잡아 멈춤)
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !root.hidden) { e.stopPropagation(); close(); } }, true);
+  if (!inline) document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !root.hidden) { e.stopPropagation(); close(); } }, true);
 
   return { open, close, get isOpen() { return !root.hidden; } };
 }
