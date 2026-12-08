@@ -1545,5 +1545,89 @@
     "reviewed": true,
     "review_note": "나폴레옹의 러시아 원정(1812)을 배경으로 하지만, 열어 본 인물 페이지엔 줄거리가 없어 본문에 이름을 넣지 않았어요. 「War and Peace」는 검색 결과로만 확인.",
     "more": []
+  },
+  {
+    "id": "e-buddhism-begins",
+    "name_ko": "불교가 생겨나다",
+    "year": -530,
+    "lat": 24.696,
+    "lng": 84.991,
+    "kid_text": "석가모니는 보리수 아래에서 깨달음을 얻은 뒤, 깨달은 것을 사람들에게 가르치기 시작했어요. 이 가르침을 따르는 사람들이 모여 불교가 되었어요. 불교는 인도에서 스리랑카와 미얀마, 티베트, 중국으로 퍼졌고, 372년에는 고구려에도 전해졌어요.",
+    "sources": [
+      {
+        "title": "Britannica 「Buddha」",
+        "url": "https://www.britannica.com/biography/Buddha-founder-of-Buddhism"
+      },
+      {
+        "title": "UNESCO 세계유산 #1056 「Mahabodhi Temple Complex at Bodh Gaya」",
+        "url": "https://whc.unesco.org/en/list/1056/"
+      },
+      {
+        "title": "한국민족문화대백과사전 「순도」",
+        "url": "https://encykorea.aks.ac.kr/Article/E0031880"
+      }
+    ],
+    "reviewed": true,
+    "review_note": "해는 확실하지 않아 '무렵'으로 넓게 잡았어요(석가모니 카드와 같은 '기원전 6~5세기 무렵'). 퍼진 곳(스리랑카·미얀마)은 브리태니커, 티베트·중국은 송첸캄포·혜초 카드와 같은 사실이에요.",
+    "more": []
+  },
+  {
+    "id": "e-goguryeo-buddhism-372",
+    "name_ko": "고구려에 불교가 전해지다",
+    "year": 372,
+    "lat": 41.13,
+    "lng": 126.18,
+    "kid_text": "372년, 중국 북쪽의 전진이라는 나라에서 순도라는 스님이 불상과 불경을 가지고 고구려에 왔어요. 삼국 가운데 처음으로 불교가 들어온 일이에요. 같은 해 고구려는 나라의 학교인 태학도 세웠어요.",
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 「순도」",
+        "url": "https://encykorea.aks.ac.kr/Article/E0031880"
+      },
+      {
+        "title": "한국민족문화대백과사전 「소수림왕」",
+        "url": "https://encykorea.aks.ac.kr/Article/E0030144"
+      }
+    ],
+    "reviewed": true,
+    "review_note": "소수림왕 2년. 백제는 384년, 신라는 527년(이차돈)이라 '삼국 가운데 처음'으로 썼어요. 소수림왕 카드가 없어서 임금 연결은 아직 없어요.",
+    "more": []
+  },
+  {
+    "id": "e-daodejing",
+    "name_ko": "노자의 책 『도덕경』",
+    "year": -350,
+    "lat": 30.9,
+    "lng": 112.2,
+    "kid_text": "『도덕경』은 노자가 썼다고 전해지는 짧은 책이에요. 억지로 하지 말고 자연스럽게 두면 일이 저절로 이루어진다고 가르쳐요. 1993년 중국의 옛 무덤에서 2,300여 년 전 대나무 조각에 쓴 『도덕경』이 나왔는데, 지금 남아 있는 것 가운데 가장 오래되었어요.",
+    "sources": [
+      {
+        "title": "Britannica 「Tao-te Ching」",
+        "url": "https://www.britannica.com/topic/Tao-te-Ching"
+      },
+      {
+        "title": "Archaeology (1998) 「Laozi」 궈뎬 죽간 소식",
+        "url": "https://archive.archaeology.org/9811/newsbriefs/laozi.html"
+      }
+    ],
+    "reviewed": true,
+    "review_note": "'억지로 하지 말고'는 브리태니커의 무위(無爲: 부자연스러운 일을 하지 않음, '하지 않아도 모든 일이 이루어진다')를 아이 말로 푼 것이에요. 궈뎬 죽간에는 지금 81장 가운데 32장 분량이 들어 있어요.",
+    "more": []
+  },
+  {
+    "id": "e-mansa-musa-hajj-1324",
+    "name_ko": "만사 무사의 메카 순례",
+    "year": 1324,
+    "lat": 21.4225,
+    "lng": 39.8262,
+    "kid_text": "1324년 말리 제국의 황제 만사 무사는 6만 명쯤 되는 사람들과 함께 이슬람교의 거룩한 도시 메카로 순례를 떠났어요. 낙타 여러 마리에 금을 잔뜩 싣고 갔어요. 가는 길에 들른 이집트 카이로에서 금을 아주 많이 써서, 그곳 금값이 10년 넘게 떨어졌어요.",
+    "sources": [
+      {
+        "title": "Britannica 「Musa I of Mali」",
+        "url": "https://www.britannica.com/biography/Musa-I-of-Mali"
+      }
+    ],
+    "reviewed": true,
+    "review_note": "브리태니커: 낙타 80마리에 금을 300파운드씩, 카이로 금 시장은 12년 뒤에도 다 회복하지 못함.",
+    "more": []
   }
 ]

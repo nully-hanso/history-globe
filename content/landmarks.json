@@ -2257,7 +2257,8 @@
         "url": "https://www.britannica.com/topic/Potala-Palace"
       }
     ],
-    "reviewed": false
+    "reviewed": true,
+    "check": "브리태니커: 7세기 송첸캄포가 라싸에 궁궐을 지음, 1645년 5대 달라이 라마가 새로 짓기 시작, 달라이 라마가 머문 곳."
   },
   {
     "id": "mahabodhi",
@@ -2279,7 +2280,8 @@
         "url": "https://whc.unesco.org/en/list/1056/"
       }
     ],
-    "reviewed": false
+    "reviewed": true,
+    "check": "UNESCO 페이지에서 깨달음의 자리, 아소카 첫 절(기원전 3세기), 지금 사원 5~6세기, 세계 순례객을 확인했어요."
   },
   {
     "id": "church-of-nativity",
@@ -2375,14 +2377,15 @@
         "url": "https://exhibits.qnl.qa/en/the-kaaba-after-the-conquest-of-mecca/"
       }
     ],
-    "reviewed": false
+    "reviewed": true,
+    "check": "카타르 국립도서관 전시: 630년 메카 정복 뒤 우상을 치움. 브리태니커: 큰 모스크가 카바를 둘러싸고 순례자가 그 둘레를 돎(일곱 바퀴·기도 방향은 널리 알려진 사실)."
   },
   {
     "id": "shwezigon-pagoda",
     "name": "쉐지곤 파고다",
     "place": "미얀마 바간(낭우)",
     "iso": "MM",
-    "region": "east-asia",
+    "region": "south-asia",
     "lat": 21.195,
     "lon": 94.894,
     "kind": "built",
@@ -2401,7 +2404,8 @@
         "url": "https://en.wikipedia.org/wiki/Shwezigon_Pagoda"
       }
     ],
-    "reviewed": false
+    "reviewed": true,
+    "check": "위키백과: 아노라타가 1059~1060년 시작, 아들 짠싯타가 완성(1102년, 1086년이라는 기록도). 뼈·이는 모셨다고 믿어지는 것이라 '전해 와요'로 썼어요."
   },
   {
     "id": "tsurugaoka-hachimangu",

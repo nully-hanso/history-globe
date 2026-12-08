@@ -18,6 +18,7 @@ const FALLBACK_RELS = {};
 const NOW_WORD = { nation: '지금은 이 나라', person: '활동한 곳은 지금', event: '일어난 곳은 지금', place: '지금은 이 나라에' };
 const HERE_TITLE = { nation: '이 땅에서', place: '이곳 둘레' };
 const TYPE_ORDER = { person: 0, event: 1, nation: 2 };
+const ALIVE_FROM = 1900;
 const MAX = { rel: 8, nation: 2, people: 3, events: 3, near: 4, world: 3 };
 
 /** 카드에 적힌 해(시대 꼬리표로 짐작한 것 말고) */
@@ -26,6 +27,8 @@ function ownSpan(c) {
   if (!w) return null;
   // 인물은 태어난 해와 죽은 해가 다 있어야 '같은 때'를 말한다(한쪽만 알면 시대 꼬리표로)
   const ok = (y) => Number.isInteger(y) && y !== 0;
+  // 죽은 해가 비어 있고 1900년 뒤에 태어난 사람은 지금 살아 있는 사람으로 본다(말랄라 등)
+  if (c.type === 'person' && ok(w.from) && w.to == null && w.from >= ALIVE_FROM) return [w.from, new Date().getFullYear()];
   if (c.type === 'person' && !(ok(w.from) && ok(w.to))) return null;
   return cardSpan({ when: w }, {});
 }
