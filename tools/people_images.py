@@ -42,6 +42,9 @@ def to_webp(src, dst, keep_alpha=False):
         im.verify()
     with Image.open(src) as im:
         im.seek(0)
+        if im.width * im.height > Image.MAX_IMAGE_PIXELS and im.format == "JPEG":
+            # 아주 큰 JPEG(대동여지도 등)는 디코드 단계에서 1/8까지 줄여 연다(메모리 절약)
+            im.draft("RGB", (max(1, im.width // 8), max(1, im.height // 8)))
         im = im.convert("RGBA" if im.mode in ("RGBA", "LA", "P") else "RGB")
         if im.mode == "RGBA" and not keep_alpha:
             bg = Image.new("RGB", im.size, (255, 255, 255))
@@ -87,23 +90,29 @@ def main():
         if e["license"] not in LICENSES:
             skipped.append((pid, "이용 조건 '%s'가 목록 밖(확인 필요)" % e["license"]))
             continue
-        raw = find_raw(folders, pid)
+        gallery = e.get("main") is False  # 갤러리에만 더하는 항목(대표는 그대로)
+        stem = e.get("file") or "main"
+        raw = find_raw(folders, pid + ("__" + stem if gallery and e.get("file") else ""))
         if not raw:
             skipped.append((pid, "원본 없음"))
             continue
-        src = "app/img/%s/main.webp" % pid
+        src = "app/img/%s/%s.webp" % (pid, stem)
         try:
             size = to_webp(raw, os.path.join(ROOT, src), e["license"] in NO_ALTER_LICENSES) if apply_ else None
         except Exception as ex:  # 깨진 파일
             skipped.append((pid, "열 수 없음: %s" % ex))
             continue
         no_alter = e["license"] in NO_ALTER_LICENSES
-        img = {"src": src, "main": True, "kind": e["kind"], "made": e["made"], "after": e["after"],
+        img = {"src": src, "main": not gallery, "kind": e["kind"], "made": e["made"], "after": e["after"],
                "caption": e.get("caption") or c["name_ko"], "holder": e.get("holder"), "source": e["source"], "license": e["license"],
-               "credit": e.get("credit") or credit_of(e), "face": None, "use": ["gallery"]}
+               "credit": e.get("credit") or credit_of(e), "face": None, "use": e.get("use") or ["gallery"]}
         if no_alter:
             img["no_alter"] = True
         old = [i for i in (c.get("images") or []) if i.get("src") != src]
+        if gallery:
+            c["images"] = old + [img]
+            done.append((pid, size))
+            continue
         for i in old:
             i["main"] = False
             if "gallery" not in (i.get("use") or []):
