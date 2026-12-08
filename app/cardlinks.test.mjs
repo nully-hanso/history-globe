@@ -46,6 +46,12 @@ for (const c of cards) {
 // 저장된 관계는 back(반대쪽 말)도 읽는다
 assert.ok(storedLinks(by.get('n-gaya'), raw.rels).some((s) => s.id === 'p-gimsuro' && s.word === '세운 사람'));
 
+// 살아 있는 사람(죽은 해 비어 있고 1900년 뒤 출생)도 '같은 때'로 잇는다
+assert.ok(links('p-malala').some((g) => g.key === 'world'));
+// 종교·책 카드로 이어진다: 석가모니→불교, 노자→『도덕경』
+assert.ok(ids(links('p-buddha')).includes('e-buddhism-begins'));
+assert.ok(ids(links('p-laozi')).includes('e-daodejing'));
+
 // 거의 모든 검토된 카드가 둘 이상 이어진다
 const reviewed = cards.filter((c) => c.reviewed === true);
 const thin = reviewed.filter((c) => ids(cardLinks(c, cards, { rels: raw.rels })).length < 2);

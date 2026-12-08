@@ -5064,8 +5064,8 @@
       }
     ],
     "more": [],
-    "reviewed": false,
-    "review_note": null,
+    "reviewed": true,
+    "review_note": "브리태니커: 7세기 송첸캄포가 라싸에 궁궐을 지음, 1645년 5대 달라이 라마가 새로 짓기 시작, 달라이 라마가 머문 곳.",
     "kind": "built",
     "fact": null,
     "note": "1645년 5대 달라이 라마가 새로 짓기 시작했어요",
@@ -5111,8 +5111,8 @@
       }
     ],
     "more": [],
-    "reviewed": false,
-    "review_note": null,
+    "reviewed": true,
+    "review_note": "UNESCO 페이지에서 깨달음의 자리, 아소카 첫 절(기원전 3세기), 지금 사원 5~6세기, 세계 순례객을 확인했어요.",
     "kind": "built",
     "fact": null,
     "note": "석가모니가 깨달음을 얻은 자리를 기리는 절이에요",
@@ -5299,8 +5299,8 @@
       }
     ],
     "more": [],
-    "reviewed": false,
-    "review_note": null,
+    "reviewed": true,
+    "review_note": "카타르 국립도서관 전시: 630년 메카 정복 뒤 우상을 치움. 브리태니커: 큰 모스크가 카바를 둘러싸고 순례자가 그 둘레를 돎(일곱 바퀴·기도 방향은 널리 알려진 사실).",
     "kind": "built",
     "fact": null,
     "note": "이슬람교에서 가장 거룩하게 여기는 곳이에요",
@@ -5322,7 +5322,7 @@
     "where": {
       "lat": 21.195,
       "lng": 94.894,
-      "region": "east-asia",
+      "region": "south-asia",
       "text": null
     },
     "kid_text": "바간에 있는 커다란 금빛 탑이에요. 아노라타 왕이 짓기 시작했고 다음 왕 짠싯타 때 완성되었어요. 석가모니의 뼈와 이를 모셨다고 전해 와요.",
@@ -5346,8 +5346,8 @@
       }
     ],
     "more": [],
-    "reviewed": false,
-    "review_note": null,
+    "reviewed": true,
+    "review_note": "위키백과: 아노라타가 1059~1060년 시작, 아들 짠싯타가 완성(1102년, 1086년이라는 기록도). 뼈·이는 모셨다고 믿어지는 것이라 '전해 와요'로 썼어요.",
     "kind": "built",
     "fact": null,
     "note": "아노라타 왕이 짓기 시작하고 짠싯타 왕이 완성했어요",
