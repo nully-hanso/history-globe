@@ -750,14 +750,17 @@ a.home-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
   border: 2px solid #fff;
   /* 노랑·주황 나라 위에서도 보이게 흰 테두리 바깥에 진한 남색 테 */
   box-shadow: 0 0 0 2px rgba(23, 35, 63, 0.85), 0 2px 6px rgba(0, 0, 0, 0.45);
+  /* 같은 자리 핀은 globe.js가 --px·--py만큼 벌려 놓는다 */
+  transform: translate(var(--px, 0px), var(--py, 0px)) scale(var(--ds, 1));
   transition: transform 0.15s;
 }
 
 .pin-label {
+  /* 자리(--lx, --ly: 점 가운데에서 이름표 가운데까지)는 globe.js layoutLabels가 겹침을 보고 정한다. 기본은 바로 아래 */
   position: absolute;
-  top: 36px;
-  left: 50%;
-  transform: translateX(-50%);
+  top: calc(50% + var(--ly, 24px));
+  left: calc(50% + var(--lx, 0px));
+  transform: translate(-50%, -50%);
   white-space: nowrap;
   padding: 2px 9px;
   border-radius: 8px;
@@ -768,11 +771,20 @@ a.home-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
   display: none;
 }
 
-.pin.selected .pin-dot { background: #fff; transform: scale(1.25); box-shadow: 0 0 0 2px #17233f, 0 0 0 5px rgba(255, 210, 122, 0.9), 0 2px 6px rgba(0, 0, 0, 0.45); }
+.pin.selected .pin-dot { --ds: 1.25; background: #fff; box-shadow: 0 0 0 2px #17233f, 0 0 0 5px rgba(255, 210, 122, 0.9), 0 2px 6px rgba(0, 0, 0, 0.45); }
 .pin.selected .pin-label { display: block; }
-/* 핀이 6개 이하면 이름을 늘 보인다(작게). 고른 핀은 위의 큰 이름 */
+/* 이름을 놓을 자리가 있는 핀은 이름을 늘 보인다(작게). 고른 핀은 위의 큰 이름 */
 .pin.labeled .pin-label { display: block; font-size: 12.5px; font-weight: 600; padding: 1px 7px; background: rgba(10, 20, 42, 0.72); }
 .pin.labeled.selected .pin-label { font-size: 14px; font-weight: 700; padding: 2px 9px; background: rgba(10, 20, 42, 0.88); }
+/* 묶음 핀: 가까운 핀 여럿을 숫자 하나로(globe.js). 머리 핀 점을 묶음 가운데(--px, --py)로 옮기고 크게 */
+.pin.in-cluster { visibility: hidden; pointer-events: none; }
+.pin-count { display: none; }
+.pin.cluster .pin-dot {
+  width: 30px; height: 30px; display: grid; place-items: center;
+  background: #ffb347; border-width: 2.5px;
+}
+.pin.cluster .pin-count { display: block; font-size: 15px; font-weight: 800; color: #17233f; line-height: 1; }
+.pin.cluster.selected .pin-dot { background: #fff; }
 
 /* 나라 이름표 (globe.gl HTML 층). 바깥 요소의 transform·display·z-index는 CSS2DRenderer가 매 프레임 쓴다.
    탭을 막지 않게 pointer-events: none. 겹쳐서 숨길 때는 .off(클래스 display:none: 인라인 display=''일 때만 먹는다) */
@@ -1236,3 +1248,117 @@ a.home-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 }
 .viewer3d-canvas { width: 100%; height: 100%; min-height: 0; touch-action: none; cursor: grab; }
 .viewer3d-hint { margin: 0; text-align: center; font-size: 16px; color: var(--text-faint); }
+
+/* ---- 연표 보기 (app/chronicle.js) ---- */
+.chronicle { padding-right: 8px; }
+.chr-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin: 4px 4px 10px; position: sticky; top: 0; z-index: 3;
+  padding: 6px 4px; background: var(--bg-1);
+}
+.chr-range { font-size: 20px; font-weight: 800; color: var(--text-dim); font-variant-numeric: tabular-nums; }
+.chr-legend { display: flex; gap: 10px; font-size: 14px; color: var(--text-dim); }
+.chr-key::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; background: var(--tc); vertical-align: 0; }
+.chr-empty { margin: 30px 8px; font-size: 18px; color: var(--text-dim); }
+.chr-lane {
+  margin: 0 0 12px; padding: 10px 0 6px; border-radius: 16px;
+  border: 1px solid var(--line); background: var(--glass);
+}
+.chr-lane.r-korea { border-color: rgba(255, 216, 160, 0.45); }
+.chr-lane-name { margin: 0 14px 6px; font-size: 17px; font-weight: 800; color: var(--accent); }
+.chr-track { position: relative; margin: 0 4px; }
+.chr-now { position: absolute; top: -4px; bottom: -2px; width: 2px; margin-left: -1px; background: rgba(255, 216, 160, 0.55); border-radius: 1px; }
+.chr-chip, .chr-span, .chr-key { --tc: #8fb3e0; }
+.t-event { --tc: #7fb0e6; }
+.t-person { --tc: #f09a76; }
+.t-nation { --tc: #6fcab7; }
+.t-place { --tc: #e6c36a; }
+.chr-chip {
+  position: absolute; height: 34px; display: flex; align-items: center; gap: 7px;
+  padding: 0 11px 0 9px; border-radius: 17px; white-space: nowrap; overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(20, 34, 70, 0.92);
+  color: var(--text); font-size: 15px; font-weight: 700;
+}
+.chr-chip:active { background: rgba(60, 80, 130, 0.95); }
+.chr-chip.selected { border-color: rgba(255, 216, 160, 0.9); background: rgba(90, 70, 30, 0.9); }
+.chr-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--tc); }
+.chr-chip.t-event .chr-dot { border-radius: 50% 50% 50% 0; transform: rotate(-45deg); }
+.chr-chip.t-place .chr-dot { border-radius: 2px; }
+.chr-name { overflow: hidden; text-overflow: ellipsis; }
+.chr-span { position: absolute; height: 4px; border-radius: 2px; background: var(--tc); opacity: 0.55; }
+
+/* ---- 카드 크게 보기 (app/cardbox.js) ---- */
+.cardbox {
+  position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 14px;
+  background: rgba(5, 10, 25, 0.72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.cardbox[hidden] { display: none; }
+.cardbox .hcard { --w: min(480px, 86vw, calc((100vh - 120px) * 5 / 7)); }
+.cardbox-bar { display: flex; gap: 10px; }
+.cardbox-btn {
+  min-height: 48px; padding: 0 18px; border-radius: 24px; font-size: 17px; font-weight: 800;
+  border: 1px solid var(--line); background: var(--glass); color: var(--text);
+}
+.cardbox-btn.primary { background: rgba(255, 216, 160, 0.18); border-color: rgba(255, 216, 160, 0.6); }
+.cardbox-btn[hidden] { display: none; }
+
+/* 패널 단추 줄(카드로 보기, 3D로 돌려 보기) */
+.panel-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 14px; }
+.panel-actions[hidden] { display: none; }
+.panel-action {
+  min-height: 46px; padding: 0 16px; border-radius: 23px; font-size: 16px; font-weight: 800;
+  border: 1px solid var(--line); background: rgba(255, 255, 255, 0.06); color: var(--text);
+}
+.panel-action.primary { background: rgba(255, 216, 160, 0.16); border-color: rgba(255, 216, 160, 0.6); }
+.panel-action:active { background: rgba(255, 255, 255, 0.14); }
+
+/* 3D 모형 보기 (app/model3d.js) */
+.model3d {
+  position: fixed; inset: 0; z-index: 70; display: flex; flex-direction: column;
+  background: radial-gradient(ellipse at 50% 40%, #2a4a7a 0%, #0b1733 70%);
+}
+.model3d[hidden] { display: none; }
+.model3d-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; }
+.model3d-title { margin: 0; font-size: 24px; font-weight: 800; color: var(--text); }
+.model3d-stage { position: relative; flex: 1; min-height: 0; }
+.model3d-canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; outline: none; }
+.model3d-msg { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 18px; color: var(--text-dim); }
+.model3d-msg[hidden] { display: none; }
+.model3d-hint {
+  position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); padding: 8px 16px; border-radius: 18px;
+  background: rgba(0, 0, 0, 0.35); color: var(--text); font-size: 15px; transition: opacity 0.4s;
+}
+.model3d-hint.is-gone { opacity: 0; }
+
+/* 그해 사건 버튼 줄(app/eventbar.js, 옛 대륙 버튼 자리). 많으면 위아래로 밀어 본다 */
+.cards.evbar {
+  top: 12px; bottom: 12px; transform: none; width: 176px;
+  overflow-y: auto; scrollbar-width: none; touch-action: pan-y;
+  padding: 2px 4px 2px 2px;
+  -webkit-mask-image: linear-gradient(#000 92%, transparent); mask-image: linear-gradient(#000 92%, transparent);
+}
+.cards.evbar::-webkit-scrollbar { display: none; }
+.evbtn {
+  flex: none; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1px;
+  min-height: 52px; padding: 6px 14px; border-radius: 16px; text-align: left; white-space: normal;
+}
+.evbtn-name { font-size: 15.5px; font-weight: 750; line-height: 1.2; color: #fff; }
+.evbtn-sub { font-size: 12.5px; font-weight: 600; color: var(--text-dim); }
+.evbtn.k-place .evbtn-sub::before, .evbtn.k-nature .evbtn-sub::before { content: "■ "; color: #e6c36a; }
+.evbtn.k-event .evbtn-sub::before { content: "● "; color: #ffd27a; }
+.evbar-empty { margin: 8px 4px; font-size: 14px; color: var(--text-dim); }
+@media (max-width: 900px), (max-height: 560px) {
+  .cards.evbar { bottom: auto; width: auto; overflow-y: hidden; overflow-x: auto; touch-action: pan-x; -webkit-mask-image: none; mask-image: none; }
+  .evbtn { min-height: 44px; padding: 4px 12px; }
+}
+
+/* 묶음 핀 목록(누르면 그 자리에서 펼침) */
+.cluster-pop {
+  position: fixed; z-index: 40; min-width: 200px; max-width: 280px; max-height: 60vh; overflow-y: auto;
+  padding: 8px; border-radius: 16px; background: rgba(12, 24, 52, 0.97); border: 1px solid var(--line);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45); display: flex; flex-direction: column; gap: 6px;
+}
+.cluster-pop[hidden] { display: none; }
+.cluster-pop .evbtn { width: 100%; }
+.cluster-pop .cluster-zoom { min-height: 40px; border-radius: 12px; border: 1px dashed var(--line); background: none; color: var(--text-dim); font-size: 14px; font-weight: 700; }

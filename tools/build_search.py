@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """찾기 목록 만들기: data/chunks/*.json(POLITY) + data/korea/korea.geojson + data/names.json
-+ content/descriptions.json(이름만, 읽기만) + content/events.json(읽기만) → data/search.json
++ content/descriptions.json(이름만, 읽기만) + data/cards.json(사건·장소 핀, 읽기만) → data/search.json
+  (data/cards.json이 없으면 옛 content/events.json)
 
     python3 -I tools/build_search.py      # 프로젝트 폴더(history-globe/)에서. 표준 라이브러리만 쓴다.
 
@@ -19,7 +20,8 @@
 - ko: 한국사 name_ko → content/name_overrides.json → names.json → 설명 name_ko(reviewed:true만) → 영어 이름.
   alt: 설명 name_ko, 고치기 전 names.json 이름 중 ko와 다른 것(하나면 문자열, 여럿이면 목록).
   (설명 이름은 검토 전이면 화면 이름으로 쓰지 않으므로 ko에는 마지막에 넣고, 찾기 낱말로만 alt에 둔다)
-- 사건은 모두 넣는다(reviewed 여부는 화면이 events.json과 맞춰 보고 정한다).
+- 사건은 모두 넣는다(reviewed 여부는 화면이 카드와 맞춰 보고 정한다).
+  카드에서는 사건 카드와 때가 있는 장소 카드(자연 장소 빼고)를 넣는다(app/cardsdata.js cardToPin과 같은 규칙).
 """
 
 import glob
@@ -209,6 +211,22 @@ def row_shape(geom):
     return sum(areas), pt
 
 
+def card_pins(raw):
+    """data/cards.json → 옛 사건 모양 목록. 파일이 없거나 틀리면 None"""
+    if not isinstance(raw, dict) or not isinstance(raw.get('cards'), list) or not raw['cards']:
+        return None
+    out = []
+    for c in raw['cards']:
+        if not isinstance(c, dict):
+            continue
+        if c.get('type') != 'event' and not (c.get('type') == 'place' and c.get('kind') != 'nature'):
+            continue
+        w, p = c.get('when') or {}, c.get('where') or {}
+        out.append({'id': c.get('id'), 'name_ko': c.get('name_ko'), 'year': w.get('from'),
+                    'lat': p.get('lat'), 'lng': p.get('lng')})
+    return out
+
+
 def main():
     manifest = load(os.path.join(DATA, 'manifest.json'))
     if not manifest:
@@ -217,7 +235,9 @@ def main():
     names = load(os.path.join(DATA, 'names.json'), {}) or {}
     overrides = load(os.path.join(CONTENT, 'name_overrides.json'), {}) or {}
     descs = load(os.path.join(CONTENT, 'descriptions.json'), []) or []
-    events = load(os.path.join(CONTENT, 'events.json'), []) or []
+    events = card_pins(load(os.path.join(DATA, 'cards.json')))
+    if events is None:
+        events = load(os.path.join(CONTENT, 'events.json'), []) or []
     korea_path = manifest.get('korea') or 'korea/korea.geojson'
     korea = load(os.path.join(DATA, korea_path), {'features': []}) or {'features': []}
 

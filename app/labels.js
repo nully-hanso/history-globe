@@ -175,3 +175,75 @@ export function textWidth(text, font, sizePx) {
   widthCache.set(key, w);
   return w;
 }
+
+// ---- 핀 묶기와 이름표 자리 ----
+// 화면에서 가까운 핀은 숫자 묶음 핀 하나로(globe.js), 이름표는 혼자 선 핀 바로 옆에만 붙인다(긴 연결선 없음).
+const PIN_GAP = 14; // 점 가운데에서 이름표까지
+const DIAG = 0.72;
+
+/** 이름표 가운데 자리 후보 [dx, dy] (화면 y는 아래가 +): 아래 → 위 → 오른쪽 → 왼쪽 → 네 대각선 */
+export function pinLabelSpots(w, h) {
+  const g = PIN_GAP * DIAG;
+  return [
+    [0, PIN_GAP + h / 2],
+    [0, -(PIN_GAP + h / 2)],
+    [PIN_GAP + w / 2, 0],
+    [-(PIN_GAP + w / 2), 0],
+    [g + w / 2, g + h / 2],
+    [-(g + w / 2), g + h / 2],
+    [g + w / 2, -(g + h / 2)],
+    [-(g + w / 2), -(g + h / 2)],
+  ];
+}
+
+/**
+ * 핀 이름표 놓기(앞 순서부터). 핀 점·이미 놓은 이름표·화면 밖과 겹치지 않는 첫 후보를 고른다.
+ * @param labels [{ x, y, w, h, force }] 핀 화면 자리와 이름표 크기(null이면 건너뜀). force면 자리가 없어도 아래에 둔다
+ * @param dots [{ x, y }] 모든 보이는 핀 점, dotBox 점 둘레(px), bounds { w, h } 화면 크기
+ * @returns [{ dx, dy } | null] dx·dy = 핀에서 이름표 가운데까지
+ */
+export function placePinLabels(labels, dots, dotBox, bounds, pad = 3) {
+  // 점 자리(cx, cy를 적어 둬서 이름표 자기 점은 막지 않게. 자기 점과의 간격은 PIN_GAP이 정한다)
+  const placed = dots.map((d) => ({ l: d.x - dotBox / 2, r: d.x + dotBox / 2, t: d.y - dotBox / 2, b: d.y + dotBox / 2, cx: d.x, cy: d.y }));
+  return labels.map((b) => {
+    if (!b) return null;
+    const hits = (r) => placed.some((p) => !(p.cx === b.x && p.cy === b.y) && r.l < p.r && r.r > p.l && r.t < p.b && r.b > p.t);
+    for (const [dx, dy] of pinLabelSpots(b.w, b.h)) {
+      const cx = b.x + dx;
+      const cy = b.y + dy;
+      const r = { l: cx - b.w / 2 - pad, r: cx + b.w / 2 + pad, t: cy - b.h / 2 - pad, b: cy + b.h / 2 + pad };
+      if (bounds && (r.l < 0 || r.t < 0 || r.r > bounds.w || r.b > bounds.h)) continue;
+      if (hits(r)) continue;
+      placed.push(r);
+      return { dx, dy };
+    }
+    if (!b.force) return null;
+    const dy = PIN_GAP + b.h / 2;
+    placed.push({ l: b.x - b.w / 2, r: b.x + b.w / 2, t: b.y + dy - b.h / 2, b: b.y + dy + b.h / 2 });
+    return { dx: 0, dy };
+  });
+}
+
+/**
+ * 화면에서 minDist보다 가까운 핀끼리 묶는다(사슬로 이어지면 한 묶음). 묶음마다 핀 번호 목록.
+ * 혼자인 핀도 [i] 하나짜리 묶음으로 돌려준다. 순서는 처음 나온 핀 순서.
+ */
+export function clusterPoints(points, minDist = 34) {
+  const n = points.length;
+  const seen = new Array(n).fill(false);
+  const groups = [];
+  for (let i = 0; i < n; i++) {
+    if (seen[i]) continue;
+    seen[i] = true;
+    const g = [i];
+    for (let k = 0; k < g.length; k++) {
+      const a = points[g[k]];
+      for (let j = i + 1; j < n; j++) {
+        if (seen[j]) continue;
+        if (Math.hypot(points[j].x - a.x, points[j].y - a.y) < minDist) { seen[j] = true; g.push(j); }
+      }
+    }
+    groups.push(g);
+  }
+  return groups;
+}

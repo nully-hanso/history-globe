@@ -7,13 +7,16 @@ import { formatYear, formatRange, isValidYear } from './years.js';
 import { loadData } from './data.js';
 import { createGlobe } from './globe.js';
 import { createTimeline } from './timeline.js';
-import { createCards } from './cards.js';
+import { createEventBar } from './eventbar.js';
 import { createPanel, normalizeSources } from './panel.js';
 import { checkVersion, preventPageGestures, setupAttribution, setupMoreMenu, showFatal, enableDragScroll } from './shell.js';
 import { pickLabels, labelAnchor, setAnchorHints } from './labels.js';
 import { createSearch } from './search.js';
 import { pickRelated, regionOf } from './related.js';
-import { createListView } from './listview.js';
+import { createChronicle } from './chronicle.js';
+import { createCardBox } from './cardbox.js';
+import { createModelViewer, hasModel } from './model3d.js';
+import { cardSpan } from './cardsdata.js';
 // 3D 랜드마크(landmarks3d.js)는 지구본 화면에서 뺐다: 따로 테마 화면에서 다시 쓴다
 
 // index.html의 감시 타이머에게 "모듈이 제대로 실행됨"을 알린다(못 받으면 12초 뒤 오류 안내)
@@ -39,7 +42,8 @@ const $ = (id) => document.getElementById(id);
 
 let data = null;
 let globe = null;
-let cards = null;
+let eventBar = null;
+let clusterPop = null;
 let panel = null;
 let timeline = null;
 let visible = { ready: false, polities: [], relations: [] };
@@ -149,8 +153,9 @@ function doUpdate() {
       featTimer = setTimeout(() => { featTimer = 0; requestUpdate(); }, wait);
     }
   }
-  const events = data.eventsNear(year, eventWindow(timeline.span));
+  const events = data.pinsNear(year, eventWindow(timeline.span));
   globe.setEvents(events);
+  eventBar.render(events);
   // 고른 사건이 보이는 범위를 벗어나면 선택을 푼다
   if (selection && selection.kind === 'event' && !events.some((e) => e.id === selection.id)) clearSelection();
 
@@ -238,9 +243,9 @@ function keepSelection(force = false) {
 function showIdle(animate = true) {
   panel.show({
     kicker: '세계사 지구본',
-    title: '나라를 눌러 보세요',
-    text: viewMode === 'list' ? '목록에서 나라나 사건을 누르면 이야기가 나와요.' : '지구본에서 색칠된 나라를 누르면 이야기가 나와요.',
-    note: '아래 막대를 끌면 옛날로, 지금으로 갈 수 있어요.',
+    title: viewMode === 'list' ? '카드를 눌러 보세요' : '나라를 눌러 보세요',
+    text: viewMode === 'list' ? '연표에서 사건·인물·나라·장소를 누르면 카드가 열려요.' : '지구본에서 색칠된 나라를 누르면 이야기가 나와요.',
+    note: viewMode === 'list' ? '아래 막대의 창을 넓히면 더 긴 시간을 한눈에 볼 수 있어요.' : '아래 막대를 끌면 옛날로, 지금으로 갈 수 있어요.',
   }, animate);
   panel.setRelated([]);
 }
@@ -262,7 +267,7 @@ function refreshRelated() {
     base = { year: timeline.year, region: regionOf(lng, lat), selfQid: selection.item.qid, selfEventId: null, selfKorea: !!selection.item.korea };
   } else if (selection && selection.kind === 'event') {
     const ev = data.eventById(selection.id);
-    if (ev) base = { year: ev.year, region: regionOf(ev.lng, ev.lat), selfQid: null, selfEventId: ev.id, selfKorea: regionOf(ev.lng, ev.lat) === '동아시아' && ev.lat > 33 && ev.lat < 43.5 && ev.lng > 124 && ev.lng < 131.5 };
+    if (ev) base = { year: ev.year != null ? ev.year : timeline.year, region: regionOf(ev.lng, ev.lat), selfQid: null, selfEventId: ev.id, selfKorea: regionOf(ev.lng, ev.lat) === '동아시아' && ev.lat > 33 && ev.lat < 43.5 && ev.lng > 124 && ev.lng < 131.5 };
   }
   if (!base) { relatedItems = []; panel.setRelated([]); return; }
   relatedItems = pickRelated({
@@ -275,7 +280,7 @@ function refreshRelated() {
     curated: curatedQid,
   });
   panel.setRelated(relatedItems.map((r) => (r.kind === 'event'
-    ? { kind: 'event', tag: r.region, title: r.ev.name_ko, sub: `사건 · ${formatYear(r.ev.year)} (${r.when})` }
+    ? { kind: 'event', tag: r.region, title: r.ev.name_ko, sub: `${kindWord(r.ev)} · ${formatYear(r.ev.year)} (${r.when})` }
     : { kind: 'polity', tag: r.region, title: r.name, sub: periodLine(r.item, data.descFor(r.item.qid)) || '나라' })), onRelatedPick);
 }
 
@@ -324,25 +329,39 @@ function showPolity(item, coords, animate = true) {
     link: (d && d.wiki_ko) || wikiSearch(name),
     sources: sourcesLine(item),
     dev: DEV ? `${item.id} · ${item.qid || 'QID 없음'} · ${item.name}` : '',
+    actions: d && d.id ? cardActions(d.id) : null,
   }, animate);
   // 끄는 동안(animate=false)에는 손을 뗄 때(commit) 한 번에 고른다
   if (animate || !timeline.dragging) refreshRelated();
 }
 
+/** 패널 단추: 카드로 보기(+ 3D 모형이 있으면 돌려 보기) */
+function cardActions(id) {
+  const c = data.cardById(id);
+  if (!c) return null;
+  const out = [{ label: '🃏 카드로 보기', primary: true, onClick: () => openCard(c.id) }];
+  if (hasModel(c)) out.push({ label: '🧊 3D로 돌려 보기', onClick: () => modelViewer.open(c) });
+  return out;
+}
+
+/** 핀 종류 말: 사건 / 장소 */
+function kindWord(ev) { return ev.kind === 'place' || ev.kind === 'nature' ? '장소' : '사건'; }
+
 function showEvent(ev) {
   const shown = ev.reviewed === true || DEV;
   panel.show({
     key: `e:${ev.id}`,
-    kicker: '사건',
+    kicker: kindWord(ev),
     badge: ev.reviewed !== true ? '검토 전' : '',
     title: ev.name_ko,
-    period: formatYear(ev.year),
+    period: ev.yearText || (ev.year != null ? formatYear(ev.year) : ''),
     text: shown && typeof ev.kid_text === 'string' ? ev.kid_text : '',
     more: shown ? ev.more : null,
     // 사건 근거(sources): 글자면 주소를 빼고 보이고, 허용된 주소면 길게 눌러 '자료 보기'
     evidence: ev.sources,
     link: ev.wiki_ko || wikiSearch(ev.name_ko),
     dev: DEV ? ev.id : '',
+    actions: shown ? cardActions(ev.id) : null,
   });
   refreshRelated();
 }
@@ -397,10 +416,12 @@ function selectEvent(id) {
   const ev = data.eventById(id);
   if (!ev) return;
   const hadPolity = selection && selection.kind === 'polity';
-  selection = { kind: 'event', id };
+  selection = { kind: 'event', id: ev.id }; // 옛 id로 왔어도 카드 id로
   syncListSelection();
   globe.setSelected(null);
-  globe.setSelectedEvent(id);
+  globe.setSelectedEvent(ev.id);
+  eventBar.setSelected(ev.id);
+  closeClusterPop();
   showEvent(ev);
   if (hadPolity) requestLabels();
 }
@@ -411,6 +432,7 @@ function clearSelection(animate = true) {
   syncListSelection();
   globe.setSelected(null);
   globe.setSelectedEvent(null);
+  eventBar.setSelected(null);
   showIdle(animate);
   if (hadPolity) requestLabels();
 }
@@ -476,7 +498,6 @@ function continentAt(lat, lng) {
 function flyToPoint(lat, lng, altitude) {
   const c = continentAt(lat, lng);
   selectedContinent = c ? c.id : null;
-  cards.setSelected(selectedContinent);
   ignoreZoomUntil = performance.now() + GLOBE.cameraMs + 300;
   globe.flyTo({ lat, lng, altitude }, GLOBE.cameraMs);
   requestUpdate(); // '기록이 적어요'를 새 대륙 기준으로
@@ -552,13 +573,13 @@ async function goToResult(r) {
   // 사건: 그해로 옮기고, 보이면 고른다
   const ev = data.eventById(r.id);
   if (!ev || !(ev.reviewed === true || DEV)) return;
-  if (ev.year !== timeline.year) timeline.jumpTo(ev.year);
+  if (ev.year != null && ev.year !== timeline.year) timeline.jumpTo(ev.year); // 자연 장소는 해를 옮기지 않는다
   const ok = await settleYear();
   if (seq !== jumpSeq) return;
   if (!ok) { showLoadFail(ev.name_ko); return; }
   flyToPoint(ev.lat, ev.lng, 1.5);
   // 핀이 보이는 범위(eventsNear) 안이면 고른다. 범위 밖이면 그 자리로만 옮긴다
-  if (data.eventsNear(timeline.year, eventWindow(timeline.span)).some((e) => e.id === ev.id)) selectEvent(ev.id);
+  if (data.pinsNear(timeline.year, eventWindow(timeline.span)).some((e) => e.id === ev.id)) selectEvent(ev.id);
 }
 
 // ---- 주소로 바로 가기 (부모 검토 화면의 '앱에서 보기') ----
@@ -574,6 +595,13 @@ function numParam(p, key) {
 
 async function applyDeepLink() {
   const p = new URLSearchParams(location.search);
+  // ?card=id: 그 카드를 크게 연다(퀴즈·검토 화면의 '카드 보기'). 때·곳이 있으면 뒤의 지구본도 그리로
+  const cardId = p.get('card');
+  if (cardId) {
+    const c = data.cardById(cardId);
+    if (c) { openCard(c.id); if (data.eventById(c.id)) await goToResult({ kind: 'event', id: c.id }); }
+    return;
+  }
   const evId = p.get('event');
   if (evId) {
     const ev = data.eventById(evId);
@@ -607,24 +635,31 @@ async function applyDeepLink() {
   selectPolity(same[0], { lat: alat, lng: alng });
 }
 
-// ---- 목록 보기 ----
+// ---- 연표 보기 (지구본 ↔ 연표, 연도 막대·고른 것은 같이 쓴다) ----
 const VIEW_KEY = 'hg-view';
 let viewMode = 'globe';
-let listView = null;
+let chronicle = null;
+let cardBox = null;
+let modelViewer = null;
 
-function syncListSelection() {
-  if (!listView) return;
-  let key = null;
-  if (selection && selection.kind === 'polity' && selection.item) key = `p:${selection.item.qid || selection.item.id}`;
-  else if (selection && selection.kind === 'event') key = `e:${selection.id}`;
-  listView.setSelected(key);
+/** 지금 고른 것의 카드 id(사건·장소 핀은 그 id, 나라는 설명의 카드 id) */
+function selectedCardId() {
+  if (selection && selection.kind === 'event') return selection.id;
+  if (selection && selection.kind === 'polity' && selection.item) {
+    const d = data && data.descFor(selection.item.qid);
+    return d && d.id ? d.id : null;
+  }
+  return null;
 }
 
-/** 목록 다시 그리기: 목록을 켤 때와 막대에서 손을 뗄 때만 */
+function syncListSelection() {
+  if (chronicle) chronicle.setSelected(selectedCardId());
+}
+
+/** 연표 다시 그리기: 연표를 켤 때와 막대에서 손을 뗄 때만 */
 function renderList() {
-  if (viewMode !== 'list' || !listView || !data || !visible.ready) return;
-  const year = timeline.year;
-  listView.render(visible.polities, data.eventsNear(year, eventWindow(timeline.span)), formatYear(year));
+  if (viewMode !== 'list' || !chronicle || !data) return;
+  chronicle.render([...data.cards.values()], timeline.window, timeline.year, data.cardTags);
   syncListSelection();
 }
 
@@ -641,23 +676,48 @@ function setView(mode, save = true) {
   renderList();
 }
 
+/** 카드의 때·곳으로 지구본에서 보기: 핀이면 핀을, 나라면 그 영토를, 인물이면 그 자리로 */
+async function showCardOnGlobe(card) {
+  setView('globe');
+  const pin = data.eventById(card.id);
+  if (pin) { goToResult({ kind: 'event', id: pin.id }); return; }
+  const span = cardSpan(card, data.cardTags);
+  const qid = card.type === 'nation' && Array.isArray(card.qids) ? card.qids[0] : null;
+  const w = card.where;
+  const hasPt = w && Number.isFinite(w.lat) && Number.isFinite(w.lng);
+  if (!span) { if (hasPt) flyToPoint(w.lat, w.lng, 1.5); return; }
+  // 나라는 기간 가운데, 인물은 태어난 해(없으면 아는 해)
+  const y = card.type === 'nation' ? midYear(span[0], span[1]) : span[0];
+  if (qid && hasPt) {
+    await goToResult({ kind: 'polity', qid, en: undefined, ko: card.name_ko, from: span[0], to: span[1], best: y, lat: w.lat, lng: w.lng });
+    return;
+  }
+  const seq = ++jumpSeq;
+  if (selection) clearSelection(false);
+  if (y !== timeline.year) timeline.jumpTo(y);
+  await settleYear();
+  if (seq !== jumpSeq) return;
+  if (hasPt) flyToPoint(w.lat, w.lng, 1.4);
+}
+
+function midYear(a, b) {
+  const y = Math.round((a + b) / 2);
+  return y === 0 ? 1 : y;
+}
+
 function setupViewSwitch() {
-  listView = createListView($('listview'), {
-    anchor: labelAnchor,
-    area: itemArea,
-    name: (p) => data.displayName(p),
-    curated: curatedQid,
-    period: (p) => periodLine(p, data.descFor(p.qid)),
-    eventSub: (ev) => `사건 · ${formatYear(ev.year)}`,
-    onPolity: (item, coords) => {
-      if (!visible.polities.includes(item)) { renderList(); return; }
-      flyToPoint(coords.lat, coords.lng, Math.max(1.4, Math.min(1.8, 1.2 + Math.sqrt(itemArea(item)) * 1.2)));
-      selectPolity(item, coords);
-    },
-    onEvent: (ev) => {
-      flyToPoint(ev.lat, ev.lng, 1.5);
-      selectEvent(ev.id);
-    },
+  chronicle = createChronicle($('listview'), {
+    visible: (c) => c.reviewed === true || DEV,
+    onCard: (c) => openCard(c.id),
+  });
+  modelViewer = createModelViewer($('modelBox'), { versioned });
+  cardBox = createCardBox($('cardBox'), {
+    lookup: (id) => data.cardById(id),
+    rels: () => data.cardRels,
+    hasModel,
+    onModel: (c) => modelViewer.open(c),
+    onGlobe: (c) => { cardBox.close(); showCardOnGlobe(c); },
+    onShow: (id) => chronicle.setSelected(id),
   });
   $('viewSwitch').addEventListener('click', (e) => {
     const b = e.target.closest('button[data-view]');
@@ -665,7 +725,16 @@ function setupViewSwitch() {
   });
   let saved = 'globe';
   try { saved = localStorage.getItem(VIEW_KEY) || 'globe'; } catch (e) { /* 지구본으로 */ }
+  // 첫 화면 '연표' 카드: ?view=list (지구본 카드는 ?view 없이 → 마지막에 본 보기)
+  const asked = new URLSearchParams(location.search).get('view');
+  if (asked === 'list' || asked === 'globe') saved = asked;
   setView(saved, false);
+}
+
+/** 카드 한 장 크게 열기(연표에서 누를 때) */
+function openCard(id) {
+  const c = data && data.cardById(id);
+  if (c) cardBox.open(c);
 }
 
 /** 화면이 안 보이거나 목록 보기일 때는 지구본 그리기를 멈춘다(배터리) */
@@ -675,10 +744,61 @@ function syncRunning() {
   else globe.resume();
 }
 
-// ---- 대륙 카드 ----
+/** 한반도 언저리(우리나라 사건을 버튼 줄 앞에 둔다) */
+function isKoreaPoint(lat, lng) {
+  return lat > 33 && lat < 43.5 && lng > 124 && lng < 131.5;
+}
+
+// ---- 묶음 핀 펼치기: 숫자 핀을 누르면 그 자리 사건 버튼을 작은 창으로 ----
+function closeClusterPop() {
+  if (!clusterPop) return;
+  clusterPop.remove();
+  clusterPop = null;
+}
+
+function openClusterPop(ids, pt) {
+  closeClusterPop();
+  const pins = ids.map((id) => data.eventById(id)).filter(Boolean);
+  if (!pins.length) return;
+  const pop = document.createElement('div');
+  pop.className = 'cluster-pop';
+  pop.setAttribute('role', 'dialog');
+  pop.setAttribute('aria-label', `이 자리 ${pins.length}개`);
+  const bar = createEventBar(pop, {
+    isKorea: (p) => isKoreaPoint(p.lat, p.lng),
+    yearText: (p) => p.yearText || (p.year != null ? formatYear(p.year) : ''),
+    onPick: (p) => selectEvent(p.id),
+  });
+  bar.render(pins);
+  const zoom = document.createElement('button');
+  zoom.type = 'button';
+  zoom.className = 'cluster-zoom';
+  zoom.textContent = '🔍 가까이 보기';
+  zoom.addEventListener('click', () => {
+    const lat = pins.reduce((a, p) => a + p.lat, 0) / pins.length;
+    const lng = pins.reduce((a, p) => a + p.lng, 0) / pins.length;
+    closeClusterPop();
+    flyToPoint(lat, lng, Math.max(0.25, globe.pointOfView().altitude / 3));
+  });
+  pop.appendChild(zoom);
+  document.body.appendChild(pop);
+  // 누른 자리 옆에, 화면 밖으로 나가지 않게
+  const r = pop.getBoundingClientRect();
+  const x = Math.min(window.innerWidth - r.width - 8, Math.max(8, pt.x - r.width / 2));
+  const y = pt.y + 24 + r.height < window.innerHeight ? pt.y + 24 : Math.max(8, pt.y - 24 - r.height);
+  pop.style.left = `${x}px`;
+  pop.style.top = `${y}px`;
+  clusterPop = pop;
+}
+
+document.addEventListener('pointerdown', (e) => {
+  if (clusterPop && !clusterPop.contains(e.target) && !e.target.closest('.pin')) closeClusterPop();
+}, true);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeClusterPop(); });
+
+// ---- 대륙(처음 자리·'기록이 적어요' 기준. 버튼은 없앴다) ----
 function selectContinent(c, ms = GLOBE.cameraMs) {
   selectedContinent = c.id;
-  cards.setSelected(c.id);
   ignoreZoomUntil = performance.now() + ms + 300;
   globe.flyTo(c.pov, ms);
   requestUpdate(); // '기록이 적어요'를 그 대륙 기준으로 다시 본다
@@ -696,7 +816,6 @@ function watchCamera() {
     // 손으로 돌려서 그 대륙에서 멀어지면 강조를 끈다
     if (c && globalThis.d3 && d3.geoDistance([pov.lng, pov.lat], [c.pov.lng, c.pov.lat]) > 0.7) {
       selectedContinent = null;
-      cards.setSelected(null);
       requestUpdate();
     }
   });
@@ -791,7 +910,13 @@ async function boot() {
   panel = createPanel($('panel'));
   showIdle();
   setupLabelToggle();
-  cards = createCards($('cards'), CONTINENTS, { onSelect: (c) => selectContinent(c) });
+  $('cards').classList.add('evbar');
+  $('cards').setAttribute('aria-label', '그해 사건');
+  eventBar = createEventBar($('cards'), {
+    isKorea: (pin) => isKoreaPoint(pin.lat, pin.lng),
+    yearText: (pin) => pin.yearText || (pin.year != null ? formatYear(pin.year) : ''),
+    onPick: (pin) => { flyToPoint(pin.lat, pin.lng, 1.5); selectEvent(pin.id); },
+  });
 
   if (!globalThis.Globe || !globalThis.d3 || typeof globalThis.d3.geoContains !== 'function') {
     showFatal('지구본 프로그램을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.');
@@ -800,6 +925,7 @@ async function boot() {
   try {
     globe = createGlobe($('globe'), {
       onEventTap: (id) => selectEvent(id),
+      onClusterTap: (ids, pt) => openClusterPop(ids, pt),
       // 탭한 자리의 나라를 직접 찾는다. 없으면(바다 등) 선택을 푼다
       onTap: (coords, screen) => {
         const near = smallPolityNear(screen);

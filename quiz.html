@@ -19,7 +19,7 @@
     window.HG_BUILD = BUILD;
     (function () {
       var v = '?v=' + encodeURIComponent(BUILD);
-      var mods = ['quiz', 'config', 'shell'];
+      var mods = ['quiz', 'config', 'shell', 'quizcards'];
       var map = { imports: { 'hg/quiz': './app/quiz.js' + v } };
       mods.forEach(function (m) { map.imports['./app/' + m + '.js'] = './app/' + m + '.js' + v; });
       var s = document.createElement('script');

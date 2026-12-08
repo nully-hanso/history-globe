@@ -8,6 +8,7 @@
 
 import { versioned } from './config.js';
 import { checkVersion, preventPageGestures } from './shell.js';
+import { quizFromCards } from './quizcards.js';
 import { silhouetteSvg } from './nopic.js';
 
 const $ = (id) => document.getElementById(id);
@@ -498,8 +499,8 @@ function cardBack(ref, box) {
     if (full.line) box.appendChild(el('p', 'qcv-text', full.line));
     if (full.note && full.note !== full.line) box.appendChild(el('p', 'qcv-text dim', full.note));
     if (full.fact) box.appendChild(el('p', 'qcv-text dim', full.fact));
-    const a = el('a', 'qbtn qcv-link', '랜드마크 더 알아보기 →');
-    a.href = `landmarks.html?l=${encodeURIComponent(l.id)}`;
+    const a = el('a', 'qbtn qcv-link', '장소 카드 보기 →');
+    a.href = `index.html?card=${encodeURIComponent(`l-${l.id}`)}`;
     a.target = '_blank';
     a.rel = 'noopener';
     box.appendChild(a);
@@ -1354,18 +1355,26 @@ async function boot() {
   $('stickersBtn').addEventListener('click', stickerBook);
   try {
     const getJSON = (u) => fetch(versioned(u)).then((r) => { if (!r.ok) throw new Error(u); return r.json(); });
-    const [c, l, p, lf, eras, ke] = await Promise.all([
-      getJSON('content/quiz/countries.json'),
-      getJSON('content/quiz/landmarks.json'),
-      getJSON('content/korea/people.json'),
-      getJSON('content/landmarks.json').catch(() => []),
+    const [cards, l, eras, ke] = await Promise.all([
+      getJSON('data/cards.json').catch(() => null),
+      getJSON('content/quiz/landmarks.json'), // 어느 장소를 문제로 낼지(고르기 목록)
       getJSON('content/eras.json').catch(() => []),
       getJSON('content/korea/eras.json').catch(() => ({ eras: [] })),
     ]);
-    D.countries = c.countries;
-    D.landmarks = l.landmarks;
-    D.people = p.filter((x) => x.reviewed === true && x.kid_text && x.role !== '이야기 속 인물' && x.role !== '모둠' && personPic(x));
-    for (const x of Array.isArray(lf) ? lf : []) if (x && x.id) D.lmFull.set(x.id, x);
+    // 카드 합본에서 나라·장소·인물을 만든다. 합본이 없거나 틀리면 옛 파일
+    let q = quizFromCards(cards, l.landmarks);
+    if (!q) {
+      const [c, p, lf] = await Promise.all([
+        getJSON('content/quiz/countries.json'),
+        getJSON('content/korea/people.json'),
+        getJSON('content/landmarks.json').catch(() => []),
+      ]);
+      q = { countries: c.countries, landmarks: l.landmarks, people: p, lmFull: new Map((Array.isArray(lf) ? lf : []).filter((x) => x && x.id).map((x) => [x.id, x])) };
+    }
+    D.countries = q.countries;
+    D.landmarks = q.landmarks;
+    D.people = q.people.filter((x) => x.reviewed === true && x.kid_text && x.role !== '이야기 속 인물' && x.role !== '모둠' && personPic(x));
+    D.lmFull = q.lmFull;
     D.eras = Array.isArray(eras) ? eras.filter((e) => Number.isInteger(e.from) && Number.isInteger(e.to)) : [];
     D.kEras = Array.isArray(ke.eras) ? ke.eras : [];
   } catch (e) {
