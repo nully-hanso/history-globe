@@ -16663,5 +16663,1919 @@
     "hanja": "Neil Armstrong",
     "role": "우주 비행사",
     "members": null
+  },
+  {
+    "id": "p-newton",
+    "type": "person",
+    "name_ko": "뉴턴",
+    "when": {
+      "from": 1643,
+      "to": 1727,
+      "text": "1643~1727년",
+      "basis": null
+    },
+    "where": {
+      "lat": 52.205,
+      "lng": 0.117,
+      "region": "europe",
+      "text": "케임브리지"
+    },
+    "kid_text": "뉴턴은 영국 케임브리지 대학에서 공부하고 가르친 과학자예요. 햇빛을 프리즘에 통과시켜 여러 빛깔로 나뉘는 것을 보여 주었고, 1687년 『프린키피아』라는 책에 물건이 움직이는 세 가지 법칙과 중력의 법칙을 적었어요.",
+    "hidden": [
+      {
+        "text": "프리즘",
+        "to": null
+      },
+      {
+        "text": "『프린키피아』",
+        "to": "e-principia-1687"
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "e-principia-1687",
+        "rel": "made"
+      },
+      {
+        "to": "n-kingdom-of-england",
+        "rel": "from"
+      },
+      {
+        "to": "p-galileo",
+        "rel": "related",
+        "note": "갈릴레이가 세상을 떠나고 1년이 채 안 되어 태어나, 갈릴레이가 연구한 '움직임'을 법칙으로 정리했어요"
+      }
+    ],
+    "tags": [
+      "world:europe"
+    ],
+    "sources": [
+      {
+        "title": "Britannica 「Isaac Newton」 요약",
+        "url": "https://www.britannica.com/summary/Isaac-Newton"
+      },
+      {
+        "title": "Britannica Students 「Isaac Newton」",
+        "url": "https://kids.britannica.com/students/article/Isaac-Newton/276067"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "태어난 날은 그때 영국 달력(율리우스력)으로 1642년 12월 25일, 지금 달력으로 1643년 1월 4일이에요. 카드는 지금 달력을 따랐어요. 사과 이야기는 열어 본 자료에 없어 넣지 않았어요. 반사 망원경(1668)도 만들었어요.",
+    "hanja": "Isaac Newton",
+    "role": "과학자",
+    "members": null
+  },
+  {
+    "id": "p-darwin",
+    "type": "person",
+    "name_ko": "다윈",
+    "when": {
+      "from": 1809,
+      "to": 1882,
+      "text": "1809~1882년",
+      "basis": null
+    },
+    "where": {
+      "lat": 51.331,
+      "lng": 0.053,
+      "region": "europe",
+      "text": "다운 하우스(켄트)"
+    },
+    "kid_text": "다윈은 영국의 자연 과학자예요. 젊을 때 비글호라는 배를 타고 5년 가까이 세계를 돌며 동물과 식물, 돌을 살펴보았어요. 오랫동안 생각을 다듬어 1859년 『종의 기원』이라는 책에, 생물이 사는 곳에 맞게 오랜 시간에 걸쳐 조금씩 바뀌어 왔다는 생각을 썼어요.",
+    "hidden": [
+      {
+        "text": "비글호",
+        "to": null
+      },
+      {
+        "text": "『종의 기원』",
+        "to": "e-origin-of-species-1859"
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "e-origin-of-species-1859",
+        "rel": "made"
+      },
+      {
+        "to": "n-uk-1801",
+        "rel": "from"
+      },
+      {
+        "to": "l-galapagos",
+        "rel": "related",
+        "note": "비글호 여행 때 이 섬들에 들러, 섬마다 조금씩 다른 동식물을 보았어요",
+        "source": {
+          "title": "Royal Museums Greenwich 「Charles Darwin」",
+          "url": "https://www.rmg.co.uk/stories/topics/charles-darwin-one-britains-most-celebrated-naturalists"
+        }
+      },
+      {
+        "to": "p-abraham-lincoln",
+        "rel": "related",
+        "note": "링컨과 같은 날(1809년 2월 12일) 태어났어요"
+      }
+    ],
+    "tags": [
+      "world:europe"
+    ],
+    "sources": [
+      {
+        "title": "Britannica 「Charles Darwin」",
+        "url": "https://www.britannica.com/biography/Charles-Darwin"
+      },
+      {
+        "title": "Britannica Students 「Charles Darwin」",
+        "url": "https://kids.britannica.com/students/article/Charles-Darwin/273921"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "비글호 여행은 1831년 12월~1836년 10월(브리태니커 학생판). 갈라파고스 방문 연도(1835)와 핀치새 이야기는 열어 본 자료에 없어 넣지 않았어요. 링컨 생일은 링컨 카드의 생몰년과 널리 알려진 날짜로 이었어요.",
+    "hanja": "Charles Darwin",
+    "role": "자연 과학자",
+    "members": null
+  },
+  {
+    "id": "p-edison",
+    "type": "person",
+    "name_ko": "에디슨",
+    "when": {
+      "from": 1847,
+      "to": 1931,
+      "text": "1847~1931년",
+      "basis": null
+    },
+    "where": {
+      "lat": 40.566,
+      "lng": -74.336,
+      "region": "americas",
+      "text": "멘로파크(뉴저지)"
+    },
+    "kid_text": "에디슨은 미국의 발명가예요. 뉴저지주 멘로파크에 큰 실험실을 차리고 여러 사람과 함께 발명을 했어요. 탄소로 만든 가는 실을 넣어 오래 빛나는 전구를 만들었고, 혼자 또는 함께 낸 특허가 1,093개나 돼요.",
+    "hidden": [
+      {
+        "text": "멘로파크",
+        "to": null
+      },
+      {
+        "text": "전구",
+        "to": "e-edison-lightbulb-1879"
+      },
+      {
+        "text": "1,093개",
+        "to": null
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "e-edison-lightbulb-1879",
+        "rel": "made"
+      },
+      {
+        "to": "n-usa",
+        "rel": "from"
+      }
+    ],
+    "tags": [
+      "world:americas"
+    ],
+    "sources": [
+      {
+        "title": "Britannica 「Thomas Edison」",
+        "url": "https://www.britannica.com/biography/Thomas-Edison"
+      },
+      {
+        "title": "Britannica 「Incandescent lightbulb」",
+        "url": "https://www.britannica.com/technology/incandescent-lightbulb"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "전구는 에디슨보다 먼저 만든 사람들이 있었어요(영국의 스완 등). 본문은 '오래 빛나는 전구를 만들었다'로만 썼어요. 1879년이라는 해, 학교를 몇 달밖에 다니지 않았다는 이야기, 축음기(1877)는 열어 본 자료에 없어 본문에 넣지 않았어요(사건 카드의 해는 널리 알려진 1879년).",
+    "hanja": "Thomas Alva Edison",
+    "role": "발명가",
+    "members": null
+  },
+  {
+    "id": "p-marie-curie",
+    "type": "person",
+    "name_ko": "마리 퀴리",
+    "when": {
+      "from": 1867,
+      "to": 1934,
+      "text": "1867~1934년",
+      "basis": null
+    },
+    "where": {
+      "lat": 48.846,
+      "lng": 2.344,
+      "region": "europe",
+      "text": "파리"
+    },
+    "kid_text": "마리 퀴리는 폴란드 바르샤바에서 태어나 프랑스 파리에서 공부한 과학자예요. 1898년 남편 피에르 퀴리와 함께 폴로늄과 라듐이라는 새 원소를 찾아냈어요. 여성으로는 처음 노벨상을 받았고, 서로 다른 두 분야에서 노벨상을 받은 단 한 사람의 여성이에요.",
+    "hidden": [
+      {
+        "text": "바르샤바",
+        "to": null
+      },
+      {
+        "text": "라듐",
+        "to": "e-curie-radium-1898"
+      },
+      {
+        "text": "노벨상",
+        "to": null
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "e-curie-radium-1898",
+        "rel": "made"
+      },
+      {
+        "to": "n-poland",
+        "rel": "from"
+      },
+      {
+        "to": "n-france",
+        "rel": "related",
+        "note": "1891년 파리로 가서 공부하고, 평생 파리에서 연구했어요"
+      }
+    ],
+    "tags": [
+      "world:europe"
+    ],
+    "sources": [
+      {
+        "title": "Britannica 「Marie Curie」",
+        "url": "https://www.britannica.com/biography/Marie-Curie"
+      },
+      {
+        "title": "Britannica Kids 「Marie Curie」",
+        "url": "https://kids.britannica.com/kids/article/Marie-Curie/574599"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "노벨상: 1903년 물리학상(베크렐·피에르 퀴리와 함께), 1911년 화학상(혼자). 방사선에 오래 노출되어 병을 얻은 이야기는 넣지 않았어요.",
+    "hanja": "Maria Salomea Skłodowska (Marie Curie)",
+    "role": "과학자",
+    "members": null
+  },
+  {
+    "id": "p-einstein",
+    "type": "person",
+    "name_ko": "아인슈타인",
+    "when": {
+      "from": 1879,
+      "to": 1955,
+      "text": "1879~1955년",
+      "basis": null
+    },
+    "where": {
+      "lat": 46.948,
+      "lng": 7.447,
+      "region": "europe",
+      "text": "베른(스위스)"
+    },
+    "kid_text": "아인슈타인은 독일에서 태어난 과학자예요. 스위스 베른의 특허 사무소에서 일하던 1905년, 빛과 시간, 공간에 대한 새 생각인 특수 상대성 이론을 내놓았어요. 여기서 '에너지와 질량은 서로 바뀔 수 있다'는 E=mc²라는 식이 나왔어요.",
+    "hidden": [
+      {
+        "text": "특허 사무소",
+        "to": null
+      },
+      {
+        "text": "특수 상대성 이론",
+        "to": "e-relativity-1905"
+      },
+      {
+        "text": "E=mc²",
+        "to": null
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "e-relativity-1905",
+        "rel": "made"
+      },
+      {
+        "to": "n-germany",
+        "rel": "from"
+      },
+      {
+        "to": "n-usa",
+        "rel": "related",
+        "note": "1933년 미국으로 건너가 프린스턴에서 연구하다 세상을 떠났어요"
+      }
+    ],
+    "tags": [
+      "world:europe"
+    ],
+    "sources": [
+      {
+        "title": "Britannica 「Special relativity」",
+        "url": "https://www.britannica.com/science/special-relativity"
+      },
+      {
+        "title": "Britannica 「Albert Einstein」",
+        "url": "https://www.britannica.com/biography/Albert-Einstein"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "Britannica 인물 페이지는 클라우드에서 열리지 않았어요. 1905년 특수 상대성 이론과 E=mc²는 「Special relativity」 페이지에서 확인했어요. 생몰년(울름 1879~프린스턴 1955), 특허 사무소, 1933년 미국행은 널리 알려진 사실로 썼어요(사용자 확인 권함). 1921년 노벨 물리학상은 광전 효과로 받았어요.",
+    "hanja": "Albert Einstein",
+    "role": "과학자",
+    "members": null
+  },
+  {
+    "id": "p-pasteur",
+    "type": "person",
+    "name_ko": "파스퇴르",
+    "when": {
+      "from": 1822,
+      "to": 1895,
+      "text": "1822~1895년",
+      "basis": null
+    },
+    "where": {
+      "lat": 48.84,
+      "lng": 2.311,
+      "region": "europe",
+      "text": "파리 파스퇴르 연구소"
+    },
+    "kid_text": "파스퇴르는 프랑스의 과학자예요. 음식이나 포도주가 상하는 것은 눈에 보이지 않는 작은 생물 때문이라는 것을 밝혔고, 알맞게 데워 상하지 않게 하는 방법을 만들었어요. 1885년에는 미친개에게 물린 아홉 살 소년에게 광견병 백신을 놓아 살렸어요.",
+    "hidden": [
+      {
+        "text": "작은 생물",
+        "to": null
+      },
+      {
+        "text": "광견병 백신",
+        "to": "e-pasteur-rabies-1885"
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "e-pasteur-rabies-1885",
+        "rel": "made"
+      },
+      {
+        "to": "n-france",
+        "rel": "from"
+      }
+    ],
+    "tags": [
+      "world:europe"
+    ],
+    "sources": [
+      {
+        "title": "Britannica 「Louis Pasteur」 요약",
+        "url": "https://www.britannica.com/summary/Louis-Pasteur"
+      },
+      {
+        "title": "Britannica 「Louis Pasteur: Vaccine development」",
+        "url": "https://www.britannica.com/biography/Louis-Pasteur/Vaccine-development"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "데워서 상하지 않게 하는 방법이 '저온 살균(파스퇴라이제이션)'이에요. 브리태니커는 식초·포도주·맥주를 예로 들어요.",
+    "hanja": "Louis Pasteur",
+    "role": "과학자",
+    "members": null
+  },
+  {
+    "id": "p-alexander-graham-bell",
+    "type": "person",
+    "name_ko": "벨",
+    "when": {
+      "from": 1847,
+      "to": 1922,
+      "text": "1847~1922년",
+      "basis": null
+    },
+    "where": {
+      "lat": 42.36,
+      "lng": -71.06,
+      "region": "americas",
+      "text": "보스턴"
+    },
+    "kid_text": "벨은 영국 스코틀랜드 에든버러에서 태어나 미국으로 건너간 발명가예요. 보스턴에서 귀가 들리지 않는 사람들에게 말하는 법을 가르치는 선생님을 키웠어요. 1876년 전선으로 사람의 말소리를 보내는 전화기를 만들어 특허를 받았어요.",
+    "hidden": [
+      {
+        "text": "에든버러",
+        "to": null
+      },
+      {
+        "text": "전화기",
+        "to": "e-bell-telephone-1876"
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "e-bell-telephone-1876",
+        "rel": "made"
+      },
+      {
+        "to": "n-uk-1801",
+        "rel": "from"
+      },
+      {
+        "to": "n-usa",
+        "rel": "related",
+        "note": "1871년 미국으로 건너가 보스턴에서 가르치고 전화기를 만들었어요"
+      }
+    ],
+    "tags": [
+      "world:americas"
+    ],
+    "sources": [
+      {
+        "title": "Britannica 「Alexander Graham Bell」 요약",
+        "url": "https://www.britannica.com/summary/Alexander-Graham-Bell"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "헬렌 켈러와의 만남은 헬렌 켈러 카드에서 이어요(브리태니커 「Helen Keller」). 평생 청각 장애 연구를 이어 갔어요.",
+    "hanja": "Alexander Graham Bell",
+    "role": "발명가·선생님",
+    "members": null
+  },
+  {
+    "id": "p-leonardo-da-vinci",
+    "type": "person",
+    "name_ko": "레오나르도 다빈치",
+    "when": {
+      "from": 1452,
+      "to": 1519,
+      "text": "1452~1519년",
+      "basis": null
+    },
+    "where": {
+      "lat": 43.769,
+      "lng": 11.256,
+      "region": "europe",
+      "text": "피렌체"
+    },
+    "kid_text": "레오나르도 다빈치는 이탈리아 빈치 마을 근처에서 태어난 화가이자 발명가예요. 밀라노에서 「최후의 만찬」을 그리고, 피렌체에서 「모나리자」를 그리기 시작했어요. 기계 모양을 연필로 그린 스케치도 많이 남겼고, 마지막에는 프랑스 왕의 초대를 받아 프랑스에서 살았어요.",
+    "hidden": [
+      {
+        "text": "「최후의 만찬」",
+        "to": null
+      },
+      {
+        "text": "「모나리자」",
+        "to": "e-mona-lisa-1503"
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "e-mona-lisa-1503",
+        "rel": "made"
+      },
+      {
+        "to": "n-italy",
+        "rel": "from"
+      },
+      {
+        "to": "n-kingdom-of-france",
+        "rel": "served",
+        "note": "프랑스 왕 프랑수아 1세를 섬기며 마지막 해들을 보냈어요"
+      }
+    ],
+    "tags": [
+      "world:europe"
+    ],
+    "sources": [
+      {
+        "title": "Britannica 「Leonardo da Vinci」 연표",
+        "url": "https://www.britannica.com/summary/Leonardo-da-Vinci-Timeline"
+      },
+      {
+        "title": "Britannica 「Mona Lisa」",
+        "url": "https://www.britannica.com/topic/Mona-Lisa-painting"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "하늘을 나는 기계 그림, 거울 글씨는 열어 본 자료에 없어 넣지 않았어요(브리태니커 연표는 '기계 설계 스케치'만 적어요).",
+    "hanja": "Leonardo da Vinci",
+    "role": "화가·발명가",
+    "members": null
+  },
+  {
+    "id": "p-michelangelo",
+    "type": "person",
+    "name_ko": "미켈란젤로",
+    "when": {
+      "from": 1475,
+      "to": 1564,
+      "text": "1475~1564년",
+      "basis": null
+    },
+    "where": {
+      "lat": 41.903,
+      "lng": 12.454,
+      "region": "europe",
+      "text": "로마 바티칸"
+    },
+    "kid_text": "미켈란젤로는 이탈리아의 조각가이자 화가예요. 다른 조각가가 쓰다 남긴 큰 대리석으로 「다비드」를 조각했고, 1508년부터 1512년까지 시스티나 경당 천장 그림을 거의 혼자 그렸어요. 성 베드로 대성전의 둥근 지붕도 설계했어요.",
+    "hidden": [
+      {
+        "text": "「다비드」",
+        "to": null
+      },
+      {
+        "text": "시스티나 경당",
+        "to": "e-sistine-ceiling-1508"
+      },
+      {
+        "text": "성 베드로 대성전",
+        "to": null
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "e-sistine-ceiling-1508",
+        "rel": "made"
+      },
+      {
+        "to": "n-italy",
+        "rel": "from"
+      },
+      {
+        "to": "p-leonardo-da-vinci",
+        "rel": "met",
+        "note": "레오나르도를 알고 지내며 서로 솜씨를 겨뤘어요"
+      }
+    ],
+    "tags": [
+      "world:europe"
+    ],
+    "sources": [
+      {
+        "title": "Britannica Students 「Michelangelo」",
+        "url": "https://kids.britannica.com/students/article/Michelangelo/275822"
+      },
+      {
+        "title": "Britannica 「Michelangelo」",
+        "url": "https://www.britannica.com/biography/Michelangelo"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "가톨릭 표기로 '시스티나 경당', '성 베드로 대성전'을 썼어요. 갈릴레이는 미켈란젤로가 세상을 떠난 1564년에 태어났어요(링크는 걸지 않음).",
+    "hanja": "Michelangelo Buonarroti",
+    "role": "조각가·화가",
+    "members": null
+  },
+  {
+    "id": "p-mozart",
+    "type": "person",
+    "name_ko": "모차르트",
+    "when": {
+      "from": 1756,
+      "to": 1791,
+      "text": "1756~1791년",
+      "basis": null
+    },
+    "where": {
+      "lat": 48.208,
+      "lng": 16.373,
+      "region": "europe",
+      "text": "빈"
+    },
+    "kid_text": "모차르트는 오스트리아 잘츠부르크에서 태어난 음악가예요. 어린 나이부터 곡을 쓰고 연주했고, 빈에서 「피가로의 결혼」, 「돈 조반니」, 「마술피리」 같은 오페라를 만들었어요. 마지막 곡 「레퀴엠」은 끝내지 못하고 세상을 떠나, 제자가 마무리했어요.",
+    "hidden": [
+      {
+        "text": "잘츠부르크",
+        "to": null
+      },
+      {
+        "text": "「마술피리」",
+        "to": "e-magic-flute-1791"
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "e-magic-flute-1791",
+        "rel": "made"
+      },
+      {
+        "to": "n-austria",
+        "rel": "from"
+      }
+    ],
+    "tags": [
+      "world:europe"
+    ],
+    "sources": [
+      {
+        "title": "Britannica 「What are Mozart's most famous compositions?」",
+        "url": "https://www.britannica.com/question/What-are-Mozarts-most-famous-compositions"
+      },
+      {
+        "title": "Britannica 「Mozart: The last year」",
+        "url": "https://www.britannica.com/biography/Wolfgang-Amadeus-Mozart/The-last-year"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "생년·잘츠부르크·어린 시절 작곡은 열어 본 두 페이지에 없어 널리 알려진 사실로 썼어요(사용자 확인 권함). 그때 잘츠부르크는 신성 로마 제국 안의 대주교령이었어요. '오스트리아에서 태어났다'는 오늘의 나라로 쓴 말이에요.",
+    "hanja": "Wolfgang Amadeus Mozart",
+    "role": "음악가",
+    "members": null
+  },
+  {
+    "id": "p-beethoven",
+    "type": "person",
+    "name_ko": "베토벤",
+    "when": {
+      "from": 1770,
+      "to": 1827,
+      "text": "1770~1827년",
+      "basis": null
+    },
+    "where": {
+      "lat": 48.212,
+      "lng": 16.36,
+      "region": "europe",
+      "text": "빈"
+    },
+    "kid_text": "베토벤은 독일 본에서 태어난 음악가예요. 빈으로 옮겨 하이든에게 배우고 평생 빈에서 곡을 썼어요. 스물다섯 살 무렵부터 귀가 들리지 않기 시작해 나중에는 전혀 들리지 않았지만, 아홉 개의 교향곡을 남겼어요.",
+    "hidden": [
+      {
+        "text": "본",
+        "to": null
+      },
+      {
+        "text": "하이든",
+        "to": null
+      },
+      {
+        "text": "아홉 개의 교향곡",
+        "to": "e-ninth-symphony-1824"
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "e-ninth-symphony-1824",
+        "rel": "made"
+      },
+      {
+        "to": "n-germany",
+        "rel": "from"
+      },
+      {
+        "to": "n-austria",
+        "rel": "related",
+        "note": "빈으로 옮겨 평생 그곳에서 음악을 만들었어요"
+      },
+      {
+        "to": "p-mozart",
+        "rel": "related",
+        "note": "1787년 모차르트에게 배우고 싶어 빈에 갔지만, 어머니가 아파 곧 집으로 돌아갔어요",
+        "source": {
+          "title": "Britannica Kids 「Ludwig van Beethoven」",
+          "url": "https://kids.britannica.com/kids/article/Ludwig-van-Beethoven/352841"
+        }
+      }
+    ],
+    "tags": [
+      "world:europe"
+    ],
+    "sources": [
+      {
+        "title": "Britannica 「Ludwig van Beethoven」 요약",
+        "url": "https://www.britannica.com/summary/Ludwig-van-Beethoven"
+      },
+      {
+        "title": "Britannica Kids 「Ludwig van Beethoven」",
+        "url": "https://kids.britannica.com/kids/article/Ludwig-van-Beethoven/352841"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "태어난 날은 모르고 1770년 12월 17일에 세례를 받았어요. 귀는 1795년 무렵부터 나빠져 1819년 무렵 전혀 들리지 않았어요(브리태니커 요약).",
+    "hanja": "Ludwig van Beethoven",
+    "role": "음악가",
+    "members": null
+  },
+  {
+    "id": "p-van-gogh",
+    "type": "person",
+    "name_ko": "반 고흐",
+    "when": {
+      "from": 1853,
+      "to": 1890,
+      "text": "1853~1890년",
+      "basis": null
+    },
+    "where": {
+      "lat": 43.677,
+      "lng": 4.631,
+      "region": "europe",
+      "text": "아를(프랑스)"
+    },
+    "kid_text": "반 고흐는 네덜란드 쥔더르트에서 태어난 화가예요. 프랑스 남쪽으로 옮겨 밝고 힘찬 붓질로 많은 그림을 그렸어요. 1889년 생레미의 병원에 머물 때, 방 창밖으로 본 새벽 하늘을 떠올리며 「별이 빛나는 밤」을 그렸어요.",
+    "hidden": [
+      {
+        "text": "쥔더르트",
+        "to": null
+      },
+      {
+        "text": "「별이 빛나는 밤」",
+        "to": "e-starry-night-1889"
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "e-starry-night-1889",
+        "rel": "made"
+      },
+      {
+        "to": "n-netherlands",
+        "rel": "from"
+      },
+      {
+        "to": "n-france",
+        "rel": "related",
+        "note": "프랑스 아를과 생레미, 오베르에서 마지막 몇 해 동안 그림을 그렸어요"
+      }
+    ],
+    "tags": [
+      "world:europe"
+    ],
+    "sources": [
+      {
+        "title": "Britannica 「Vincent van Gogh」",
+        "url": "https://www.britannica.com/biography/Vincent-van-Gogh"
+      },
+      {
+        "title": "Britannica 「The Starry Night」",
+        "url": "https://www.britannica.com/topic/The-Starry-Night"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "세상을 떠난 까닭(1890, 스스로 목숨을 끊음)은 아이 글에 넣지 않았어요. 살아 있을 때 그림을 거의 못 팔았다는 이야기, 동생 테오는 열어 본 자료에 없어 넣지 않았어요.",
+    "hanja": "Vincent van Gogh",
+    "role": "화가",
+    "members": null
+  },
+  {
+    "id": "p-nightingale",
+    "type": "person",
+    "name_ko": "나이팅게일",
+    "when": {
+      "from": 1820,
+      "to": 1910,
+      "text": "1820~1910년",
+      "basis": null
+    },
+    "where": {
+      "lat": 51.5,
+      "lng": -0.118,
+      "region": "europe",
+      "text": "런던"
+    },
+    "kid_text": "나이팅게일은 영국의 간호사예요. 1854년 크림 전쟁 때 간호사들을 이끌고 튀르키예의 스쿠타리 군 병원으로 가서, 병원을 깨끗이 하고 다친 군인에게 알맞은 음식을 주었어요. 그 뒤 받은 돈으로 1860년 간호사를 키우는 학교를 세웠어요.",
+    "hidden": [
+      {
+        "text": "크림 전쟁",
+        "to": "e-crimean-war-1853"
+      },
+      {
+        "text": "스쿠타리",
+        "to": null
+      },
+      {
+        "text": "간호사를 키우는 학교",
+        "to": null
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "e-crimean-war-1853",
+        "rel": "served"
+      },
+      {
+        "to": "n-uk-1801",
+        "rel": "from"
+      }
+    ],
+    "tags": [
+      "world:europe"
+    ],
+    "sources": [
+      {
+        "title": "Britannica Students 「Florence Nightingale」",
+        "url": "https://kids.britannica.com/students/article/Florence-Nightingale/276097"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "이탈리아 피렌체에서 태어나 이름이 '플로렌스'예요. 브리태니커 학생판은 병원 사망률을 45%에서 2%로 낮췄다고 적어요(아이 글엔 숫자를 넣지 않았어요). '등불을 든 여인' 별명은 열어 본 페이지에 없어 넣지 않았어요.",
+    "hanja": "Florence Nightingale",
+    "role": "간호사",
+    "members": null
+  },
+  {
+    "id": "p-helen-keller",
+    "type": "person",
+    "name_ko": "헬렌 켈러",
+    "when": {
+      "from": 1880,
+      "to": 1968,
+      "text": "1880~1968년",
+      "basis": null
+    },
+    "where": {
+      "lat": 34.731,
+      "lng": -87.702,
+      "region": "americas",
+      "text": "터스컴비아(앨라배마)"
+    },
+    "kid_text": "헬렌 켈러는 미국 앨라배마에서 태어났어요. 아기 때 병을 앓고 눈이 보이지 않고 귀도 들리지 않게 되었어요. 일곱 살 때 온 앤 설리번 선생님이 손바닥에 글자를 써 주며 말을 가르쳤고, 헬렌은 대학을 마친 뒤 세계를 다니며 눈이 보이지 않는 사람들을 도왔어요.",
+    "hidden": [
+      {
+        "text": "손바닥",
+        "to": null
+      },
+      {
+        "text": "앤 설리번",
+        "to": null
+      },
+      {
+        "text": "대학",
+        "to": null
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "n-usa",
+        "rel": "from"
+      },
+      {
+        "to": "p-alexander-graham-bell",
+        "rel": "met",
+        "note": "여섯 살 헬렌을 만나 보고, 설리번 선생님을 찾아 주었어요"
+      }
+    ],
+    "tags": [
+      "world:americas"
+    ],
+    "sources": [
+      {
+        "title": "Britannica 「Helen Keller」",
+        "url": "https://www.britannica.com/biography/Helen-Keller"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "병은 생후 19개월, 성홍열이었을 수 있어요. 설리번은 1887년 3월에 와서 1936년까지 함께했어요. 대학은 래드클리프(1904년 졸업). 브리태니커는 벨이 헬렌을 진찰하고 설리번을 보내 주었다고 적어요(실제로는 벨이 퍼킨스 맹학교를 소개). 우물가 'water' 일화는 열어 본 페이지에 없어 넣지 않았어요.",
+    "hanja": "Helen Adams Keller",
+    "role": "작가·사회 운동가",
+    "members": null
+  },
+  {
+    "id": "p-schweitzer",
+    "type": "person",
+    "name_ko": "슈바이처",
+    "when": {
+      "from": 1875,
+      "to": 1965,
+      "text": "1875~1965년",
+      "basis": null
+    },
+    "where": {
+      "lat": -0.7,
+      "lng": 10.24,
+      "region": "africa",
+      "text": "람바레네(가봉)"
+    },
+    "kid_text": "슈바이처는 알자스에서 태어난 의사이자 음악가, 목사예요. 서른여덟 살에 의사가 되어 1913년 아프리카 가봉의 람바레네로 가서 강가에 병원을 지었어요. 모든 생명을 귀하게 여겨야 한다고 가르쳤고, 1952년 노벨 평화상을 받았어요.",
+    "hidden": [
+      {
+        "text": "람바레네",
+        "to": "e-lambarene-hospital-1913"
+      },
+      {
+        "text": "모든 생명",
+        "to": null
+      },
+      {
+        "text": "노벨 평화상",
+        "to": null
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "e-lambarene-hospital-1913",
+        "rel": "made"
+      },
+      {
+        "to": "n-france",
+        "rel": "related",
+        "note": "그때 독일 땅이던 알자스에서 태어났고, 알자스는 지금 프랑스 땅이에요"
+      },
+      {
+        "to": "n-germany",
+        "rel": "related",
+        "note": "태어날 때는 독일 사람이었어요"
+      }
+    ],
+    "tags": [
+      "world:africa"
+    ],
+    "sources": [
+      {
+        "title": "Britannica 「Albert Schweitzer」",
+        "url": "https://www.britannica.com/biography/Albert-Schweitzer"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "브리태니커는 '알자스계 독일인'이라 적어요. 그래서 from 대신 related로 두 나라에 이었어요. 개신교(루터교) 목사·신학자였어요. '모든 생명을 귀하게'는 '생명 외경'을 아이 말로 푼 것이에요. 오르간 연주로 병원 돈을 댔다는 이야기는 브리태니커가 직접 잇지 않아 넣지 않았어요.",
+    "hanja": "Albert Schweitzer",
+    "role": "의사·음악가",
+    "members": null
+  },
+  {
+    "id": "p-mother-teresa",
+    "type": "person",
+    "name_ko": "마더 테레사",
+    "when": {
+      "from": 1910,
+      "to": 1997,
+      "text": "1910~1997년",
+      "basis": null
+    },
+    "where": {
+      "lat": 22.572,
+      "lng": 88.364,
+      "region": "south-asia",
+      "text": "콜카타"
+    },
+    "kid_text": "마더 테레사는 지금의 북마케도니아 스코페에서 태어나 열여덟 살에 수녀가 되어 인도로 갔어요. 인도 콜카타에서 '사랑의 선교 수녀회'를 세우고, 아무도 돌보지 않는 가난하고 아픈 사람들을 평생 돌보았어요. 1979년 노벨 평화상을 받았고, 2016년 교회는 마더 테레사를 성인으로 선포했어요.",
+    "hidden": [
+      {
+        "text": "스코페",
+        "to": null
+      },
+      {
+        "text": "사랑의 선교 수녀회",
+        "to": "e-missionaries-of-charity-1950"
+      },
+      {
+        "text": "성인",
+        "to": null
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "e-missionaries-of-charity-1950",
+        "rel": "made"
+      },
+      {
+        "to": "n-india",
+        "rel": "related",
+        "note": "인도 콜카타에서 평생 가난한 사람들을 돌봤어요"
+      }
+    ],
+    "tags": [
+      "world:south-asia"
+    ],
+    "sources": [
+      {
+        "title": "Britannica 「Mother Teresa」",
+        "url": "https://www.britannica.com/biography/Mother-Teresa"
+      },
+      {
+        "title": "Britannica 「Missionaries of Charity」",
+        "url": "https://www.britannica.com/topic/Missionaries-of-Charity"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "가톨릭 표기: '수녀', '성인으로 선포(시성)'. 2016년 9월 4일 프란치스코 교황이 시성. 1928년 인도에 갔어요. 수녀회 세운 해가 브리태니커 안에서 갈려요: 인물 페이지는 1948년, 수녀회 페이지는 1950년(교황청 승인 해). 사건 카드는 1950년으로 두고 본문에는 해를 쓰지 않았어요.",
+    "hanja": "Agnes Gonxha Bojaxhiu (성녀 콜카타의 테레사)",
+    "role": "수녀",
+    "members": null
+  },
+  {
+    "id": "p-martin-luther-king",
+    "type": "person",
+    "name_ko": "마틴 루서 킹",
+    "when": {
+      "from": 1929,
+      "to": 1968,
+      "text": "1929~1968년",
+      "basis": null
+    },
+    "where": {
+      "lat": 33.749,
+      "lng": -84.388,
+      "region": "americas",
+      "text": "애틀랜타"
+    },
+    "kid_text": "마틴 루서 킹은 미국 애틀랜타에서 태어난 목사예요. 흑인이 피부색 때문에 버스 자리나 학교에서 차별받던 때, 때리거나 싸우지 않는 방법으로 맞서는 운동을 이끌었어요. 1963년 25만 명 앞에서 '나에게는 꿈이 있습니다'라는 연설을 했고, 1964년 노벨 평화상을 받았어요.",
+    "hidden": [
+      {
+        "text": "목사",
+        "to": null
+      },
+      {
+        "text": "나에게는 꿈이 있습니다",
+        "to": "e-march-on-washington-1963"
+      },
+      {
+        "text": "노벨 평화상",
+        "to": null
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "e-montgomery-bus-1955",
+        "rel": "led"
+      },
+      {
+        "to": "e-march-on-washington-1963",
+        "rel": "led"
+      },
+      {
+        "to": "n-usa",
+        "rel": "from"
+      },
+      {
+        "to": "p-gandhi",
+        "rel": "related",
+        "note": "1959년 인도에 가서 간디를 따르던 사람들을 만나고, 싸우지 않고 맞서는 방법을 더 굳게 믿게 되었어요"
+      },
+      {
+        "to": "p-abraham-lincoln",
+        "rel": "related",
+        "note": "링컨 기념관 앞에서 '꿈' 연설을 하며 링컨의 노예 해방 선언을 이야기했어요",
+        "source": {
+          "title": "Britannica 「I Have a Dream」",
+          "url": "https://www.britannica.com/topic/I-Have-A-Dream"
+        }
+      }
+    ],
+    "tags": [
+      "world:americas"
+    ],
+    "sources": [
+      {
+        "title": "Britannica Kids 「Martin Luther King, Jr.」",
+        "url": "https://kids.britannica.com/kids/article/Martin-Luther-King-Jr/353339"
+      },
+      {
+        "title": "Britannica 「Montgomery bus boycott」",
+        "url": "https://www.britannica.com/event/Montgomery-bus-boycott"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "1968년 멤피스에서 총에 맞아 세상을 떠났어요(아이 글에는 넣지 않았어요). 침례교 목사예요.",
+    "hanja": "Martin Luther King, Jr.",
+    "role": "목사·인권 운동가",
+    "members": null
+  },
+  {
+    "id": "p-marco-polo",
+    "type": "person",
+    "name_ko": "마르코 폴로",
+    "when": {
+      "from": 1254,
+      "to": 1324,
+      "text": "1254 무렵~1324년",
+      "basis": null
+    },
+    "where": {
+      "lat": 45.438,
+      "lng": 12.335,
+      "region": "europe",
+      "text": "베네치아"
+    },
+    "kid_text": "마르코 폴로는 이탈리아 베네치아의 상인 집안에서 태어났어요. 1271년 아버지, 삼촌과 함께 먼 동쪽으로 길을 떠나 원나라 쿠빌라이 칸의 궁궐에 닿았어요. 중국에서 17년을 지내며 쿠빌라이 칸을 섬기고 여러 곳을 다닌 뒤 베네치아로 돌아왔어요.",
+    "hidden": [
+      {
+        "text": "베네치아",
+        "to": null
+      },
+      {
+        "text": "쿠빌라이 칸",
+        "to": "p-kublai-khan"
+      },
+      {
+        "text": "17년",
+        "to": null
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "p-kublai-khan",
+        "rel": "met"
+      },
+      {
+        "to": "n-yuan",
+        "rel": "served"
+      },
+      {
+        "to": "n-italy",
+        "rel": "from"
+      }
+    ],
+    "tags": [
+      "world:europe"
+    ],
+    "sources": [
+      {
+        "title": "Britannica 「Marco Polo」",
+        "url": "https://www.britannica.com/biography/Marco-Polo"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "궁궐에 닿은 해는 1275년(브리태니커, 1274년 설도 있음). 『동방견문록』을 감옥에서 루스티첼로에게 받아 적게 한 이야기는 열어 본 부분에 없어 넣지 않았어요. 칭기즈 칸·쿠빌라이 카드에서 넘어오는 '잇기' 카드예요.",
+    "hanja": "Marco Polo",
+    "role": "상인·여행가",
+    "members": null
+  },
+  {
+    "id": "p-andersen",
+    "type": "person",
+    "name_ko": "안데르센",
+    "when": {
+      "from": 1805,
+      "to": 1875,
+      "text": "1805~1875년",
+      "basis": null
+    },
+    "where": {
+      "lat": 55.676,
+      "lng": 12.568,
+      "region": "europe",
+      "text": "코펜하겐"
+    },
+    "kid_text": "안데르센은 덴마크 오덴세의 방 한 칸짜리 집에서 가난하게 자랐어요. 코펜하겐에서 글을 쓰며 1835년 첫 동화책을 냈고, 「장난감 병정」, 「눈의 여왕」 같은 동화를 모두 168편 남겼어요.",
+    "hidden": [
+      {
+        "text": "오덴세",
+        "to": null
+      },
+      {
+        "text": "첫 동화책",
+        "to": "e-andersen-tales-1835"
+      },
+      {
+        "text": "168편",
+        "to": null
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "e-andersen-tales-1835",
+        "rel": "made"
+      },
+      {
+        "to": "n-denmark",
+        "rel": "from"
+      }
+    ],
+    "tags": [
+      "world:europe"
+    ],
+    "sources": [
+      {
+        "title": "Britannica Students 「Hans Christian Andersen」",
+        "url": "https://kids.britannica.com/students/article/Hans-Christian-Andersen/272857"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "「인어 공주」, 「벌거벗은 임금님」, 「미운 오리 새끼」는 열어 본 페이지에 이름이 없어 본문에 넣지 않았어요(학생판은 백조 이야기만 언급). 「장난감 병정」은 「꿋꿋한 주석 병정」의 우리말 제목이에요.",
+    "hanja": "Hans Christian Andersen",
+    "role": "동화 작가",
+    "members": null
+  },
+  {
+    "id": "p-shakespeare",
+    "type": "person",
+    "name_ko": "셰익스피어",
+    "when": {
+      "from": 1564,
+      "to": 1616,
+      "text": "1564~1616년",
+      "basis": null
+    },
+    "where": {
+      "lat": 51.508,
+      "lng": -0.097,
+      "region": "europe",
+      "text": "런던"
+    },
+    "kid_text": "셰익스피어는 잉글랜드의 극작가이자 배우예요. 런던의 극단에서 연극을 쓰고, 1599년 문을 연 글로브 극장의 주인 가운데 한 사람이 되었어요. 「로미오와 줄리엣」, 「햄릿」 같은 그의 연극은 지금도 온 세계 무대에 올라요.",
+    "hidden": [
+      {
+        "text": "극작가",
+        "to": null
+      },
+      {
+        "text": "글로브 극장",
+        "to": "e-globe-theatre-1599"
+      },
+      {
+        "text": "「햄릿」",
+        "to": null
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "e-globe-theatre-1599",
+        "rel": "served"
+      },
+      {
+        "to": "n-kingdom-of-england",
+        "rel": "from"
+      },
+      {
+        "to": "p-cervantes",
+        "rel": "related",
+        "note": "『돈키호테』를 쓴 세르반테스와 같은 해(1616년)에 세상을 떠났어요"
+      }
+    ],
+    "tags": [
+      "world:europe"
+    ],
+    "sources": [
+      {
+        "title": "Britannica 「Globe Theatre」",
+        "url": "https://www.britannica.com/topic/Globe-Theatre"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "인물 페이지(Britannica)는 클라우드에서 열리지 않아, 생몰년(스트랫퍼드어폰에이번 1564~1616)과 작품 이름은 널리 알려진 사실로 썼어요(사용자 확인 권함). 1594년부터 '로드 체임벌린스 멘' 극단 단원, 1599년 글로브 짓는 돈의 12.5%를 낸 주주(브리태니커 「Globe Theatre」).",
+    "hanja": "William Shakespeare",
+    "role": "극작가·배우",
+    "members": null
+  },
+  {
+    "id": "p-mandela",
+    "type": "person",
+    "name_ko": "넬슨 만델라",
+    "when": {
+      "from": 1918,
+      "to": 2013,
+      "text": "1918~2013년",
+      "basis": null
+    },
+    "where": {
+      "lat": -26.204,
+      "lng": 28.047,
+      "region": "africa",
+      "text": "요하네스버그"
+    },
+    "kid_text": "넬슨 만델라는 남아프리카 공화국에서 피부색으로 사람을 나누고 차별하던 '아파르트헤이트'에 맞선 사람이에요. 1964년 감옥에 갇혀 27년 동안 지내다 1990년에 풀려났어요. 1994년 대통령이 되었고, 서로 미워하던 사람들이 화해하도록 힘썼어요.",
+    "hidden": [
+      {
+        "text": "아파르트헤이트",
+        "to": null
+      },
+      {
+        "text": "27년",
+        "to": "e-mandela-freed-1990"
+      },
+      {
+        "text": "대통령",
+        "to": null
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "n-south-africa",
+        "rel": "ruled"
+      },
+      {
+        "to": "e-mandela-freed-1990",
+        "rel": "lived_through"
+      }
+    ],
+    "tags": [
+      "world:africa"
+    ],
+    "sources": [
+      {
+        "title": "Britannica Students 「Nelson Mandela」",
+        "url": "https://kids.britannica.com/students/article/Nelson-Mandela/275660"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "1993년 데클레르크와 노벨 평화상을 함께 받았어요. 1995년 진실과 화해 위원회를 만들었어요. '27년'은 1964년 종신형~1990년 2월 석방을 센 것이에요(체포는 1962년). '첫 흑인 대통령'은 열어 본 페이지에 없어 넣지 않았어요.",
+    "hanja": "Nelson Rolihlahla Mandela",
+    "role": "인권 운동가·대통령",
+    "members": null
+  },
+  {
+    "id": "p-harriet-tubman",
+    "type": "person",
+    "name_ko": "해리엇 터브먼",
+    "when": {
+      "from": 1820,
+      "to": 1913,
+      "text": "1820 무렵~1913년",
+      "basis": null
+    },
+    "where": {
+      "lat": 38.45,
+      "lng": -76.08,
+      "region": "americas",
+      "text": "메릴랜드 도체스터"
+    },
+    "kid_text": "해리엇 터브먼은 미국 메릴랜드에서 노예로 태어났어요. 1849년 자유를 찾아 북쪽으로 달아난 뒤, 열세 번쯤 다시 돌아가 70명쯤 되는 사람을 몰래 자유의 땅으로 데려갔어요. 남북 전쟁 때는 북군을 도와 길을 살피는 정찰병과 간호사로 일했어요.",
+    "hidden": [
+      {
+        "text": "1849년",
+        "to": null
+      },
+      {
+        "text": "70명",
+        "to": null
+      },
+      {
+        "text": "정찰병",
+        "to": "e-combahee-raid-1863"
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "e-combahee-raid-1863",
+        "rel": "took_part"
+      },
+      {
+        "to": "e-emancipation-1863",
+        "rel": "lived_through"
+      },
+      {
+        "to": "n-usa",
+        "rel": "from"
+      }
+    ],
+    "tags": [
+      "world:americas"
+    ],
+    "sources": [
+      {
+        "title": "Britannica 「Harriet Tubman」",
+        "url": "https://www.britannica.com/biography/Harriet-Tubman"
+      },
+      {
+        "title": "National Park Service 「We Called Ourselves Combee」",
+        "url": "https://www.nps.gov/articles/000/we-called-ourselves-combee.htm"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "브리태니커는 예전에 널리 쓰던 '19번, 300명'이 부풀려진 숫자라며 '13번쯤, 70명쯤'으로 적어요. 본문은 이 숫자를 따랐어요. '지하 철도'라는 말은 아이가 진짜 철도로 오해할 수 있어 '몰래 데려갔어요'로 풀었어요.",
+    "hanja": "Harriet Tubman",
+    "role": "인권 운동가",
+    "members": null
+  },
+  {
+    "id": "p-rosa-parks",
+    "type": "person",
+    "name_ko": "로자 파크스",
+    "when": {
+      "from": 1913,
+      "to": 2005,
+      "text": "1913~2005년",
+      "basis": null
+    },
+    "where": {
+      "lat": 32.377,
+      "lng": -86.309,
+      "region": "americas",
+      "text": "몽고메리(앨라배마)"
+    },
+    "kid_text": "로자 파크스는 미국 앨라배마에서 태어났어요. 1955년 몽고메리에서 버스를 탔을 때, 흑인이라는 까닭으로 백인에게 자리를 비켜 주라는 말을 따르지 않았어요. 이 일로 붙잡히자 많은 사람이 버스를 타지 않는 운동을 시작했어요.",
+    "hidden": [
+      {
+        "text": "1955년",
+        "to": null
+      },
+      {
+        "text": "버스를 타지 않는 운동",
+        "to": "e-montgomery-bus-1955"
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "e-montgomery-bus-1955",
+        "rel": "took_part"
+      },
+      {
+        "to": "n-usa",
+        "rel": "from"
+      },
+      {
+        "to": "p-martin-luther-king",
+        "rel": "met",
+        "note": "파크스가 붙잡힌 뒤 시작된 버스 운동을 킹 목사가 이끌었어요"
+      }
+    ],
+    "tags": [
+      "world:americas"
+    ],
+    "sources": [
+      {
+        "title": "Britannica 「Rosa Parks」",
+        "url": "https://www.britannica.com/biography/Rosa-Parks"
+      },
+      {
+        "title": "Britannica 「Montgomery bus boycott」",
+        "url": "https://www.britannica.com/event/Montgomery-bus-boycott"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "met 링크: 두 사람이 같은 운동에서 함께 일한 것은 버스 운동 페이지 기준이에요(직접 만남을 적은 문장은 열어 본 페이지에 없음, 확인 권함).",
+    "hanja": "Rosa Louise McCauley Parks",
+    "role": "인권 운동가",
+    "members": null
+  },
+  {
+    "id": "p-malala",
+    "type": "person",
+    "name_ko": "말랄라 유사프자이",
+    "when": {
+      "from": 1997,
+      "to": null,
+      "text": "1997년~",
+      "basis": null
+    },
+    "where": {
+      "lat": 34.773,
+      "lng": 72.36,
+      "region": "south-asia",
+      "text": "밍고라(스와트)"
+    },
+    "kid_text": "말랄라는 파키스탄 스와트 계곡에서 태어났어요. 여자아이들의 학교가 문을 닫게 되자, 열한 살 무렵부터 여자아이도 학교에 다닐 수 있어야 한다고 말했어요. 2012년 학교에서 돌아오는 길에 공격을 받아 크게 다쳤지만 다시 일어섰고, 2014년 가장 어린 나이로 노벨 평화상을 받았어요.",
+    "hidden": [
+      {
+        "text": "스와트",
+        "to": null
+      },
+      {
+        "text": "학교",
+        "to": null
+      },
+      {
+        "text": "노벨 평화상",
+        "to": "e-malala-nobel-2014"
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "e-malala-nobel-2014",
+        "rel": "honored_in"
+      },
+      {
+        "to": "n-pakistan",
+        "rel": "from"
+      }
+    ],
+    "tags": [
+      "world:south-asia"
+    ],
+    "sources": [
+      {
+        "title": "Britannica Kids 「Malala Yousafzai」",
+        "url": "https://kids.britannica.com/kids/article/Malala-Yousafzai/610609"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "지금 살아 있는 인물이에요. 2012년 10월 9일 탈레반 총격(아이 글에는 '공격을 받아'로 씀), 영국 버밍엄에서 치료, 2020년 옥스퍼드 졸업. 사진은 이용 조건을 특히 따져야 해서 넣지 않았어요.",
+    "hanja": "ملالہ یوسفزئی (Malala Yousafzai)",
+    "role": "교육 운동가",
+    "members": null
+  },
+  {
+    "id": "p-aesop",
+    "type": "person",
+    "name_ko": "이솝",
+    "when": {
+      "from": null,
+      "to": null,
+      "text": "기원전 6세기 무렵",
+      "basis": null
+    },
+    "where": {
+      "lat": 37.75,
+      "lng": 26.98,
+      "region": "europe",
+      "text": "사모스섬(전해지는 곳)"
+    },
+    "kid_text": "이솝은 기원전 6세기 무렵 그리스 사모스섬에서 노예로 살다가 자유를 얻었다고 전해지는 이야기꾼이에요. 「토끼와 거북」, 「개미와 베짱이」처럼 동물이 말하며 교훈을 주는 짧은 이야기가 이솝의 이름으로 전해 와요. 정말 있었던 사람인지는 알 수 없다고 보는 학자가 많아요.",
+    "hidden": [
+      {
+        "text": "사모스섬",
+        "to": null
+      },
+      {
+        "text": "노예",
+        "to": null
+      },
+      {
+        "text": "교훈",
+        "to": null
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "n-greece",
+        "rel": "related",
+        "note": "이솝 이야기는 고대 그리스에서 전해 내려왔어요"
+      },
+      {
+        "to": "p-andersen",
+        "rel": "related",
+        "note": "이솝처럼 동물과 물건이 말하는 이야기를 많이 남겼어요"
+      }
+    ],
+    "tags": [
+      "world:mediterranean"
+    ],
+    "sources": [
+      {
+        "title": "Britannica 「Aesop」",
+        "url": "https://www.britannica.com/biography/Aesop"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "브리태니커는 '거의 틀림없이 전설 속 인물'이라고 적어요. 그래서 마지막 문장을 넣었어요. 「토끼와 거북」, 「개미와 베짱이」(원래는 개미와 매미)는 열어 본 페이지에 제목이 없어 널리 알려진 이솝 이야기로 넣었어요. 생몰년은 모르므로 null(연표 자리 없음).",
+    "hanja": "Αἴσωπος",
+    "role": "이야기꾼",
+    "members": null
+  },
+  {
+    "id": "p-cervantes",
+    "type": "person",
+    "name_ko": "세르반테스",
+    "when": {
+      "from": 1547,
+      "to": 1616,
+      "text": "1547~1616년",
+      "basis": null
+    },
+    "where": {
+      "lat": 40.415,
+      "lng": -3.704,
+      "region": "europe",
+      "text": "마드리드"
+    },
+    "kid_text": "세르반테스는 스페인의 작가예요. 젊을 때 군인으로 레판토 바다 싸움에 나갔다가 왼손을 크게 다쳤고, 돌아오는 길에 해적에게 붙잡혀 알제에서 5년 동안 갇혀 지냈어요. 쉰일곱 살이던 1605년, 기사 이야기에 푹 빠진 할아버지가 모험을 떠나는 『돈키호테』를 펴냈어요.",
+    "hidden": [
+      {
+        "text": "레판토",
+        "to": "e-lepanto-1571"
+      },
+      {
+        "text": "알제",
+        "to": null
+      },
+      {
+        "text": "『돈키호테』",
+        "to": "e-don-quixote-1605"
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "e-lepanto-1571",
+        "rel": "took_part"
+      },
+      {
+        "to": "e-don-quixote-1605",
+        "rel": "made"
+      },
+      {
+        "to": "n-spain",
+        "rel": "from"
+      },
+      {
+        "to": "n-spanish-empire",
+        "rel": "served",
+        "note": "스페인 군인으로 바다 싸움에 나갔어요"
+      }
+    ],
+    "tags": [
+      "world:europe"
+    ],
+    "sources": [
+      {
+        "title": "Britannica Students 「Miguel de Cervantes」",
+        "url": "https://kids.britannica.com/students/article/Miguel-de-Cervantes/273582"
+      },
+      {
+        "title": "Britannica 「Miguel de Cervantes」",
+        "url": "https://www.britannica.com/biography/Miguel-de-Cervantes"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "총상 세 군데 가운데 하나로 왼손을 평생 잘 못 썼어요. 알제에서 여러 번 달아나려다 실패했고 가족·친구가 몸값을 내 풀려났어요. 싸움 카드(레판토)에서 작가로 넘어가는 '잇기' 인물이에요.",
+    "hanja": "Miguel de Cervantes Saavedra",
+    "role": "작가",
+    "members": null
+  },
+  {
+    "id": "p-tolstoy",
+    "type": "person",
+    "name_ko": "톨스토이",
+    "when": {
+      "from": 1828,
+      "to": 1910,
+      "text": "1828~1910년",
+      "basis": null
+    },
+    "where": {
+      "lat": 54.074,
+      "lng": 37.524,
+      "region": "europe",
+      "text": "야스나야 폴랴나"
+    },
+    "kid_text": "톨스토이는 러시아의 작가예요. 젊을 때 군인으로 크림 전쟁에 나갔고, 집안 땅인 야스나야 폴랴나로 돌아와 『전쟁과 평화』 같은 긴 소설을 썼어요. 나쁜 일에 폭력으로 갚지 말자는 그의 생각은 인도의 간디에게 큰 영향을 주었어요.",
+    "hidden": [
+      {
+        "text": "크림 전쟁",
+        "to": "e-crimean-war-1853"
+      },
+      {
+        "text": "『전쟁과 평화』",
+        "to": "e-war-and-peace-1869"
+      },
+      {
+        "text": "간디",
+        "to": "p-gandhi"
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "e-crimean-war-1853",
+        "rel": "took_part"
+      },
+      {
+        "to": "e-war-and-peace-1869",
+        "rel": "made"
+      },
+      {
+        "to": "n-russian-empire",
+        "rel": "from"
+      },
+      {
+        "to": "p-gandhi",
+        "rel": "related",
+        "note": "폭력으로 맞서지 말자는 톨스토이의 생각이 간디에게 큰 영향을 주었어요"
+      }
+    ],
+    "tags": [
+      "world:europe"
+    ],
+    "sources": [
+      {
+        "title": "Britannica 「Leo Tolstoy」",
+        "url": "https://www.britannica.com/biography/Leo-Tolstoy"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "간디와 편지를 주고받은 일(1909~1910)은 열어 본 페이지에 없어 met 대신 related로 이었어요. 농민 아이 학교 이야기도 열어 본 부분에 없어 넣지 않았어요.",
+    "hanja": "Лев Николаевич Толстой (Leo Tolstoy)",
+    "role": "작가",
+    "members": null
+  },
+  {
+    "id": "p-socrates",
+    "type": "person",
+    "name_ko": "소크라테스",
+    "when": {
+      "from": -470,
+      "to": -399,
+      "text": "기원전 470 무렵~기원전 399년",
+      "basis": null
+    },
+    "where": {
+      "lat": 37.976,
+      "lng": 23.722,
+      "region": "europe",
+      "text": "아테네"
+    },
+    "kid_text": "소크라테스는 고대 그리스 아테네의 철학자예요. 길에서 만난 사람들에게 '정말 그런가요?' 하고 묻고 또 물으며 함께 생각했어요. '나는 내가 모른다는 것을 안다'고 하며, 지혜는 자기가 모른다는 것을 아는 데서 시작한다고 보았어요.",
+    "hidden": [
+      {
+        "text": "아테네",
+        "to": null
+      },
+      {
+        "text": "묻고 또 물으며",
+        "to": null
+      },
+      {
+        "text": "모른다는 것",
+        "to": null
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "n-greece",
+        "rel": "related",
+        "note": "소크라테스가 살던 아테네는 지금 그리스의 수도예요"
+      },
+      {
+        "to": "p-pericles",
+        "rel": "related",
+        "note": "페리클레스가 아테네를 이끌던 때 아테네에서 살았어요"
+      },
+      {
+        "to": "p-aristotle",
+        "rel": "related",
+        "note": "소크라테스의 제자 플라톤에게 아리스토텔레스가 배웠어요"
+      }
+    ],
+    "tags": [
+      "world:mediterranean"
+    ],
+    "sources": [
+      {
+        "title": "Britannica 「Socrates」",
+        "url": "https://www.britannica.com/biography/Socrates"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "'너 자신을 알라'는 델포이 신전에 새겨진 말이라 소크라테스의 말로 쓰지 않았어요. 대신 브리태니커의 '사람의 지혜는 자기 무지를 아는 데서 시작한다'를 아이 말로 옮겼어요. '나는 내가 모른다는 것을 안다'는 그 뜻을 줄여 널리 쓰는 말이에요(직접 인용 아님). 재판과 독배(기원전 399년)는 넣지 않았어요. 책을 쓰지 않아 플라톤·크세노폰의 글로 전해져요. 플라톤→아리스토텔레스 사제 관계는 열어 본 페이지에 없어 널리 알려진 사실로 썼어요.",
+    "hanja": "Σωκράτης",
+    "role": "철학자",
+    "members": null
+  },
+  {
+    "id": "p-laozi",
+    "type": "person",
+    "name_ko": "노자",
+    "when": {
+      "from": null,
+      "to": null,
+      "text": "기원전 6세기 무렵(전해지는 말)",
+      "basis": null
+    },
+    "where": {
+      "lat": 34.62,
+      "lng": 112.45,
+      "region": "east-asia",
+      "text": "뤄양(주나라 도읍)"
+    },
+    "kid_text": "노자는 중국 주나라 궁궐에서 책을 지키던 사람이라고 전해져요. '물처럼 다투지 않고 낮은 곳으로 흐르라'는 가르침이 담긴 『도덕경』을 쓴 사람으로 알려져 있어요. 젊은 공자가 노자를 찾아와 만났다는 이야기도 전해 와요.",
+    "hidden": [
+      {
+        "text": "주나라",
+        "to": null
+      },
+      {
+        "text": "『도덕경』",
+        "to": null
+      },
+      {
+        "text": "공자",
+        "to": "p-confucius"
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "p-confucius",
+        "rel": "met",
+        "note": "전설로 전해지는 만남이에요"
+      },
+      {
+        "to": "n-china",
+        "rel": "related",
+        "note": "노자의 가르침(도가)은 중국에서 오래 이어졌어요"
+      }
+    ],
+    "tags": [
+      "world:china"
+    ],
+    "sources": [
+      {
+        "title": "Britannica 「Laozi」 요약",
+        "url": "https://www.britannica.com/summary/Laozi"
+      },
+      {
+        "title": "Britannica 「Tao-te Ching」",
+        "url": "https://www.britannica.com/topic/Tao-te-Ching"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "브리태니커는 '확실한 정보가 거의 없다', '있었다면 주나라 궁궐의 학자·책 지기였을 것'이라고 적어요. 그래서 모두 '전해져요'로 썼어요. '물처럼'은 『도덕경』 8장 '상선약수(上善若水)'를 아이 말로 푼 것이에요(열어 본 요약엔 없음, 사용자 확인 권함). 함곡관 문지기 이야기는 열어 본 페이지에 없어 넣지 않았어요.",
+    "hanja": "老子",
+    "role": "사상가",
+    "members": null
+  },
+  {
+    "id": "p-mencius",
+    "type": "person",
+    "name_ko": "맹자",
+    "when": {
+      "from": -372,
+      "to": -289,
+      "text": "기원전 372 무렵~기원전 289년",
+      "basis": null
+    },
+    "where": {
+      "lat": 35.4,
+      "lng": 116.97,
+      "region": "east-asia",
+      "text": "추(지금의 산둥성 쩌우청)"
+    },
+    "kid_text": "맹자는 공자의 고향 노나라 옆 추나라에서 태어난 사상가예요. 어머니가 아들 공부를 위해 집을 여러 번 옮기다 학교 가까이에 자리 잡았다는 이야기가 전해져요. 맹자는 사람은 누구나 남을 불쌍히 여기는 착한 마음을 타고난다고 가르쳤어요.",
+    "hidden": [
+      {
+        "text": "추나라",
+        "to": null
+      },
+      {
+        "text": "학교 가까이",
+        "to": null
+      },
+      {
+        "text": "착한 마음",
+        "to": null
+      }
+    ],
+    "images": [],
+    "links": [
+      {
+        "to": "p-confucius",
+        "rel": "related",
+        "note": "공자의 손자 자사의 제자에게서 배워 공자의 가르침을 이었어요"
+      },
+      {
+        "to": "n-china",
+        "rel": "related",
+        "note": "맹자의 가르침은 공자와 함께 중국과 우리나라 유교의 바탕이 되었어요"
+      }
+    ],
+    "tags": [
+      "world:china"
+    ],
+    "sources": [
+      {
+        "title": "Britannica 「Mencius」",
+        "url": "https://www.britannica.com/biography/Mencius-Chinese-philosopher"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "브리태니커는 기원전 372 무렵(본문 다른 곳 371)~289 무렵으로 적어요. '맹모삼천(孟母三遷)'을 브리태니커는 '집을 여러 번 옮겨 마침내 학교 가까이 자리 잡았다'로 적어요. 묘지·시장 옆이었다는 세부는 넣지 않았어요. '백성이 가장 귀하다'는 말도 남겼어요. '우리나라 유교의 바탕'은 공자 카드와 같은 교과서 상식으로 썼어요.",
+    "hanja": "孟子 (본래 이름 맹가 孟軻)",
+    "role": "사상가",
+    "members": null
   }
 ]

@@ -5274,5 +5274,1049 @@
     "more": [],
     "reviewed": false,
     "review_note": null
+  },
+  {
+    "id": "e-principia-1687",
+    "type": "event",
+    "name_ko": "뉴턴, 『프린키피아』를 펴내다",
+    "when": {
+      "from": 1687,
+      "to": 1687,
+      "text": "1687년",
+      "basis": null
+    },
+    "where": {
+      "lat": 51.507,
+      "lng": -0.128,
+      "region": "europe",
+      "text": "런던"
+    },
+    "kid_text": "1687년 뉴턴은 『프린키피아』라는 책을 펴냈어요. 이 책에는 물건이 어떻게 움직이는지 알려 주는 세 가지 법칙과, 사과가 땅으로 떨어지는 힘과 달이 지구를 도는 힘이 같은 중력이라는 생각이 담겨 있어요.",
+    "hidden": [
+      {
+        "text": "뉴턴",
+        "to": "p-newton"
+      },
+      {
+        "text": "중력",
+        "to": null
+      }
+    ],
+    "images": [],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "Britannica 「Isaac Newton」 요약",
+        "url": "https://www.britannica.com/summary/Isaac-Newton"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "'사과와 달이 같은 힘'은 만유인력(universal gravitation)을 아이 말로 푼 문장이에요. 사과가 머리에 떨어졌다는 일화는 넣지 않았어요."
+  },
+  {
+    "id": "e-origin-of-species-1859",
+    "type": "event",
+    "name_ko": "다윈, 『종의 기원』을 펴내다",
+    "when": {
+      "from": 1859,
+      "to": 1859,
+      "text": "1859년",
+      "basis": null
+    },
+    "where": {
+      "lat": 51.507,
+      "lng": -0.128,
+      "region": "europe",
+      "text": "런던"
+    },
+    "kid_text": "1859년 다윈은 『종의 기원』이라는 책을 펴냈어요. 생물은 사는 곳에 잘 맞는 것이 살아남아 새끼를 남기면서, 아주 오랜 시간에 걸쳐 조금씩 모습이 바뀌어 왔다는 생각이에요.",
+    "hidden": [
+      {
+        "text": "다윈",
+        "to": "p-darwin"
+      },
+      {
+        "text": "오랜 시간",
+        "to": null
+      }
+    ],
+    "images": [],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "Britannica 「Origin of Species」",
+        "url": "https://www.britannica.com/topic/Origin-of-Species"
+      },
+      {
+        "title": "Britannica 「Charles Darwin」",
+        "url": "https://www.britannica.com/biography/Charles-Darwin"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "자연 선택을 '사는 곳에 잘 맞는 것이 살아남아 새끼를 남긴다'로 풀었어요. 종교와 부딪친 논쟁은 넣지 않았어요."
+  },
+  {
+    "id": "e-edison-lightbulb-1879",
+    "type": "event",
+    "name_ko": "에디슨의 전구",
+    "when": {
+      "from": 1879,
+      "to": 1879,
+      "text": "1879년",
+      "basis": null
+    },
+    "where": {
+      "lat": 40.566,
+      "lng": -74.336,
+      "region": "americas",
+      "text": "멘로파크(뉴저지)"
+    },
+    "kid_text": "에디슨과 실험실 사람들은 전구 안에 넣을 가는 실을 수없이 바꿔 가며 시험했어요. 탄소로 만든 실을 넣자 전구가 오래 빛났어요. 에디슨은 이런 일을 두고 '1%의 영감과 99%의 땀'이라고 말했어요.",
+    "hidden": [
+      {
+        "text": "탄소",
+        "to": null
+      },
+      {
+        "text": "에디슨",
+        "to": "p-edison"
+      }
+    ],
+    "images": [],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "Britannica 「Incandescent lightbulb」",
+        "url": "https://www.britannica.com/technology/incandescent-lightbulb"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "1879년은 브리태니커 열어 본 부분에 없어요. 탄소 필라멘트, 멘로파크, '1%의 영감과 99%의 땀' 말은 열어 본 페이지에 있어요."
+  },
+  {
+    "id": "e-curie-radium-1898",
+    "type": "event",
+    "name_ko": "퀴리 부부, 라듐을 찾아내다",
+    "when": {
+      "from": 1898,
+      "to": 1898,
+      "text": "1898년",
+      "basis": null
+    },
+    "where": {
+      "lat": 48.846,
+      "lng": 2.344,
+      "region": "europe",
+      "text": "파리"
+    },
+    "kid_text": "1898년 마리 퀴리와 피에르 퀴리는 돌에서 스스로 보이지 않는 빛을 내는 새 원소 두 가지를 찾아냈어요. 하나는 마리의 고향 폴란드의 이름을 따서 폴로늄, 다른 하나는 라듐이라고 불렀어요.",
+    "hidden": [
+      {
+        "text": "마리 퀴리",
+        "to": "p-marie-curie"
+      },
+      {
+        "text": "폴로늄",
+        "to": null
+      }
+    ],
+    "images": [],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "Britannica Kids 「Marie Curie」",
+        "url": "https://kids.britannica.com/kids/article/Marie-Curie/574599"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "'스스로 보이지 않는 빛을 낸다'는 방사능을 아이 말로 푼 표현이에요."
+  },
+  {
+    "id": "e-relativity-1905",
+    "type": "event",
+    "name_ko": "아인슈타인의 상대성 이론",
+    "when": {
+      "from": 1905,
+      "to": 1905,
+      "text": "1905년",
+      "basis": null
+    },
+    "where": {
+      "lat": 46.948,
+      "lng": 7.447,
+      "region": "europe",
+      "text": "베른(스위스)"
+    },
+    "kid_text": "1905년 스물여섯 살 아인슈타인은 빛은 언제나 같은 빠르기로 달리고, 아주 빨리 움직이면 시간도 다르게 흐른다는 생각을 발표했어요. 이 생각에서 '에너지와 질량은 같은 것'이라는 E=mc²가 나왔어요.",
+    "hidden": [
+      {
+        "text": "아인슈타인",
+        "to": "p-einstein"
+      },
+      {
+        "text": "E=mc²",
+        "to": null
+      }
+    ],
+    "images": [],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "Britannica 「Special relativity」",
+        "url": "https://www.britannica.com/science/special-relativity"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": null
+  },
+  {
+    "id": "e-pasteur-rabies-1885",
+    "type": "event",
+    "name_ko": "파스퇴르, 광견병 백신으로 소년을 살리다",
+    "when": {
+      "from": 1885,
+      "to": 1885,
+      "text": "1885년 7월",
+      "basis": null
+    },
+    "where": {
+      "lat": 48.85,
+      "lng": 2.345,
+      "region": "europe",
+      "text": "파리"
+    },
+    "kid_text": "1885년 7월 미친개에게 물린 아홉 살 소년 조제프 마이스터가 파스퇴르를 찾아왔어요. 파스퇴르는 힘을 약하게 만든 병균으로 만든 백신을 놓았고, 소년은 병에 걸리지 않았어요. 이 일로 1888년 파리에 파스퇴르 연구소가 문을 열었어요.",
+    "hidden": [
+      {
+        "text": "조제프 마이스터",
+        "to": null
+      },
+      {
+        "text": "파스퇴르",
+        "to": "p-pasteur"
+      }
+    ],
+    "images": [],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "Britannica 「Louis Pasteur: Vaccine development」",
+        "url": "https://www.britannica.com/biography/Louis-Pasteur/Vaccine-development"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": null
+  },
+  {
+    "id": "e-bell-telephone-1876",
+    "type": "event",
+    "name_ko": "벨의 전화기",
+    "when": {
+      "from": 1876,
+      "to": 1876,
+      "text": "1876년",
+      "basis": null
+    },
+    "where": {
+      "lat": 42.36,
+      "lng": -71.06,
+      "region": "americas",
+      "text": "보스턴"
+    },
+    "kid_text": "1876년 벨은 사람의 말소리를 전기로 바꿔 전선으로 보내는 전화기를 만들어 특허를 받았어요. 같은 해 처음으로 알아들을 수 있는 말을 전선으로 보냈어요.",
+    "hidden": [
+      {
+        "text": "벨",
+        "to": "p-alexander-graham-bell"
+      },
+      {
+        "text": "전선",
+        "to": null
+      }
+    ],
+    "images": [],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "Britannica 「Alexander Graham Bell」 요약",
+        "url": "https://www.britannica.com/summary/Alexander-Graham-Bell"
+      },
+      {
+        "title": "Britannica 「Telephone」",
+        "url": "https://www.britannica.com/technology/telephone"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": null
+  },
+  {
+    "id": "e-mona-lisa-1503",
+    "type": "event",
+    "name_ko": "레오나르도, 「모나리자」를 그리다",
+    "when": {
+      "from": 1503,
+      "to": 1519,
+      "text": "1503~1519년 사이",
+      "basis": null
+    },
+    "where": {
+      "lat": 48.861,
+      "lng": 2.336,
+      "region": "europe",
+      "text": "지금은 파리 루브르 박물관"
+    },
+    "kid_text": "레오나르도 다빈치는 1503년 무렵 피렌체에서 「모나리자」를 그리기 시작해 오랫동안 고쳐 그렸어요. 이 그림은 지금 프랑스 파리의 루브르 박물관에 걸려 있어요.",
+    "hidden": [
+      {
+        "text": "레오나르도 다빈치",
+        "to": "p-leonardo-da-vinci"
+      },
+      {
+        "text": "루브르 박물관",
+        "to": null
+      }
+    ],
+    "images": [],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "Britannica 「Mona Lisa」",
+        "url": "https://www.britannica.com/topic/Mona-Lisa-painting"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "자리는 그린 곳(피렌체)이 아니라 지금 그림이 있는 루브르로 찍었어요. 그린 곳으로 바꿀 수 있어요."
+  },
+  {
+    "id": "e-sistine-ceiling-1508",
+    "type": "event",
+    "name_ko": "미켈란젤로, 시스티나 경당 천장을 그리다",
+    "when": {
+      "from": 1508,
+      "to": 1512,
+      "text": "1508~1512년",
+      "basis": null
+    },
+    "where": {
+      "lat": 41.903,
+      "lng": 12.454,
+      "region": "europe",
+      "text": "바티칸 시스티나 경당"
+    },
+    "kid_text": "미켈란젤로는 1508년부터 1512년까지 4년 동안 바티칸 시스티나 경당의 둥근 천장에 그림을 그렸어요. 하느님이 아담에게 생명을 주시는 「아담의 창조」도 이 천장에 있어요.",
+    "hidden": [
+      {
+        "text": "미켈란젤로",
+        "to": "p-michelangelo"
+      },
+      {
+        "text": "「아담의 창조」",
+        "to": null
+      }
+    ],
+    "images": [],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "Britannica Students 「Michelangelo」",
+        "url": "https://kids.britannica.com/students/article/Michelangelo/275822"
+      },
+      {
+        "title": "Britannica 「The Creation of Adam」",
+        "url": "https://www.britannica.com/topic/The-Creation-of-Adam"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "「아담의 창조」 페이지는 검색 결과로만 확인했어요(시스티나 천장 그림의 한 장면)."
+  },
+  {
+    "id": "e-magic-flute-1791",
+    "type": "event",
+    "name_ko": "모차르트의 「마술피리」",
+    "when": {
+      "from": 1791,
+      "to": 1791,
+      "text": "1791년 9월",
+      "basis": null
+    },
+    "where": {
+      "lat": 48.198,
+      "lng": 16.365,
+      "region": "europe",
+      "text": "빈 비덴 극장"
+    },
+    "kid_text": "1791년 9월 30일 모차르트가 만든 오페라 「마술피리」가 빈의 극장에서 처음 무대에 올랐어요. 모차르트는 그로부터 두 달쯤 뒤인 12월 5일에 세상을 떠났어요.",
+    "hidden": [
+      {
+        "text": "모차르트",
+        "to": "p-mozart"
+      },
+      {
+        "text": "빈",
+        "to": null
+      }
+    ],
+    "images": [],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "Britannica 「The Magic Flute」",
+        "url": "https://www.britannica.com/topic/The-Magic-Flute"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": null
+  },
+  {
+    "id": "e-ninth-symphony-1824",
+    "type": "event",
+    "name_ko": "베토벤의 교향곡 9번 첫 연주",
+    "when": {
+      "from": 1824,
+      "to": 1824,
+      "text": "1824년",
+      "basis": null
+    },
+    "where": {
+      "lat": 48.2,
+      "lng": 16.37,
+      "region": "europe",
+      "text": "빈"
+    },
+    "kid_text": "1824년 귀가 전혀 들리지 않던 베토벤이 자신이 만든 교향곡 9번의 첫 연주를 이끌었어요. 베토벤은 음악을 들을 수 없었지만, 연주는 큰 성공을 거두었어요.",
+    "hidden": [
+      {
+        "text": "베토벤",
+        "to": "p-beethoven"
+      },
+      {
+        "text": "교향곡 9번",
+        "to": null
+      }
+    ],
+    "images": [],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "Britannica Kids 「Ludwig van Beethoven」",
+        "url": "https://kids.britannica.com/kids/article/Ludwig-van-Beethoven/352841"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "'환희의 송가'와 박수 소리를 못 들어 돌아섰다는 일화는 열어 본 자료에 없어 넣지 않았어요."
+  },
+  {
+    "id": "e-starry-night-1889",
+    "type": "event",
+    "name_ko": "반 고흐, 「별이 빛나는 밤」을 그리다",
+    "when": {
+      "from": 1889,
+      "to": 1889,
+      "text": "1889년",
+      "basis": null
+    },
+    "where": {
+      "lat": 43.789,
+      "lng": 4.832,
+      "region": "europe",
+      "text": "생레미드프로방스"
+    },
+    "kid_text": "1889년 반 고흐는 프랑스 생레미의 병원에 머물며 쉬고 있었어요. 방 창문으로 새벽별을 보았지만 방에서는 그림을 그릴 수 없어서, 기억과 밑그림을 보며 「별이 빛나는 밤」을 그렸어요. 이 그림은 지금 미국 뉴욕 현대 미술관에 있어요.",
+    "hidden": [
+      {
+        "text": "반 고흐",
+        "to": "p-van-gogh"
+      },
+      {
+        "text": "생레미",
+        "to": null
+      }
+    ],
+    "images": [],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "Britannica 「The Starry Night」",
+        "url": "https://www.britannica.com/topic/The-Starry-Night"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": null
+  },
+  {
+    "id": "e-crimean-war-1853",
+    "type": "event",
+    "name_ko": "크림 전쟁",
+    "when": {
+      "from": 1853,
+      "to": 1856,
+      "text": "1853~1856년",
+      "basis": null
+    },
+    "where": {
+      "lat": 44.6,
+      "lng": 33.52,
+      "region": "europe",
+      "text": "세바스토폴(크림반도)"
+    },
+    "kid_text": "러시아와 오스만 제국 사이에 일어난 싸움에 영국과 프랑스가 오스만 제국 편으로 나서면서 큰 전쟁이 되었어요. 이 전쟁에서 나이팅게일은 다친 군인을 돌보았고, 러시아의 젊은 장교 톨스토이는 싸움터에서 본 일을 글로 남겼어요.",
+    "hidden": [
+      {
+        "text": "오스만 제국",
+        "to": "n-ottoman"
+      },
+      {
+        "text": "나이팅게일",
+        "to": "p-nightingale"
+      },
+      {
+        "text": "톨스토이",
+        "to": "p-tolstoy"
+      }
+    ],
+    "images": [],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "Britannica 「Crimean War」 Facts",
+        "url": "https://www.britannica.com/facts/Crimean-War"
+      },
+      {
+        "title": "Britannica 「Leo Tolstoy」",
+        "url": "https://www.britannica.com/biography/Leo-Tolstoy"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "싸움 카드에서 간호사·작가로 넘어가는 다리로 만든 카드예요. 「Crimean War Facts」는 검색 결과로만 확인했고, 편 가름(영국·프랑스가 오스만 편)은 널리 알려진 사실로 썼어요(사용자 확인 권함). 세바스토폴 포위전을 대표 자리로 찍었어요."
+  },
+  {
+    "id": "e-lambarene-hospital-1913",
+    "type": "event",
+    "name_ko": "슈바이처, 람바레네에 병원을 세우다",
+    "when": {
+      "from": 1913,
+      "to": 1913,
+      "text": "1913년",
+      "basis": null
+    },
+    "where": {
+      "lat": -0.7,
+      "lng": 10.24,
+      "region": "africa",
+      "text": "람바레네, 오고우에강 가"
+    },
+    "kid_text": "1913년 의사가 된 슈바이처는 아내 헬레네와 함께 아프리카 가봉의 람바레네로 갔어요. 오고우에강 가에 병원을 짓고 아픈 사람들을 돌보았고, 평생 이 병원을 지켰어요.",
+    "hidden": [
+      {
+        "text": "슈바이처",
+        "to": "p-schweitzer"
+      },
+      {
+        "text": "오고우에강",
+        "to": null
+      }
+    ],
+    "images": [],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "Britannica 「Albert Schweitzer」",
+        "url": "https://www.britannica.com/biography/Albert-Schweitzer"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "그때 이 땅은 프랑스령 적도 아프리카였어요. 1924년 강 위쪽으로 3km쯤 옮겨 다시 지었어요."
+  },
+  {
+    "id": "e-missionaries-of-charity-1950",
+    "type": "event",
+    "name_ko": "사랑의 선교 수녀회가 생기다",
+    "when": {
+      "from": 1950,
+      "to": 1950,
+      "text": "1950년",
+      "basis": null
+    },
+    "where": {
+      "lat": 22.572,
+      "lng": 88.364,
+      "region": "south-asia",
+      "text": "콜카타"
+    },
+    "kid_text": "마더 테레사는 인도 콜카타의 거리에서 가난하고 아픈 사람들을 돌보기 시작했어요. 함께하는 수녀들이 늘어나자 '사랑의 선교 수녀회'를 세웠고, 이 수녀회는 지금도 세계 곳곳에서 가난한 사람을 돌보아요.",
+    "hidden": [
+      {
+        "text": "마더 테레사",
+        "to": "p-mother-teresa"
+      },
+      {
+        "text": "콜카타",
+        "to": null
+      }
+    ],
+    "images": [],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "Britannica 「Missionaries of Charity」",
+        "url": "https://www.britannica.com/topic/Missionaries-of-Charity"
+      },
+      {
+        "title": "Britannica 「Mother Teresa」",
+        "url": "https://www.britannica.com/biography/Mother-Teresa"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "1948년(활동 시작·인물 페이지) / 1950년(수녀회 페이지) 차이가 있어요."
+  },
+  {
+    "id": "e-montgomery-bus-1955",
+    "type": "event",
+    "name_ko": "몽고메리 버스 타지 않기 운동",
+    "when": {
+      "from": 1955,
+      "to": 1956,
+      "text": "1955년 12월~1956년 12월",
+      "basis": null
+    },
+    "where": {
+      "lat": 32.377,
+      "lng": -86.3,
+      "region": "americas",
+      "text": "몽고메리(앨라배마)"
+    },
+    "kid_text": "1955년 12월 로자 파크스가 버스에서 흑인이라는 까닭으로 자리를 비켜 주라는 말을 따르지 않아 붙잡혔어요. 그러자 몽고메리의 흑인들은 381일 동안 버스를 타지 않고 걸어 다녔어요. 마틴 루서 킹이 이 운동을 이끌었고, 마침내 버스 자리를 피부색으로 나누는 것은 잘못이라는 판결이 났어요.",
+    "hidden": [
+      {
+        "text": "로자 파크스",
+        "to": "p-rosa-parks"
+      },
+      {
+        "text": "381일",
+        "to": null
+      },
+      {
+        "text": "마틴 루서 킹",
+        "to": "p-martin-luther-king"
+      }
+    ],
+    "images": [],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "Britannica 「Montgomery bus boycott」",
+        "url": "https://www.britannica.com/event/Montgomery-bus-boycott"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": null
+  },
+  {
+    "id": "e-march-on-washington-1963",
+    "type": "event",
+    "name_ko": "워싱턴 행진과 '나에게는 꿈이 있습니다'",
+    "when": {
+      "from": 1963,
+      "to": 1963,
+      "text": "1963년 8월 28일",
+      "basis": null
+    },
+    "where": {
+      "lat": 38.889,
+      "lng": -77.05,
+      "region": "americas",
+      "text": "워싱턴 링컨 기념관"
+    },
+    "kid_text": "1963년 8월 28일 차별을 없애자고 외치는 사람 25만 명쯤이 미국 워싱턴에 모였어요. 마틴 루서 킹은 링컨 기념관 앞에서 '나에게는 꿈이 있습니다'라는 연설을 했어요. 피부색이 아니라 사람됨으로 평가받는 날이 오기를 꿈꾼다는 내용이에요.",
+    "hidden": [
+      {
+        "text": "25만 명",
+        "to": null
+      },
+      {
+        "text": "링컨 기념관",
+        "to": null
+      }
+    ],
+    "images": [],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "Britannica 「I Have a Dream」",
+        "url": "https://www.britannica.com/topic/I-Have-A-Dream"
+      },
+      {
+        "title": "Britannica Kids 「Martin Luther King, Jr.」",
+        "url": "https://kids.britannica.com/kids/article/Martin-Luther-King-Jr/353339"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "연설 내용 요약(피부색이 아니라 사람됨으로)은 연설의 가장 널리 알려진 구절을 아이 말로 옮겼어요."
+  },
+  {
+    "id": "e-andersen-tales-1835",
+    "type": "event",
+    "name_ko": "안데르센의 첫 동화책",
+    "when": {
+      "from": 1835,
+      "to": 1835,
+      "text": "1835년",
+      "basis": null
+    },
+    "where": {
+      "lat": 55.676,
+      "lng": 12.568,
+      "region": "europe",
+      "text": "코펜하겐"
+    },
+    "kid_text": "1835년 안데르센은 『어린이를 위한 동화』라는 얇은 책을 냈어요. 이 책에는 「부싯깃 통」, 「완두콩 위의 공주」 같은 이야기가 들어 있었어요.",
+    "hidden": [
+      {
+        "text": "안데르센",
+        "to": "p-andersen"
+      },
+      {
+        "text": "「완두콩 위의 공주」",
+        "to": null
+      }
+    ],
+    "images": [],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "Britannica Students 「Hans Christian Andersen」",
+        "url": "https://kids.britannica.com/students/article/Hans-Christian-Andersen/272857"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": null
+  },
+  {
+    "id": "e-globe-theatre-1599",
+    "type": "event",
+    "name_ko": "글로브 극장이 문을 열다",
+    "when": {
+      "from": 1599,
+      "to": 1599,
+      "text": "1599년",
+      "basis": null
+    },
+    "where": {
+      "lat": 51.508,
+      "lng": -0.097,
+      "region": "europe",
+      "text": "런던 템스강 남쪽"
+    },
+    "kid_text": "1599년 런던에 둥근 모양의 글로브 극장이 문을 열었어요. 셰익스피어가 있던 극단이 돈을 모아 지었고, 그 뒤 셰익스피어의 연극이 이곳에서 무대에 올랐어요.",
+    "hidden": [
+      {
+        "text": "셰익스피어",
+        "to": "p-shakespeare"
+      },
+      {
+        "text": "둥근 모양",
+        "to": null
+      }
+    ],
+    "images": [],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "Britannica 「Globe Theatre」",
+        "url": "https://www.britannica.com/topic/Globe-Theatre"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "'둥근 모양'은 극장 그림으로 널리 알려진 모습이에요(열어 본 요약엔 모양 설명이 없음). 1613년 불타 다시 지었고, 1997년 가까운 곳에 새 글로브가 지어졌어요."
+  },
+  {
+    "id": "e-mandela-freed-1990",
+    "type": "event",
+    "name_ko": "만델라, 감옥에서 나오다",
+    "when": {
+      "from": 1990,
+      "to": 1990,
+      "text": "1990년 2월 11일",
+      "basis": null
+    },
+    "where": {
+      "lat": -33.925,
+      "lng": 18.424,
+      "region": "africa",
+      "text": "케이프타운 근처"
+    },
+    "kid_text": "1990년 2월 11일 넬슨 만델라가 오랜 감옥살이를 마치고 풀려났어요. 그 뒤 남아프리카 공화국은 피부색으로 사람을 나누던 법을 없애 갔고, 1994년 만델라가 대통령으로 뽑혔어요.",
+    "hidden": [
+      {
+        "text": "넬슨 만델라",
+        "to": "p-mandela"
+      },
+      {
+        "text": "1994년",
+        "to": null
+      }
+    ],
+    "images": [],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "Britannica Students 「Nelson Mandela」",
+        "url": "https://kids.britannica.com/students/article/Nelson-Mandela/275660"
+      },
+      {
+        "title": "Britannica 「Nelson Mandela: Incarceration」",
+        "url": "https://www.britannica.com/biography/Nelson-Mandela/Incarceration"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "석방된 곳은 케이프타운 근처 빅터 페르스터 교도소예요(마지막 수감지; 학생판은 1982년 이후 폴스무어로만 적음, 사용자 확인 권함). '법을 없애 갔다'는 1990~91년 아파르트헤이트 법 폐지를 뜻해요."
+  },
+  {
+    "id": "e-combahee-raid-1863",
+    "type": "event",
+    "name_ko": "컴바히강 작전",
+    "when": {
+      "from": 1863,
+      "to": 1863,
+      "text": "1863년 6월 1~2일",
+      "basis": null
+    },
+    "where": {
+      "lat": 32.66,
+      "lng": -80.66,
+      "region": "americas",
+      "text": "사우스캐롤라이나 컴바히강"
+    },
+    "kid_text": "1863년 6월 남북 전쟁 때 북군의 배가 사우스캐롤라이나의 컴바히강을 거슬러 올라갔어요. 해리엇 터브먼은 미리 길과 사정을 알아 두었고, 강가 농장의 노예들에게 '자유가 왔다'고 알려 배에 태웠어요. 이날 750명이 넘는 사람이 자유를 찾았어요.",
+    "hidden": [
+      {
+        "text": "해리엇 터브먼",
+        "to": "p-harriet-tubman"
+      },
+      {
+        "text": "750명",
+        "to": null
+      }
+    ],
+    "images": [],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "National Park Service 「We Called Ourselves Combee」",
+        "url": "https://www.nps.gov/articles/000/we-called-ourselves-combee.htm"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "작전 지휘관은 제임스 몽고메리 대령이에요. 그래서 터브먼은 '이끌었어요(led)' 대신 '함께했어요(took_part)'로 이었어요."
+  },
+  {
+    "id": "e-malala-nobel-2014",
+    "type": "event",
+    "name_ko": "말랄라, 노벨 평화상을 받다",
+    "when": {
+      "from": 2014,
+      "to": 2014,
+      "text": "2014년",
+      "basis": null
+    },
+    "where": {
+      "lat": 59.912,
+      "lng": 10.734,
+      "region": "europe",
+      "text": "노르웨이 오슬로"
+    },
+    "kid_text": "2014년 말랄라 유사프자이는 열일곱 살에 노벨 평화상을 받았어요. 지금까지 이 상을 받은 사람 가운데 가장 어려요. 인도에서 어린이 노동을 막는 일을 해 온 사람과 함께 받았어요.",
+    "hidden": [
+      {
+        "text": "말랄라 유사프자이",
+        "to": "p-malala"
+      },
+      {
+        "text": "열일곱 살",
+        "to": null
+      }
+    ],
+    "images": [],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "Britannica Kids 「Malala Yousafzai」",
+        "url": "https://kids.britannica.com/kids/article/Malala-Yousafzai/610609"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "함께 받은 사람은 카일라시 사티아르티예요(브리태니커 키즈는 이름 없이 '또 다른 어린이 인권 운동가'로 적음). 열일곱 살은 1997년생으로 셈한 나이예요."
+  },
+  {
+    "id": "e-lepanto-1571",
+    "type": "event",
+    "name_ko": "레판토 해전",
+    "when": {
+      "from": 1571,
+      "to": 1571,
+      "text": "1571년 10월",
+      "basis": null
+    },
+    "where": {
+      "lat": 38.25,
+      "lng": 21.2,
+      "region": "europe",
+      "text": "그리스 파트라스만 앞바다"
+    },
+    "kid_text": "1571년 10월 스페인과 이탈리아 도시들의 배가 힘을 모아 오스만 제국의 배들과 그리스 앞바다에서 크게 싸워 이겼어요. 이 싸움에 나간 젊은 군인 가운데 뒷날 『돈키호테』를 쓴 세르반테스가 있었어요.",
+    "hidden": [
+      {
+        "text": "오스만 제국",
+        "to": "n-ottoman"
+      },
+      {
+        "text": "세르반테스",
+        "to": "p-cervantes"
+      }
+    ],
+    "images": [],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "Britannica Students 「Miguel de Cervantes」",
+        "url": "https://kids.britannica.com/students/article/Miguel-de-Cervantes/273582"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "싸움 카드에서 작가로 넘어가는 다리로 만든 카드예요. 레판토는 지금의 그리스 나프팍토스예요."
+  },
+  {
+    "id": "e-don-quixote-1605",
+    "type": "event",
+    "name_ko": "세르반테스, 『돈키호테』를 펴내다",
+    "when": {
+      "from": 1605,
+      "to": 1615,
+      "text": "1605년(2부 1615년)",
+      "basis": null
+    },
+    "where": {
+      "lat": 40.415,
+      "lng": -3.704,
+      "region": "europe",
+      "text": "마드리드"
+    },
+    "kid_text": "1605년 세르반테스는 『돈키호테』 1부를 펴냈어요. 기사 이야기를 너무 많이 읽은 할아버지가 스스로 기사가 되어 말라깽이 말을 타고 모험을 떠나는 이야기로, 큰 인기를 얻었어요. 2부는 10년 뒤인 1615년에 나왔어요.",
+    "hidden": [
+      {
+        "text": "세르반테스",
+        "to": "p-cervantes"
+      },
+      {
+        "text": "1615년",
+        "to": null
+      }
+    ],
+    "images": [],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "Britannica Students 「Miguel de Cervantes」",
+        "url": "https://kids.britannica.com/students/article/Miguel-de-Cervantes/273582"
+      },
+      {
+        "title": "Britannica 「Don Quixote」",
+        "url": "https://www.britannica.com/topic/Don-Quixote-novel"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "판권을 팔아 버려 인기에 견주어 돈은 거의 못 벌었어요(학생판). 말 이름 로시난테, 풍차 장면은 넣지 않았어요."
+  },
+  {
+    "id": "e-war-and-peace-1869",
+    "type": "event",
+    "name_ko": "톨스토이, 『전쟁과 평화』를 펴내다",
+    "when": {
+      "from": 1865,
+      "to": 1869,
+      "text": "1865~1869년",
+      "basis": null
+    },
+    "where": {
+      "lat": 54.074,
+      "lng": 37.524,
+      "region": "europe",
+      "text": "야스나야 폴랴나"
+    },
+    "kid_text": "톨스토이는 1865년부터 1869년까지 『전쟁과 평화』를 펴냈어요. 러시아의 여러 집안 사람들이 전쟁과 평화로운 때를 지나며 살아가는 모습을 담은 아주 긴 소설이에요.",
+    "hidden": [
+      {
+        "text": "톨스토이",
+        "to": "p-tolstoy"
+      },
+      {
+        "text": "아주 긴 소설",
+        "to": null
+      }
+    ],
+    "images": [],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "Britannica 「Leo Tolstoy」",
+        "url": "https://www.britannica.com/biography/Leo-Tolstoy"
+      },
+      {
+        "title": "Britannica 「War and Peace」",
+        "url": "https://www.britannica.com/topic/War-and-Peace"
+      }
+    ],
+    "more": [],
+    "reviewed": true,
+    "review_note": "나폴레옹의 러시아 원정(1812)을 배경으로 하지만, 열어 본 인물 페이지엔 줄거리가 없어 본문에 이름을 넣지 않았어요. 「War and Peace」는 검색 결과로만 확인."
   }
 ]
