@@ -535,6 +535,12 @@ export function createCard(card, opts = {}) {
   // 글·문·이어진 카드는 가운데 칸에서 위아래로 밀어 본다(카드 크기는 그대로)
   const bbody = el('div', 'hcard-bbody');
   bbody.append(text, allDone, doors, related);
+  // 아래에 더 있으면 끝을 흐리게(밀어 보라는 표시)
+  const markMore = () => bbody.classList.toggle('more-below', bbody.scrollTop + bbody.clientHeight < bbody.scrollHeight - 4);
+  bbody.addEventListener('scroll', markMore, { passive: true });
+  if (typeof ResizeObserver === 'function') new ResizeObserver(markMore).observe(bbody);
+  const relObs = new MutationObserver(markMore);
+  relObs.observe(related, { childList: true });
   back.prepend(bhead, bbody, foot);
 
   function setFlipped(on) {

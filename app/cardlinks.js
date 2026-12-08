@@ -14,6 +14,8 @@ export const REGION_KO = {
   europe: '유럽', africa: '아프리카', americas: '아메리카', oceania: '오세아니아',
 };
 const FALLBACK_RELS = {};
+// now_in은 카드 자리(where) 기준이라 인물은 '활동한 곳', 사건은 '일어난 곳'으로 말한다
+const NOW_WORD = { nation: '지금은 이 나라', person: '활동한 곳은 지금', event: '일어난 곳은 지금', place: '지금은 이 나라에' };
 const HERE_TITLE = { nation: '이 땅에서', place: '이곳 둘레' };
 const TYPE_ORDER = { person: 0, event: 1, nation: 2 };
 const MAX = { rel: 8, nation: 2, people: 3, events: 3, near: 4, world: 3 };
@@ -22,6 +24,9 @@ const MAX = { rel: 8, nation: 2, people: 3, events: 3, near: 4, world: 3 };
 function ownSpan(c) {
   const w = c && c.when;
   if (!w) return null;
+  // 인물은 태어난 해와 죽은 해가 다 있어야 '같은 때'를 말한다(한쪽만 알면 시대 꼬리표로)
+  const ok = (y) => Number.isInteger(y) && y !== 0;
+  if (c.type === 'person' && !(ok(w.from) && ok(w.to))) return null;
   return cardSpan({ when: w }, {});
 }
 function eraTags(c) {
@@ -112,7 +117,7 @@ export function cardLinks(card, all, o = {}) {
   // 2-2) 지금의 나라
   if (card.now_in) {
     const n = byId.get(card.now_in);
-    if (ok(n)) here.push(item(n, card.type === 'nation' ? '지금은 이 나라' : '지금은 이 나라에'));
+    if (ok(n)) here.push(item(n, NOW_WORD[card.type] || '지금은 이 나라에'));
   }
 
   if (card.type === 'place') {

@@ -385,6 +385,10 @@
   scrollbar-width: thin;
 }
 .hcard-bbody .hcard-doors { margin-top: 0; }
+.hcard-bbody.more-below {
+  -webkit-mask-image: linear-gradient(#000 82%, transparent);
+          mask-image: linear-gradient(#000 82%, transparent);
+}
 
 /* 이어진 카드: 묶음(이어진 카드 / 그때 그곳 / 같은 때 다른 곳)마다 한 줄 제목 + 칩.
    칩 왼쪽 색 띠 = 가는 카드의 종류 색(인물 주황, 사건 파랑, 나라 초록, 장소 황토) */
