@@ -7261,7 +7261,30 @@
         "to": "n-china"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/korea/people/p-gim-daegeon.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 그림"
+        },
+        "after": true,
+        "caption": "김대건",
+        "license": "own",
+        "face": [
+          0.499,
+          0.221,
+          0.159
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "e-byeongo-1846",
@@ -7313,7 +7336,30 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/korea/people/p-choe-jeu.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 그림"
+        },
+        "after": true,
+        "caption": "최제우",
+        "license": "own",
+        "face": [
+          0.507,
+          0.276,
+          0.173
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "e-donghak-1860",
@@ -7364,7 +7410,30 @@
         "to": "l-gyeongbokgung"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/korea/people/p-heungseon-daewongun.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 그림"
+        },
+        "after": true,
+        "caption": "흥선 대원군",
+        "license": "own",
+        "face": [
+          0.509,
+          0.284,
+          0.193
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "l-gyeongbokgung",
@@ -7481,7 +7550,30 @@
         "to": "n-korean-empire"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/korea/people/p-gojong.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 그림"
+        },
+        "after": true,
+        "caption": "고종",
+        "license": "own",
+        "face": [
+          0.508,
+          0.268,
+          0.19
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "e-daehan-empire-1897",
@@ -7552,7 +7644,30 @@
         "to": "n-korean-empire"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/korea/people/p-myeongseong-hwanghu.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 그림"
+        },
+        "after": true,
+        "caption": "명성 황후",
+        "license": "own",
+        "face": [
+          0.505,
+          0.246,
+          0.139
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "e-daehan-empire-1897",
@@ -7600,7 +7715,30 @@
         "to": "e-eulsa-1905"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/korea/people/p-choe-ikhyeon.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 그림"
+        },
+        "after": true,
+        "caption": "최익현",
+        "license": "own",
+        "face": [
+          0.504,
+          0.283,
+          0.168
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "e-eulsa-1905",
@@ -7648,7 +7786,30 @@
         "to": "e-donghak-1894"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/korea/people/p-jeon-bongjun.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 그림"
+        },
+        "after": true,
+        "caption": "전봉준",
+        "license": "own",
+        "face": [
+          0.529,
+          0.319,
+          0.201
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "e-donghak-1894",
@@ -7696,7 +7857,30 @@
         "to": "e-gapsin-1884"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/korea/people/p-gim-okgyun.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 그림"
+        },
+        "after": true,
+        "caption": "김옥균",
+        "license": "own",
+        "face": [
+          0.48,
+          0.256,
+          0.227
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "e-gapsin-1884",
@@ -7744,7 +7928,30 @@
         "to": "n-empire-of-japan"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/korea/people/p-yu-gilgyun.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 그림"
+        },
+        "after": true,
+        "caption": "유길준",
+        "license": "own",
+        "face": [
+          0.526,
+          0.237,
+          0.193
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:gaehang",
@@ -7786,7 +7993,30 @@
         "to": "n-usa"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/korea/people/p-seo-jaepil.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 그림"
+        },
+        "after": true,
+        "caption": "서재필",
+        "license": "own",
+        "face": [
+          0.494,
+          0.328,
+          0.214
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "e-independent-newspaper-1896",
@@ -7837,7 +8067,30 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/korea/people/p-ju-sigyeong.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 그림"
+        },
+        "after": true,
+        "caption": "주시경",
+        "license": "own",
+        "face": [
+          0.504,
+          0.23,
+          0.204
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "e-independent-newspaper-1896",
@@ -7885,7 +8138,30 @@
         "to": "n-empire-of-japan"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/korea/people/p-ji-seogyeong.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 그림"
+        },
+        "after": true,
+        "caption": "지석영",
+        "license": "own",
+        "face": [
+          0.501,
+          0.282,
+          0.18
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "e-jongdu-1879",
@@ -7933,7 +8209,30 @@
         "to": "n-usa"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/korea/people/p-bak-eseuteo.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 그림"
+        },
+        "after": true,
+        "caption": "박에스더",
+        "license": "own",
+        "face": [
+          0.508,
+          0.243,
+          0.179
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:gaehang",
@@ -7984,7 +8283,30 @@
         "to": "p-gojong"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/korea/people/p-heobeoteu.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 그림"
+        },
+        "after": true,
+        "caption": "헐버트",
+        "license": "own",
+        "face": [
+          0.505,
+          0.229,
+          0.213
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "e-hague-1907",
@@ -8043,7 +8365,30 @@
         "to": "p-i-wijong"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/korea/people/p-i-jun.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 그림"
+        },
+        "after": true,
+        "caption": "이준",
+        "license": "own",
+        "face": [
+          0.512,
+          0.214,
+          0.208
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "e-hague-1907",
@@ -8103,7 +8448,30 @@
         "to": "e-hague-1907"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/korea/people/p-i-sangseol.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 그림"
+        },
+        "after": true,
+        "caption": "이상설",
+        "license": "own",
+        "face": [
+          0.501,
+          0.246,
+          0.173
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "e-hague-1907",
@@ -8167,7 +8535,11 @@
         "after": true,
         "caption": "안중근",
         "license": "own",
-        "face": null,
+        "face": [
+          0.501,
+          0.186,
+          0.161
+        ],
         "use": [
           "gallery",
           "coloring",
@@ -8286,7 +8658,30 @@
         "to": "n-france"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/korea/people/p-i-wijong.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 그림"
+        },
+        "after": true,
+        "caption": "이위종",
+        "license": "own",
+        "face": [
+          0.494,
+          0.236,
+          0.195
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "e-hague-1907",
@@ -8404,7 +8799,30 @@
         "to": "e-samil-1919"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/korea/people/p-son-byeonghui.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 그림"
+        },
+        "after": true,
+        "caption": "손병희",
+        "license": "own",
+        "face": [
+          0.502,
+          0.25,
+          0.241
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "e-samil-1919",
@@ -8468,7 +8886,11 @@
         "after": true,
         "caption": "유관순",
         "license": "own",
-        "face": null,
+        "face": [
+          0.505,
+          0.224,
+          0.162
+        ],
         "use": [
           "gallery",
           "coloring",
@@ -8527,7 +8949,30 @@
         "to": "e-sinminhoe-1907"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/korea/people/p-an-changho.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 그림"
+        },
+        "after": true,
+        "caption": "안창호",
+        "license": "own",
+        "face": [
+          0.499,
+          0.234,
+          0.179
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "e-sinminhoe-1907",
@@ -8595,7 +9040,11 @@
         "after": true,
         "caption": "방정환",
         "license": "own",
-        "face": null,
+        "face": [
+          0.507,
+          0.255,
+          0.243
+        ],
         "use": [
           "gallery",
           "coloring",
@@ -8650,7 +9099,30 @@
         "to": "e-samil-1919"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/korea/people/p-han-yongun.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 그림"
+        },
+        "after": true,
+        "caption": "한용운",
+        "license": "own",
+        "face": [
+          0.502,
+          0.229,
+          0.193
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "e-samil-1919",
@@ -8701,7 +9173,30 @@
         "to": "e-provisional-government-1919"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/korea/people/p-bak-eunsik.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 그림"
+        },
+        "after": true,
+        "caption": "박은식",
+        "license": "own",
+        "face": [
+          0.505,
+          0.212,
+          0.142
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "e-provisional-government-1919",
@@ -8748,7 +9243,30 @@
         "to": "n-empire-of-japan"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/korea/people/p-sin-chaeho.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 그림"
+        },
+        "after": true,
+        "caption": "신채호",
+        "license": "own",
+        "face": [
+          0.495,
+          0.241,
+          0.205
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "e-doksasinron-1908",
@@ -8804,7 +9322,30 @@
         "to": "e-sinheung-1911"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/korea/people/p-i-hoeyeong.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 그림"
+        },
+        "after": true,
+        "caption": "이회영",
+        "license": "own",
+        "face": [
+          0.512,
+          0.243,
+          0.19
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "e-sinheung-1911",
@@ -9005,7 +9546,30 @@
         "to": "e-liberation-army-1940"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/korea/people/p-ji-cheongcheon.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 그림"
+        },
+        "after": true,
+        "caption": "지청천",
+        "license": "own",
+        "face": [
+          0.504,
+          0.264,
+          0.195
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "e-liberation-army-1940",
@@ -9072,7 +9636,11 @@
         "after": true,
         "caption": "김구",
         "license": "own",
-        "face": null,
+        "face": [
+          0.506,
+          0.18,
+          0.128
+        ],
         "use": [
           "gallery",
           "coloring",
@@ -9144,7 +9712,30 @@
         "to": "p-gim-gu"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/korea/people/p-i-bongchang.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 그림"
+        },
+        "after": true,
+        "caption": "이봉창",
+        "license": "own",
+        "face": [
+          0.503,
+          0.197,
+          0.168
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "e-ibongchang-1932",
@@ -9200,7 +9791,30 @@
         "to": "p-gim-gu"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/korea/people/p-yun-bonggil.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 그림"
+        },
+        "after": true,
+        "caption": "윤봉길",
+        "license": "own",
+        "face": [
+          0.498,
+          0.213,
+          0.204
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "e-yun-bonggil-1932",
@@ -9248,7 +9862,30 @@
         "to": "n-china"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/korea/people/p-na-seokju.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 그림"
+        },
+        "after": true,
+        "caption": "나석주",
+        "license": "own",
+        "face": [
+          0.508,
+          0.202,
+          0.176
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "e-dongyang-1926",
@@ -9299,7 +9936,30 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/korea/people/p-i-yuksa.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 그림"
+        },
+        "after": true,
+        "caption": "이육사",
+        "license": "own",
+        "face": [
+          0.493,
+          0.239,
+          0.223
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:ilje",
@@ -9341,7 +10001,30 @@
         "to": "n-empire-of-japan"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/korea/people/p-yun-dongju.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 그림"
+        },
+        "after": true,
+        "caption": "윤동주",
+        "license": "own",
+        "face": [
+          0.506,
+          0.245,
+          0.172
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:ilje",
@@ -9388,7 +10071,30 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/korea/people/p-i-sang.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 그림"
+        },
+        "after": true,
+        "caption": "이상",
+        "license": "own",
+        "face": [
+          0.516,
+          0.288,
+          0.208
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:ilje",
@@ -9431,7 +10137,30 @@
         "to": "n-empire-of-japan"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/korea/people/p-isuil-simsunae.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 그림"
+        },
+        "after": true,
+        "caption": "이수일과 심순애",
+        "license": "own",
+        "face": [
+          0.377,
+          0.249,
+          0.138
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:ilje",
@@ -9478,7 +10207,30 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/korea/people/p-nam-jahyeon.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 그림"
+        },
+        "after": true,
+        "caption": "남자현",
+        "license": "own",
+        "face": [
+          0.565,
+          0.196,
+          0.144
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "e-samil-1919",
@@ -9525,7 +10277,30 @@
         "to": "n-korea"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/korea/people/p-gim-maria.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 그림"
+        },
+        "after": true,
+        "caption": "김마리아",
+        "license": "own",
+        "face": [
+          0.5,
+          0.191,
+          0.133
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "e-provisional-government-1919",
@@ -9576,7 +10351,30 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/korea/people/p-yun-huisun.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 그림"
+        },
+        "after": true,
+        "caption": "윤희순",
+        "license": "own",
+        "face": [
+          0.522,
+          0.29,
+          0.229
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:ilje",
@@ -9626,7 +10424,30 @@
         "to": "n-china"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/korea/people/p-jo-maria.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 그림"
+        },
+        "after": true,
+        "caption": "조마리아",
+        "license": "own",
+        "face": [
+          0.473,
+          0.211,
+          0.169
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "e-gukchae-bosang-1907",
@@ -9682,7 +10503,30 @@
         "to": "n-china"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/korea/people/p-gwon-giok.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 그림"
+        },
+        "after": true,
+        "caption": "권기옥",
+        "license": "own",
+        "face": [
+          0.506,
+          0.237,
+          0.169
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "e-samil-1919",
@@ -9729,7 +10573,30 @@
         "to": "n-spanish-empire"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/korea/people/p-na-hyeseok.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 그림"
+        },
+        "after": true,
+        "caption": "나혜석",
+        "license": "own",
+        "face": [
+          0.498,
+          0.248,
+          0.164
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:ilje",
@@ -9771,7 +10638,30 @@
         "to": "n-china"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/korea/people/p-jeong-jeonghwa.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 그림"
+        },
+        "after": true,
+        "caption": "정정화",
+        "license": "own",
+        "face": [
+          0.527,
+          0.251,
+          0.186
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "e-provisional-government-1919",
@@ -9822,7 +10712,30 @@
         "to": "n-japanese-occupation"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/korea/people/p-na-un-gyu.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 그림"
+        },
+        "after": true,
+        "caption": "나운규",
+        "license": "own",
+        "face": [
+          0.499,
+          0.278,
+          0.238
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "e-arirang-1926",
@@ -9873,7 +10786,30 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/korea/people/p-son-gijeong.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 그림"
+        },
+        "after": true,
+        "caption": "손기정",
+        "license": "own",
+        "face": [
+          0.506,
+          0.156,
+          0.119
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "e-berlin-marathon-1936",
@@ -9928,7 +10864,30 @@
         "to": "n-korea"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/korea/people/p-i-sangnyong.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 그림"
+        },
+        "after": true,
+        "caption": "이상룡",
+        "license": "own",
+        "face": [
+          0.501,
+          0.225,
+          0.171
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:ilje",
@@ -9975,7 +10934,30 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/korea/people/p-choe-yongsin.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 그림"
+        },
+        "after": true,
+        "caption": "최용신",
+        "license": "own",
+        "face": [
+          0.5,
+          0.249,
+          0.185
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:ilje",
@@ -10018,7 +11000,30 @@
         "to": "e-hunminjeongeum-1446"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/korea/people/p-jeon-hyeongpil.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 그림"
+        },
+        "after": true,
+        "caption": "전형필",
+        "license": "own",
+        "face": [
+          0.497,
+          0.239,
+          0.212
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "e-hunminjeongeum-1446",
@@ -10074,7 +11079,30 @@
         "to": "n-empire-of-japan"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/korea/people/p-yeo-unhyeong.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 그림"
+        },
+        "after": true,
+        "caption": "여운형",
+        "license": "own",
+        "face": [
+          0.483,
+          0.239,
+          0.184
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "e-provisional-government-1919",
@@ -10125,7 +11153,30 @@
         "to": "n-empire-of-japan"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/korea/people/p-u-jangchun.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 그림"
+        },
+        "after": true,
+        "caption": "우장춘",
+        "license": "own",
+        "face": [
+          0.51,
+          0.241,
+          0.222
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:daehan",
@@ -10171,7 +11222,30 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/korea/people/p-jang-gi-ryeo.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 그림"
+        },
+        "after": true,
+        "caption": "장기려",
+        "license": "own",
+        "face": [
+          0.501,
+          0.263,
+          0.135
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "e-bokeum-hospital-1951",
@@ -10219,7 +11293,30 @@
         "to": "n-usa"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/korea/people/p-yu-ilhan.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 그림"
+        },
+        "after": true,
+        "caption": "유일한",
+        "license": "own",
+        "face": [
+          0.511,
+          0.243,
+          0.219
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "e-yuhan-1926",
@@ -10271,7 +11368,30 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/korea/people/p-baek-namjun.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 그림"
+        },
+        "after": true,
+        "caption": "백남준",
+        "license": "own",
+        "face": [
+          0.501,
+          0.321,
+          0.296
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:daehan",
