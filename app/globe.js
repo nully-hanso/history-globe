@@ -13,7 +13,7 @@
 import { GLOBE, DEV } from './config.js';
 import { toyColor, colorKey, rgba, assignToyColors } from './colors.js';
 import { d3Geometry, itemBBox, itemArea } from './geo.js';
-import { placeGreedy, textWidth } from './labels.js';
+import { placeGreedy, textWidth, placePinLabels, clusterPoints } from './labels.js';
 
 const RELATION_COLOR = 'rgba(40, 52, 90, 0.85)'; // 밝은 장난감 지구본 위에서 보이도록 진한 남색 점선
 const BORDER_COLOR = 'rgba(255, 255, 255, 0.9)'; // 나라 경계: 흰 선
@@ -22,13 +22,14 @@ const SELECT_STROKE = 3.2; // 고른 나라 둘레: 굵은 흰 선(paths 층)
 const RELATION_STROKE = 2.4; // 굵은 선(1px 선은 나라 색 위에서 안 보였다)
 const RESAMPLE_STEP = 0.5; // 도
 const SHORT_RING = RESAMPLE_STEP * 12; // 이보다 짧은 링은 다시 찍지 않는다
-const PIN_LABELS_MAX = 6; // 핀이 이만큼 이하일 때만 이름을 늘 보인다
+const PIN_LABELS_MAX = 10; // 이름을 늘 보이는 핀은 이만큼까지(고른 핀 빼고). 자리가 없는 핀은 이름 없이 점만
 // 핀·이름표도 지표에 붙인다(바다 덮개 바로 위). 높이 떠 있으면 화면 가장자리에서 실제 자리보다 바깥으로 밀려 보인다
 const PIN_ALT = 0.0015;
 const LABEL_ALT = 0.0015;
 const LABEL_FONT = '600 14px "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif';
 const LABEL_FONT_SEL = '700 16px "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif';
 const PIN_BOX = 30; // 핀 점 둘레(px): 이름표가 이 자리를 덮지 않게
+const PIN_CLUSTER = 34; // 화면에서 이보다 가까운 핀은 숫자 묶음 핀 하나로 보인다(확대하면 저절로 풀린다)
 // 핀 이름(.pin-label) 자리: 핀(44px) 위쪽 끝에서 36px 아래 = 점 가운데에서 14px 아래부터. style.css와 맞춘다
 const PIN_LABEL_TOP = 14;
 const PIN_LABEL_FONT = '600 12.5px "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif';
@@ -280,11 +281,23 @@ export function createGlobe(container, handlers) {
     const label = document.createElement('span');
     label.className = 'pin-label';
     label.textContent = ev.name_ko;
+    // 묶음 핀일 때 숫자(layoutLabels가 채운다)
+    const count = document.createElement('span');
+    count.className = 'pin-count';
+    dot.appendChild(count);
     el.append(dot, label);
     el.style.pointerEvents = 'auto';
     // 지구본 쪽 클릭 처리로 넘어가지 않게 막는다
     el.addEventListener('pointerdown', (e) => e.stopPropagation());
-    el.addEventListener('click', (e) => { e.stopPropagation(); handlers.onEventTap(ev.id); });
+    el.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const pin = pins.get(ev.id);
+      // 묶음 머리 핀이면 묶음 전체를 알린다(main.js가 목록으로 펼친다)
+      if (pin && pin.group && pin.group.length > 1 && handlers.onClusterTap) {
+        const r = el.getBoundingClientRect();
+        handlers.onClusterTap(pin.group.slice(), { x: r.left + r.width / 2, y: r.top + r.height / 2 });
+      } else handlers.onEventTap(ev.id);
+    });
     return el;
   }
 
@@ -298,12 +311,10 @@ export function createGlobe(container, handlers) {
     const next = new Set(events.map((e) => e.id));
     if (sameIds(pinIds, next)) return;
     pinIds = next;
-    // 핀이 적으면 이름을 늘 보이고, 많으면 고른 핀만 보인다(어수선하지 않게)
-    const labeled = events.length <= PIN_LABELS_MAX;
+    // 이름을 보일지·어디에 둘지는 layoutLabels가 겹침을 보고 정한다
     pinList = events.map((ev) => {
       let pin = pins.get(ev.id);
       if (!pin) { pin = { kind: 'pin', id: ev.id, name: ev.name_ko, lat: ev.lat, lng: ev.lng, alt: PIN_ALT, el: makePin(ev) }; pins.set(ev.id, pin); }
-      pin.el.classList.toggle('labeled', labeled);
       pin.lat = ev.lat;
       pin.lng = ev.lng;
       return pin;
@@ -368,22 +379,68 @@ export function createGlobe(container, handlers) {
     const horizon = Math.acos(1 / (1 + pov.altitude));
     const d3 = globalThis.d3;
     const front = (o) => d3.geoDistance([o.lng, o.lat], center) < horizon;
-    const obstacles = [];
+    // 1) 핀 이름표: 고른 핀 → 나머지 순서로, 점·다른 이름표와 겹치지 않는 자리(가까이 → 옆으로 빼고 선)
+    const rect = container.getBoundingClientRect();
+    const bounds = { w: rect.width, h: rect.height };
+    const shown = [];
     for (const pin of pinList) {
       const obj = pin.__threeObjHtml; // globe.gl이 데이터에 붙여 둔 CSS2D 객체: 핀을 이름표 위로
       if (obj) obj.renderOrder = 1;
-      if (!front(pin)) continue;
+      if (!front(pin)) { setPinLabel(pin, null); continue; }
       const p = g.getScreenCoords(pin.lat, pin.lng, PIN_ALT);
-      obstacles.push({ x: p.x, y: p.y, w: PIN_BOX, h: PIN_BOX });
-      // 이름이 보이는 핀(이름을 늘 보이는 때·고른 핀)은 그 이름 자리도 막아 둔다
-      const sel = pin.el.classList.contains('selected');
-      if (sel || pin.el.classList.contains('labeled')) {
-        const size = sel ? 14 : 12.5;
-        const w = textWidth(pin.name || '', sel ? PIN_LABEL_FONT_SEL : PIN_LABEL_FONT, size) + (sel ? 18 : 14);
-        const h = sel ? 22 : 19;
-        obstacles.push({ x: p.x, y: p.y + PIN_LABEL_TOP + h / 2, w, h });
-      }
+      shown.push({ pin, x: p.x, y: p.y, sel: pin.el.classList.contains('selected') });
     }
+    // 가까운 핀은 묶음 핀 하나로: 머리(고른 핀이 있으면 그것, 없으면 첫 핀)를 묶음 가운데로 옮기고 숫자를 단다.
+    // 나머지 핀은 숨긴다. 이름표는 혼자 선 핀과 고른 핀에만 붙인다(긴 연결선 없음).
+    const heads = [];
+    for (const g0 of clusterPoints(shown, PIN_CLUSTER)) {
+      const members = g0.map((i) => shown[i]);
+      const head = members.find((o) => o.sel) || members[0];
+      const cx = members.reduce((a, o) => a + o.x, 0) / members.length;
+      const cy = members.reduce((a, o) => a + o.y, 0) / members.length;
+      for (const o of members) {
+        if (o === head) continue;
+        o.pin.group = null;
+        setPinCluster(o.pin, 'hidden');
+        setPinLabel(o.pin, null);
+      }
+      if (members.length > 1) {
+        head.pin.group = members.map((o) => o.pin.id);
+        head.px = Math.round(cx - head.x); head.py = Math.round(cy - head.y);
+        setPinCluster(head.pin, 'head', members.length, head.px, head.py);
+        head.x = cx; head.y = cy;
+        head.n = members.length;
+      } else {
+        head.pin.group = null;
+        head.px = 0; head.py = 0;
+        setPinCluster(head.pin, null);
+      }
+      heads.push(head);
+    }
+    // 고른 핀 → 화면 가운데 가까운 핀 순서로 이름 자리를 준다(보고 있는 곳이 먼저)
+    const focus = { x: bounds.w / 2, y: bounds.h / 2 };
+    const dist = (o) => Math.hypot(o.x - focus.x, o.y - focus.y);
+    const order = heads.slice().sort((a, b) => (b.sel - a.sel) || (dist(a) - dist(b)));
+    let budget = PIN_LABELS_MAX;
+    const want = order.map((o) => {
+      if (o.n > 1 && !o.sel) return null; // 묶음은 숫자만
+      if (!o.sel && budget <= 0) return null;
+      const text = o.n > 1 ? `${o.pin.name} 외 ${o.n - 1}` : o.pin.name || '';
+      o.pin.el.querySelector('.pin-label').textContent = text;
+      const size = o.sel ? 14 : 12.5;
+      const w = textWidth(text, o.sel ? PIN_LABEL_FONT_SEL : PIN_LABEL_FONT, size) + (o.sel ? 18 : 14);
+      const h = o.sel ? 22 : 19;
+      o.w = w; o.h = h;
+      if (!o.sel) budget--;
+      return { x: o.x, y: o.y, w, h, force: o.sel };
+    });
+    const spots = placePinLabels(want, heads, PIN_BOX, bounds);
+    const obstacles = heads.map((o) => ({ x: o.x, y: o.y, w: PIN_BOX, h: PIN_BOX }));
+    order.forEach((o, i) => {
+      const at = spots[i];
+      setPinLabel(o.pin, at, o.px, o.py);
+      if (at) obstacles.push({ x: o.x + at.dx, y: o.y + at.dy, w: o.w, h: o.h });
+    });
     const boxes = labelList.map((o) => {
       if (!front(o)) return null;
       const p = g.getScreenCoords(o.lat, o.lng, LABEL_ALT);
@@ -391,6 +448,28 @@ export function createGlobe(container, handlers) {
     });
     const kept = placeGreedy(boxes, obstacles);
     labelList.forEach((o, i) => o.el.classList.toggle('off', !kept.has(i)));
+  }
+
+  /** 핀 이름표 자리 쓰기. at이 null이면 이름을 숨긴다(고른 핀은 CSS가 늘 보인다) */
+  function setPinLabel(pin, at, px = 0, py = 0) {
+    const el = pin.el;
+    el.classList.toggle('labeled', !!at);
+    if (!at) return;
+    el.style.setProperty('--lx', `${Math.round(px + at.dx)}px`);
+    el.style.setProperty('--ly', `${Math.round(py + at.dy)}px`);
+  }
+
+  /** 묶음 표시: 'head'면 점을 묶음 가운데(--px, --py)로 옮기고 숫자, 'hidden'이면 숨김, null이면 보통 핀 */
+  function setPinCluster(pin, role, n = 0, px = 0, py = 0) {
+    const el = pin.el;
+    el.classList.toggle('cluster', role === 'head');
+    el.classList.toggle('in-cluster', role === 'hidden');
+    el.style.setProperty('--px', `${role === 'head' ? px : 0}px`);
+    el.style.setProperty('--py', `${role === 'head' ? py : 0}px`);
+    const c = el.querySelector('.pin-count');
+    if (c) c.textContent = role === 'head' ? String(n) : '';
+    el.setAttribute('aria-label', role === 'head' ? `${pin.name} 등 ${n}개 모음` : pin.name);
+    if (role !== 'head') el.querySelector('.pin-label').textContent = pin.name;
   }
 
   function setSelected(id) {

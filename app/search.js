@@ -72,7 +72,7 @@ export function createSearch(els, opts) {
         for (const e of raw.events) {
           const ev = e && typeof e.id === 'string' ? opts.eventFor(e.id) : null;
           if (!ev) continue;
-          entries.push({ kind: 'event', id: ev.id, ko: ev.name_ko, year: ev.year, lat: ev.lat, lng: ev.lng, size: 0, names: [{ text: ev.name_ko, lang: 'ko' }] });
+          entries.push({ kind: 'event', place: ev.kind === 'place', id: ev.id, ko: ev.name_ko, year: ev.year, lat: ev.lat, lng: ev.lng, size: 0, names: [{ text: ev.name_ko, lang: 'ko' }] });
         }
       }
     }
@@ -95,7 +95,7 @@ export function createSearch(els, opts) {
       return;
     }
     if (!q.trim()) {
-      setMsg('나라나 사건 이름을 써 보세요. 예: 고구려, 당, 로마');
+      setMsg('나라·사건·장소 이름을 써 보세요. 예: 고구려, 당, 첨성대');
       return;
     }
     results = searchIndex(ensureIndex(), q, LIMIT);
@@ -114,7 +114,7 @@ export function createSearch(els, opts) {
       era.textContent = r.kind === 'polity' ? formatRange(r.from, r.to) : formatYear(r.year);
       const tag = document.createElement('span');
       tag.className = `result-tag ${r.kind}`;
-      tag.textContent = r.kind === 'polity' ? '나라' : '사건';
+      tag.textContent = r.kind === 'polity' ? '나라' : (r.place ? '장소' : '사건');
       b.append(name, tag, era);
       b.addEventListener('click', () => pick(i));
       li.appendChild(b);
