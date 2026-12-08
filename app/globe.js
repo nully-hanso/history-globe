@@ -13,7 +13,7 @@
 import { GLOBE, DEV } from './config.js';
 import { toyColor, colorKey, rgba, assignToyColors } from './colors.js';
 import { d3Geometry, itemBBox, itemArea } from './geo.js';
-import { placeGreedy, textWidth } from './labels.js';
+import { placeGreedy, textWidth, placePinLabels, leadLine } from './labels.js';
 
 const RELATION_COLOR = 'rgba(40, 52, 90, 0.85)'; // 밝은 장난감 지구본 위에서 보이도록 진한 남색 점선
 const BORDER_COLOR = 'rgba(255, 255, 255, 0.9)'; // 나라 경계: 흰 선
@@ -22,7 +22,7 @@ const SELECT_STROKE = 3.2; // 고른 나라 둘레: 굵은 흰 선(paths 층)
 const RELATION_STROKE = 2.4; // 굵은 선(1px 선은 나라 색 위에서 안 보였다)
 const RESAMPLE_STEP = 0.5; // 도
 const SHORT_RING = RESAMPLE_STEP * 12; // 이보다 짧은 링은 다시 찍지 않는다
-const PIN_LABELS_MAX = 6; // 핀이 이만큼 이하일 때만 이름을 늘 보인다
+const PIN_LABELS_MAX = 10; // 이름을 늘 보이는 핀은 이만큼까지(고른 핀 빼고). 자리가 없는 핀은 이름 없이 점만
 const PIN_ALT = 0.012;
 const LABEL_ALT = 0.01;
 const LABEL_FONT = '600 14px "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif';
@@ -268,7 +268,10 @@ export function createGlobe(container, handlers) {
     const label = document.createElement('span');
     label.className = 'pin-label';
     label.textContent = ev.name_ko;
-    el.append(dot, label);
+    // 이름표를 옆으로 뺐을 때 점과 잇는 선(layoutLabels가 길이·각도를 정한다)
+    const line = document.createElement('span');
+    line.className = 'pin-line';
+    el.append(line, dot, label);
     el.style.pointerEvents = 'auto';
     // 지구본 쪽 클릭 처리로 넘어가지 않게 막는다
     el.addEventListener('pointerdown', (e) => e.stopPropagation());
@@ -286,12 +289,10 @@ export function createGlobe(container, handlers) {
     const next = new Set(events.map((e) => e.id));
     if (sameIds(pinIds, next)) return;
     pinIds = next;
-    // 핀이 적으면 이름을 늘 보이고, 많으면 고른 핀만 보인다(어수선하지 않게)
-    const labeled = events.length <= PIN_LABELS_MAX;
+    // 이름을 보일지·어디에 둘지는 layoutLabels가 겹침을 보고 정한다
     pinList = events.map((ev) => {
       let pin = pins.get(ev.id);
       if (!pin) { pin = { kind: 'pin', id: ev.id, name: ev.name_ko, lat: ev.lat, lng: ev.lng, alt: PIN_ALT, el: makePin(ev) }; pins.set(ev.id, pin); }
-      pin.el.classList.toggle('labeled', labeled);
       pin.lat = ev.lat;
       pin.lng = ev.lng;
       return pin;
@@ -356,22 +357,35 @@ export function createGlobe(container, handlers) {
     const horizon = Math.acos(1 / (1 + pov.altitude));
     const d3 = globalThis.d3;
     const front = (o) => d3.geoDistance([o.lng, o.lat], center) < horizon;
-    const obstacles = [];
+    // 1) 핀 이름표: 고른 핀 → 나머지 순서로, 점·다른 이름표와 겹치지 않는 자리(가까이 → 옆으로 빼고 선)
+    const rect = container.getBoundingClientRect();
+    const bounds = { w: rect.width, h: rect.height };
+    const shown = [];
     for (const pin of pinList) {
       const obj = pin.__threeObjHtml; // globe.gl이 데이터에 붙여 둔 CSS2D 객체: 핀을 이름표 위로
       if (obj) obj.renderOrder = 1;
-      if (!front(pin)) continue;
+      if (!front(pin)) { setPinLabel(pin, null); continue; }
       const p = g.getScreenCoords(pin.lat, pin.lng, PIN_ALT);
-      obstacles.push({ x: p.x, y: p.y, w: PIN_BOX, h: PIN_BOX });
-      // 이름이 보이는 핀(이름을 늘 보이는 때·고른 핀)은 그 이름 자리도 막아 둔다
-      const sel = pin.el.classList.contains('selected');
-      if (sel || pin.el.classList.contains('labeled')) {
-        const size = sel ? 14 : 12.5;
-        const w = textWidth(pin.name || '', sel ? PIN_LABEL_FONT_SEL : PIN_LABEL_FONT, size) + (sel ? 18 : 14);
-        const h = sel ? 22 : 19;
-        obstacles.push({ x: p.x, y: p.y + PIN_LABEL_TOP + h / 2, w, h });
-      }
+      shown.push({ pin, x: p.x, y: p.y, sel: pin.el.classList.contains('selected') });
     }
+    const order = shown.slice().sort((a, b) => b.sel - a.sel);
+    let budget = PIN_LABELS_MAX;
+    const want = order.map((o) => {
+      if (!o.sel && budget <= 0) return null;
+      const size = o.sel ? 14 : 12.5;
+      const w = textWidth(o.pin.name || '', o.sel ? PIN_LABEL_FONT_SEL : PIN_LABEL_FONT, size) + (o.sel ? 18 : 14);
+      const h = o.sel ? 22 : 19;
+      o.w = w; o.h = h;
+      if (!o.sel) budget--;
+      return { x: o.x, y: o.y, w, h, force: o.sel };
+    });
+    const spots = placePinLabels(want, shown, PIN_BOX, bounds);
+    const obstacles = shown.map((o) => ({ x: o.x, y: o.y, w: PIN_BOX, h: PIN_BOX }));
+    order.forEach((o, i) => {
+      const at = spots[i];
+      setPinLabel(o.pin, at, o.w, o.h);
+      if (at) obstacles.push({ x: o.x + at.dx, y: o.y + at.dy, w: o.w, h: o.h });
+    });
     const boxes = labelList.map((o) => {
       if (!front(o)) return null;
       const p = g.getScreenCoords(o.lat, o.lng, LABEL_ALT);
@@ -379,6 +393,21 @@ export function createGlobe(container, handlers) {
     });
     const kept = placeGreedy(boxes, obstacles);
     labelList.forEach((o, i) => o.el.classList.toggle('off', !kept.has(i)));
+  }
+
+  /** 핀 이름표 자리 쓰기. at이 null이면 이름을 숨긴다(고른 핀은 CSS가 늘 보인다) */
+  function setPinLabel(pin, at, w, h) {
+    const el = pin.el;
+    el.classList.toggle('labeled', !!at);
+    el.classList.toggle('lead', !!(at && at.lead));
+    if (!at) return;
+    el.style.setProperty('--lx', `${Math.round(at.dx)}px`);
+    el.style.setProperty('--ly', `${Math.round(at.dy)}px`);
+    if (at.lead) {
+      const ln = leadLine(at.dx, at.dy, w, h);
+      el.style.setProperty('--ll', `${Math.round(ln.len)}px`);
+      el.style.setProperty('--la', `${ln.angle.toFixed(1)}deg`);
+    }
   }
 
   function setSelected(id) {

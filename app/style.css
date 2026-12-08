@@ -754,10 +754,11 @@ a.home-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 }
 
 .pin-label {
+  /* 자리(--lx, --ly: 점 가운데에서 이름표 가운데까지)는 globe.js layoutLabels가 겹침을 보고 정한다. 기본은 바로 아래 */
   position: absolute;
-  top: 36px;
-  left: 50%;
-  transform: translateX(-50%);
+  top: calc(50% + var(--ly, 24px));
+  left: calc(50% + var(--lx, 0px));
+  transform: translate(-50%, -50%);
   white-space: nowrap;
   padding: 2px 9px;
   border-radius: 8px;
@@ -770,9 +771,26 @@ a.home-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 
 .pin.selected .pin-dot { background: #fff; transform: scale(1.25); box-shadow: 0 0 0 2px #17233f, 0 0 0 5px rgba(255, 210, 122, 0.9), 0 2px 6px rgba(0, 0, 0, 0.45); }
 .pin.selected .pin-label { display: block; }
-/* 핀이 6개 이하면 이름을 늘 보인다(작게). 고른 핀은 위의 큰 이름 */
+/* 이름을 놓을 자리가 있는 핀은 이름을 늘 보인다(작게). 고른 핀은 위의 큰 이름 */
 .pin.labeled .pin-label { display: block; font-size: 12.5px; font-weight: 600; padding: 1px 7px; background: rgba(10, 20, 42, 0.72); }
 .pin.labeled.selected .pin-label { font-size: 14px; font-weight: 700; padding: 2px 9px; background: rgba(10, 20, 42, 0.88); }
+/* 옆으로 뺀 이름표와 점을 잇는 선(점 가장자리 10px에서 시작) */
+.pin-line {
+  display: none;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--ll, 0px);
+  height: 2px;
+  margin-top: -1px;
+  border-radius: 1px;
+  background: rgba(10, 20, 42, 0.85);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.55);
+  transform-origin: 0 50%;
+  transform: rotate(var(--la, 0deg)) translateX(10px);
+  pointer-events: none;
+}
+.pin.lead.labeled .pin-line { display: block; }
 
 /* 나라 이름표 (globe.gl HTML 층). 바깥 요소의 transform·display·z-index는 CSS2DRenderer가 매 프레임 쓴다.
    탭을 막지 않게 pointer-events: none. 겹쳐서 숨길 때는 .off(클래스 display:none: 인라인 display=''일 때만 먹는다) */

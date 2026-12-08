@@ -175,3 +175,60 @@ export function textWidth(text, font, sizePx) {
   widthCache.set(key, w);
   return w;
 }
+
+// ---- 핀 이름표 자리(겹치면 옆으로 빼고 선으로 잇기) ----
+// 자리 후보: 핀 바로 아래 → 위 → 오른쪽 → 왼쪽 → (선으로 잇는) 조금 먼 8방향 → 더 먼 8방향.
+// 가까운 4자리는 선 없이, 먼 자리는 핀 점에서 이름표 가장자리까지 선(lead)을 긋는다.
+const PIN_GAP = 14; // 점 가운데에서 이름표까지(가까운 자리)
+const LEAD_R = [44, 72]; // 먼 자리: 점 가운데에서 이름표 가장자리까지 거리(px)
+const LEAD_DIRS = [90, 30, 150, -30, -150, -90, 0, 180].map((d) => [Math.cos((d * Math.PI) / 180), Math.sin((d * Math.PI) / 180)]);
+
+/** 이름표 가운데 자리 후보 [dx, dy, lead] (화면 y는 아래가 +) */
+export function pinLabelSpots(w, h) {
+  const out = [
+    [0, PIN_GAP + h / 2, false],
+    [0, -(PIN_GAP + h / 2), false],
+    [PIN_GAP + w / 2, 0, false],
+    [-(PIN_GAP + w / 2), 0, false],
+  ];
+  for (const r of LEAD_R) {
+    for (const [cx, cy] of LEAD_DIRS) out.push([Math.round(cx * r) + Math.sign(Math.round(cx * 100)) * (w / 2), Math.round(cy * r) + Math.sign(Math.round(cy * 100)) * (h / 2), true]);
+  }
+  return out;
+}
+
+/**
+ * 핀 이름표 놓기(앞 순서부터). 핀 점·이미 놓은 이름표·화면 밖과 겹치지 않는 첫 후보를 고른다.
+ * @param labels [{ x, y, w, h, force }] 핀 화면 자리와 이름표 크기(null이면 건너뜀). force면 자리가 없어도 아래에 둔다
+ * @param dots [{ x, y }] 모든 보이는 핀 점, dotBox 점 둘레(px), bounds { w, h } 화면 크기
+ * @returns [{ dx, dy, lead } | null] dx·dy = 핀에서 이름표 가운데까지
+ */
+export function placePinLabels(labels, dots, dotBox, bounds, pad = 3) {
+  const placed = dots.map((d) => ({ l: d.x - dotBox / 2, r: d.x + dotBox / 2, t: d.y - dotBox / 2, b: d.y + dotBox / 2 }));
+  const hits = (r) => placed.some((p) => r.l < p.r && r.r > p.l && r.t < p.b && r.b > p.t);
+  return labels.map((b) => {
+    if (!b) return null;
+    for (const [dx, dy, lead] of pinLabelSpots(b.w, b.h)) {
+      const cx = b.x + dx;
+      const cy = b.y + dy;
+      const r = { l: cx - b.w / 2 - pad, r: cx + b.w / 2 + pad, t: cy - b.h / 2 - pad, b: cy + b.h / 2 + pad };
+      if (bounds && (r.l < 0 || r.t < 0 || r.r > bounds.w || r.b > bounds.h)) continue;
+      if (hits(r)) continue;
+      placed.push(r);
+      return { dx, dy, lead };
+    }
+    if (!b.force) return null;
+    const dy = PIN_GAP + b.h / 2;
+    placed.push({ l: b.x - b.w / 2, r: b.x + b.w / 2, t: b.y + dy - b.h / 2, b: b.y + dy + b.h / 2 });
+    return { dx: 0, dy, lead: false };
+  });
+}
+
+/** 선: 점 가장자리(반지름 r0)에서 이름표 가장자리까지. { len, angle(도) } */
+export function leadLine(dx, dy, w, h, r0 = 10) {
+  const d = Math.hypot(dx, dy);
+  if (d < 1) return { len: 0, angle: 0 };
+  // 이름표 가운데에서 가장자리까지 같은 방향 거리
+  const s = Math.min(dx ? (w / 2) / Math.abs(dx) : Infinity, dy ? (h / 2) / Math.abs(dy) : Infinity);
+  return { len: Math.max(0, d * (1 - Math.min(1, s)) - r0), angle: (Math.atan2(dy, dx) * 180) / Math.PI };
+}
