@@ -1514,7 +1514,9 @@ a.home-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
   .kindbtn { padding: 3px 9px; }
   .app.mode-list .panel.is-idle { height: 112px; }
   .app.mode-list:has(.panel.is-idle) .listview { bottom: calc(112px + 14px); }
-
+}
+/* 폰(세로·가로 모두): 작은 카드와 연표 위쪽을 촘촘하게 */
+@media (max-width: 600px), (max-height: 500px) and (orientation: landscape) {
   .panel-peek .peek { display: grid; grid-template-columns: 42% minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 12px; align-items: start; }
   .panel-peek .peek-pic, .panel-peek .peek-pic.no-img { grid-row: 1 / span 2; aspect-ratio: 1; border-width: 2px; border-radius: 14px; }
   .panel-peek .peek-pic.no-img .peek-ph { font-size: 26px; }
@@ -1539,7 +1541,26 @@ a.home-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
   .kindbar::-webkit-scrollbar { display: none; }
   .kindbtn { flex: none; }
 }
-/* 가로로 든 폰: 아래 연도 막대가 화면 높이의 40%를 먹던 것 → 조금 얇게 */
-@media (max-height: 430px) and (orientation: landscape) {
-  .overview { height: 34px; margin-bottom: 4px; }
+/* 가로로 든 폰: 지구본 자리(높이)를 넓힌다
+   - 연도 막대: 전체 막대와 확대 막대를 위아래로 쌓지 않고 옆으로 나란히(높이 134 → 약 100)
+   - 위 여백 16 → 4 (가로에선 위쪽 안전 여백이 없다)
+   - 사건 버튼: 이름과 해를 한 줄에(높이 51 → 40) */
+@media (max-height: 500px) and (orientation: landscape) {
+  :root { --top-gap: 4px; }
+  .timeline { display: flex; align-items: stretch; gap: 10px; padding-top: 2px; padding-bottom: calc(6px + var(--safe-b)); }
+  .timeline .overview { flex: 0 0 34%; height: 88px; margin: 0; }
+  .timeline .detail-row { flex: 1 1 auto; min-width: 0; }
+  .app.mode-list .timeline .overview { flex: 1 1 auto; height: 52px; }
+  .cards.evbar .evbtn { flex-direction: row; align-items: baseline; gap: 6px; min-height: 40px; padding: 2px 12px; }
+  .cards.evbar .evgroup-head { min-height: 40px; }
+  .panel { padding: 12px 14px 10px; border-radius: 16px; }
+  .panel-title { margin-top: 6px; font-size: 22px; }
+  .panel-period { font-size: 15px; }
+  .panel-text { font-size: 17px; line-height: 1.55; margin-top: 8px; }
+  .panel-note, .panel-influence { font-size: 15px; }
+  /* 연표 위쪽(범위·종류·거르개)을 한 줄로: 옆으로 밀어 본다 */
+  .chr-top { display: flex; align-items: center; gap: 10px; overflow-x: auto; scrollbar-width: none; padding: 2px 0 4px; }
+  .chr-top::-webkit-scrollbar { display: none; }
+  .chr-head { flex: none; flex-wrap: nowrap; margin: 0; padding: 0 2px; }
+  .chr-filters { flex: none; margin: 0; }
 }
