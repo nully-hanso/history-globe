@@ -13104,7 +13104,30 @@
         "to": "l-great-wall"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/p-qin-shi-huang/main.webp",
+        "main": true,
+        "kind": "relic",
+        "made": {
+          "year": null,
+          "text": "기원전 3세기 진시황릉 병마용"
+        },
+        "after": false,
+        "caption": "진시황릉 병마용 1호갱",
+        "holder": "중국 시안 진시황릉",
+        "source": {
+          "title": "원본 페이지",
+          "url": "https://commons.wikimedia.org/wiki/File:Qin_Terracotta_Army,_Pit_1_03.jpg"
+        },
+        "license": "CC0",
+        "credit": "사진 Gary Todd, CC0",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "n-qin",
@@ -13657,7 +13680,30 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/p-tokugawa-ieyasu/main.webp",
+        "main": true,
+        "kind": "portrait",
+        "made": {
+          "year": null,
+          "text": "에도 시대 초 그린 초상"
+        },
+        "after": false,
+        "caption": "도쿠가와 이에야스 초상",
+        "holder": "오사카성 천수각",
+        "source": {
+          "title": "원본 페이지",
+          "url": "https://commons.wikimedia.org/wiki/File:Tokugawa_Ieyasu2.JPG"
+        },
+        "license": "public-domain",
+        "credit": "오사카성 천수각 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "n-edo",
@@ -13720,7 +13766,30 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/p-buddha/main.webp",
+        "main": true,
+        "kind": "artwork",
+        "made": {
+          "year": null,
+          "text": "3~4세기 간다라 불상"
+        },
+        "after": true,
+        "caption": "간다라의 서 있는 부처상",
+        "holder": "메트로폴리탄 미술관",
+        "source": {
+          "title": "원본 페이지",
+          "url": "https://www.metmuseum.org/art/collection/search/38820"
+        },
+        "license": "public-domain",
+        "credit": "메트로폴리탄 미술관 소장(퍼블릭 도메인)",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "n-nepal",
@@ -13785,7 +13854,31 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/p-ashoka/main.webp",
+        "main": true,
+        "kind": "relic",
+        "made": {
+          "year": null,
+          "text": "기원전 250년 무렵 만든 돌기둥 머리"
+        },
+        "after": false,
+        "caption": "아소카 왕의 사르나트 사자 기둥머리",
+        "holder": "인도 사르나트 박물관",
+        "source": {
+          "title": "원본 페이지",
+          "url": "https://commons.wikimedia.org/wiki/File:Lion_Capital_of_Ashoka_3.jpg"
+        },
+        "license": "CC0",
+        "credit": "사르나트 박물관 소장, CC0",
+        "face": null,
+        "use": [
+          "gallery"
+        ],
+        "note": "박물관 전시실 사진에서 기둥머리 부분만 잘라 씀(CC0)"
+      }
+    ],
     "links": [
       {
         "to": "n-maurya",
@@ -13849,7 +13942,30 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/p-shah-jahan/main.webp",
+        "main": true,
+        "kind": "portrait",
+        "made": {
+          "year": null,
+          "text": "17세기 무굴 궁정 그림"
+        },
+        "after": false,
+        "caption": "말을 탄 샤 자한",
+        "holder": "메트로폴리탄 미술관",
+        "source": {
+          "title": "원본 페이지",
+          "url": "https://www.metmuseum.org/art/collection/search/446577"
+        },
+        "license": "public-domain",
+        "credit": "메트로폴리탄 미술관 소장(퍼블릭 도메인)",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "n-mughal",
@@ -14025,7 +14141,30 @@
         "to": "l-angkor-wat"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/p-suryavarman-2/main.webp",
+        "main": true,
+        "kind": "relic",
+        "made": {
+          "year": null,
+          "text": "12세기 앙코르 와트 회랑 부조"
+        },
+        "after": false,
+        "caption": "앙코르 와트 부조 속 수리야바르만 2세",
+        "holder": "캄보디아 앙코르 와트",
+        "source": {
+          "title": "원본 페이지",
+          "url": "https://commons.wikimedia.org/wiki/File:Suryavarman_II_Angkor_Wat_0869.jpg"
+        },
+        "license": "CC BY-SA 4.0",
+        "credit": "사진 Michael Gunther, CC BY-SA 4.0",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "n-khmer",
@@ -14146,7 +14285,30 @@
         "to": "e-hammurabi-code-1754"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/p-hammurabi/main.webp",
+        "main": true,
+        "kind": "relic",
+        "made": {
+          "year": null,
+          "text": "기원전 1750년 무렵 새긴 법전 비석"
+        },
+        "after": false,
+        "caption": "함무라비 법전 비석 윗부분 부조",
+        "holder": "루브르 박물관",
+        "source": {
+          "title": "원본 페이지",
+          "url": "https://commons.wikimedia.org/wiki/File:F0182_Louvre_Code_Hammourabi_Bas-relief_Sb8_rwk.jpg"
+        },
+        "license": "CC BY 3.0",
+        "credit": "사진 Mbzt, CC BY 3.0 (루브르 박물관 소장)",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "n-babylonia",
@@ -14326,7 +14488,30 @@
         "to": "l-hagia-sophia"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/p-justinian-1/main.webp",
+        "main": true,
+        "kind": "artwork",
+        "made": {
+          "year": null,
+          "text": "547년 무렵 만든 모자이크"
+        },
+        "after": false,
+        "caption": "산 비탈레 성당의 유스티니아누스 모자이크",
+        "holder": "이탈리아 라벤나 산 비탈레 성당",
+        "source": {
+          "title": "원본 페이지",
+          "url": "https://commons.wikimedia.org/wiki/File:Justinian_mosaic,_San_Vitale,_consecrated_547,_Ravenna,_Italy.jpg"
+        },
+        "license": "CC BY 2.0",
+        "credit": "사진 Steven Zucker (Smarthistory), CC BY 2.0",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "n-byzantine",
@@ -14444,7 +14629,30 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/p-suleiman-1/main.webp",
+        "main": true,
+        "kind": "portrait",
+        "made": {
+          "year": null,
+          "text": "1530년 무렵 티치아노 공방 그림"
+        },
+        "after": false,
+        "caption": "술레이만 1세 초상",
+        "holder": "빈 미술사박물관",
+        "source": {
+          "title": "원본 페이지",
+          "url": "https://commons.wikimedia.org/wiki/File:EmperorSuleiman.jpg"
+        },
+        "license": "public-domain",
+        "credit": "티치아노 공방, 빈 미술사박물관 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "n-ottoman",
@@ -14499,7 +14707,30 @@
         "to": "l-giza-pyramid"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/p-khufu/main.webp",
+        "main": true,
+        "kind": "artwork",
+        "made": {
+          "year": null,
+          "text": "상아 작은 조각상(만든 때는 학설이 갈려요)"
+        },
+        "after": null,
+        "caption": "쿠푸 왕 상아 조각상(JE 36143)",
+        "holder": "이집트 카이로 이집트 박물관",
+        "source": {
+          "title": "원본 페이지",
+          "url": "https://commons.wikimedia.org/wiki/File:Ivory_Statuette_of_Pharaoh_Khufu_%E2%80%94_JE_36143,_Egyptian_Museum_(55579591236)_(cropped).jpg"
+        },
+        "license": "CC BY 4.0",
+        "credit": "사진 Nate Loper, CC BY 4.0 (이집트 박물관 소장)",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "n-egypt-old-kingdom",
@@ -14615,7 +14846,30 @@
         "to": "p-augustus"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/p-cleopatra-7/main.webp",
+        "main": true,
+        "kind": "relic",
+        "made": {
+          "year": null,
+          "text": "기원전 50~30년 만든 은화"
+        },
+        "after": false,
+        "caption": "클레오파트라 7세 얼굴이 새겨진 은화",
+        "holder": "영국박물관",
+        "source": {
+          "title": "원본 페이지",
+          "url": "https://commons.wikimedia.org/wiki/File:Cleopatra_VII_tetradrachm_Ascalon_mint.jpg"
+        },
+        "license": "public-domain",
+        "credit": "영국박물관 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "p-augustus",
@@ -14805,7 +15059,30 @@
         "to": "l-parthenon"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/p-pericles/main.webp",
+        "main": true,
+        "kind": "artwork",
+        "made": {
+          "year": null,
+          "text": "그리스 원작을 로마 때 본뜬 흉상"
+        },
+        "after": true,
+        "caption": "페리클레스 흉상(로마 때 본뜬 것)",
+        "holder": "베를린 알테스 무제움",
+        "source": {
+          "title": "원본 페이지",
+          "url": "https://commons.wikimedia.org/wiki/File:Ancient_Greece_Marble_Bust_of_Pericles,_Roman_Copy_(28454331780).jpg"
+        },
+        "license": "CC0",
+        "credit": "사진 Gary Todd, CC0 (알테스 무제움 소장)",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "l-parthenon",
@@ -14869,7 +15146,30 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/p-aristotle/main.webp",
+        "main": true,
+        "kind": "artwork",
+        "made": {
+          "year": null,
+          "text": "그리스 원작을 로마 때 본뜬 흉상"
+        },
+        "after": true,
+        "caption": "아리스토텔레스 흉상(로마 때 본뜬 것)",
+        "holder": "로마 국립박물관 알템프스 궁",
+        "source": {
+          "title": "원본 페이지",
+          "url": "https://commons.wikimedia.org/wiki/File:Aristotle_Altemps_Inv8575.jpg"
+        },
+        "license": "public-domain",
+        "credit": "사진 Jastrow, 퍼블릭 도메인",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "p-alexander",
@@ -14928,7 +15228,30 @@
         "to": "e-alexandria-331"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/p-alexander/main.webp",
+        "main": true,
+        "kind": "artwork",
+        "made": {
+          "year": null,
+          "text": "기원전 300~200년 무렵 대리석 두상"
+        },
+        "after": true,
+        "caption": "알렉산드로스 대왕 대리석 두상",
+        "holder": "클리블랜드 미술관",
+        "source": {
+          "title": "원본 페이지",
+          "url": "https://www.clevelandart.org/art/1927.209"
+        },
+        "license": "CC0",
+        "credit": "클리블랜드 미술관 소장(Open Access)",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "n-macedon",
@@ -14995,7 +15318,30 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/p-augustus/main.webp",
+        "main": true,
+        "kind": "artwork",
+        "made": {
+          "year": null,
+          "text": "14~37년 무렵 만든 대리석 초상"
+        },
+        "after": false,
+        "caption": "아우구스투스 대리석 초상",
+        "holder": "메트로폴리탄 미술관",
+        "source": {
+          "title": "원본 페이지",
+          "url": "https://www.metmuseum.org/art/collection/search/247993"
+        },
+        "license": "public-domain",
+        "credit": "메트로폴리탄 미술관 소장(퍼블릭 도메인)",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "n-roman-empire",
@@ -15058,7 +15404,30 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/p-vespasian/main.webp",
+        "main": true,
+        "kind": "artwork",
+        "made": {
+          "year": null,
+          "text": "1세기 대리석 흉상"
+        },
+        "after": false,
+        "caption": "베스파시아누스 흉상",
+        "holder": "뉘 칼스베르 글립토테크",
+        "source": {
+          "title": "원본 페이지",
+          "url": "https://commons.wikimedia.org/wiki/File:Bust_of_Vespasian_(loan_from_Ny_Carlsberg_Glyptotek)_-_Glyptothek_-_Munich_-_Germany_2017.jpg"
+        },
+        "license": "CC BY-SA 4.0",
+        "credit": "사진 José Luiz, CC BY-SA 4.0",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "n-roman-empire",
@@ -15116,7 +15485,30 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/p-jesus/main.webp",
+        "main": true,
+        "kind": "artwork",
+        "made": {
+          "year": null,
+          "text": "6세기 이콘"
+        },
+        "after": true,
+        "caption": "전능하신 그리스도 이콘(시나이 성 카타리나 수도원)",
+        "holder": "시나이 성 카타리나 수도원",
+        "source": {
+          "title": "원본 페이지",
+          "url": "https://commons.wikimedia.org/wiki/File:CHRIST_PANTOCRATOR-SINAI(6th_Century).jpg"
+        },
+        "license": "public-domain",
+        "credit": "시나이 성 카타리나 수도원 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "n-roman-empire",
@@ -15176,7 +15568,30 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/p-constantine-1/main.webp",
+        "main": true,
+        "kind": "artwork",
+        "made": {
+          "year": null,
+          "text": "325~370년 무렵 만든 대리석 두상"
+        },
+        "after": false,
+        "caption": "콘스탄티누스 1세 대리석 두상",
+        "holder": "메트로폴리탄 미술관",
+        "source": {
+          "title": "원본 페이지",
+          "url": "https://www.metmuseum.org/art/collection/search/252884"
+        },
+        "license": "public-domain",
+        "credit": "메트로폴리탄 미술관 소장(퍼블릭 도메인)",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "n-roman-empire",
@@ -15294,7 +15709,30 @@
         "to": "e-gutenberg-bible-1455"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/p-gutenberg/main.webp",
+        "main": true,
+        "kind": "relic",
+        "made": {
+          "year": null,
+          "text": "1455년 무렵 찍은 책"
+        },
+        "after": false,
+        "caption": "구텐베르크 성경",
+        "holder": "미국 의회도서관",
+        "source": {
+          "title": "원본 페이지",
+          "url": "https://commons.wikimedia.org/wiki/File:Gutenberg_Bible_on_display_at_the_U.S._Library_of_Congress.jpg"
+        },
+        "license": "CC0",
+        "credit": "미국 의회도서관 소장, CC0",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "e-gutenberg-bible-1455",
@@ -15357,7 +15795,30 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/p-isabella-1/main.webp",
+        "main": true,
+        "kind": "portrait",
+        "made": {
+          "year": null,
+          "text": "1490년 무렵 그린 초상"
+        },
+        "after": false,
+        "caption": "이사벨 1세 초상",
+        "holder": "프라도 미술관",
+        "source": {
+          "title": "원본 페이지",
+          "url": "https://commons.wikimedia.org/wiki/File:IsabellaofCastile03.jpg"
+        },
+        "license": "public-domain",
+        "credit": "프라도 미술관 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "n-spanish-empire",
@@ -15419,7 +15880,30 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/p-columbus/main.webp",
+        "main": true,
+        "kind": "portrait",
+        "made": {
+          "year": null,
+          "text": "1519년 세바스티아노 델 피옴보 그림"
+        },
+        "after": true,
+        "caption": "콜럼버스라고 전하는 남자 초상",
+        "holder": "메트로폴리탄 미술관",
+        "source": {
+          "title": "원본 페이지",
+          "url": "https://www.metmuseum.org/art/collection/search/437645"
+        },
+        "license": "public-domain",
+        "credit": "세바스티아노 델 피옴보, 메트로폴리탄 미술관 소장(퍼블릭 도메인)",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "e-columbus-1492",
@@ -15489,7 +15973,30 @@
         "to": "e-magellan-voyage-1522"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/p-magellan/main.webp",
+        "main": true,
+        "kind": "portrait",
+        "made": {
+          "year": null,
+          "text": "1550~1625년 무렵 그린 초상"
+        },
+        "after": true,
+        "caption": "마젤란 초상(세상을 떠난 뒤 그린 것)",
+        "holder": "미국 매리너스 박물관",
+        "source": {
+          "title": "원본 페이지",
+          "url": "https://commons.wikimedia.org/wiki/File:Ferdinand_Magellan.jpg"
+        },
+        "license": "public-domain",
+        "credit": "매리너스 박물관 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "e-magellan-voyage-1522",
@@ -15615,7 +16122,30 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/p-james-watt/main.webp",
+        "main": true,
+        "kind": "portrait",
+        "made": {
+          "year": null,
+          "text": "1790~1810년 무렵 비치가 그린 초상"
+        },
+        "after": false,
+        "caption": "제임스 와트 초상",
+        "holder": "버밍엄 박물관",
+        "source": {
+          "title": "원본 페이지",
+          "url": "https://commons.wikimedia.org/wiki/File:William_Beechey_(1753-1839)_-_James_Watt_(1736%E2%80%931819)_-_1910P6_-_Birmingham_Museums_Trust.jpg"
+        },
+        "license": "public-domain",
+        "credit": "윌리엄 비치, 버밍엄 박물관 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "e-watt-steam-engine-1769",
@@ -15669,7 +16199,30 @@
         "to": "l-eiffel-tower"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/p-eiffel/main.webp",
+        "main": true,
+        "kind": "photo",
+        "made": {
+          "year": null,
+          "text": "1888년 나다르가 찍은 사진"
+        },
+        "after": false,
+        "caption": "귀스타브 에펠 사진",
+        "holder": null,
+        "source": {
+          "title": "원본 페이지",
+          "url": "https://commons.wikimedia.org/wiki/File:Gustave_Eiffel_1888_Nadar2.jpg"
+        },
+        "license": "public-domain",
+        "credit": "사진 나다르(1888)",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "l-eiffel-tower",
@@ -15731,7 +16284,30 @@
         "to": "l-machu-picchu"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/p-pachacuti/main.webp",
+        "main": true,
+        "kind": "artwork",
+        "made": {
+          "year": null,
+          "text": "1615년 무렵 과만 포마가 그린 책 그림"
+        },
+        "after": true,
+        "caption": "과만 포마의 책에 그린 파차쿠티",
+        "holder": "덴마크 왕립도서관",
+        "source": {
+          "title": "원본 페이지",
+          "url": "https://commons.wikimedia.org/wiki/File:Hp_inka9.jpg"
+        },
+        "license": "public-domain",
+        "credit": "과만 포마, 덴마크 왕립도서관 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "n-inca",
@@ -15798,7 +16374,30 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/p-george-washington/main.webp",
+        "main": true,
+        "kind": "portrait",
+        "made": {
+          "year": null,
+          "text": "1795년 길버트 스튜어트가 그리기 시작한 초상"
+        },
+        "after": false,
+        "caption": "조지 워싱턴 초상",
+        "holder": "메트로폴리탄 미술관",
+        "source": {
+          "title": "원본 페이지",
+          "url": "https://www.metmuseum.org/art/collection/search/16584"
+        },
+        "license": "public-domain",
+        "credit": "길버트 스튜어트, 메트로폴리탄 미술관 소장(퍼블릭 도메인)",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "n-usa",
