@@ -1,0 +1,68 @@
+{
+ "source": "Natural Earth 1:10m (ne_10m_land, ne_10m_minor_islands, ne_10m_lakes)",
+ "projection": "web-mercator",
+ "tile": 512,
+ "minZoom": 0,
+ "maxZoom": 6,
+ "base": "base.webp",
+ "sea": "#3088D2",
+ "land": "#F3E9D2",
+ "stats": [
+  {
+   "z": 0,
+   "files": 1,
+   "sea": 0,
+   "land": 0,
+   "coast": 1,
+   "bytes": 30308
+  },
+  {
+   "z": 1,
+   "files": 4,
+   "sea": 0,
+   "land": 0,
+   "coast": 4,
+   "bytes": 77438
+  },
+  {
+   "z": 2,
+   "files": 16,
+   "sea": 0,
+   "land": 0,
+   "coast": 16,
+   "bytes": 191644
+  },
+  {
+   "z": 3,
+   "files": 64,
+   "sea": 3,
+   "land": 4,
+   "coast": 57,
+   "bytes": 468166
+  },
+  {
+   "z": 4,
+   "files": 256,
+   "sea": 43,
+   "land": 29,
+   "coast": 184,
+   "bytes": 1149530
+  },
+  {
+   "z": 5,
+   "files": 1024,
+   "sea": 330,
+   "land": 160,
+   "coast": 534,
+   "bytes": 2830918
+  },
+  {
+   "z": 6,
+   "files": 4096,
+   "sea": 1786,
+   "land": 870,
+   "coast": 1440,
+   "bytes": 7148206
+  }
+ ]
+}

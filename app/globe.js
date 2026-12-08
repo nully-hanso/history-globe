@@ -406,13 +406,39 @@ export function createGlobe(container, handlers) {
     }
   }
 
+  // ---- 타일 바탕(바다·땅 두 색) ----
+  // globe.gl 2.46.2 타일 엔진: 카메라 고도로 단계를 고르고(8/2^i ≤ 고도), 웹 메르카토르 z/x/y를 읽는다.
+  // 타일을 켜면 globe.gl이 바탕 구(globeImageUrl)를 숨긴다. 대신 타일 엔진 안의 검은 안쪽 구(0.99R)에
+  // 바탕 구 재질을 입혀서, 타일이 오기 전·지운 직후 빈 자리에 검정 대신 거친 지도가 보이게 한다(소스로 확인).
+  let tileEngine = null;
+  function findTileEngine() {
+    if (tileEngine) return tileEngine;
+    g.scene().traverse((o) => { if (!tileEngine && 'thresholds' in o && 'tileUrl' in o && o.isGroup) tileEngine = o; });
+    return tileEngine;
+  }
+  function setTiles(t, version) {
+    g.globeImageUrl(version(t.base)); // 밑바탕 그림 → 바탕 구 재질(globeMaterial)에 읽힌다
+    g.globeTileEngineUrl((x, y, l) => version(`${t.dir}${l}/${x}/${y}.webp`))
+      .globeTileEngineMaxLevel(t.maxLevel);
+    const eng = findTileEngine();
+    const back = eng && eng.children.find((o) => o.isMesh && o.material && o.material.isMeshBasicMaterial);
+    if (back) {
+      back.material = g.globeMaterial();
+      back.rotation.y = -Math.PI / 2; // 바탕 구와 같은 방향(본초 자오선이 Z축)
+    } else if (DEV) console.warn('[globe] 타일 엔진 안쪽 구를 못 찾음');
+  }
+  function trimTiles() {
+    const eng = findTileEngine();
+    if (eng && eng.children.length > GLOBE.maxTileMeshes + 1) g.globeTileEngineClearCache();
+  }
+
   function resize(w, h, offsetX, offsetY = 0) {
     g.width(w).height(h).globeOffset([offsetX, offsetY]);
   }
 
   // 카메라 움직임 알림: globe.gl onZoom은 하나만 받으므로 여기서 나눠 준다
   const zoomFns = [];
-  const emitZoom = (pov) => { aimLight(); for (const fn of zoomFns) fn(pov); };
+  const emitZoom = (pov) => { aimLight(); trimTiles(); for (const fn of zoomFns) fn(pov); };
   g.onZoom(emitZoom);
   let flyTimer = 0;
 
@@ -425,7 +451,7 @@ export function createGlobe(container, handlers) {
   }
 
   return {
-    setFeatures, needsFeatures, setEvents, setLabels, setSelected, setSelectedEvent, setTexture, resize, flyTo,
+    setFeatures, needsFeatures, setEvents, setLabels, setSelected, setSelectedEvent, setTexture, setTiles, resize, flyTo,
     pointOfView: () => g.pointOfView(),
     /** 경도·위도 → 지구본 칸 안 화면 좌표 {x, y} */
     screenOf: (lat, lng) => g.getScreenCoords(lat, lng, 0),
