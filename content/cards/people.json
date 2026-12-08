@@ -591,8 +591,8 @@
     "links": [
       {
         "to": "e-gwanggaeto-stele-414",
-        "rel": "took_part",
-        "check": "비석은 죽은 뒤(414) 아들 장수왕이 세움. 링크 대신 가릴 말로 이음"
+        "rel": "honored_in",
+        "note": "414년 아들 장수왕이 아버지의 업적을 새겨 세운 비석"
       },
       {
         "to": "n-goguryeo",
@@ -972,9 +972,12 @@
     ],
     "links": [
       {
-        "to": "e-daegaya-562",
-        "rel": "took_part",
-        "check": "대가야가 합쳐지기 전에 신라로 감. 합병에 함께하지 않음"
+        "to": "n-gaya",
+        "rel": "from"
+      },
+      {
+        "to": "n-silla",
+        "rel": "served"
       }
     ],
     "tags": [
@@ -1292,8 +1295,8 @@
       },
       {
         "to": "e-hwangsanbeol-660",
-        "rel": "took_part",
-        "check": "황산벌에서 싸운 사람은 계백. 의자왕은 사비성에 있었음"
+        "rel": "in_reign",
+        "note": "의자왕 때의 싸움. 싸움터에서 백제군을 이끈 사람은 계백"
       },
       {
         "to": "n-baekje",
@@ -3414,8 +3417,8 @@
       },
       {
         "to": "e-wihwado-1388",
-        "rel": "took_part",
-        "check": "위화도 회군은 이성계가 최영에 맞서 일으킨 일. 최영이 함께한 일이 아님"
+        "rel": "opposed",
+        "note": "요동 정벌을 이끌었고, 이성계의 회군에 맞서다 물러남"
       }
     ],
     "tags": [
@@ -4482,8 +4485,8 @@
     "links": [
       {
         "to": "e-gyeyu-1453",
-        "rel": "took_part",
-        "check": "계유정난으로 자리를 빼앗긴 쪽. '함께했어요'는 맞지 않음"
+        "rel": "lived_through",
+        "note": "계유정난으로 삼촌 수양대군에게 임금 자리를 빼앗김"
       },
       {
         "to": "e-danjong-yeongwol-1457",
@@ -4727,8 +4730,8 @@
     "links": [
       {
         "to": "e-danjong-restoration-1456",
-        "rel": "took_part",
-        "check": "복위 시도에 나선 사람은 사육신. 생육신은 벼슬을 하지 않고 지조를 지킨 사람들"
+        "rel": "related",
+        "note": "복위 시도가 실패한 뒤 벼슬을 하지 않고 단종에 대한 의리를 지킨 여섯 사람"
       }
     ],
     "tags": [
@@ -6442,8 +6445,12 @@
     "links": [
       {
         "to": "e-gyujanggak-1776",
-        "rel": "took_part",
-        "check": "규장각 설치(1776)에 함께했다는 근거 없음(뒤에 규장각 화원으로 일함)"
+        "rel": "served",
+        "note": "1804년에 규장각 차비대령화원이 됨(한국민족문화대백과사전 「김홍도」)",
+        "source": {
+          "title": "한국민족문화대백과사전 「김홍도」",
+          "url": "https://encykorea.aks.ac.kr/Article/E0011079"
+        }
       }
     ],
     "tags": [
@@ -6653,8 +6660,8 @@
     "links": [
       {
         "to": "e-gyujanggak-1776",
-        "rel": "took_part",
-        "check": "설치(1776) 뒤인 1779년부터 규장각 검서관으로 일함. 가릴 말로 이음"
+        "rel": "served",
+        "note": "1779년부터 규장각 검서관으로 책을 바로잡고 펴냄"
       }
     ],
     "tags": [
@@ -6915,8 +6922,8 @@
     "links": [
       {
         "to": "e-hongkyeongnae-1811",
-        "rel": "took_part",
-        "check": "할아버지가 홍경래의 난 때 항복한 일과 이어짐. 본인이 함께한 일이 아님"
+        "rel": "related",
+        "note": "할아버지 김익순이 홍경래의 난 때 항복한 일로 집안이 어려워짐"
       }
     ],
     "tags": [
@@ -7191,13 +7198,7 @@
         ]
       }
     ],
-    "links": [
-      {
-        "to": "e-haengju-1593",
-        "rel": "took_part",
-        "check": "행주 대첩 승병은 처영이 이끈 것으로 알려짐(추정). 사명 대사 참가 근거 못 찾음"
-      }
-    ],
+    "links": [],
     "tags": [
       "era:joseon2",
       "song:40",
@@ -7318,8 +7319,8 @@
     "links": [
       {
         "to": "e-daehan-empire-1897",
-        "rel": "took_part",
-        "check": "대한제국 선포(1897) 전인 1895년에 세상을 떠남"
+        "rel": "honored_in",
+        "note": "1895년에 세상을 떠났고, 1897년 대한제국을 세울 때 '황후'로 올려짐"
       }
     ],
     "tags": [
@@ -7366,8 +7367,8 @@
     "links": [
       {
         "to": "e-eulsa-1905",
-        "rel": "took_part",
-        "check": "을사늑약에 맞서 의병을 일으킨 사람. '함께했어요'는 거꾸로"
+        "rel": "opposed",
+        "note": "을사늑약에 반대하고 의병을 일으킴"
       }
     ],
     "tags": [
@@ -8799,8 +8800,8 @@
       },
       {
         "to": "e-moscow-conference-1945",
-        "rel": "took_part",
-        "check": "회의 결정(신탁 통치)에 반대한 사람. '함께했어요'는 거꾸로"
+        "rel": "opposed",
+        "note": "회의에서 정한 신탁 통치에 반대함"
       }
     ],
     "tags": [
@@ -8860,8 +8861,8 @@
       },
       {
         "to": "e-provisional-government-1919",
-        "rel": "took_part",
-        "check": "1931년에 한인 애국단에 들어감. 1919년 수립에 함께하지 않음"
+        "rel": "served",
+        "note": "1931년 임시 정부의 한인 애국단에 들어가 활동"
       }
     ],
     "tags": [
@@ -9306,8 +9307,8 @@
       },
       {
         "to": "e-provisional-government-1919",
-        "rel": "took_part",
-        "check": "상하이에서 독립운동가 가족을 도운 것은 수립 뒤의 일"
+        "rel": "served",
+        "note": "상하이에서 임시 정부 독립운동가 가족들을 돌봄"
       }
     ],
     "tags": [
@@ -9676,8 +9677,8 @@
     "links": [
       {
         "to": "e-hunminjeongeum-1446",
-        "rel": "took_part",
-        "check": "반포(1446)가 아니라 훈민정음 해례본을 지킨 사람. 가릴 말로 이음"
+        "rel": "kept",
+        "note": "훈민정음을 만든 뜻과 원리를 적은 『훈민정음 해례본』을 모아 지킴"
       }
     ],
     "tags": [
@@ -9953,8 +9954,8 @@
     "links": [
       {
         "to": "e-korean-war-1950",
-        "rel": "took_part",
-        "check": "전쟁 때 피란을 다닌 화가. '함께했어요'는 맞지 않음. 가릴 말로 이음"
+        "rel": "lived_through",
+        "note": "전쟁 때 피란을 다니며 그림을 그림"
       }
     ],
     "tags": [

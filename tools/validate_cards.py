@@ -14,7 +14,7 @@ import sys
 sys.dont_write_bytecode = True
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from cards_lib import (CARDS, IMAGE_KINDS, IMAGE_USES, LICENSES, MORE_KINDS, PREFIX, REGIONS, RELS, ROOT,  # noqa
+from cards_lib import (ALIVE_RELS, CARDS, IMAGE_KINDS, IMAGE_USES, LICENSES, MORE_KINDS, PREFIX, REGIONS, RELS, ROOT,  # noqa
                        load, load_cards)
 
 ID_RE = re.compile(r"^[a-z]-[a-z0-9]+(-[a-z0-9]+)*$")
@@ -160,7 +160,7 @@ def validate(cards):
                 E.append(f"{cid}: 링크 → {to}가 없는 카드예요")
                 continue
             if rel not in RELS:
-                E.append(f"{cid}: rel '{rel}'는 목록(8개) 밖")
+                E.append(f"{cid}: rel '{rel}'는 목록 밖")
                 continue
             src_t, dst_t = RELS[rel][0], RELS[rel][1]
             if t not in src_t or tgt["type"] not in dst_t:
@@ -172,7 +172,9 @@ def validate(cards):
             if ln.get("check"):
                 W.append(f"{cid} → {to}: 확인할 링크 — {ln['check']}")
             sink = W if (ln.get("note") or ln.get("check")) else E
-            if t == "person" and tgt["type"] == "event" and tw.get("from") is not None:
+            if rel == "related" and not ln.get("note"):
+                E.append(f"{cid}: related 링크({to})에는 어떻게 이어지는지 note가 있어야 해요")
+            if rel in ALIVE_RELS and t == "person" and tgt["type"] == "event" and tw.get("from") is not None:
                 y = tw["from"]
                 if cw.get("from") is not None and y < cw["from"]:
                     sink.append(f"{cid}: 태어나기 전({cw['from']}) 사건 {to}({y})에 {rel}")

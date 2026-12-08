@@ -24,7 +24,19 @@ RELS = {
     "built": ({"person", "nation"}, {"place"}, "지었어요", "지은 사람·나라"),
     "happened_at": ({"event"}, {"place"}, "여기서 일어났어요", "여기서 일어난 일"),
     "met": ({"person"}, {"person"}, "만났어요·겨뤘어요", "만났어요·겨뤘어요"),
+    # 2026-12-08 추가: 정보를 빼지 않고 사실에 맞는 관계로 잇기 (사용자 결정)
+    "opposed": ({"person"}, {"event"}, "맞섰어요", "맞선 사람"),
+    "lived_through": ({"person"}, {"event"}, "겪었어요", "겪은 사람"),
+    "in_reign": ({"person"}, {"event"}, "이 임금 때 일어났어요", "그때 임금"),
+    "served": ({"person"}, {"event", "place", "nation"}, "힘을 보탰어요", "힘을 보탠 사람"),
+    "kept": ({"person"}, {"event", "place"}, "지켰어요", "지킨 사람"),
+    "honored_in": ({"person"}, {"event", "place"}, "기려졌어요", "기린 사람"),
+    "from": ({"person"}, {"nation"}, "이 나라 사람이에요", "이 나라 사람"),
+    "related": ({"person", "event", "place", "nation"}, {"person", "event", "place", "nation"},
+                "이어져 있어요", "이어져 있어요"),
 }
+# 인물이 살아 있을 때 일어난 일이어야 하는 관계
+ALIVE_RELS = {"led", "took_part", "made", "opposed", "lived_through", "in_reign"}
 LICENSES = {"public-domain", "CC0", "CC BY 4.0", "CC BY-SA 4.0", "CC BY 3.0", "CC BY-SA 3.0", "CC BY 2.0",
             "CC BY-SA 2.0", "공공누리 제1유형", "공공누리 제2유형", "공공누리 제3유형", "공공누리 제4유형", "own"}
 IMAGE_KINDS = {"photo", "portrait", "artwork", "relic", "map", "illustration"}

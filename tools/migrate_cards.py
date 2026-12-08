@@ -186,25 +186,29 @@ REL_FIX = {
              ("p-na-un-gyu", "e-arirang-1926"), ("p-jang-gi-ryeo", "e-bokeum-hospital-1951"),
              ("p-yu-ilhan", "e-yuhan-1926")],
 }
-# '함께했어요'가 사실과 맞지 않아 빼기를 권하는 링크 (사용자 확인 전까지 남겨 두고 check 표시)
-LINK_CHECK = {
-    ("p-gwanggaeto", "e-gwanggaeto-stele-414"): "비석은 죽은 뒤(414) 아들 장수왕이 세움. 링크 대신 가릴 말로 이음",
-    ("p-myeongseong-hwanghu", "e-daehan-empire-1897"): "대한제국 선포(1897) 전인 1895년에 세상을 떠남",
-    ("p-jeon-hyeongpil", "e-hunminjeongeum-1446"): "반포(1446)가 아니라 훈민정음 해례본을 지킨 사람. 가릴 말로 이음",
-    ("p-ureuk", "e-daegaya-562"): "대가야가 합쳐지기 전에 신라로 감. 합병에 함께하지 않음",
-    ("p-uija", "e-hwangsanbeol-660"): "황산벌에서 싸운 사람은 계백. 의자왕은 사비성에 있었음",
-    ("p-choe-yeong", "e-wihwado-1388"): "위화도 회군은 이성계가 최영에 맞서 일으킨 일. 최영이 함께한 일이 아님",
-    ("p-saengyuksin", "e-danjong-restoration-1456"): "복위 시도에 나선 사람은 사육신. 생육신은 벼슬을 하지 않고 지조를 지킨 사람들",
-    ("p-gim-hongdo", "e-gyujanggak-1776"): "규장각 설치(1776)에 함께했다는 근거 없음(뒤에 규장각 화원으로 일함)",
-    ("p-bak-jega", "e-gyujanggak-1776"): "설치(1776) 뒤인 1779년부터 규장각 검서관으로 일함. 가릴 말로 이음",
-    ("p-gim-byeongyeon", "e-hongkyeongnae-1811"): "할아버지가 홍경래의 난 때 항복한 일과 이어짐. 본인이 함께한 일이 아님",
-    ("p-samyeong", "e-haengju-1593"): "행주 대첩 승병은 처영이 이끈 것으로 알려짐(추정). 사명 대사 참가 근거 못 찾음",
-    ("p-choe-ikhyeon", "e-eulsa-1905"): "을사늑약에 맞서 의병을 일으킨 사람. '함께했어요'는 거꾸로",
-    ("p-gim-gu", "e-moscow-conference-1945"): "회의 결정(신탁 통치)에 반대한 사람. '함께했어요'는 거꾸로",
-    ("p-i-bongchang", "e-provisional-government-1919"): "1931년에 한인 애국단에 들어감. 1919년 수립에 함께하지 않음",
-    ("p-jo-maria", "e-provisional-government-1919"): "상하이에서 독립운동가 가족을 도운 것은 수립 뒤의 일",
-    ("p-i-jungseop", "e-korean-war-1950"): "전쟁 때 피란을 다닌 화가. '함께했어요'는 맞지 않음. 가릴 말로 이음",
-    ("p-danjong", "e-gyeyu-1453"): "계유정난으로 자리를 빼앗긴 쪽. '함께했어요'는 맞지 않음",
+# '함께했어요'가 사실과 맞지 않던 링크 → 사실에 맞는 관계로 (사용자 결정 2026-12-08: 빼지 말고 잇는 방식을 늘림)
+# 값: (새 rel, note) — rel이 None이면 근거가 없어 뺀다
+LINK_FIX = {
+    ("p-gwanggaeto", "e-gwanggaeto-stele-414"): ("honored_in", "414년 아들 장수왕이 아버지의 업적을 새겨 세운 비석"),
+    ("p-myeongseong-hwanghu", "e-daehan-empire-1897"): ("honored_in", "1895년에 세상을 떠났고, 1897년 대한제국을 세울 때 '황후'로 올려짐"),
+    ("p-jeon-hyeongpil", "e-hunminjeongeum-1446"): ("kept", "훈민정음을 만든 뜻과 원리를 적은 『훈민정음 해례본』을 모아 지킴"),
+    ("p-ureuk", "e-daegaya-562"): (None, "대가야가 합쳐지기 전에 신라로 감 → 가야 사람(from), 신라에 힘을 보탬(served)으로 이음"),
+    ("p-uija", "e-hwangsanbeol-660"): ("in_reign", "의자왕 때의 싸움. 싸움터에서 백제군을 이끈 사람은 계백"),
+    ("p-choe-yeong", "e-wihwado-1388"): ("opposed", "요동 정벌을 이끌었고, 이성계의 회군에 맞서다 물러남"),
+    ("p-saengyuksin", "e-danjong-restoration-1456"): ("related", "복위 시도가 실패한 뒤 벼슬을 하지 않고 단종에 대한 의리를 지킨 여섯 사람"),
+    ("p-gim-hongdo", "e-gyujanggak-1776"): ("served", "1804년에 규장각 차비대령화원이 됨(한국민족문화대백과사전 「김홍도」)"),
+    ("p-bak-jega", "e-gyujanggak-1776"): ("served", "1779년부터 규장각 검서관으로 책을 바로잡고 펴냄"),
+    ("p-gim-byeongyeon", "e-hongkyeongnae-1811"): ("related", "할아버지 김익순이 홍경래의 난 때 항복한 일로 집안이 어려워짐"),
+    ("p-samyeong", "e-haengju-1593"): (None, "행주 싸움 승병은 처영이 이끎. 사명 대사가 함께했다는 기록을 찾지 못해 뺌"),
+    ("p-choe-ikhyeon", "e-eulsa-1905"): ("opposed", "을사늑약에 반대하고 의병을 일으킴"),
+    ("p-gim-gu", "e-moscow-conference-1945"): ("opposed", "회의에서 정한 신탁 통치에 반대함"),
+    ("p-i-bongchang", "e-provisional-government-1919"): ("served", "1931년 임시 정부의 한인 애국단에 들어가 활동"),
+    ("p-jo-maria", "e-provisional-government-1919"): ("served", "상하이에서 임시 정부 독립운동가 가족들을 돌봄"),
+    ("p-i-jungseop", "e-korean-war-1950"): ("lived_through", "전쟁 때 피란을 다니며 그림을 그림"),
+    ("p-danjong", "e-gyeyu-1453"): ("lived_through", "계유정난으로 삼촌 수양대군에게 임금 자리를 빼앗김"),
+}
+LINK_SOURCE = {
+    ("p-gim-hongdo", "e-gyujanggak-1776"): {"title": "한국민족문화대백과사전 「김홍도」", "url": "https://encykorea.aks.ac.kr/Article/E0011079"},
 }
 # 사실은 맞지만 연도 검사에 걸리는 링크: 설명을 붙여 경고로만
 LINK_NOTE = {
@@ -221,6 +225,8 @@ NEW_LINKS = {
               ("p-gongmin", "n-goryeo"), ("p-jeongjong", "n-joseon"), ("p-taejong", "n-joseon"),
               ("p-sejong", "n-joseon"), ("p-munjong", "n-joseon"), ("p-danjong", "n-joseon"), ("p-sejo", "n-joseon"),
               ("p-yeongjo", "n-joseon"), ("p-jeongjo", "n-joseon"), ("p-gojong", "n-joseon")],
+    "from": [("p-ureuk", "n-gaya")],
+    "served": [("p-ureuk", "n-silla")],
 }
 # 링크 대신(또는 링크와 함께) 가릴 말로 잇기
 HIDDEN_ADD = {
@@ -459,13 +465,22 @@ def main():
             else:
                 links.append({"to": eid, "rel": "took_part"})
         relmap = {(pid, to): rel for rel, pairs in REL_FIX.items() for pid, to in pairs}
+        kept = []
         for ln in links:
             key = (p["id"], ln["to"])
             ln["rel"] = relmap.get(key, ln["rel"])
-            if key in LINK_CHECK:
-                ln["check"] = LINK_CHECK[key]
+            if key in LINK_FIX:
+                rel, why = LINK_FIX[key]
+                if rel is None:
+                    note(f"- 링크를 뺐어요: {p['name_ko']} → {ln['to']} ({why})")
+                    continue
+                ln["rel"], ln["note"] = rel, why
             if key in LINK_NOTE:
                 ln["note"] = LINK_NOTE[key]
+            if key in LINK_SOURCE:
+                ln["source"] = LINK_SOURCE[key]
+            kept.append(ln)
+        links = kept
         for rel, pairs in NEW_LINKS.items():
             links += [{"to": to, "rel": rel} for pid, to in pairs if pid == p["id"]]
         c["links"] = links
