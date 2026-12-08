@@ -3,7 +3,8 @@
   "prefixes": {
     "era": "한국사 시대",
     "song": "노래(100명, 40명)",
-    "page": "지금 그 화면에 나오는 것(옮기는 동안)"
+    "page": "지금 그 화면에 나오는 것(옮기는 동안)",
+    "world": "세계 인물 고르기 지역(9곳)"
   },
   "values": {
     "song": [
@@ -12,6 +13,17 @@
     ],
     "page": [
       "korea"
-    ]
+    ],
+    "world": {
+      "china": "중국",
+      "mongol-tibet-japan": "몽골·티베트·일본",
+      "south-asia": "남아시아",
+      "southeast-asia": "동남아시아",
+      "west-asia": "서아시아",
+      "africa": "아프리카",
+      "mediterranean": "고대 지중해",
+      "europe": "유럽",
+      "americas": "아메리카"
+    }
   }
 }
