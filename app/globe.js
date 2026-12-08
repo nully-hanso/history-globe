@@ -205,6 +205,8 @@ export function createGlobe(container, handlers) {
     down = null;
     if (!d || e.pointerId !== d.id || performance.now() - d.t > TAP_MS) return;
     if (Math.hypot(e.clientX - d.x, e.clientY - d.y) > TAP_MOVE_PX) return;
+    const hit = pinAt(e.clientX, e.clientY);
+    if (hit) { tapPin(hit.id, hit.el); return; }
     const r = container.getBoundingClientRect();
     const coords = g.toGlobeCoords(e.clientX - r.left, e.clientY - r.top);
     // 지구 밖(우주)을 누르면 coords가 없다. 작은 나라 고르기를 돕도록 화면 자리도 함께 넘긴다
@@ -271,6 +273,33 @@ export function createGlobe(container, handlers) {
     }
   }
 
+  /** 화면 자리(clientX/Y) 가까이(손가락 폭)의 보이는 핀. 묶음에 숨은 핀은 빼고, 고른 핀·가까운 핀 먼저 */
+  const PIN_HIT = 24;
+  function pinAt(cx, cy) {
+    let best = null;
+    for (const pin of pins.values()) {
+      const el = pin.el;
+      if (!el.isConnected || el.classList.contains('in-cluster')) continue;
+      const dot = el.querySelector('.pin-dot');
+      const r = (dot || el).getBoundingClientRect();
+      if (!r.width) continue; // 지구 뒤로 넘어가 숨은 핀
+      if (el.style.display === 'none' || getComputedStyle(el).visibility === 'hidden') continue;
+      const d = Math.hypot(cx - (r.left + r.width / 2), cy - (r.top + r.height / 2));
+      const reach = Math.max(PIN_HIT, r.width / 2 + 6);
+      if (d <= reach && (!best || d < best.d)) best = { id: pin.id, el, d };
+    }
+    return best;
+  }
+  function tapPin(id, el) {
+    const pin = pins.get(id);
+    // 묶음 머리 핀이면 묶음 전체를 알린다(main.js가 목록으로 펼친다)
+    if (pin && pin.group && pin.group.length > 1 && handlers.onClusterTap) {
+      const dot = el.querySelector('.pin-dot') || el;
+      const r = dot.getBoundingClientRect();
+      handlers.onClusterTap(pin.group.slice(), { x: r.left + r.width / 2, y: r.top + r.height / 2 });
+    } else handlers.onEventTap(id);
+  }
+
   function makePin(ev) {
     const el = document.createElement('button');
     el.type = 'button';
@@ -286,17 +315,12 @@ export function createGlobe(container, handlers) {
     count.className = 'pin-count';
     dot.appendChild(count);
     el.append(dot, label);
-    el.style.pointerEvents = 'auto';
-    // 지구본 쪽 클릭 처리로 넘어가지 않게 막는다
-    el.addEventListener('pointerdown', (e) => e.stopPropagation());
+    // 손가락은 핀에 걸리지 않고 지구본(캔버스)으로 바로 간다: 두 손가락 확대 중에 핀이 눌리지 않게.
+    // 핀 누르기는 아래 탭 처리(한 손가락, 거의 안 움직임)에서 화면 자리로 찾는다. 키보드(Enter)는 click으로.
+    el.style.pointerEvents = 'none';
     el.addEventListener('click', (e) => {
       e.stopPropagation();
-      const pin = pins.get(ev.id);
-      // 묶음 머리 핀이면 묶음 전체를 알린다(main.js가 목록으로 펼친다)
-      if (pin && pin.group && pin.group.length > 1 && handlers.onClusterTap) {
-        const r = el.getBoundingClientRect();
-        handlers.onClusterTap(pin.group.slice(), { x: r.left + r.width / 2, y: r.top + r.height / 2 });
-      } else handlers.onEventTap(ev.id);
+      tapPin(ev.id, el);
     });
     return el;
   }
