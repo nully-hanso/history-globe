@@ -7,8 +7,9 @@
 
 import { DEV, versioned } from './config.js';
 import { checkVersion, preventPageGestures, showFatal, enableDragScroll } from './shell.js';
-import { splitText, metaLine, relatedOf, coloredIds, loadCardState, saveCardState, RELS } from './card.js';
+import { splitText, metaLine, coloredIds, loadCardState, saveCardState, RELS } from './card.js';
 import { createCardBox } from './cardbox.js';
+import { makeLinker } from './cardlinks.js';
 import { createModelViewer, hasModel } from './model3d.js';
 import { silhouetteSvg } from './nopic.js';
 import { loadNationMaps, nationMapOf, nationMapEl } from './nationmap.js';
@@ -99,6 +100,7 @@ let modelFor = null;    // 지금 칸 안에 올린 카드 id
 let picMode = false;    // 사용자가 '그림으로'를 골랐으면 3D를 띄우지 않는다(묶음 안에서 유지)
 
 const visible = (c) => c.reviewed === true || DEV;
+let linksOf = () => [];
 const lookup = (id) => {
   const c = byId.get(id);
   return c && visible(c) ? c : null;
@@ -380,6 +382,7 @@ function renderInfo(c) {
         chip.classList.add('open');
         chip.setAttribute('aria-label', part.hide);
         renderPic(c); // 남은 말 수
+        renderRels();
         return;
       }
       if (hd.to && lookup(hd.to)) select(hd.to);
@@ -390,20 +393,26 @@ function renderInfo(c) {
   box.append(text);
 
   // 이어진 카드: 누르면 그 카드로(묶음이 다르면 묶음도 바뀐다)
-  const rel = relatedOf(c, rels).filter((r) => lookup(r.id));
-  if (rel.length) {
-    const row = el('div', 'cbrels');
-    for (const r of rel.slice(0, 10)) {
+  // 저장된 관계 + 때·곳으로 계산한 연결(app/cardlinks.js). 가린 말의 답이 되는 카드는 그 말을 열 때까지 숨긴다
+  const relRow = el('div', 'cbrels');
+  function renderRels() {
+    const shut = hidden.filter((_, i) => !st.opened.has(i));
+    const spoils = (o) => shut.some((h) => h.to === o.id || ((h.text || '').length >= 2 && (o.name_ko.includes(h.text) || h.text.includes(o.name_ko))));
+    const rel = linksOf(c).flatMap((g) => g.items).filter((r) => lookup(r.id) && !spoils(lookup(r.id)));
+    relRow.replaceChildren();
+    relRow.hidden = !rel.length;
+    for (const r of rel) {
       const o = lookup(r.id);
       const b = el('button', `cbrel t-${o.type}`);
       b.type = 'button';
       if (r.word) b.append(el('em', null, r.word));
       b.append(o.name_ko);
       b.addEventListener('click', () => select(o.id));
-      row.append(b);
+      relRow.append(b);
     }
-    box.append(row);
   }
+  renderRels();
+  box.append(relRow);
 
   const acts = el('div', 'cbacts');
   const openBtn = el('button', 'cardbox-btn primary', '🃏 카드 열기');
@@ -531,6 +540,7 @@ async function main() {
   for (const c of raw.cards || []) if (c && typeof c.id === 'string' && !byId.has(c.id)) byId.set(c.id, c);
   if (raw.rels && typeof raw.rels === 'object') rels = { ...RELS, ...raw.rels };
   if (raw.tags && typeof raw.tags === 'object') tags = raw.tags;
+  linksOf = makeLinker(() => byId.values(), { rels, visible });
   const alias = raw.alias || {};
 
   // 나라 지도 조각: 다 읽으면 카드 줄과 지금 카드를 다시 그린다(먼저 다른 카드부터 보이게 기다리지 않음)
@@ -561,6 +571,7 @@ async function main() {
   cardBox = createCardBox($('cardBox'), {
     lookup,
     rels: () => rels,
+    linksOf: (c) => linksOf(c),
     hasModel,
     onModel: (c) => modelViewer.open(c),
     onGlobe: (c) => { location.href = `index.html?card=${encodeURIComponent(c.id)}`; },

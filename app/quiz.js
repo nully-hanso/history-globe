@@ -1,7 +1,10 @@
 // 퀴즈: 국기·수도·랜드마크·한국사 인물. 세 개 중 하나를 고른다.
 // - 오늘의 문제: 날짜로 정해지는 5문제(하루에 한 번, 다 풀면 스티커 하나).
 // - 갈래별 10문제: 7개 이상 맞히면 스티커 하나(이번 판에 맞힌 카드 중에서 고른다).
-// - 답하면 문제 카드가 제자리에서 뒤집혀 '정답 카드'가 된다. 카드를 누르면 뒷면(설명·시대 지도)이 나온다.
+// - 답하면 문제 칸이 제자리에서 뒤집혀 정답이 된다. 누르면 카드 모아보기·지구본과 같은 큰 카드(app/card.js)가 열리고,
+//   거기서 이어진 카드로 넘나든다. 나라 카드는 아래에 '옛날에는 어땠을까?' 시대 지도가 붙는다.
+//   (카드 합본이 없을 때만 옛 퀴즈 카드 뒷면을 쓴다)
+// - 판이 끝나면 '나온 카드 다시 보기'(틀린 카드 먼저)가 큰 단추.
 // - 카드 모음(한 번이라도 맞힌 카드), 오답노트(두 번 연달아 맞히면 졸업), 스티커판 3개(지도판·시대판·자유판).
 // - 문제 고르기는 기억 주기(app/srs.js): 틀린 문제는 곧 다시(같은 판에서도 몇 문제 뒤 한 번 더), 맞힌 문제는 점점 길게 쉬었다가.
 // - 순위표·연속 일수는 넣지 않는다(6살용). 기록은 이 기기에만(localStorage 'hg-quiz', v:2).
@@ -11,6 +14,10 @@ import { versioned } from './config.js';
 import { checkVersion, preventPageGestures } from './shell.js';
 import { quizFromCards } from './quizcards.js';
 import { silhouetteSvg } from './nopic.js';
+import { loadNationMaps, nationMapOf, nationMapEl } from './nationmap.js';
+import { createCardBox } from './cardbox.js';
+import { makeLinker } from './cardlinks.js';
+import { RELS } from './card.js';
 import { cleanSrs, seedFromWrong, review, planRound, dueCount, dueText, srsKey } from './srs.js';
 
 const $ = (id) => document.getElementById(id);
@@ -19,7 +26,7 @@ const STORE_V = 2;
 const STICKERS = ['🦁', '🐯', '🐼', '🦊', '🐳', '🦄', '🐢', '🦉', '🐬', '🦒', '🐘', '🦋', '🚀', '🏰', '🗽', '🗼', '🛕', '🏯', '⛩️', '🗿', '🌋', '🧭', '🛶', '⛵', '🚂', '✈️', '🎈', '🌈', '⭐', '🌍'];
 const RM = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const D = { countries: [], landmarks: [], lmFull: new Map(), people: [], eras: [], kEras: [] };
+const D = { countries: [], landmarks: [], lmFull: new Map(), people: [], eras: [], kEras: [], cards: new Map(), rels: RELS };
 
 // ---------- 기록 ----------
 // v1: { stickers:[이모지], daily }  →  v2: 그대로 두고 칸을 더한다(옛 스티커는 '보너스 스티커'로 자유판에서 쓴다).
@@ -547,8 +554,26 @@ function cardBack(ref, box) {
     box.appendChild(a);
   }
 }
-/** 뒤집히는 카드. 누르면(링크·버튼·슬라이더 말고) 뒤집힌다 */
+/** 카드 합본에 이 문제의 큰 카드가 있나 */
+const hasBigCard = (ref) => { const id = cardIdOf(ref); return !!(id && lookupCard(id)); };
+/** 정답 칸. 큰 카드가 있으면 누르면 큰 카드가 열리고(open), 없으면 옛 뒷면으로 뒤집힌다(flip) */
 function cardView(ref, cls = '') {
+  if (!cls.includes('modal') && hasBigCard(ref)) {
+    const card = el('div', `qcv ${cls}`);
+    card.tabIndex = 0;
+    card.setAttribute('role', 'button');
+    card.setAttribute('aria-label', `${refName(ref)} 카드 보기`);
+    const face = el('div');
+    cardFront(ref, face);
+    face.querySelector('.qcv-hint').textContent = '눌러서 카드 보기 🃏';
+    card.appendChild(face);
+    const open = () => openCard(ref);
+    card.addEventListener('click', open);
+    card.addEventListener('keydown', (e) => {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target === card) { e.preventDefault(); open(); }
+    });
+    return { el: card, flip: open, big: true };
+  }
   const card = el('div', `qcv ${cls}`);
   card.tabIndex = 0;
   card.setAttribute('role', 'button');
@@ -593,13 +618,64 @@ function overlay(cls, label) {
   overlayEl = o;
   return box;
 }
-function openCard(ref) {
+/** 퀴즈 문제 카드 → 카드 합본의 카드 id(나라 카드·장소 카드·인물 카드) */
+function cardIdOf(ref) {
+  if (!ref) return null;
+  if (ref.kind === 'country') return countryBy(ref.id)?.id || null;
+  if (ref.kind === 'landmark') return landmarkBy(ref.id)?.card || D.lmFull.get(ref.id)?.card || null;
+  if (ref.kind === 'person') return personBy(ref.id)?.id || null;
+  return null;
+}
+const quizCardIds = () => new Set([...D.countries.map((c) => c.id), ...D.landmarks.map((l) => l.card), ...D.people.map((p) => p.id)]);
+let quizIds = new Set();
+/** 큰 카드에서 열어도 되는 카드: 검토된 카드 + 퀴즈에 나오는 카드(국기·수도 문제의 나라는 검토 전이어도 낸다) */
+function lookupCard(id) {
+  const c = D.cards.get(id);
+  return c && (c.reviewed === true || quizIds.has(id)) ? c : null;
+}
+let cardBox = null;
+function ensureCardBox() {
+  if (cardBox || !D.cards.size) return cardBox;
+  let root = document.getElementById('cardBox');
+  if (!root) { root = el('div'); root.id = 'cardBox'; root.hidden = true; document.body.appendChild(root); }
+  cardBox = createCardBox(root, {
+    lookup: lookupCard,
+    rels: () => D.rels,
+    linksOf: makeLinker(() => D.cards.values(), { rels: D.rels, visible: (c) => c.reviewed === true }),
+    // 그림 없는 카드의 빈 자리: 인물은 실루엣, 나라는 시대 지도 조각(카드 모아보기와 같게)
+    placeholder: (c) => (c.type === 'person' ? silhouetteSvg() : c.type === 'nation' && nationMapOf(c.id) ? nationMapEl(c.id, { caption: true }) : null),
+    onGlobe: (c) => { location.href = `index.html?card=${encodeURIComponent(c.id)}`; },
+    onShow: () => {},
+    // 나라 카드: 아래에 '옛날에는 어땠을까?' 시대 지도(퀴즈에만 있던 것)
+    extra: (c) => {
+      if (c.type !== 'nation' || !c.iso) return null;
+      const k = countryBy(c.iso);
+      if (!k || !REG.index) return null;
+      const map = el('div', 'qera qera-box');
+      map.appendChild(el('p', 'qera-loading', ''));
+      eraMap(k, map);
+      return map;
+    },
+  });
+  return cardBox;
+}
+/** 카드 열기. queue(카드 ref 목록)를 주면 '다음 카드'로 차례로 본다 */
+function openCard(ref, queue = null) {
   if (!refExists(ref)) return;
-  const box = overlay('qcard-modal', `${refName(ref)} 카드`);
+  const id = cardIdOf(ref);
+  const box = id && lookupCard(id) && ensureCardBox();
+  if (box) {
+    closeOverlay();
+    const ids = queue ? queue.map(cardIdOf).filter((x) => x && lookupCard(x)) : null;
+    box.open(lookupCard(id), ids ? { queue: ids } : {});
+    return;
+  }
+  // 카드 합본이 없을 때(옛 파일로 돌아간 경우): 옛 퀴즈 카드
+  const ov = overlay('qcard-modal', `${refName(ref)} 카드`);
   const cv = cardView(ref, 'modal');
   const row = el('div', 'qrow');
   row.append(btn('qbtn ghost', '↻ 뒤집기', cv.flip), btn('qbtn', '닫기', closeOverlay));
-  box.append(cv.el, row);
+  ov.append(cv.el, row);
   cv.el.focus();
 }
 function confirmBox(text, sub, yes, no, onYes) {
@@ -666,6 +742,7 @@ function play(mode, n, seed, isDaily = false) {
   let i = 0;
   let score = 0;
   const rightCards = [];
+  const seen = []; // 이번 판에 나온 카드 { kind, id, right } (끝에 '나온 카드 다시 보기')
   const base = qs.length; // 다시 묻는 문제(retry)는 점수에 넣지 않는다
   const need = Math.ceil(base * 0.7);
 
@@ -739,6 +816,7 @@ function play(mode, n, seed, isDaily = false) {
         if (right) collect(q.card);
       } else {
         if (right) { score++; rightCards.push(q.card); collect(q.card); }
+        if (!seen.some((x) => x.kind === q.card.kind && x.id === q.card.id)) seen.push({ ...q.card, right });
         noteResult(q.kind, q.id, right);
         review(store.srs, q.kind, q.id, right, Date.now());
         if (!right) {
@@ -765,7 +843,7 @@ function play(mode, n, seed, isDaily = false) {
       const cv = cardView(q.card, 'in-stage');
       const last = i + 1 >= qs.length;
       const row = el('div', 'qa-row');
-      const flipB = btn('qbtn ghost', '↻ 뒤집기', cv.flip, '카드 뒤집기');
+      const flipB = cv.big ? btn('qbtn ghost', '🃏 카드 보기', cv.flip, `${refName(q.card)} 카드 보기`) : btn('qbtn ghost', '↻ 뒤집기', cv.flip, '카드 뒤집기');
       flipB.disabled = true;
       const next = btn('qbtn big next', last ? '결과 보기 ›' : '다음 ›', () => { i++; if (i < qs.length) show(); else result(); }, last ? '결과 보기' : '다음 문제');
       row.append(flipB, next);
@@ -820,10 +898,29 @@ function play(mode, n, seed, isDaily = false) {
     } else if (!isDaily && mode !== 'note') {
       pickArea.appendChild(el('p', 'qresult-sub', `${base}문제 중 ${need}개 이상 맞히면 스티커를 받아요. 다시 해 볼까요?`));
     }
-    if (!isDaily && mode !== 'note') row.appendChild(btn('qbtn big', '한 번 더', () => play(mode, n)));
-    if (mode === 'note' && store.wrong.length) row.appendChild(btn('qbtn big', '오답노트 보기', noteBook));
-    row.appendChild(btn('qbtn big ghost', '퀴즈 처음으로', home));
-    card.appendChild(row);
+    // 나온 카드 다시 보기: 틀린 카드 먼저. 큰 단추는 이것 하나, 나머지는 작게
+    const again = [...seen.filter((x) => !x.right), ...seen.filter((x) => x.right)].filter(refExists);
+    if (again.length) {
+      const sec = el('div', 'qagain');
+      sec.appendChild(el('p', 'qagain-t', again.some((x) => !x.right) ? '이번에 나온 카드 (틀린 카드 먼저)' : '이번에 나온 카드'));
+      const strip = el('div', 'qagain-strip');
+      for (const x of again) {
+        const b = el('button', `qtile qagain-tile${x.right ? '' : ' was-wrong'}`);
+        b.type = 'button';
+        b.setAttribute('aria-label', `${refName(x)} 카드 보기${x.right ? '' : ', 틀린 문제'}`);
+        b.append(tileVisual(x), el('span', 'qtile-name', refName(x)));
+        b.addEventListener('click', () => openCard(x, again));
+        strip.appendChild(b);
+      }
+      sec.appendChild(strip);
+      card.appendChild(sec);
+      row.appendChild(btn('qbtn big', '🃏 나온 카드 다시 보기', () => openCard(again[0], again)));
+    }
+    const small = el('div', 'qrow qrow-small');
+    if (!isDaily && mode !== 'note') small.appendChild(btn('qbtn ghost', '한 번 더 풀기', () => play(mode, n)));
+    if (mode === 'note' && store.wrong.length) small.appendChild(btn('qbtn ghost', '오답노트 보기', noteBook));
+    small.appendChild(btn('qbtn ghost', '퀴즈 처음으로', home));
+    card.append(row, small);
     main.appendChild(card);
   }
 
@@ -1414,12 +1511,18 @@ async function boot() {
       ]);
       q = { countries: c.countries, landmarks: l.landmarks, people: p, lmFull: new Map((Array.isArray(lf) ? lf : []).filter((x) => x && x.id).map((x) => [x.id, x])) };
     }
+    if (cards && Array.isArray(cards.cards)) {
+      for (const c of cards.cards) if (c && typeof c.id === 'string' && !D.cards.has(c.id)) D.cards.set(c.id, c);
+      if (cards.rels && typeof cards.rels === 'object') D.rels = { ...RELS, ...cards.rels };
+      loadNationMaps(versioned).catch(() => {});
+    }
     D.countries = q.countries;
     D.landmarks = q.landmarks;
     D.people = q.people.filter((x) => x.reviewed === true && x.kid_text && x.role !== '이야기 속 인물' && x.role !== '모둠' && personPic(x));
     D.lmFull = q.lmFull;
     D.eras = Array.isArray(eras) ? eras.filter((e) => Number.isInteger(e.from) && Number.isInteger(e.to)) : [];
     D.kEras = Array.isArray(ke.eras) ? ke.eras : [];
+    quizIds = quizCardIds();
   } catch (e) {
     $('statusText').textContent = '퀴즈를 불러오지 못했어요. 다시 열어 주세요.';
     $('status').hidden = false;
