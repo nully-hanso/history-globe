@@ -3,6 +3,7 @@
 // - 갈래별 10문제: 7개 이상 맞히면 스티커 하나(이번 판에 맞힌 카드 중에서 고른다).
 // - 답하면 문제 카드가 제자리에서 뒤집혀 '정답 카드'가 된다. 카드를 누르면 뒷면(설명·시대 지도)이 나온다.
 // - 카드 모음(한 번이라도 맞힌 카드), 오답노트(두 번 연달아 맞히면 졸업), 스티커판 3개(지도판·시대판·자유판).
+// - 문제 고르기는 기억 주기(app/srs.js): 틀린 문제는 곧 다시(같은 판에서도 몇 문제 뒤 한 번 더), 맞힌 문제는 점점 길게 쉬었다가.
 // - 순위표·연속 일수는 넣지 않는다(6살용). 기록은 이 기기에만(localStorage 'hg-quiz', v:2).
 // - 글은 모두 textContent로만 넣는다.
 
@@ -10,6 +11,7 @@ import { versioned } from './config.js';
 import { checkVersion, preventPageGestures } from './shell.js';
 import { quizFromCards } from './quizcards.js';
 import { silhouetteSvg } from './nopic.js';
+import { cleanSrs, seedFromWrong, review, planRound, dueCount, dueText, srsKey } from './srs.js';
 
 const $ = (id) => document.getElementById(id);
 const KEY = 'hg-quiz';
@@ -38,6 +40,9 @@ function loadStore() {
   if (typeof s.boards.free.bg !== 'string') s.boards.free.bg = 'sky';
   if (!Number.isInteger(s.seq)) s.seq = s.picks.length;
   if (!Array.isArray(s.pending)) s.pending = null; // 아직 못 고른 스티커 후보(결과 화면에서 나가도 남는다)
+  // 기억 주기 기록 { '갈래:id': {b 상자, due 다시 낼 때(ms), n 푼 횟수, w 틀린 횟수} }. 옛 오답노트는 '지금 다시'로 옮겨 온다.
+  s.srs = seedFromWrong(cleanSrs(s.srs), s.wrong, Date.now());
+  if (!s.dailyPlan || typeof s.dailyPlan !== 'object' || !Array.isArray(s.dailyPlan.items)) s.dailyPlan = null;
   s.v = STORE_V;
   return s;
 }
@@ -266,26 +271,46 @@ const MODES = [
   { id: 'person', name: '한국사 인물', icon: '📜', desc: '얼굴을 보고 인물 맞히기' },
 ];
 
-/** mode: 갈래 id | 'mix' | 'note'(오답노트 항목들) */
-function makeRound(mode, n, seed) {
+/** 갈래마다 낼 수 있는 문제 id 목록 */
+function poolsFor(mode) {
+  const all = {
+    flag: D.countries.map((c) => c.iso),
+    capital: D.countries.map((c) => c.iso),
+    landmark: D.landmarks.map((l) => l.id),
+    person: D.people.map((p) => p.id),
+  };
+  if (mode === 'mix') return all;
+  return all[mode] ? { [mode]: all[mode] } : {};
+}
+
+/** 오답노트 항목을 기억 주기 순서로: 때가 된 것·상자 낮은 것 먼저 */
+function noteOrder(items) {
+  const rec = (w) => store.srs[srsKey(w.kind, w.id)] || { b: 0, due: 0 };
+  return items.slice().sort((a, b) => rec(a).due - rec(b).due || rec(a).b - rec(b).b);
+}
+
+/** mode: 갈래 id | 'mix' | 'note'(오답노트 항목들). daily면 그날 고른 문제를 적어 두고 다시 쓴다 */
+function makeRound(mode, n, seed, daily = false) {
   const r = seed ? rng(seed) : Math.random;
+  const now = Date.now();
   const out = [];
-  if (mode === 'note') {
-    for (const w of shuffle(store.wrong, r).slice(0, n)) {
-      const q = MAKERS[w.kind] ? MAKERS[w.kind](r, w.id) : null;
-      if (q) out.push(q);
-    }
-    return out;
-  }
+  let picks;
+  if (mode === 'note') picks = noteOrder(store.wrong).slice(0, n);
+  else if (daily && store.dailyPlan && store.dailyPlan.date === today()) picks = store.dailyPlan.items;
+  else picks = planRound(store.srs, poolsFor(mode), n * 2, now, r); // 넉넉히 골라 같은 답 겹침을 걸러 낸다
   const seen = new Set();
-  for (let tries = 0; out.length < n && tries < n * 20; tries++) {
-    const kind = mode === 'mix' ? MODES[Math.floor(r() * MODES.length)].id : mode;
-    const q = MAKERS[kind](r);
+  for (const p of picks) {
+    if (out.length >= n) break;
+    const q = MAKERS[p.kind] ? MAKERS[p.kind](r, p.id) : null;
     if (!q) continue;
     const k = `${q.kind}:${q.answer}`;
     if (seen.has(k)) continue;
     seen.add(k);
     out.push(q);
+  }
+  if (daily && !(store.dailyPlan && store.dailyPlan.date === today())) {
+    store.dailyPlan = { date: today(), items: out.map((q) => ({ kind: q.kind, id: q.id })) };
+    saveStore();
   }
   return out;
 }
@@ -606,6 +631,8 @@ function home() {
   const dtext = el('div', 'qdaily-text');
   dtext.append(el('p', 'qkicker', '오늘의 문제'), el('h2', 'qdaily-title', done ? '오늘 문제를 다 풀었어요! ⭐' : '오늘의 문제 5개'),
     el('p', 'qdaily-sub', done ? '내일 새 문제가 나와요. 아래에서 더 풀어 볼까요?' : '다 풀면 스티커를 하나 받아요.'));
+  const dueN = dueCount(store.srs, poolsFor('mix'), Date.now());
+  if (dueN) dtext.appendChild(el('p', 'qdaily-due', `🔁 다시 볼 때가 된 문제 ${dueN}개가 먼저 나와요.`));
   daily.appendChild(dtext);
   if (!done) daily.appendChild(btn('qbtn big', '시작하기', () => play('mix', 5, `daily-${today()}`, true)));
   wrap.appendChild(daily);
@@ -634,12 +661,13 @@ function home() {
 
 // ---------- 풀기 ----------
 function play(mode, n, seed, isDaily = false) {
-  const qs = makeRound(mode, n, seed);
+  const qs = makeRound(mode, n, seed, isDaily);
   if (!qs.length) { home(); return; }
   let i = 0;
   let score = 0;
   const rightCards = [];
-  const need = Math.ceil(qs.length * 0.7);
+  const base = qs.length; // 다시 묻는 문제(retry)는 점수에 넣지 않는다
+  const need = Math.ceil(base * 0.7);
 
   function quit() {
     if (i === 0 && !(stage && stage.dataset.answered)) { home(); return; }
@@ -680,6 +708,7 @@ function play(mode, n, seed, isDaily = false) {
     const left = el('div', 'qq-left');
     left.appendChild(questionPic(q));
     const side = el('div', 'qq-side');
+    if (q.retry) side.appendChild(el('p', 'qretry', '🔁 아까 틀린 문제예요. 다시 풀어 봐요!'));
     const ask = el('h2', 'qask', q.ask);
     side.appendChild(ask);
     const clue = q.clue ? el('p', 'qclue', q.clue) : null;
@@ -705,8 +734,19 @@ function play(mode, n, seed, isDaily = false) {
       if (stage.dataset.answered) return;
       stage.dataset.answered = '1';
       const right = o === q.answer;
-      if (right) { score++; rightCards.push(q.card); collect(q.card); }
-      noteResult(q.kind, q.id, right);
+      if (q.retry) {
+        // 같은 판 다시 묻기: 기억 기록은 그대로(10분 뒤 다음 판에서 또 나온다), 맞히면 카드만 모은다
+        if (right) collect(q.card);
+      } else {
+        if (right) { score++; rightCards.push(q.card); collect(q.card); }
+        noteResult(q.kind, q.id, right);
+        review(store.srs, q.kind, q.id, right, Date.now());
+        if (!right) {
+          // 틀린 문제는 세 문제 뒤(판 끝이면 맨 끝)에 한 번 더. 보기 순서는 새로 섞는다
+          const again = MAKERS[q.kind] ? MAKERS[q.kind](Math.random, q.id) : null;
+          if (again) { again.retry = true; qs.splice(Math.min(i + 3, qs.length), 0, again); }
+        }
+      }
       saveStore();
       for (const x of opts.children) {
         x.disabled = true;
@@ -752,8 +792,8 @@ function play(mode, n, seed, isDaily = false) {
     const main = screen('is-result');
     const card = el('section', 'qresult');
     card.appendChild(el('p', 'qkicker', isDaily ? '오늘의 문제' : mode === 'note' ? '오답노트 다시 풀기' : '결과'));
-    card.appendChild(el('h2', 'qresult-score', `${qs.length}문제 중 ${score}개 맞혔어요`));
-    const stars = Math.round((score / qs.length) * 5);
+    card.appendChild(el('h2', 'qresult-score', `${base}문제 중 ${score}개 맞혔어요`));
+    const stars = Math.round((score / base) * 5);
     const sr = el('p', 'qstars', '★'.repeat(stars) + '☆'.repeat(5 - stars));
     sr.setAttribute('aria-label', `별 5개 중 ${stars}개`);
     card.appendChild(sr);
@@ -778,7 +818,7 @@ function play(mode, n, seed, isDaily = false) {
         pickArea.append(stickerNode(got, 'qsticker-new'), el('p', 'qresult-sub', '보너스 스티커를 받았어요!'));
       }
     } else if (!isDaily && mode !== 'note') {
-      pickArea.appendChild(el('p', 'qresult-sub', `${qs.length}문제 중 ${need}개 이상 맞히면 스티커를 받아요. 다시 해 볼까요?`));
+      pickArea.appendChild(el('p', 'qresult-sub', `${base}문제 중 ${need}개 이상 맞히면 스티커를 받아요. 다시 해 볼까요?`));
     }
     if (!isDaily && mode !== 'note') row.appendChild(btn('qbtn big', '한 번 더', () => play(mode, n)));
     if (mode === 'note' && store.wrong.length) row.appendChild(btn('qbtn big', '오답노트 보기', noteBook));
@@ -902,7 +942,8 @@ function noteBook() {
   const main = screen('is-list');
   const wrap = el('div', 'qlist');
   wrap.appendChild(backRow('오답노트', home));
-  const items = store.wrong.filter((w) => refExists(cardRefOf(w.kind, w.id)));
+  const items = noteOrder(store.wrong.filter((w) => refExists(cardRefOf(w.kind, w.id))));
+  const now = Date.now();
   const top = el('div', 'qnote-top');
   top.appendChild(el('p', 'qnote-lead', items.length
     ? `다시 풀어 볼 문제가 ${items.length}개 있어요. 두 번 연달아 맞히면 오답노트에서 빠져요.`
@@ -920,6 +961,8 @@ function noteBook() {
     const dots = el('span', 'qtile-streak');
     for (let k = 0; k < 2; k++) dots.appendChild(el('span', k < (w.rightStreak || 0) ? 'on' : ''));
     b.appendChild(dots);
+    const when = dueText(store.srs[srsKey(w.kind, w.id)], now);
+    if (when) b.appendChild(el('span', 'qtile-due', when));
     b.addEventListener('click', () => openCard(ref));
     grid.appendChild(b);
   }
