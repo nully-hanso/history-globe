@@ -154,7 +154,7 @@ function show(id) {
   const c = createCard(card, {
     base: '../', names: NAMES, placeholder, lookup: index.get, rels: index.rels || undefined,
     onOpenCard: show,
-    onCollect: () => say('색을 찾았어요! 모음에 들어갔어요'),
+    onCollect: () => say('다 찾았어요! 모음에 들어갔어요'),
   });
   slot.replaceChildren(c.el);
   history.replaceState(null, '', `#${card.id}`);

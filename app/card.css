@@ -169,7 +169,10 @@
   margin-top: 0.4em;
   font-size: calc(var(--w) * 0.022);
   color: var(--ink-dim);
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  line-height: 1.3;
+  /* 이용 조건 표시가 잘리지 않게 두 줄까지 */
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2;
+  overflow: hidden;
 }
 .hcard-title { display: flex; align-items: baseline; gap: 0.5em; margin-top: calc(var(--w) * 0.01); }
 .hcard-name { margin: 0; font-size: calc(var(--w) * 0.085); font-weight: 900; letter-spacing: -0.02em; line-height: 1.1; }
@@ -386,3 +389,28 @@
 /* 보이지 않는 면은 누르지 못하게(뒷면이 앞면 단추를 가로채지 않게) */
 .hcard:not(.flipped) .hcard-back,
 .hcard.flipped .hcard-front { pointer-events: none; }
+
+/* ===== 원본 그대로 보이는 대표 이미지(no_alter: 공식 캐릭터 등) =====
+   흑백·긁기 대신, 숨은 말을 다 찾으면 그림 모서리에 '찾았어요' 별 표시 */
+.hcard-star-ic {
+  width: 1.4em; height: 1.4em;
+  background: #f2c94c;
+  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+.hcard.no-alter.colored .hcard-stage::before {
+  content: "★ 찾았어요";
+  position: absolute; right: 3%; top: 3%;
+  z-index: 1;
+  font-size: calc(var(--w) * 0.03);
+  font-weight: 900;
+  color: #5a3d00;
+  background: #f2c94c;
+  border-radius: 999px;
+  padding: 0.35em 0.9em;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25), 0 0 0 2px #fff6c8 inset;
+}
+.hcard.just-found .hcard-stage::before { animation: hcard-stamp 0.7s cubic-bezier(0.3, 1.6, 0.5, 1); }
+@keyframes hcard-stamp { from { transform: scale(2.2) rotate(-12deg); opacity: 0; } to { transform: none; opacity: 1; } }
+.hcard.no-alter .hcard-thumb.main img { filter: none; }
+.hcard-img.whole { object-fit: contain; padding: 3%; filter: none; }
+.hcard-thumb img.whole { object-fit: contain; filter: none !important; background: #fffaf0; }
