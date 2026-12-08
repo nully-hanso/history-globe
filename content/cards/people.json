@@ -10009,6 +10009,10 @@
         "to": "n-china",
         "rel": "related",
         "note": "공자가 살던 노나라는 지금의 중국 산둥성 땅이에요"
+      },
+      {
+        "to": "l-qufu-confucius-temple",
+        "rel": "honored_in"
       }
     ],
     "tags": [
@@ -10498,6 +10502,11 @@
       {
         "to": "n-tibetan-empire",
         "rel": "founded"
+      },
+      {
+        "to": "l-potala-palace",
+        "rel": "related",
+        "note": "7세기에 라싸에 궁궐을 지었어요. 지금 포탈라궁 건물은 1600년대에 새로 지은 거예요"
       }
     ],
     "tags": [
@@ -10548,6 +10557,11 @@
       {
         "to": "n-kamakura",
         "rel": "founded"
+      },
+      {
+        "to": "l-tsurugaoka-hachimangu",
+        "rel": "built",
+        "note": "1180년 지금 자리로 옮겨 세웠어요"
       }
     ],
     "tags": [
@@ -10671,6 +10685,11 @@
         "to": "n-india",
         "rel": "related",
         "note": "처음 가르침을 편 사르나트는 지금의 인도 땅이에요"
+      },
+      {
+        "to": "l-mahabodhi",
+        "rel": "related",
+        "note": "이곳 보리수 아래에서 깨달음을 얻었어요"
       }
     ],
     "tags": [
@@ -10730,6 +10749,11 @@
         "to": "p-buddha",
         "rel": "related",
         "note": "석가모니의 가르침(불교)을 따르고 널리 퍼뜨렸어요"
+      },
+      {
+        "to": "l-mahabodhi",
+        "rel": "built",
+        "note": "처음 절을 세웠어요. 지금 건물은 5~6세기에 지은 거예요"
       }
     ],
     "tags": [
@@ -10847,6 +10871,10 @@
         "to": "n-united-kingdom",
         "rel": "related",
         "note": "인도를 다스리던 영국에 때리거나 싸우지 않는 방법으로 맞섰어요"
+      },
+      {
+        "to": "e-salt-march-1930",
+        "rel": "led"
       }
     ],
     "tags": [
@@ -10901,6 +10929,11 @@
       {
         "to": "l-bagan",
         "rel": "built"
+      },
+      {
+        "to": "l-shwezigon-pagoda",
+        "rel": "built",
+        "note": "짓기 시작했고, 다음 왕 짠싯타 때 완성되었어요"
       }
     ],
     "tags": [
@@ -11189,6 +11222,11 @@
         "to": "n-saudi-arabia",
         "rel": "related",
         "note": "태어난 메카와 세상을 떠난 메디나는 지금의 사우디아라비아 땅이에요"
+      },
+      {
+        "to": "l-kaaba",
+        "rel": "related",
+        "note": "630년 메카에 돌아와 카바 안의 우상들을 치웠어요"
       }
     ],
     "tags": [
@@ -11251,6 +11289,11 @@
       {
         "to": "l-hagia-sophia",
         "rel": "built"
+      },
+      {
+        "to": "l-church-of-nativity",
+        "rel": "related",
+        "note": "불탄 성당을 6세기에 다시 지었어요"
       }
     ],
     "tags": [
@@ -11301,6 +11344,11 @@
       {
         "to": "n-abbasid",
         "rel": "ruled"
+      },
+      {
+        "to": "p-charlemagne",
+        "rel": "related",
+        "note": "서로 사신을 보냈고, 하룬은 '아불 아바스'라는 코끼리를 카롤루스에게 선물했어요. 코끼리는 801~802년 무렵 아헨에 닿았어요"
       }
     ],
     "tags": [
@@ -11355,6 +11403,11 @@
       {
         "to": "n-ottoman",
         "rel": "ruled"
+      },
+      {
+        "to": "l-suleymaniye-mosque",
+        "rel": "related",
+        "note": "술레이만을 위해 건축가 시난이 지은 모스크이고, 술레이만의 무덤도 이곳에 있어요"
       }
     ],
     "tags": [
@@ -12023,6 +12076,11 @@
         "to": "n-roman-empire",
         "rel": "related",
         "note": "예수님은 로마가 다스리던 유다 땅에서 사셨고, 로마 총독 빌라도 때 돌아가셨어요"
+      },
+      {
+        "to": "l-church-of-nativity",
+        "rel": "honored_in",
+        "note": "예수님이 태어나셨다고 전해 오는 동굴 위에 세운 성당이에요"
       }
     ],
     "tags": [
@@ -12136,6 +12194,11 @@
       {
         "to": "n-francia",
         "rel": "ruled"
+      },
+      {
+        "to": "l-aachen-cathedral",
+        "rel": "built",
+        "note": "궁전 성당으로 지었고, 814년 이곳에 묻혔어요"
       }
     ],
     "tags": [
@@ -12753,6 +12816,10 @@
       {
         "to": "n-usa",
         "rel": "ruled"
+      },
+      {
+        "to": "e-emancipation-1863",
+        "rel": "made"
       }
     ],
     "tags": [
