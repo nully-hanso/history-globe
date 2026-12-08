@@ -5024,7 +5024,13 @@
     "images": [],
     "links": [],
     "tags": [],
-    "sources": [],
+    "sources": [
+      {
+        "title": "일본",
+        "url": "https://ko.wikipedia.org/wiki/%EC%9D%BC%EB%B3%B8",
+        "publisher": "한국어 위키백과"
+      }
+    ],
     "more": [],
     "reviewed": false,
     "review_note": "퀴즈 나라 자료에서 옮김. 검토 표시가 없던 항목이에요.",
@@ -5058,7 +5064,13 @@
     "images": [],
     "links": [],
     "tags": [],
-    "sources": [],
+    "sources": [
+      {
+        "title": "중화인민공화국",
+        "url": "https://ko.wikipedia.org/wiki/%EC%A4%91%ED%99%94%EC%9D%B8%EB%AF%BC%EA%B3%B5%ED%99%94%EA%B5%AD",
+        "publisher": "한국어 위키백과"
+      }
+    ],
     "more": [],
     "reviewed": false,
     "review_note": "퀴즈 나라 자료에서 옮김. 검토 표시가 없던 항목이에요.",
@@ -5106,7 +5118,13 @@
     "images": [],
     "links": [],
     "tags": [],
-    "sources": [],
+    "sources": [
+      {
+        "title": "몽골",
+        "url": "https://ko.wikipedia.org/wiki/%EB%AA%BD%EA%B3%A8",
+        "publisher": "한국어 위키백과"
+      }
+    ],
     "more": [],
     "reviewed": false,
     "review_note": "퀴즈 나라 자료에서 옮김. 검토 표시가 없던 항목이에요.",
@@ -5144,7 +5162,13 @@
     "images": [],
     "links": [],
     "tags": [],
-    "sources": [],
+    "sources": [
+      {
+        "title": "베트남",
+        "url": "https://ko.wikipedia.org/wiki/%EB%B2%A0%ED%8A%B8%EB%82%A8",
+        "publisher": "한국어 위키백과"
+      }
+    ],
     "more": [],
     "reviewed": false,
     "review_note": "퀴즈 나라 자료에서 옮김. 검토 표시가 없던 항목이에요.",
@@ -5182,7 +5206,13 @@
     "images": [],
     "links": [],
     "tags": [],
-    "sources": [],
+    "sources": [
+      {
+        "title": "태국",
+        "url": "https://ko.wikipedia.org/wiki/%ED%83%9C%EA%B5%AD",
+        "publisher": "한국어 위키백과"
+      }
+    ],
     "more": [],
     "reviewed": false,
     "review_note": "퀴즈 나라 자료에서 옮김. 검토 표시가 없던 항목이에요.",
@@ -5220,7 +5250,13 @@
     "images": [],
     "links": [],
     "tags": [],
-    "sources": [],
+    "sources": [
+      {
+        "title": "필리핀",
+        "url": "https://ko.wikipedia.org/wiki/%ED%95%84%EB%A6%AC%ED%95%80",
+        "publisher": "한국어 위키백과"
+      }
+    ],
     "more": [],
     "reviewed": false,
     "review_note": "퀴즈 나라 자료에서 옮김. 검토 표시가 없던 항목이에요.",
@@ -5258,7 +5294,13 @@
     "images": [],
     "links": [],
     "tags": [],
-    "sources": [],
+    "sources": [
+      {
+        "title": "인도네시아",
+        "url": "https://ko.wikipedia.org/wiki/%EC%9D%B8%EB%8F%84%EB%84%A4%EC%8B%9C%EC%95%84",
+        "publisher": "한국어 위키백과"
+      }
+    ],
     "more": [],
     "reviewed": false,
     "review_note": "퀴즈 나라 자료에서 옮김. 검토 표시가 없던 항목이에요.",
@@ -5296,7 +5338,13 @@
     "images": [],
     "links": [],
     "tags": [],
-    "sources": [],
+    "sources": [
+      {
+        "title": "말레이시아",
+        "url": "https://ko.wikipedia.org/wiki/%EB%A7%90%EB%A0%88%EC%9D%B4%EC%8B%9C%EC%95%84",
+        "publisher": "한국어 위키백과"
+      }
+    ],
     "more": [],
     "reviewed": false,
     "review_note": "퀴즈 나라 자료에서 옮김. 검토 표시가 없던 항목이에요.",
@@ -5330,7 +5378,13 @@
     "images": [],
     "links": [],
     "tags": [],
-    "sources": [],
+    "sources": [
+      {
+        "title": "인도",
+        "url": "https://ko.wikipedia.org/wiki/%EC%9D%B8%EB%8F%84",
+        "publisher": "한국어 위키백과"
+      }
+    ],
     "more": [],
     "reviewed": false,
     "review_note": "퀴즈 나라 자료에서 옮김. 검토 표시가 없던 항목이에요.",
@@ -5364,10 +5418,16 @@
     "images": [],
     "links": [],
     "tags": [],
-    "sources": [],
+    "sources": [
+      {
+        "title": "파키스탄",
+        "url": "https://ko.wikipedia.org/wiki/%ED%8C%8C%ED%82%A4%EC%8A%A4%ED%83%84",
+        "publisher": "한국어 위키백과"
+      }
+    ],
     "more": [],
     "reviewed": false,
-    "review_note": "퀴즈 나라 자료에서 옮김. 검토 표시가 없던 항목이에요.",
+    "review_note": "퀴즈 나라 자료에서 옮김. 검토 표시가 없던 항목이에요. 수도는 위키백과로 확인. 크리켓 내용은 그 문서에 나오지 않아 다른 근거 필요.",
     "qids": [
       "Q843"
     ],
@@ -5402,10 +5462,16 @@
     "images": [],
     "links": [],
     "tags": [],
-    "sources": [],
+    "sources": [
+      {
+        "title": "네팔",
+        "url": "https://ko.wikipedia.org/wiki/%EB%84%A4%ED%8C%94",
+        "publisher": "한국어 위키백과"
+      }
+    ],
     "more": [],
     "reviewed": false,
-    "review_note": "퀴즈 나라 자료에서 옮김. 검토 표시가 없던 항목이에요.",
+    "review_note": "퀴즈 나라 자료에서 옮김. 검토 표시가 없던 항목이에요. 수도는 위키백과로 확인. 국기 모양 내용은 그 문서에 나오지 않아 다른 근거 필요.",
     "qids": [
       "Q837"
     ],
@@ -5440,7 +5506,13 @@
     "images": [],
     "links": [],
     "tags": [],
-    "sources": [],
+    "sources": [
+      {
+        "title": "이란",
+        "url": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EB%9E%80",
+        "publisher": "한국어 위키백과"
+      }
+    ],
     "more": [],
     "reviewed": false,
     "review_note": "퀴즈 나라 자료에서 옮김. 검토 표시가 없던 항목이에요.",
@@ -5482,7 +5554,13 @@
     "images": [],
     "links": [],
     "tags": [],
-    "sources": [],
+    "sources": [
+      {
+        "title": "이라크",
+        "url": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EB%9D%BC%ED%81%AC",
+        "publisher": "한국어 위키백과"
+      }
+    ],
     "more": [],
     "reviewed": false,
     "review_note": "퀴즈 나라 자료에서 옮김. 검토 표시가 없던 항목이에요.",
@@ -5520,7 +5598,13 @@
     "images": [],
     "links": [],
     "tags": [],
-    "sources": [],
+    "sources": [
+      {
+        "title": "사우디아라비아",
+        "url": "https://ko.wikipedia.org/wiki/%EC%82%AC%EC%9A%B0%EB%94%94%EC%95%84%EB%9D%BC%EB%B9%84%EC%95%84",
+        "publisher": "한국어 위키백과"
+      }
+    ],
     "more": [],
     "reviewed": false,
     "review_note": "퀴즈 나라 자료에서 옮김. 검토 표시가 없던 항목이에요.",
@@ -5558,7 +5642,13 @@
     "images": [],
     "links": [],
     "tags": [],
-    "sources": [],
+    "sources": [
+      {
+        "title": "튀르키예",
+        "url": "https://ko.wikipedia.org/wiki/%ED%8A%80%EB%A5%B4%ED%82%A4%EC%98%88",
+        "publisher": "한국어 위키백과"
+      }
+    ],
     "more": [],
     "reviewed": false,
     "review_note": "퀴즈 나라 자료에서 옮김. 검토 표시가 없던 항목이에요.",
@@ -5596,10 +5686,16 @@
     "images": [],
     "links": [],
     "tags": [],
-    "sources": [],
+    "sources": [
+      {
+        "title": "카자흐스탄",
+        "url": "https://ko.wikipedia.org/wiki/%EC%B9%B4%EC%9E%90%ED%9D%90%EC%8A%A4%ED%83%84",
+        "publisher": "한국어 위키백과"
+      }
+    ],
     "more": [],
     "reviewed": false,
-    "review_note": "퀴즈 나라 자료에서 옮김. 검토 표시가 없던 항목이에요.",
+    "review_note": "퀴즈 나라 자료에서 옮김. 검토 표시가 없던 항목이에요. 위키백과 일부 문장은 옛 이름 누르술탄. 지금 수도 이름은 아스타나.",
     "qids": [
       "Q232"
     ],
@@ -5630,7 +5726,13 @@
     "images": [],
     "links": [],
     "tags": [],
-    "sources": [],
+    "sources": [
+      {
+        "title": "영국",
+        "url": "https://ko.wikipedia.org/wiki/%EC%98%81%EA%B5%AD",
+        "publisher": "한국어 위키백과"
+      }
+    ],
     "more": [],
     "reviewed": false,
     "review_note": "퀴즈 나라 자료에서 옮김. 검토 표시가 없던 항목이에요.",
@@ -5664,10 +5766,16 @@
     "images": [],
     "links": [],
     "tags": [],
-    "sources": [],
+    "sources": [
+      {
+        "title": "프랑스",
+        "url": "https://ko.wikipedia.org/wiki/%ED%94%84%EB%9E%91%EC%8A%A4",
+        "publisher": "한국어 위키백과"
+      }
+    ],
     "more": [],
     "reviewed": false,
-    "review_note": "퀴즈 나라 자료에서 옮김. 검토 표시가 없던 항목이에요.",
+    "review_note": "퀴즈 나라 자료에서 옮김. 검토 표시가 없던 항목이에요. 수도는 위키백과로 확인. 에펠탑 내용은 그 문서에 나오지 않아 다른 근거 필요.",
     "qids": [
       "Q142",
       "Q200686"
@@ -5703,7 +5811,13 @@
     "images": [],
     "links": [],
     "tags": [],
-    "sources": [],
+    "sources": [
+      {
+        "title": "독일",
+        "url": "https://ko.wikipedia.org/wiki/%EB%8F%85%EC%9D%BC",
+        "publisher": "한국어 위키백과"
+      }
+    ],
     "more": [],
     "reviewed": false,
     "review_note": "퀴즈 나라 자료에서 옮김. 검토 표시가 없던 항목이에요.",
@@ -5737,7 +5851,13 @@
     "images": [],
     "links": [],
     "tags": [],
-    "sources": [],
+    "sources": [
+      {
+        "title": "이탈리아",
+        "url": "https://ko.wikipedia.org/wiki/%EC%9D%B4%ED%83%88%EB%A6%AC%EC%95%84",
+        "publisher": "한국어 위키백과"
+      }
+    ],
     "more": [],
     "reviewed": false,
     "review_note": "퀴즈 나라 자료에서 옮김. 검토 표시가 없던 항목이에요.",
@@ -5771,10 +5891,16 @@
     "images": [],
     "links": [],
     "tags": [],
-    "sources": [],
+    "sources": [
+      {
+        "title": "스페인",
+        "url": "https://ko.wikipedia.org/wiki/%EC%8A%A4%ED%8E%98%EC%9D%B8",
+        "publisher": "한국어 위키백과"
+      }
+    ],
     "more": [],
     "reviewed": false,
-    "review_note": "퀴즈 나라 자료에서 옮김. 검토 표시가 없던 항목이에요.",
+    "review_note": "퀴즈 나라 자료에서 옮김. 검토 표시가 없던 항목이에요. 수도는 위키백과로 확인. 사그라다 파밀리아 내용은 그 문서에 나오지 않아 다른 근거 필요.",
     "qids": [
       "Q29"
     ],
@@ -5809,7 +5935,13 @@
     "images": [],
     "links": [],
     "tags": [],
-    "sources": [],
+    "sources": [
+      {
+        "title": "포르투갈",
+        "url": "https://ko.wikipedia.org/wiki/%ED%8F%AC%EB%A5%B4%ED%88%AC%EA%B0%88",
+        "publisher": "한국어 위키백과"
+      }
+    ],
     "more": [],
     "reviewed": false,
     "review_note": "퀴즈 나라 자료에서 옮김. 검토 표시가 없던 항목이에요.",
@@ -5847,7 +5979,13 @@
     "images": [],
     "links": [],
     "tags": [],
-    "sources": [],
+    "sources": [
+      {
+        "title": "그리스",
+        "url": "https://ko.wikipedia.org/wiki/%EA%B7%B8%EB%A6%AC%EC%8A%A4",
+        "publisher": "한국어 위키백과"
+      }
+    ],
     "more": [],
     "reviewed": false,
     "review_note": "퀴즈 나라 자료에서 옮김. 검토 표시가 없던 항목이에요.",
@@ -5886,7 +6024,13 @@
     "images": [],
     "links": [],
     "tags": [],
-    "sources": [],
+    "sources": [
+      {
+        "title": "러시아",
+        "url": "https://ko.wikipedia.org/wiki/%EB%9F%AC%EC%8B%9C%EC%95%84",
+        "publisher": "한국어 위키백과"
+      }
+    ],
     "more": [],
     "reviewed": false,
     "review_note": "퀴즈 나라 자료에서 옮김. 검토 표시가 없던 항목이에요.",
@@ -5924,7 +6068,13 @@
     "images": [],
     "links": [],
     "tags": [],
-    "sources": [],
+    "sources": [
+      {
+        "title": "우크라이나",
+        "url": "https://ko.wikipedia.org/wiki/%EC%9A%B0%ED%81%AC%EB%9D%BC%EC%9D%B4%EB%82%98",
+        "publisher": "한국어 위키백과"
+      }
+    ],
     "more": [],
     "reviewed": false,
     "review_note": "퀴즈 나라 자료에서 옮김. 검토 표시가 없던 항목이에요.",
@@ -5962,10 +6112,16 @@
     "images": [],
     "links": [],
     "tags": [],
-    "sources": [],
+    "sources": [
+      {
+        "title": "폴란드",
+        "url": "https://ko.wikipedia.org/wiki/%ED%8F%B4%EB%9E%80%EB%93%9C",
+        "publisher": "한국어 위키백과"
+      }
+    ],
     "more": [],
     "reviewed": false,
-    "review_note": "퀴즈 나라 자료에서 옮김. 검토 표시가 없던 항목이에요.",
+    "review_note": "퀴즈 나라 자료에서 옮김. 검토 표시가 없던 항목이에요. 수도는 위키백과로 확인. 쇼팽 내용은 그 문서에 나오지 않아 다른 근거 필요.",
     "qids": [
       "Q36"
     ],
@@ -6000,10 +6156,16 @@
     "images": [],
     "links": [],
     "tags": [],
-    "sources": [],
+    "sources": [
+      {
+        "title": "체코",
+        "url": "https://ko.wikipedia.org/wiki/%EC%B2%B4%EC%BD%94",
+        "publisher": "한국어 위키백과"
+      }
+    ],
     "more": [],
     "reviewed": false,
-    "review_note": "퀴즈 나라 자료에서 옮김. 검토 표시가 없던 항목이에요.",
+    "review_note": "퀴즈 나라 자료에서 옮김. 검토 표시가 없던 항목이에요. 수도는 위키백과로 확인. 인형극 내용은 그 문서에 나오지 않아 다른 근거 필요.",
     "qids": [
       "Q213"
     ],
@@ -6038,7 +6200,13 @@
     "images": [],
     "links": [],
     "tags": [],
-    "sources": [],
+    "sources": [
+      {
+        "title": "헝가리",
+        "url": "https://ko.wikipedia.org/wiki/%ED%97%9D%EA%B0%80%EB%A6%AC",
+        "publisher": "한국어 위키백과"
+      }
+    ],
     "more": [],
     "reviewed": false,
     "review_note": "퀴즈 나라 자료에서 옮김. 검토 표시가 없던 항목이에요.",
@@ -6076,7 +6244,13 @@
     "images": [],
     "links": [],
     "tags": [],
-    "sources": [],
+    "sources": [
+      {
+        "title": "오스트리아",
+        "url": "https://ko.wikipedia.org/wiki/%EC%98%A4%EC%8A%A4%ED%8A%B8%EB%A6%AC%EC%95%84",
+        "publisher": "한국어 위키백과"
+      }
+    ],
     "more": [],
     "reviewed": false,
     "review_note": "퀴즈 나라 자료에서 옮김. 검토 표시가 없던 항목이에요.",
@@ -6115,7 +6289,13 @@
     "images": [],
     "links": [],
     "tags": [],
-    "sources": [],
+    "sources": [
+      {
+        "title": "벨기에",
+        "url": "https://ko.wikipedia.org/wiki/%EB%B2%A8%EA%B8%B0%EC%97%90",
+        "publisher": "한국어 위키백과"
+      }
+    ],
     "more": [],
     "reviewed": false,
     "review_note": "퀴즈 나라 자료에서 옮김. 검토 표시가 없던 항목이에요.",
@@ -6153,10 +6333,16 @@
     "images": [],
     "links": [],
     "tags": [],
-    "sources": [],
+    "sources": [
+      {
+        "title": "네덜란드",
+        "url": "https://ko.wikipedia.org/wiki/%EB%84%A4%EB%8D%9C%EB%9E%80%EB%93%9C",
+        "publisher": "한국어 위키백과"
+      }
+    ],
     "more": [],
     "reviewed": false,
-    "review_note": "퀴즈 나라 자료에서 옮김. 검토 표시가 없던 항목이에요.",
+    "review_note": "퀴즈 나라 자료에서 옮김. 검토 표시가 없던 항목이에요. 수도는 위키백과로 확인. 풍차·튤립 내용은 그 문서에 나오지 않아 다른 근거 필요. 헌법상 수도는 암스테르담, 정부는 헤이그에 있음.",
     "qids": [
       "Q55"
     ],
@@ -6191,10 +6377,16 @@
     "images": [],
     "links": [],
     "tags": [],
-    "sources": [],
+    "sources": [
+      {
+        "title": "덴마크",
+        "url": "https://ko.wikipedia.org/wiki/%EB%8D%B4%EB%A7%88%ED%81%AC",
+        "publisher": "한국어 위키백과"
+      }
+    ],
     "more": [],
     "reviewed": false,
-    "review_note": "퀴즈 나라 자료에서 옮김. 검토 표시가 없던 항목이에요.",
+    "review_note": "퀴즈 나라 자료에서 옮김. 검토 표시가 없던 항목이에요. 수도는 위키백과로 확인. 안데르센 내용은 그 문서에 나오지 않아 다른 근거 필요.",
     "qids": [
       "Q35"
     ],
@@ -6229,7 +6421,13 @@
     "images": [],
     "links": [],
     "tags": [],
-    "sources": [],
+    "sources": [
+      {
+        "title": "스웨덴",
+        "url": "https://ko.wikipedia.org/wiki/%EC%8A%A4%EC%9B%A8%EB%8D%B4",
+        "publisher": "한국어 위키백과"
+      }
+    ],
     "more": [],
     "reviewed": false,
     "review_note": "퀴즈 나라 자료에서 옮김. 검토 표시가 없던 항목이에요.",
@@ -6267,7 +6465,13 @@
     "images": [],
     "links": [],
     "tags": [],
-    "sources": [],
+    "sources": [
+      {
+        "title": "노르웨이",
+        "url": "https://ko.wikipedia.org/wiki/%EB%85%B8%EB%A5%B4%EC%9B%A8%EC%9D%B4",
+        "publisher": "한국어 위키백과"
+      }
+    ],
     "more": [],
     "reviewed": false,
     "review_note": "퀴즈 나라 자료에서 옮김. 검토 표시가 없던 항목이에요.",
@@ -6305,7 +6509,13 @@
     "images": [],
     "links": [],
     "tags": [],
-    "sources": [],
+    "sources": [
+      {
+        "title": "핀란드",
+        "url": "https://ko.wikipedia.org/wiki/%ED%95%80%EB%9E%80%EB%93%9C",
+        "publisher": "한국어 위키백과"
+      }
+    ],
     "more": [],
     "reviewed": false,
     "review_note": "퀴즈 나라 자료에서 옮김. 검토 표시가 없던 항목이에요.",
@@ -6343,7 +6553,13 @@
     "images": [],
     "links": [],
     "tags": [],
-    "sources": [],
+    "sources": [
+      {
+        "title": "아일랜드",
+        "url": "https://ko.wikipedia.org/wiki/%EC%95%84%EC%9D%BC%EB%9E%9C%EB%93%9C",
+        "publisher": "한국어 위키백과"
+      }
+    ],
     "more": [],
     "reviewed": false,
     "review_note": "퀴즈 나라 자료에서 옮김. 검토 표시가 없던 항목이에요.",
@@ -6385,7 +6601,13 @@
     "images": [],
     "links": [],
     "tags": [],
-    "sources": [],
+    "sources": [
+      {
+        "title": "이집트",
+        "url": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EC%A7%91%ED%8A%B8",
+        "publisher": "한국어 위키백과"
+      }
+    ],
     "more": [],
     "reviewed": false,
     "review_note": "퀴즈 나라 자료에서 옮김. 검토 표시가 없던 항목이에요.",
@@ -6419,7 +6641,13 @@
     "images": [],
     "links": [],
     "tags": [],
-    "sources": [],
+    "sources": [
+      {
+        "title": "모로코",
+        "url": "https://ko.wikipedia.org/wiki/%EB%AA%A8%EB%A1%9C%EC%BD%94",
+        "publisher": "한국어 위키백과"
+      }
+    ],
     "more": [],
     "reviewed": false,
     "review_note": "퀴즈 나라 자료에서 옮김. 검토 표시가 없던 항목이에요.",
@@ -6457,7 +6685,13 @@
     "images": [],
     "links": [],
     "tags": [],
-    "sources": [],
+    "sources": [
+      {
+        "title": "케냐",
+        "url": "https://ko.wikipedia.org/wiki/%EC%BC%80%EB%83%90",
+        "publisher": "한국어 위키백과"
+      }
+    ],
     "more": [],
     "reviewed": false,
     "review_note": "퀴즈 나라 자료에서 옮김. 검토 표시가 없던 항목이에요.",
@@ -6495,10 +6729,16 @@
     "images": [],
     "links": [],
     "tags": [],
-    "sources": [],
+    "sources": [
+      {
+        "title": "에티오피아",
+        "url": "https://ko.wikipedia.org/wiki/%EC%97%90%ED%8B%B0%EC%98%A4%ED%94%BC%EC%95%84",
+        "publisher": "한국어 위키백과"
+      }
+    ],
     "more": [],
     "reviewed": false,
-    "review_note": "퀴즈 나라 자료에서 옮김. 검토 표시가 없던 항목이에요.",
+    "review_note": "퀴즈 나라 자료에서 옮김. 검토 표시가 없던 항목이에요. 수도는 위키백과로 확인. 커피 원산지 내용은 그 문서에 나오지 않아 다른 근거 필요.",
     "qids": [
       "Q115"
     ],
@@ -6533,7 +6773,13 @@
     "images": [],
     "links": [],
     "tags": [],
-    "sources": [],
+    "sources": [
+      {
+        "title": "나이지리아",
+        "url": "https://ko.wikipedia.org/wiki/%EB%82%98%EC%9D%B4%EC%A7%80%EB%A6%AC%EC%95%84",
+        "publisher": "한국어 위키백과"
+      }
+    ],
     "more": [],
     "reviewed": false,
     "review_note": "퀴즈 나라 자료에서 옮김. 검토 표시가 없던 항목이에요.",
@@ -6571,7 +6817,13 @@
     "images": [],
     "links": [],
     "tags": [],
-    "sources": [],
+    "sources": [
+      {
+        "title": "가나",
+        "url": "https://ko.wikipedia.org/wiki/%EA%B0%80%EB%82%98",
+        "publisher": "한국어 위키백과"
+      }
+    ],
     "more": [],
     "reviewed": false,
     "review_note": "퀴즈 나라 자료에서 옮김. 검토 표시가 없던 항목이에요.",
@@ -6609,10 +6861,16 @@
     "images": [],
     "links": [],
     "tags": [],
-    "sources": [],
+    "sources": [
+      {
+        "title": "캐나다",
+        "url": "https://ko.wikipedia.org/wiki/%EC%BA%90%EB%82%98%EB%8B%A4",
+        "publisher": "한국어 위키백과"
+      }
+    ],
     "more": [],
     "reviewed": false,
-    "review_note": "퀴즈 나라 자료에서 옮김. 검토 표시가 없던 항목이에요.",
+    "review_note": "퀴즈 나라 자료에서 옮김. 검토 표시가 없던 항목이에요. 수도는 위키백과로 확인. 단풍잎 국기 내용은 그 문서에 나오지 않아 다른 근거 필요.",
     "qids": [
       "Q16"
     ],
@@ -6647,7 +6905,13 @@
     "images": [],
     "links": [],
     "tags": [],
-    "sources": [],
+    "sources": [
+      {
+        "title": "멕시코",
+        "url": "https://ko.wikipedia.org/wiki/%EB%A9%95%EC%8B%9C%EC%BD%94",
+        "publisher": "한국어 위키백과"
+      }
+    ],
     "more": [],
     "reviewed": false,
     "review_note": "퀴즈 나라 자료에서 옮김. 검토 표시가 없던 항목이에요.",
@@ -6685,7 +6949,13 @@
     "images": [],
     "links": [],
     "tags": [],
-    "sources": [],
+    "sources": [
+      {
+        "title": "쿠바",
+        "url": "https://ko.wikipedia.org/wiki/%EC%BF%A0%EB%B0%94",
+        "publisher": "한국어 위키백과"
+      }
+    ],
     "more": [],
     "reviewed": false,
     "review_note": "퀴즈 나라 자료에서 옮김. 검토 표시가 없던 항목이에요.",
@@ -6723,7 +6993,13 @@
     "images": [],
     "links": [],
     "tags": [],
-    "sources": [],
+    "sources": [
+      {
+        "title": "브라질",
+        "url": "https://ko.wikipedia.org/wiki/%EB%B8%8C%EB%9D%BC%EC%A7%88",
+        "publisher": "한국어 위키백과"
+      }
+    ],
     "more": [],
     "reviewed": false,
     "review_note": "퀴즈 나라 자료에서 옮김. 검토 표시가 없던 항목이에요.",
@@ -6761,7 +7037,13 @@
     "images": [],
     "links": [],
     "tags": [],
-    "sources": [],
+    "sources": [
+      {
+        "title": "아르헨티나",
+        "url": "https://ko.wikipedia.org/wiki/%EC%95%84%EB%A5%B4%ED%97%A8%ED%8B%B0%EB%82%98",
+        "publisher": "한국어 위키백과"
+      }
+    ],
     "more": [],
     "reviewed": false,
     "review_note": "퀴즈 나라 자료에서 옮김. 검토 표시가 없던 항목이에요.",
@@ -6795,7 +7077,13 @@
     "images": [],
     "links": [],
     "tags": [],
-    "sources": [],
+    "sources": [
+      {
+        "title": "칠레",
+        "url": "https://ko.wikipedia.org/wiki/%EC%B9%A0%EB%A0%88",
+        "publisher": "한국어 위키백과"
+      }
+    ],
     "more": [],
     "reviewed": false,
     "review_note": "퀴즈 나라 자료에서 옮김. 검토 표시가 없던 항목이에요.",
@@ -6829,7 +7117,13 @@
     "images": [],
     "links": [],
     "tags": [],
-    "sources": [],
+    "sources": [
+      {
+        "title": "페루",
+        "url": "https://ko.wikipedia.org/wiki/%ED%8E%98%EB%A3%A8",
+        "publisher": "한국어 위키백과"
+      }
+    ],
     "more": [],
     "reviewed": false,
     "review_note": "퀴즈 나라 자료에서 옮김. 검토 표시가 없던 항목이에요.",
@@ -6867,10 +7161,16 @@
     "images": [],
     "links": [],
     "tags": [],
-    "sources": [],
+    "sources": [
+      {
+        "title": "콜롬비아",
+        "url": "https://ko.wikipedia.org/wiki/%EC%BD%9C%EB%A1%AC%EB%B9%84%EC%95%84",
+        "publisher": "한국어 위키백과"
+      }
+    ],
     "more": [],
     "reviewed": false,
-    "review_note": "퀴즈 나라 자료에서 옮김. 검토 표시가 없던 항목이에요.",
+    "review_note": "퀴즈 나라 자료에서 옮김. 검토 표시가 없던 항목이에요. 수도는 위키백과로 확인. 커피 생산 내용은 그 문서에 나오지 않아 다른 근거 필요.",
     "qids": [
       "Q739"
     ],
@@ -6905,10 +7205,16 @@
     "images": [],
     "links": [],
     "tags": [],
-    "sources": [],
+    "sources": [
+      {
+        "title": "오스트레일리아",
+        "url": "https://ko.wikipedia.org/wiki/%EC%98%A4%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%9D%BC%EB%A6%AC%EC%95%84",
+        "publisher": "한국어 위키백과"
+      }
+    ],
     "more": [],
     "reviewed": false,
-    "review_note": "퀴즈 나라 자료에서 옮김. 검토 표시가 없던 항목이에요.",
+    "review_note": "퀴즈 나라 자료에서 옮김. 검토 표시가 없던 항목이에요. 위키백과는 본토와 태즈메이니아 등으로 설명.",
     "qids": [
       "Q408"
     ],
@@ -6943,10 +7249,16 @@
     "images": [],
     "links": [],
     "tags": [],
-    "sources": [],
+    "sources": [
+      {
+        "title": "뉴질랜드",
+        "url": "https://ko.wikipedia.org/wiki/%EB%89%B4%EC%A7%88%EB%9E%9C%EB%93%9C",
+        "publisher": "한국어 위키백과"
+      }
+    ],
     "more": [],
     "reviewed": false,
-    "review_note": "퀴즈 나라 자료에서 옮김. 검토 표시가 없던 항목이에요.",
+    "review_note": "퀴즈 나라 자료에서 옮김. 검토 표시가 없던 항목이에요. 수도는 위키백과로 확인. 키위새 내용은 그 문서에 나오지 않아 다른 근거 필요.",
     "qids": [
       "Q664"
     ],
