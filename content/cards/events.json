@@ -5194,5 +5194,85 @@
     "more": [],
     "reviewed": true,
     "review_note": "판문점 대략 위치. 대백과는 '휴전협정'이라 쓰고, 부르는 이름은 정전·휴전 모두 써요."
+  },
+  {
+    "id": "e-emancipation-1863",
+    "type": "event",
+    "name_ko": "노예 해방 선언",
+    "when": {
+      "from": 1863,
+      "to": 1863,
+      "text": "1863년 1월 1일",
+      "basis": null
+    },
+    "where": {
+      "lat": 38.898,
+      "lng": -77.037,
+      "region": "americas",
+      "text": null
+    },
+    "kid_text": "남북 전쟁 중이던 1863년 1월 1일, 링컨 대통령이 남부에서 노예로 붙잡혀 있던 사람들을 자유롭게 한다고 선언했어요. 이 선언 뒤로 흑인 군인 18만 명 가까이가 북부 군대에 들어갔어요. 1865년에는 헌법을 고쳐 미국 전체에서 노예 제도를 없앴어요.",
+    "hidden": [
+      {
+        "text": "링컨 대통령",
+        "to": "p-abraham-lincoln"
+      },
+      {
+        "text": "미국",
+        "to": "n-usa"
+      }
+    ],
+    "images": [],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "Britannica 「Emancipation Proclamation」",
+        "url": "https://www.britannica.com/event/Emancipation-Proclamation"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": null
+  },
+  {
+    "id": "e-salt-march-1930",
+    "type": "event",
+    "name_ko": "소금 행진",
+    "when": {
+      "from": 1930,
+      "to": 1930,
+      "text": "1930년 3~4월",
+      "basis": null
+    },
+    "where": {
+      "lat": 20.997,
+      "lng": 72.8,
+      "region": "south-asia",
+      "text": null
+    },
+    "kid_text": "영국은 인도 사람들이 소금을 직접 만들지 못하게 하고 비싼 세금을 붙였어요. 1930년 간디는 사람들과 함께 24일 동안 약 385km를 걸어 단디 바닷가에 가서 소금을 집어 들었어요. 때리거나 싸우지 않고 법에 맞선 이 행진에 많은 인도 사람이 함께했어요.",
+    "hidden": [
+      {
+        "text": "간디",
+        "to": "p-gandhi"
+      },
+      {
+        "text": "영국",
+        "to": "n-united-kingdom"
+      }
+    ],
+    "images": [],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "Britannica 「Salt March」",
+        "url": "https://www.britannica.com/event/Salt-March"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": null
   }
 ]

@@ -4983,5 +4983,424 @@
     "iso": "AR",
     "model": null,
     "aliases": []
+  },
+  {
+    "id": "l-qufu-confucius-temple",
+    "type": "place",
+    "name_ko": "취푸 공자 사당(공묘)",
+    "when": {
+      "from": -478,
+      "to": -478,
+      "text": "기원전 478년에 처음 세움",
+      "basis": "공자가 세상을 떠난 이듬해. 지금 건물들은 훨씬 뒤에 다시 지음"
+    },
+    "where": {
+      "lat": 35.597,
+      "lng": 116.988,
+      "region": "east-asia",
+      "text": null
+    },
+    "kid_text": "공자가 세상을 떠난 이듬해, 고향 취푸에 공자를 기리는 사당을 세웠어요. 그 뒤로 2천 년 넘게 사람들이 이곳에서 공자에게 제사를 지냈어요. 근처에는 공자의 무덤과 후손들이 살던 큰 집도 있어요.",
+    "hidden": [
+      {
+        "text": "공자",
+        "to": "p-confucius"
+      }
+    ],
+    "images": [],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "UNESCO 세계유산 #704 「Temple and Cemetery of Confucius and the Kong Family Mansion in Qufu」",
+        "url": "https://whc.unesco.org/en/list/704/"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": null,
+    "kind": "built",
+    "fact": null,
+    "note": "공자를 기리려고 세운 사당이에요",
+    "place_text": "중국 산둥성 취푸",
+    "iso": "CN",
+    "model": null,
+    "aliases": []
+  },
+  {
+    "id": "l-potala-palace",
+    "type": "place",
+    "name_ko": "포탈라궁",
+    "when": {
+      "from": 1645,
+      "to": 1694,
+      "text": "1645~1694년(지금 건물)",
+      "basis": "7세기 송첸캄포가 라싸에 궁궐을 지었고, 지금 건물은 5대 달라이 라마가 1645년부터 지음"
+    },
+    "where": {
+      "lat": 29.658,
+      "lng": 91.117,
+      "region": "east-asia",
+      "text": null
+    },
+    "kid_text": "티베트 라싸의 붉은 언덕 위에 높이 솟은 궁전이에요. 7세기에 송첸캄포 왕이 라싸에 궁궐을 지었고, 지금 건물은 1600년대에 새로 지은 거예요. 오랫동안 티베트 불교 지도자인 달라이 라마가 머물던 곳이에요.",
+    "hidden": [
+      {
+        "text": "송첸캄포",
+        "to": "p-songtsen-gampo"
+      }
+    ],
+    "images": [],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "UNESCO 세계유산 #707 「Historic Ensemble of the Potala Palace, Lhasa」",
+        "url": "https://whc.unesco.org/en/list/707/"
+      },
+      {
+        "title": "Britannica 「Potala Palace」",
+        "url": "https://www.britannica.com/topic/Potala-Palace"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": null,
+    "kind": "built",
+    "fact": null,
+    "note": "1645년 5대 달라이 라마가 새로 짓기 시작했어요",
+    "place_text": "중국 티베트 자치구 라싸",
+    "iso": "CN",
+    "model": null,
+    "aliases": []
+  },
+  {
+    "id": "l-mahabodhi",
+    "type": "place",
+    "name_ko": "보드가야 마하보디 사원",
+    "when": {
+      "from": -260,
+      "to": 600,
+      "text": "기원전 260년 무렵 처음 세움, 지금 건물은 5~6세기",
+      "basis": "UNESCO: 아소카 왕이 기원전 3세기(260년 무렵)에 첫 사원, 지금 사원은 굽타 시대 5~6세기"
+    },
+    "where": {
+      "lat": 24.696,
+      "lng": 84.991,
+      "region": "south-asia",
+      "text": null
+    },
+    "kid_text": "석가모니가 보리수 아래에서 깨달음을 얻은 곳에 세운 절이에요. 아소카 왕이 처음 절을 세웠고, 지금 서 있는 벽돌 사원은 1,500년쯤 전에 지었어요. 지금도 세계 곳곳의 불자들이 찾아와요.",
+    "hidden": [
+      {
+        "text": "석가모니",
+        "to": "p-buddha"
+      },
+      {
+        "text": "아소카 왕",
+        "to": "p-ashoka"
+      }
+    ],
+    "images": [],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "UNESCO 세계유산 #1056 「Mahabodhi Temple Complex at Bodh Gaya」",
+        "url": "https://whc.unesco.org/en/list/1056/"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": null,
+    "kind": "built",
+    "fact": null,
+    "note": "석가모니가 깨달음을 얻은 자리를 기리는 절이에요",
+    "place_text": "인도 비하르주 보드가야",
+    "iso": "IN",
+    "model": null,
+    "aliases": []
+  },
+  {
+    "id": "l-church-of-nativity",
+    "type": "place",
+    "name_ko": "예수 탄생 기념 성당",
+    "when": {
+      "from": 339,
+      "to": 339,
+      "text": "339년에 처음 세움, 6세기에 다시 지음",
+      "basis": "UNESCO: 첫 성당 339년 완공, 불탄 뒤 6세기(유스티니아누스 때) 다시 지음"
+    },
+    "where": {
+      "lat": 31.704,
+      "lng": 35.208,
+      "region": "middle-east",
+      "text": null
+    },
+    "kid_text": "베들레헴에 있는 아주 오래된 성당이에요. 예수님이 태어나셨다고 전해 오는 동굴 위에 339년 처음 지었고, 불에 탄 뒤 6세기에 다시 지었어요. 크리스마스가 되면 세계 곳곳의 사람들이 이곳을 떠올려요.",
+    "hidden": [
+      {
+        "text": "예수님",
+        "to": "p-jesus"
+      },
+      {
+        "text": "6세기",
+        "to": "p-justinian-1"
+      }
+    ],
+    "images": [],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "UNESCO 세계유산 #1433 「Birthplace of Jesus: Church of the Nativity and the Pilgrimage Route, Bethlehem」",
+        "url": "https://whc.unesco.org/en/list/1433/"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": null,
+    "kind": "built",
+    "fact": null,
+    "note": "예수님이 태어나셨다고 전해 오는 곳에 세운 성당이에요",
+    "place_text": "팔레스타인 베들레헴",
+    "iso": "PS",
+    "model": null,
+    "aliases": []
+  },
+  {
+    "id": "l-aachen-cathedral",
+    "type": "place",
+    "name_ko": "아헨 대성당",
+    "when": {
+      "from": 793,
+      "to": 813,
+      "text": "793~813년 무렵(궁전 성당)",
+      "basis": "UNESCO: 카롤루스 대제의 궁전 성당, 790~800년 무렵 짓기 시작"
+    },
+    "where": {
+      "lat": 50.775,
+      "lng": 6.084,
+      "region": "europe",
+      "text": null
+    },
+    "kid_text": "카롤루스 대제가 궁전 옆에 지은 팔각형 성당이에요. 카롤루스는 814년 세상을 떠나 이곳에 묻혔어요. 그 뒤 700년 넘게 독일 왕들이 이곳에서 왕관을 받았어요.",
+    "hidden": [
+      {
+        "text": "카롤루스 대제",
+        "to": "p-charlemagne"
+      }
+    ],
+    "images": [],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "UNESCO 세계유산 #3 「Aachen Cathedral」",
+        "url": "https://whc.unesco.org/en/list/3/"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": null,
+    "kind": "built",
+    "fact": null,
+    "note": "카롤루스 대제가 궁전 성당으로 지었어요",
+    "place_text": "독일 아헨",
+    "iso": "DE",
+    "model": null,
+    "aliases": []
+  },
+  {
+    "id": "l-suleymaniye-mosque",
+    "type": "place",
+    "name_ko": "쉴레이마니예 모스크",
+    "when": {
+      "from": 1550,
+      "to": 1557,
+      "text": "1550년대",
+      "basis": "Britannica는 '16세기'라고만 써요. 1550~1557년으로 널리 알려져 있어 정렬용으로 씀"
+    },
+    "where": {
+      "lat": 41.016,
+      "lng": 28.964,
+      "region": "middle-east",
+      "text": null
+    },
+    "kid_text": "술레이만 1세를 위해 건축가 시난이 이스탄불 언덕 위에 지은 큰 모스크예요. 둥근 지붕과 뾰족한 탑 네 개가 멀리서도 보여요. 뒤뜰에는 술레이만의 무덤이 있어요.",
+    "hidden": [
+      {
+        "text": "술레이만 1세",
+        "to": "p-suleiman-1"
+      },
+      {
+        "text": "이스탄불",
+        "to": "n-ottoman"
+      }
+    ],
+    "images": [],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "Britannica 「Süleymaniye Mosque」",
+        "url": "https://www.britannica.com/topic/Suleymaniye-Mosque"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": null,
+    "kind": "built",
+    "fact": null,
+    "note": "술레이만 1세를 위해 건축가 시난이 지었어요",
+    "place_text": "튀르키예 이스탄불",
+    "iso": "TR",
+    "model": null,
+    "aliases": []
+  },
+  {
+    "id": "l-kaaba",
+    "type": "place",
+    "name_ko": "카바",
+    "when": {
+      "from": 630,
+      "to": 630,
+      "text": "아주 오래전부터 있었어요(630년 무함마드가 우상을 치움)",
+      "basis": "처음 지은 해는 알 수 없어요. 무함마드가 메카에 돌아온 630년을 정렬용으로 씀"
+    },
+    "where": {
+      "lat": 21.4225,
+      "lng": 39.8262,
+      "region": "middle-east",
+      "text": null
+    },
+    "kid_text": "메카의 큰 모스크 한가운데 있는, 검은 천을 두른 네모난 건물이에요. 630년 무함마드가 이 안의 우상들을 치운 뒤로 이슬람교에서 가장 거룩한 곳이 되었어요. 이슬람교 사람들은 기도할 때 모두 카바 쪽을 바라보고, 순례 온 사람들은 그 둘레를 일곱 바퀴 돌아요.",
+    "hidden": [
+      {
+        "text": "무함마드",
+        "to": "p-muhammad"
+      }
+    ],
+    "images": [],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "Britannica 「Kaaba」",
+        "url": "https://www.britannica.com/print/article/309173"
+      },
+      {
+        "title": "Britannica 「Great Mosque of Mecca」",
+        "url": "https://www.britannica.com/topic/Great-Mosque-of-Mecca"
+      },
+      {
+        "title": "카타르 국립도서관 전시 「The Kaaba after the Conquest of Mecca」",
+        "url": "https://exhibits.qnl.qa/en/the-kaaba-after-the-conquest-of-mecca/"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": null,
+    "kind": "built",
+    "fact": null,
+    "note": "이슬람교에서 가장 거룩하게 여기는 곳이에요",
+    "place_text": "사우디아라비아 메카",
+    "iso": "SA",
+    "model": null,
+    "aliases": []
+  },
+  {
+    "id": "l-shwezigon-pagoda",
+    "type": "place",
+    "name_ko": "쉐지곤 파고다",
+    "when": {
+      "from": 1059,
+      "to": 1102,
+      "text": "1059~1102년 무렵",
+      "basis": "위키백과: 아노라타가 1059~1060년 시작, 짠싯타가 1102년(1086년이라는 기록도) 완성"
+    },
+    "where": {
+      "lat": 21.195,
+      "lng": 94.894,
+      "region": "east-asia",
+      "text": null
+    },
+    "kid_text": "바간에 있는 커다란 금빛 탑이에요. 아노라타 왕이 짓기 시작했고 다음 왕 짠싯타 때 완성되었어요. 석가모니의 뼈와 이를 모셨다고 전해 와요.",
+    "hidden": [
+      {
+        "text": "아노라타 왕",
+        "to": "p-anawrahta"
+      }
+    ],
+    "images": [],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "Britannica 「Shwezigon Pagoda」",
+        "url": "https://www.britannica.com/place/Shwezigon-Pagoda"
+      },
+      {
+        "title": "영어 위키백과 「Shwezigon Pagoda」",
+        "url": "https://en.wikipedia.org/wiki/Shwezigon_Pagoda"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": null,
+    "kind": "built",
+    "fact": null,
+    "note": "아노라타 왕이 짓기 시작하고 짠싯타 왕이 완성했어요",
+    "place_text": "미얀마 바간(낭우)",
+    "iso": "MM",
+    "model": null,
+    "aliases": []
+  },
+  {
+    "id": "l-tsurugaoka-hachimangu",
+    "type": "place",
+    "name_ko": "쓰루가오카 하치만궁",
+    "when": {
+      "from": 1180,
+      "to": 1180,
+      "text": "1180년 지금 자리로 옮김",
+      "basis": "일본 국립국회도서관: 1063년 처음 세움, 1180년 요리토모가 지금 자리로 옮김"
+    },
+    "where": {
+      "lat": 35.326,
+      "lng": 139.556,
+      "region": "east-asia",
+      "text": null
+    },
+    "kid_text": "가마쿠라 한가운데 있는 신사예요. 미나모토노 요리토모가 1180년 이 신사를 지금 자리로 옮겨 세우고, 신사 앞으로 큰길을 내어 가마쿠라 도시를 만들었어요.",
+    "hidden": [
+      {
+        "text": "미나모토노 요리토모",
+        "to": "p-minamoto-yoritomo"
+      },
+      {
+        "text": "가마쿠라",
+        "to": "n-kamakura"
+      }
+    ],
+    "images": [],
+    "links": [],
+    "tags": [],
+    "sources": [
+      {
+        "title": "일본 국립국회도서관 「Tsurugaoka Hachimangu Shrine」",
+        "url": "https://www.ndl.go.jp/en/landmarks/sights/tsurugaokahachimangu"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": null,
+    "kind": "built",
+    "fact": null,
+    "note": "요리토모가 지금 자리로 옮겨 세웠어요",
+    "place_text": "일본 가나가와현 가마쿠라",
+    "iso": "JP",
+    "model": null,
+    "aliases": []
   }
 ]
