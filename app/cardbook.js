@@ -11,6 +11,7 @@ import { splitText, metaLine, relatedOf, coloredIds, loadCardState, saveCardStat
 import { createCardBox } from './cardbox.js';
 import { createModelViewer, hasModel } from './model3d.js';
 import { silhouetteSvg } from './nopic.js';
+import { loadNationMaps, nationMapOf, nationMapEl } from './nationmap.js';
 import { TABS, FILTERS, REGION_KO, tabOf, buildList, countOf, mainImage, borrowedImages } from './cardbooklist.js';
 
 const TYPE_KO = { event: '사건', person: '인물', nation: '나라', place: '장소' };
@@ -155,7 +156,10 @@ function thumbFor(c) {
     img.className = c.type === 'place' ? 'fit-contain' : 'fit-cover';
     return img;
   }
-  const lent = borrowedImages(c, lookup, 1)[0];
+  // 나라: 그 시대 지도 조각(사용자 결정: 나라 카드는 지도 + 국기)
+  if (c.type === 'nation' && nationMapOf(c.id)) return nationMapEl(c.id, { pad: 1.5 });
+  if (c.type === 'nation' && c.iso) return flagImg(c, 'cbthumb-flag');
+  const lent = c.type === 'nation' ? null : borrowedImages(c, lookup, 1)[0];
   if (lent) {
     const w = el('span', 'cbthumb-lent');
     const img = new Image();
@@ -242,9 +246,19 @@ function renderPic(c) {
     open.addEventListener('click', () => openBig(c, img));
     box.append(open);
     if (im.after) box.append(el('span', 'cbpic-after', '나중에 그린 그림'));
+  } else if (c.type === 'nation' && nationMapOf(c.id)) {
+    // 나라: 그 시대 지도 조각을 큰 그림으로, 국기가 있으면 왼쪽 위에
+    const open = el('button', 'cbpic-main cbpic-map');
+    open.type = 'button';
+    open.setAttribute('aria-label', `${c.name_ko} 큰 카드 열기`);
+    const map = nationMapEl(c.id, { caption: true });
+    open.append(map);
+    open.addEventListener('click', () => openBig(c, map));
+    box.append(open);
+    if (c.iso) box.append(flagImg(c, 'cbpic-flag-corner'));
   } else {
-    // 그림이 없는 카드: 국기 + 이어진 카드의 그림을 빌려 온다
-    const lent = borrowedImages(c, lookup, 3);
+    // 그림이 없는 카드: 국기 + 이어진 카드의 그림을 빌려 온다(나라는 빌리지 않는다)
+    const lent = c.type === 'nation' ? [] : borrowedImages(c, lookup, 3);
     const wrap = el('div', 'cbpic-lent');
     if (c.type === 'nation' && c.iso) wrap.append(flagImg(c, 'cbpic-flag'));
     if (lent.length) {
@@ -272,7 +286,7 @@ function renderPic(c) {
       wrap.append(ph);
     }
     box.append(wrap);
-    box.append(el('span', 'cbpic-after', '아직 이 카드의 그림이 없어요'));
+    if (c.type !== 'nation') box.append(el('span', 'cbpic-after', '아직 이 카드의 그림이 없어요'));
   }
 
   const hint = el('span', 'cbpic-hint');
@@ -476,6 +490,13 @@ async function main() {
   if (raw.tags && typeof raw.tags === 'object') tags = raw.tags;
   const alias = raw.alias || {};
 
+  // 나라 지도 조각: 다 읽으면 카드 줄과 지금 카드를 다시 그린다(먼저 다른 카드부터 보이게 기다리지 않음)
+  loadNationMaps(versioned).then((ok) => {
+    if (!ok) return;
+    renderShelf();
+    const cur = lookup(state.id);
+    if (cur && cur.type === 'nation') renderPic(cur);
+  });
   modelViewer = createModelViewer($('modelBox'), { versioned });
   cardBox = createCardBox($('cardBox'), {
     lookup,
@@ -484,6 +505,8 @@ async function main() {
     onModel: (c) => modelViewer.open(c),
     onGlobe: (c) => { location.href = `index.html?card=${encodeURIComponent(c.id)}`; },
     onShow: () => {},
+    // 큰 카드의 빈 자리 그림: 나라는 지도 조각(긁으면 색이 돌아온다)
+    placeholder: (c) => (c.type === 'nation' && nationMapOf(c.id) ? nationMapEl(c.id, { caption: true }) : null),
     // 닫을 때: 큰 카드 안에서 다른 카드로 건너갔으면 그 카드를 무대에 놓고, 무대 그림 자리로 줄어든다
     beforeClose: (cardEl, id) => {
       if (id && id !== state.id && lookup(id)) select(id);
