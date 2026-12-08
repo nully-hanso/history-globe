@@ -44,11 +44,17 @@ export const START_CONTINENT = 'east-asia';
 
 // 지구본 표현
 export const GLOBE = {
-  polityAltitude: 0.005,
-  koreaAltitude: 0.006,
-  capCurvatureDeg: 5,
-  selectedAltitude: 0.008,
-  relationAltitude: 0.007, // 점선은 나라 색 위로
+  // 층 높이(지구 반지름 배). 층마다 높이가 다르면 화면 가장자리에서 겹침이 어긋나 보인다(시차).
+  // 그래서 모든 층을 얇게 붙이고 순서만 지킨다: 나라 < 한국사 < 고른 나라 < 점선 < 고른 둘레 < 바다 덮개.
+  // 높이 차 0.0001 ≈ 0.6km. 대신 면·타일이 지구 곡면을 따라 휘는 간격을 촘촘히 해서(아래 두 값) 평평한
+  // 삼각형이 아래 층으로 파고들지 않게 한다(늘어짐 ≈ R·θ²/8: 2.5° → 0.00024, 2° → 0.00015).
+  polityAltitude: 0.0006,
+  koreaAltitude: 0.0007,
+  capCurvatureDeg: 2.5,
+  tileCurvatureDeg: 2,
+  selectedAltitude: 0.0008,
+  relationAltitude: 0.0009, // 점선은 나라 색 위로
+  selectedOutlineAltitude: 0.001,
   capAlpha: 0.88, // 거의 불투명: 바탕 지형과 섞여 탁해지지 않게
   selectedCapAlpha: 0.97,
   fallbackColor: '#3d9be0', // 바탕 그림이 없을 때 바다색 구
@@ -56,8 +62,10 @@ export const GLOBE = {
   // 같은 확대 단계에서 돌아다니면 타일이 계속 쌓인다(globe.gl은 줌 아웃할 때만 지움).
   // 512px 타일 한 장 ≈ 1.3MB(그래픽 메모리) → 이만큼 넘으면 한 번 비운다(빈 자리는 밑바탕 구가 잠깐 보임)
   maxTileMeshes: 90,
-  // 바다 덮개 타일 높이: 나라 면(0.005~0.008)과 관계 점선(0.007)보다 위. 해안선은 이 타일이 그린다
-  seaMaskAltitude: 0.009,
+  // 바다 덮개 타일 높이: 위의 모든 층보다 위. 해안선은 이 타일이 그린다
+  seaMaskAltitude: 0.0013,
+  // 점선 한 토막 길이(도) = 고도 × 이 값. 확대해도 화면에서 길이가 거의 같게(지금 시작 화면 고도 1.55에서 약 1.1°)
+  dashPerAltitude: 0.7,
 };
 
 /** 사건 핀이 보이는 범위(±햇수): 확대 막대 폭에 따라 */

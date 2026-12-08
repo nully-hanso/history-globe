@@ -58,7 +58,7 @@ function relationPaths(item) {
     const id = `${item.id}#${pi}.${ri}`;
     if (total < SHORT_RING) {
       // 짧은 링: 원래 꼭짓점 그대로. 점선은 꼭짓점 순번 기준이라 대략 8토막으로 나눈다
-      out.push({ id, item, pts: ring, dash: 1 / 9, gap: 0.75 / 9 });
+      out.push({ id, item, pts: ring, dash: 1 / 9, gap: 0.75 / 9, total });
       return;
     }
     const pts = [];
@@ -70,8 +70,7 @@ function relationPaths(item) {
       pts.push(d3.geoInterpolate(ring[seg], ring[seg + 1])(Math.min(1, Math.max(0, f))));
     }
     pts.push(pts[0]);
-    const dashDeg = Math.min(1.1, total / 18);
-    out.push({ id, item, pts, dash: dashDeg / total, gap: (dashDeg * 0.75) / total });
+    out.push({ id, item, pts, total, resampled: true });
   }));
   item._paths = out;
   return out;
@@ -97,6 +96,18 @@ export function createGlobe(container, handlers) {
     return it.id === selectedId ? rgba(lift(c, 0.22), GLOBE.selectedCapAlpha) : rgba(c, GLOBE.capAlpha);
   };
   const strokeColor = () => BORDER_COLOR;
+  // 점선 길이: 고도에 맞춰 바꾼다(화면에서 길이가 거의 같게). globe.gl 점선은 경로 길이에 대한 비율이고,
+  // 다시 찍은 링은 점 간격이 고르므로 비율 = 토막 길이(도) / 링 길이(도).
+  let dashDeg = 1.1;
+  const dashLen = (p) => (p.resampled ? Math.min(dashDeg, p.total / 18) / p.total : p.dash);
+  const dashGap = (p) => (p.resampled ? (Math.min(dashDeg, p.total / 18) * 0.75) / p.total : p.gap);
+  function updateDash(pov) {
+    const raw = Math.max(0.02, Math.min(1.1, pov.altitude * GLOBE.dashPerAltitude));
+    const q = Math.pow(2, Math.round(Math.log2(raw) * 2) / 2); // √2 단계로만 바꾼다(매 움직임마다 다시 그리지 않게)
+    if (q === dashDeg) return;
+    dashDeg = q;
+    g.pathDashLength((p) => dashLen(p)).pathDashGap((p) => dashGap(p)); // 새 함수 → 다시 계산
+  }
   const altitude = (it) => (it.id === selectedId ? GLOBE.selectedAltitude : it.korea ? GLOBE.koreaAltitude : GLOBE.polityAltitude);
 
   const dpr = Math.min(2, window.devicePixelRatio || 1); // D22
@@ -136,8 +147,8 @@ export function createGlobe(container, handlers) {
     .pathStroke((p) => (p.sel ? SELECT_STROKE : RELATION_STROKE))
     .pathColor((p) => (p.sel ? SELECT_OUTLINE : RELATION_COLOR))
     .pathPointAlt((pt) => (pt.length > 2 ? pt[2] : GLOBE.relationAltitude)) // 고른 나라 둘레 점은 [경도, 위도, 고도]
-    .pathDashLength('dash')
-    .pathDashGap('gap')
+    .pathDashLength(dashLen)
+    .pathDashGap(dashGap)
     .pathTransitionDuration(0)
     .pathLabel(() => '')
     // 사건 핀 + 나라 이름표 (한 층)
@@ -228,7 +239,7 @@ export function createGlobe(container, handlers) {
     polys.forEach((poly, pi) => {
       const ring = poly[0];
       if (!Array.isArray(ring) || ring.length < 3) return;
-      const alt = GLOBE.selectedAltitude + 0.0015;
+      const alt = GLOBE.selectedOutlineAltitude;
       out.push({ id: `sel:${item.id}#${pi}`, sel: true, pts: ring.map((c) => [c[0], c[1], alt]), dash: 1, gap: 0 });
     });
     item._outline = out;
@@ -411,7 +422,7 @@ export function createGlobe(container, handlers) {
   // 타일은 바다만 불투명하고 땅은 투명하다(tools/build_tiles.py). 타일 층 전체를 나라 면보다 위(GLOBE.seaMaskAltitude)로
   // 띄워서, 바다로 삐져나온 나라 면을 가리고 해안선을 타일이 그리게 한다. 투명한 땅 자리는 alphaTest로 버려서
   // 깊이도 안 쓰므로 아래 나라 면이 그대로 보인다.
-  // 타일을 켜면 globe.gl이 바탕 구(globeImageUrl)를 숨긴다. 대신 타일 엔진 안의 검은 안쪽 구(0.99R)에
+  // 타일을 켜면 globe.gl이 바탕 구(globeImageUrl)를 숨긴다. 대신 타일 엔진 안의 검은 안쪽 구에
   // 바탕 구 재질(두 색 밑바탕 그림)을 입혀서, 나라가 없는 땅과 타일이 오기 전 자리에 보이게 한다(소스로 확인).
   let tileEngine = null;
   function findTileEngine() {
@@ -429,9 +440,11 @@ export function createGlobe(container, handlers) {
     if (back) {
       back.material = g.globeMaterial();
       back.rotation.y = -Math.PI / 2; // 바탕 구와 같은 방향(본초 자오선이 Z축)
-      back.scale.setScalar(1 / (1 + GLOBE.seaMaskAltitude)); // 엔진을 키워도 안쪽 구는 제자리(0.99R)
+      // 안쪽 구(0.99R)를 지표 바로 위(1.0002R)로: 나라 면 아래, 다른 층과 높이가 거의 같아 어긋남(시차)이 없다
+      back.scale.setScalar(1.0002 / (0.99 * (1 + GLOBE.seaMaskAltitude)));
     }
     eng.scale.setScalar(1 + GLOBE.seaMaskAltitude);
+    g.globeCurvatureResolution(GLOBE.tileCurvatureDeg); // 타일이 곡면을 따라 휘는 간격(기본 4°는 늘어짐이 나라 면 높이만큼 커서)
     // 타일 엔진은 그림을 다 읽은 타일을 add()로 붙인다: 그때 재질을 '땅은 버리기'로 바꾼다
     const add = eng.add.bind(eng);
     eng.add = (...objs) => {
@@ -459,7 +472,7 @@ export function createGlobe(container, handlers) {
 
   // 카메라 움직임 알림: globe.gl onZoom은 하나만 받으므로 여기서 나눠 준다
   const zoomFns = [];
-  const emitZoom = (pov) => { aimLight(); trimTiles(); for (const fn of zoomFns) fn(pov); };
+  const emitZoom = (pov) => { aimLight(); trimTiles(); updateDash(pov); for (const fn of zoomFns) fn(pov); };
   g.onZoom(emitZoom);
   let flyTimer = 0;
 
