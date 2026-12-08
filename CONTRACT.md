@@ -183,11 +183,11 @@ content/cards/places.json   ┘
 교과서·박물관에서 만나는 이미지를 먼저 쓴다. 카드에는 **대표 이미지 1장**을 보이고, 작은 미리보기를 눌러 나머지를 고르는 갤러리로 본다.
 ```json
 "images": [
-  { "src": "app/img/p-sejong/portrait-1973.webp", "main": true,
-    "kind": "portrait", "made": { "year": 1973, "text": "1973년 김기창 그림" }, "after": true,
-    "caption": "세종대왕 표준 영정", "holder": "국립현대미술관",
+  { "src": "app/img/p-sejong/portrait.webp", "main": true,
+    "kind": "portrait", "made": { "year": null, "text": "(예시) 조선 뒤에 그린 영정" }, "after": true,
+    "caption": "(예시) 세종 영정", "holder": "(소장처)",
     "source": { "title": "…", "url": "https://…" },
-    "license": "공공누리 제1유형", "credit": "국립현대미술관 소장",
+    "license": "공공누리 제1유형", "credit": "(소장처) 소장",
     "face": null, "use": ["gallery"] },
   { "src": "app/korea/people/p-sejong.webp", "main": false,
     "kind": "illustration", "made": { "year": 2026, "text": "한소쌤 Flow 그림" }, "after": true,
