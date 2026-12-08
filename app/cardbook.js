@@ -1,0 +1,448 @@
+// 카드 모아보기(cards.html): 지구본·연표가 '연결'을 따라가는 화면이라면, 여기는 그림을 크게 한 장씩 오래 보는 화면.
+// - 두 묶음: 인물·사건 / 장소·나라. 아래 카드 줄에서 고르고, 큰 그림 옆에 이야기(가린 말은 눌러서 열기).
+// - 그림은 아직 색을 찾지 않았으면 흑백. 그림을 누르면 큰 카드(card.js)가 열려 긁어서 컬러로 만든다.
+// - 그림이 없는 사건·나라는 이어진 카드의 그림(인물 얼굴·장소)을 빌려 와 보여 준다. 나라는 국기도.
+// - 3D 모형이 있는 장소는 '3D로 돌려 보기'(옛 랜드마크 화면 방식, model3d.js).
+// - 글은 모두 textContent로만 넣는다.
+
+import { DEV, versioned } from './config.js';
+import { checkVersion, preventPageGestures, showFatal } from './shell.js';
+import { splitText, metaLine, relatedOf, coloredIds, loadCardState, saveCardState, RELS } from './card.js';
+import { createCardBox } from './cardbox.js';
+import { createModelViewer, hasModel } from './model3d.js';
+import { silhouetteSvg } from './nopic.js';
+import { TABS, FILTERS, REGION_KO, tabOf, buildList, countOf, mainImage, borrowedImages } from './cardbooklist.js';
+
+const TYPE_KO = { event: '사건', person: '인물', nation: '나라', place: '장소' };
+const PREF = 'hg.cardbook.v1';
+const $ = (id) => document.getElementById(id);
+
+function el(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  return n;
+}
+
+let byId = new Map();
+let rels = RELS;
+let tags = {};
+let state = { tab: 'pe', filter: 'all', id: null };
+let list = [];
+let colored = new Set();
+let cardBox = null;
+let modelViewer = null;
+
+const visible = (c) => c.reviewed === true || DEV;
+const lookup = (id) => {
+  const c = byId.get(id);
+  return c && visible(c) ? c : null;
+};
+
+function loadPrefs() {
+  try {
+    const p = JSON.parse(localStorage.getItem(PREF)) || {};
+    if (TABS[p.tab]) state.tab = p.tab;
+    if (p.ids && typeof p.ids === 'object') state.ids = p.ids;
+  } catch { /* 처음 */ }
+  if (!state.ids) state.ids = {};
+}
+function savePrefs() {
+  try { localStorage.setItem(PREF, JSON.stringify({ tab: state.tab, ids: state.ids })); } catch { /* 괜찮다 */ }
+}
+
+// ---------- 위 막대: 묶음 탭 + 모은 수 ----------
+function renderTabs() {
+  const nav = $('cbtabs');
+  nav.replaceChildren();
+  for (const [k, t] of Object.entries(TABS)) {
+    const b = el('button', 'cbtab', t.label);
+    b.type = 'button';
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-selected', String(k === state.tab));
+    b.addEventListener('click', () => { if (k !== state.tab) setTab(k); });
+    nav.append(b);
+  }
+}
+function renderCount() {
+  const { got, total } = countOf(byId.values(), { tab: state.tab, colored, visible, tags });
+  $('cbcount').textContent = `모은 카드 ${got} / ${total}`;
+}
+
+// ---------- 거르개 ----------
+function renderFilters() {
+  const box = $('cbfilters');
+  box.replaceChildren();
+  for (const f of FILTERS[state.tab]) {
+    const b = el('button', 'cbfilter', f.label);
+    b.type = 'button';
+    b.setAttribute('aria-pressed', String(f.id === state.filter));
+    b.addEventListener('click', () => { state.filter = f.id; refreshList(); });
+    box.append(b);
+  }
+}
+
+// ---------- 카드 줄 ----------
+function thumbFor(c) {
+  const im = mainImage(c);
+  if (im) {
+    const img = new Image();
+    img.alt = '';
+    img.decoding = 'async';
+    img.loading = 'lazy';
+    img.src = im.src;
+    img.className = c.type === 'place' ? 'fit-contain' : 'fit-cover';
+    return img;
+  }
+  const lent = borrowedImages(c, lookup, 1)[0];
+  if (lent) {
+    const w = el('span', 'cbthumb-lent');
+    const img = new Image();
+    img.alt = '';
+    img.decoding = 'async';
+    img.loading = 'lazy';
+    img.src = lent.image.src;
+    w.append(img);
+    return w;
+  }
+  if (c.type === 'nation' && c.iso) return flagImg(c, 'cbthumb-flag');
+  if (c.type === 'person') return silhouetteSvg();
+  return el('span', 'cbthumb-ph', TYPE_KO[c.type] || '');
+}
+
+function renderShelf() {
+  const nav = $('cbshelf');
+  nav.replaceChildren();
+  let lastRegion = null;
+  for (const c of list) {
+    // 장소·나라는 대륙이 바뀌는 곳에 이름표
+    if (state.tab === 'pn') {
+      const r = (c.where && c.where.region) || 'etc';
+      if (r !== lastRegion) {
+        lastRegion = r;
+        nav.append(el('span', 'cbshelf-sep', REGION_KO[r] || '그 밖'));
+      }
+    }
+    const b = el('button', `cbthumb t-${c.type}`);
+    b.type = 'button';
+    b.dataset.id = c.id;
+    if (colored.has(c.id)) b.classList.add('colored');
+    const pic = el('span', 'cbthumb-pic');
+    pic.append(thumbFor(c));
+    b.append(pic, el('span', 'cbthumb-name', c.name_ko));
+    const y = c.when && c.when.text;
+    if (y) b.append(el('span', 'cbthumb-year', String(y).split('~')[0].trim()));
+    b.addEventListener('click', () => select(c.id));
+    nav.append(b);
+  }
+  if (!list.length) nav.append(el('p', 'cbempty', state.filter === 'mine'
+    ? '아직 모은 카드가 없어요. 그림을 눌러 카드를 열고, 숨은 말을 찾아 색을 찾아 보세요.'
+    : '보여 줄 카드가 없어요.'));
+  markShelf();
+}
+
+function markShelf(scroll = false) {
+  for (const b of $('cbshelf').querySelectorAll('.cbthumb')) {
+    const on = b.dataset.id === state.id;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-current', on ? 'true' : 'false');
+    if (on && scroll) b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+  }
+}
+
+// ---------- 큰 그림 ----------
+function flagImg(c, cls) {
+  const f = new Image();
+  f.className = cls;
+  f.alt = '';
+  f.src = `app/flags/${String(c.iso).toLowerCase()}.svg`;
+  f.onerror = () => f.remove();
+  return f;
+}
+
+function renderPic(c) {
+  const box = $('cbpic');
+  box.replaceChildren();
+  box.className = `cbpic t-${c.type}`;
+  const im = mainImage(c);
+  const isColored = colored.has(c.id) || !!(im && im.no_alter);
+  box.classList.toggle('colored', isColored);
+
+  if (im) {
+    const open = el('button', 'cbpic-main');
+    open.type = 'button';
+    open.setAttribute('aria-label', `${c.name_ko} 큰 카드 열기`);
+    const img = new Image();
+    img.alt = '';
+    img.decoding = 'async';
+    img.src = im.src;
+    img.className = c.type === 'place' ? 'fit-contain' : 'fit-cover';
+    open.append(img);
+    open.addEventListener('click', () => cardBox.open(c));
+    box.append(open);
+    if (im.after) box.append(el('span', 'cbpic-after', '나중에 그린 그림'));
+  } else {
+    // 그림이 없는 카드: 국기 + 이어진 카드의 그림을 빌려 온다
+    const lent = borrowedImages(c, lookup, 3);
+    const wrap = el('div', 'cbpic-lent');
+    if (c.type === 'nation' && c.iso) wrap.append(flagImg(c, 'cbpic-flag'));
+    if (lent.length) {
+      wrap.append(el('p', 'cbpic-lent-cap', c.type === 'event' ? '이 일에 나오는 카드' : '이 나라와 이어진 카드'));
+      const row = el('div', 'cbpic-lent-row');
+      for (const l of lent) {
+        const b = el('button', `cbpic-face t-${l.card.type}`);
+        b.type = 'button';
+        if (colored.has(l.card.id)) b.classList.add('colored');
+        const img = new Image();
+        img.alt = '';
+        img.decoding = 'async';
+        img.src = l.image.src;
+        img.className = l.card.type === 'place' ? 'fit-contain' : 'fit-cover';
+        b.append(img, el('span', 'cbpic-face-name', l.card.name_ko));
+        b.addEventListener('click', () => select(l.card.id));
+        row.append(b);
+      }
+      wrap.append(row);
+    } else if (!(c.type === 'nation' && c.iso)) {
+      const ph = el('button', 'cbpic-ph');
+      ph.type = 'button';
+      ph.append(c.type === 'person' ? silhouetteSvg({ label: c.name_ko }) : el('span', 'cbpic-ph-word', TYPE_KO[c.type] || ''));
+      ph.addEventListener('click', () => cardBox.open(c));
+      wrap.append(ph);
+    }
+    box.append(wrap);
+    box.append(el('span', 'cbpic-after', '아직 이 카드의 그림이 없어요'));
+  }
+
+  const hint = el('span', 'cbpic-hint');
+  const st = loadCardState(c.id);
+  const left = (c.hidden || []).filter((_, i) => !st.opened.has(i)).length;
+  if (isColored) hint.textContent = '★ 모은 카드';
+  else if (left > 0) hint.textContent = `숨은 말 ${left}개를 찾아요`;
+  else { hint.textContent = '그림을 눌러 색 찾기'; hint.classList.add('ready'); }
+  box.append(hint);
+
+  if (hasModel(c)) {
+    const m = el('button', 'cbpic-3d', '🧊 3D로 돌려 보기');
+    m.type = 'button';
+    m.addEventListener('click', () => modelViewer.open(c));
+    box.append(m);
+  }
+}
+
+// ---------- 이야기 ----------
+function renderInfo(c) {
+  const box = $('cbinfo');
+  box.replaceChildren();
+  box.className = `cbinfo peek t-${c.type}`;
+  const head = el('div', 'cbinfo-head');
+  head.append(el('span', 'cbinfo-type', TYPE_KO[c.type] || ''));
+  if (c.type === 'nation' && c.iso) head.append(flagImg(c, 'cbinfo-flag'));
+  box.append(head, el('h2', 'cbinfo-name', c.name_ko));
+  const meta = metaLine(c);
+  if (meta) box.append(el('p', 'cbinfo-meta', meta));
+
+  // 가린 말: 작은 카드(cardpeek)와 같은 방식·같은 기록
+  const hidden = Array.isArray(c.hidden) ? c.hidden : [];
+  const st = loadCardState(c.id);
+  const text = el('p', 'cbinfo-text peek-text');
+  const done = new Set();
+  for (const part of splitText(c.kid_text || '', hidden)) {
+    if (part.text != null) { text.append(part.text); continue; }
+    const hd = hidden[part.index];
+    done.add(part.index);
+    const chip = el('button', 'peek-hide');
+    chip.type = 'button';
+    chip.append(el('span', 'peek-hide-word', part.hide), el('span', 'peek-hide-lid'));
+    if (hd.to) chip.classList.add('door');
+    const isOpen = st.opened.has(part.index);
+    if (isOpen) chip.classList.add('open');
+    chip.setAttribute('aria-label', isOpen ? part.hide : '가린 말, 눌러서 열기');
+    chip.addEventListener('click', () => {
+      if (!st.opened.has(part.index)) {
+        st.opened.add(part.index);
+        saveCardState(c.id, st);
+        chip.classList.add('open');
+        chip.setAttribute('aria-label', part.hide);
+        renderPic(c); // 남은 말 수
+        return;
+      }
+      if (hd.to && lookup(hd.to)) select(hd.to);
+    });
+    text.append(chip);
+  }
+  hidden.forEach((_, i) => { if (!done.has(i)) st.opened.add(i); });
+  box.append(text);
+
+  // 이어진 카드: 누르면 그 카드로(묶음이 다르면 묶음도 바뀐다)
+  const rel = relatedOf(c, rels).filter((r) => lookup(r.id));
+  if (rel.length) {
+    const row = el('div', 'cbrels');
+    for (const r of rel.slice(0, 10)) {
+      const o = lookup(r.id);
+      const b = el('button', `cbrel t-${o.type}`);
+      b.type = 'button';
+      if (r.word) b.append(el('em', null, r.word));
+      b.append(o.name_ko);
+      b.addEventListener('click', () => select(o.id));
+      row.append(b);
+    }
+    box.append(row);
+  }
+
+  const acts = el('div', 'cbacts');
+  const openBtn = el('button', 'cardbox-btn primary', '🃏 카드 열기');
+  openBtn.type = 'button';
+  openBtn.addEventListener('click', () => cardBox.open(c));
+  acts.append(openBtn);
+  const w = c.where;
+  if (w && Number.isFinite(w.lat) && Number.isFinite(w.lng)) {
+    acts.append(linkBtn('🌏 지구본에서 보기', `index.html?card=${encodeURIComponent(c.id)}`));
+  }
+  acts.append(linkBtn('📜 연표에서 보기', `index.html?view=list&card=${encodeURIComponent(c.id)}`));
+  box.append(acts);
+}
+
+function linkBtn(label, href) {
+  const a = el('a', 'cardbox-btn', label);
+  a.href = href;
+  return a;
+}
+
+// ---------- 고르기 ----------
+function select(id, { scroll = true } = {}) {
+  const c = lookup(id);
+  if (!c) return;
+  const t = tabOf(c);
+  if (t !== state.tab) {
+    state.tab = t;
+    state.filter = 'all';
+    renderTabs();
+    renderFilters();
+    list = buildList(byId.values(), { tab: state.tab, filter: state.filter, colored, visible, tags });
+    renderShelf();
+    renderCount();
+  } else if (!list.some((x) => x.id === id)) {
+    // 거르개 밖의 카드로 가면 거르개를 푼다
+    state.filter = 'all';
+    renderFilters();
+    list = buildList(byId.values(), { tab: state.tab, filter: state.filter, colored, visible, tags });
+    renderShelf();
+  }
+  state.id = id;
+  state.ids[state.tab] = id;
+  savePrefs();
+  renderPic(c);
+  renderInfo(c);
+  markShelf(scroll);
+  const u = new URL(location.href);
+  u.searchParams.set('card', id);
+  u.searchParams.delete('tab');
+  history.replaceState(null, '', u);
+}
+
+function step(d) {
+  if (!list.length) return;
+  const i = list.findIndex((c) => c.id === state.id);
+  const n = list[(i < 0 ? 0 : i + d + list.length) % list.length];
+  if (n) select(n.id);
+}
+
+function setTab(tab) {
+  state.tab = tab;
+  state.filter = 'all';
+  renderTabs();
+  refreshList(state.ids[tab]);
+}
+
+function refreshList(wantId) {
+  colored = new Set(coloredIds());
+  list = buildList(byId.values(), { tab: state.tab, filter: state.filter, colored, visible, tags });
+  renderFilters();
+  renderShelf();
+  renderCount();
+  const keep = wantId || state.id;
+  // 처음 열 때는 그림이 있는 카드부터(그림을 크게 보는 화면이므로)
+  const first = (keep && list.find((c) => c.id === keep)) || list.find((c) => mainImage(c)) || list[0];
+  if (first) select(first.id);
+  else { $('cbpic').replaceChildren(); $('cbinfo').replaceChildren(); }
+}
+
+/** 큰 카드를 닫은 뒤: 긁어서 컬러가 된 카드를 다시 그린다 */
+function afterCardBox() {
+  colored = new Set(coloredIds());
+  renderCount();
+  for (const b of $('cbshelf').querySelectorAll('.cbthumb')) b.classList.toggle('colored', colored.has(b.dataset.id));
+  const c = lookup(state.id);
+  if (c) { renderPic(c); renderInfo(c); }
+}
+
+// 큰 그림을 옆으로 밀면 앞·다음 카드
+function setupSwipe() {
+  const stage = $('cbstage');
+  let start = null;
+  stage.addEventListener('pointerdown', (e) => { start = { x: e.clientX, y: e.clientY, t: performance.now() }; });
+  stage.addEventListener('pointerup', (e) => {
+    if (!start) return;
+    const dx = e.clientX - start.x;
+    const dy = e.clientY - start.y;
+    const quick = performance.now() - start.t < 600;
+    start = null;
+    if (quick && Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
+  });
+  stage.addEventListener('pointercancel', () => { start = null; });
+}
+
+async function main() {
+  preventPageGestures();
+  checkVersion();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) checkVersion(); });
+  loadPrefs();
+
+  let raw;
+  try {
+    const r = await fetch(versioned('data/cards.json'));
+    if (!r.ok) throw new Error(String(r.status));
+    raw = await r.json();
+  } catch (e) {
+    showFatal('카드를 읽지 못했어요. 잠시 뒤 다시 열어 주세요.');
+    return;
+  }
+  for (const c of raw.cards || []) if (c && typeof c.id === 'string' && !byId.has(c.id)) byId.set(c.id, c);
+  if (raw.rels && typeof raw.rels === 'object') rels = { ...RELS, ...raw.rels };
+  if (raw.tags && typeof raw.tags === 'object') tags = raw.tags;
+  const alias = raw.alias || {};
+
+  modelViewer = createModelViewer($('modelBox'), { versioned });
+  cardBox = createCardBox($('cardBox'), {
+    lookup,
+    rels: () => rels,
+    hasModel,
+    onModel: (c) => modelViewer.open(c),
+    onGlobe: (c) => { location.href = `index.html?card=${encodeURIComponent(c.id)}`; },
+    onShow: () => {},
+  });
+  // 큰 카드가 닫히면(hidden) 모음 상태를 다시 읽는다
+  new MutationObserver(() => { if ($('cardBox').hidden) afterCardBox(); })
+    .observe($('cardBox'), { attributes: true, attributeFilter: ['hidden'] });
+
+  $('cbprev').addEventListener('click', () => step(-1));
+  $('cbnext').addEventListener('click', () => step(1));
+  document.addEventListener('keydown', (e) => {
+    if (cardBox.isOpen || !$('modelBox').hidden) return;
+    if (e.key === 'ArrowLeft') step(-1);
+    else if (e.key === 'ArrowRight') step(1);
+  });
+  setupSwipe();
+
+  const p = new URLSearchParams(location.search);
+  let want = p.get('card');
+  if (want && alias[want]) want = alias[want];
+  const wantCard = want && lookup(want);
+  if (wantCard) state.tab = tabOf(wantCard);
+  else if (TABS[p.get('tab')]) state.tab = p.get('tab');
+  renderTabs();
+  refreshList(wantCard ? wantCard.id : state.ids[state.tab]);
+}
+
+main();

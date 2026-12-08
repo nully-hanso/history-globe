@@ -1,0 +1,126 @@
+// 카드 모아보기(cards.html)의 목록 계산. 화면(DOM) 없이 시험할 수 있게 따로 둔다.
+// - 두 묶음: 인물·사건(pe) / 장소·나라(pn).
+// - 거르개: pe = 모두·한국·세계·내 모음, pn = 모두·건축·자연·나라·내 모음.
+// - 그림이 없는 사건·나라 카드는 이어진 카드의 그림(인물 얼굴, 장소 그림)을 빌려 큰 그림 자리에 쓴다.
+
+export const TABS = {
+  pe: { label: '인물·사건', types: ['person', 'event'] },
+  pn: { label: '장소·나라', types: ['place', 'nation'] },
+};
+
+export const FILTERS = {
+  pe: [
+    { id: 'all', label: '시대순' },
+    { id: 'korea', label: '한국' },
+    { id: 'world', label: '세계' },
+    { id: 'mine', label: '내 모음' },
+  ],
+  pn: [
+    { id: 'all', label: '대륙' },
+    { id: 'built', label: '건축' },
+    { id: 'nature', label: '자연' },
+    { id: 'nation', label: '나라' },
+    { id: 'mine', label: '내 모음' },
+  ],
+};
+
+// 장소·나라는 대륙(지역) 순서로 줄 세운다. 우리나라가 먼저.
+const REGION_ORDER = ['korea', 'east-asia', 'south-asia', 'middle-east', 'europe', 'africa', 'americas', 'oceania'];
+export const REGION_KO = {
+  korea: '우리나라', 'east-asia': '동아시아', 'south-asia': '남·동남아시아', 'middle-east': '서아시아',
+  europe: '유럽', africa: '아프리카', americas: '아메리카', oceania: '오세아니아',
+};
+
+export function tabOf(card) {
+  if (!card) return null;
+  for (const [k, t] of Object.entries(TABS)) if (t.types.includes(card.type)) return k;
+  return null;
+}
+
+/** 카드의 대표 그림(main 우선, 없으면 갤러리 첫 장) */
+export function mainImage(card) {
+  const list = ((card && card.images) || []).filter((im) => im && typeof im.src === 'string' && im.src);
+  return list.find((im) => im.main) || list.find((im) => (im.use || []).includes('gallery')) || null;
+}
+
+/** 줄 세울 해(없으면 아주 큰 수 → 뒤로) */
+function startYear(card, tags = {}) {
+  const w = card.when || {};
+  const ok = (y) => Number.isInteger(y) && y !== 0;
+  if (ok(w.from)) return w.from;
+  if (ok(w.to)) return w.to;
+  for (const t of card.tags || []) {
+    const e = tags[t];
+    if (typeof t === 'string' && t.startsWith('era:') && e && ok(e.from)) return e.from;
+  }
+  return 1e6;
+}
+
+function regionRank(card) {
+  const r = card.where && card.where.region;
+  const i = REGION_ORDER.indexOf(r);
+  return i < 0 ? REGION_ORDER.length : i;
+}
+
+function isKorea(card) {
+  return !!(card.where && card.where.region === 'korea') || (card.tags || []).includes('page:korea');
+}
+
+/**
+ * @param cards 카드 목록(또는 Map.values())
+ * @param o { tab, filter, colored: Set(id), visible(card)→bool, tags }
+ */
+export function buildList(cards, o = {}) {
+  const tab = TABS[o.tab] ? o.tab : 'pe';
+  const types = TABS[tab].types;
+  const filter = o.filter || 'all';
+  const colored = o.colored || new Set();
+  const visible = o.visible || (() => true);
+  const tags = o.tags || {};
+  const out = [];
+  for (const c of cards) {
+    if (!c || !types.includes(c.type) || !visible(c)) continue;
+    if (filter === 'mine' && !colored.has(c.id)) continue;
+    if (filter === 'korea' && !isKorea(c)) continue;
+    if (filter === 'world' && isKorea(c)) continue;
+    if (filter === 'built' && !(c.type === 'place' && c.kind !== 'nature')) continue;
+    if (filter === 'nature' && !(c.type === 'place' && c.kind === 'nature')) continue;
+    if (filter === 'nation' && c.type !== 'nation') continue;
+    out.push(c);
+  }
+  const byTime = (a, b) => startYear(a, tags) - startYear(b, tags) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+  if (tab === 'pn') out.sort((a, b) => regionRank(a) - regionRank(b) || byTime(a, b));
+  else out.sort(byTime);
+  return out;
+}
+
+/** 모은 수 / 전체 수(이 묶음, 보이는 카드만) */
+export function countOf(cards, o = {}) {
+  const all = buildList(cards, { ...o, filter: 'all' });
+  const colored = o.colored || new Set();
+  return { got: all.filter((c) => colored.has(c.id)).length, total: all.length };
+}
+
+/**
+ * 그림이 없는 카드에 빌려 올 그림: 이어진 카드(links + back) 중 그림이 있는 것.
+ * 사건은 인물 먼저, 나라는 인물·장소. 많아야 max장.
+ * @returns [{ card, image }]
+ */
+export function borrowedImages(card, lookup, max = 3) {
+  if (!card || typeof lookup !== 'function') return [];
+  const ids = [];
+  for (const l of card.links || []) if (l && l.to) ids.push(l.to);
+  for (const b of card.back || []) if (b && b.from) ids.push(b.from);
+  const seen = new Set();
+  const people = [];
+  const others = [];
+  for (const id of ids) {
+    if (seen.has(id)) continue;
+    seen.add(id);
+    const c = lookup(id);
+    const im = c && mainImage(c);
+    if (!im) continue;
+    (c.type === 'person' ? people : others).push({ card: c, image: im });
+  }
+  return [...people, ...others].slice(0, max);
+}

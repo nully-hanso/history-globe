@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <title>세계사 지구본</title>
-  <meta name="description" content="아이와 함께 보는 세계사 지구본: 세계 지도, 한국사, 랜드마크, 퀴즈">
+  <meta name="description" content="아이와 함께 보는 세계사 지구본: 지구본, 연표, 카드 모아보기, 퀴즈">
   <meta name="theme-color" content="#1D1F5E">
   <meta name="color-scheme" content="dark">
   <meta name="format-detection" content="telephone=no">
@@ -79,16 +79,10 @@
 
     <!-- 카드 그림은 Flow 4번 시안 화풍으로 따로 받은 그림(배경을 지운 webp, app/home/) -->
     <main class="hgrid" aria-label="테마 고르기">
-      <!-- 세계 지도 -->
+      <!-- 지구본 (한국사는 아래 작은 바로가기, 지구본 안에서도 같은 화면) -->
       <a class="hcard t-world" href="index.html" data-enter>
         <span class="hart hart-world" aria-hidden="true"><img src="app/home/globe.webp" alt="" width="480" height="480" decoding="async"></span>
-        <span class="hname">세계 지도</span>
-      </a>
-
-      <!-- 한국사 -->
-      <a class="hcard t-korea" href="index.html?korea=1" data-enter>
-        <span class="hart hart-korea" aria-hidden="true"><img src="app/home/palace.webp" alt="" width="480" height="480" decoding="async"></span>
-        <span class="hname">한국사</span>
+        <span class="hname">지구본</span>
       </a>
 
       <!-- 연표 (지구본 화면의 연표 보기). 그림은 임시로 랜드마크 그림 -->
@@ -97,12 +91,25 @@
         <span class="hname">연표</span>
       </a>
 
+      <!-- 카드 모아보기 (cards.html). 그림은 임시로 진짜 카드 그림 세 장을 부채처럼 -->
+      <a class="hcard t-cards" href="cards.html" data-enter>
+        <span class="hart hart-cards" aria-hidden="true">
+          <img class="fan fan-1" src="app/landmarks/cand/stbasil.webp" alt="" decoding="async">
+          <img class="fan fan-2" src="app/korea/people/p-i-sunsin.webp" alt="" decoding="async">
+          <img class="fan fan-3" src="app/korea/people/p-sejong.webp" alt="" decoding="async">
+        </span>
+        <span class="hname">카드 모아보기</span>
+      </a>
+
       <!-- 퀴즈 -->
       <a class="hcard t-quiz" href="quiz.html" data-enter>
         <span class="hart hart-quiz" aria-hidden="true"><img src="app/home/quiz.webp" alt="" width="480" height="480" decoding="async"></span>
         <span class="hname">퀴즈</span>
       </a>
     </main>
+
+    <!-- 한국사 바로가기: 지구본을 한반도로 가까이(연표 거르개 '우리나라') -->
+    <a class="hkorea" href="index.html?korea=1" data-enter>우리나라 역사부터 보기</a>
   </div>
 
   <script>
