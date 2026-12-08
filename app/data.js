@@ -10,6 +10,7 @@ import { versioned, PATHS, FORCE_FIXTURES, DEV, ALLOW_FIXTURE_FALLBACK } from '.
 import { isValidYear, yearDiff } from './years.js';
 import { parseRelation, relationLine } from './relations.js';
 import { d3Geometry, itemArea, itemBBox, bboxContainsPoint } from './geo.js';
+import { readCards } from './cardsdata.js';
 
 const MAX_CACHED_CHUNKS = 8;
 const QID_RE = /^Q\d+$/;
@@ -136,16 +137,20 @@ export async function loadData() {
     manifest = m;
   }
   const koreaPath = safeRelPath(manifest.korea) ? manifest.korea : 'korea/korea.geojson';
+  // 카드 합본(data/cards.json)이 있으면 사건·장소 핀과 나라 설명은 카드에서 읽는다. 없거나 틀리면 옛 파일
+  const cardsP = FORCE_FIXTURES ? Promise.resolve(null) : fetchJSON(`${PATHS.real.data}cards.json`).then(readCards);
+  const fromCards = (name) => cardsP.then((c) => (c ? { list: [], source: 'cards' } : loadContentFile(name, source)));
   const [names, spans, korea, desc, events, eras, overrides] = await Promise.all([
     fetchJSON(`${base}names.json`),
     fetchJSON(`${base}spans.json`), // 없어도 된다(tools/build_spans.py가 만든다)
     fetchJSON(`${base}${koreaPath}`),
-    loadContentFile('descriptions.json', source),
-    loadContentFile('events.json', source),
+    fromCards('descriptions.json'),
+    fromCards('events.json'),
     loadContentFile('eras.json', source),
     FORCE_FIXTURES ? null : fetchJSON(`${PATHS.real.content}name_overrides.json`), // 없어도 된다
   ]);
-  return new DataStore({ source, base, manifest, names, spans, korea, desc, events, eras, overrides });
+  const cards = await cardsP;
+  return new DataStore({ source, base, manifest, names, spans, korea, desc, events, eras, overrides, cards });
 }
 
 /** spans.json → Map(qid → [from, to]). 잘못된 줄은 버린다 */
@@ -159,7 +164,7 @@ function readSpans(spans) {
 }
 
 class DataStore {
-  constructor({ source, base, manifest, names, spans, korea, desc, events, eras, overrides }) {
+  constructor({ source, base, manifest, names, spans, korea, desc, events, eras, overrides, cards }) {
     this.source = source;
     this.base = base;
     this.dataset = typeof manifest.dataset === 'string' ? manifest.dataset : '';
@@ -188,9 +193,11 @@ class DataStore {
       }
     }
 
-    this.descriptions = new Map();
-    for (const d of desc.list) if (validDescription(d)) this.descriptions.set(d.qid, d);
-    this.events = events.list.filter(validEvent);
+    this.cards = cards ? cards.byId : new Map(); // id → 카드(합본이 없으면 비어 있다)
+    this.alias = cards ? cards.alias : new Map(); // 옛 사건 id → 장소 카드 id
+    this.descriptions = cards ? cards.descriptions : new Map();
+    if (!cards) for (const d of desc.list) if (validDescription(d)) this.descriptions.set(d.qid, d);
+    this.events = (cards ? cards.pins : events.list).filter(validEvent);
     this.eras = eras.list.filter(validEra);
     this.contentSources = { descriptions: desc.source, events: events.source, eras: eras.source };
   }
@@ -398,7 +405,9 @@ class DataStore {
     return this.events.filter((e) => (e.reviewed === true || DEV) && Math.abs(yearDiff(e.year, year)) <= half);
   }
 
+  /** 핀 찾기. 장소로 합친 옛 사건 id도 찾아온다 */
   eventById(id) {
-    return this.events.find((e) => e.id === id) || null;
+    const real = this.alias.get(id) || id;
+    return this.events.find((e) => e.id === real) || null;
   }
 }

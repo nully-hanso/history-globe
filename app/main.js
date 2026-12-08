@@ -275,7 +275,7 @@ function refreshRelated() {
     curated: curatedQid,
   });
   panel.setRelated(relatedItems.map((r) => (r.kind === 'event'
-    ? { kind: 'event', tag: r.region, title: r.ev.name_ko, sub: `사건 · ${formatYear(r.ev.year)} (${r.when})` }
+    ? { kind: 'event', tag: r.region, title: r.ev.name_ko, sub: `${kindWord(r.ev)} · ${formatYear(r.ev.year)} (${r.when})` }
     : { kind: 'polity', tag: r.region, title: r.name, sub: periodLine(r.item, data.descFor(r.item.qid)) || '나라' })), onRelatedPick);
 }
 
@@ -329,14 +329,17 @@ function showPolity(item, coords, animate = true) {
   if (animate || !timeline.dragging) refreshRelated();
 }
 
+/** 핀 종류 말: 사건 / 장소 */
+function kindWord(ev) { return ev.kind === 'place' ? '장소' : '사건'; }
+
 function showEvent(ev) {
   const shown = ev.reviewed === true || DEV;
   panel.show({
     key: `e:${ev.id}`,
-    kicker: '사건',
+    kicker: kindWord(ev),
     badge: ev.reviewed !== true ? '검토 전' : '',
     title: ev.name_ko,
-    period: formatYear(ev.year),
+    period: ev.yearText || formatYear(ev.year),
     text: shown && typeof ev.kid_text === 'string' ? ev.kid_text : '',
     more: shown ? ev.more : null,
     // 사건 근거(sources): 글자면 주소를 빼고 보이고, 허용된 주소면 길게 눌러 '자료 보기'
@@ -397,10 +400,10 @@ function selectEvent(id) {
   const ev = data.eventById(id);
   if (!ev) return;
   const hadPolity = selection && selection.kind === 'polity';
-  selection = { kind: 'event', id };
+  selection = { kind: 'event', id: ev.id }; // 옛 id로 왔어도 카드 id로
   syncListSelection();
   globe.setSelected(null);
-  globe.setSelectedEvent(id);
+  globe.setSelectedEvent(ev.id);
   showEvent(ev);
   if (hadPolity) requestLabels();
 }
@@ -648,7 +651,7 @@ function setupViewSwitch() {
     name: (p) => data.displayName(p),
     curated: curatedQid,
     period: (p) => periodLine(p, data.descFor(p.qid)),
-    eventSub: (ev) => `사건 · ${formatYear(ev.year)}`,
+    eventSub: (ev) => `${kindWord(ev)} · ${formatYear(ev.year)}`,
     onPolity: (item, coords) => {
       if (!visible.polities.includes(item)) { renderList(); return; }
       flyToPoint(coords.lat, coords.lng, Math.max(1.4, Math.min(1.8, 1.2 + Math.sqrt(itemArea(item)) * 1.2)));

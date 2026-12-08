@@ -1,0 +1,93 @@
+// data/cards.json(카드 4종 합본) → 지구본 화면이 쓰는 모양.
+// - 사건 카드와 '지은 장소' 카드(때가 있는 것)는 그해 지구본 핀이 된다(kind: 'event' | 'place').
+//   자연 장소(when 없음)와 인물은 핀으로 찍지 않는다(인물은 활동지가 대략이라서).
+// - 나라 카드는 qids로 지구본 영토와 이어져 나라 설명이 된다(옛 descriptions.json과 같은 모양).
+// - 옛 사건 id(장소로 합친 10곳)는 alias 표로 찾아온다.
+// 순수 함수만 둔다(시험: node app/cardsdata.test.mjs).
+
+const QID_RE = /^Q\d+$/;
+const ID_RE = /^[elnp]-[a-z0-9-]+$/;
+
+function finite(n) { return typeof n === 'number' && Number.isFinite(n); }
+function str(s) { return typeof s === 'string' && s.trim() ? s : null; }
+
+/** 위키백과 '더 자세히' 링크 하나(옛 wiki_ko 자리) */
+function wikiOf(card) {
+  const w = Array.isArray(card.more) ? card.more.find((m) => m && m.kind === 'wiki' && typeof m.url === 'string') : null;
+  return w ? w.url : null;
+}
+
+function validCard(c) {
+  return c && typeof c === 'object' && typeof c.id === 'string' && ID_RE.test(c.id) && str(c.name_ko);
+}
+
+/** 카드 하나 → 핀(사건 모양). 핀이 될 수 없으면 null */
+export function cardToPin(c) {
+  if (!validCard(c)) return null;
+  if (c.type !== 'event' && !(c.type === 'place' && c.kind !== 'nature')) return null;
+  const w = c.when;
+  const p = c.where;
+  if (!w || !Number.isInteger(w.from) || w.from === 0) return null;
+  if (!p || !finite(p.lat) || !finite(p.lng) || Math.abs(p.lat) > 90 || Math.abs(p.lng) > 180) return null;
+  return {
+    id: c.id,
+    kind: c.type === 'place' ? 'place' : 'event',
+    name_ko: c.name_ko,
+    year: w.from,
+    yearText: str(w.text),
+    lat: p.lat,
+    lng: p.lng,
+    region: str(p.region),
+    kid_text: str(c.kid_text) || '',
+    sources: Array.isArray(c.sources) ? c.sources : [],
+    more: Array.isArray(c.more) ? c.more : [],
+    wiki_ko: wikiOf(c),
+    tags: Array.isArray(c.tags) ? c.tags : [],
+    reviewed: c.reviewed === true,
+    card: c,
+  };
+}
+
+/** 나라 카드 → qid마다 설명 하나. 같은 qid가 둘이면 검토 끝난 쪽, 그다음 먼저 나온 쪽 */
+export function cardsToDescriptions(cards) {
+  const out = new Map();
+  for (const c of cards) {
+    if (!validCard(c) || c.type !== 'nation' || !Array.isArray(c.qids)) continue;
+    const d = {
+      id: c.id,
+      name_ko: c.name_ko,
+      period: str(c.period) || (c.when && str(c.when.text)) || null,
+      kid_text: str(c.kid_text) || '',
+      influence_note: str(c.influence_note),
+      more: Array.isArray(c.more) ? c.more : [],
+      evidence: Array.isArray(c.sources) ? c.sources : [],
+      wiki_ko: wikiOf(c),
+      reviewed: c.reviewed === true,
+      card: c,
+    };
+    for (const q of c.qids) {
+      if (typeof q !== 'string' || !QID_RE.test(q)) continue;
+      const cur = out.get(q);
+      if (!cur || (!cur.reviewed && d.reviewed)) out.set(q, { ...d, qid: q });
+    }
+  }
+  return out;
+}
+
+/**
+ * cards.json 전체를 읽어 화면용으로 나눈다. 모양이 틀리면 null(옛 파일로 돌아간다).
+ * @returns { pins[], descriptions: Map(qid→설명), byId: Map(id→카드), alias: Map(옛 id→새 id) } | null
+ */
+export function readCards(raw) {
+  if (!raw || typeof raw !== 'object' || !Array.isArray(raw.cards) || !raw.cards.length) return null;
+  const byId = new Map();
+  for (const c of raw.cards) if (validCard(c) && !byId.has(c.id)) byId.set(c.id, c);
+  const pins = [];
+  for (const c of byId.values()) { const pin = cardToPin(c); if (pin) pins.push(pin); }
+  pins.sort((a, b) => a.year - b.year || (a.id < b.id ? -1 : 1));
+  const alias = new Map();
+  if (raw.alias && typeof raw.alias === 'object') {
+    for (const [from, to] of Object.entries(raw.alias)) if (typeof to === 'string' && byId.has(to)) alias.set(from, to);
+  }
+  return { pins, descriptions: cardsToDescriptions(byId.values()), byId, alias };
+}
