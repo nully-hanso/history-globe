@@ -1,0 +1,29 @@
+name: 카드 검사
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: 카드 검사 (오류가 있으면 실패)
+        run: python3 -I tools/validate_cards.py -q
+      - name: 옛 형식 파일을 손으로 고쳤는지, 카드와 맞는지
+        run: python3 -I tools/build_cards.py --check
+      - name: 빌드 결과가 저장소에 올라간 것과 같은지
+        run: |
+          python3 -I tools/build_cards.py
+          git diff --exit-code -- data content || { echo "::error::카드를 고친 뒤 build_cards.py를 돌려 결과를 함께 올려 주세요."; exit 1; }
+      - name: 나라 지도 조각이 카드·지도와 맞는지
+        run: python3 -I tools/build_nation_maps.py --check
+      - name: 화면 테스트
+        run: for t in app/*.test.mjs; do echo "== $t"; node "$t"; done
