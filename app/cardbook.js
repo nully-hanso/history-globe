@@ -12,7 +12,7 @@ import { createCardBox } from './cardbox.js';
 import { createModelViewer, hasModel } from './model3d.js';
 import { silhouetteSvg } from './nopic.js';
 import { loadNationMaps, nationMapOf, nationMapEl } from './nationmap.js';
-import { TABS, FILTERS, REGION_KO, tabOf, buildList, countOf, mainImage, borrowedImages } from './cardbooklist.js';
+import { TABS, FILTERS, REGION_KO, BY_REGION, OLD_TABS, tabOf, buildList, countOf, mainImage, borrowedImages } from './cardbooklist.js';
 
 const TYPE_KO = { event: '사건', person: '인물', nation: '나라', place: '장소' };
 const PREF = 'hg.cardbook.v1';
@@ -89,7 +89,7 @@ function openBig(c, from) {
 let byId = new Map();
 let rels = RELS;
 let tags = {};
-let state = { tab: 'pe', filter: 'all', id: null };
+let state = { tab: 'person', filter: 'all', id: null };
 let list = [];
 let colored = new Set();
 let cardBox = null;
@@ -184,7 +184,7 @@ function renderShelf() {
   let lastRegion = null;
   for (const c of list) {
     // 장소·나라는 대륙이 바뀌는 곳에 이름표
-    if (state.tab === 'pn') {
+    if (BY_REGION.has(state.tab)) {
       const r = (c.where && c.where.region) || 'etc';
       if (r !== lastRegion) {
         lastRegion = r;
@@ -480,7 +480,7 @@ function refreshList(wantId) {
   renderCount();
   const keep = wantId || state.id;
   // 처음 열 때는 그림이 있는 카드부터(그림을 크게 보는 화면이므로)
-  const first = (keep && list.find((c) => c.id === keep)) || list.find((c) => mainImage(c)) || list[0];
+  const first = (keep && list.find((c) => c.id === keep)) || list.find((c) => mainImage(c) || borrowedImages(c, lookup, 1).length || (c.type === 'nation' && nationMapOf(c.id))) || list[0];
   if (first) select(first.id);
   else { $('cbpic').replaceChildren(); $('cbinfo').replaceChildren(); }
 }
@@ -593,7 +593,7 @@ async function main() {
   if (want && alias[want]) want = alias[want];
   const wantCard = want && lookup(want);
   if (wantCard) state.tab = tabOf(wantCard);
-  else if (TABS[p.get('tab')]) state.tab = p.get('tab');
+  else if (TABS[p.get('tab')] || OLD_TABS[p.get('tab')]) state.tab = TABS[p.get('tab')] ? p.get('tab') : OLD_TABS[p.get('tab')];
   renderTabs();
   refreshList(wantCard ? wantCard.id : state.ids[state.tab]);
 }
