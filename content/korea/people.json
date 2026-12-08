@@ -3015,7 +3015,13 @@
   ],
   "more": [],
   "review_note": "처형(군문효수형) 장면은 쓰지 않았어요. 종교인이므로 role을 '그 밖'으로 했어요. 2021년 유네스코 기념 인물 선정은 열어 본 자료에서 확인 못해 쓰지 않았어요.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-gim-daegeon.webp",
+  "face": [
+   0.499,
+   0.221,
+   0.159
+  ]
  },
  {
   "id": "p-choe-jeu",
@@ -3039,7 +3045,13 @@
   ],
   "more": [],
   "review_note": "처형 사실은 아이용 글에서 뺐어요. 전봉준·동학 농민 운동(다음 시대)과 이어지는 인물이에요.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-choe-jeu.webp",
+  "face": [
+   0.507,
+   0.276,
+   0.173
+  ]
  },
  {
   "id": "p-heungseon-daewongun",
@@ -3063,7 +3075,13 @@
   ],
   "more": [],
   "review_note": "백과사전 항목명은 「이하응」이에요. 경복궁 중건 과정의 원납전·강제 징발, 천주교 박해와 쇄국 정책은 평가가 엇갈려요(아이용 글에서는 한 줄로만). 1395년 사건 카드는 경복궁 창건이라 '다시 지었다'는 설명이 필요해요. 경복궁 중건 연도는 열어 본 자료에서 확인하지 못해 별도 사건을 만들지 않았어요.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-heungseon-daewongun.webp",
+  "face": [
+   0.509,
+   0.284,
+   0.193
+  ]
  },
  {
   "id": "p-samyeong",
@@ -3123,7 +3141,13 @@
   ],
   "more": [],
   "review_note": "고종과 대한제국에 대한 평가는 학자마다 엇갈려요(자주권을 지키려 한 노력 vs 개혁의 한계). 본문에는 대백과의 사실만 담았어요.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-gojong.webp",
+  "face": [
+   0.508,
+   0.268,
+   0.19
+  ]
  },
  {
   "id": "p-myeongseong-hwanghu",
@@ -3147,7 +3171,13 @@
   ],
   "more": [],
   "review_note": "을미사변(일본이 왕후를 해친 사건)은 아이용 본문에서 줄였어요. 정치적 평가도 엇갈려 본문에는 넣지 않았어요.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-myeongseong-hwanghu.webp",
+  "face": [
+   0.505,
+   0.246,
+   0.139
+  ]
  },
  {
   "id": "p-choe-ikhyeon",
@@ -3171,7 +3201,13 @@
   ],
   "more": [],
   "review_note": "대백과는 1906년 을사늑약에 반대한 항일운동으로 설명해요. 의병 활동의 세부(체포·유배)는 아이용 본문에서 뺐어요.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-choe-ikhyeon.webp",
+  "face": [
+   0.504,
+   0.283,
+   0.168
+  ]
  },
  {
   "id": "p-jeon-bongjun",
@@ -3197,7 +3233,13 @@
   ],
   "more": [],
   "review_note": "role이 목록에 딱 맞는 것이 없어 '그 밖'으로 했어요(동학 농민군 지도자). 처형 장면은 쓰지 않았어요.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-jeon-bongjun.webp",
+  "face": [
+   0.529,
+   0.319,
+   0.201
+  ]
  },
  {
   "id": "p-gim-okgyun",
@@ -3223,7 +3265,13 @@
   ],
   "more": [],
   "review_note": "대백과는 갑신정변을 '46시간 만에 실패'로 설명해요. 암살로 생을 마친 일은 본문에서 뺐어요. 일본 의존 등 평가가 엇갈려요.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-gim-okgyun.webp",
+  "face": [
+   0.48,
+   0.256,
+   0.227
+  ]
  },
  {
   "id": "p-yu-gilgyun",
@@ -3245,7 +3293,13 @@
   ],
   "more": [],
   "review_note": "대백과 본문에서 『서유견문』은 1889년 완성(별도 항목)으로 정리돼 있어, 간행 연도는 쓰지 않았어요. 관련 사건 없음.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-yu-gilgyun.webp",
+  "face": [
+   0.526,
+   0.237,
+   0.193
+  ]
  },
  {
   "id": "p-seo-jaepil",
@@ -3269,7 +3323,13 @@
   ],
   "more": [],
   "review_note": "독립협회 활동·갑신정변 참여 등은 대백과 본문에 더 있어요. 아이용 본문은 독립신문 중심으로 썼어요.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-seo-jaepil.webp",
+  "face": [
+   0.494,
+   0.328,
+   0.214
+  ]
  },
  {
   "id": "p-ju-sigyeong",
@@ -3294,7 +3354,13 @@
    }
   ],
   "more": [],
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-ju-sigyeong.webp",
+  "face": [
+   0.504,
+   0.23,
+   0.204
+  ]
  },
  {
   "id": "p-ji-seogyeong",
@@ -3320,7 +3386,13 @@
   ],
   "more": [],
   "review_note": "role은 의료인·국어학자로 설명돼 '학자'로 두었어요.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-ji-seogyeong.webp",
+  "face": [
+   0.501,
+   0.282,
+   0.18
+  ]
  },
  {
   "id": "p-bak-eseuteo",
@@ -3343,7 +3415,13 @@
   ],
   "more": [],
   "review_note": "본명은 김점동이에요. role은 '그 밖'(의사)으로 했어요.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-bak-eseuteo.webp",
+  "face": [
+   0.508,
+   0.243,
+   0.179
+  ]
  },
  {
   "id": "p-heobeoteu",
@@ -3368,7 +3446,13 @@
   ],
   "more": [],
   "review_note": "한국민족문화대백과에 헐버트 인물 항목을 찾지 못해, 연 페이지(『사민필지』·헤이그 특사 항목)에 나온 사실만 썼어요. 생몰년·그 밖의 업적은 확인하지 못해 비웠어요(공훈전자사료관 등에서 보강 필요).",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-heobeoteu.webp",
+  "face": [
+   0.505,
+   0.229,
+   0.213
+  ]
  },
  {
   "id": "p-i-jun",
@@ -3397,7 +3481,13 @@
    }
   ],
   "more": [],
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-i-jun.webp",
+  "face": [
+   0.512,
+   0.214,
+   0.208
+  ]
  },
  {
   "id": "p-i-sangseol",
@@ -3426,7 +3516,13 @@
    }
   ],
   "more": [],
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-i-sangseol.webp",
+  "face": [
+   0.501,
+   0.246,
+   0.173
+  ]
  },
  {
   "id": "p-an-junggeun",
@@ -3453,7 +3549,12 @@
   "more": [],
   "review_note": "대백과는 '이토를 사살'로 서술해요. 아이용 본문은 폭력 묘사를 줄였어요. 호칭 '의사(義士)'를 쓸지는 부모님이 정해 주세요.",
   "reviewed": true,
-  "pic": "app/korea/people/p-an-junggeun.webp"
+  "pic": "app/korea/people/p-an-junggeun.webp",
+  "face": [
+   0.501,
+   0.186,
+   0.161
+  ]
  },
  {
   "id": "p-iwanyong",
@@ -3505,7 +3606,13 @@
   ],
   "more": [],
   "review_note": "사망 연도 미상(말년 행적은 연구 중이라고 대백과가 적음)이라 died는 null. 헤이그 회의에는 참석하지 못했음.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-i-wijong.webp",
+  "face": [
+   0.494,
+   0.236,
+   0.195
+  ]
  },
  {
   "id": "p-sin-dolseok",
@@ -3561,7 +3668,13 @@
   ],
   "more": [],
   "review_note": "방정환의 장인(사위가 방정환)이라고 대백과에 나옴.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-son-byeonghui.webp",
+  "face": [
+   0.502,
+   0.25,
+   0.241
+  ]
  },
  {
   "id": "p-yu-gwansun",
@@ -3588,7 +3701,12 @@
   ],
   "more": [],
   "reviewed": true,
-  "pic": "app/korea/people/p-yu-gwansun.webp"
+  "pic": "app/korea/people/p-yu-gwansun.webp",
+  "face": [
+   0.505,
+   0.224,
+   0.162
+  ]
  },
  {
   "id": "p-an-changho",
@@ -3614,7 +3732,13 @@
    }
   ],
   "more": [],
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-an-changho.webp",
+  "face": [
+   0.499,
+   0.234,
+   0.179
+  ]
  },
  {
   "id": "p-bang-jeonghwan",
@@ -3641,7 +3765,12 @@
   "more": [],
   "review_note": "어린이날 날짜(5월 5일)는 현재 기념일 기준. 처음 제정은 5월 1일(대백과).",
   "reviewed": true,
-  "pic": "app/korea/people/p-bang-jeonghwan.webp"
+  "pic": "app/korea/people/p-bang-jeonghwan.webp",
+  "face": [
+   0.507,
+   0.255,
+   0.243
+  ]
  },
  {
   "id": "p-han-yongun",
@@ -3664,7 +3793,13 @@
    }
   ],
   "more": [],
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-han-yongun.webp",
+  "face": [
+   0.502,
+   0.229,
+   0.193
+  ]
  },
  {
   "id": "p-bak-eunsik",
@@ -3688,7 +3823,13 @@
   ],
   "more": [],
   "review_note": "임시 정부 직책은 대백과 정의문 기준(제2대 대통령).",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-bak-eunsik.webp",
+  "face": [
+   0.505,
+   0.212,
+   0.142
+  ]
  },
  {
   "id": "p-sin-chaeho",
@@ -3714,7 +3855,13 @@
    }
   ],
   "more": [],
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-sin-chaeho.webp",
+  "face": [
+   0.495,
+   0.241,
+   0.205
+  ]
  },
  {
   "id": "p-i-hoeyeong",
@@ -3740,7 +3887,13 @@
   ],
   "more": [],
   "review_note": "'가족과 재산을 바침'은 people-list의 선정 이유 문구이며 대백과 정의문에는 만주 망명·학교 설립만 직접 확인함.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-i-hoeyeong.webp",
+  "face": [
+   0.512,
+   0.243,
+   0.19
+  ]
  },
  {
   "id": "p-hong-beomdo",
@@ -3825,7 +3978,13 @@
    }
   ],
   "more": [],
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-ji-cheongcheon.webp",
+  "face": [
+   0.504,
+   0.264,
+   0.195
+  ]
  },
  {
   "id": "p-gim-gu",
@@ -3854,7 +4013,12 @@
   "more": [],
   "review_note": "1945년 이후(반탁 운동, 남북 협상, 1949년 별세 경위)는 정치적 평가가 엇갈릴 수 있어 본문에는 일제 강점기 활동만 씀. 광복 후는 GUIDE 규정(1948년 이후 정치인 제외)에 맞춰 부모용으로만.",
   "reviewed": true,
-  "pic": "app/korea/people/p-gim-gu.webp"
+  "pic": "app/korea/people/p-gim-gu.webp",
+  "face": [
+   0.506,
+   0.18,
+   0.128
+  ]
  },
  {
   "id": "p-i-bongchang",
@@ -3879,7 +4043,13 @@
   ],
   "more": [],
   "review_note": "의거 내용(일왕 폭탄 투척 시도, 사형 순국)은 잔혹 묘사를 피해 본문에서 줄임.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-i-bongchang.webp",
+  "face": [
+   0.503,
+   0.197,
+   0.168
+  ]
  },
  {
   "id": "p-yun-bonggil",
@@ -3905,7 +4075,13 @@
   ],
   "more": [],
   "review_note": "의거 장면과 순국 경위는 폭력 묘사를 피해 줄임.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-yun-bonggil.webp",
+  "face": [
+   0.498,
+   0.213,
+   0.204
+  ]
  },
  {
   "id": "p-na-seokju",
@@ -3929,7 +4105,13 @@
   ],
   "more": [],
   "review_note": "폭탄 투척·순국 장면은 본문에서 생략.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-na-seokju.webp",
+  "face": [
+   0.508,
+   0.202,
+   0.176
+  ]
  },
  {
   "id": "p-i-yuksa",
@@ -3951,7 +4133,13 @@
   ],
   "more": [],
   "review_note": "이육사의 대표 사건은 목록 사건에 없어서 연결하지 않음.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-i-yuksa.webp",
+  "face": [
+   0.493,
+   0.239,
+   0.223
+  ]
  },
  {
   "id": "p-yun-dongju",
@@ -3975,7 +4163,13 @@
   ],
   "more": [],
   "review_note": "시 구절은 저작권·아이 수준을 고려해 인용하지 않음.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-yun-dongju.webp",
+  "face": [
+   0.506,
+   0.245,
+   0.172
+  ]
  },
  {
   "id": "p-i-sang",
@@ -3999,7 +4193,13 @@
   ],
   "more": [],
   "review_note": "'이상'은 필명(본명 김해경). 작품이 난해해 아이에게는 이름과 직업 정도만 소개.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-i-sang.webp",
+  "face": [
+   0.516,
+   0.288,
+   0.208
+  ]
  },
  {
   "id": "p-isuil-simsunae",
@@ -4020,7 +4220,13 @@
   ],
   "more": [],
   "review_note": "노래에 나오는 이야기 속 인물. 실제 인물 아님. 장한몽은 조중환이 일본 소설(곤지키야샤)을 번안한 것(1913).",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-isuil-simsunae.webp",
+  "face": [
+   0.377,
+   0.249,
+   0.138
+  ]
  },
  {
   "id": "p-nam-jahyeon",
@@ -4044,7 +4250,13 @@
   ],
   "more": [],
   "review_note": "3·1 운동 참여 여부는 직접 확인하지 못해 events 연결은 보류 가능(검토 필요).",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-nam-jahyeon.webp",
+  "face": [
+   0.565,
+   0.196,
+   0.144
+  ]
  },
  {
   "id": "p-gim-maria",
@@ -4067,7 +4279,13 @@
    }
   ],
   "more": [],
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-gim-maria.webp",
+  "face": [
+   0.5,
+   0.191,
+   0.133
+  ]
  },
  {
   "id": "p-yun-huisun",
@@ -4089,7 +4307,13 @@
   ],
   "more": [],
   "review_note": "대백과는 대한제국기 인물로도 분류. 1935년 만주에서 세상을 떠날 때까지 활동해 일제 강점기에 둠.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-yun-huisun.webp",
+  "face": [
+   0.522,
+   0.29,
+   0.229
+  ]
  },
  {
   "id": "p-jo-maria",
@@ -4113,7 +4337,13 @@
   ],
   "more": [],
   "review_note": "대백과 항목명은 「조성녀」(조마리아라는 이름도 사용). 태어난 해 미상.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-jo-maria.webp",
+  "face": [
+   0.473,
+   0.211,
+   0.169
+  ]
  },
  {
   "id": "p-gwon-giok",
@@ -4137,7 +4367,13 @@
   ],
   "more": [],
   "review_note": "출생년은 대백과가 1901년(호적상 1903년)으로 적음.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-gwon-giok.webp",
+  "face": [
+   0.506,
+   0.237,
+   0.169
+  ]
  },
  {
   "id": "p-na-hyeseok",
@@ -4159,7 +4395,13 @@
   ],
   "more": [],
   "review_note": "생애 후반과 사회적 평가가 엇갈리므로 본문에 넣지 않음.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-na-hyeseok.webp",
+  "face": [
+   0.498,
+   0.248,
+   0.164
+  ]
  },
  {
   "id": "p-jeong-jeonghwa",
@@ -4182,7 +4424,13 @@
    }
   ],
   "more": [],
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-jeong-jeonghwa.webp",
+  "face": [
+   0.527,
+   0.251,
+   0.186
+  ]
  },
  {
   "id": "p-na-un-gyu",
@@ -4205,7 +4453,13 @@
    }
   ],
   "more": [],
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-na-un-gyu.webp",
+  "face": [
+   0.499,
+   0.278,
+   0.238
+  ]
  },
  {
   "id": "p-son-gijeong",
@@ -4230,7 +4484,13 @@
   ],
   "more": [],
   "review_note": "당시 일장기를 달고 뛰어야 했던 점은 부모가 아이에게 따로 설명해 주면 좋음.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-son-gijeong.webp",
+  "face": [
+   0.506,
+   0.156,
+   0.119
+  ]
  },
  {
   "id": "p-i-sangnyong",
@@ -4254,7 +4514,13 @@
   ],
   "more": [],
   "review_note": "대백과 영문 요약 기준 확인: 1925년 국무령, 파벌 갈등으로 사임. 신흥 강습소 관련은 '신흥무관학교를 지원'했다는 서술에 근거해 연결 — (사건 연결은 근거가 없어 뺌)(신흥 강습소 설립에 직접 관여했는지).",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-i-sangnyong.webp",
+  "face": [
+   0.501,
+   0.225,
+   0.171
+  ]
  },
  {
   "id": "p-choe-yongsin",
@@ -4278,7 +4544,13 @@
   ],
   "more": [],
   "review_note": "「상록수」 모델이라는 점은 대백과가 '모델이라는 주장이 있다'고 적어 '전해져요'로 순화함. 26세에 병으로 세상을 떠남.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-choe-yongsin.webp",
+  "face": [
+   0.5,
+   0.249,
+   0.185
+  ]
  },
  {
   "id": "p-jeon-hyeongpil",
@@ -4311,7 +4583,13 @@
    }
   ],
   "review_note": "보화각(1938)은 대백과 「전형필」, 해례본이 간송 소장본이라는 것은 대백과 「훈민정음」에서 확인. 해례본을 구한 경위는 근거가 없어 쓰지 않음.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-jeon-hyeongpil.webp",
+  "face": [
+   0.497,
+   0.239,
+   0.212
+  ]
  },
  {
   "id": "p-yeo-unhyeong",
@@ -4336,7 +4614,13 @@
   ],
   "more": [],
   "review_note": "건국준비위원회 위원장·좌우합작운동 주도는 대백과에서 확인했어요. 암살 이야기는 본문에서 뺐어요. 정치적 평가가 엇갈리는 인물이에요.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-yeo-unhyeong.webp",
+  "face": [
+   0.483,
+   0.239,
+   0.184
+  ]
  },
  {
   "id": "p-u-jangchun",
@@ -4358,7 +4642,13 @@
   ],
   "more": [],
   "review_note": "'씨 없는 수박' 이야기는 대백과 앞부분에서 확인하지 못해 쓰지 않았어요. 아버지가 우범선이라는 점 등은 본문에서 뺐어요.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-u-jangchun.webp",
+  "face": [
+   0.51,
+   0.241,
+   0.222
+  ]
  },
  {
   "id": "p-jang-gi-ryeo",
@@ -4384,7 +4674,13 @@
   ],
   "more": [],
   "review_note": "대백과 분류가 '학자·의학자'라 role을 '학자'로 두었어요.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-jang-gi-ryeo.webp",
+  "face": [
+   0.501,
+   0.263,
+   0.135
+  ]
  },
  {
   "id": "p-yu-ilhan",
@@ -4410,7 +4706,13 @@
   ],
   "more": [],
   "review_note": "재산을 사회에 환원한 일(목록의 이유)은 연 대백과 항목에서 확인하지 못해 본문에 쓰지 않았어요. 국가보훈처 등에서 더 확인하면 좋아요.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-yu-ilhan.webp",
+  "face": [
+   0.511,
+   0.243,
+   0.219
+  ]
  },
  {
   "id": "p-baek-namjun",
@@ -4431,7 +4733,13 @@
   ],
   "more": [],
   "review_note": "한자 표기는 열어 본 페이지에서 확인하지 못해 비웠어요.",
-  "reviewed": true
+  "reviewed": true,
+  "pic": "app/korea/people/p-baek-namjun.webp",
+  "face": [
+   0.501,
+   0.321,
+   0.296
+  ]
  },
  {
   "id": "p-i-jungseop",
