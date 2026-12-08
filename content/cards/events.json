@@ -26,7 +26,30 @@
         "to": "n-china"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-zhang-qian-silkroad-139/main.webp",
+        "main": true,
+        "kind": "artwork",
+        "made": {
+          "year": 750,
+          "text": "8세기 당나라 벽화"
+        },
+        "after": true,
+        "caption": "한 무제가 서쪽으로 떠나는 장건을 배웅해요",
+        "holder": "둔황 막고굴 323굴",
+        "source": {
+          "title": "위키미디어 커먼스 File:Zhang Qian.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Zhang_Qian.jpg"
+        },
+        "license": "public-domain",
+        "credit": "둔황 막고굴 323굴 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -77,7 +100,30 @@
         "to": "n-china"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-gwanggaeto-stele-414/main.webp",
+        "main": true,
+        "kind": "photo",
+        "made": {
+          "year": 2023,
+          "text": "2023 촬영"
+        },
+        "after": true,
+        "caption": "중국 지안에 서 있는 광개토대왕릉비",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:20230605 Stela for Gwanggaeto.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:20230605_Stela_for_Gwanggaeto.jpg"
+        },
+        "license": "CC BY-SA 4.0",
+        "credit": "Yumeto · CC BY-SA 4.0",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:samguk"
@@ -184,7 +230,52 @@
         "to": "n-goguryeo"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-samguk-unification-676/main.webp",
+        "main": true,
+        "kind": "photo",
+        "made": {
+          "year": 2008,
+          "text": "2008년 촬영 (석탑은 682년경)"
+        },
+        "after": true,
+        "caption": "삼국 통일 무렵 세운 감은사터 석탑",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:Korea-Gyeongju-Gameunsa temple pagodas-01.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Korea-Gyeongju-Gameunsa_temple_pagodas-01.jpg"
+        },
+        "license": "CC BY 3.0",
+        "credit": "Junho Jung (Flickr) · CC BY 3.0",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-samguk-unification-676/2.webp",
+        "main": false,
+        "kind": "photo",
+        "made": {
+          "year": 2009,
+          "text": "2009년 촬영"
+        },
+        "after": true,
+        "caption": "문무왕이 잠든 바닷속 무덤 대왕암",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:Korea-Gyeongju-Daewangam-Underwater tomb of King Munmu of Silla-01.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Korea-Gyeongju-Daewangam-Underwater_tomb_of_King_Munmu_of_Silla-01.jpg"
+        },
+        "license": "CC BY-SA 3.0",
+        "credit": "Junho Jung (Flickr) · CC BY-SA 3.0",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:nambuk"
@@ -243,7 +334,52 @@
         "to": "n-goryeo"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-tripitaka-koreana-1251/main.webp",
+        "main": true,
+        "kind": "photo",
+        "made": {
+          "year": 2022,
+          "text": "2022 촬영"
+        },
+        "after": true,
+        "caption": "해인사 장경판전에 꽂힌 팔만대장경판",
+        "holder": "해인사",
+        "source": {
+          "title": "위키미디어 커먼스 File:Tripitaka Koreana 02.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Tripitaka_Koreana_02.jpg"
+        },
+        "license": "CC0",
+        "credit": "Bernard Gagnon · CC0",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-tripitaka-koreana-1251/2.webp",
+        "main": false,
+        "kind": "photo",
+        "made": {
+          "year": 2006,
+          "text": "2006 촬영"
+        },
+        "after": true,
+        "caption": "글자를 거꾸로 새긴 나무 경판",
+        "holder": "해인사",
+        "source": {
+          "title": "위키미디어 커먼스 File:Korea-Haeinsa Tripitaka Koreana woodblock 2770-06a.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Korea-Haeinsa_Tripitaka_Koreana_woodblock_2770-06a.jpg"
+        },
+        "license": "CC BY-SA 3.0",
+        "credit": "Steve46814 · CC BY-SA 3.0",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:goryeo"
@@ -298,7 +434,30 @@
         "to": "n-kingdom-of-france"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-jikji-1377/main.webp",
+        "main": true,
+        "kind": "relic",
+        "made": {
+          "year": 1377,
+          "text": "1377 인쇄"
+        },
+        "after": false,
+        "caption": "금속 활자로 찍은 책 '직지'",
+        "holder": "프랑스 국립도서관(BnF)",
+        "source": {
+          "title": "위키미디어 커먼스 File:Jikji pages.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Jikji_pages.jpg"
+        },
+        "license": "public-domain",
+        "credit": "프랑스 국립도서관(BnF) 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:goryeo"
@@ -355,7 +514,30 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-hunminjeongeum-1446/main.webp",
+        "main": true,
+        "kind": "relic",
+        "made": {
+          "year": null,
+          "text": "1446년 책을 뒷날 다시 찍은 복제본"
+        },
+        "after": true,
+        "caption": "한글 자음이 처음 실린 훈민정음 책",
+        "holder": "서울대학교 규장각한국학연구원",
+        "source": {
+          "title": "위키미디어 커먼스 File:Hunminjeongeum Haerye 03.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Hunminjeongeum_Haerye_03.jpg"
+        },
+        "license": "public-domain",
+        "credit": "서울대학교 규장각한국학연구원 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:joseon1"
@@ -408,7 +590,52 @@
         "to": "n-goryeo"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-gutenberg-bible-1455/main.webp",
+        "main": true,
+        "kind": "relic",
+        "made": {
+          "year": 1455,
+          "text": "1455년경 인쇄"
+        },
+        "after": false,
+        "caption": "구텐베르크 성경의 창세기 첫 장",
+        "holder": "베를린 국립도서관",
+        "source": {
+          "title": "위키미디어 커먼스 File:Gutenberg Bible B42 Genesis.JPG",
+          "url": "https://commons.wikimedia.org/wiki/File:Gutenberg_Bible_B42_Genesis.JPG"
+        },
+        "license": "public-domain",
+        "credit": "베를린 국립도서관 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-gutenberg-bible-1455/2.webp",
+        "main": false,
+        "kind": "photo",
+        "made": {
+          "year": 2009,
+          "text": "2009년 촬영 (책은 1455년경)"
+        },
+        "after": true,
+        "caption": "도서관에 전시된 구텐베르크 성경",
+        "holder": "뉴욕 공공도서관",
+        "source": {
+          "title": "위키미디어 커먼스 File:Gutenberg Bible, Lenox Copy, New York Public Library, 2009. Pic 01.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Gutenberg_Bible,_Lenox_Copy,_New_York_Public_Library,_2009._Pic_01.jpg"
+        },
+        "license": "CC BY-SA 2.0",
+        "credit": "NYC Wanderer (Kevin Eng) · CC BY-SA 2.0",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -455,7 +682,52 @@
         "to": "n-spanish-empire"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-columbus-1492/main.webp",
+        "main": true,
+        "kind": "artwork",
+        "made": {
+          "year": 1493,
+          "text": "1493 목판화"
+        },
+        "after": false,
+        "caption": "배를 타고 '히스파니올라' 섬에 닿는 모습",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:Columbus Letter (Basel 1493) Illustration 1.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Columbus_Letter_(Basel_1493)_Illustration_1.jpg"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-columbus-1492/2.webp",
+        "main": false,
+        "kind": "artwork",
+        "made": {
+          "year": 1493,
+          "text": "1493 목판화"
+        },
+        "after": false,
+        "caption": "바다를 건너는 큰 돛배",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:Columbus Letter (Basel 1493) Illustration 3.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Columbus_Letter_(Basel_1493)_Illustration_3.jpg"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -512,7 +784,30 @@
         "to": "n-japan"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-hansando-1592/main.webp",
+        "main": true,
+        "kind": "artwork",
+        "made": {
+          "year": 1795,
+          "text": "1795 『이충무공전서』 목판화"
+        },
+        "after": true,
+        "caption": "이순신 장군의 거북선 그림",
+        "holder": "영국 박물관",
+        "source": {
+          "title": "위키미디어 커먼스 File:TurtleShip1795.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:TurtleShip1795.jpg"
+        },
+        "license": "CC BY-SA 3.0",
+        "credit": "PHGCOM(촬영), 원본 『이충무공전서』 목판화 · CC BY-SA 3.0",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:joseon2"
@@ -554,7 +849,30 @@
         "to": "n-usa"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-apollo11-1969/main.webp",
+        "main": true,
+        "kind": "photo",
+        "made": {
+          "year": 1969,
+          "text": "1969 촬영"
+        },
+        "after": false,
+        "caption": "달 위를 걷는 우주비행사 올드린",
+        "holder": "NASA",
+        "source": {
+          "title": "위키미디어 커먼스 File:Aldrin Apollo 11 original.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Aldrin_Apollo_11_original.jpg"
+        },
+        "license": "public-domain",
+        "credit": "NASA 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -598,7 +916,52 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-seoul-olympics-1988/main.webp",
+        "main": true,
+        "kind": "photo",
+        "made": {
+          "year": 1988,
+          "text": "1988년 9월 17일 촬영"
+        },
+        "after": false,
+        "caption": "서울 올림픽 성화에 불을 붙여요",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:Seoul Olympic torch.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Seoul_Olympic_torch.jpg"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-seoul-olympics-1988/2.webp",
+        "main": false,
+        "kind": "photo",
+        "made": {
+          "year": 1988,
+          "text": "1988년 9월 17일 촬영"
+        },
+        "after": false,
+        "caption": "개회식의 우리 전통 놀이 공연",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:1988 Summer Olympics opening ceremony.JPEG",
+          "url": "https://commons.wikimedia.org/wiki/File:1988_Summer_Olympics_opening_ceremony.JPEG"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:daehan"
@@ -640,7 +1003,30 @@
         "to": "n-silla"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-cheomseongdae-632/main.webp",
+        "main": true,
+        "kind": "photo",
+        "made": {
+          "year": 2022,
+          "text": "2022 촬영"
+        },
+        "after": true,
+        "caption": "별을 보던 돌탑, 경주 첨성대",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:Cheomseongdae Observatory 01.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Cheomseongdae_Observatory_01.jpg"
+        },
+        "license": "CC0",
+        "credit": "Bernard Gagnon · CC0",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:samguk"
@@ -697,7 +1083,30 @@
         "to": "n-tang"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-cheonghaejin-828/main.webp",
+        "main": true,
+        "kind": "photo",
+        "made": {
+          "year": 2016,
+          "text": "2016 촬영"
+        },
+        "after": true,
+        "caption": "장보고가 청해진을 세운 섬, 장도",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:Cheonghaejin jangdo.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Cheonghaejin_jangdo.jpg"
+        },
+        "license": "CC BY-SA 2.0",
+        "credit": "완도군청 · CC BY-SA 2.0",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:nambuk"
@@ -739,7 +1148,30 @@
         "to": "p-munjong"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-cheugugi-1441/main.webp",
+        "main": true,
+        "kind": "relic",
+        "made": {
+          "year": 1837,
+          "text": "1837년 만든 측우기 (2022 촬영)"
+        },
+        "after": true,
+        "caption": "빗물을 받아 비의 양을 재던 측우기",
+        "holder": "국립기상박물관",
+        "source": {
+          "title": "위키미디어 커먼스 File:Rain Gauge of Chungcheong Provincial Office, Gongju.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Rain_Gauge_of_Chungcheong_Provincial_Office,_Gongju.jpg"
+        },
+        "license": "CC BY-SA 4.0",
+        "credit": "Trainholic · CC BY-SA 4.0",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:joseon1"
@@ -785,7 +1217,30 @@
         "to": "p-gim-jeongho"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-daedongyeojido-1861/main.webp",
+        "main": true,
+        "kind": "map",
+        "made": {
+          "year": 1861,
+          "text": "1861년 제작"
+        },
+        "after": false,
+        "caption": "김정호가 만든 대동여지도 전체 모습",
+        "holder": "서울대학교 규장각한국학연구원",
+        "source": {
+          "title": "위키미디어 커먼스 File:Daedongyeojido-full.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Daedongyeojido-full.jpg"
+        },
+        "license": "public-domain",
+        "credit": "서울대학교 규장각한국학연구원 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:joseon2"
@@ -831,7 +1286,52 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-gyeonginseon-1899/main.webp",
+        "main": true,
+        "kind": "photo",
+        "made": {
+          "year": 1899,
+          "text": "1899 촬영"
+        },
+        "after": false,
+        "caption": "우리나라 첫 기차, 경인선 기관차",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:GyeonginLine.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:GyeonginLine.jpg"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-gyeonginseon-1899/2.webp",
+        "main": false,
+        "kind": "photo",
+        "made": {
+          "year": 1899,
+          "text": "1899 촬영"
+        },
+        "after": false,
+        "caption": "'서울-제물포'라고 쓴 경인선 기관차",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:S&CRR 2 - 1899.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:S%26CRR_2_-_1899.jpg"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:gaehang"
@@ -873,7 +1373,30 @@
         "to": "n-sumer"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-cuneiform-3200/main.webp",
+        "main": true,
+        "kind": "relic",
+        "made": {
+          "year": -3100,
+          "text": "기원전 3100년 무렵 점토판"
+        },
+        "after": false,
+        "caption": "보리를 나눠 준 기록을 새긴 점토판",
+        "holder": "메트로폴리탄 미술관",
+        "source": {
+          "title": "위키미디어 커먼스 File:Cuneiform tablet- administrative account concerning the distribution of barley and emmer MET DP297601.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Cuneiform_tablet-_administrative_account_concerning_the_distribution_of_barley_and_emmer_MET_DP297601.jpg"
+        },
+        "license": "CC0",
+        "credit": "수메르 사람(작자 미상) · CC0",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -920,7 +1443,30 @@
         "to": "n-france"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-hammurabi-code-1754/main.webp",
+        "main": true,
+        "kind": "relic",
+        "made": {
+          "year": -1754,
+          "text": "기원전 1754년 무렵 만든 비석 (2011 촬영)"
+        },
+        "after": false,
+        "caption": "법을 새긴 함무라비 왕의 돌기둥",
+        "holder": "루브르 박물관",
+        "source": {
+          "title": "위키미디어 커먼스 File:P1050763 Louvre code Hammurabi face rwk.JPG",
+          "url": "https://commons.wikimedia.org/wiki/File:P1050763_Louvre_code_Hammurabi_face_rwk.JPG"
+        },
+        "license": "CC BY 3.0",
+        "credit": "Mbzt · CC BY 3.0",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -963,7 +1509,52 @@
         "to": "n-greece"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-olympia-776/main.webp",
+        "main": true,
+        "kind": "relic",
+        "made": {
+          "year": -525,
+          "text": "기원전 530~520년경 제작"
+        },
+        "after": true,
+        "caption": "달리기 선수를 그린 옛 그리스 항아리",
+        "holder": "영국박물관",
+        "source": {
+          "title": "위키미디어 커먼스 File:Panathenaic amphora BM B137.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Panathenaic_amphora_BM_B137.jpg"
+        },
+        "license": "public-domain",
+        "credit": "영국박물관 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-olympia-776/2.webp",
+        "main": false,
+        "kind": "photo",
+        "made": {
+          "year": 2020,
+          "text": "2020년 촬영"
+        },
+        "after": true,
+        "caption": "올림피아의 옛 경기장 오늘 모습",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:Ancient Olympia Stadium in Greece (51224128585).jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Ancient_Olympia_Stadium_in_Greece_(51224128585).jpg"
+        },
+        "license": "CC BY 2.0",
+        "credit": "dronepicr · CC BY 2.0",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -999,7 +1590,30 @@
         "to": "n-egypt"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-alexandria-331/main.webp",
+        "main": true,
+        "kind": "artwork",
+        "made": {
+          "year": -100,
+          "text": "기원전 100년 무렵 모자이크(2018 촬영)"
+        },
+        "after": true,
+        "caption": "도시를 세운 알렉산드로스 대왕",
+        "holder": "나폴리 국립고고학박물관",
+        "source": {
+          "title": "위키미디어 커먼스 File:Detail of Alexander from the Alexander Mosaic - 42316191564.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Detail_of_Alexander_from_the_Alexander_Mosaic_-_42316191564.jpg"
+        },
+        "license": "CC BY 2.0",
+        "credit": "TyB · CC BY 2.0",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -1035,7 +1649,30 @@
         "to": "n-japan"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-cai-lun-paper-105/main.webp",
+        "main": true,
+        "kind": "artwork",
+        "made": {
+          "year": 1637,
+          "text": "1637 『천공개물』 목판화"
+        },
+        "after": true,
+        "caption": "물에 푼 종이 재료를 발로 떠요",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:Five Steps of Papermaking - Step 3 - Casting the Paper Pulp - As described by Cai Lun in 105 CE.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Five_Steps_of_Papermaking_-_Step_3_-_Casting_the_Paper_Pulp_-_As_described_by_Cai_Lun_in_105_CE.jpg"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -1079,7 +1716,30 @@
         "to": "n-india"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-zheng-he-1405/main.webp",
+        "main": true,
+        "kind": "artwork",
+        "made": {
+          "year": 1414,
+          "text": "1414 그림 (16세기 모사본일 수도)"
+        },
+        "after": false,
+        "caption": "바다 건너 중국에 온 기린(기린) 그림",
+        "holder": "필라델피아 미술관",
+        "source": {
+          "title": "위키미디어 커먼스 File:Tribute Giraffe with Attendant cropped.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Tribute_Giraffe_with_Attendant_cropped.jpg"
+        },
+        "license": "public-domain",
+        "credit": "필라델피아 미술관 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -1126,7 +1786,52 @@
         "to": "n-philippines"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-magellan-voyage-1522/main.webp",
+        "main": true,
+        "kind": "artwork",
+        "made": {
+          "year": 1589,
+          "text": "1589년 지도 그림"
+        },
+        "after": true,
+        "caption": "지구를 한 바퀴 돈 배 빅토리아호",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:Detail from a map of Ortelius - Magellan's ship Victoria.png",
+          "url": "https://commons.wikimedia.org/wiki/File:Detail_from_a_map_of_Ortelius_-_Magellan%27s_ship_Victoria.png"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-magellan-voyage-1522/2.webp",
+        "main": false,
+        "kind": "map",
+        "made": {
+          "year": 1589,
+          "text": "1589년 출간"
+        },
+        "after": true,
+        "caption": "빅토리아호가 그려진 태평양 옛 지도",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:Ortelius - Maris Pacifici 1589.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Ortelius_-_Maris_Pacifici_1589.jpg"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -1169,7 +1874,52 @@
         "to": "n-italy"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-galileo-telescope-1609/main.webp",
+        "main": true,
+        "kind": "artwork",
+        "made": {
+          "year": 1610,
+          "text": "1610 책 그림"
+        },
+        "after": false,
+        "caption": "갈릴레이가 망원경으로 보고 그린 달",
+        "holder": "피렌체 국립중앙도서관(원본)",
+        "source": {
+          "title": "위키미디어 커먼스 File:Galileo's sketches of the moon.png",
+          "url": "https://commons.wikimedia.org/wiki/File:Galileo%27s_sketches_of_the_moon.png"
+        },
+        "license": "public-domain",
+        "credit": "피렌체 국립중앙도서관(원본) 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-galileo-telescope-1609/2.webp",
+        "main": false,
+        "kind": "relic",
+        "made": {
+          "year": 2022,
+          "text": "1609~1610 망원경(2022 촬영)"
+        },
+        "after": false,
+        "caption": "갈릴레이가 직접 만든 망원경 두 개",
+        "holder": "피렌체 갈릴레오 박물관",
+        "source": {
+          "title": "위키미디어 커먼스 File:Galilei telescopes, Museo Galileo, Florence, Inv. 242, 2428, 224088.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Galilei_telescopes,_Museo_Galileo,_Florence,_Inv._242,_2428,_224088.jpg"
+        },
+        "license": "CC BY-SA 4.0",
+        "credit": "Zde · CC BY-SA 4.0",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -1209,7 +1959,52 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-watt-steam-engine-1769/main.webp",
+        "main": true,
+        "kind": "artwork",
+        "made": {
+          "year": 1878,
+          "text": "1878 책 그림(1784년 기관)"
+        },
+        "after": true,
+        "caption": "와트가 만든 증기 기관 그림",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:SteamEngine Boulton&Watt 1784.png",
+          "url": "https://commons.wikimedia.org/wiki/File:SteamEngine_Boulton%26Watt_1784.png"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-watt-steam-engine-1769/2.webp",
+        "main": false,
+        "kind": "photo",
+        "made": {
+          "year": 2014,
+          "text": "2014 촬영(1785년 기관)"
+        },
+        "after": true,
+        "caption": "지금도 남아 있는 와트의 증기 기관",
+        "holder": "시드니 파워하우스 박물관",
+        "source": {
+          "title": "위키미디어 커먼스 File:Boulton & Watt steam engine, Sydney Powerhouse Museum, 2014 (15240699214).jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Boulton_%26_Watt_steam_engine,_Sydney_Powerhouse_Museum,_2014_(15240699214).jpg"
+        },
+        "license": "CC BY 2.0",
+        "credit": "David Maciulaitis · CC BY 2.0",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -1245,7 +2040,30 @@
         "to": "n-usa"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-otis-elevator-1854/main.webp",
+        "main": true,
+        "kind": "artwork",
+        "made": {
+          "year": 1861,
+          "text": "1861 특허 그림"
+        },
+        "after": true,
+        "caption": "오티스가 그린 엘리베이터 설계 그림",
+        "holder": "미국 국립기록관리청(NARA)",
+        "source": {
+          "title": "위키미디어 커먼스 File:Elisha Otis's Elevator Patent Drawing - NARA - 305889.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Elisha_Otis%27s_Elevator_Patent_Drawing_-_NARA_-_305889.jpg"
+        },
+        "license": "public-domain",
+        "credit": "미국 국립기록관리청(NARA) 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -1281,7 +2099,30 @@
         "to": "n-usa"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-wright-flyer-1903/main.webp",
+        "main": true,
+        "kind": "photo",
+        "made": {
+          "year": 1903,
+          "text": "1903년 12월 17일 촬영"
+        },
+        "after": false,
+        "caption": "라이트 형제의 비행기가 처음 날아올라요",
+        "holder": "미국 의회도서관",
+        "source": {
+          "title": "위키미디어 커먼스 File:First flight2.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:First_flight2.jpg"
+        },
+        "license": "public-domain",
+        "credit": "미국 의회도서관 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -1324,7 +2165,30 @@
         "to": "n-soviet-union"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-sputnik-1957/main.webp",
+        "main": true,
+        "kind": "relic",
+        "made": {
+          "year": null,
+          "text": "복제품 사진(NASA)"
+        },
+        "after": true,
+        "caption": "안테나 4개 달린 첫 인공위성",
+        "holder": "미국 국립항공우주박물관(복제품)",
+        "source": {
+          "title": "위키미디어 커먼스 File:Sputnik asm.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Sputnik_asm.jpg"
+        },
+        "license": "public-domain",
+        "credit": "미국 국립항공우주박물관(복제품) 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -1360,7 +2224,30 @@
         "to": "n-france"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-www-1991/main.webp",
+        "main": true,
+        "kind": "photo",
+        "made": {
+          "year": 2005,
+          "text": "2005 촬영(1990년 컴퓨터)"
+        },
+        "after": true,
+        "caption": "세계 첫 웹 서버였던 컴퓨터",
+        "holder": "CERN 마이크로코즘 박물관",
+        "source": {
+          "title": "위키미디어 커먼스 File:First Web Server.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:First_Web_Server.jpg"
+        },
+        "license": "CC BY-SA 3.0",
+        "credit": "Coolcaesar (en.wikipedia) · CC BY-SA 3.0",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -1407,7 +2294,30 @@
         "to": "n-empire-of-japan"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-gukchae-bosang-1907/main.webp",
+        "main": true,
+        "kind": "photo",
+        "made": {
+          "year": 2023,
+          "text": "2023 촬영"
+        },
+        "after": true,
+        "caption": "대구의 국채 보상 운동 기념관",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:20230427 국채보상운동기념관.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:20230427_%EA%B5%AD%EC%B1%84%EB%B3%B4%EC%83%81%EC%9A%B4%EB%8F%99%EA%B8%B0%EB%85%90%EA%B4%80.jpg"
+        },
+        "license": "CC BY-SA 4.0",
+        "credit": "NZ 토끼들 · CC BY-SA 4.0",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:gaehang"
@@ -1453,7 +2363,52 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-samil-1919/main.webp",
+        "main": true,
+        "kind": "relic",
+        "made": {
+          "year": 1919,
+          "text": "1919년 인쇄"
+        },
+        "after": false,
+        "caption": "3·1 운동 때 읽은 기미독립선언서",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:The Proclamation of Korean Independence.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:The_Proclamation_of_Korean_Independence.jpg"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-samil-1919/2.webp",
+        "main": false,
+        "kind": "relic",
+        "made": {
+          "year": 1919,
+          "text": "1919년 인쇄"
+        },
+        "after": false,
+        "caption": "태극기를 그린 영어 독립선언서",
+        "holder": "Korean American Digital Archive (USC)",
+        "source": {
+          "title": "위키미디어 커먼스 File:Red Cross pamphlet on March 1st Movement (KADA-shyun15-012~1).jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Red_Cross_pamphlet_on_March_1st_Movement_(KADA-shyun15-012~1).jpg"
+        },
+        "license": "public-domain",
+        "credit": "Korean American Digital Archive (USC) 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:ilje"
@@ -1503,7 +2458,52 @@
         "to": "n-korea"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-provisional-government-1919/main.webp",
+        "main": true,
+        "kind": "photo",
+        "made": {
+          "year": 1919,
+          "text": "1919 촬영"
+        },
+        "after": false,
+        "caption": "1919년 상하이, 임시정부 국무원 사람들",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:Provisional Government of the Republic of Korea.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Provisional_Government_of_the_Republic_of_Korea.jpg"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-provisional-government-1919/2.webp",
+        "main": false,
+        "kind": "photo",
+        "made": {
+          "year": 1920,
+          "text": "1920 촬영"
+        },
+        "after": false,
+        "caption": "태극기 앞에서 새해를 맞은 임시정부",
+        "holder": "독립기념관",
+        "source": {
+          "title": "위키미디어 커먼스 File:After First New-year Commemoration of Provisional Government of the Republic of Korea (1st January 1920).jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:After_First_New-year_Commemoration_of_Provisional_Government_of_the_Republic_of_Korea_(1st_January_1920).jpg"
+        },
+        "license": "public-domain",
+        "credit": "독립기념관 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:ilje"
@@ -1560,7 +2560,30 @@
         "to": "n-empire-of-japan"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-cheongsanri-1920/main.webp",
+        "main": true,
+        "kind": "photo",
+        "made": {
+          "year": 1920,
+          "text": "1920 무렵 촬영"
+        },
+        "after": false,
+        "caption": "청산리에서 싸운 북로군정서 독립군",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:青山里战斗胜利后的北路军政署队员.JPG",
+          "url": "https://commons.wikimedia.org/wiki/File:%E9%9D%92%E5%B1%B1%E9%87%8C%E6%88%98%E6%96%97%E8%83%9C%E5%88%A9%E5%90%8E%E7%9A%84%E5%8C%97%E8%B7%AF%E5%86%9B%E6%94%BF%E7%BD%B2%E9%98%9F%E5%91%98.JPG"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:ilje"
@@ -1609,7 +2632,52 @@
         "to": "n-korean-empire"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-yuksip-1926/main.webp",
+        "main": true,
+        "kind": "photo",
+        "made": {
+          "year": 1926,
+          "text": "1926 촬영"
+        },
+        "after": false,
+        "caption": "순종 임금의 장례 행렬을 보는 사람들",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:Funeral for Sunjong.JPG",
+          "url": "https://commons.wikimedia.org/wiki/File:Funeral_for_Sunjong.JPG"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-yuksip-1926/2.webp",
+        "main": false,
+        "kind": "photo",
+        "made": {
+          "year": 1926,
+          "text": "1926 신문 사진"
+        },
+        "after": false,
+        "caption": "만세 운동 날 거리에 나온 경찰과 사람들",
+        "holder": "국사편찬위원회",
+        "source": {
+          "title": "위키미디어 커먼스 File:6.10 만세운동.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:6.10_%EB%A7%8C%EC%84%B8%EC%9A%B4%EB%8F%99.jpg"
+        },
+        "license": "public-domain",
+        "credit": "국사편찬위원회 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:ilje"
@@ -1647,7 +2715,52 @@
         "to": "n-empire-of-japan"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-gwangju-students-1929/main.webp",
+        "main": true,
+        "kind": "photo",
+        "made": {
+          "year": 2019,
+          "text": "2019년 촬영"
+        },
+        "after": true,
+        "caption": "광주 학생 독립운동 기념회관",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:Gwangju student independence movement memorial hall 20190522 100032.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Gwangju_student_independence_movement_memorial_hall_20190522_100032.jpg"
+        },
+        "license": "CC BY-SA 4.0",
+        "credit": "LERK · CC BY-SA 4.0",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-gwangju-students-1929/2.webp",
+        "main": false,
+        "kind": "photo",
+        "made": {
+          "year": 1929,
+          "text": "1929년 11월 촬영"
+        },
+        "after": false,
+        "caption": "1929년 운동에 함께한 여학생들",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:광주학생운동 사건1.PNG",
+          "url": "https://commons.wikimedia.org/wiki/File:%EA%B4%91%EC%A3%BC%ED%95%99%EC%83%9D%EC%9A%B4%EB%8F%99_%EC%82%AC%EA%B1%B41.PNG"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:ilje"
@@ -1697,7 +2810,30 @@
         "to": "n-korea"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-yun-bonggil-1932/main.webp",
+        "main": true,
+        "kind": "photo",
+        "made": {
+          "year": 1932,
+          "text": "1932 촬영"
+        },
+        "after": false,
+        "caption": "태극기 앞에서 다짐하는 윤봉길",
+        "holder": "국사편찬위원회(한국사데이터베이스)",
+        "source": {
+          "title": "위키미디어 커먼스 File:사진1(윤봉길 선서장면).jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:%EC%82%AC%EC%A7%841(%EC%9C%A4%EB%B4%89%EA%B8%B8_%EC%84%A0%EC%84%9C%EC%9E%A5%EB%A9%B4).jpg"
+        },
+        "license": "public-domain",
+        "credit": "국사편찬위원회(한국사데이터베이스) 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:ilje"
@@ -1747,7 +2883,30 @@
         "to": "n-empire-of-japan"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-liberation-army-1940/main.webp",
+        "main": true,
+        "kind": "photo",
+        "made": {
+          "year": 1940,
+          "text": "1940 촬영"
+        },
+        "after": false,
+        "caption": "충칭에서 한국광복군이 처음 생긴 날",
+        "holder": "독립기념관(출처 표기 i815.or.kr)",
+        "source": {
+          "title": "위키미디어 커먼스 File:Korea Independence Army.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Korea_Independence_Army.jpg"
+        },
+        "license": "public-domain",
+        "credit": "독립기념관(출처 표기 i815.or.kr) 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:ilje"
@@ -1785,7 +2944,52 @@
         "to": "n-empire-of-japan"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-liberation-1945/main.webp",
+        "main": true,
+        "kind": "photo",
+        "made": {
+          "year": 1945,
+          "text": "1945 촬영"
+        },
+        "after": false,
+        "caption": "해방을 기뻐하며 거리에 나온 서울 사람들",
+        "holder": "호주 전쟁기념관(AWM C324666)",
+        "source": {
+          "title": "위키미디어 커먼스 File:Seoul on Independence Day in 1945.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Seoul_on_Independence_Day_in_1945.jpg"
+        },
+        "license": "public-domain",
+        "credit": "호주 전쟁기념관(AWM C324666) 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-liberation-1945/2.webp",
+        "main": false,
+        "kind": "photo",
+        "made": {
+          "year": 1945,
+          "text": "1945년 8월 15일 촬영"
+        },
+        "after": false,
+        "caption": "광복날 서울역 앞을 가득 메운 사람들",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:Seoul Station in 1945.8.15.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Seoul_Station_in_1945.8.15.jpg"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:gwangbok"
@@ -1835,7 +3039,30 @@
         "to": "n-soviet-union"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-moscow-conference-1945/main.webp",
+        "main": true,
+        "kind": "photo",
+        "made": {
+          "year": 1945,
+          "text": "1945년 12월 촬영"
+        },
+        "after": false,
+        "caption": "신탁 통치에 반대하는 서울 사람들",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:Anti-Trusteeship Campaign.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Anti-Trusteeship_Campaign.jpg"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:gwangbok"
@@ -1898,7 +3125,30 @@
         "to": "n-soviet-union"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-joint-commission-1946/main.webp",
+        "main": true,
+        "kind": "photo",
+        "made": {
+          "year": 1946,
+          "text": "1946 촬영"
+        },
+        "after": false,
+        "caption": "덕수궁에 모인 미국과 소련 군인들",
+        "holder": "대한민국역사박물관(현대사 디지털 아카이브)",
+        "source": {
+          "title": "위키미디어 커먼스 File:1946-03-20 the 1st Joint US-Soviet Commission meetings in Seoul.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:1946-03-20_the_1st_Joint_US-Soviet_Commission_meetings_in_Seoul.jpg"
+        },
+        "license": "public-domain",
+        "credit": "대한민국역사박물관(현대사 디지털 아카이브) 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:gwangbok"
@@ -1952,7 +3202,30 @@
         "to": "n-soviet-union"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-north-south-talks-1948/main.webp",
+        "main": true,
+        "kind": "photo",
+        "made": {
+          "year": 1948,
+          "text": "1948 평양 촬영"
+        },
+        "after": false,
+        "caption": "통일을 위해 북쪽으로 간 김구",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:김일성 김구2.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:%EA%B9%80%EC%9D%BC%EC%84%B1_%EA%B9%80%EA%B5%AC2.jpg"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:gwangbok"
@@ -2061,7 +3334,52 @@
         "to": "n-korea"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-rok-government-1948/main.webp",
+        "main": true,
+        "kind": "photo",
+        "made": {
+          "year": 1948,
+          "text": "1948년 8월 15일 촬영"
+        },
+        "after": false,
+        "caption": "정부 수립을 축하하러 모인 서울 사람들",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:1948 downtown Seoul, Republic of Korea (now Sejong-daero) on 15 August with crowds celebrating inauguration of new Korean government.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:1948_downtown_Seoul,_Republic_of_Korea_(now_Sejong-daero)_on_15_August_with_crowds_celebrating_inauguration_of_new_Korean_government.jpg"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-rok-government-1948/2.webp",
+        "main": false,
+        "kind": "photo",
+        "made": {
+          "year": 1948,
+          "text": "1948년 8월 15일 촬영"
+        },
+        "after": false,
+        "caption": "중앙청 앞 정부 수립 축하식",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:Ceremony inaugurating the government of the Republic of Korea.JPG",
+          "url": "https://commons.wikimedia.org/wiki/File:Ceremony_inaugurating_the_government_of_the_Republic_of_Korea.JPG"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:gwangbok"
@@ -2115,7 +3433,30 @@
         "to": "p-yun-gwan"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-yungwan-9seong-1107/main.webp",
+        "main": true,
+        "kind": "artwork",
+        "made": {
+          "year": null,
+          "text": "조선 후기(17세기 무렵) 그림"
+        },
+        "after": true,
+        "caption": "윤관 장군이 국경에 비석을 세우는 그림",
+        "holder": "고려대학교 박물관",
+        "source": {
+          "title": "위키미디어 커먼스 File:북관유적도첩-척경입비도.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:%EB%B6%81%EA%B4%80%EC%9C%A0%EC%A0%81%EB%8F%84%EC%B2%A9-%EC%B2%99%EA%B2%BD%EC%9E%85%EB%B9%84%EB%8F%84.jpg"
+        },
+        "license": "public-domain",
+        "credit": "고려대학교 박물관 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:goryeo"
@@ -2194,7 +3535,30 @@
         "to": "n-gojoseon"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-gojoseon-founding-2333/main.webp",
+        "main": true,
+        "kind": "photo",
+        "made": {
+          "year": 2016,
+          "text": "2016 촬영"
+        },
+        "after": true,
+        "caption": "강화도에 남은 커다란 고인돌",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:Ganghwa Bugeun-ri dolmen.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Ganghwa_Bugeun-ri_dolmen.jpg"
+        },
+        "license": "CC BY-SA 3.0",
+        "credit": "ChongDae · CC BY-SA 3.0",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:gojoseon",
@@ -2237,7 +3601,30 @@
         "to": "n-silla"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-silla-founding-57bc/main.webp",
+        "main": true,
+        "kind": "photo",
+        "made": {
+          "year": 2015,
+          "text": "2015 촬영"
+        },
+        "after": true,
+        "caption": "박혁거세가 태어났다는 경주 나정 숲",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:경주 나정 전경 (촬영년도 2015년).jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:%EA%B2%BD%EC%A3%BC_%EB%82%98%EC%A0%95_%EC%A0%84%EA%B2%BD_(%EC%B4%AC%EC%98%81%EB%85%84%EB%8F%84_2015%EB%85%84).jpg"
+        },
+        "license": "공공누리 제1유형",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:samguk",
@@ -2280,7 +3667,52 @@
         "to": "n-goguryeo"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-goguryeo-founding-37bc/main.webp",
+        "main": true,
+        "kind": "photo",
+        "made": {
+          "year": 2014,
+          "text": "2014년 촬영"
+        },
+        "after": true,
+        "caption": "고구려 첫 도읍으로 보는 오녀산",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:Sole-like profile of WuNvShan.JPG",
+          "url": "https://commons.wikimedia.org/wiki/File:Sole-like_profile_of_WuNvShan.JPG"
+        },
+        "license": "CC BY-SA 4.0",
+        "credit": "Sohan Dsouza · CC BY-SA 4.0",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-goguryeo-founding-37bc/2.webp",
+        "main": false,
+        "kind": "artwork",
+        "made": {
+          "year": 450,
+          "text": "5세기 무렵 그림"
+        },
+        "after": true,
+        "caption": "말 타고 사냥하는 고구려 사람들",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:Goguryeo tomb mural.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Goguryeo_tomb_mural.jpg"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:samguk",
@@ -2323,7 +3755,52 @@
         "to": "n-baekje"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-baekje-founding-18bc/main.webp",
+        "main": true,
+        "kind": "photo",
+        "made": {
+          "year": 2015,
+          "text": "2015 촬영"
+        },
+        "after": true,
+        "caption": "서울에 남은 백제의 흙 성벽, 풍납토성",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:Seoul Pungnap-dong Toseong-1.JPG",
+          "url": "https://commons.wikimedia.org/wiki/File:Seoul_Pungnap-dong_Toseong-1.JPG"
+        },
+        "license": "CC0",
+        "credit": "Saigen Jiro · CC0",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-baekje-founding-18bc/2.webp",
+        "main": false,
+        "kind": "photo",
+        "made": {
+          "year": 2016,
+          "text": "2016 촬영(박물관 전시)"
+        },
+        "after": true,
+        "caption": "흙을 날라 성을 쌓는 백제 사람들(박물관)",
+        "holder": "한성백제박물관",
+        "source": {
+          "title": "위키미디어 커먼스 File:Cross Section of Pungnaptoseong Fortress Wall (30183542605).jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Cross_Section_of_Pungnaptoseong_Fortress_Wall_(30183542605).jpg"
+        },
+        "license": "CC0",
+        "credit": "Gary Todd · CC0",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:samguk",
@@ -2362,7 +3839,30 @@
         "to": "p-gimsuro"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-gaya-founding-42/main.webp",
+        "main": true,
+        "kind": "photo",
+        "made": {
+          "year": 2008,
+          "text": "2008 촬영"
+        },
+        "after": true,
+        "caption": "금관가야를 세운 수로왕의 무덤",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:Suro Tomb.JPG",
+          "url": "https://commons.wikimedia.org/wiki/File:Suro_Tomb.JPG"
+        },
+        "license": "CC BY-SA 3.0",
+        "credit": "Kwj2772 · CC BY-SA 3.0",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:samguk",
@@ -2448,7 +3948,30 @@
         "to": "p-jangsu"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-pyeongyang-move-427/main.webp",
+        "main": true,
+        "kind": "artwork",
+        "made": {
+          "year": 1915,
+          "text": "6~7세기 벽화를 1915년에 실은 그림"
+        },
+        "after": true,
+        "caption": "평양 근처 고구려 무덤의 주작 벽화",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:주작 조선고적도보.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:%EC%A3%BC%EC%9E%91_%EC%A1%B0%EC%84%A0%EA%B3%A0%EC%A0%81%EB%8F%84%EB%B3%B4.jpg"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:samguk",
@@ -2538,7 +4061,52 @@
         "to": "n-china"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-hangang-553/main.webp",
+        "main": true,
+        "kind": "relic",
+        "made": {
+          "year": 555,
+          "text": "555년 무렵 세움"
+        },
+        "after": false,
+        "caption": "진흥왕이 북한산에 세운 비석",
+        "holder": "국립중앙박물관",
+        "source": {
+          "title": "위키미디어 커먼스 File:북한산 신라 진흥왕 순수비.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:%EB%B6%81%ED%95%9C%EC%82%B0_%EC%8B%A0%EB%9D%BC_%EC%A7%84%ED%9D%A5%EC%99%95_%EC%88%9C%EC%88%98%EB%B9%84.jpg"
+        },
+        "license": "공공누리 제1유형",
+        "credit": "국립중앙박물관 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-hangang-553/2.webp",
+        "main": false,
+        "kind": "photo",
+        "made": {
+          "year": 2006,
+          "text": "2006년 촬영"
+        },
+        "after": true,
+        "caption": "비석이 서 있던 북한산 비봉",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:Bukhansan, Bibong peak 3.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Bukhansan,_Bibong_peak_3.jpg"
+        },
+        "license": "CC BY-SA 3.0",
+        "credit": "Olga Lipunova · CC BY-SA 3.0",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:samguk",
@@ -2581,7 +4149,52 @@
         "to": "n-silla"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-daegaya-562/main.webp",
+        "main": true,
+        "kind": "photo",
+        "made": {
+          "year": 2017,
+          "text": "2017 촬영"
+        },
+        "after": true,
+        "caption": "산등성이에 줄지은 대가야 왕들의 무덤",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:고령 지산동 고분군.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:%EA%B3%A0%EB%A0%B9_%EC%A7%80%EC%82%B0%EB%8F%99_%EA%B3%A0%EB%B6%84%EA%B5%B0.jpg"
+        },
+        "license": "CC BY-SA 4.0",
+        "credit": "최옥석 · CC BY-SA 4.0",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-daegaya-562/2.webp",
+        "main": false,
+        "kind": "relic",
+        "made": {
+          "year": 2006,
+          "text": "5~6세기 금관(2006 촬영)"
+        },
+        "after": false,
+        "caption": "가야의 반짝이는 금관",
+        "holder": "국립중앙박물관",
+        "source": {
+          "title": "위키미디어 커먼스 File:PressapochistaA.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:PressapochistaA.jpg"
+        },
+        "license": "CC BY-SA 2.0",
+        "credit": "pressapochista (Flickr) · CC BY-SA 2.0",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:samguk",
@@ -2675,7 +4288,30 @@
         "to": "p-uija"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-baekje-fall-660/main.webp",
+        "main": true,
+        "kind": "photo",
+        "made": {
+          "year": 2022,
+          "text": "2022 촬영"
+        },
+        "after": true,
+        "caption": "백제 수도 부여에 남은 정림사지 오층석탑",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:Jeongnimsa Temple 02.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Jeongnimsa_Temple_02.jpg"
+        },
+        "license": "CC0",
+        "credit": "Bernard Gagnon · CC0",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:samguk",
@@ -2722,7 +4358,30 @@
         "to": "n-balhae"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-balhae-698/main.webp",
+        "main": true,
+        "kind": "relic",
+        "made": {
+          "year": 834,
+          "text": "834년(발해 함화 4년) 만든 불비상 (2006 촬영)"
+        },
+        "after": true,
+        "caption": "발해 사람들이 만든 부처님 돌비석",
+        "holder": "오하라 미술관(일본 구라시키)",
+        "source": {
+          "title": "위키미디어 커먼스 File:Pressapochista4.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Pressapochista4.jpg"
+        },
+        "license": "CC BY-SA 2.0",
+        "credit": "pressapochista (flickr) · CC BY-SA 2.0",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:nambuk",
@@ -2765,7 +4424,30 @@
         "to": "n-hubaekje"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-goryeo-unification-936/main.webp",
+        "main": true,
+        "kind": "photo",
+        "made": {
+          "year": 2022,
+          "text": "2022년 촬영 (솥은 고려 시대)"
+        },
+        "after": true,
+        "caption": "왕건이 세운 개태사의 커다란 쇠솥",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:Iron Pot of Gaetaesa Temple.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Iron_Pot_of_Gaetaesa_Temple.jpg"
+        },
+        "license": "CC BY-SA 4.0",
+        "credit": "Trainholic · CC BY-SA 4.0",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:goryeo",
@@ -2890,7 +4572,30 @@
         "to": "p-uicheon"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-cheontae-1097/main.webp",
+        "main": true,
+        "kind": "photo",
+        "made": {
+          "year": 2015,
+          "text": "2015 촬영"
+        },
+        "after": true,
+        "caption": "의천이 공부하러 간 중국 천태산 국청사 탑",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:Sui Dynasty Guoqing Temple Ancient Tower.JPG",
+          "url": "https://commons.wikimedia.org/wiki/File:Sui_Dynasty_Guoqing_Temple_Ancient_Tower.JPG"
+        },
+        "license": "CC BY-SA 4.0",
+        "credit": "Jdefriez · CC BY-SA 4.0",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:goryeo",
@@ -2937,7 +4642,30 @@
         "to": "n-baekje"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-samguk-sagi-1145/main.webp",
+        "main": true,
+        "kind": "relic",
+        "made": {
+          "year": null,
+          "text": "조선 시대 판본(전시 사진)"
+        },
+        "after": true,
+        "caption": "김부식이 엮은 역사책 『삼국사기』",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:Samguk.JPG",
+          "url": "https://commons.wikimedia.org/wiki/File:Samguk.JPG"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:goryeo",
@@ -3019,7 +4747,30 @@
         "to": "p-gim-yunhu"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-cheoinseong-1232/main.webp",
+        "main": true,
+        "kind": "photo",
+        "made": {
+          "year": null,
+          "text": "최근 촬영 (연도 모름)"
+        },
+        "after": true,
+        "caption": "몽골군을 물리친 용인 처인성 터",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:처인성.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:%EC%B2%98%EC%9D%B8%EC%84%B1.jpg"
+        },
+        "license": "공공누리 제1유형",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:goryeo",
@@ -3066,7 +4817,30 @@
         "to": "n-goryeo"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-gongmin-reform-1356/main.webp",
+        "main": true,
+        "kind": "portrait",
+        "made": {
+          "year": null,
+          "text": "고려 말~조선 시대 그림(정확한 연도 모름)"
+        },
+        "after": null,
+        "caption": "공민왕과 노국 공주 그림",
+        "holder": "국립고궁박물관(추정)",
+        "source": {
+          "title": "위키미디어 커먼스 File:King Gongmin and Queen Indeok (Princess Noguk).jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:King_Gongmin_and_Queen_Indeok_(Princess_Noguk).jpg"
+        },
+        "license": "public-domain",
+        "credit": "국립고궁박물관(추정) 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:goryeo",
@@ -3109,7 +4883,52 @@
         "to": "n-yuan"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-cotton-1363/main.webp",
+        "main": true,
+        "kind": "photo",
+        "made": {
+          "year": 2014,
+          "text": "2014 촬영"
+        },
+        "after": true,
+        "caption": "하얀 솜이 터져 나온 목화",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:Cotton boll nearly ready for harvest.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Cotton_boll_nearly_ready_for_harvest.jpg"
+        },
+        "license": "CC BY 2.0",
+        "credit": "Michael Bass-Deschenes · CC BY 2.0",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-cotton-1363/2.webp",
+        "main": false,
+        "kind": "photo",
+        "made": {
+          "year": null,
+          "text": "촬영 연도 미상(필름 사진)"
+        },
+        "after": true,
+        "caption": "처음 목화를 심었던 산청 밭",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:산청 목면시배 유지.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:%EC%82%B0%EC%B2%AD_%EB%AA%A9%EB%A9%B4%EC%8B%9C%EB%B0%B0_%EC%9C%A0%EC%A7%80.jpg"
+        },
+        "license": "공공누리 제1유형",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:goryeo",
@@ -3187,7 +5006,52 @@
         "to": "p-choe-museon"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-hwatong-1377/main.webp",
+        "main": true,
+        "kind": "relic",
+        "made": {
+          "year": 1555,
+          "text": "1555 제작 총통"
+        },
+        "after": true,
+        "caption": "불씨로 쏘던 조선의 대포, 천자총통",
+        "holder": "국립중앙박물관",
+        "source": {
+          "title": "위키미디어 커먼스 File:천자총통 - 국립중앙박물관.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:%EC%B2%9C%EC%9E%90%EC%B4%9D%ED%86%B5_-_%EA%B5%AD%EB%A6%BD%EC%A4%91%EC%95%99%EB%B0%95%EB%AC%BC%EA%B4%80.jpg"
+        },
+        "license": "공공누리 제1유형",
+        "credit": "국립중앙박물관 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-hwatong-1377/2.webp",
+        "main": false,
+        "kind": "relic",
+        "made": {
+          "year": 2015,
+          "text": "2015 촬영(조선 시대 쌍포)"
+        },
+        "after": true,
+        "caption": "조선 시대 청동 쌍포",
+        "holder": "전쟁기념관(설명판에는 국립중앙박물관 표기)",
+        "source": {
+          "title": "위키미디어 커먼스 File:Guns, Joseon (Choson) Dynasty, Korea.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Guns,_Joseon_(Choson)_Dynasty,_Korea.jpg"
+        },
+        "license": "CC0",
+        "credit": "Gary Todd · CC0",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:goryeo",
@@ -3312,7 +5176,48 @@
         "to": "n-joseon"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/p-taejo/main.webp",
+        "main": true,
+        "kind": "portrait",
+        "made": {
+          "year": null,
+          "text": "1872 이모본(원본 조선 초)"
+        },
+        "after": true,
+        "caption": "조선을 세운 태조 이성계의 어진(나중에 옮겨 그린 것)",
+        "holder": "전주 경기전(국보)",
+        "source": {
+          "title": "위키미디어 커먼스 File:King_Taejo_Yi_02.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:King_Taejo_Yi_02.jpg"
+        },
+        "license": "public-domain",
+        "credit": "전주 경기전(국보) 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ],
+        "borrowed_from": "p-taejo"
+      },
+      {
+        "src": "app/landmarks/cand/gyeongbokgung.webp",
+        "main": false,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 장난감 모형 그림"
+        },
+        "after": true,
+        "caption": "조선이 새 수도에 지은 궁궐, 경복궁(모형 그림)",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ],
+        "borrowed_from": "l-gyeongbokgung"
+      }
+    ],
     "links": [],
     "tags": [
       "era:joseon1",
@@ -3433,7 +5338,30 @@
         "to": "p-jang-yeongsil"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-jagyeongnu-1434/main.webp",
+        "main": true,
+        "kind": "relic",
+        "made": {
+          "year": 2016,
+          "text": "복원 자격루 (2016 촬영)"
+        },
+        "after": true,
+        "caption": "인형이 저절로 시각을 알려 주는 자격루",
+        "holder": "국립고궁박물관",
+        "source": {
+          "title": "위키미디어 커먼스 File:Model of the Borugak Clepsydra (Borugak Jagyeongnu) IMG 2057.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Model_of_the_Borugak_Clepsydra_(Borugak_Jagyeongnu)_IMG_2057.jpg"
+        },
+        "license": "CC BY-SA 4.0",
+        "credit": "G41rn8 · CC BY-SA 4.0",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:joseon1",
@@ -3519,7 +5447,30 @@
         "to": "p-sayuksin"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-danjong-restoration-1456/main.webp",
+        "main": true,
+        "kind": "photo",
+        "made": {
+          "year": 2012,
+          "text": "2012년 촬영"
+        },
+        "after": true,
+        "caption": "노량진에 있는 사육신의 무덤",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:Sayukshin tomb.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Sayukshin_tomb.jpg"
+        },
+        "license": "CC BY-SA 3.0",
+        "credit": "Asfreeas · CC BY-SA 3.0",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:joseon1",
@@ -3558,7 +5509,52 @@
         "to": "p-danjong"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-danjong-yeongwol-1457/main.webp",
+        "main": true,
+        "kind": "photo",
+        "made": {
+          "year": 2012,
+          "text": "2012 촬영"
+        },
+        "after": true,
+        "caption": "강물에 둘러싸인 영월 청령포",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:Korea Yeongwol Sketch 09 (8228244559).jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Korea_Yeongwol_Sketch_09_(8228244559).jpg"
+        },
+        "license": "CC BY-SA 2.0",
+        "credit": "Korea.net / Korean Culture and Information Service · CC BY-SA 2.0",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-danjong-yeongwol-1457/2.webp",
+        "main": false,
+        "kind": "photo",
+        "made": {
+          "year": 2012,
+          "text": "2012 촬영"
+        },
+        "after": true,
+        "caption": "단종이 머물던 집(다시 지은 것)",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:CheongRyeongpo Eoso.JPG",
+          "url": "https://commons.wikimedia.org/wiki/File:CheongRyeongpo_Eoso.JPG"
+        },
+        "license": "CC BY-SA 3.0",
+        "credit": "Naturehead · CC BY-SA 3.0",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:joseon1",
@@ -3597,7 +5593,30 @@
         "to": "p-gim-simin"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-jinju-1592/main.webp",
+        "main": true,
+        "kind": "photo",
+        "made": {
+          "year": 2022,
+          "text": "2022 촬영"
+        },
+        "after": true,
+        "caption": "김시민 장군이 지킨 진주성",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:Jinjuseong Fortress 01.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Jinjuseong_Fortress_01.jpg"
+        },
+        "license": "CC0",
+        "credit": "Bernard Gagnon · CC0",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:joseon2",
@@ -3640,7 +5659,30 @@
         "to": "p-jo-heon"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-geumsan-1592/main.webp",
+        "main": true,
+        "kind": "photo",
+        "made": {
+          "year": 2020,
+          "text": "2020 촬영"
+        },
+        "after": true,
+        "caption": "700명 의병이 함께 잠든 금산 칠백의총",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:칠백의총.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:%EC%B9%A0%EB%B0%B1%EC%9D%98%EC%B4%9D.jpg"
+        },
+        "license": "공공누리 제1유형",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:joseon2",
@@ -3679,7 +5721,52 @@
         "to": "p-nongae"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-jinju-1593/main.webp",
+        "main": true,
+        "kind": "photo",
+        "made": {
+          "year": null,
+          "text": "현대 촬영(연도 미상, 2008년 업로드)"
+        },
+        "after": true,
+        "caption": "논개 이야기가 깃든 남강의 의암",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:The Jinju rock of loyalty.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:The_Jinju_rock_of_loyalty.jpg"
+        },
+        "license": "CC BY 3.0",
+        "credit": "Kang Byeong Kee · CC BY 3.0",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-jinju-1593/2.webp",
+        "main": false,
+        "kind": "photo",
+        "made": {
+          "year": 2008,
+          "text": "2008년 촬영"
+        },
+        "after": true,
+        "caption": "남강 위에 선 진주성과 촉석루",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:Jinju castle and Nam river.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Jinju_castle_and_Nam_river.jpg"
+        },
+        "license": "CC BY 3.0",
+        "credit": "Kang Byeong Kee · CC BY 3.0",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:joseon2",
@@ -3718,7 +5805,52 @@
         "to": "p-gwon-yul"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-haengju-1593/main.webp",
+        "main": true,
+        "kind": "photo",
+        "made": {
+          "year": 2016,
+          "text": "2016 촬영"
+        },
+        "after": true,
+        "caption": "행주산성 꼭대기의 행주대첩비",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:Haengjudaecheopbi.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Haengjudaecheopbi.jpg"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-haengju-1593/2.webp",
+        "main": false,
+        "kind": "relic",
+        "made": {
+          "year": 2016,
+          "text": "1602년 비석(2016 촬영)"
+        },
+        "after": true,
+        "caption": "승리를 기억하려 세운 옛 비석",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:Haengjudaecheopbi(old).jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Haengjudaecheopbi(old).jpg"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:joseon2",
@@ -3757,7 +5889,52 @@
         "to": "p-i-sunsin"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-myeongnyang-1597/main.webp",
+        "main": true,
+        "kind": "photo",
+        "made": {
+          "year": 2004,
+          "text": "2004 촬영"
+        },
+        "after": true,
+        "caption": "물살이 빠른 좁은 바다, 울돌목",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:Jindo Bridge (16043482437).jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Jindo_Bridge_(16043482437).jpg"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-myeongnyang-1597/2.webp",
+        "main": false,
+        "kind": "photo",
+        "made": {
+          "year": 2017,
+          "text": "2017 촬영"
+        },
+        "after": true,
+        "caption": "울돌목의 소용돌이치는 물살",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:울돌목.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:%EC%9A%B8%EB%8F%8C%EB%AA%A9.jpg"
+        },
+        "license": "CC BY-SA 4.0",
+        "credit": "Jangg8962 · CC BY-SA 4.0",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:joseon2",
@@ -3796,7 +5973,30 @@
         "to": "p-heo-jun"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-donguibogam-1610/main.webp",
+        "main": true,
+        "kind": "relic",
+        "made": {
+          "year": 1613,
+          "text": "1613년 처음 찍은 책 (2015 촬영)"
+        },
+        "after": false,
+        "caption": "허준이 지은 의학책 『동의보감』",
+        "holder": "국립중앙도서관",
+        "source": {
+          "title": "위키미디어 커먼스 File:동의보감(319-1).jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:%EB%8F%99%EC%9D%98%EB%B3%B4%EA%B0%90(319-1).jpg"
+        },
+        "license": "공공누리 제1유형",
+        "credit": "국립중앙도서관 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:joseon2",
@@ -3843,7 +6043,52 @@
         "to": "p-samhaksa"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-byeongja-1636/main.webp",
+        "main": true,
+        "kind": "photo",
+        "made": {
+          "year": 2010,
+          "text": "2010년 촬영 (비석은 1639년)"
+        },
+        "after": true,
+        "caption": "병자호란 뒤 세운 삼전도비",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:Samjeondo Monument 01.JPG",
+          "url": "https://commons.wikimedia.org/wiki/File:Samjeondo_Monument_01.JPG"
+        },
+        "license": "CC BY-SA 3.0",
+        "credit": "Dalgial · CC BY-SA 3.0",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-byeongja-1636/2.webp",
+        "main": false,
+        "kind": "photo",
+        "made": {
+          "year": 2014,
+          "text": "2014년 촬영"
+        },
+        "after": true,
+        "caption": "인조가 나온 남한산성 서문",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:Korea Namhansanseong Fortress 35 (13956650139).jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Korea_Namhansanseong_Fortress_35_(13956650139).jpg"
+        },
+        "license": "CC BY-SA 2.0",
+        "credit": "Republic of Korea (문화체육관광부 Korea.net) · CC BY-SA 2.0",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:joseon2",
@@ -3890,7 +6135,30 @@
         "to": "n-joseon"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-ulleungdo-1693/main.webp",
+        "main": true,
+        "kind": "photo",
+        "made": {
+          "year": 1981,
+          "text": "1981 촬영"
+        },
+        "after": true,
+        "caption": "바다 위에 우뚝 선 독도",
+        "holder": "대한민국역사박물관",
+        "source": {
+          "title": "위키미디어 커먼스 File:Dokdo 1981-09-28.png",
+          "url": "https://commons.wikimedia.org/wiki/File:Dokdo_1981-09-28.png"
+        },
+        "license": "공공누리 제1유형",
+        "credit": "대한민국역사박물관 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:joseon2",
@@ -3929,7 +6197,30 @@
         "to": "p-jeong-seon"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-ingwangjesaekdo-1751/main.webp",
+        "main": true,
+        "kind": "artwork",
+        "made": {
+          "year": 1751,
+          "text": "1751 그림"
+        },
+        "after": false,
+        "caption": "비 갠 뒤 인왕산을 그린 정선의 그림",
+        "holder": "국립중앙박물관(이건희 기증, 이전 리움/호암미술관)",
+        "source": {
+          "title": "위키미디어 커먼스 File:Inwangjesaekdo.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Inwangjesaekdo.jpg"
+        },
+        "license": "public-domain",
+        "credit": "국립중앙박물관(이건희 기증, 이전 리움/호암미술관) 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:joseon2",
@@ -3976,7 +6267,30 @@
         "to": "p-gim-hongdo"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-gyujanggak-1776/main.webp",
+        "main": true,
+        "kind": "artwork",
+        "made": {
+          "year": 1776,
+          "text": "1776 무렵 그림"
+        },
+        "after": false,
+        "caption": "김홍도가 그린 창덕궁 규장각",
+        "holder": "국립중앙박물관",
+        "source": {
+          "title": "위키미디어 커먼스 File:규장각도, 김홍도.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:%EA%B7%9C%EC%9E%A5%EA%B0%81%EB%8F%84,_%EA%B9%80%ED%99%8D%EB%8F%84.jpg"
+        },
+        "license": "public-domain",
+        "credit": "국립중앙박물관 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:joseon2",
@@ -4062,7 +6376,30 @@
         "to": "p-hong-gyeongnae"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-hongkyeongnae-1811/main.webp",
+        "main": true,
+        "kind": "artwork",
+        "made": {
+          "year": 1812,
+          "text": "1812년 무렵 그림"
+        },
+        "after": false,
+        "caption": "홍경래를 잡으러 간 관군 진영 그림",
+        "holder": "서울대학교 규장각한국학연구원",
+        "source": {
+          "title": "위키미디어 커먼스 File:Government Soldiers during Hong Gyeong-Rae's Rebellion.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Government_Soldiers_during_Hong_Gyeong-Rae%27s_Rebellion.jpg"
+        },
+        "license": "public-domain",
+        "credit": "서울대학교 규장각한국학연구원 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:joseon2",
@@ -4101,7 +6438,32 @@
         "to": "p-gim-daegeon"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/p-gim-daegeon/main.webp",
+        "main": true,
+        "kind": "artwork",
+        "made": {
+          "year": 2020,
+          "text": "당진시·한국콘텐츠진흥원 김대건 신부 캐릭터(2020)"
+        },
+        "after": true,
+        "caption": "성 김대건 안드레아 신부(2020년 캐릭터)",
+        "holder": "당진시",
+        "source": {
+          "title": "당진시 김대건 신부 캐릭터 메뉴얼북(성인 기본형)",
+          "url": "https://www.dangjin.go.kr/kor/sub04_01_08_02.do"
+        },
+        "license": "공공누리 제4유형",
+        "credit": "당진시 · 한국콘텐츠진흥원 「김대건 신부 캐릭터」(2020), 공공누리 제4유형",
+        "face": null,
+        "use": [
+          "gallery"
+        ],
+        "no_alter": true,
+        "borrowed_from": "p-gim-daegeon"
+      }
+    ],
     "links": [],
     "tags": [
       "era:joseon2",
@@ -4140,7 +6502,30 @@
         "to": "p-choe-jeu"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-donghak-1860/main.webp",
+        "main": true,
+        "kind": "relic",
+        "made": {
+          "year": 1907,
+          "text": "1907년 판본(2021 촬영)"
+        },
+        "after": true,
+        "caption": "동학의 가르침을 담은 책 『동경대전』",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:Tong Kyung Dae Jeon (1).jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Tong_Kyung_Dae_Jeon_(1).jpg"
+        },
+        "license": "CC BY 4.0",
+        "credit": "고려(Commons 사용자) · CC BY 4.0",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:joseon2",
@@ -4183,7 +6568,31 @@
         "to": "n-empire-of-japan"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/p-ji-seogyeong/main.webp",
+        "main": true,
+        "kind": "photo",
+        "made": {
+          "year": null,
+          "text": "1938 이전"
+        },
+        "after": false,
+        "caption": "우두법을 널리 알린 지석영",
+        "holder": "미상",
+        "source": {
+          "title": "위키미디어 커먼스 File:지석영.jpeg",
+          "url": "https://commons.wikimedia.org/wiki/File:지석영.jpeg"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ],
+        "borrowed_from": "p-ji-seogyeong"
+      }
+    ],
     "links": [],
     "tags": [
       "era:gaehang",
@@ -4222,7 +6631,52 @@
         "to": "p-gim-okgyun"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-gapsin-1884/main.webp",
+        "main": true,
+        "kind": "photo",
+        "made": {
+          "year": 2018,
+          "text": "2018 촬영"
+        },
+        "after": true,
+        "caption": "갑신정변이 시작된 서울 우정총국 건물",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:Central Post Office building, Seoul, 1893 (1) (26259287247).jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Central_Post_Office_building,_Seoul,_1893_(1)_(26259287247).jpg"
+        },
+        "license": "CC BY 2.0",
+        "credit": "Richard Mortel · CC BY 2.0",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-gapsin-1884/2.webp",
+        "main": false,
+        "kind": "portrait",
+        "made": {
+          "year": null,
+          "text": "1894년 이전 촬영"
+        },
+        "after": false,
+        "caption": "갑신정변을 이끈 김옥균",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:Gim Okgyun.png",
+          "url": "https://commons.wikimedia.org/wiki/File:Gim_Okgyun.png"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:gaehang",
@@ -4261,7 +6715,52 @@
         "to": "p-jeon-bongjun"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-donghak-1894/main.webp",
+        "main": true,
+        "kind": "relic",
+        "made": {
+          "year": 1893,
+          "text": "1893년 11월 작성"
+        },
+        "after": false,
+        "caption": "동그랗게 이름을 적은 사발통문",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:Sabal Tongmun.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Sabal_Tongmun.jpg"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-donghak-1894/2.webp",
+        "main": false,
+        "kind": "photo",
+        "made": {
+          "year": 1895,
+          "text": "1895년 2월 27일 촬영"
+        },
+        "after": false,
+        "caption": "붙잡혀 옮겨지는 전봉준",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:Jeon Bong-jun under arrest (27 February 1895).jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Jeon_Bong-jun_under_arrest_(27_February_1895).jpg"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:gaehang",
@@ -4300,7 +6799,30 @@
         "to": "p-seo-jaepil"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-independent-newspaper-1896/main.webp",
+        "main": true,
+        "kind": "relic",
+        "made": {
+          "year": 1896,
+          "text": "1896년 4월 7일 신문"
+        },
+        "after": false,
+        "caption": "한글로 쓴 『독립신문』 첫 신문",
+        "holder": "국립중앙도서관",
+        "source": {
+          "title": "위키미디어 커먼스 File:CNTS-00098985257 독립신문(서재필) 1896-04-07.pdf",
+          "url": "https://commons.wikimedia.org/wiki/File:CNTS-00098985257_%EB%8F%85%EB%A6%BD%EC%8B%A0%EB%AC%B8(%EC%84%9C%EC%9E%AC%ED%8C%94)_1896-04-07.pdf"
+        },
+        "license": "public-domain",
+        "credit": "국립중앙도서관 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:gaehang",
@@ -4347,7 +6869,52 @@
         "to": "n-korean-empire"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-daehan-empire-1897/main.webp",
+        "main": true,
+        "kind": "photo",
+        "made": {
+          "year": 1925,
+          "text": "1925 무렵 촬영"
+        },
+        "after": true,
+        "caption": "고종이 황제가 된 환구단의 황궁우",
+        "holder": "미국 의회도서관",
+        "source": {
+          "title": "위키미디어 커먼스 File:Temple of Heaven Seoul2.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Temple_of_Heaven_Seoul2.jpg"
+        },
+        "license": "public-domain",
+        "credit": "미국 의회도서관 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-daehan-empire-1897/2.webp",
+        "main": false,
+        "kind": "portrait",
+        "made": {
+          "year": null,
+          "text": "대한제국 시기 촬영"
+        },
+        "after": false,
+        "caption": "서양식 군복을 입은 고종 황제",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:Gojong of the Korean Empire 01.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Gojong_of_the_Korean_Empire_01.jpg"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:gaehang",
@@ -4390,7 +6957,30 @@
         "to": "p-gojong"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-eulsa-1905/main.webp",
+        "main": true,
+        "kind": "photo",
+        "made": {
+          "year": 2019,
+          "text": "2019 촬영"
+        },
+        "after": true,
+        "caption": "을사늑약이 맺어진 덕수궁 중명전",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:덕수궁 중명전 (2019).jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:%EB%8D%95%EC%88%98%EA%B6%81_%EC%A4%91%EB%AA%85%EC%A0%84_(2019).jpg"
+        },
+        "license": "공공누리 제1유형",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:gaehang",
@@ -4437,7 +7027,52 @@
         "to": "n-netherlands"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-hague-1907/main.webp",
+        "main": true,
+        "kind": "photo",
+        "made": {
+          "year": 1907,
+          "text": "1907년 촬영"
+        },
+        "after": false,
+        "caption": "헤이그에 간 세 특사",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:Hague Secret Emissary Affair - Yi Tjoune, Sangsul Yi, Yi Wi-jong.png",
+          "url": "https://commons.wikimedia.org/wiki/File:Hague_Secret_Emissary_Affair_-_Yi_Tjoune,_Sangsul_Yi,_Yi_Wi-jong.png"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-hague-1907/2.webp",
+        "main": false,
+        "kind": "relic",
+        "made": {
+          "year": 1907,
+          "text": "1907년 7월 5일 신문"
+        },
+        "after": false,
+        "caption": "특사들을 실은 헤이그의 신문",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:Courrier de la Conference Korean Delegation.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Courrier_de_la_Conference_Korean_Delegation.jpg"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:gaehang",
@@ -4476,7 +7111,52 @@
         "to": "p-an-changho"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-sinminhoe-1907/main.webp",
+        "main": true,
+        "kind": "photo",
+        "made": {
+          "year": null,
+          "text": "1908~1910년 무렵 촬영"
+        },
+        "after": false,
+        "caption": "신민회가 세운 평양 대성학교 학생들",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:Daesong School.png",
+          "url": "https://commons.wikimedia.org/wiki/File:Daesong_School.png"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-sinminhoe-1907/2.webp",
+        "main": false,
+        "kind": "photo",
+        "made": {
+          "year": 1912,
+          "text": "1911~1912 촬영"
+        },
+        "after": true,
+        "caption": "105인 사건으로 끌려가는 사람들",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:105 peoples Incident.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:105_peoples_Incident.jpg"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:gaehang",
@@ -4515,7 +7195,30 @@
         "to": "p-sin-chaeho"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-doksasinron-1908/main.webp",
+        "main": true,
+        "kind": "relic",
+        "made": {
+          "year": 1904,
+          "text": "대한매일신보 지면(1900년대)"
+        },
+        "after": false,
+        "caption": "신채호가 글을 실은 신문 『대한매일신보』",
+        "holder": "국립중앙도서관",
+        "source": {
+          "title": "위키미디어 커먼스 File:대한매일신보 창간호.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:%EB%8C%80%ED%95%9C%EB%A7%A4%EC%9D%BC%EC%8B%A0%EB%B3%B4_%EC%B0%BD%EA%B0%84%ED%98%B8.jpg"
+        },
+        "license": "public-domain",
+        "credit": "국립중앙도서관 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:gaehang",
@@ -4558,7 +7261,52 @@
         "to": "n-china"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-harbin-1909/main.webp",
+        "main": true,
+        "kind": "photo",
+        "made": {
+          "year": null,
+          "text": "1900~1910년대 무렵 그림엽서"
+        },
+        "after": null,
+        "caption": "안중근 의사가 의거를 한 옛 하얼빈역",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:Old Harbin Station 01.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Old_Harbin_Station_01.jpg"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-harbin-1909/2.webp",
+        "main": false,
+        "kind": "portrait",
+        "made": {
+          "year": 1910,
+          "text": "1909~1910 촬영"
+        },
+        "after": false,
+        "caption": "안중근 의사",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:An Jung-geun.JPG",
+          "url": "https://commons.wikimedia.org/wiki/File:An_Jung-geun.JPG"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:gaehang",
@@ -4601,7 +7349,52 @@
         "to": "n-japanese-occupation"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-hanil-1910/main.webp",
+        "main": true,
+        "kind": "relic",
+        "made": {
+          "year": 1910,
+          "text": "1910년 8월 22일 문서"
+        },
+        "after": false,
+        "caption": "병합 조약 때 쓰인 순종의 위임장",
+        "holder": "서울대학교 규장각한국학연구원(추정)",
+        "source": {
+          "title": "위키미디어 커먼스 File:General power of attorney to Lee Wan-Yong signed and sealed by Sunjong.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:General_power_of_attorney_to_Lee_Wan-Yong_signed_and_sealed_by_Sunjong.jpg"
+        },
+        "license": "public-domain",
+        "credit": "서울대학교 규장각한국학연구원(추정) 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-hanil-1910/2.webp",
+        "main": false,
+        "kind": "relic",
+        "made": {
+          "year": 1910,
+          "text": "1910년 8월 22일 문서"
+        },
+        "after": false,
+        "caption": "한일 병합 조약문",
+        "holder": "일본 아시아역사자료센터(JACAR)",
+        "source": {
+          "title": "위키미디어 커먼스 File:Japan–Korea Annexation Treaty 3.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Japan%E2%80%93Korea_Annexation_Treaty_3.jpg"
+        },
+        "license": "public-domain",
+        "credit": "일본 아시아역사자료센터(JACAR) 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:ilje",
@@ -4640,7 +7433,30 @@
         "to": "p-i-hoeyeong"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-sinheung-1911/main.webp",
+        "main": true,
+        "kind": "portrait",
+        "made": {
+          "year": null,
+          "text": "1920년대 무렵 촬영"
+        },
+        "after": true,
+        "caption": "신흥 강습소를 세운 이회영",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:Lee Hoe-yeong.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Lee_Hoe-yeong.jpg"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:ilje",
@@ -4679,7 +7495,31 @@
         "to": "p-yu-gwansun"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/p-yu-gwansun/main.webp",
+        "main": true,
+        "kind": "photo",
+        "made": {
+          "year": null,
+          "text": "1920 무렵 일제 인물카드"
+        },
+        "after": false,
+        "caption": "아우내 장터에서 만세를 이끈 유관순",
+        "holder": "일제 기록",
+        "source": {
+          "title": "위키미디어 커먼스 File:Ryu_Gwan-sun.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Ryu_Gwan-sun.jpg"
+        },
+        "license": "public-domain",
+        "credit": "일제 기록 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ],
+        "borrowed_from": "p-yu-gwansun"
+      }
+    ],
     "links": [],
     "tags": [
       "era:ilje",
@@ -4726,7 +7566,31 @@
         "to": "n-empire-of-japan"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/p-hong-beomdo/main.webp",
+        "main": true,
+        "kind": "photo",
+        "made": {
+          "year": null,
+          "text": "1921"
+        },
+        "after": false,
+        "caption": "봉오동 전투를 이끈 홍범도(1921)",
+        "holder": "독립기념관",
+        "source": {
+          "title": "위키미디어 커먼스 File:Hong_Beom-do_1921.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Hong_Beom-do_1921.jpg"
+        },
+        "license": "public-domain",
+        "credit": "독립기념관 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ],
+        "borrowed_from": "p-hong-beomdo"
+      }
+    ],
     "links": [],
     "tags": [
       "era:ilje",
@@ -4765,7 +7629,31 @@
         "to": "p-bang-jeonghwan"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/p-bang-jeonghwan/main.webp",
+        "main": true,
+        "kind": "photo",
+        "made": {
+          "year": null,
+          "text": "1938 이전"
+        },
+        "after": false,
+        "caption": "어린이날을 만든 방정환",
+        "holder": "미상(언론 게재본)",
+        "source": {
+          "title": "위키미디어 커먼스 File:방정환.JPG",
+          "url": "https://commons.wikimedia.org/wiki/File:방정환.JPG"
+        },
+        "license": "public-domain",
+        "credit": "미상(언론 게재본) 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ],
+        "borrowed_from": "p-bang-jeonghwan"
+      }
+    ],
     "links": [],
     "tags": [
       "era:ilje",
@@ -4804,7 +7692,31 @@
         "to": "p-yu-ilhan"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/p-yu-ilhan/main.webp",
+        "main": true,
+        "kind": "photo",
+        "made": {
+          "year": null,
+          "text": "1926"
+        },
+        "after": false,
+        "caption": "유한양행을 세운 유일한",
+        "holder": "본인 저서",
+        "source": {
+          "title": "위키미디어 커먼스 File:Ilhan_New_and_Mary_Woo_New.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Ilhan_New_and_Mary_Woo_New.jpg"
+        },
+        "license": "public-domain",
+        "credit": "본인 저서 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ],
+        "borrowed_from": "p-yu-ilhan"
+      }
+    ],
     "links": [],
     "tags": [
       "era:ilje",
@@ -4847,7 +7759,30 @@
         "to": "n-empire-of-japan"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-dongyang-1926/main.webp",
+        "main": true,
+        "kind": "photo",
+        "made": {
+          "year": null,
+          "text": "1945년 이전 촬영(일제 강점기 엽서)"
+        },
+        "after": null,
+        "caption": "나석주가 폭탄을 던진 동양 척식 회사",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:Oriental Development Company.JPG",
+          "url": "https://commons.wikimedia.org/wiki/File:Oriental_Development_Company.JPG"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:ilje",
@@ -4886,7 +7821,52 @@
         "to": "p-na-un-gyu"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-arirang-1926/main.webp",
+        "main": true,
+        "kind": "artwork",
+        "made": {
+          "year": 1926,
+          "text": "1926 광고지"
+        },
+        "after": false,
+        "caption": "영화 「아리랑」 광고지와 장면들",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:Arirang 1926 Japanese poster.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Arirang_1926_Japanese_poster.jpg"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-arirang-1926/2.webp",
+        "main": false,
+        "kind": "photo",
+        "made": {
+          "year": 1926,
+          "text": "1926 촬영"
+        },
+        "after": false,
+        "caption": "「아리랑」을 만든 배우와 촬영 팀",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:阿里郎剧组.PNG",
+          "url": "https://commons.wikimedia.org/wiki/File:%E9%98%BF%E9%87%8C%E9%83%8E%E5%89%A7%E7%BB%84.PNG"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:ilje",
@@ -4929,7 +7909,30 @@
         "to": "p-i-bongchang"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-ibongchang-1932/main.webp",
+        "main": true,
+        "kind": "photo",
+        "made": {
+          "year": 1931,
+          "text": "1931 촬영"
+        },
+        "after": false,
+        "caption": "의거를 앞두고 태극기 앞에 선 이봉창",
+        "holder": "국사편찬위원회(『백범 김구 사진자료집』)",
+        "source": {
+          "title": "위키미디어 커먼스 File:태극기 앞에 선 이봉창.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:%ED%83%9C%EA%B7%B9%EA%B8%B0_%EC%95%9E%EC%97%90_%EC%84%A0_%EC%9D%B4%EB%B4%89%EC%B0%BD.jpg"
+        },
+        "license": "public-domain",
+        "credit": "국사편찬위원회(『백범 김구 사진자료집』) 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:ilje",
@@ -4972,7 +7975,52 @@
         "to": "p-son-gijeong"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-berlin-marathon-1936/main.webp",
+        "main": true,
+        "kind": "photo",
+        "made": {
+          "year": 1936,
+          "text": "1936 촬영"
+        },
+        "after": false,
+        "caption": "월계관을 쓰고 시상대에 선 손기정",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:Sohn Kee-chung (Kitei Son) Medal Ceremony 1936 Summer Olympics.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Sohn_Kee-chung_(Kitei_Son)_Medal_Ceremony_1936_Summer_Olympics.jpg"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-berlin-marathon-1936/2.webp",
+        "main": false,
+        "kind": "photo",
+        "made": {
+          "year": 1936,
+          "text": "1936 촬영"
+        },
+        "after": false,
+        "caption": "베를린 올림픽 마라톤을 달리는 손기정",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:Sohn Kee-chung 1936b.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Sohn_Kee-chung_1936b.jpg"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:ilje",
@@ -5011,7 +8059,30 @@
         "to": "p-son-gijeong"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-ilgijang-1936/main.webp",
+        "main": true,
+        "kind": "artwork",
+        "made": {
+          "year": 1936,
+          "text": "1936년 8월 25일 신문"
+        },
+        "after": false,
+        "caption": "가슴의 일장기를 지운 손기정 선수 신문 사진",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:Japanese flag erasure incident by Dong-a Ilbo on 25 August 1936.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Japanese_flag_erasure_incident_by_Dong-a_Ilbo_on_25_August_1936.jpg"
+        },
+        "license": "public-domain",
+        "credit": "위키미디어 커먼스",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:ilje",
@@ -5054,7 +8125,52 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-korean-war-1950/main.webp",
+        "main": true,
+        "kind": "photo",
+        "made": {
+          "year": 1950,
+          "text": "1950년 7월 촬영"
+        },
+        "after": false,
+        "caption": "전쟁이 나자 대전역에 내린 미군",
+        "holder": "미국 국립문서기록관리청(NARA)",
+        "source": {
+          "title": "위키미디어 커먼스 File:Task Force Smith.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Task_Force_Smith.jpg"
+        },
+        "license": "public-domain",
+        "credit": "미국 국립문서기록관리청(NARA) 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-korean-war-1950/2.webp",
+        "main": false,
+        "kind": "photo",
+        "made": {
+          "year": 1950,
+          "text": "1950년 9월 촬영"
+        },
+        "after": false,
+        "caption": "태극기를 흔들며 도우러 온 군인을 맞는 사람들",
+        "holder": "호주 전쟁기념관(AWM)",
+        "source": {
+          "title": "위키미디어 커먼스 File:Korean women welcome 3RAR at Pusan port.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Korean_women_welcome_3RAR_at_Pusan_port.jpg"
+        },
+        "license": "public-domain",
+        "credit": "호주 전쟁기념관(AWM) 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:war",
@@ -5097,7 +8213,30 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-incheon-landing-1950/main.webp",
+        "main": true,
+        "kind": "photo",
+        "made": {
+          "year": 1950,
+          "text": "1950 촬영"
+        },
+        "after": false,
+        "caption": "인천 바닷가에 올라온 큰 배들",
+        "holder": "미국 국립문서기록관리청(NARA)",
+        "source": {
+          "title": "위키미디어 커먼스 File:Invasion of Inchon, Korea. Four LST's unload men and equipment on beach. Three of the LST's shown are LST-611... - NARA - 520772.tif",
+          "url": "https://commons.wikimedia.org/wiki/File:Invasion_of_Inchon,_Korea._Four_LST%27s_unload_men_and_equipment_on_beach._Three_of_the_LST%27s_shown_are_LST-611..._-_NARA_-_520772.tif"
+        },
+        "license": "public-domain",
+        "credit": "미국 국립문서기록관리청(NARA) 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:war",
@@ -5136,7 +8275,30 @@
         "to": "p-jang-gi-ryeo"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-bokeum-hospital-1951/main.webp",
+        "main": true,
+        "kind": "photo",
+        "made": {
+          "year": 2022,
+          "text": "2022 촬영"
+        },
+        "after": true,
+        "caption": "오늘날 부산의 고신대 복음병원",
+        "holder": null,
+        "source": {
+          "title": "위키미디어 커먼스 File:Kosin University Gospel Hospital.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Kosin_University_Gospel_Hospital.jpg"
+        },
+        "license": "CC BY-SA 4.0",
+        "credit": "LittleT889 · CC BY-SA 4.0",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:war",
@@ -5179,7 +8341,30 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-armistice-1953/main.webp",
+        "main": true,
+        "kind": "photo",
+        "made": {
+          "year": 1953,
+          "text": "1953년 7월 27일 판문점 촬영"
+        },
+        "after": false,
+        "caption": "1953년 판문점에서 전쟁을 멈추는 약속에 서명해요",
+        "holder": "미국 국립문서기록관리청(NARA 080-G-625728)",
+        "source": {
+          "title": "위키미디어 커먼스 File:Korean War armistice agreement 1953.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Korean_War_armistice_agreement_1953.jpg"
+        },
+        "license": "public-domain",
+        "credit": "미국 국립문서기록관리청(NARA 080-G-625728) 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:war",
@@ -5222,7 +8407,52 @@
         "to": "n-usa"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-emancipation-1863/main.webp",
+        "main": true,
+        "kind": "artwork",
+        "made": {
+          "year": 1864,
+          "text": "1864 그림"
+        },
+        "after": true,
+        "caption": "링컨이 노예 해방 선언문을 읽어 주는 그림",
+        "holder": "미국 국회의사당(미 상원)",
+        "source": {
+          "title": "위키미디어 커먼스 File:Emancipation proclamation.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Emancipation_proclamation.jpg"
+        },
+        "license": "public-domain",
+        "credit": "미국 국회의사당(미 상원) 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-emancipation-1863/2.webp",
+        "main": false,
+        "kind": "relic",
+        "made": {
+          "year": 1863,
+          "text": "1863년 1월 1일 문서"
+        },
+        "after": false,
+        "caption": "'모두 자유'라고 쓴 선언문 첫 장",
+        "holder": "미국 국립문서기록관리청(NARA)",
+        "source": {
+          "title": "위키미디어 커먼스 File:Emancipation Proclamation, 01-01-1863 (Page 1 of 5) (3695343876).jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Emancipation_Proclamation,_01-01-1863_(Page_1_of_5)_(3695343876).jpg"
+        },
+        "license": "public-domain",
+        "credit": "미국 국립문서기록관리청(NARA) 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -5262,7 +8492,30 @@
         "to": "n-united-kingdom"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-salt-march-1930/main.webp",
+        "main": true,
+        "kind": "photo",
+        "made": {
+          "year": 1930,
+          "text": "1930 촬영"
+        },
+        "after": false,
+        "caption": "지팡이를 짚고 걷는 간디와 사람들",
+        "holder": "간디 연구 센터(gandhistudycentre.org)",
+        "source": {
+          "title": "위키미디어 커먼스 File:Gandhi during the Salt March 30 C2-12-105 n.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Gandhi_during_the_Salt_March_30_C2-12-105_n.jpg"
+        },
+        "license": "public-domain",
+        "credit": "간디 연구 센터(gandhistudycentre.org) 소장",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [

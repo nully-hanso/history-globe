@@ -1,7 +1,50 @@
 [
-  {"event": "e-joseon-founding-1392", "from": "p-taejo", "src": "app/img/p-taejo/main.webp", "caption": "조선을 세운 태조 이성계의 어진(나중에 옮겨 그린 것)"},
-  {"event": "e-joseon-founding-1392", "from": "l-gyeongbokgung", "src": "app/landmarks/cand/gyeongbokgung.webp", "caption": "조선이 새 수도에 지은 궁궐, 경복궁(모형 그림)"},
-  {"event": "e-byeongo-1846", "from": "p-gim-daegeon", "src": "app/img/p-gim-daegeon/main.webp", "caption": "성 김대건 안드레아 신부(2020년 캐릭터)"},
-  {"event": "e-ainae-1919", "from": "p-yu-gwansun", "src": "app/img/p-yu-gwansun/main.webp", "caption": "아우내 장터에서 만세를 이끈 유관순"},
-  {"event": "e-bongodong-1920", "from": "p-hong-beomdo", "src": "app/img/p-hong-beomdo/main.webp", "caption": "봉오동 전투를 이끈 홍범도(1921)"}
+  {
+    "event": "e-joseon-founding-1392",
+    "from": "p-taejo",
+    "src": "app/img/p-taejo/main.webp",
+    "caption": "조선을 세운 태조 이성계의 어진(나중에 옮겨 그린 것)"
+  },
+  {
+    "event": "e-joseon-founding-1392",
+    "from": "l-gyeongbokgung",
+    "src": "app/landmarks/cand/gyeongbokgung.webp",
+    "caption": "조선이 새 수도에 지은 궁궐, 경복궁(모형 그림)"
+  },
+  {
+    "event": "e-byeongo-1846",
+    "from": "p-gim-daegeon",
+    "src": "app/img/p-gim-daegeon/main.webp",
+    "caption": "성 김대건 안드레아 신부(2020년 캐릭터)"
+  },
+  {
+    "event": "e-ainae-1919",
+    "from": "p-yu-gwansun",
+    "src": "app/img/p-yu-gwansun/main.webp",
+    "caption": "아우내 장터에서 만세를 이끈 유관순"
+  },
+  {
+    "event": "e-bongodong-1920",
+    "from": "p-hong-beomdo",
+    "src": "app/img/p-hong-beomdo/main.webp",
+    "caption": "봉오동 전투를 이끈 홍범도(1921)"
+  },
+  {
+    "event": "e-jongdu-1879",
+    "from": "p-ji-seogyeong",
+    "src": "app/img/p-ji-seogyeong/main.webp",
+    "caption": "우두법을 널리 알린 지석영"
+  },
+  {
+    "event": "e-eorinal-1922",
+    "from": "p-bang-jeonghwan",
+    "src": "app/img/p-bang-jeonghwan/main.webp",
+    "caption": "어린이날을 만든 방정환"
+  },
+  {
+    "event": "e-yuhan-1926",
+    "from": "p-yu-ilhan",
+    "src": "app/img/p-yu-ilhan/main.webp",
+    "caption": "유한양행을 세운 유일한"
+  }
 ]
