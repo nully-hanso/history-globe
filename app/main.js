@@ -13,7 +13,7 @@ import { checkVersion, preventPageGestures, setupAttribution, setupMoreMenu, sho
 import { pickLabels, labelAnchor, setAnchorHints } from './labels.js';
 import { createSearch } from './search.js';
 import { pickRelated, regionOf } from './related.js';
-import { createChronicle } from './chronicle.js';
+import { createChronicle, filterOf } from './chronicle.js';
 import { createCardBox } from './cardbox.js';
 import { createModelViewer, hasModel } from './model3d.js';
 import { cardSpan } from './cardsdata.js';
@@ -602,6 +602,23 @@ async function applyDeepLink() {
     if (c) { openCard(c.id); if (data.eventById(c.id)) await goToResult({ kind: 'event', id: c.id }); }
     return;
   }
+  // ?f=korea|person|song: 연표 거르개(한국사 화면에서 옮겨 온 '인물'·'노래 속 인물')
+  const f = p.get('f');
+  if (f && filterOf(f)[0] === f) chronicle.setFilter(f);
+  // ?korea=1 (첫 화면 '한국사', 옛 korea.html 주소): 한반도로 가까이. ?era=goryeo면 그 시대 가운데 해로
+  if (p.get('korea') === '1' || p.has('era')) {
+    if (!f) chronicle.setFilter('korea');
+    const era = data.cardTags && data.cardTags[`era:${p.get('era')}`];
+    const yq = numParam(p, 'year');
+    const y = yq != null && Number.isInteger(yq) && isValidYear(yq) ? yq
+      : era && Number.isFinite(era.from) && Number.isFinite(era.to) ? midYear(era.from, era.to) : null;
+    const seq = ++jumpSeq;
+    if (y != null && y !== timeline.year) timeline.jumpTo(y);
+    await settleYear();
+    if (seq !== jumpSeq) return;
+    flyToPoint(KOREA_POV.lat, KOREA_POV.lng, KOREA_POV.altitude);
+    return;
+  }
   const evId = p.get('event');
   if (evId) {
     const ev = data.eventById(evId);
@@ -743,6 +760,8 @@ function syncRunning() {
   if (document.hidden || viewMode === 'list') globe.pause();
   else globe.resume();
 }
+
+const KOREA_POV = { lat: 37.4, lng: 127.6, altitude: 0.8 };
 
 /** 한반도 언저리(우리나라 사건을 버튼 줄 앞에 둔다) */
 function isKoreaPoint(lat, lng) {
