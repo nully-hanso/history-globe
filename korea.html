@@ -2,91 +2,33 @@
 <html lang="ko">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>우리나라 역사 · 세계사 지구본</title>
-  <meta name="description" content="시대별 한반도 지도와 인물로 보는 우리나라 역사">
   <meta name="theme-color" content="#081226">
   <meta name="color-scheme" content="dark">
-  <meta name="format-detection" content="telephone=no">
-  <link rel="manifest" href="manifest.webmanifest">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <link rel="apple-touch-icon" href="app/icons/apple-touch-icon.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="app/icons/icon-192.png">
-
-  <!-- index.html과 같은 방식: BUILD가 바뀌면 모듈·데이터 주소가 모두 바뀐다. index.html의 BUILD와 같게 올린다. -->
-  <script async src="https://cdn.jsdelivr.net/npm/es-module-shims@1.10.1/dist/es-module-shims.js"></script>
+  <!-- 한국사 화면은 지구본(한반도 가까이)과 연표('우리나라' 거르개)로 옮겼다.
+       옛 주소(?era= ?year= ?p= ?e= ?tab=people)는 같은 내용을 여는 새 주소로 보낸다. -->
   <script>
-    const BUILD = "2026.12.09-3";
-    window.HG_BUILD = BUILD;
     (function () {
-      var v = '?v=' + encodeURIComponent(BUILD);
-      var mods = ['korea', 'config', 'years', 'panel', 'shell', 'colors'];
-      var map = { imports: { 'hg/korea': './app/korea.js' + v } };
-      mods.forEach(function (m) { map.imports['./app/' + m + '.js'] = './app/' + m + '.js' + v; });
-      var s = document.createElement('script');
-      s.type = 'importmap';
-      s.textContent = JSON.stringify(map);
-      document.head.appendChild(s);
-      ['app/style.css', 'app/korea.css'].forEach(function (h) {
-        var css = document.createElement('link');
-        css.rel = 'stylesheet';
-        css.href = h + v;
-        document.head.appendChild(css);
-      });
+      var q = new URLSearchParams(location.search);
+      var out = new URLSearchParams();
+      var id = q.get('p') || q.get('e');
+      if (id && /^[a-z0-9][a-z0-9-]{0,80}$/.test(id)) {
+        out.set('card', id);
+      } else {
+        out.set('korea', '1');
+        var era = q.get('era');
+        if (era && /^[a-z0-9-]{1,30}$/.test(era)) out.set('era', era);
+        var y = q.get('year');
+        if (y && /^-?\d{1,4}$/.test(y)) out.set('year', y);
+        if (q.get('tab') === 'people') { out.set('view', 'list'); out.set('f', 'korea'); }
+      }
+      if (q.get('dev') === '1') out.set('dev', '1');
+      location.replace('index.html?' + out.toString());
     })();
   </script>
 </head>
-<body class="kbody">
-  <div class="kapp" id="kapp">
-    <header class="ktop">
-      <a class="home-btn" href="home.html" aria-label="처음으로"><svg class="home-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.2 12 4l8.5 7.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10v9.2c0 .5.4.8.8.8H10v-5.2h4V20h3.2c.4 0 .8-.3.8-.8V10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg><span class="btn-label">처음으로</span></a>
-      <h1 class="ktitle">우리나라 역사</h1>
-      <div class="ktabs" role="tablist" aria-label="보기">
-        <button type="button" role="tab" data-tab="map" aria-selected="true">시대 지도</button>
-        <button type="button" role="tab" data-tab="people" aria-selected="false">인물</button>
-      </div>
-    </header>
-
-    <main class="kmain">
-      <!-- 왼쪽(세로 화면에선 위) 칸: 지도 또는 인물, 그 아래 시대 연표 -->
-      <div class="kleft">
-      <section class="kmaptab" id="mapTab">
-        <div class="kmap" id="map"></div>
-        <div class="kyear">
-          <button type="button" class="nudge" id="yPrev" aria-label="앞 지점으로">◀</button>
-          <div class="ktrack" id="yTrack" role="slider" tabindex="0" aria-label="이 시대 안에서 해 고르기">
-            <div class="ktrack-rail"><div class="ktrack-fill" id="yFill"></div></div>
-            <div class="ktrack-marks" id="yMarks" aria-hidden="true"></div>
-            <div class="ktrack-thumb" id="yThumb" aria-hidden="true"><span class="ktrack-tip" id="yTip"></span></div>
-          </div>
-          <p class="kyear-span" id="ySpan" hidden></p>
-          <button type="button" class="nudge" id="yNext" aria-label="다음 지점으로">▶</button>
-          <span class="kyear-label" id="yLabel"></span>
-        </div>
-      </section>
-
-      <!-- 인물 탭 무대: 고른 인물의 큰 그림과 이야기 -->
-      <section class="kpeopletab" id="peopleTab" hidden>
-        <article class="kstage" id="pStage" aria-live="polite"></article>
-      </section>
-
-      <nav class="keras scroll-x" id="eras" aria-label="시대"></nav>
-      </div>
-
-      <aside class="kpanel scroll" id="panel" aria-live="polite"></aside>
-
-      <!-- 인물 탭 오른쪽 칸: 인물 목록(지도 탭에서는 숨긴다) -->
-      <aside class="kplist" id="pList" aria-label="인물 목록">
-        <div class="kfilter">
-          <button type="button" class="kchip" id="songOnly" aria-pressed="false">🎵 노래에 나오는 사람만</button>
-          <span class="kcount" id="pCount"></span>
-        </div>
-        <div class="kplist-scroll scroll" id="pGrid"></div>
-      </aside>
-    </main>
-  </div>
-  <div class="status" id="status" hidden><span id="statusText"></span></div>
-  <script type="module">import 'hg/korea';</script>
+<body style="background:#081226;color:#fff;font-family:system-ui,sans-serif">
+  <p><a href="index.html?korea=1" style="color:#ffd8a0">우리나라 역사 보기</a></p>
 </body>
 </html>

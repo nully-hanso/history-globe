@@ -516,7 +516,7 @@ function cardBack(ref, box) {
     if (p.life) chips.appendChild(el('span', 'qchip', p.life));
     box.append(chips, el('p', 'qcv-text', p.kid_text));
     const a = el('a', 'qbtn qcv-link', '이 인물 더 알아보기 →');
-    a.href = `korea.html?tab=people&p=${encodeURIComponent(p.id)}`;
+    a.href = `index.html?card=${encodeURIComponent(p.id)}`;
     a.target = '_blank'; // 새 탭으로: 퀴즈 판을 잃지 않게
     a.rel = 'noopener';
     box.appendChild(a);

@@ -1259,6 +1259,15 @@ a.home-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 .chr-range { font-size: 20px; font-weight: 800; color: var(--text-dim); font-variant-numeric: tabular-nums; }
 .chr-legend { display: flex; gap: 10px; font-size: 14px; color: var(--text-dim); }
 .chr-key::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; background: var(--tc); vertical-align: 0; }
+.chr-filters {
+  display: flex; flex-wrap: wrap; gap: 8px; margin: -6px 4px 12px; padding: 4px;
+  position: sticky; top: 46px; z-index: 3; background: var(--bg-1);
+}
+.chr-filter {
+  min-height: 44px; padding: 6px 16px; border-radius: 999px; font: inherit; font-size: 15.5px; font-weight: 700;
+  color: var(--text-dim); background: var(--glass); border: 1px solid var(--line); cursor: pointer;
+}
+.chr-filter[aria-pressed="true"] { color: #1a1206; background: var(--accent); border-color: var(--accent); }
 .chr-empty { margin: 30px 8px; font-size: 18px; color: var(--text-dim); }
 .chr-lane {
   margin: 0 0 12px; padding: 10px 0 6px; border-radius: 16px;

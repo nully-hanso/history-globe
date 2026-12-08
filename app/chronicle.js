@@ -74,13 +74,26 @@ export function layoutLanes(cards, win, width, tags = {}) {
  * @param root 연표를 넣을 요소
  * @param h { onCard(card), visible(card)→bool }
  */
+// 연표 거르개: 한국사 화면의 '인물 탭'·'노래에 나오는 사람만'을 여기로 옮겼다
+export const FILTERS = [
+  ['all', '모두', () => true],
+  ['korea', '우리나라', (c) => !!(c.where && c.where.region === 'korea')],
+  ['person', '인물', (c) => c.type === 'person'],
+  ['song', '🎵 노래 속 인물', (c) => Array.isArray(c.tags) && c.tags.some((t) => typeof t === 'string' && t.startsWith('song:'))],
+];
+export const filterOf = (id) => FILTERS.find((f) => f[0] === id) || FILTERS[0];
+
 export function createChronicle(root, h) {
   let selected = null;
+  let filter = 'all';
+  let last = null;
 
   function render(cards, win, year, tags) {
+    last = [cards, win, year, tags];
     root.replaceChildren();
     const width = root.clientWidth - 8;
-    const shown = cards.filter((c) => h.visible(c));
+    const keep = filterOf(filter)[2];
+    const shown = cards.filter((c) => h.visible(c) && keep(c));
     const lanes = layoutLanes(shown, win, width, tags);
     const head = el('div', 'chr-head');
     head.append(el('span', 'chr-range', `${formatYear(win.from)} ~ ${formatYear(win.to)}`));
@@ -88,6 +101,17 @@ export function createChronicle(root, h) {
     for (const t of ['event', 'place', 'person', 'nation']) legend.append(el('span', `chr-key t-${t}`, TYPE_KO[t]));
     head.append(legend);
     root.append(head);
+    const bar = el('div', 'chr-filters');
+    bar.setAttribute('role', 'group');
+    bar.setAttribute('aria-label', '거르기');
+    for (const [id, name] of FILTERS) {
+      const b = el('button', 'chr-filter', name);
+      b.type = 'button';
+      b.setAttribute('aria-pressed', id === filter ? 'true' : 'false');
+      b.addEventListener('click', () => setFilter(id));
+      bar.append(b);
+    }
+    root.append(bar);
     if (!lanes.length) {
       root.append(el('p', 'chr-empty', '이 때의 카드가 아직 없어요. 연도 막대의 창을 넓혀 보세요.'));
       return;
@@ -135,5 +159,11 @@ export function createChronicle(root, h) {
     for (const b of root.querySelectorAll('.chr-chip')) b.classList.toggle('selected', b.dataset.id === id);
   }
 
-  return { render, setSelected };
+  function setFilter(id) {
+    filter = filterOf(id)[0];
+    if (h.onFilter) h.onFilter(filter);
+    if (last) render(...last);
+  }
+
+  return { render, setSelected, setFilter, filter: () => filter };
 }
