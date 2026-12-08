@@ -429,5 +429,5 @@
       "file": "chunks/2020_2024.json"
     }
   ],
-  "korea": "korea/korea.geojson"
+  "korea": "korea/korea_globe.geojson"
 }

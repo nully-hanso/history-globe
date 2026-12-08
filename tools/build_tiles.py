@@ -94,8 +94,9 @@ def render_base(src, w):
                     outer = i == 0
                     dr.polygon(pts, fill=(255 if kind == "land" else 0) if outer else (0 if kind == "land" else 255))
     m = m.resize((w, w // 2), Image.LANCZOS)
-    # 땅을 2px(약 40km) 넓힌다: 나라 면과 고운 해안선 사이 틈(덮개 타일은 투명)이 바다색이 아니라 땅색으로 보이게
-    m = m.filter(ImageFilter.MaxFilter(5))
+    # 땅을 약 4px(80km) 넓힌다: 나라 면과 고운 해안선 사이 틈(덮개 타일은 투명)이 바다색이 아니라 땅색으로 보이게.
+    # 바다는 덮개 타일이 그리므로 이 그림의 바다는 타일이 오기 전에만 잠깐 보인다.
+    m = m.filter(ImageFilter.MaxFilter(9))
     return Image.composite(Image.new("RGB", m.size, LAND), Image.new("RGB", m.size, SEA), m)
 
 

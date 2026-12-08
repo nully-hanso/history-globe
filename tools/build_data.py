@@ -721,7 +721,10 @@ def step_chunk(features):
         manifest_chunks.append({"from": a, "to": b, "file": name})
         report.append((name, a, b, len(clean), sz, sum(count_vertices(f["geometry"]) for f in clean)))
     manifest = {"dataset": DATASET, "minYear": MIN_YEAR, "maxYear": MAX_YEAR,
-                "chunks": manifest_chunks, "korea": "korea/korea.geojson"}
+                "chunks": manifest_chunks,
+                # 지구본은 해안 쪽으로 넓힌 사본을 쓴다(tools/build_korea_globe.py). 없으면 원본
+                "korea": "korea/korea_globe.geojson" if os.path.exists(os.path.join(DATA, "korea", "korea_globe.geojson"))
+                else "korea/korea.geojson"}
     write_json(os.path.join(DATA, "manifest.json"), manifest, compact=False)
     for f in features:
         f.pop("_bytes", None)
