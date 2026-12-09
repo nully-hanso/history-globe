@@ -1888,3 +1888,16 @@ a.home-btn:active { background: var(--hg-night-3); }
 .peek.t-place { --tc: var(--hg-k-place-ink); }
 .peek.t-nation { --tc: var(--hg-k-nation-ink); }
 .chr-knob { background: #fff; border-color: var(--hg-ju); }
+
+/* ---------- iPad 가로: 지금 해를 왼쪽 그해 목록 맨 위로(디자인 체계, 2026-12-09 한소쌤) ----------
+   지구본 보기에서만. 해가 그 아래 목록의 제목 노릇을 한다. 연표 보기·세로·폰은 위 막대 가운데 그대로.
+   기원전은 '기원전'을 숫자 위 작은 글로 얹어 목록 폭을 넘지 않게 */
+@media (orientation: landscape) and (min-height: 501px) {
+  .app:not(.mode-list) .readout {
+    position: absolute; z-index: 3; left: calc(var(--safe-l) + 30px); top: calc(var(--safe-t) + var(--top-gap) + 52px + 14px);
+    font-size: 52px; line-height: 1; pointer-events: none;
+  }
+  .app:not(.mode-list) .readout .ro-era { display: block; margin-bottom: 4px; font-size: 16px; font-weight: 700; color: var(--hg-on-night-soft); }
+  .app:not(.mode-list) .cards.evbar { top: 84px; }
+  .app:not(.mode-list):has(.readout .ro-era) .cards.evbar { top: 106px; }
+}
