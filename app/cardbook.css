@@ -219,3 +219,4 @@
 .hcard-ph > .nmap .nmap-canvas { filter: grayscale(calc(1 - var(--ph-color))); }
 .hcard.colored .hcard-ph > .nmap .nmap-canvas { filter: none; }
 .hcard-ph > .nmap .nmap-cap { bottom: auto; top: 10px; }
+.cbquiz-got { margin: 12px 0 0; font-size: 15px; font-weight: 700; color: #ffd8a0; }
