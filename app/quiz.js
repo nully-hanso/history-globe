@@ -55,6 +55,20 @@ function loadStore() {
 }
 function saveStore() {
   try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { /* 저장 못 해도 퀴즈는 된다 */ }
+  shareWithCardbook();
+}
+// 카드 도감(cards.html)과 나누는 기록(2026-12-09: 퀴즈 안 '카드 모음'을 카드 도감으로 합침).
+// hg-quiz-cards = { got: [퀴즈로 모은 카드 id], pool: { 카드 id: 그 카드를 모으는 퀴즈 갈래 } }
+const SHARE_KEY = 'hg-quiz-cards';
+function shareWithCardbook() {
+  if (!D.countries || !D.countries.length) return;
+  const pool = {};
+  for (const c of D.countries) if (c.id) pool[c.id] = 'flag';
+  for (const l of D.landmarks) { const id = cardIdOf({ kind: 'landmark', id: l.id }); if (id) pool[id] = 'landmark'; }
+  for (const x of D.people) if (x.id) pool[x.id] = 'person';
+  const got = [];
+  for (const k of ['country', 'landmark', 'person']) for (const id of store.cards[k]) { const cid = cardIdOf({ kind: k, id }); if (cid) got.push(cid); }
+  try { localStorage.setItem(SHARE_KEY, JSON.stringify({ got, pool })); } catch (e) { /* 그만 */ }
 }
 let store = loadStore();
 
@@ -726,7 +740,8 @@ function home() {
   const got = store.cards.country.length + store.cards.landmark.length + store.cards.person.length;
   const more = el('div', 'qmore');
   more.append(
-    moreBtn('🃏', '카드 모음', `${got} / ${totalCards()}장`, () => collection('country'), `카드 모음, ${got}장 모았어요`),
+    // 퀴즈로 모은 카드는 카드 도감에서 본다(퀴즈 안 '카드 모음' 페이지는 카드 도감으로 합침)
+    moreBtn('🃏', '카드 도감', `퀴즈로 ${got} / ${totalCards()}장`, () => { location.href = 'cards.html'; }, `카드 도감, 퀴즈로 ${got}장 모았어요`),
     moreBtn('📒', '오답노트', store.wrong.length ? `${store.wrong.length}개` : '비어 있어요', noteBook, `오답노트, ${store.wrong.length}개`),
     moreBtn('⭐', '스티커 책', `${store.picks.length + store.stickers.length}개`, stickerBook, '스티커 책'),
   );
@@ -987,87 +1002,12 @@ function stickerChoice(host, refs) {
   host.appendChild(grid);
 }
 
-// ---------- 카드 모음 ----------
-const TABS = [
-  { id: 'country', name: '나라', list: () => D.countries.map((c) => c.iso) },
-  { id: 'landmark', name: '랜드마크', list: () => D.landmarks.map((l) => l.id) },
-  { id: 'person', name: '인물', list: () => D.people.map((p) => p.id) },
-];
+// ---------- 카드 그림(오답노트 칸) ----------
 function tileVisual(ref) {
   if (ref.kind === 'country') return flagNode(ref.id, 'qtile-flag');
   if (ref.kind === 'landmark') return imgNode(landmarkPic(landmarkBy(ref.id)), 'qtile-pic', '🏛️');
   return faceNode(personBy(ref.id), 'qtile-face');
 }
-function collection(tab) {
-  const main = screen('is-list');
-  const wrap = el('div', 'qlist');
-  wrap.appendChild(backRow('카드 모음', home));
-  const tabs = el('div', 'qtabs');
-  tabs.setAttribute('role', 'tablist');
-  for (const t of TABS) {
-    const got = store.cards[t.id].filter((id) => refExists({ kind: t.id, id })).length;
-    const b = btn(`qtab${t.id === tab ? ' on' : ''}`, `${t.name} ${got}/${t.list().length}`, () => collection(t.id));
-    b.setAttribute('role', 'tab');
-    b.setAttribute('aria-selected', t.id === tab ? 'true' : 'false');
-    tabs.appendChild(b);
-  }
-  wrap.appendChild(tabs);
-  const grid = el('div', 'qtiles');
-  const t = TABS.find((x) => x.id === tab);
-  for (const id of t.list()) {
-    const ref = { kind: tab, id };
-    const has = store.cards[tab].includes(id);
-    const b = el('button', `qtile${has ? '' : ' locked'}`);
-    b.type = 'button';
-    b.append(tileVisual(ref), el('span', 'qtile-name', has ? refName(ref) : '?'));
-    if (has) {
-      b.setAttribute('aria-label', `${refName(ref)} 카드 보기`);
-      b.addEventListener('click', () => openCard(ref));
-    } else {
-      // 2026-12-09 사용자: ?를 누르면 그 카드를 모으러 퀴즈로 가는 길을 보여 준다
-      b.setAttribute('aria-label', '아직 못 모은 카드: 누르면 모으러 가기');
-      b.appendChild(el('span', 'qtile-q', '?'));
-      b.addEventListener('click', () => invite(tab, () => collection(tab)));
-    }
-    grid.appendChild(b);
-  }
-  wrap.appendChild(grid);
-  main.appendChild(wrap);
-}
-
-/** 못 모은 카드(?)를 눌렀을 때: 어떤 퀴즈를 풀면 모이는지 알려 주고 바로 풀러 가기 */
-const INVITE = {
-  country: { text: '나라 카드는 국기나 수도 퀴즈를 맞히면 모여요.', modes: ['flag', 'capital'] },
-  landmark: { text: '랜드마크 카드는 랜드마크 퀴즈를 맞히면 모여요.', modes: ['landmark'] },
-  person: { text: '인물 카드는 한국사 인물 퀴즈를 맞히면 모여요.', modes: ['person'] },
-};
-function invite(tab, onClose) {
-  const info = INVITE[tab];
-  if (!info) return;
-  const back = el('div', 'qinvite');
-  back.setAttribute('role', 'dialog');
-  back.setAttribute('aria-modal', 'true');
-  back.setAttribute('aria-label', '아직 못 모은 카드');
-  const box = el('div', 'qinvite-box');
-  box.append(el('p', 'qinvite-q', '?'), el('h3', 'qinvite-t', '아직 못 모은 카드예요'), el('p', 'qinvite-sub', info.text));
-  const row = el('div', 'qinvite-row');
-  const close = () => { back.remove(); document.removeEventListener('keydown', onKey); };
-  const onKey = (e) => { if (e.key === 'Escape') { close(); if (onClose) onClose(); } };
-  for (const id of info.modes) {
-    const m = MODES.find((x) => x.id === id);
-    if (!m) continue;
-    row.appendChild(btn('qbtn big', `${m.icon} ${m.name} 퀴즈 풀러 가기`, () => { close(); play(m.id, 10); }));
-  }
-  row.appendChild(btn('qbtn ghost', '나중에', () => close()));
-  box.appendChild(row);
-  back.appendChild(box);
-  back.addEventListener('click', (e) => { if (e.target === back) close(); });
-  document.addEventListener('keydown', onKey);
-  document.body.appendChild(back);
-  const first = row.querySelector('button');
-  if (first) first.focus();
-}
-
 // ---------- 오답노트 ----------
 function noteBook() {
   const main = screen('is-list');
@@ -1564,6 +1504,10 @@ async function boot() {
   }
   // 시대 지도 목록이 있는지 (없으면 시대 지도 칸은 숨김)
   await fetch(versioned('app/regions/index.json')).then((r) => (r.ok ? r.json() : null)).then((j) => { REG.index = j; }).catch(() => {});
+  shareWithCardbook();
+  // 카드 도감의 '퀴즈로 모으기'(quiz.html?play=flag|capital|landmark|person): 바로 그 갈래 10문제
+  const want = new URLSearchParams(location.search).get('play');
+  if (want && MODES.some((m) => m.id === want)) { play(want, 10); return; }
   home();
 }
 

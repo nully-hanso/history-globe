@@ -434,7 +434,23 @@ function renderInfo(c) {
     acts.append(linkBtn('🌏 지구본에서 보기', `index.html?view=globe&card=${encodeURIComponent(c.id)}`));
   }
   acts.append(linkBtn('📜 연표에서 보기', `index.html?view=list&card=${encodeURIComponent(c.id)}`));
+  // 퀴즈로 모으는 카드(퀴즈 안 '카드 모음'을 여기로 합침): 모았으면 표시, 아직이면 그 퀴즈로 가는 단추
+  const q = quizInfo(c);
+  if (q && q.got) box.append(el('p', 'cbquiz-got', '🎯 퀴즈로 모은 카드예요'));
+  else if (q) acts.append(linkBtn(`🎯 ${QUIZ_KO[q.mode]} 퀴즈로 모으기`, `quiz.html?play=${q.mode}`));
   box.append(acts);
+}
+
+// ---------- 퀴즈로 모으는 카드(quiz.js가 hg-quiz-cards에 적는다) ----------
+const QUIZ_KO = { flag: '국기', landmark: '랜드마크', person: '인물' };
+function quizInfo(c) {
+  let rec = null;
+  try { rec = JSON.parse(localStorage.getItem('hg-quiz-cards')); } catch { rec = null; }
+  let mode = rec && rec.pool && typeof rec.pool[c.id] === 'string' ? rec.pool[c.id] : null;
+  // 퀴즈를 한 번도 안 열었으면 기록이 없다: 국기가 있는 나라 카드만 국기 퀴즈로 안내
+  if (!rec && c.type === 'nation' && c.iso) mode = 'flag';
+  if (!mode || !QUIZ_KO[mode]) return null;
+  return { mode, got: !!(rec && Array.isArray(rec.got) && rec.got.includes(c.id)) };
 }
 
 function linkBtn(label, href) {

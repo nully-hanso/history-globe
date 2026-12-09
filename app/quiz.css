@@ -661,22 +661,6 @@
   .qcv.in-stage .qcv-name { font-size: 19px; }
 }
 
-/* ---------- 못 모은 카드(?)를 누르면: 퀴즈 풀러 가기 ---------- */
-.qtile.locked { cursor: pointer; }
-.qinvite {
-  position: fixed; inset: 0; z-index: 80; display: flex; align-items: center; justify-content: center;
-  padding: 20px; background: rgba(5, 10, 25, 0.72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
-}
-.qinvite-box {
-  width: min(440px, 92vw); padding: 22px 22px 18px; border-radius: 24px; text-align: center;
-  background: rgba(14, 24, 60, 0.96); border: 2px solid var(--q-gold-soft);
-}
-.qinvite-q { margin: 0 auto 6px; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center;
-  font-size: 38px; font-weight: 900; color: var(--q-accent); background: rgba(255, 216, 160, 0.12); }
-.qinvite-t { margin: 0 0 6px; font-size: 21px; }
-.qinvite-sub { margin: 0 0 16px; font-size: 16px; color: var(--q-text-soft); word-break: keep-all; }
-.qinvite-row { display: flex; flex-direction: column; gap: 10px; }
-
 /* 퀴즈 안 큰 카드(아래에 시대 지도가 붙는 나라 카드): 카드가 칸보다 길어 아래가 잘리던 것.
    카드 높이를 칸 안에 들게 줄이고, 아래 지도는 손가락으로 내려 본다 */
 .cardbox-slot.has-extra { touch-action: pan-y; }
