@@ -464,14 +464,21 @@ export function createCard(card, opts = {}) {
     for (const g of relatedGroups()) {
       const items = g.items.filter((r) => !doorIds.has(r.id) && nameOf(r.id) && !spoils(r.id));
       if (!items.length) continue;
+      // 화면에는 카드 이름(키워드)만. 묶음 제목·관계 말은 읽기 글(aria)에 남기고, 관계 말은 길게 누르면 말풍선으로 보인다
       const box = el('div', `hcard-relgroup g-${g.key}`);
-      box.append(el('div', 'hcard-related-t', g.title));
+      box.setAttribute('role', 'group');
+      box.setAttribute('aria-label', g.title);
       for (const r of items) {
         const b = el('button', `hcard-rel to-${r.type || 'x'}`);
         b.type = 'button';
         b.setAttribute('aria-label', `${r.word} ${nameOf(r.id)} ${TO_KO[r.type] || ''} 카드 보기`.trim());
-        b.append(el('span', 'hcard-rel-w', r.word), el('span', 'hcard-rel-n', nameOf(r.id)));
-        b.addEventListener('click', () => opts.onOpenCard && opts.onOpenCard(r.id));
+        b.title = r.word;
+        b.append(el('span', 'hcard-rel-n', nameOf(r.id)));
+        holdToPeek(b, r.word);
+        b.addEventListener('click', (e) => {
+          if (b.dataset.held) { delete b.dataset.held; e.preventDefault(); return; }
+          if (opts.onOpenCard) opts.onOpenCard(r.id);
+        });
         box.append(b);
       }
       related.append(box);
@@ -588,4 +595,28 @@ export function relatedOf(card, rels = RELS) {
     out.push({ id: b.from, rel: b.rel, word: (rels[b.rel] && rels[b.rel].back_ko) || '' });
   }
   return out;
+}
+
+/** 길게 누르면(0.45초) 단추 위에 작은 말풍선(관계 말)을 띄운다. 그때는 누름(열기)을 한 번 거른다 */
+function holdToPeek(btn, word) {
+  if (!word) return;
+  let timer = 0;
+  let tip = null;
+  const clear = () => { clearTimeout(timer); timer = 0; };
+  const hide = () => { if (tip) { tip.remove(); tip = null; } };
+  btn.addEventListener('pointerdown', () => {
+    clear();
+    timer = setTimeout(() => {
+      timer = 0;
+      btn.dataset.held = '1';
+      hide();
+      tip = document.createElement('span');
+      tip.className = 'hcard-rel-tip';
+      tip.textContent = word;
+      btn.append(tip);
+      setTimeout(hide, 1800);
+    }, 450);
+  });
+  for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) btn.addEventListener(ev, clear);
+  btn.addEventListener('contextmenu', (e) => e.preventDefault());
 }
