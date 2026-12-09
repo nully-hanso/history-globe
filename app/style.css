@@ -1286,24 +1286,57 @@ a.home-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 }
 .chr-now::before { content: ""; position: absolute; left: 11px; top: 0; bottom: 0; width: 2px; background: rgba(255, 216, 160, 0.75); border-radius: 1px; }
 .chr-grid { position: absolute; top: -4px; bottom: -2px; width: 1px; background: rgba(255, 255, 255, 0.06); pointer-events: none; }
-.chr-chip, .chr-span, .chr-key { --tc: #8fb3e0; }
+.chr-chip, .chr-bar, .chr-key, .chr-hid, .chr-out, .chr-links path { --tc: #8fb3e0; }
 .t-event { --tc: #7fb0e6; }
 .t-person { --tc: #f09a76; }
 .t-nation { --tc: #6fcab7; }
 .t-place { --tc: #e6c36a; }
-.chr-chip {
-  position: absolute; height: 34px; display: flex; align-items: center; gap: 7px;
-  padding: 0 11px 0 9px; border-radius: 17px; white-space: nowrap; overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(20, 34, 70, 0.92);
-  color: var(--text); font-size: 15px; font-weight: 700;
+/* 종류 줄(나라·인물·사건): 옅은 바탕과 왼쪽 작은 이름 */
+.chr-band { position: absolute; left: 0; right: 0; border-radius: 8px; background: rgba(255, 255, 255, 0.025); pointer-events: none; }
+/* 나라·인물: 기간 막대 위에 이름 */
+.chr-bar {
+  position: absolute; height: 30px; border-radius: 8px; pointer-events: none;
+  background: color-mix(in srgb, var(--tc) 26%, transparent); border: 1px solid color-mix(in srgb, var(--tc) 55%, transparent);
+  border-left: 3px solid var(--tc);
 }
-.chr-chip:active { background: rgba(60, 80, 130, 0.95); }
-.chr-chip.selected { border-color: rgba(255, 216, 160, 0.9); background: rgba(90, 70, 30, 0.9); }
-.chr-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--tc); }
-.chr-chip.t-event .chr-dot { border-radius: 50% 50% 50% 0; transform: rotate(-45deg); }
-.chr-chip.t-place .chr-dot { border-radius: 2px; }
+.chr-bar.cut-l { border-top-left-radius: 0; border-bottom-left-radius: 0; border-left-style: dashed; }
+.chr-bar.cut-r { border-top-right-radius: 0; border-bottom-right-radius: 0; border-right-style: dashed; }
+.chr-chip {
+  position: absolute; height: 30px; display: flex; align-items: center; gap: 6px;
+  padding: 0 6px 0 3px; border-radius: 8px; white-space: nowrap; overflow: hidden;
+  border: 0; background: none; color: var(--text); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+.chr-chip.is-bar { padding-left: 9px; }
+.chr-chip.is-bar .chr-dot { display: none; }
+.chr-chip.flip { flex-direction: row-reverse; padding: 0 3px 0 6px; }
+.chr-chip:active { background: rgba(60, 80, 130, 0.55); }
+.chr-chip.selected { background: rgba(255, 216, 160, 0.22); outline: 2px solid rgba(255, 216, 160, 0.9); outline-offset: -2px; }
+.chr-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--tc); box-shadow: 0 0 0 2px rgba(10, 20, 48, 0.9); }
+.chr-chip.t-event .chr-dot, .chr-out.t-event .chr-dot { border-radius: 50% 50% 50% 0; transform: rotate(-45deg); }
+.chr-chip.t-place .chr-dot, .chr-out.t-place .chr-dot { border-radius: 2px; }
 .chr-name { overflow: hidden; text-overflow: ellipsis; }
-.chr-span { position: absolute; height: 4px; border-radius: 2px; background: var(--tc); opacity: 0.55; }
+/* 자리가 없어 못 놓은 카드: 줄 아래 작은 눈금 */
+.chr-hid { position: absolute; width: 2px; height: 5px; margin-left: -1px; border-radius: 1px; background: var(--tc); opacity: 0.45; pointer-events: none; }
+.chr-more { font-size: 13px; font-weight: 600; color: var(--text-faint); }
+/* 연결 보기: 고른 카드와 이어진 카드만 밝게, 나머지는 옅게, 선으로 잇기 */
+.chr-body { position: relative; }
+.chr-links { position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; overflow: visible; }
+.chr-links path { fill: none; stroke: var(--tc); stroke-width: 2.5; stroke-linecap: round; opacity: 0.85; }
+.chr-body.focus .chr-chip.dim, .chr-body.focus .chr-bar:not(.lit) { opacity: 0.2; }
+.chr-body.focus .chr-hid:not(.on) { opacity: 0.12; }
+.chr-body.focus .chr-chip.lit { z-index: 4; background: rgba(10, 20, 48, 0.8); }
+.chr-body.focus .chr-chip.selected { background: rgba(90, 70, 30, 0.95); }
+.chr-body.focus .chr-chip.lit.is-bar { box-shadow: inset 3px 0 0 var(--tc); }
+.chr-body.focus .chr-hid.on { opacity: 1; height: 8px; }
+.chr-linkbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: -4px 4px 10px; padding: 8px 10px; border-radius: 14px; background: rgba(255, 216, 160, 0.1); border: 1px solid rgba(255, 216, 160, 0.35); }
+.chr-linkbar-title { font-size: 15px; font-weight: 800; color: var(--accent); margin-right: 4px; }
+.chr-out, .chr-unlink {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 2px 12px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--glass); color: var(--text); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+}
+.chr-out:disabled { opacity: 0.5; cursor: default; }
+.chr-unlink { margin-left: auto; color: #1a1206; background: var(--accent); border-color: var(--accent); }
 
 /* ---- 카드 크게 보기 (app/cardbox.js) ---- */
 .cardbox {
@@ -1573,4 +1606,15 @@ a.home-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
   .cardbox .hcard { --w: min(480px, calc((100dvh - 20px) * 5 / 7)); }
   .cardbox-bar { flex-direction: column; flex-wrap: nowrap; max-width: 40vw; }
   .cardbox-btn { min-height: 42px; font-size: 15px; padding: 0 14px; }
+}
+/* 연결 보기 위 줄: 좁거나 낮은 화면에서는 한 줄로 옆으로 밀어 본다(연표 자리를 덜 먹게) */
+@media (max-width: 900px), (max-height: 560px) {
+  .chr-linkbar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 2px 6px; padding: 4px 6px; gap: 6px; }
+  .chr-linkbar::-webkit-scrollbar { display: none; }
+  .chr-linkbar-title { flex: none; font-size: 14px; white-space: nowrap; }
+  .chr-out, .chr-unlink { flex: none; white-space: nowrap; min-height: 34px; padding: 2px 10px; font-size: 13.5px; }
+  .chr-unlink { margin-left: 0; order: -1; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .chr-linkbar { flex: none; margin: 0; }
 }

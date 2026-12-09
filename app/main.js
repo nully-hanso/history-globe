@@ -758,6 +758,12 @@ function midYear(a, b) {
 }
 
 let linker = null;
+/** 이어진 카드(큰 카드·연표가 같이 쓴다). data는 boot에서 늦게 읽히므로 처음 부를 때 만든다 */
+function linksOf(c) {
+  if (!data) return [];
+  linker ||= makeLinker(() => data.cards.values(), { rels: data.cardRels, visible: (x) => x.reviewed === true || DEV });
+  return linker(c);
+}
 function setupViewSwitch() {
   chronicle = createChronicle($('listview'), {
     setWindow: (from, to) => timeline.setWindow(from, to),
@@ -765,13 +771,15 @@ function setupViewSwitch() {
     hold: (on) => timeline.hold(on),
     visible: (c) => c.reviewed === true || DEV,
     onCard: (c) => showCardInPanel(c), // 가운데 팝업 대신 옆 창에(사용자 요청)
+    linksOf: (c) => linksOf(c), // 누르면 이어진 카드만 밝게(큰 카드의 '이어진 카드'와 같은 계산)
+    onClear: () => clearSelection(),
   });
   modelViewer = createModelViewer($('modelBox'), { versioned });
   cardBox = createCardBox($('cardBox'), {
     lookup: (id) => data.cardById(id),
     rels: () => data.cardRels,
     // data는 아직 읽는 중일 수 있다(여기는 boot에서 data보다 먼저 불린다) → 처음 열 때 만든다
-    linksOf: (c) => (linker ||= makeLinker(() => data.cards.values(), { rels: data.cardRels, visible: (x) => x.reviewed === true || DEV }))(c),
+    linksOf: (c) => linksOf(c),
     hasModel,
     onModel: (c) => modelViewer.open(c),
     onGlobe: (c) => { cardBox.close(); showCardOnGlobe(c); },

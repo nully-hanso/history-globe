@@ -1,7 +1,11 @@
-// 연표 보기: 연도 막대의 구간 창 안에 있는 카드(사건·인물·나라·장소)를 때 순서로 지역 줄에 늘어놓는다.
+// 연표 보기(연결 보기): 연도 막대의 구간 창 안의 카드를 지역마다 '나라 · 인물 · 사건' 세 줄에 늘어놓는다.
+// 2026-12-08 사용자 결정: 시간 순서 읽기는 카드 모아보기가 맡고, 연표는 카드끼리 이어진 것을 보는 화면.
 // - 가로 = 연도 막대의 구간 창(0년 없음). 지금 해는 노란 세로 선.
-// - 줄 순서: 우리나라 → 동아시아 → … (CONTRACT 'where.region'). 줄 안에서 겹치면 아래 칸으로 내린다.
-// - 인물·나라처럼 기간이 있는 카드는 이름 아래 가는 띠로 기간을 보인다(창 밖은 잘림).
+// - 지역(우리나라 → 동아시아 → …) 안에서 종류마다 줄을 고정: 나라·인물은 기간만큼 긴 막대, 사건·장소는 점.
+//   한 종류 줄은 몇 칸까지만 쌓는다(넓게 볼수록 적게). 자리가 모자라면 중요한 카드부터 놓고, 못 놓은 것은 작은 눈금으로만.
+//   가까이 볼수록 칸 수가 늘고 자리가 넓어져 나머지가 나온다.
+// - 카드를 누르면 그 카드와 이어진 카드(app/cardlinks.js, 큰 카드의 '이어진 카드'와 같은 계산)만 밝게 남고 선으로 잇는다.
+//   이어진 카드는 칸이 모자라도 먼저 놓는다. 창 밖에 있는 것은 위에 단추로 → 누르면 그 때로 옮긴다.
 // - 연표 자체를 끌어 옆으로 옮기고, 두 손가락(트랙패드는 ctrl+휠)으로 넓히고 좁힌다. 아래 전체 막대는 위치 안내.
 //   세로는 보통 스크롤. 노란 선(지금 해)은 끌어서 옮긴다. 아래에 세부 연도 눈금, 뒤에 옅은 눈금선.
 // - 지역 줄은 이름을 눌러 접고, 종류(사건·장소·인물·나라)는 위 단추로 켜고 끈다. 둘 다 기기에 기억.
@@ -15,10 +19,14 @@ export const LANES = [
   ['europe', '유럽'], ['africa', '아프리카'], ['americas', '아메리카'], ['oceania', '오세아니아'],
 ];
 const TYPE_KO = { event: '사건', person: '인물', nation: '나라', place: '장소' };
-const TYPE_ORDER = { event: 0, place: 1, person: 2, nation: 3 };
-const ROW_H = 46; // 한 칸 높이(px)
-const GAP = 8; // 같은 칸에서 카드 사이 최소 간격(px)
+// 지역 안의 줄: 위에서부터 나라 → 인물 → 사건(장소도 점이라 사건 줄에)
+export const BANDS = [['nation', '나라'], ['person', '인물'], ['event', '사건']];
+const bandOf = (t) => (t === 'place' ? 'event' : t);
+const ROW_H = 36; // 한 칸 높이(px)
+const BAND_GAP = 6; // 종류 줄 사이
+const GAP = 6; // 같은 칸에서 카드 사이 최소 간격(px)
 const PAD = 10;
+const BAR_MIN = 10; // 아주 짧은 기간도 이만큼은 보이게
 
 function el(tag, cls, text) {
   const e = document.createElement(tag);
@@ -27,19 +35,82 @@ function el(tag, cls, text) {
   return e;
 }
 
-/** 이름 길이로 칩 넓이 어림(글자 재기 없이 빠르게). 한글 한 자 ≈ 16.5px(굵은 15px), 점·여백 46px */
-function chipWidth(name) { return Math.min(240, 46 + [...name].length * 16.5); }
+/** '…와/과': 받침이 있으면 '과'(끝 괄호는 건너뛰고, 한글로 끝나지 않으면 '와') */
+export function withGwa(name) {
+  const core = name.replace(/[\s『』「」()（）'"]+$/u, ''); // 『도덕경』 → 도덕경
+  const code = core.charCodeAt(core.length - 1) - 0xac00;
+  return `${name}${code >= 0 && code < 11172 && code % 28 ? '과' : '와'}`;
+}
+
+/** 이름 넓이 어림(글자 재기 없이 빠르게, 14px 굵은 글씨): 한글·한자 14.5px, 나머지 8px */
+export function textWidth(name) {
+  let w = 0;
+  for (const ch of name) w += /[\u1100-\u11ff\u3130-\u318f\uac00-\ud7af\u4e00-\u9fff]/.test(ch) ? 15 : 8.5;
+  return Math.min(200, Math.ceil(w));
+}
 
 /**
- * 구간 창 안의 카드를 지역별로 나누고 칸을 정한다(순수 함수, 화면 없이 시험 가능).
- * @param cards 카드 목록, win {from,to}, width 가로 px, tags 태그 정의
- * @returns [{ region, name, items: [{ card, span, x, x2, w, row }], rows }]
+ * 카드 중요도(데이터에 값이 없어 계산한다. 2026-12-08 기준):
+ *  저장된 연결 수(내가 적은 것 + 남이 나를 가리킨 것, 5개까지) × 2
+ *  + 노래 속 인물·사건(song:) 3 + 세계사 인물 목록(world:) 2 + 임금·왕·황제 2 + 그림 있음 1
+ *  + 나라 2(뼈대라서), 300년 넘게 간 나라 1 더
+ * @param degree 카드 id → 연결 수(linkDegrees)
  */
-export function layoutLanes(cards, win, width, tags = {}) {
+export function importance(c, degree) {
+  const tags = Array.isArray(c.tags) ? c.tags : [];
+  let s = Math.min(5, (degree && degree.get(c.id)) || 0) * 2;
+  if (tags.some((t) => typeof t === 'string' && t.startsWith('song:'))) s += 3;
+  if (tags.some((t) => typeof t === 'string' && t.startsWith('world:'))) s += 2;
+  if (c.type === 'person' && /임금|왕|황제/.test(c.role || '')) s += 2;
+  if (Array.isArray(c.images) && c.images.length) s += 1;
+  if (c.type === 'nation') {
+    s += 2;
+    const w = c.when || {};
+    if (Number.isInteger(w.from) && (Number.isInteger(w.to) ? w.to : new Date().getFullYear()) - w.from >= 300) s += 1;
+  }
+  return s;
+}
+
+/** 저장된 links를 양쪽으로 센다(카드 id → 연결 수) */
+export function linkDegrees(cards) {
+  const d = new Map();
+  const add = (id) => d.set(id, (d.get(id) || 0) + 1);
+  for (const c of cards) {
+    const seen = new Set();
+    for (const l of c.links || []) {
+      if (!l || !l.to || seen.has(l.to)) continue;
+      seen.add(l.to);
+      add(c.id);
+      add(l.to);
+    }
+  }
+  return d;
+}
+
+/** 넓게 볼수록 한 종류 줄에 쌓는 칸 수를 줄인다(창 길이, 햇수) */
+export function bandCaps(years) {
+  if (years > 1500) return { nation: 2, person: 2, event: 1 };
+  if (years > 500) return { nation: 3, person: 3, event: 2 };
+  if (years > 150) return { nation: 3, person: 4, event: 3 };
+  return { nation: 4, person: 6, event: 4 };
+}
+
+/**
+ * 구간 창 안의 카드를 지역·종류 줄에 놓는다(순수 함수, 화면 없이 시험 가능).
+ * @param cards 카드 목록, win {from,to}, width 가로 px, tags 태그 정의
+ * @param o { focus: Set(id) 먼저 놓을 카드(고른 카드와 이어진 카드), degree: linkDegrees 결과 }
+ * @returns [{ region, name, total, bands: [{ band, rows, items: [{ card, span, x, x2, lx, lw, row, imp }], hidden: [{ card, x }] }] }]
+ *   막대: x~x2 기간, 점: x가 점 가운데. lx·lw는 이름 자리. 같은 칸에서 [자리 왼쪽, 오른쪽]이 겹치지 않는다.
+ */
+export function layoutLanes(cards, win, width, tags = {}, o = {}) {
   const i0 = toIndex(win.from);
   const n = Math.max(1, toIndex(win.to) - i0);
   const inner = Math.max(1, width - PAD * 2);
+  const right = PAD + inner;
   const xOf = (y) => PAD + ((toIndex(y) - i0) / n) * inner;
+  const caps = bandCaps(win.to - win.from);
+  const focus = o.focus || new Set();
+  const degree = o.degree || linkDegrees(cards);
   const by = new Map(LANES.map(([id]) => [id, []]));
   for (const c of cards) {
     const region = c.where && by.has(c.where.region) ? c.where.region : null;
@@ -52,30 +123,56 @@ export function layoutLanes(cards, win, width, tags = {}) {
   for (const [region, name] of LANES) {
     const list = by.get(region);
     if (!list.length) continue;
-    // 일찍 시작한 것부터, 같은 해면 사건 → 장소 → 인물 → 나라
-    list.sort((a, b) => a.span[0] - b.span[0] || TYPE_ORDER[a.card.type] - TYPE_ORDER[b.card.type]);
-    const rowEnds = [];
-    for (const it of list) {
-      const from = Math.max(it.span[0], win.from);
-      const to = Math.min(it.span[1], win.to);
-      it.w = chipWidth(it.card.name_ko);
-      // 칩은 시작 해에 놓되 오른쪽 끝을 넘지 않게
-      it.x = Math.max(PAD, Math.min(xOf(from), PAD + inner - it.w));
-      it.x2 = Math.max(it.x, xOf(to));
-      const end = Math.max(it.x + it.w, it.x2) + GAP;
-      let row = rowEnds.findIndex((e) => e <= it.x);
-      if (row < 0) { row = rowEnds.length; rowEnds.push(end); } else rowEnds[row] = end;
-      it.row = row;
+    const bands = [];
+    for (const [band] of BANDS) {
+      const its = list.filter((it) => bandOf(it.card.type) === band);
+      if (!its.length) continue;
+      for (const it of its) {
+        const c = it.card;
+        it.imp = importance(c, degree) + (focus.has(c.id) ? 1000 : 0);
+        const lw = textWidth(c.name_ko) + 28; // 점·여백
+        if (band === 'event') {
+          // 점은 시작 해에. 이름은 점 오른쪽(오른쪽 끝에 닿으면 왼쪽)
+          it.x = xOf(it.span[0]);
+          it.x2 = it.x;
+          it.lw = lw;
+          it.lx = it.x + lw - 8 > right ? it.x - lw + 8 : it.x - 8;
+          it.l = Math.min(it.lx, it.x - 8);
+          it.r = Math.max(it.lx + lw, it.x + 8);
+        } else {
+          const from = Math.max(it.span[0], win.from);
+          const to = Math.min(it.span[1], win.to);
+          it.x = xOf(from);
+          it.x2 = Math.max(it.x + BAR_MIN, xOf(to));
+          it.lw = lw;
+          // 이름은 막대 왼쪽에서 시작, 오른쪽 끝을 넘으면 끝에 맞춘다
+          it.lx = Math.max(PAD, Math.min(it.x, right - lw));
+          it.l = Math.min(it.x, it.lx);
+          it.r = Math.max(it.x2, it.lx + lw);
+        }
+      }
+      // 중요한 것부터(같으면 이른 것부터) 빈 칸을 찾는다. 칸 수는 caps까지
+      const order = its.slice().sort((a, b) => b.imp - a.imp || a.span[0] - b.span[0] || (a.card.id < b.card.id ? -1 : 1));
+      const rows = [];
+      const placed = [];
+      const hidden = [];
+      const cap = Math.max(caps[band], Math.min(8, order.filter((it) => it.imp >= 1000).length));
+      for (const it of order) {
+        let row = rows.findIndex((occ) => occ.every(([l, r]) => it.r + GAP <= l || it.l >= r + GAP));
+        if (row < 0 && rows.length < cap) { row = rows.length; rows.push([]); }
+        if (row < 0) { hidden.push({ card: it.card, x: it.x }); continue; }
+        rows[row].push([it.l, it.r]);
+        it.row = row;
+        placed.push(it);
+      }
+      placed.sort((a, b) => a.row - b.row || a.x - b.x);
+      bands.push({ band, rows: rows.length, items: placed, hidden });
     }
-    out.push({ region, name, items: list, rows: rowEnds.length });
+    out.push({ region, name, total: list.length, bands });
   }
   return out;
 }
 
-/**
- * @param root 연표를 넣을 요소
- * @param h { onCard(card), visible(card)→bool }
- */
 // 연표 거르개: 한국사 화면의 '인물 탭'·'노래에 나오는 사람만'을 여기로 옮겼다
 export const FILTERS = [
   ['all', '모두', () => true],
@@ -108,7 +205,7 @@ export function scaleOf(win, width) {
 
 /**
  * @param root 연표를 넣을 요소(세로 스크롤)
- * @param h { onCard(card), visible(card)→bool, onFilter(id),
+ * @param h { onCard(card), visible(card)→bool, onFilter(id), linksOf(card)→[{items:[{id,word}]}], onClear(),
  *            setWindow(from,to), moveYear(y), hold(on) — 연도 막대로 이어 주는 손잡이 }
  */
 export function createChronicle(root, h) {
@@ -116,21 +213,38 @@ export function createChronicle(root, h) {
   let filter = 'all';
   let last = null; // [cards, win, year, tags]
   let curYear = 0;
+  let degree = null; // 카드 목록은 한 번 읽으면 바뀌지 않는다
+  let degreeOf = null;
   const offTypes = loadSet(TYPES_KEY);
   const closedLanes = loadSet(LANES_KEY);
 
   function width() { return Math.max(200, root.clientWidth - 18); }
 
+  /** 고른 카드와 이어진 카드: id → 관계 말 */
+  function linkedOf(cards) {
+    const m = new Map();
+    if (!selected || !h.linksOf) return m;
+    const card = cards.find((c) => c.id === selected);
+    if (!card) return m;
+    for (const g of h.linksOf(card) || []) for (const it of g.items || []) if (!m.has(it.id)) m.set(it.id, it.word || '');
+    return m;
+  }
+
   function render(cards, win, year, tags) {
     last = [cards, win, year, tags];
     curYear = year;
+    if (degreeOf !== cards.length) { degree = linkDegrees(cards); degreeOf = cards.length; }
     const keepY = root.scrollTop;
     root.replaceChildren();
     const W = width();
     const sc = scaleOf(win, W);
     const keep = filterOf(filter)[2];
     const shown = cards.filter((c) => h.visible(c) && keep(c) && !offTypes.has(c.type));
-    const lanes = layoutLanes(shown, win, W, tags);
+    const linked = linkedOf(cards);
+    const focus = new Set(linked.keys());
+    if (selected) focus.add(selected);
+    const lanes = layoutLanes(shown, win, W, tags, { focus, degree });
+    const on = linked.size > 0;
 
     const top = el('div', 'chr-top');
     const head = el('div', 'chr-head');
@@ -138,7 +252,7 @@ export function createChronicle(root, h) {
     const legend = el('span', 'chr-legend');
     legend.setAttribute('role', 'group');
     legend.setAttribute('aria-label', '종류 켜고 끄기');
-    for (const t of ['event', 'place', 'person', 'nation']) {
+    for (const t of ['nation', 'person', 'event', 'place']) {
       const b = el('button', `chr-key t-${t}`, TYPE_KO[t]);
       b.type = 'button';
       b.setAttribute('aria-pressed', offTypes.has(t) ? 'false' : 'true');
@@ -161,9 +275,10 @@ export function createChronicle(root, h) {
       bar.append(b);
     }
     top.append(head, bar);
+    if (on) top.append(linkBar(cards, win, tags, linked));
     root.append(top);
 
-    const body = el('div', 'chr-body');
+    const body = el('div', `chr-body${on ? ' focus' : ''}`);
     // 뒤의 옅은 눈금선 자리(눈금 해)
     const step = niceStep(Math.max(1, toIndex(win.to) - toIndex(win.from)), W, 90);
     const ticks = tickYears(win.from, win.to, step);
@@ -176,7 +291,10 @@ export function createChronicle(root, h) {
       const name = el('button', 'chr-lane-name');
       name.type = 'button';
       name.setAttribute('aria-expanded', closed ? 'false' : 'true');
-      name.append(el('span', null, `${lane.name} · ${lane.items.length}`), el('span', 'chr-lane-arrow'));
+      const hiddenN = lane.bands.reduce((s, b) => s + b.hidden.length, 0);
+      name.append(el('span', null, `${lane.name} · ${lane.total}`));
+      if (hiddenN && !closed) name.append(el('span', 'chr-more', `가까이 보면 ${hiddenN}개 더`));
+      name.append(el('span', 'chr-lane-arrow'));
       name.addEventListener('click', () => {
         if (closedLanes.has(lane.region)) closedLanes.delete(lane.region); else closedLanes.add(lane.region);
         saveSet(LANES_KEY, closedLanes);
@@ -185,35 +303,61 @@ export function createChronicle(root, h) {
       sec.append(name);
       if (closed) { body.append(sec); continue; }
       const track = el('div', 'chr-track');
-      track.style.height = `${lane.rows * ROW_H + 6}px`;
+      let y0 = 0;
+      const bandTops = [];
+      for (const band of lane.bands) { bandTops.push(y0); y0 += Math.max(1, band.rows) * ROW_H + BAND_GAP; }
+      track.style.height = `${y0 + 2}px`;
       for (const t of ticks) {
         const g = el('div', 'chr-grid');
         g.style.left = `${sc.x(t)}px`;
         track.append(g);
       }
       track.append(nowLine(sc.x(year)));
-      for (const it of lane.items) {
-        const c = it.card;
-        const topPx = it.row * ROW_H + 3;
-        if (it.x2 > it.x + it.w) {
-          const sp = el('div', `chr-span t-${c.type}`);
-          sp.style.left = `${it.x}px`;
-          sp.style.width = `${it.x2 - it.x}px`;
-          sp.style.top = `${topPx + 36}px`;
-          track.append(sp);
+      lane.bands.forEach((band, bi) => {
+        const bt = bandTops[bi];
+        const bh = Math.max(1, band.rows) * ROW_H;
+        const bg = el('div', `chr-band b-${band.band}`);
+        bg.style.top = `${bt}px`;
+        bg.style.height = `${bh}px`;
+        track.append(bg);
+        // 자리가 없어 못 놓은 카드: 줄 아래에 작은 눈금만
+        for (const hd of band.hidden) {
+          const m = el('div', `chr-hid t-${hd.card.type}${linked.has(hd.card.id) ? ' on' : ''}`);
+          m.style.left = `${hd.x}px`;
+          m.style.top = `${bt + bh - 6}px`;
+          track.append(m);
         }
-        const b = el('button', `chr-chip t-${c.type}`);
-        b.type = 'button';
-        b.dataset.id = c.id;
-        b.style.left = `${it.x}px`;
-        b.style.top = `${topPx}px`;
-        b.style.maxWidth = `${it.w}px`;
-        b.append(el('span', 'chr-dot'), el('span', 'chr-name', c.name_ko));
-        b.setAttribute('aria-label', `${TYPE_KO[c.type]} ${c.name_ko}, ${(c.when && c.when.text) || formatYear(it.span[0])}`);
-        if (c.id === selected) b.classList.add('selected');
-        b.addEventListener('click', () => { if (!moved) h.onCard(c); });
-        track.append(b);
-      }
+        for (const it of band.items) {
+          const c = it.card;
+          const rowTop = bt + it.row * ROW_H + 3;
+          const b = el('button', `chr-chip t-${c.type} ${band.band === 'event' ? 'is-dot' : 'is-bar'}`);
+          b.type = 'button';
+          b.dataset.id = c.id;
+          if (band.band !== 'event') {
+            // 기간 막대(창 밖은 잘림). 이름은 막대 위에 겹쳐 쓴다
+            const sp = el('div', `chr-bar t-${c.type}`);
+            sp.style.left = `${it.x}px`;
+            sp.style.width = `${it.x2 - it.x}px`;
+            sp.style.top = `${rowTop}px`;
+            if (it.span[0] < win.from) sp.classList.add('cut-l');
+            if (it.span[1] > win.to) sp.classList.add('cut-r');
+            sp.dataset.id = c.id;
+            if (on && (c.id === selected || linked.has(c.id))) sp.classList.add('lit');
+            track.append(sp);
+          } else if (it.lx < it.x - 8) b.classList.add('flip'); // 이름이 점 왼쪽
+          b.style.left = `${it.lx}px`;
+          b.style.top = `${rowTop}px`;
+          b.style.width = `${it.lw}px`;
+          b.append(el('span', 'chr-dot'), el('span', 'chr-name', c.name_ko));
+          const word = linked.get(c.id);
+          b.setAttribute('aria-label', `${TYPE_KO[c.type]} ${c.name_ko}, ${(c.when && c.when.text) || formatYear(it.span[0])}${word ? `, ${word}` : ''}`);
+          if (word) b.title = word;
+          if (c.id === selected) b.classList.add('selected');
+          if (on) b.classList.add(c.id === selected || linked.has(c.id) ? 'lit' : 'dim');
+          b.addEventListener('click', () => { if (!moved) h.onCard(c); });
+          track.append(b);
+        }
+      });
       sec.append(track);
       body.append(sec);
     }
@@ -235,6 +379,84 @@ export function createChronicle(root, h) {
     axis.append(axisIn);
     root.append(axis);
     root.scrollTop = keepY;
+    if (on) drawLinks(body, linked);
+  }
+
+  /** 고른 카드 → 이어진 카드로 선을 긋는다(둘 다 화면에 있을 때) */
+  function drawLinks(body, linked) {
+    const from = body.querySelector(`.chr-chip.selected`);
+    if (!from) return;
+    const box = body.getBoundingClientRect();
+    // 점이면 점 가운데, 막대면 막대 왼쪽 끝
+    const anchor = (chip) => {
+      const dot = chip.classList.contains('is-dot') ? chip.querySelector('.chr-dot') : null;
+      const r = (dot || chip).getBoundingClientRect();
+      return [dot ? r.left + r.width / 2 - box.left : r.left - box.left + 6, r.top - box.top + r.height / 2];
+    };
+    const [x0, y0] = anchor(from);
+    const NS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('class', 'chr-links');
+    svg.setAttribute('width', `${box.width}`);
+    svg.setAttribute('height', `${body.scrollHeight}`);
+    svg.setAttribute('aria-hidden', 'true');
+    for (const chip of body.querySelectorAll('.chr-chip.lit:not(.selected)')) {
+      const [x1, y1] = anchor(chip);
+      const path = document.createElementNS(NS, 'path');
+      const bend = Math.max(24, Math.abs(y1 - y0) * 0.35);
+      const mx = (x0 + x1) / 2;
+      const my = Math.min(y0, y1) - (Math.abs(y1 - y0) < 8 ? bend : 0);
+      path.setAttribute('d', `M${x0},${y0} Q${mx},${my} ${x1},${y1}`);
+      path.setAttribute('class', `t-${(chip.className.match(/t-(\w+)/) || [])[1] || 'event'}`);
+      svg.append(path);
+    }
+    body.prepend(svg);
+  }
+
+  /** 위 줄: 고른 카드 이름, 창 밖에 있는 이어진 카드(누르면 그 때로), 연결 보기 끝 */
+  function linkBar(cards, win, tags, linked) {
+    const wrap = el('div', 'chr-linkbar');
+    const me = cards.find((c) => c.id === selected);
+    const byId = new Map(cards.map((c) => [c.id, c]));
+    const keep = filterOf(filter)[2];
+    const outside = [];
+    let here = 0;
+    for (const id of linked.keys()) {
+      const c = byId.get(id);
+      if (!c || !h.visible(c)) continue;
+      const span = cardSpan(c, tags);
+      if (!span) continue;
+      if (span[1] < win.from || span[0] > win.to || !keep(c) || offTypes.has(c.type)) outside.push({ c, span });
+      else here += 1;
+    }
+    wrap.append(el('span', 'chr-linkbar-title', `${me ? withGwa(me.name_ko) : ''} 이어진 카드 ${here + outside.length}개`));
+    outside.sort((a, b) => a.span[0] - b.span[0]);
+    for (const { c, span } of outside) {
+      const left = span[1] < win.from;
+      const right = span[0] > win.to;
+      const b = el('button', `chr-out t-${c.type}`);
+      b.type = 'button';
+      b.append(el('span', 'chr-dot'), el('span', null, `${left ? '← ' : ''}${c.name_ko}${right ? ' →' : ''}`));
+      b.setAttribute('aria-label', `${c.name_ko}: ${left || right ? '그 때로 옮기기' : '거르개에 가려 있어요'}`);
+      if (left || right) {
+        b.addEventListener('click', () => {
+          // 창 길이는 그대로, 그 카드가 가운데 오게
+          const len = toIndex(win.to) - toIndex(win.from);
+          const mid = (toIndex(span[0]) + toIndex(Math.min(span[1], span[0] + len * 0.6))) / 2;
+          setWin(mid - len / 2, mid + len / 2);
+        });
+      } else b.disabled = true;
+      wrap.append(b);
+    }
+    const x = el('button', 'chr-unlink', '연결 보기 끝');
+    x.type = 'button';
+    x.addEventListener('click', clearFocus);
+    wrap.append(x);
+    return wrap;
+  }
+
+  function clearFocus() {
+    if (h.onClear) h.onClear(); else setSelected(null);
   }
 
   function nowLine(x) {
@@ -263,6 +485,7 @@ export function createChronicle(root, h) {
   let mode = null; // 'pan' | 'pinch' | 'year'
   let start = null;
   let moved = false; // 끌었으면 칩 누름(click)은 무시
+  let wasMoved = false;
   const trackLeft = () => {
     const t = root.querySelector('.chr-track') || root.querySelector('.chr-axis-in');
     return t ? t.getBoundingClientRect().left : root.getBoundingClientRect().left;
@@ -355,7 +578,13 @@ export function createChronicle(root, h) {
   root.addEventListener('pointerup', up);
   root.addEventListener('pointercancel', up);
   // 끌기가 끝난 직후의 click은 칩을 열지 않는다
-  root.addEventListener('click', (e) => { if (moved && e.target.closest('.chr-chip')) { e.stopPropagation(); e.preventDefault(); } moved = false; }, true);
+  root.addEventListener('click', (e) => { wasMoved = moved; if (moved && e.target.closest('.chr-chip')) { e.stopPropagation(); e.preventDefault(); } moved = false; }, true);
+  // 빈 자리를 누르면 연결 보기 끝(끌기 끝의 click은 빼고)
+  root.addEventListener('click', (e) => {
+    if (!selected || wasMoved) return;
+    if (e.target.closest('button, .chr-axis, .chr-top')) return;
+    if (e.target.closest('.chr-body')) clearFocus();
+  });
 
   // iPad Safari 두 손가락(제스처 이벤트): pointer가 끊겨도 넓히기·좁히기는 되게
   let gStart = null;
@@ -402,8 +631,20 @@ export function createChronicle(root, h) {
   }, { passive: false });
 
   function setSelected(id) {
+    id = id || null;
+    if (id === selected) return;
     selected = id;
-    for (const b of root.querySelectorAll('.chr-chip')) b.classList.toggle('selected', b.dataset.id === id);
+    rerender(); // 이어진 카드만 밝게, 선 다시 긋기
+    // 고른 카드가 세로로 화면 밖이면 보이게(위 붙은 줄·아래 눈금 높이를 빼고)
+    const chip = id && root.querySelector('.chr-chip.selected');
+    if (chip) {
+      const r = root.getBoundingClientRect();
+      const c = chip.getBoundingClientRect();
+      const topH = (root.querySelector('.chr-top') || { offsetHeight: 0 }).offsetHeight;
+      const lo = r.top + topH + 8;
+      const hi = r.bottom - 52;
+      if (c.top < lo || c.bottom > hi) root.scrollTop += c.top - (lo + hi) / 2 + c.height / 2;
+    }
   }
 
   function setFilter(id) {
