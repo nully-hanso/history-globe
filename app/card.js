@@ -607,7 +607,7 @@ export function relatedOf(card, rels = RELS) {
 }
 
 /** 길게 누르면(0.45초) 단추 위에 작은 말풍선(관계 말)을 띄운다. 그때는 누름(열기)을 한 번 거른다 */
-function holdToPeek(btn, word) {
+export function holdToPeek(btn, word, tipClass = 'hcard-rel-tip') {
   if (!word) return;
   let timer = 0;
   let tip = null;
@@ -620,7 +620,7 @@ function holdToPeek(btn, word) {
       btn.dataset.held = '1';
       hide();
       tip = document.createElement('span');
-      tip.className = 'hcard-rel-tip';
+      tip.className = tipClass;
       tip.textContent = word;
       btn.append(tip);
       setTimeout(hide, 1800);

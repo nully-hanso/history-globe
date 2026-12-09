@@ -7,7 +7,7 @@
 
 import { DEV, versioned } from './config.js';
 import { checkVersion, preventPageGestures, showFatal, enableDragScroll } from './shell.js';
-import { splitText, metaLine, coloredIds, loadCardState, saveCardState, RELS } from './card.js';
+import { splitText, metaLine, coloredIds, loadCardState, saveCardState, RELS, holdToPeek } from './card.js';
 import { createCardBox } from './cardbox.js';
 import { makeLinker } from './cardlinks.js';
 import { createModelViewer, hasModel } from './model3d.js';
@@ -407,9 +407,17 @@ function renderInfo(c) {
       const o = lookup(r.id);
       const b = el('button', `cbrel t-${o.type}`);
       b.type = 'button';
-      if (r.word) b.append(el('em', null, r.word));
+      // 2026-12-09 사용자: 큰 카드처럼 이름(키워드)만. 관계 말은 읽기 글과 길게 누르면 뜨는 말풍선으로
       b.append(o.name_ko);
-      b.addEventListener('click', () => select(o.id));
+      if (r.word) {
+        b.setAttribute('aria-label', `${r.word} ${o.name_ko}`);
+        b.title = r.word;
+        holdToPeek(b, r.word, 'cbrel-tip');
+      }
+      b.addEventListener('click', (e) => {
+        if (b.dataset.held) { delete b.dataset.held; e.preventDefault(); return; }
+        select(o.id);
+      });
       relRow.append(b);
     }
   }
