@@ -562,7 +562,7 @@ function cardView(ref, cls = '') {
     card.setAttribute('aria-label', `${refName(ref)} 카드 보기`);
     const face = el('div');
     cardFront(ref, face);
-    face.querySelector('.qcv-hint').textContent = '눌러서 카드 보기 🃏';
+    face.querySelector('.qcv-hint').textContent = '눌러서 카드 보기';
     card.appendChild(face);
     const open = () => openCard(ref);
     card.addEventListener('click', open);
@@ -725,15 +725,26 @@ function modeGot(id) {
   if (id === 'landmark') return [store.cards.landmark.length, D.landmarks.length];
   return [store.cards.person.length, D.people.length];
 }
+/** 글 앞에 아이콘을 붙인 요소 */
+function withIcon(tag, cls, name, text, filled = false) {
+  const n = el(tag, cls);
+  n.append(lineIcon(name, filled), document.createTextNode(text));
+  return n;
+}
 /** 작은 선 그림 아이콘(처음으로 단추와 같은 굵기) */
-function lineIcon(name) {
+function lineIcon(name, filled = false) {
   const s = svgEl('svg', { viewBox: '0 0 24 24', class: 'qline-ico', 'aria-hidden': 'true' });
   const P = {
     cards: ['M8 3.5h9.5a1.5 1.5 0 0 1 1.5 1.5v13', 'M5 7h9.5A1.5 1.5 0 0 1 16 8.5v11A1.5 1.5 0 0 1 14.5 21H5a1.5 1.5 0 0 1-1.5-1.5v-11A1.5 1.5 0 0 1 5 7z'],
     note: ['M6 3.5h11.5A1.5 1.5 0 0 1 19 5v14.5a1.5 1.5 0 0 1-1.5 1.5H6z', 'M6 3.5v17.5', 'M10 8.5h5.5', 'M10 12.5h5.5'],
     star: ['M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z'],
+    check: ['M5 12.5l4.5 4.5L19 7.5'],
+    cross: ['M6.5 6.5l11 11', 'M17.5 6.5l-11 11'],
+    repeat: ['M4.5 11a7.5 7.5 0 0 1 13-4.6L19.5 8.5', 'M19.5 3.8v4.7h-4.7', 'M19.5 13a7.5 7.5 0 0 1-13 4.6L4.5 15.5', 'M4.5 20.2v-4.7h4.7'],
+    bulb: ['M9.5 18h5', 'M10.5 21h3', 'M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3z'],
   }[name] || [];
-  for (const d of P) s.appendChild(svgEl('path', { d, fill: 'none', stroke: 'currentColor', 'stroke-width': 2.2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+  const fill = filled ? 'currentColor' : 'none';
+  for (const d of P) s.appendChild(svgEl('path', { d, fill, stroke: 'currentColor', 'stroke-width': 2.2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
   return s;
 }
 function home() {
@@ -754,12 +765,12 @@ function home() {
   const done = store.daily === today();
   const fan = el('div', `qdaily-fan${done ? ' done' : ''}`);
   fan.setAttribute('aria-hidden', 'true');
-  for (let k = 0; k < 5; k++) fan.appendChild(el('span', 'qdaily-card', done ? '★' : '?'));
+  for (let k = 0; k < 5; k++) { const c = el('span', 'qdaily-card', done ? '' : '?'); if (done) c.appendChild(lineIcon('star', true)); fan.appendChild(c); }
   const dtext = el('div', 'qdaily-text');
   dtext.append(el('h2', 'qdaily-title', done ? '오늘 문제를 다 풀었어요!' : '오늘의 문제 5개'),
     el('p', 'qdaily-sub', done ? '내일 새 문제가 나와요. 아래에서 더 풀어 볼까요?' : '다 풀면 스티커를 하나 받아요.'));
   const dueN = dueCount(store.srs, poolsFor('mix'), Date.now());
-  if (dueN) dtext.appendChild(el('p', 'qdaily-due', `🔁 다시 볼 때가 된 문제 ${dueN}개가 먼저 나와요.`));
+  if (dueN) dtext.appendChild(withIcon('p', 'qdaily-due', 'repeat', `다시 볼 때가 된 문제 ${dueN}개가 먼저 나와요.`));
   daily.append(fan, dtext);
   if (!done) daily.appendChild(btn('qbtn big qdaily-go', '시작하기', () => play('mix', 5, `daily-${today()}`, true)));
   wrap.appendChild(daily);
@@ -818,12 +829,16 @@ function play(mode, n, seed, isDaily = false) {
     const h = el('div', 'qprogress');
     const q = qs[i];
     const pos = Math.min(marks.length, base - 1);
-    h.append(btn('qquit', '✕', quit, '퀴즈 그만하기'));
+    const qb = btn('qquit', '', quit, '퀴즈 그만하기');
+    qb.appendChild(lineIcon('cross'));
+    h.append(qb);
     const slots = el('div', 'qdots');
     slots.setAttribute('aria-hidden', 'true');
     for (let k = 0; k < base; k++) {
       const st = k < marks.length ? (marks[k] ? ' done right' : ' done wrong') : (k === marks.length && !q.retry ? ' now' : '');
-      slots.appendChild(el('span', `qdot${st}`, k < marks.length ? (marks[k] ? '★' : '') : ''));
+      const dot = el('span', `qdot${st}`);
+      if (k < marks.length) dot.appendChild(lineIcon(marks[k] ? 'check' : 'cross'));
+      slots.appendChild(dot);
     }
     h.appendChild(slots);
     h.appendChild(q.retry ? el('span', 'qcount is-retry', '다시 풀기') : el('span', 'qcount', `${pos + 1} / ${base}`));
@@ -860,7 +875,7 @@ function play(mode, n, seed, isDaily = false) {
     }
     left.appendChild(pic);
     const side = el('div', 'qq-side');
-    if (q.retry) side.appendChild(el('p', 'qretry', '🔁 아까 틀린 문제예요. 다시 풀어 봐요!'));
+    if (q.retry) side.appendChild(withIcon('p', 'qretry', 'repeat', '아까 틀린 문제예요. 다시 풀어 봐요!'));
     const ask = el('h2', 'qask', q.ask);
     side.appendChild(ask);
     const clue = q.clue ? el('p', 'qclue', q.clue) : null;
@@ -906,20 +921,23 @@ function play(mode, n, seed, isDaily = false) {
         x.disabled = true;
         x.classList.remove('pressed');
         const mark = x.querySelector('.qopt-mark');
-        if (x.dataset.v === q.answer) { x.classList.add('right'); mark.textContent = '✓'; x.setAttribute('aria-label', `${x.dataset.v}, 정답`); }
-        else if (x === b) { x.classList.add('wrong'); mark.textContent = '✗'; x.setAttribute('aria-label', `${x.dataset.v}, 틀렸어요`); }
+        if (x.dataset.v === q.answer) { x.classList.add('right'); mark.appendChild(lineIcon('check')); x.setAttribute('aria-label', `${x.dataset.v}, 정답`); }
+        else if (x === b) { x.classList.add('wrong'); mark.appendChild(lineIcon('cross')); x.setAttribute('aria-label', `${x.dataset.v}, 틀렸어요`); }
       }
       // 보기 칸: 묻는 글 자리에 결과, 아래에 뒤집기·다음 (뒤집히지 않는다)
       const badge = el('div', `qa-badge ${right ? 'right' : 'wrong'}`);
       badge.setAttribute('role', 'status');
-      if (right) badge.append(el('span', 'qa-mark', '✓'), el('span', 'qa-text', '맞았어요!'));
-      else badge.append(el('span', 'qa-mark', '💡'), el('span', 'qa-text', `정답은 ${q.answer}${josa(q.answer, '이에요', '예요')}`));
+      const bm = el('span', 'qa-mark');
+      bm.appendChild(lineIcon(right ? 'check' : 'bulb'));
+      if (right) badge.append(bm, el('span', 'qa-text', '맞았어요!'));
+      else badge.append(bm, el('span', 'qa-text', `정답은 ${q.answer}${josa(q.answer, '이에요', '예요')}`));
       ask.replaceWith(badge);
       if (clue) clue.remove();
       const cv = cardView(q.card, 'in-stage');
       const last = i + 1 >= qs.length;
       const row = el('div', 'qa-row');
-      const flipB = cv.big ? btn('qbtn ghost', '🃏 카드 보기', cv.flip, `${refName(q.card)} 카드 보기`) : btn('qbtn ghost', '↻ 뒤집기', cv.flip, '카드 뒤집기');
+      const flipB = btn('qbtn ghost', cv.big ? '카드 보기' : '뒤집기', cv.flip, cv.big ? `${refName(q.card)} 카드 보기` : '카드 뒤집기');
+      flipB.prepend(lineIcon('cards'));
       flipB.disabled = true;
       const next = btn('qbtn big next', last ? '결과 보기 ›' : '다음 ›', () => { i++; if (i < qs.length) show(); else result(); }, last ? '결과 보기' : '다음 문제');
       row.append(flipB, next);
@@ -930,12 +948,7 @@ function play(mode, n, seed, isDaily = false) {
         flipSwap(left, () => {
           left.textContent = '';
           left.classList.add('is-card');
-          if (right) {
-            const ro = el('span', 'qrosette');
-            ro.setAttribute('aria-hidden', 'true');
-            ro.append(el('span', 'qrosette-mark', '✓'), el('span', 'qrosette-text', '정답!'));
-            cv.el.appendChild(ro);
-          }
+          // '정답!' 꽃장식은 옆의 '맞았어요!'와 같은 말이라 뺐다(2026-12-09 다시 디자인)
           left.appendChild(cv.el);
         }).then(() => { flipB.disabled = false; });
       }, right ? 500 : 800);
@@ -945,16 +958,12 @@ function play(mode, n, seed, isDaily = false) {
   function result() {
     const main = screen('is-result');
     const card = el('section', 'qresult');
-    card.appendChild(el('p', 'qkicker', isDaily ? '오늘의 문제' : mode === 'note' ? '헷갈린 문제 다시 풀기' : '결과'));
-    // 큰 숫자(첫 화면 제목과 같은 주황 글씨) + 같은 뜻의 문장
-    const big = el('p', 'qresult-big');
-    big.setAttribute('aria-hidden', 'true');
-    big.append(el('span', 'qresult-n', String(score)), el('span', 'qresult-of', `/ ${base}`));
-    card.appendChild(big);
-    card.appendChild(el('h2', 'qresult-score', `${base}문제 중 ${score}개 맞혔어요`));
+    // 제목 위 작은 말(결과·오늘의 문제)과 큰 숫자를 빼고, 제목 한 줄이 어떤 판인지까지 말한다(2026-12-09)
+    const what = isDaily ? `오늘의 문제 ${base}개` : mode === 'note' ? `헷갈린 문제 ${base}개` : `${base}문제`;
+    card.appendChild(el('h2', 'qresult-score', `${what} 중 ${score}개 맞혔어요`));
     const stars = Math.round((score / base) * 5);
     const sr = el('p', 'qstars');
-    for (let k = 0; k < 5; k++) sr.appendChild(el('span', `qstar${k < stars ? ' on' : ''}`, '★'));
+    for (let k = 0; k < 5; k++) { const st = el('span', `qstar${k < stars ? ' on' : ''}`); st.appendChild(lineIcon('star', true)); sr.appendChild(st); }
     sr.setAttribute('aria-label', `별 5개 중 ${stars}개`);
     sr.setAttribute('role', 'img');
     card.appendChild(sr);
@@ -985,7 +994,7 @@ function play(mode, n, seed, isDaily = false) {
     const again = [...seen.filter((x) => !x.right), ...seen.filter((x) => x.right)].filter(refExists);
     if (again.length) {
       const sec = el('div', 'qagain');
-      sec.appendChild(el('p', 'qagain-t', again.some((x) => !x.right) ? '이번에 나온 카드 (틀린 카드 먼저)' : '이번에 나온 카드'));
+      sec.appendChild(el('p', 'qagain-t', again.some((x) => !x.right) ? '이번에 나온 카드 · 틀린 카드부터' : '이번에 나온 카드'));
       const strip = el('div', 'qagain-strip');
       for (const x of again) {
         const b = el('button', `qtile qagain-tile${x.right ? '' : ' was-wrong'}`);
@@ -997,7 +1006,9 @@ function play(mode, n, seed, isDaily = false) {
       }
       sec.appendChild(strip);
       card.appendChild(sec);
-      row.appendChild(btn('qbtn big', '🃏 나온 카드 다시 보기', () => openCard(again[0], again)));
+      const ab = btn('qbtn big', '나온 카드 다시 보기', () => openCard(again[0], again));
+      ab.prepend(lineIcon('cards'));
+      row.appendChild(ab);
     }
     const small = el('div', 'qrow qrow-small');
     if (!isDaily && mode !== 'note') small.appendChild(btn('qbtn ghost', '한 번 더 풀기', () => play(mode, n)));

@@ -825,16 +825,6 @@
 /* ---------- 결과 ---------- */
 .qresult { background: none !important; border: 0 !important; box-shadow: none !important; padding: 8px 12px 16px; }
 .qresult .qkicker { color: #fff; opacity: 0.85; font-size: 17px; }
-.qresult-big { margin: 0; line-height: 1; font-weight: 900; display: flex; align-items: baseline; justify-content: center; gap: 8px; }
-.qresult-n {
-  font-size: clamp(84px, 13vw, 120px);
-  background: linear-gradient(180deg, #FFC548 0%, #FF8838 50%, #FF5A55 100%);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-  -webkit-text-stroke: 1.5px rgba(255, 238, 214, 0.6);
-  filter: drop-shadow(0 4px 0 #B9433A) drop-shadow(0 10px 16px rgba(8, 12, 50, 0.45));
-  padding: 0 4px 6px;
-}
-.qresult-of { font-size: clamp(32px, 5vw, 44px); color: #fff; opacity: 0.9; }
 .qresult-score { margin: 2px 0 4px; font-size: 20px; font-weight: 800; color: rgba(255, 255, 255, 0.9); }
 .qstars { display: flex; justify-content: center; gap: 6px; letter-spacing: 0; text-shadow: none; margin: 4px 0 10px; }
 .qstar { font-size: 44px; line-height: 1; color: rgba(255, 255, 255, 0.18); }
@@ -964,3 +954,36 @@
 /* 첫 화면 아래 구름 위 글이 묻히지 않게 아래쪽만 살짝 어둡게 */
 .qapp:has(.qmain.is-home)::before { background: linear-gradient(180deg, transparent 55%, rgba(12, 20, 60, 0.55) 100%); }
 .qmore-name, .qmore-sub { text-shadow: 0 1px 3px rgba(8, 12, 50, 0.8); }
+
+/* ======================================================================
+   2026-12-09 impeccable(critique → distill·quieter → polish) 손질
+   - 이모지·글자 기호 아이콘(✓✗✕★💡🔁🃏) → 한 가지 굵기의 선 그림(lineIcon)
+   - 제목 위 작은 말(결과)·큰 숫자·'정답!' 꽃장식 빼기(같은 말 두 번)
+   - 글자 굵기 900 → 800, 결과 제목이 주인공
+   ====================================================================== */
+.qline-ico { width: 1em; height: 1em; flex: none; vertical-align: -0.12em; }
+.qbtn .qline-ico { width: 1.1em; height: 1.1em; }
+.qquit .qline-ico { width: 22px; height: 22px; }
+.qdot { display: grid; place-items: center; }
+.qdot .qline-ico { width: 12px; height: 12px; stroke-width: 3; }
+.qdot.done.right { color: #2f8f55; }
+.qdot.done.wrong { color: #fff; }
+.qopt-mark .qline-ico, .qa-mark .qline-ico { width: 60%; height: 60%; }
+.qopt-mark { display: none; place-items: center; }
+.qopt.right .qopt-mark, .qopt.wrong .qopt-mark { display: grid; }
+.qa-badge.right .qa-mark { color: #fff; background: #2fae5f; }
+.qa-badge.wrong .qa-mark { color: var(--acc); }
+.qdaily-due, .qretry { display: flex; align-items: center; gap: 6px; }
+.qdaily-card .qline-ico { width: 22px; height: 22px; }
+.qstar .qline-ico { width: 44px; height: 44px; }
+.qstar { color: rgba(255, 255, 255, 0.18); display: inline-flex; }
+.qstar.on { color: var(--acc); }
+.qresult-score { margin: 8px 0 6px; font-size: clamp(28px, 4vw, 38px); font-weight: 800; color: #fff; }
+.qopt, .qmode-name, .qdaily-title { font-weight: 800; }
+.qrosette { display: none; }
+@media (max-width: 760px) and (orientation: portrait), (max-width: 560px) {
+  .qdot .qline-ico { width: 10px; height: 10px; }
+  .qstar .qline-ico { width: 38px; height: 38px; }
+  .qresult-score { font-size: 26px; }
+}
+.qstickers-btn { color: #fff; } .qstickers-btn .qline-ico { color: var(--acc); width: 20px; height: 20px; }
