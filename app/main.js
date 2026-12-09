@@ -778,8 +778,7 @@ function setupViewSwitch() {
   cardBox = createCardBox($('cardBox'), {
     lookup: (id) => data.cardById(id),
     rels: () => data.cardRels,
-    // data는 아직 읽는 중일 수 있다(여기는 boot에서 data보다 먼저 불린다) → 처음 열 때 만든다
-    linksOf: (c) => linksOf(c),
+    linksOf: (c) => linksOf(c), // data를 읽은 뒤 처음 부를 때 만든다
     hasModel,
     onModel: (c) => modelViewer.open(c),
     onGlobe: (c) => { cardBox.close(); showCardOnGlobe(c); },
