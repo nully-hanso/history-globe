@@ -239,7 +239,7 @@ export const filterOf = (id) => FILTERS.find((f) => f[0] === id) || FILTERS[0];
 const TYPES_KEY = 'hg-off-types'; // 연표 갈래 켜기(지구본은 2026-12-09부터 hg-globe-off로 따로)
 const LANES_KEY = 'hg-chr-closed-kinds'; // 접은 갈래 줄
 const REGIONS_KEY = 'hg-chr-regions'; // 고른 지역(비면 모든 곳)
-export const SORTS = [['imp', '큰 줄기 먼저'], ['region', '지역끼리']];
+export const SORTS = [['imp', '훑어보기'], ['region', '지역으로 모으기']];
 const SORT_KEY = 'hg-chr-sort'; // 'imp' 중요한 것 먼저 | 'region' 지역끼리
 function loadSet(key) {
   try { const v = JSON.parse(localStorage.getItem(key)); return new Set(Array.isArray(v) ? v : []); } catch (e) { return new Set(); }
@@ -668,7 +668,9 @@ export function createChronicle(root, h) {
     }
   });
 
-  root.addEventListener('pointermove', (e) => {
+  // 움직임·뗌은 window에서 받는다: 끄는 동안 연표를 다시 그리면(replaceChildren) 손가락 아래 요소가 문서에서 빠져
+  // 아이패드 Safari가 그 손가락의 pointer·gesture 이벤트를 root까지 올려 보내지 않던 것(두 손가락이 중간에 멈추던 원인)
+  window.addEventListener('pointermove', (e) => {
     if (!pts.has(e.pointerId) || !last) return;
     pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
     const W = width();
@@ -713,8 +715,12 @@ export function createChronicle(root, h) {
     pts.delete(e.pointerId);
     if (pts.size === 0 && !gStart) end();
   };
-  root.addEventListener('pointerup', up);
-  root.addEventListener('pointercancel', up);
+  window.addEventListener('pointerup', up);
+  window.addEventListener('pointercancel', up);
+  // 두 손가락이거나 옮기는 중이면 브라우저 세로 스크롤이 끼어들지 않게(끼면 pointercancel로 손가락을 잃는다)
+  root.addEventListener('touchmove', (e) => {
+    if (e.touches.length > 1 || mode === 'pinch' || mode === 'pan' || mode === 'year') e.preventDefault();
+  }, { passive: false });
   // 끌기가 끝난 직후의 click은 칩을 열지 않는다
   root.addEventListener('click', (e) => { wasMoved = moved; if (moved && e.target.closest('.chr-chip')) { e.stopPropagation(); e.preventDefault(); } moved = false; }, true);
   // 빈 자리를 누르면 연결 보기 끝(끌기 끝의 click은 빼고)
@@ -734,7 +740,7 @@ export function createChronicle(root, h) {
     if (mode !== 'pinch') begin('pinch');
     moved = true;
   });
-  root.addEventListener('gesturechange', (e) => {
+  window.addEventListener('gesturechange', (e) => {
     if (!gStart || !last) return;
     e.preventDefault();
     const span0 = gStart.win[1] - gStart.win[0];
@@ -743,9 +749,9 @@ export function createChronicle(root, h) {
     const a = gStart.anchor - ((gStart.x - PAD) / inner) * span1;
     setWin(a, a + span1);
   });
-  root.addEventListener('gestureend', () => { gStart = null; if (mode === 'pinch' && !pts.size) end(); });
+  window.addEventListener('gestureend', () => { if (!gStart) return; gStart = null; if (mode === 'pinch' && !pts.size) end(); });
   // 손가락이 화면 밖으로 나가 pointerup이 안 오는 경우를 위해: 모든 손을 떼면 끝
-  root.addEventListener('touchend', (e) => { if (!e.touches.length && mode && !gStart) { pts.clear(); end(); } });
+  window.addEventListener('touchend', (e) => { if (!e.touches.length && mode) { gStart = null; pts.clear(); end(); } });
 
   // 휠: 옆으로 굴리기(또는 shift) = 옮기기, ctrl+휠(트랙패드 두 손가락 벌리기) = 넓히기·좁히기, 위아래 = 보통 스크롤
   let wheelTimer = 0;
