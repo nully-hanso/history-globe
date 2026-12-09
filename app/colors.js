@@ -1,4 +1,4 @@
-// keep in sync with tools/build_regions.py (PALETTE_HEX, hash32) — 시대 지도 색 배정이 같아야 한다.
+// keep in sync with tools/build_regions.py (hash32, 칸 순서·STEP) — 시대 지도 색 배정이 같아야 한다. 칸의 색 값은 지구본 디자인 체계로 바꿨고(2026-12-09), 퀴즈 지도(app/regions)는 옛 장난감 색을 그대로 쓴다.
 // 나라마다 늘 같은 색: qid(없으면 id)를 해시해 고른다.
 // colorFor = 예전 파스텔(한국사 화면 등), toyColor = 지구본·목록의 장난감 지구본 팔레트(이웃끼리 다른 색).
 
@@ -57,7 +57,8 @@ export function colorKey(item) {
 // 나라마다 '자기 색'(QID 해시 → 팔레트 칸)이 있고, 늘 그 색을 먼저 쓴다(같은 나라 = 시대가 바뀌어도 같은 색).
 // 이미 칠한 이웃이 같은 색이면 그때만 정해진 순서로 다음 칸을 고른다. 칠하는 순서는 넓은 나라부터(같은 해 = 늘 같은 결과).
 
-const PALETTE_HEX = ['#FF8A80', '#FFB74D', '#FFE066', '#AEEA7F', '#5FD3B5', '#64C3F5', '#8E9CFF', '#C59BFF', '#FF9AD5', '#F4A988', '#9ED8C3', '#D6C2FF'];
+// 디자인 체계(2026-12-09): 같은 12칸 색상, 채도 30%·흰 글 5:1 이상. 칸 순서는 그대로(나라 색 배정 유지)
+const PALETTE_HEX = ['#B47474', '#A87C5D', '#978251', '#6E8F4D', '#4D8F84', '#588BA4', '#7481B4', '#8F7AB8', '#B16F9B', '#B37282', '#4F9265', '#A770B2'];
 export const PALETTE = PALETTE_HEX.map((h) => {
   const n = parseInt(h.slice(1), 16);
   const r = n >> 16, g = (n >> 8) & 255, b = n & 255;
@@ -65,7 +66,7 @@ export const PALETTE = PALETTE_HEX.map((h) => {
   return { r, g, b, mr: m(r), mg: m(g), mb: m(b) };
 });
 const NP = PALETTE.length;
-const SKY = PALETTE_HEX.indexOf('#64C3F5'); // 바다와 가장 비슷한 칸
+const SKY = PALETTE_HEX.indexOf('#588BA4'); // 바다와 가장 비슷한 칸
 const STEP = 5; // 12와 서로소: 다음 칸을 고를 때 모든 칸을 한 번씩 돈다
 
 const assigned = new Map(); // 색 키 → 팔레트 칸 (마지막으로 칠한 목록 기준)

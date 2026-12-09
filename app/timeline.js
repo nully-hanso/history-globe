@@ -56,6 +56,47 @@ function textOn(hex) {
 
 const SAFE_COLOR = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i;
 const ERA_FALLBACK = ['#8fb3e8', '#e8b98f', '#a6d39b', '#d9a0c8', '#e3d48a', '#9fd6d2'];
+const JU = '#F6B031'; // 디자인 체계 귤색(app/tokens.css --hg-ju): 지금 해·핀 범위
+const BAR_BG = [0x13, 0x20, 0x4a]; // 막대 바탕(--hg-night-1)
+const ERA_ALPHA = 0.8;
+
+/**
+ * 시대 띠 색(디자인 체계 v1): 색상은 그대로, 채도는 30% 이하로 낮추고, 80% 불투명도로 막대 남색이 비치게 칠했을 때
+ * 흰 글과 대비 5:1 이상이 되도록 밝기를 내린다. 띠 위 글은 늘 흰색.
+ */
+const toneCache = new Map();
+function lum(r, g, b) {
+  const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
+  return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+}
+function hslToRgb(h, s, l) {
+  const a = s * Math.min(l, 1 - l);
+  const f = (n) => { const k = (n + h / 30) % 12; return 255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1))); };
+  return [f(0), f(8), f(4)];
+}
+export function eraTone(hex) {
+  if (toneCache.has(hex)) return toneCache.get(hex);
+  let s6 = hex.slice(1);
+  if (s6.length === 3) s6 = s6.split('').map((c) => c + c).join('');
+  const r = parseInt(s6.slice(0, 2), 16) / 255, g = parseInt(s6.slice(2, 4), 16) / 255, b = parseInt(s6.slice(4, 6), 16) / 255;
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn, l0 = (mx + mn) / 2;
+  let h = 0;
+  if (d) h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  h = (h * 60 + 360) % 360;
+  const s0 = d ? d / (1 - Math.abs(2 * l0 - 1)) : 0;
+  const s = Math.min(0.3, s0);
+  let out = hex;
+  for (let l = 0.75; l > 0.05; l -= 0.005) {
+    const c = hslToRgb(h, s, l);
+    const m = c.map((v, i) => ERA_ALPHA * v + (1 - ERA_ALPHA) * BAR_BG[i]);
+    if ((1.05) / (lum(m[0], m[1], m[2]) + 0.05) >= 5) {
+      out = '#' + c.map((v) => Math.round(v).toString(16).padStart(2, '0')).join('');
+      break;
+    }
+  }
+  toneCache.set(hex, out);
+  return out;
+}
 
 export function createTimeline(els, init, cb) {
   const { overview, overviewCanvas, ovWindow, detail, detailCanvas, handle, bubble, prevBtn, nextBtn } = els;
@@ -132,7 +173,7 @@ export function createTimeline(els, init, cb) {
   }
 
   // ---- 그리기: 한 줄 막대 ----
-  function eraColor(e, k) { return SAFE_COLOR.test(e.color) ? e.color : ERA_FALLBACK[k % ERA_FALLBACK.length]; }
+  function eraColor(e, k) { return eraTone(SAFE_COLOR.test(e.color) ? e.color : ERA_FALLBACK[k % ERA_FALLBACK.length]); }
 
   function drawOverview() {
     const { ctx, w, h } = setupCanvas(overviewCanvas);
@@ -155,13 +196,13 @@ export function createTimeline(els, init, cb) {
       if (b - a < 1.5) return;
       const color = eraColor(e, k);
       ctx.fillStyle = color;
-      ctx.globalAlpha = 0.78;
+      ctx.globalAlpha = ERA_ALPHA;
       roundRect(ctx, a + 0.5, bandY, b - a - 1, bandH, 6);
       ctx.fill();
       ctx.globalAlpha = 1;
       const tw = ctx.measureText(e.name).width;
       if (tw + 10 <= b - a) {
-        ctx.fillStyle = textOn(color);
+        ctx.fillStyle = '#ffffff';
         ctx.fillText(e.name, (a + b) / 2, bandY + bandH / 2 + 1);
       }
     });
@@ -169,7 +210,7 @@ export function createTimeline(els, init, cb) {
     const half = bandHalf();
     if (half > 0) {
       const a = Math.max(x0, barX(clampYear(addYears(year, -half)))), b = Math.min(x1, barX(clampYear(addYears(year, half))));
-      ctx.fillStyle = 'rgba(255, 214, 120, 0.26)';
+      ctx.fillStyle = 'rgba(246, 176, 49, 0.22)';
       ctx.fillRect(a, 3, Math.max(2, b - a), h - 6);
     }
     // 사건 점
@@ -177,7 +218,7 @@ export function createTimeline(els, init, cb) {
       if (y < lo || y > hi) continue;
       const x = barX(y);
       const inBand = half > 0 && Math.abs(toIndex(y) - toIndex(year)) <= half;
-      ctx.fillStyle = inBand ? '#ffd24a' : 'rgba(225, 235, 252, 0.5)';
+      ctx.fillStyle = inBand ? JU : 'rgba(225, 235, 252, 0.5)';
       ctx.beginPath();
       ctx.arc(x, dotY, inBand ? 2.6 : 2, 0, Math.PI * 2);
       ctx.fill();
@@ -198,7 +239,7 @@ export function createTimeline(els, init, cb) {
     }
     // 바늘(지금 해)
     const nx = Math.round(barX(year)) + 0.5;
-    ctx.strokeStyle = '#ffd24a';
+    ctx.strokeStyle = JU;
     ctx.lineWidth = 2.5;
     ctx.beginPath();
     ctx.moveTo(nx, 2);
@@ -225,15 +266,15 @@ export function createTimeline(els, init, cb) {
       const a = Math.max(x0, dtX(Math.max(e.from, win.from)));
       const b = Math.min(x1, dtX(Math.min(e.to, win.to)));
       if (b - a < 2) return;
-      const color = SAFE_COLOR.test(e.color) ? e.color : ERA_FALLBACK[k % ERA_FALLBACK.length];
+      const color = eraColor(e, k);
       ctx.fillStyle = color;
-      ctx.globalAlpha = 0.82;
+      ctx.globalAlpha = ERA_ALPHA;
       roundRect(ctx, a + 1, bandY, b - a - 2, bandH, 7);
       ctx.fill();
       ctx.globalAlpha = 1;
       const tw = ctx.measureText(e.name).width;
       if (tw + 12 <= b - a) {
-        ctx.fillStyle = textOn(color);
+        ctx.fillStyle = '#ffffff';
         ctx.fillText(e.name, (a + b) / 2, bandY + bandH / 2 + 1);
       }
     });

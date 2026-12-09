@@ -1,0 +1,56 @@
+/* 디자인 체계 토큰 — 2026-12-09 확정 '밤하늘에 펼친 종이'
+   가이드: /mnt/project-files/design-system/index.html (밤 = 움직이는 곳, 종이 = 읽는 것, 귤색 하나 = 지금)
+   화면 CSS는 이 값만 가리키게 바꿔 간다. 캔버스(timeline.js)·지구본(globe.js, colors.js)은 같은 값을 따로 적는다. */
+@font-face {
+  font-family: "HG Num";
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/lexend-500.woff2) format("woff2"); /* 숫자만 담은 작은 파일(연도) */
+}
+
+:root {
+  /* 밤: 움직이는 곳(지구본 바탕·막대·단추) */
+  --hg-night-0: #0B1430;
+  --hg-night-1: #13204A;
+  --hg-night-2: #1D2D5E;
+  --hg-night-3: #2A3C74;
+  --hg-night-line: rgba(170, 190, 235, 0.18);
+  --hg-night-line-strong: rgba(170, 190, 235, 0.34);
+  --hg-on-night: #EEF2FA;
+  --hg-on-night-soft: #B9C4DD;
+  --hg-on-night-faint: #8592B3;
+  /* 종이: 읽는 것(카드·옆 창·안내). 종이 위 글은 먹색 */
+  --hg-paper: #F8F1E3;
+  --hg-paper-2: #EFE5D0;
+  --hg-paper-line: #DFD2B8;
+  --hg-ink: #2A2419;
+  --hg-ink-soft: #675C4A;
+  --hg-ink-faint: #8C8069;
+  /* 귤색 하나: 지금 해, 고른 것, 다음에 누를 단추 하나 */
+  --hg-ju: #F6B031;
+  --hg-ju-ink: #9F5A09; /* 종이 위 귤색 글 */
+  --hg-on-ju: #2A1A05;
+  --hg-ju-wash: rgba(246, 176, 49, 0.16);
+  /* 인장(완성의 순간에만) */
+  --hg-seal: #B8362A;
+  /* 답한 뒤에만 */
+  --hg-right: #6FD39A; --hg-right-ink: #23774A;
+  --hg-wrong: #FF8F7A; --hg-wrong-ink: #B23E28;
+  /* 종류: 밤 위 핀·점(고채도) / 종이 위 글(진한 색) */
+  --hg-k-person: #FF5FA8; --hg-k-person-ink: #A23F68;
+  --hg-k-event: #4AA8FF;  --hg-k-event-ink: #2D5C99;
+  --hg-k-nation: #2FD9B0; --hg-k-nation-ink: #1F7A65;
+  --hg-k-place: #FFD43B;  --hg-k-place-ink: #7E6010;
+  --hg-k-nature: #7BE05A; --hg-k-nature-ink: #477A28;
+  /* 지구본 */
+  --hg-sea: #0F1B42;
+  --hg-rim: #9CC8FF;
+  /* 글꼴 */
+  --hg-f-ui: "Apple SD Gothic Neo", "Noto Sans KR", system-ui, -apple-system, sans-serif;
+  --hg-f-num: "HG Num", "Lexend", var(--hg-f-ui);
+  /* 모서리·그림자·움직임 */
+  --hg-r-s: 8px; --hg-r-m: 14px; --hg-r-l: 20px;
+  --hg-lift: 0 10px 28px rgba(3, 8, 25, 0.45);
+  --hg-tap: 48px; --hg-tap-big: 56px;
+  --hg-ease: cubic-bezier(.16, 1, .3, 1);
+}
