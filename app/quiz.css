@@ -987,3 +987,25 @@
   .qresult-score { font-size: 26px; }
 }
 .qstickers-btn { color: #fff; } .qstickers-btn .qline-ico { color: var(--acc); width: 20px; height: 20px; }
+/* 뒤로 단추·스티커판 테두리도 금빛 대신 같은 말로 */
+.qback { border: 0; background: rgba(255, 255, 255, 0.1); }
+.qboard { border: 4px solid #fff; box-shadow: 0 8px 0 rgba(10, 16, 50, 0.45), 0 18px 30px rgba(6, 10, 40, 0.45); }
+.qtray { border: 0; background: rgba(12, 20, 60, 0.55); }
+/* 가로 폰(낮은 화면): 위 묶음들이 키운 보기·단추를 다시 줄여 '다음'이 화면 안에 들게 */
+@media (max-height: 500px) and (orientation: landscape) {
+  .qhero-title { font-size: 34px; }
+  .qhome { gap: 10px; }
+  .qprogress { position: relative; z-index: 2; }
+  .qdot { width: 14px; height: 20px; }
+  .qq-side { gap: 6px; justify-content: center; }
+  .qq-side .qa-badge { padding: 0; }
+  .qq-side .qa-mark { width: 28px; height: 28px; }
+  .qq-side .qa-text { font-size: 17px; }
+  .qask { font-size: 20px; }
+  .qopts { gap: 8px; }
+  .qopt { min-height: 44px; font-size: 18px; border-radius: 14px; box-shadow: 0 3px 0 #9C865A; }
+  .qopt.right { box-shadow: 0 3px 0 #1f7a42; }
+  .qopt.wrong { box-shadow: 0 3px 0 #a8402f; }
+  .qopt-mark { width: 30px; height: 30px; right: 8px; }
+  .qa-row .ghost, .qa-row .next { min-height: 46px; font-size: 18px; }
+}
