@@ -493,6 +493,9 @@ function select(id, { scroll = true, from = null } = {}) {
   history.replaceState(null, '', u);
 }
 
+/** 카드 도감으로 들어오는 화면 → 돌아가는 길 */
+const FROM = { quiz: { href: 'quiz.html', label: '퀴즈로' } };
+
 function step(d) {
   if (!list.length) return;
   const i = list.findIndex((c) => c.id === state.id);
@@ -634,6 +637,16 @@ async function main() {
   enableDragScroll($('cbfilters'));
 
   const p = new URLSearchParams(location.search);
+  // 들어온 곳으로 돌아가기(2026-12-09 사용자: 퀴즈에서 들어오면 나가는 길이 '처음으로'뿐이었다).
+  // ?from= 은 select()의 replaceState가 그대로 둔다.
+  const back = FROM[p.get('from')];
+  if (back) {
+    const a = $('cbback');
+    a.href = back.href;
+    a.querySelector('.back-label').textContent = back.label;
+    a.setAttribute('aria-label', `${back.label} 돌아가기`);
+    a.hidden = false;
+  }
   let want = p.get('card');
   if (want && alias[want]) want = alias[want];
   const wantCard = want && lookup(want);

@@ -52,6 +52,8 @@
         <svg class="home-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.2 12 4l8.5 7.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10v9.2c0 .5.4.8.8.8H10v-5.2h4V20h3.2c.4 0 .8-.3.8-.8V10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
         <span class="btn-label">처음으로</span>
       </a>
+      <!-- 퀴즈 등 다른 화면에서 들어왔을 때만 보이는 '돌아가기'(cardbook.js가 ?from=으로 켠다) -->
+      <a class="back-btn" id="cbback" href="quiz.html" hidden>‹ <span class="back-label">퀴즈로</span></a>
       <nav class="cbtabs" id="cbtabs" role="tablist" aria-label="카드 묶음"></nav>
       <p class="cbcount" id="cbcount" aria-live="polite"></p>
       <button type="button" class="link-btn search-btn cbsearch-btn" id="searchBtn" aria-expanded="false" aria-controls="search"><span class="search-ico" aria-hidden="true">🔍</span><span class="btn-label"> 찾기</span></button>
