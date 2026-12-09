@@ -468,7 +468,13 @@ export function createCard(card, opts = {}) {
       const box = el('div', `hcard-relgroup g-${g.key}`);
       box.setAttribute('role', 'group');
       box.setAttribute('aria-label', g.title);
-      for (const r of items) {
+      // 같은 종류(나라·인물·사건·장소)끼리 한 줄: 처음 나온 순서대로 종류를 모으고, 종류가 바뀌면 줄을 바꾼다
+      const kinds = [...new Set(items.map((r) => r.type || 'x'))];
+      const sorted = kinds.flatMap((k) => items.filter((r) => (r.type || 'x') === k));
+      let lastKind = null;
+      for (const r of sorted) {
+        if (lastKind && (r.type || 'x') !== lastKind) box.append(el('i', 'hcard-rel-br'));
+        lastKind = r.type || 'x';
         const b = el('button', `hcard-rel to-${r.type || 'x'}`);
         b.type = 'button';
         b.setAttribute('aria-label', `${r.word} ${nameOf(r.id)} ${TO_KO[r.type] || ''} 카드 보기`.trim());
