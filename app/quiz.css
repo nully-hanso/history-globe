@@ -665,3 +665,347 @@
    카드 높이를 칸 안에 들게 줄이고, 아래 지도는 손가락으로 내려 본다 */
 .cardbox-slot.has-extra { touch-action: pan-y; }
 .cardbox-slot.has-extra .hcard { --w: min(480px, 86vw, calc((100dvh - 190px) * 5 / 7)); }
+
+/* ======================================================================
+   2026-12-09 다시 디자인: 첫 화면(home.html)과 같은 시각 말
+   - 배경: 첫 화면 밤하늘 그림(app/home/bg-*.webp). 문제 푸는 동안은 남색을 덮어 차분하게
+   - 고르는 것(갈래·오늘의 문제·보기)은 첫 화면처럼 도톰한 색 장난감 카드/알약(아래 0 6px 0 그림자)
+   - 금빛은 '지금 여기'(지금 문제 칸, 정답 카드 테두리)에만. 나머지 테두리는 걷는다
+   - 이모지 아이콘 대신 진짜 카드 그림(국기·건물·얼굴)과 선 그림 아이콘
+   ====================================================================== */
+.qbody {
+  --toy-ink: #1B2350;
+  background: #1E2C6E url("home/bg-wide.webp") center / cover no-repeat fixed;
+}
+@media (orientation: portrait) { .qbody { background-image: url("home/bg-tall.webp"); } }
+.qbody::before { display: none; }
+/* 문제·결과 화면: 그림 위에 남색 막(구름·별이 글과 다투지 않게) */
+.qapp::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: rgba(12, 20, 60, 0); transition: background 0.3s ease; }
+.qapp:has(.qmain.is-play)::before, .qapp:has(.qmain.is-result)::before, .qapp:has(.qmain.is-list)::before { background: linear-gradient(180deg, rgba(16, 26, 78, 0.72), rgba(10, 18, 52, 0.82)); }
+
+/* 위 줄 제목은 큰 제목이 대신한다(처음 화면). 다른 화면에선 그대로 */
+.qapp:has(.qmain.is-home) .qtitle { visibility: hidden; }
+.qstickers-btn { border: 2px solid rgba(255, 255, 255, 0.45); background: rgba(20, 30, 80, 0.55); color: #fff; }
+
+/* ---------- 처음 화면 ---------- */
+.qhome { gap: 18px; padding-bottom: 12px; }
+.qhero { display: flex; justify-content: center; margin: -6px 0 2px; }
+.qhero-title {
+  margin: 0; display: flex; align-items: center; gap: 8px;
+  font-size: clamp(40px, 5.6vw, 58px); font-weight: 900; letter-spacing: -0.02em; line-height: 1.1;
+}
+.qhero-text {
+  background: linear-gradient(180deg, #FFC548 0%, #FF8838 50%, #FF5A55 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 238, 214, 0.6);
+  filter: drop-shadow(0 3px 0 #B9433A) drop-shadow(0 8px 14px rgba(8, 12, 50, 0.45));
+  padding: 0 2px 4px;
+}
+.qhero-logo { width: 1.25em; height: 1.25em; object-fit: contain; filter: drop-shadow(0 4px 8px rgba(8, 12, 50, 0.4)); }
+
+/* 도톰한 장난감 카드(첫 화면 .hcard와 같은 공식) */
+.qdaily, .qmode {
+  --c0: #fff; --c1: #ddd; --c2: #999;
+  position: relative; border: 3px solid rgba(255, 255, 255, 0.5); border-radius: 28px;
+  background:
+    radial-gradient(ellipse 90% 55% at 50% 0%, rgba(255, 255, 255, 0.32), transparent 70%),
+    linear-gradient(180deg, var(--c0) 0%, var(--c1) 100%);
+  box-shadow: inset 0 -6px 0 rgba(0, 0, 0, 0.08), 0 8px 0 var(--c2), 0 18px 30px rgba(6, 10, 40, 0.4);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.qmode:active { transform: translateY(6px); box-shadow: inset 0 -6px 0 rgba(0, 0, 0, 0.08), 0 2px 0 var(--c2), 0 8px 16px rgba(6, 10, 40, 0.35); }
+.qmode:focus-visible { outline: 4px solid #fff; outline-offset: 4px; }
+
+/* 오늘의 문제: 노란 퀴즈 카드 */
+.qdaily { --c0: #FFE07E; --c1: #F7BC3A; --c2: #C08A1E; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 22px; padding: 18px 26px 18px 22px; color: var(--toy-ink); }
+.qdaily-title { margin: 0 0 2px; font-size: 28px; font-weight: 900; color: var(--toy-ink); }
+.qdaily-sub { margin: 0; font-size: 17px; font-weight: 700; color: rgba(27, 35, 80, 0.78); }
+.qdaily-due { color: #7a3d00; }
+.qdaily-fan { position: relative; width: 150px; height: 92px; flex: none; }
+.qdaily-card {
+  position: absolute; left: 50%; bottom: 0; width: 50px; height: 70px; margin-left: -25px; border-radius: 9px;
+  display: grid; place-items: center; font-size: 26px; font-weight: 900; color: #fff;
+  background: linear-gradient(160deg, #3b4fb0, #1f2b74); border: 3px solid #fff;
+  box-shadow: 0 4px 0 rgba(120, 80, 10, 0.45); transform-origin: 50% 120%;
+}
+.qdaily-card:nth-child(1) { transform: rotate(-24deg) translateX(-6px); }
+.qdaily-card:nth-child(2) { transform: rotate(-12deg) translateX(-3px); }
+.qdaily-card:nth-child(3) { transform: rotate(0deg) translateY(-4px); }
+.qdaily-card:nth-child(4) { transform: rotate(12deg) translateX(3px); }
+.qdaily-card:nth-child(5) { transform: rotate(24deg) translateX(6px); }
+.qdaily-fan.done .qdaily-card { background: #fff8e6; color: #f2a21a; border-color: #fff; }
+.qbtn.big.qdaily-go { min-height: 66px; padding: 0 34px; font-size: 23px; background: #1F2B74; color: #fff; border: 3px solid rgba(255, 255, 255, 0.7); box-shadow: 0 6px 0 #0f1748, 0 10px 18px rgba(0, 0, 0, 0.25); }
+.qbtn.big.qdaily-go:active { transform: translateY(4px); box-shadow: 0 2px 0 #0f1748; }
+
+/* 갈래 카드 넷: 첫 화면 카드처럼 색마다 */
+.qmodes { gap: 18px; }
+.qmode { align-items: center; text-align: center; gap: 2px; min-height: 0; padding: 12px 12px 14px; color: #fff; }
+.m-flag     { --c0: #8FD3FA; --c1: #4AA6E8; --c2: #2A72B5; }
+.m-capital  { --c0: #8EE3AE; --c1: #48BC7E; --c2: #2D8A58; }
+.m-landmark { --c0: #D9B8FF; --c1: #A77BEA; --c2: #7550B5; }
+.m-person   { --c0: #FFA796; --c1: #EE6F61; --c2: #B5463D; }
+.qmode-name { font-size: 25px; font-weight: 900; color: #fff !important; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.18); }
+.qmode-desc { font-size: 15px; font-weight: 700; color: rgba(255, 255, 255, 0.95); text-shadow: 0 1px 0 rgba(0, 0, 0, 0.18); min-height: 2.6em; line-height: 1.3; }
+.qmode-art { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; height: clamp(84px, 15vh, 128px); margin-bottom: 4px; }
+.qmode-flag { position: absolute; width: 46%; max-width: 110px; }
+.qmode-flag img { border: 3px solid #fff; border-radius: 8px; box-shadow: 0 6px 10px rgba(10, 20, 60, 0.28); }
+.a-flag .f0 { transform: translate(-42%, 6%) rotate(-12deg); }
+.a-flag .f1 { transform: translate(0, -6%); z-index: 1; }
+.a-flag .f2 { transform: translate(42%, 6%) rotate(12deg); }
+.a-capital .f1 { width: 56%; max-width: 128px; transform: rotate(-4deg); }
+.qmode-pin { position: absolute; z-index: 2; width: 30%; max-width: 54px; transform: translate(28%, -32%); fill: #EE4B3A; stroke: #fff; stroke-width: 2; filter: drop-shadow(0 4px 4px rgba(10, 20, 60, 0.3)); }
+.qmode-pin-dot { fill: #fff; stroke: none; }
+.qmode-pic { height: 100%; width: 100%; display: flex; justify-content: center; }
+.qmode-pic img { height: 100%; width: auto; max-width: 100%; object-fit: contain; filter: drop-shadow(0 8px 8px rgba(10, 20, 60, 0.25)); }
+.qmode-face { width: auto; height: 100%; border: 4px solid #fff; box-shadow: 0 6px 10px rgba(10, 20, 60, 0.25); }
+/* 모은 카드 막대 */
+.qmode-meter { display: flex; align-items: center; gap: 8px; width: 100%; margin-top: 6px; padding: 0 4px; }
+.qmode-bar { flex: 1; height: 8px; border-radius: 999px; background: rgba(0, 0, 0, 0.18); overflow: hidden; }
+.qmode-fill { display: block; height: 100%; min-width: 0; border-radius: inherit; background: #fff; }
+.qmode-got { font-size: 13px; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; }
+
+/* 아래 작은 줄: 테두리 없는 얕은 알약 + 선 그림 아이콘 */
+.qmore { gap: 12px; }
+.qmore-btn { min-height: 64px; padding: 10px 16px; border-radius: 999px; border: 0 !important; background: rgba(20, 30, 80, 0.55) !important; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.22); }
+.qmore-icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: rgba(255, 255, 255, 0.14); color: #FFD36B; }
+.qline-ico { width: 24px; height: 24px; }
+.qmore-name { font-size: 18px; color: #fff !important; }
+.qmore-sub { font-size: 14px; }
+.qnote { margin: -4px 4px 0; font-size: 15px; color: rgba(255, 255, 255, 0.85); }
+
+/* ---------- 문제 화면 ---------- */
+.qquit { width: 46px; height: 46px; min-height: 46px; font-size: 20px; color: #fff; border: 2px solid rgba(255, 255, 255, 0.4); background: rgba(20, 30, 80, 0.55); box-shadow: none; }
+/* 진행: 작은 카드 칸 */
+.qdots { gap: 6px; padding: 0; background: none; }
+.qdot { width: 20px; height: 28px; border-radius: 5px; font-size: 13px; background: rgba(255, 255, 255, 0.12); border: 2px solid rgba(255, 255, 255, 0.22); color: #E8A51E; }
+.qdot.done.right { background: #fff8e6; border-color: #fff8e6; }
+.qdot.done.wrong { background: rgba(255, 155, 138, 0.35); border-color: var(--q-wrong); }
+.qdot.now { background: var(--q-gold); border-color: #fff; box-shadow: 0 0 10px rgba(255, 200, 90, 0.8); transform: translateY(-2px); }
+.qcount { min-width: 70px; text-align: right; color: #fff; font-size: 18px; }
+.qcount.is-retry { color: var(--q-accent); font-size: 16px; }
+
+/* 문제 그림 = 이름을 가린 카드 앞면(정답 카드와 같은 양피지) */
+.qq-pic, .qq-pic.k-landmark { background: var(--q-parchment); border: 4px solid #fff; border-radius: 26px; box-shadow: 0 8px 0 rgba(10, 16, 50, 0.45), 0 18px 30px rgba(6, 10, 40, 0.45); padding: 22px 22px 54px; }
+.qq-pic.k-person { padding: 12px 12px 50px; }
+.qq-pic.k-capital { padding: 22px; }
+.qq-pic::before, .qq-pic::after { display: none; }
+.qq-flag img { border: 1px solid rgba(0, 0, 0, 0.12); border-radius: 8px; box-shadow: 0 6px 12px rgba(80, 50, 10, 0.25); }
+.qq-portrait { border: 0; box-shadow: none; }
+.qq-title { color: var(--q-ink); }
+.qq-name {
+  position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%);
+  min-width: 96px; padding: 2px 22px; border-radius: 10px; text-align: center;
+  font-size: 26px; font-weight: 900; color: #b27a1c; background: #fff; border: 2px dashed #d9a23a;
+}
+/* 묻는 글: 흰 글씨 크게, 실마리는 가벼운 말풍선 */
+.qask { color: #fff; font-size: 30px; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45); }
+.qclue { background: rgba(255, 255, 255, 0.1); border: 0; border-radius: 16px; color: #eef3fb; font-size: 16px; line-height: 1.6; }
+/* 보기: 흰 장난감 알약 */
+.qopts { gap: 14px; }
+.qopt {
+  min-height: 72px; border-radius: 22px; font-size: 26px; font-weight: 900; color: var(--toy-ink);
+  border: 0; background: linear-gradient(180deg, #ffffff 0%, #e9eefb 100%);
+  box-shadow: 0 6px 0 #9fb0d8, 0 12px 20px rgba(6, 10, 40, 0.35);
+}
+.qopt.pressed { transform: translateY(4px); box-shadow: 0 2px 0 #9fb0d8, 0 0 0 4px #FFD36B; }
+.qopt.right { color: #fff; background: linear-gradient(180deg, #5fd48e, #2fae5f); box-shadow: 0 6px 0 #1f7a42, 0 0 0 4px rgba(255, 255, 255, 0.6); }
+.qopt.wrong { color: #fff; background: linear-gradient(180deg, #ff9b8a, #e8604e); box-shadow: 0 6px 0 #a8402f; }
+.qopt.right .qopt-mark, .qopt.wrong .qopt-mark { background: rgba(255, 255, 255, 0.95); color: #1f7a42; }
+.qopt.wrong .qopt-mark { color: #a8402f; }
+.qopt:disabled { color: var(--toy-ink); }
+.qopt.right:disabled, .qopt.wrong:disabled { color: #fff; }
+.qopt:disabled:not(.right):not(.wrong) { opacity: 0.4; }
+.qopt-flag img { border: 1px solid rgba(0, 0, 0, 0.15); }
+.qq-side .qa-badge, .qa-badge.right, .qa-badge.wrong { background: rgba(255, 255, 255, 0.1); border: 0; }
+.qa-row .ghost, .qa-side .ghost { border: 2px solid rgba(255, 255, 255, 0.4); background: rgba(20, 30, 80, 0.55); color: #fff; }
+/* 정답 카드: 금 이중 테두리 대신 흰 테 + 두께 그림자(문제 카드와 같은 물건) */
+.qcv { border: 4px solid #fff; box-shadow: 0 8px 0 rgba(10, 16, 50, 0.45), 0 18px 30px rgba(6, 10, 40, 0.45); border-radius: 26px; }
+.qcv::before, .qcv::after { display: none; }
+
+/* ---------- 결과 ---------- */
+.qresult { background: none !important; border: 0 !important; box-shadow: none !important; padding: 8px 12px 16px; }
+.qresult .qkicker { color: #fff; opacity: 0.85; font-size: 17px; }
+.qresult-score { margin: 2px 0 4px; font-size: 20px; font-weight: 800; color: rgba(255, 255, 255, 0.9); }
+.qstars { display: flex; justify-content: center; gap: 6px; letter-spacing: 0; text-shadow: none; margin: 4px 0 10px; }
+.qstar { font-size: 44px; line-height: 1; color: rgba(255, 255, 255, 0.18); }
+.qstar.on { color: #FFC83D; filter: drop-shadow(0 3px 0 #C08A1E); }
+.qagain-t { color: #fff; }
+.qagain-tile { border: 3px solid #fff !important; box-shadow: 0 5px 0 rgba(10, 16, 50, 0.45) !important; }
+.qagain-tile.was-wrong { border-color: var(--q-wrong) !important; box-shadow: 0 5px 0 #a8402f !important; }
+.qrow-small .qbtn { border: 2px solid rgba(255, 255, 255, 0.4); background: rgba(20, 30, 80, 0.55); color: #fff; }
+
+/* ---------- 좁은 화면 ---------- */
+@media (max-width: 760px) {
+  .qhero { margin: -10px 0 0; }
+  .qdaily { grid-template-columns: auto 1fr; gap: 10px 14px; padding: 16px; }
+  .qdaily-fan { width: 104px; height: 70px; }
+  .qdaily-card { width: 36px; height: 52px; margin-left: -18px; font-size: 18px; border-width: 2px; border-radius: 7px; }
+  .qdaily-title { font-size: 22px; }
+  .qdaily-sub { font-size: 15px; }
+  .qbtn.big.qdaily-go { grid-column: 1 / -1; width: 100%; min-height: 58px; }
+  .qmodes { gap: 14px; }
+  .qmode { border-radius: 24px; padding: 10px 8px 12px; }
+  .qmode-art { height: 78px; }
+  .qmode-name { font-size: 21px; }
+  .qmode-desc { font-size: 13.5px; }
+  .qmore { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .qmore-btn { grid-template-columns: 1fr; grid-template-rows: auto auto auto; justify-items: center; text-align: center; border-radius: 22px; padding: 10px 4px; row-gap: 2px; }
+  .qmore-icon { grid-row: auto; width: 36px; height: 36px; }
+  .qmore-name { font-size: 15px; }
+  .qmore-sub { font-size: 12.5px; }
+}
+@media (max-width: 760px) and (orientation: portrait), (max-width: 560px) {
+  .qdots { gap: 4px; }
+  .qdot { width: 15px; height: 21px; font-size: 10px; border-radius: 4px; }
+  .qq-pic, .qq-pic.k-landmark { padding: 14px 14px 46px; border-radius: 22px; }
+  .qq-pic.k-person { padding: 8px 8px 44px; }
+  .qq-name { font-size: 21px; bottom: 8px; }
+  .qq-left { align-items: flex-end; }
+  .qask { font-size: 24px; }
+  .qopt { min-height: 58px; font-size: 21px; border-radius: 18px; }
+  .qopts { gap: 12px; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .qopt { box-shadow: 0 4px 0 #9fb0d8; }
+  .qq-pic, .qq-pic.k-landmark { padding: 10px 10px 40px; }
+  .qq-name { font-size: 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .qmode:active, .qopt.pressed { transform: none; } }
+@media (max-width: 760px) and (orientation: portrait) {
+  .qq-portrait { height: min(100%, 30vh); }
+  .qq-landmark { max-height: 30vh; }
+}
+
+/* ======================================================================
+   2026-12-09 사용자: '박스가 너무 많고 색도 너무 많다' → 상자와 색 줄이기
+   - 색: 남색 밤하늘 + 상아색 카드(카드 도감과 같은 종이) + 강조 하나(주황 #F7A928). 맞음 초록·틀림 다홍은 답한 뒤에만
+   - 상자: 고르는 것만 상자(갈래 카드·보기). 안내 글·결과 말·실마리·아래 바로가기는 상자 없이 글로
+   ====================================================================== */
+.qbody { --acc: #F7A928; --acc-deep: #B86D0C; --ivory: #FFF8E8; --ivory-2: #F3E6C6; --ivory-edge: #D9C394; }
+
+/* 오늘의 문제: 노란 상자를 걷고 밤하늘 위에 카드 부채 + 글 + 주황 단추 */
+.qdaily {
+  background: none; border: 0; box-shadow: none; padding: 4px 8px; color: #fff;
+  grid-template-columns: auto 1fr auto;
+}
+.qdaily-title { color: #fff; }
+.qdaily-sub { color: rgba(255, 255, 255, 0.8); font-weight: 600; }
+.qdaily-due { color: var(--acc); }
+.qdaily-card { background: var(--ivory); color: var(--acc-deep); border: 2px solid var(--ivory-edge); box-shadow: 0 4px 0 rgba(0, 0, 0, 0.25); }
+.qdaily-fan.done .qdaily-card { color: var(--acc); }
+.qbtn.big.qdaily-go, .qa-side .next, .qbtn.big:not(.ghost) {
+  background: var(--acc); color: #2A1A00; border: 0; box-shadow: 0 6px 0 var(--acc-deep), 0 10px 18px rgba(0, 0, 0, 0.25);
+}
+.qbtn.big.qdaily-go:active { box-shadow: 0 2px 0 var(--acc-deep); }
+
+/* 갈래 카드: 네 색 → 모두 상아색 카드 한 가지. 색은 그림(국기·건물·얼굴)이 낸다 */
+.qmode, .m-flag, .m-capital, .m-landmark, .m-person {
+  --c0: var(--ivory); --c1: var(--ivory-2); --c2: #9C865A;
+  border: 0; color: #1B2350;
+}
+.qmode-name { color: #1B2350 !important; text-shadow: none; }
+.qmode-desc { color: #5a4a3a; text-shadow: none; font-weight: 600; }
+.qmode-bar { background: rgba(90, 70, 40, 0.15); height: 6px; }
+.qmode-fill { background: var(--acc); }
+.qmode-got { color: #5a4a3a; }
+.qmode-face { border-color: var(--ivory); }
+.qmode-pin { fill: var(--acc); }
+
+/* 아래 바로가기: 알약 상자 없이 아이콘 + 글 */
+.qmore-btn { background: none !important; box-shadow: none; min-height: 56px; padding: 6px 10px; }
+.qmore-icon { background: none; width: 32px; height: 32px; color: var(--acc); }
+.qmore-sub { color: rgba(255, 255, 255, 0.7); }
+
+/* 문제 화면: 실마리·결과 말은 상자 없이 글로 */
+.qclue { background: none; padding: 0 2px; color: rgba(255, 255, 255, 0.85); }
+.qq-side .qa-badge, .qa-badge.right, .qa-badge.wrong { background: none; padding: 0 0 4px; justify-content: flex-start; }
+.qq-side .qa-mark { width: 40px; height: 40px; font-size: 22px; }
+.qa-badge.wrong .qa-mark { background: rgba(255, 255, 255, 0.14); }
+.qquit { border: 0; background: rgba(255, 255, 255, 0.1); }
+.qstickers-btn { border: 0; background: rgba(255, 255, 255, 0.1); }
+.qq-name { color: var(--acc-deep); border-color: var(--ivory-edge); }
+.qdot.now { background: var(--acc); }
+.qdot.done.right { color: var(--acc-deep); }
+/* 보기: 흰 알약 → 상아색(카드와 같은 종이), 그림자 한 겹 */
+.qopt { background: var(--ivory); box-shadow: 0 5px 0 #9C865A; }
+.qopt.pressed { box-shadow: 0 1px 0 #9C865A, 0 0 0 4px var(--acc); }
+.qa-row .ghost, .qa-side .ghost, .qrow-small .qbtn { border: 0; background: rgba(255, 255, 255, 0.1); }
+/* 정답 카드 붙은 '정답!' 꽃장식은 결과 말과 겹치므로 줄임 */
+.qrosette { transform: scale(0.8); transform-origin: top right; }
+
+/* 결과: 별은 강조색 한 가지 */
+.qstar.on { color: var(--acc); filter: drop-shadow(0 3px 0 var(--acc-deep)); }
+.qagain-tile { border: 0 !important; }
+.qagain-tile.was-wrong { box-shadow: 0 5px 0 #a8402f, inset 0 0 0 3px var(--q-wrong) !important; }
+
+/* 기억노트 */
+.qtab { border: 0; background: rgba(255, 255, 255, 0.1); color: rgba(255, 255, 255, 0.85); border-radius: 999px; }
+.qtab.on { background: var(--ivory); color: #1B2350; border: 0; }
+.qtile, .qtile:not(.locked) { background: var(--ivory); border: 0; box-shadow: 0 5px 0 #9C865A; color: #1B2350; }
+.qnote-lead { color: rgba(255, 255, 255, 0.9); }
+
+@media (max-width: 760px) {
+  .qdaily { padding: 0 4px; }
+  .qmore-btn { padding: 4px 2px; }
+}
+/* 정답 이름표: 빨간 리본 대신 문제 때의 '?' 이름표와 같은 모양(점선 → 실선) */
+.qcv-name { background: #fff; border: 2px solid var(--ivory-edge); border-radius: 10px; box-shadow: none; padding: 2px 22px; }
+.qcv-name::before, .qcv-name::after { display: none; }
+/* 첫 화면 아래 구름 위 글이 묻히지 않게 아래쪽만 살짝 어둡게 */
+.qapp:has(.qmain.is-home)::before { background: linear-gradient(180deg, transparent 55%, rgba(12, 20, 60, 0.55) 100%); }
+.qmore-name, .qmore-sub { text-shadow: 0 1px 3px rgba(8, 12, 50, 0.8); }
+
+/* ======================================================================
+   2026-12-09 impeccable(critique → distill·quieter → polish) 손질
+   - 이모지·글자 기호 아이콘(✓✗✕★💡🔁🃏) → 한 가지 굵기의 선 그림(lineIcon)
+   - 제목 위 작은 말(결과)·큰 숫자·'정답!' 꽃장식 빼기(같은 말 두 번)
+   - 글자 굵기 900 → 800, 결과 제목이 주인공
+   ====================================================================== */
+.qline-ico { width: 1em; height: 1em; flex: none; vertical-align: -0.12em; }
+.qbtn .qline-ico { width: 1.1em; height: 1.1em; }
+.qquit .qline-ico { width: 22px; height: 22px; }
+.qdot { display: grid; place-items: center; }
+.qdot .qline-ico { width: 12px; height: 12px; stroke-width: 3; }
+.qdot.done.right { color: #2f8f55; }
+.qdot.done.wrong { color: #fff; }
+.qopt-mark .qline-ico, .qa-mark .qline-ico { width: 60%; height: 60%; }
+.qopt-mark { display: none; place-items: center; }
+.qopt.right .qopt-mark, .qopt.wrong .qopt-mark { display: grid; }
+.qa-badge.right .qa-mark { color: #fff; background: #2fae5f; }
+.qa-badge.wrong .qa-mark { color: var(--acc); }
+.qdaily-due, .qretry { display: flex; align-items: center; gap: 6px; }
+.qdaily-card .qline-ico { width: 22px; height: 22px; }
+.qstar .qline-ico { width: 44px; height: 44px; }
+.qstar { color: rgba(255, 255, 255, 0.18); display: inline-flex; }
+.qstar.on { color: var(--acc); }
+.qresult-score { margin: 8px 0 6px; font-size: clamp(28px, 4vw, 38px); font-weight: 800; color: #fff; }
+.qopt, .qmode-name, .qdaily-title { font-weight: 800; }
+.qrosette { display: none; }
+@media (max-width: 760px) and (orientation: portrait), (max-width: 560px) {
+  .qdot .qline-ico { width: 10px; height: 10px; }
+  .qstar .qline-ico { width: 38px; height: 38px; }
+  .qresult-score { font-size: 26px; }
+}
+.qstickers-btn { color: #fff; } .qstickers-btn .qline-ico { color: var(--acc); width: 20px; height: 20px; }
+/* 뒤로 단추·스티커판 테두리도 금빛 대신 같은 말로 */
+.qback { border: 0; background: rgba(255, 255, 255, 0.1); }
+.qboard { border: 4px solid #fff; box-shadow: 0 8px 0 rgba(10, 16, 50, 0.45), 0 18px 30px rgba(6, 10, 40, 0.45); }
+.qtray { border: 0; background: rgba(12, 20, 60, 0.55); }
+/* 가로 폰(낮은 화면): 위 묶음들이 키운 보기·단추를 다시 줄여 '다음'이 화면 안에 들게 */
+@media (max-height: 500px) and (orientation: landscape) {
+  .qhero-title { font-size: 34px; }
+  .qhome { gap: 10px; }
+  .qprogress { position: relative; z-index: 2; }
+  .qdot { width: 14px; height: 20px; }
+  .qq-side { gap: 6px; justify-content: center; }
+  .qq-side .qa-badge { padding: 0; }
+  .qq-side .qa-mark { width: 28px; height: 28px; }
+  .qq-side .qa-text { font-size: 17px; }
+  .qask { font-size: 20px; }
+  .qopts { gap: 8px; }
+  .qopt { min-height: 44px; font-size: 18px; border-radius: 14px; box-shadow: 0 3px 0 #9C865A; }
+  .qopt.right { box-shadow: 0 3px 0 #1f7a42; }
+  .qopt.wrong { box-shadow: 0 3px 0 #a8402f; }
+  .qopt-mark { width: 30px; height: 30px; right: 8px; }
+  .qa-row .ghost, .qa-row .next { min-height: 46px; font-size: 18px; }
+}
