@@ -180,7 +180,24 @@
         "to": "p-eulji-mundeok"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-salsu-612/main.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "2026 생성 그림(Flow), 모형으로 다시 꾸민 장면 · 근거: 한국민족문화대백과사전 「살수대첩」"
+        },
+        "after": true,
+        "caption": "강을 건너는 수나라 군대와 강가에서 기다리는 고구려 군사",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:samguk"
@@ -3909,7 +3926,24 @@
         "to": "n-goguryeo"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-pyeongyang-371/main.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "2026 생성 그림(Flow), 모형으로 다시 꾸민 장면 · 근거: 한국민족문화대백과사전 「근초고왕」"
+        },
+        "after": true,
+        "caption": "강가 언덕의 평양성으로 다가가는 군사 행렬",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:samguk",
@@ -4014,7 +4048,24 @@
         "to": "p-isabu"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-usanguk-512/main.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "2026 생성 그림(Flow), 모형으로 다시 꾸민 장면 · 근거: 한국민족문화대백과사전 「이사부」"
+        },
+        "after": true,
+        "caption": "나무 사자를 싣고 섬으로 가는 신라 배(이야기로 전해지는 장면)",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:samguk",
@@ -4241,7 +4292,24 @@
         "to": "p-gwanchang"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-hwangsanbeol-660/main.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "2026 생성 그림(Flow), 모형으로 다시 꾸민 장면 · 근거: 한국민족문화대백과사전 「계백」"
+        },
+        "after": true,
+        "caption": "들판에 선 적은 수의 백제 군사와 멀리 많은 신라 군사",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:samguk",
@@ -4490,7 +4558,24 @@
         "to": "n-goryeo"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-seohui-talk-993/main.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "2026 생성 그림(Flow), 모형으로 다시 꾸민 장면 · 근거: 한국민족문화대백과사전 「서희」"
+        },
+        "after": true,
+        "caption": "천막 안 탁자를 사이에 두고 마주 앉은 고려 관리와 거란 장수",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:goryeo",
@@ -4533,7 +4618,24 @@
         "to": "n-goryeo"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-gwiju-1019/main.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "2026 생성 그림(Flow), 모형으로 다시 꾸민 장면 · 근거: 한국민족문화대백과사전 「강감찬」"
+        },
+        "after": true,
+        "caption": "바람 부는 들판에서 물러가는 거란군을 쫓는 고려 기병",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:goryeo",
@@ -4704,7 +4806,24 @@
         "to": "p-jeong-jungbu"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-mushin-1170/main.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "2026 생성 그림(Flow), 모형으로 다시 꾸민 장면 · 근거: 한국민족문화대백과사전 「정중부」"
+        },
+        "after": true,
+        "caption": "정자 바닥에 떨어진 문신의 관모와 칼, 엎어진 잔(상징 물건)",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:goryeo",
@@ -4967,7 +5086,24 @@
         "to": "p-choe-yeong"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-hongsan-1376/main.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "2026 생성 그림(Flow), 모형으로 다시 꾸민 장면 · 근거: 한국민족문화대백과사전 「최영」"
+        },
+        "after": true,
+        "caption": "소나무 우거진 바위산을 오르는 고려 군사",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:goryeo",
@@ -5090,7 +5226,24 @@
         "to": "p-choe-museon"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-jinpo-1380/main.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "2026 생성 그림(Flow), 모형으로 다시 꾸민 장면 · 근거: 한국민족문화대백과사전 「최무선」"
+        },
+        "after": true,
+        "caption": "강어귀에 모인 왜구 배들과 화포를 쏘는 고려 배",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:goryeo",
@@ -5133,7 +5286,24 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-wihwado-1388/main.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "2026 생성 그림(Flow), 모형으로 다시 꾸민 장면 · 근거: 한국민족문화대백과사전 「태조」"
+        },
+        "after": true,
+        "caption": "강 가운데 섬에서 방향을 돌려 돌아가는 군사 행렬",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:goryeo",
@@ -5260,7 +5430,24 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-first-princes-1398/main.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "2026 생성 그림(Flow), 모형으로 다시 꾸민 장면 · 근거: 한국민족문화대백과사전 「정도전」"
+        },
+        "after": true,
+        "caption": "밤의 궁궐 문 앞, 꺼진 등롱과 떨어진 활(상징 물건)",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:joseon1",
@@ -5299,7 +5486,24 @@
         "to": "p-i-jongmu"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-daemado-1419/main.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "2026 생성 그림(Flow), 모형으로 다시 꾸민 장면 · 근거: 한국민족문화대백과사전 「대마도 정벌」"
+        },
+        "after": true,
+        "caption": "숲 우거진 섬으로 바다를 건너는 조선 배들",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:joseon1",
@@ -5404,7 +5608,24 @@
         "to": "p-sejo"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-gyeyu-1453/main.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "2026 생성 그림(Flow), 모형으로 다시 꾸민 장면 · 근거: 한국민족문화대백과사전 「세조」"
+        },
+        "after": true,
+        "caption": "흩어진 바둑돌과 떨어진 관모, 꺼질 듯한 촛불(상징 물건)",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:joseon1",
@@ -6337,7 +6558,24 @@
         "to": "p-jeongjo"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/e-jeju-famine-1795/main.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "2026 생성 그림(Flow), 모형으로 다시 꾸민 장면 · 근거: 한국민족문화대백과사전 「김만덕」"
+        },
+        "after": true,
+        "caption": "제주 돌담 마을에서 줄 선 사람들에게 쌀을 나누는 모습",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [
       "era:joseon2",
