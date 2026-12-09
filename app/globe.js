@@ -16,7 +16,13 @@ import { d3Geometry, itemBBox, itemArea } from './geo.js';
 import { placeGreedy, textWidth, placePinLabels, clusterPoints } from './labels.js';
 
 const RELATION_COLOR = 'rgba(40, 52, 90, 0.85)'; // 밝은 장난감 지구본 위에서 보이도록 진한 남색 점선
-const BORDER_COLOR = 'rgba(255, 255, 255, 0.9)'; // 나라 경계: 흰 선
+// 바다 타일(#3088D2로 구워짐)을 디자인 체계 바다색 #0F1B42로: 재질 색 곱하기(선형 공간 비율)
+const SEA_TINT = (() => {
+  const lin = (v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
+  const from = [0x30, 0x88, 0xd2], to = [0x0f, 0x1b, 0x42];
+  return from.map((f, i) => lin(to[i]) / lin(f));
+})();
+const BORDER_COLOR = 'rgba(255, 255, 255, 0.35)'; // 나라 경계: 옅은 흰 선(디자인 체계: 선은 적게)
 const SELECT_OUTLINE = 'rgba(255, 255, 255, 1)';
 const SELECT_STROKE = 3.2; // 고른 나라 둘레: 굵은 흰 선(paths 층)
 const RELATION_STROKE = 2.4; // 굵은 선(1px 선은 나라 색 위에서 안 보였다)
@@ -124,8 +130,8 @@ export function createGlobe(container, handlers) {
 
   g.backgroundColor('rgba(0,0,0,0)')
     .showAtmosphere(true)
-    .atmosphereColor('#a9dcff') // 장난감 지구본: 부드럽고 밝은 하늘색
-    .atmosphereAltitude(0.15)
+    .atmosphereColor('#9CC8FF') // 디자인 체계: 남색 밤하늘 위 지구 둘레 림라이트
+    .atmosphereAltitude(0.12)
     // 나라(POLITY)
     .polygonsTransitionDuration(0)
     // globe.gl도 d3처럼 바깥 고리 = 시계 방향으로 읽는다. RFC 7946(반시계) 그대로 넣으면
@@ -303,7 +309,7 @@ export function createGlobe(container, handlers) {
   function makePin(ev) {
     const el = document.createElement('button');
     el.type = 'button';
-    el.className = 'pin';
+    el.className = 'pin k-' + (ev.kind || 'event');
     el.setAttribute('aria-label', ev.name_ko);
     const dot = document.createElement('span');
     dot.className = 'pin-dot';
@@ -587,6 +593,10 @@ export function createGlobe(container, handlers) {
         const m = o && o !== back && o.material;
         if (m && m.map) {
           m.alphaTest = 0.5; m.transparent = false; m.needsUpdate = true;
+          // 타일 바다 #3088D2 → 디자인 체계 바다 #0F1B42. 타일 재질은 color가 비어 있어서 바탕 구 재질의 Color로 새로 만든다.
+          const base = g.globeMaterial();
+          if (!m.color && base && base.color) m.color = base.color.clone();
+          if (m.color) m.color.setRGB(SEA_TINT[0], SEA_TINT[1], SEA_TINT[2]);
           // 확대하면 엔진은 아래 단계 타일을 depthWrite=false로 뒤에 남긴다. 덮개에서는 그 거친 바다가
           // 고운 타일의 투명한 땅 자리로 비쳐 보이므로, 뒤로 밀린 타일은 아예 그리지 않는다.
           let dw = m.depthWrite;

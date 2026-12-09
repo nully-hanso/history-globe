@@ -30,7 +30,10 @@ OUT = os.path.join(ROOT, "data", "tiles")
 TILE = 512
 SS = 2  # 슈퍼샘플 배율
 SEA = (0x30, 0x88, 0xD2)  # 지금 장난감 지구본 바다의 중간값
-LAND = (0xF3, 0xE9, 0xD2)  # 크림색 땅
+LAND = (0xF3, 0xE9, 0xD2)  # 크림색 땅(옛 값)
+# 밑바탕 구 그림 색: 디자인 체계(2026-12-09) 남색 바다·푸른 회색 땅. 덮개 타일은 SEA로 굽고 앱이 재질 색으로 #0F1B42까지 내린다(globe.js SEA_TINT).
+BASE_SEA = (0x0F, 0x1B, 0x42)
+BASE_LAND = (0x33, 0x40, 0x5F)
 MAX_LAT = 85.0511287798
 QUALITY = 82
 BASE_W = 2048  # 밑바탕 구 그림 폭
@@ -125,7 +128,7 @@ def render_base(src, w, lake_min=LAKE_MIN_KM2):
     # 땅을 약 4px(80km) 넓힌다: 나라 면과 고운 해안선 사이 틈(덮개 타일은 투명)이 바다색이 아니라 땅색으로 보이게.
     # 바다는 덮개 타일이 그리므로 이 그림의 바다는 타일이 오기 전에만 잠깐 보인다.
     m = m.filter(ImageFilter.MaxFilter(9))
-    return Image.composite(Image.new("RGB", m.size, LAND), Image.new("RGB", m.size, SEA), m)
+    return Image.composite(Image.new("RGB", m.size, BASE_LAND), Image.new("RGB", m.size, BASE_SEA), m)
 
 
 def render_block(shapes, z, bx, by, bn):

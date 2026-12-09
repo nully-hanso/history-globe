@@ -55,9 +55,9 @@ export const GLOBE = {
   selectedAltitude: 0.0008,
   relationAltitude: 0.0009, // 점선은 나라 색 위로
   selectedOutlineAltitude: 0.001,
-  capAlpha: 0.88, // 거의 불투명: 바탕 지형과 섞여 탁해지지 않게
+  capAlpha: 0.8, // 디자인 체계: 채도 낮은 나라 색에 바다·바탕이 살짝 비치게
   selectedCapAlpha: 0.97,
-  fallbackColor: '#3d9be0', // 바탕 그림이 없을 때 바다색 구
+  fallbackColor: '#0F1B42', // 바탕 그림이 없을 때 바다색 구(디자인 체계 바다)
   cameraMs: 1100,
   // 같은 확대 단계에서 돌아다니면 타일이 계속 쌓인다(globe.gl은 줌 아웃할 때만 지움).
   // 512px 타일 한 장 ≈ 1.3MB(그래픽 메모리) → 이만큼 넘으면 한 번 비운다(빈 자리는 밑바탕 구가 잠깐 보임)
