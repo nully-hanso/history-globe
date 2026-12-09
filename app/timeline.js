@@ -308,11 +308,16 @@ export function createTimeline(els, init, cb) {
     clearTimeout(holdTimer);
     holdTimer = setTimeout(() => { if (ovDrag && ovDrag.mode === 'scrub') setZoom(true); }, HOLD_MS);
   }
+  // 끄는 동안 노란 창은 화면 폭을 그대로 둔다(2026-12-09 사용자 결정). 막대가 로그 눈금이라
+  // 창이 담는 햇수는 옛날일수록 길고 지금에 가까울수록 짧아진다(기록 밀도에 맞음).
   function scrubTo(x) {
     if (zoom) { setYear(zYearAt(x)); return; }
-    const c = toIndex(ovYearAt(x));
-    const s = span();
-    setWindowIdx(Math.round(c - s / 2), Math.round(c - s / 2) + s);
+    const wpx = ovDrag && ovDrag.wpx ? ovDrag.wpx : Math.max(ovX(win.to) - ovX(win.from), MIN_WIN_PX);
+    const x0 = PAD, x1 = PAD + ovWidth();
+    let l = x - wpx / 2, r = x + wpx / 2;
+    if (l < x0) { r += x0 - l; l = x0; }
+    if (r > x1) { l -= r - x1; r = x1; }
+    setWindowIdx(toIndex(ovYearAt(Math.max(x0, l))), toIndex(ovYearAt(r)));
     setYear(ovYearAt(x));
   }
   function zoomEdgePan() {
@@ -341,7 +346,7 @@ export function createTimeline(els, init, cb) {
     else mode = 'scrub';
     const inside = x > vl && x < vr;
     const grabDx = mode === 'left' ? ovX(win.from) - x : mode === 'right' ? ovX(win.to) - x : 0;
-    ovDrag = { id: e.pointerId, mode, grabDx, rectLeft: rect.left, startX: x, lastX: x, moved: false, inside };
+    ovDrag = { id: e.pointerId, mode, grabDx, rectLeft: rect.left, startX: x, lastX: x, moved: false, inside, wpx: Math.max(b - a, MIN_WIN_PX) };
     overview.setPointerCapture(e.pointerId);
     ovWindow.classList.add('active');
     // 창 밖을 누르면 바로 그리로(창 안은 끌기 시작하거나 톡으로 끝날 때까지 기다린다)

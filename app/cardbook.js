@@ -7,12 +7,13 @@
 
 import { DEV, versioned } from './config.js';
 import { checkVersion, preventPageGestures, showFatal, enableDragScroll } from './shell.js';
-import { splitText, metaLine, coloredIds, loadCardState, saveCardState, RELS } from './card.js';
+import { splitText, metaLine, coloredIds, loadCardState, saveCardState, RELS, holdToPeek } from './card.js';
 import { createCardBox } from './cardbox.js';
 import { makeLinker } from './cardlinks.js';
 import { createModelViewer, hasModel } from './model3d.js';
 import { silhouetteSvg } from './nopic.js';
 import { loadNationMaps, nationMapOf, nationMapEl } from './nationmap.js';
+import { createCardSearch } from './cardsearch.js';
 import { TABS, FILTERS, REGION_KO, BY_REGION, OLD_TABS, tabOf, buildList, countOf, mainImage, borrowedImages } from './cardbooklist.js';
 
 const TYPE_KO = { event: '사건', person: '인물', nation: '나라', place: '장소' };
@@ -94,6 +95,7 @@ let state = { tab: 'person', filter: 'all', id: null };
 let list = [];
 let colored = new Set();
 let cardBox = null;
+let cardSearch = null;
 let modelViewer = null;
 let inlineModel = null; // 그림 칸 안 3D
 let modelFor = null;    // 지금 칸 안에 올린 카드 id
@@ -405,9 +407,17 @@ function renderInfo(c) {
       const o = lookup(r.id);
       const b = el('button', `cbrel t-${o.type}`);
       b.type = 'button';
-      if (r.word) b.append(el('em', null, r.word));
+      // 2026-12-09 사용자: 큰 카드처럼 이름(키워드)만. 관계 말은 읽기 글과 길게 누르면 뜨는 말풍선으로
       b.append(o.name_ko);
-      b.addEventListener('click', () => select(o.id));
+      if (r.word) {
+        b.setAttribute('aria-label', `${r.word} ${o.name_ko}`);
+        b.title = r.word;
+        holdToPeek(b, r.word, 'cbrel-tip');
+      }
+      b.addEventListener('click', (e) => {
+        if (b.dataset.held) { delete b.dataset.held; e.preventDefault(); return; }
+        select(o.id);
+      });
       relRow.append(b);
     }
   }
@@ -421,7 +431,7 @@ function renderInfo(c) {
   acts.append(openBtn);
   const w = c.where;
   if (w && Number.isFinite(w.lat) && Number.isFinite(w.lng)) {
-    acts.append(linkBtn('🌏 지구본에서 보기', `index.html?card=${encodeURIComponent(c.id)}`));
+    acts.append(linkBtn('🌏 지구본에서 보기', `index.html?view=globe&card=${encodeURIComponent(c.id)}`));
   }
   acts.append(linkBtn('📜 연표에서 보기', `index.html?view=list&card=${encodeURIComponent(c.id)}`));
   box.append(acts);
@@ -574,7 +584,7 @@ async function main() {
     linksOf: (c) => linksOf(c),
     hasModel,
     onModel: (c) => modelViewer.open(c),
-    onGlobe: (c) => { location.href = `index.html?card=${encodeURIComponent(c.id)}`; },
+    onGlobe: (c) => { location.href = `index.html?view=globe&card=${encodeURIComponent(c.id)}`; },
     onShow: () => {},
     // 큰 카드의 빈 자리 그림: 나라는 지도 조각(긁으면 색이 돌아온다)
     placeholder: (c) => (c.type === 'nation' && nationMapOf(c.id) ? nationMapEl(c.id, { caption: true }) : null),
@@ -591,9 +601,17 @@ async function main() {
   $('cbprev').addEventListener('click', () => step(-1));
   $('cbnext').addEventListener('click', () => step(1));
   document.addEventListener('keydown', (e) => {
-    if (cardBox.isOpen || !$('modelBox').hidden) return;
+    if (cardBox.isOpen || !$('modelBox').hidden || (cardSearch && cardSearch.isOpen)) return;
     if (e.key === 'ArrowLeft') step(-1);
     else if (e.key === 'ArrowRight') step(1);
+  });
+  // 찾기: 보이는 카드 이름(나라는 지구본 찾기 목록의 다른 이름도). 고르면 그 카드의 묶음으로 가서 보여 준다
+  cardSearch = createCardSearch({
+    button: $('searchBtn'), backdrop: $('search'), input: $('searchInput'),
+    list: $('searchList'), msg: $('searchMsg'), close: $('searchClose'),
+  }, {
+    cards: () => [...byId.values()].filter(visible),
+    onPick: (id) => select(id),
   });
   setupSwipe();
   enableDragScroll($('cbshelf'));

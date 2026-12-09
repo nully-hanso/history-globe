@@ -644,7 +644,7 @@ function ensureCardBox() {
     linksOf: makeLinker(() => D.cards.values(), { rels: D.rels, visible: (c) => c.reviewed === true }),
     // 그림 없는 카드의 빈 자리: 인물은 실루엣, 나라는 시대 지도 조각(카드 모아보기와 같게)
     placeholder: (c) => (c.type === 'person' ? silhouetteSvg() : c.type === 'nation' && nationMapOf(c.id) ? nationMapEl(c.id, { caption: true }) : null),
-    onGlobe: (c) => { location.href = `index.html?card=${encodeURIComponent(c.id)}`; },
+    onGlobe: (c) => { location.href = `index.html?view=globe&card=${encodeURIComponent(c.id)}`; },
     onShow: () => {},
     // 나라 카드: 아래에 '옛날에는 어땠을까?' 시대 지도(퀴즈에만 있던 것)
     extra: (c) => {
@@ -1024,14 +1024,48 @@ function collection(tab) {
       b.setAttribute('aria-label', `${refName(ref)} 카드 보기`);
       b.addEventListener('click', () => openCard(ref));
     } else {
-      b.setAttribute('aria-label', '아직 못 모은 카드');
-      b.disabled = true;
+      // 2026-12-09 사용자: ?를 누르면 그 카드를 모으러 퀴즈로 가는 길을 보여 준다
+      b.setAttribute('aria-label', '아직 못 모은 카드: 누르면 모으러 가기');
       b.appendChild(el('span', 'qtile-q', '?'));
+      b.addEventListener('click', () => invite(tab, () => collection(tab)));
     }
     grid.appendChild(b);
   }
   wrap.appendChild(grid);
   main.appendChild(wrap);
+}
+
+/** 못 모은 카드(?)를 눌렀을 때: 어떤 퀴즈를 풀면 모이는지 알려 주고 바로 풀러 가기 */
+const INVITE = {
+  country: { text: '나라 카드는 국기나 수도 퀴즈를 맞히면 모여요.', modes: ['flag', 'capital'] },
+  landmark: { text: '랜드마크 카드는 랜드마크 퀴즈를 맞히면 모여요.', modes: ['landmark'] },
+  person: { text: '인물 카드는 한국사 인물 퀴즈를 맞히면 모여요.', modes: ['person'] },
+};
+function invite(tab, onClose) {
+  const info = INVITE[tab];
+  if (!info) return;
+  const back = el('div', 'qinvite');
+  back.setAttribute('role', 'dialog');
+  back.setAttribute('aria-modal', 'true');
+  back.setAttribute('aria-label', '아직 못 모은 카드');
+  const box = el('div', 'qinvite-box');
+  box.append(el('p', 'qinvite-q', '?'), el('h3', 'qinvite-t', '아직 못 모은 카드예요'), el('p', 'qinvite-sub', info.text));
+  const row = el('div', 'qinvite-row');
+  const close = () => { back.remove(); document.removeEventListener('keydown', onKey); };
+  const onKey = (e) => { if (e.key === 'Escape') { close(); if (onClose) onClose(); } };
+  for (const id of info.modes) {
+    const m = MODES.find((x) => x.id === id);
+    if (!m) continue;
+    row.appendChild(btn('qbtn big', `${m.icon} ${m.name} 퀴즈 풀러 가기`, () => { close(); play(m.id, 10); }));
+  }
+  row.appendChild(btn('qbtn ghost', '나중에', () => close()));
+  box.appendChild(row);
+  back.appendChild(box);
+  back.addEventListener('click', (e) => { if (e.target === back) close(); });
+  document.addEventListener('keydown', onKey);
+  document.body.appendChild(back);
+  const first = row.querySelector('button');
+  if (first) first.focus();
 }
 
 // ---------- 오답노트 ----------

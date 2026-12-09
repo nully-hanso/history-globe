@@ -814,7 +814,7 @@ a.home-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 
 /* ---------- 연도 막대 ---------- */
 .timeline {
-  padding: 4px calc(14px + var(--safe-r)) calc(10px + var(--safe-b)) calc(14px + var(--safe-l));
+  padding: 4px calc(14px + var(--safe-r)) max(10px, var(--safe-b)) calc(14px + var(--safe-l));
   position: relative;
   z-index: 2;
 }
@@ -1223,7 +1223,7 @@ a.home-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 
 /* 폰이나 낮은 화면: 연도 막대를 얇게 */
 @media (max-width: 600px), (max-height: 500px) {
-  .timeline { padding-top: 2px; padding-bottom: calc(6px + var(--safe-b)); }
+  .timeline { padding-top: 2px; padding-bottom: max(6px, var(--safe-b)); }
   .overview { height: 42px; margin-bottom: 6px; }
   .nudge { flex: 0 0 44px; height: 88px; font-size: 18px; }
   .detail { height: 88px; }
@@ -1580,7 +1580,7 @@ a.home-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
    - 사건 버튼: 이름과 해를 한 줄에(높이 51 → 40) */
 @media (max-height: 500px) and (orientation: landscape) {
   :root { --top-gap: 4px; }
-  .timeline { display: flex; align-items: stretch; gap: 10px; padding-top: 2px; padding-bottom: calc(6px + var(--safe-b)); }
+  .timeline { display: flex; align-items: stretch; gap: 10px; padding-top: 2px; padding-bottom: max(6px, var(--safe-b)); }
   .timeline .overview { flex: 0 0 34%; height: 88px; margin: 0; }
   .timeline .detail-row { flex: 1 1 auto; min-width: 0; }
   .app.mode-list .timeline .overview { flex: 1 1 auto; height: 52px; }
@@ -1716,3 +1716,20 @@ a.home-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 @media (max-height: 560px) and (orientation: landscape) {
   .chr-top .chr-filterrow { flex: 1 1 auto; min-width: 0; margin: 0; }
 }
+
+/* ---------- 연표: 나라 막대 중 지구본에 땅이 그려지는 때만 진하게(2026-12-09) ---------- */
+.chr-bar.part-map {
+  background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--tc) 16%, transparent) 0 5px, transparent 5px 10px);
+  border-style: dashed; border-left-style: solid; overflow: hidden;
+}
+.chr-map { position: absolute; top: 0; bottom: 0; background: color-mix(in srgb, var(--tc) 30%, transparent); }
+.chr-note { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-faint); flex-basis: 100%; }
+.chr-stripe {
+  flex: none; width: 26px; height: 12px; border-radius: 3px; border: 1px dashed #6fcab7;
+  background: repeating-linear-gradient(135deg, rgba(111, 202, 183, 0.35) 0 4px, transparent 4px 8px);
+}
+
+/* 홈 화면 앱(아이패드)에서 아래 빈 띠: app/fitscreen.js가 화면 높이를 --app-h로 줄 때만 */
+html.fit-screen, html.fit-screen body { height: var(--app-h); }
+html.fit-screen .app, html.fit-screen .happ, html.fit-screen .hsky { bottom: auto; height: var(--app-h); }
+.result-tag.person { color: #ffd0bd; background: rgba(240, 154, 118, 0.16); }

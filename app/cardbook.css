@@ -112,7 +112,12 @@
   min-height: 38px; padding: 0 12px; border-radius: 19px; font-size: 15px; font-weight: 700;
   border: 1px solid rgba(255, 216, 160, 0.35); background: rgba(255, 255, 255, 0.05); color: var(--text);
 }
-.cbrel em { font-style: normal; color: #ffd8a0; margin-right: 6px; font-weight: 600; }
+.cbrel { position: relative; -webkit-touch-callout: none; user-select: none; }
+.cbrel-tip {
+  position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%); z-index: 3;
+  background: #2a2419; color: #fffaf0; white-space: nowrap; pointer-events: none;
+  font-size: 14px; font-weight: 700; padding: 5px 10px; border-radius: 10px;
+}
 .cbacts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 .cbacts a.cardbox-btn { display: inline-flex; align-items: center; text-decoration: none; }
 

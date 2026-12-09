@@ -64,6 +64,9 @@ let statusAction = null;
 statusBtn.addEventListener('click', () => { if (statusAction) statusAction(); });
 /** @param action 있으면 '다시 불러오기' 버튼을 보이고 누르면 부른다 */
 function setStatus(text, action = null) {
+  // 연표 보기에서는 지구본의 '지도를 불러오는 중'·'기록이 적어요'를 띄우지 않는다(연표와 상관없는 말).
+  // 처음 읽기 실패(다시 불러오기 단추)는 그대로 보인다
+  if (viewMode === 'list' && !action && data) text = '';
   statusText.textContent = text || '';
   statusAction = action;
   statusBtn.hidden = !action;
@@ -660,7 +663,14 @@ async function applyDeepLink() {
   const cardId = p.get('card');
   if (cardId) {
     const c = data.cardById(cardId);
-    if (c) { openCard(c.id); if (data.eventById(c.id)) await goToResult({ kind: 'event', id: c.id }); }
+    if (!c) return;
+    // 카드 모아보기의 '지구본에서 보기'(?view=globe&card=): 큰 카드 없이 그 나라·핀을 고른 채 그 자리로(2026-12-09 사용자)
+    // '연표에서 보기'(?view=list&card=): 그 때로 옮겨 연표에서 고르고 옆 창에 작은 카드
+    const go = p.get('view');
+    if (go === 'globe') { await showCardOnGlobe(c); return; }
+    if (go === 'list') { showCardInList(c); return; }
+    openCard(c.id);
+    if (data.eventById(c.id)) await goToResult({ kind: 'event', id: c.id });
     return;
   }
   // ?f=korea|person|song: 연표 거르개(한국사 화면에서 옮겨 온 '인물'·'노래 속 인물')
@@ -757,7 +767,7 @@ function setView(mode, save = true) {
   }
   if (save) { try { localStorage.setItem(VIEW_KEY, viewMode); } catch (e) { /* 이번만 */ } }
   if (!selection && panel) showIdle(false);
-  if (globe) { syncRunning(); if (viewMode === 'globe') { layout(); } }
+  if (globe) { syncRunning(); if (viewMode === 'globe') { layout(); requestUpdate(); } }
   renderList();
 }
 
@@ -785,6 +795,18 @@ async function showCardOnGlobe(card) {
   if (hasPt) flyToPoint(w.lat, w.lng, 1.4);
 }
 
+/** 카드의 때로 연도 막대를 옮기고 연표에서 그 카드를 고른다(옆 창에 작은 카드) */
+function showCardInList(card) {
+  setView('list');
+  const span = cardSpan(card, data.cardTags);
+  if (span) {
+    const w = timeline.window;
+    if (span[1] < w.from || span[0] > w.to) timeline.jumpTo(card.type === 'nation' ? midYear(span[0], span[1]) : span[0]);
+  }
+  showCardInPanel(card);
+  renderList();
+}
+
 function midYear(a, b) {
   const y = Math.round((a + b) / 2);
   return y === 0 ? 1 : y;
@@ -806,6 +828,8 @@ function setupViewSwitch() {
     onCard: (c) => showCardInPanel(c), // 가운데 팝업 대신 옆 창에(사용자 요청)
     linksOf: (c) => linksOf(c), // 누르면 이어진 카드만 밝게(큰 카드의 '이어진 카드'와 같은 계산)
     onClear: () => clearSelection(),
+    // 나라 카드: 지구본에 땅이 그려지는 때(한국사 영토 → Cliopatria 기간). 없으면 null(막대 전체 진하게)
+    mapSpan: (c) => (data && Array.isArray(c.qids) && c.qids.length ? data.spanFor({ qid: c.qids[0] }) : null),
   });
   modelViewer = createModelViewer($('modelBox'), { versioned });
   cardBox = createCardBox($('cardBox'), {
@@ -823,7 +847,7 @@ function setupViewSwitch() {
   });
   let saved = 'globe';
   try { saved = localStorage.getItem(VIEW_KEY) || 'globe'; } catch (e) { /* 지구본으로 */ }
-  // 첫 화면 '연표' 카드: ?view=list (지구본 카드는 ?view 없이 → 마지막에 본 보기)
+  // 첫 화면 카드: 지구본 ?view=globe, 연표 ?view=list. 주소에 없으면(바로 열기·새로 고침) 마지막에 본 보기
   const asked = new URLSearchParams(location.search).get('view');
   if (asked === 'list' || asked === 'globe') saved = asked;
   setView(saved, false);
@@ -867,11 +891,13 @@ function syncRunning() {
 
 const KOREA_POV = { lat: 37.4, lng: 127.6, altitude: 0.8 };
 
-// ---- 보이는 종류 켜고 끄기(지구본 위 단추). 연표의 종류 단추와 같은 기록(hg-off-types)을 쓴다 ----
+// ---- 보이는 종류 켜고 끄기(지구본 위 단추) ----
 const KINDS = [['nation', '나라'], ['event', '사건'], ['place', '장소'], ['nature', '자연'], ['person', '인물']];
-const OFF_KEY = 'hg-off-types';
+// 2026-12-09 사용자: 지구본은 '나라'가 늘 켜진 채로 시작. 연표의 갈래 켜기(hg-off-types)와 기록을 나눈다
+// (연표에서 나라 줄을 끄면 지구본 나라도 꺼져 있던 것). '나라'는 기억하지 않고, 나머지 종류만 기억한다.
+const OFF_KEY = 'hg-globe-off';
 const offKinds = (() => {
-  try { const v = JSON.parse(localStorage.getItem(OFF_KEY)); return new Set(Array.isArray(v) ? v : []); } catch (e) { return new Set(); }
+  try { const v = JSON.parse(localStorage.getItem(OFF_KEY)); return new Set(Array.isArray(v) ? v.filter((k) => k !== 'nation') : []); } catch (e) { return new Set(); }
 })();
 function setupKindBar() {
   const root = $('kindbar');
@@ -899,7 +925,7 @@ function setupKindBar() {
     sync();
     b.addEventListener('click', () => {
       if (offKinds.has(k)) offKinds.delete(k); else offKinds.add(k);
-      try { localStorage.setItem(OFF_KEY, JSON.stringify([...offKinds])); } catch (e) { /* 이번만 */ }
+      try { localStorage.setItem(OFF_KEY, JSON.stringify([...offKinds].filter((x) => x !== 'nation'))); } catch (e) { /* 이번만 */ }
       sync();
       syncToggle();
       if (k === 'nation' && selection && selection.kind === 'polity') clearSelection();
@@ -1172,8 +1198,8 @@ async function boot() {
   syncRunning();
 
   // 바탕: 두 색 타일(밑바탕 그림을 먼저 읽어 본다. 없으면 바다색 구)
-  loadImage(versioned(PATHS.tiles.base)).then((img) => {
-    if (img) globe.setTiles(PATHS.tiles, versioned);
+  loadImage(versioned(PATHS.tiles.base)).then(async (img) => {
+    if (img) { globe.setTiles(PATHS.tiles, versioned); if (viewMode !== 'list') await globe.tilesSettled(); }
     else globe.setTexture(null);
     reliefDone = true;
     splashStep();

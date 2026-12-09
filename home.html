@@ -13,6 +13,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <script src="app/fitscreen.js"></script>
   <meta name="apple-mobile-web-app-title" content="세계사 지구본">
   <link rel="apple-touch-icon" href="app/icons/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="app/icons/icon-192.png">
@@ -80,7 +81,7 @@
     <!-- 카드 그림은 Flow 4번 시안 화풍으로 따로 받은 그림(배경을 지운 webp, app/home/) -->
     <main class="hgrid" aria-label="테마 고르기">
       <!-- 지구본 (한국사는 아래 작은 바로가기, 지구본 안에서도 같은 화면) -->
-      <a class="hcard t-world" href="index.html" data-enter>
+      <a class="hcard t-world" href="index.html?view=globe" data-enter>
         <span class="hart hart-world" aria-hidden="true"><img src="app/home/globe.webp" alt="" width="480" height="480" decoding="async"></span>
         <span class="hname">지구본</span>
       </a>
