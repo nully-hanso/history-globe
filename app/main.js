@@ -257,6 +257,36 @@ function showIdle(animate = true) {
     note: viewMode === 'list' ? '연표를 옆으로 밀면 옛날·지금으로, 두 손가락으로 벌리면 더 긴 시간이 보여요. 노란 선은 끌어서 옮겨요.' : '아래 막대를 끌면 옛날로, 지금으로 갈 수 있어요.',
   }, animate);
   panel.setRelated([]);
+  showHint();
+}
+
+// ---- 안내 말풍선: 아무것도 안 고른 때의 안내 창 대신. 화면을 처음 만지면 사라진다(보기마다 세션에 한 번) ----
+let hintEl = null;
+function showHint() {
+  const mode = viewMode === 'list' ? 'list' : 'globe';
+  const key = `hg-hint-${mode}`;
+  try { if (sessionStorage.getItem(key)) { if (hintEl) hintEl.classList.add('gone'); return; } } catch (e) { /* 그냥 보인다 */ }
+  if (!hintEl) {
+    hintEl = document.createElement('div');
+    hintEl.className = 'hint';
+    hintEl.setAttribute('aria-hidden', 'true'); // 같은 글은 (숨은) 안내 창이 화면 읽기로 읽힌다
+    $('stage').appendChild(hintEl);
+    const dismiss = (e) => {
+      if (!hintEl || hintEl.classList.contains('gone')) return;
+      if (e && e.target.closest && e.target.closest('.top, .timeline')) return; // 위 막대·연도 막대 누름은 세지 않는다
+      hintEl.classList.add('gone');
+      try { sessionStorage.setItem(`hg-hint-${hintEl.dataset.mode}`, '1'); } catch (err) { /* 이번만 */ }
+    };
+    $('stage').addEventListener('pointerdown', dismiss, true);
+  }
+  const title = mode === 'list' ? '카드를 눌러 보세요' : offKinds.has('nation') ? '핀을 눌러 보세요' : '나라나 핀을 눌러 보세요';
+  const note = mode === 'list' ? '옆으로 밀면 옛날·지금, 두 손가락으로 벌리면 더 긴 시간' : '아래 막대를 끌면 옛날로, 지금으로';
+  hintEl.dataset.mode = mode;
+  hintEl.replaceChildren();
+  const b = document.createElement('b'); b.textContent = title;
+  const sm = document.createElement('small'); sm.textContent = note;
+  hintEl.append(b, sm);
+  hintEl.classList.remove('gone');
 }
 
 // ---- 같은 때 다른 곳에서는 ----
@@ -843,6 +873,20 @@ const offKinds = (() => {
 function setupKindBar() {
   const root = $('kindbar');
   if (!root) return;
+  // 늘 보이는 것은 '보이기' 단추 하나. 누르면 종류 단추가 펼쳐진다(하나라도 꺼져 있으면 단추에 표시)
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'kind-toggle';
+  toggle.setAttribute('aria-expanded', 'false');
+  toggle.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg><span>보이기</span>';
+  const syncToggle = () => toggle.classList.toggle('some-off', offKinds.size > 0);
+  toggle.addEventListener('click', () => {
+    const open = !root.classList.contains('open');
+    root.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  syncToggle();
+  root.appendChild(toggle);
   for (const [k, label] of KINDS) {
     const b = document.createElement('button');
     b.type = 'button';
@@ -854,6 +898,7 @@ function setupKindBar() {
       if (offKinds.has(k)) offKinds.delete(k); else offKinds.add(k);
       try { localStorage.setItem(OFF_KEY, JSON.stringify([...offKinds])); } catch (e) { /* 이번만 */ }
       sync();
+      syncToggle();
       if (k === 'nation' && selection && selection.kind === 'polity') clearSelection();
       else if (k === 'nation' && !selection) showIdle(false);
       requestUpdate();
@@ -969,7 +1014,6 @@ function layout() {
   const w = gEl.clientWidth;
   const h = gEl.clientHeight;
   const nav = $('cards').getBoundingClientRect();
-  const pan = $('panel').getBoundingClientRect();
   const sr = stage.getBoundingClientRect();
   let ox = 0;
   let oy = 0;
@@ -979,8 +1023,9 @@ function layout() {
   } else {
     // 가로: 왼쪽 사건 버튼 줄, 오른쪽 설명 패널 → 그 사이 가운데.
     // 낮은 가로 폰에선 버튼 줄이 위에 가로로 눕는다(CSS) → 왼쪽 자리를 차지하지 않는다
+    // 옆 창은 지구본 위에 떠서 열린다(창이 열고 닫혀도 지구본이 옮겨 가지 않게). 그래서 왼쪽 버튼 줄만 비킨다
     const left = nav.height > nav.width ? nav.right - sr.left : 0;
-    ox = (left - (sr.right - pan.left)) / 2;
+    ox = left / 2;
   }
   globe.resize(w, h, ox, oy);
   stage.style.setProperty('--globe-cx', `${(w / 2 + ox).toFixed(0)}px`); // 상태 글자를 지구본 가운데에

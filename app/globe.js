@@ -589,8 +589,16 @@ export function createGlobe(container, handlers) {
     cam.updateProjectionMatrix();
   }
 
+  // 세로로 긴 칸: 지구본 크기는 칸 높이를 따르므로(세로 시야각), 폭보다 많이 높으면 시야각을 넓혀
+  // 지구본이 폭에 맞는 크기로 보이게 한다(옆 창이 위에 떠서 열리므로 칸은 화면 아래까지 길다)
+  let baseFov = 0;
   function resize(w, h, offsetX, offsetY = 0) {
     g.width(w).height(h).globeOffset([offsetX, offsetY]);
+    const cam = g.camera();
+    if (!baseFov) baseFov = cam.fov;
+    const ref = Math.min(h, w * 1.15);
+    const fov = 2 * Math.atan(Math.tan((baseFov * Math.PI) / 360) * (h / ref)) * (180 / Math.PI);
+    if (Math.abs(cam.fov - fov) > 0.01) { cam.fov = fov; cam.updateProjectionMatrix(); }
   }
 
   // 카메라 움직임 알림: globe.gl onZoom은 하나만 받으므로 여기서 나눠 준다

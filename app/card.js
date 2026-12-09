@@ -132,6 +132,7 @@ function grayCanvas(img, w, h, fit) {
  *   onCollect(id): 처음 컬러가 되었을 때
  */
 export function createCard(card, opts = {}) {
+  const longHint = takeLongHint(); // 카드 앞 긴 안내는 처음 몇 장만(아래 takeLongHint)
   const base = opts.base || '';
   const names = opts.names || {};
   const rels = opts.rels || RELS;
@@ -364,7 +365,9 @@ export function createCard(card, opts = {}) {
     hint.className = 'hcard-hint';
     if (st.colored || shown !== mainIdx) { hint.textContent = ''; return; }
     if (left > 0) {
-      hint.textContent = noAlter ? `뒷면의 숨은 말 ${left}개를 찾아요` : `뒷면의 숨은 말 ${left}개를 찾으면 색이 돌아와요`;
+      // 긴 안내는 처음 몇 장에서만. 익숙해지면 '숨은 말 N개'만(개수 정보는 그대로)
+      hint.textContent = !longHint ? `숨은 말 ${left}개`
+        : noAlter ? `뒷면의 숨은 말 ${left}개를 찾아요` : `뒷면의 숨은 말 ${left}개를 찾으면 색이 돌아와요`;
     } else if (!noAlter) {
       hint.textContent = '동전으로 긁어서 색을 찾아요!';
       hint.classList.add('go');
@@ -625,4 +628,16 @@ function holdToPeek(btn, word) {
   });
   for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) btn.addEventListener(ev, clear);
   btn.addEventListener('contextmenu', (e) => e.preventDefault());
+}
+
+/** 카드 앞 긴 안내('뒷면의 숨은 말 … 찾으면 색이 돌아와요')를 보여 줄 차례인지. 큰 카드를 연 횟수로 처음 3번만 */
+const LONG_HINT_KEY = 'hg-card-hint-n';
+const LONG_HINT_TIMES = 3;
+function takeLongHint() {
+  try {
+    const n = Number(localStorage.getItem(LONG_HINT_KEY)) || 0;
+    if (n >= LONG_HINT_TIMES) return false;
+    localStorage.setItem(LONG_HINT_KEY, String(n + 1));
+    return true;
+  } catch (e) { return true; }
 }

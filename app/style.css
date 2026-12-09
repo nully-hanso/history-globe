@@ -1618,3 +1618,65 @@ a.home-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 @media (max-height: 500px) and (orientation: landscape) {
   .chr-linkbar { flex: none; margin: 0; }
 }
+
+/* ===================== 화면 정보 줄이기(2026-12-09) =====================
+   정보를 지우지 않고 보이는 때를 바꾼다. 아무것도 안 고른 때의 안내 창 → 말풍선(.hint, main.js showHint),
+   종류 단추·연표 색 설명 → 눈 단추 안, 위 막대의 판 번호·나라 이름·출처 → ⋯ 안(모든 크기) */
+.build, #labelsBtn, #openSheet { display: none !important; }
+.more-btn { display: inline-flex; align-items: center; justify-content: center; color: var(--text); }
+.more-btn svg { width: 22px; height: 22px; }
+
+/* 안내 창은 무언가를 고를 때만. 고르기 전에는 말풍선 */
+.panel.is-idle { display: none; }
+.hint {
+  position: absolute; left: var(--globe-cx, 50%); top: 44%; transform: translate(-50%, -50%); z-index: 6;
+  width: max-content; max-width: min(86vw, 440px); padding: 10px 18px 9px; border-radius: 18px; text-align: center; pointer-events: none;
+  background: rgba(255, 214, 120, 0.95); color: #2a1d05; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  transition: opacity 0.4s ease;
+}
+.hint b { display: block; font-size: 18px; font-weight: 800; }
+.hint small { display: block; margin-top: 2px; font-size: 13.5px; font-weight: 600; opacity: 0.75; }
+.hint.gone, .app:has(.panel:not(.is-idle)) .hint { opacity: 0; }
+.app.mode-list .hint { left: 50%; top: 50%; }
+
+/* 옆 창이 없을 때는 지구본·연표가 그 자리까지 쓴다. 고르면 옆 창이 위에 떠서 열린다(지구본은 그대로) */
+.app.mode-list:has(.panel.is-idle) .listview { right: 14px; }
+@media (orientation: portrait) {
+  .globe { bottom: 10px; }
+  .app:has(.panel.is-idle) .kindbar { bottom: 12px; }
+  .app.mode-list:has(.panel.is-idle) .listview { bottom: 10px; right: 12px; }
+}
+@media (max-width: 600px) {
+  .globe { bottom: 6px; }
+  .app:has(.panel.is-idle) .kindbar { bottom: 10px; }
+  .app.mode-list:has(.panel.is-idle) .listview { bottom: 6px; right: 8px; }
+}
+
+/* 지구본 종류 켜고 끄기: '보이기' 단추 하나, 누르면 펼침 */
+.kind-toggle {
+  flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 4px 13px;
+  border-radius: 999px; border: 1px solid var(--line); background: rgba(10, 20, 42, 0.78); color: #fff;
+  font: inherit; font-size: 14.5px; font-weight: 750; cursor: pointer;
+}
+.kind-toggle svg { width: 18px; height: 18px; }
+.kind-toggle.some-off::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #ff8a65; }
+.kind-toggle[aria-expanded="true"] { background: rgba(255, 216, 160, 0.18); border-color: rgba(255, 216, 160, 0.5); }
+.kindbar:not(.open) .kindbtn { display: none; }
+
+/* 연표: 범위 글자 없음, 색 설명은 눈 단추 안, 노란 선 손잡이는 해 글자 없이 */
+.chr-filters { align-items: center; }
+.chr-eye {
+  flex: none; position: relative; display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; min-height: 44px; border-radius: 999px; border: 1px solid var(--line); background: var(--glass);
+  color: var(--text); cursor: pointer;
+}
+.chr-eye svg { width: 20px; height: 20px; }
+.chr-eye.some-off::after { content: ""; position: absolute; top: 7px; right: 7px; width: 8px; height: 8px; border-radius: 50%; background: #ff8a65; }
+.chr-eye[aria-expanded="true"] { background: rgba(255, 216, 160, 0.18); border-color: rgba(255, 216, 160, 0.5); }
+.chr-head:has(.chr-legend:not(.open)) { display: none; }
+.chr-head { justify-content: flex-start; }
+.chr-knob { width: 18px; height: 18px; padding: 0; top: 6px; border-radius: 50%; border: 3px solid #1a1206; }
+@media (orientation: portrait), (max-width: 600px) {
+  /* 옆 창이 지구본 위에 뜨므로 거의 불투명하게 */
+  .panel { background: rgba(12, 24, 50, 0.95); box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.45); }
+}

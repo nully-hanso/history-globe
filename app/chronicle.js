@@ -18,6 +18,7 @@ export const LANES = [
   ['korea', '우리나라'], ['east-asia', '동아시아'], ['south-asia', '남·동남아시아'], ['middle-east', '중동'],
   ['europe', '유럽'], ['africa', '아프리카'], ['americas', '아메리카'], ['oceania', '오세아니아'],
 ];
+const EYE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>';
 const TYPE_KO = { event: '사건', person: '인물', nation: '나라', place: '장소' };
 // 지역 안의 줄: 위에서부터 나라 → 인물 → 사건(장소도 점이라 사건 줄에)
 export const BANDS = [['nation', '나라'], ['person', '인물'], ['event', '사건']];
@@ -216,6 +217,7 @@ export function createChronicle(root, h) {
   let degree = null; // 카드 목록은 한 번 읽으면 바뀌지 않는다
   let degreeOf = null;
   const offTypes = loadSet(TYPES_KEY);
+  let legendOpen = false; // 눈 단추로 여는 종류 켜고 끄기
   const closedLanes = loadSet(LANES_KEY);
 
   function width() { return Math.max(200, root.clientWidth - 18); }
@@ -248,8 +250,16 @@ export function createChronicle(root, h) {
 
     const top = el('div', 'chr-top');
     const head = el('div', 'chr-head');
-    head.append(el('span', 'chr-range', `${formatYear(win.from)} ~ ${formatYear(win.to)}`));
-    const legend = el('span', 'chr-legend');
+    // 범위 글자(420년 ~ 900년)는 아래 연도 막대가 이미 보여 주므로 화면 읽기 글로만
+    head.setAttribute('aria-label', `${formatYear(win.from)} ~ ${formatYear(win.to)}`);
+    // 종류 색 설명(켜고 끄기)은 눈 단추 안에 접어 둔다. 하나라도 꺼져 있으면 단추에 표시
+    const eye = el('button', `chr-eye${offTypes.size ? ' some-off' : ''}`);
+    eye.type = 'button';
+    eye.setAttribute('aria-label', '보이는 종류 고르기');
+    eye.setAttribute('aria-expanded', legendOpen ? 'true' : 'false');
+    eye.innerHTML = EYE_SVG;
+    eye.addEventListener('click', () => { legendOpen = !legendOpen; rerender(); });
+    const legend = el('span', `chr-legend${legendOpen ? ' open' : ''}`);
     legend.setAttribute('role', 'group');
     legend.setAttribute('aria-label', '종류 켜고 끄기');
     for (const t of ['nation', 'person', 'event', 'place']) {
@@ -263,7 +273,6 @@ export function createChronicle(root, h) {
       });
       legend.append(b);
     }
-    head.append(legend);
     const bar = el('div', 'chr-filters');
     bar.setAttribute('role', 'group');
     bar.setAttribute('aria-label', '거르기');
@@ -274,7 +283,9 @@ export function createChronicle(root, h) {
       b.addEventListener('click', () => setFilter(id));
       bar.append(b);
     }
-    top.append(head, bar);
+    bar.append(eye);
+    head.append(legend);
+    top.append(bar, head);
     if (on) top.append(linkBar(cards, win, tags, linked));
     root.append(top);
 
@@ -293,7 +304,12 @@ export function createChronicle(root, h) {
       name.setAttribute('aria-expanded', closed ? 'false' : 'true');
       const hiddenN = lane.bands.reduce((s, b) => s + b.hidden.length, 0);
       name.append(el('span', null, `${lane.name} · ${lane.total}`));
-      if (hiddenN && !closed) name.append(el('span', 'chr-more', `가까이 보면 ${hiddenN}개 더`));
+      if (hiddenN && !closed) {
+        const more = el('span', 'chr-more', `+${hiddenN}`);
+        more.title = `가까이 보면 ${hiddenN}개 더`;
+        more.setAttribute('aria-label', `가까이 보면 ${hiddenN}개 더`);
+        name.append(more);
+      }
       name.append(el('span', 'chr-lane-arrow'));
       name.addEventListener('click', () => {
         if (closedLanes.has(lane.region)) closedLanes.delete(lane.region); else closedLanes.add(lane.region);
@@ -371,7 +387,9 @@ export function createChronicle(root, h) {
       lab.style.left = `${sc.x(t)}px`;
       axisIn.append(lab);
     }
-    const knob = el('div', 'chr-knob', formatYear(year));
+    // 노란 선 손잡이: 해 글자는 위 막대에 있으므로 쓰지 않는다(화면 읽기 글로만)
+    const knob = el('div', 'chr-knob');
+    knob.setAttribute('aria-valuetext', formatYear(year));
     knob.style.left = `${sc.x(year)}px`;
     knob.setAttribute('role', 'slider');
     knob.setAttribute('aria-label', '지금 해: 끌어서 옮기기');
@@ -476,7 +494,7 @@ export function createChronicle(root, h) {
     const x = `${sc.x(y)}px`;
     for (const n of root.querySelectorAll('.chr-now')) n.style.left = x;
     const k = root.querySelector('.chr-knob');
-    if (k) { k.style.left = x; k.textContent = formatYear(y); }
+    if (k) { k.style.left = x; k.setAttribute('aria-valuetext', formatYear(y)); }
   }
 
   // ---- 손으로 다루기 ----
