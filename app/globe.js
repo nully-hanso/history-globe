@@ -540,6 +540,23 @@ export function createGlobe(container, handlers) {
   // 타일을 켜면 globe.gl이 바탕 구(globeImageUrl)를 숨긴다. 대신 타일 엔진 안의 검은 안쪽 구에
   // 바탕 구 재질(두 색 밑바탕 그림)을 입혀서, 나라가 없는 땅과 타일이 오기 전 자리에 보이게 한다(소스로 확인).
   let tileEngine = null;
+  let tilesAdded = 0;
+  let lastTileAt = 0;
+  /**
+   * 처음 보이는 바다 타일이 다 붙을 때까지 기다린다(2026-12-09: 시작 그림이 걷힌 뒤 타일이 조각조각 올라오던 것).
+   * 새 타일이 quietMs 동안 안 오면 끝, 아무리 늦어도 maxMs에 끝(느린 망에서도 시작은 한다).
+   */
+  function tilesSettled(quietMs = 350, maxMs = 4000) {
+    const t0 = performance.now();
+    return new Promise((resolve) => {
+      const tick = () => {
+        const now = performance.now();
+        if (now - t0 >= maxMs || (tilesAdded > 0 && now - lastTileAt >= quietMs)) { resolve(); return; }
+        setTimeout(tick, 100);
+      };
+      tick();
+    });
+  }
   function findTileEngine() {
     if (tileEngine) return tileEngine;
     g.scene().traverse((o) => { if (!tileEngine && 'thresholds' in o && 'tileUrl' in o && o.isGroup) tileEngine = o; });
@@ -564,6 +581,8 @@ export function createGlobe(container, handlers) {
     // 타일 엔진은 그림을 다 읽은 타일을 add()로 붙인다: 그때 재질을 '땅은 버리기'로 바꾼다
     const add = eng.add.bind(eng);
     eng.add = (...objs) => {
+      tilesAdded += objs.length;
+      lastTileAt = performance.now();
       for (const o of objs) {
         const m = o && o !== back && o.material;
         if (m && m.map) {
@@ -633,7 +652,7 @@ export function createGlobe(container, handlers) {
   }
 
   return {
-    setFeatures, needsFeatures, setEvents, setLabels, setSelected, setSelectedEvent, setTexture, setTiles, resize, flyTo,
+    setFeatures, needsFeatures, setEvents, setLabels, setSelected, setSelectedEvent, setTexture, setTiles, tilesSettled, resize, flyTo,
     pointOfView: () => g.pointOfView(),
     /** 경도·위도 → 지구본 칸 안 화면 좌표 {x, y} */
     screenOf: (lat, lng) => g.getScreenCoords(lat, lng, 0),

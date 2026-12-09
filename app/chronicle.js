@@ -55,14 +55,13 @@ export function textWidth(name) {
 /**
  * 카드 중요도(데이터에 값이 없어 계산한다. 2026-12-08 기준):
  *  저장된 연결 수(내가 적은 것 + 남이 나를 가리킨 것, 5개까지) × 2
- *  + 노래 속 인물·사건(song:) 3 + 세계사 인물 목록(world:) 2 + 임금·왕·황제 2 + 그림 있음 1
+ *  + 세계사 인물 목록(world:) 2 + 임금·왕·황제 2 + 그림 있음 1
  *  + 나라 2(뼈대라서), 300년 넘게 간 나라 1 더
  * @param degree 카드 id → 연결 수(linkDegrees)
  */
 export function importance(c, degree) {
   const tags = Array.isArray(c.tags) ? c.tags : [];
   let s = Math.min(5, (degree && degree.get(c.id)) || 0) * 2;
-  if (tags.some((t) => typeof t === 'string' && t.startsWith('song:'))) s += 3;
   if (tags.some((t) => typeof t === 'string' && t.startsWith('world:'))) s += 2;
   if (c.type === 'person' && /임금|왕|황제/.test(c.role || '')) s += 2;
   if (Array.isArray(c.images) && c.images.length) s += 1;
@@ -237,9 +236,10 @@ export const FILTERS = [
 ];
 export const filterOf = (id) => FILTERS.find((f) => f[0] === id) || FILTERS[0];
 
-const TYPES_KEY = 'hg-off-types'; // 지구본 위 종류 단추와 같은 기록
+const TYPES_KEY = 'hg-off-types'; // 연표 갈래 켜기(지구본은 2026-12-09부터 hg-globe-off로 따로)
 const LANES_KEY = 'hg-chr-closed-kinds'; // 접은 갈래 줄
 const REGIONS_KEY = 'hg-chr-regions'; // 고른 지역(비면 모든 곳)
+export const SORTS = [['imp', '큰 줄기 먼저'], ['region', '지역끼리']];
 const SORT_KEY = 'hg-chr-sort'; // 'imp' 중요한 것 먼저 | 'region' 지역끼리
 function loadSet(key) {
   try { const v = JSON.parse(localStorage.getItem(key)); return new Set(Array.isArray(v) ? v : []); } catch (e) { return new Set(); }
@@ -271,6 +271,7 @@ export function createChronicle(root, h) {
   const regions = loadSet(REGIONS_KEY);
   let sortMode = (() => { try { return localStorage.getItem(SORT_KEY) === 'region' ? 'region' : 'imp'; } catch (e) { return 'imp'; } })();
   let onlyType = null; // 주소 ?f=person 으로 들어왔을 때만(기억하지 않음)
+  const curSort = () => (sortMode === 'region' && regions.size === 1 ? 'imp' : sortMode);
   const keepCard = (c) => (!regions.size || (c.where && regions.has(c.where.region))) && (!onlyType || c.type === onlyType);
   let last = null; // [cards, win, year, tags]
   let curYear = 0;
@@ -304,7 +305,7 @@ export function createChronicle(root, h) {
     const linked = linkedOf(cards);
     const focus = new Set(linked.keys());
     if (selected) focus.add(selected);
-    const lanes = layoutKinds(shown, win, W, tags, { focus, degree, sort: sortMode });
+    const lanes = layoutKinds(shown, win, W, tags, { focus, degree, sort: curSort() });
     const on = linked.size > 0;
 
     const top = el('div', 'chr-top');
@@ -338,10 +339,13 @@ export function createChronicle(root, h) {
     const sorts = el('span', 'chr-sorts');
     sorts.setAttribute('role', 'group');
     sorts.setAttribute('aria-label', '줄 세우기');
-    for (const [id, name] of [['imp', '중요한 것 먼저'], ['region', '지역끼리']]) {
+    // '지역끼리'는 지역을 둘 이상 볼 때만 뜻이 있다(2026-12-09 사용자): 하나만 고르면 단추를 숨기고 섞어 세운다
+    const manyRegions = regions.size !== 1;
+    for (const [id, name] of SORTS) {
+      if (id === 'region' && !manyRegions) continue;
       const b = el('button', 'chr-sort', name);
       b.type = 'button';
-      b.setAttribute('aria-pressed', sortMode === id ? 'true' : 'false');
+      b.setAttribute('aria-pressed', curSort() === id ? 'true' : 'false');
       b.addEventListener('click', () => {
         sortMode = id;
         try { localStorage.setItem(SORT_KEY, id); } catch (e) { /* 이번만 */ }
@@ -349,7 +353,9 @@ export function createChronicle(root, h) {
       });
       sorts.append(b);
     }
-    legend.append(kinds, sorts);
+    const note = el('span', 'chr-note');
+    note.append(el('i', 'chr-stripe'), document.createTextNode('줄무늬: 나라는 있었지만 땅 넓이를 그릴 자료가 없는 때(지구본에 땅이 안 그려져요)'));
+    legend.append(kinds, sorts, note);
     // 지역 거르개: 모든 곳 + 지역 단추(여럿 고르기). 지역 색 점은 막대·점 왼쪽 띠와 같은 색
     const bar = el('div', 'chr-filters');
     bar.setAttribute('role', 'group');
@@ -448,12 +454,28 @@ export function createChronicle(root, h) {
           const b = el('button', `chr-chip t-${c.type} ${band.band === 'event' ? 'is-dot' : 'is-bar'}${rg}`);
           b.type = 'button';
           b.dataset.id = c.id;
+          let mapNote = '';
           if (band.band !== 'event') {
             // 기간 막대(창 밖은 잘림). 이름은 막대 위에 겹쳐 쓴다
             const sp = el('div', `chr-bar t-${c.type}${rg}`);
             sp.style.left = `${it.x}px`;
             sp.style.width = `${it.x2 - it.x}px`;
             sp.style.top = `${rowTop}px`;
+            // 나라: 지구본에 땅이 그려지는 때(mapSpan)만 진하게, 그 밖(전해지는 때·땅 넓이 자료가 없는 때)은 줄무늬
+            const ms = c.type === 'nation' && h.mapSpan ? h.mapSpan(c) : null;
+            if (ms && (ms[0] > it.span[0] || ms[1] < it.span[1])) {
+              const w0 = it.x2 - it.x;
+              const xa = Math.max(0, Math.max(it.x, sc.x(Math.max(ms[0], win.from))) - it.x);
+              const xb = Math.min(w0, Math.min(it.x2, sc.x(Math.min(ms[1], win.to))) - it.x);
+              sp.classList.add('part-map');
+              if (xb > xa) {
+                const m = el('div', 'chr-map');
+                m.style.left = `${xa}px`;
+                m.style.width = `${xb - xa}px`;
+                sp.append(m);
+              }
+              mapNote = `지구본에 땅이 그려지는 때 ${formatYear(ms[0])} ~ ${formatYear(ms[1])}`;
+            }
             if (it.span[0] < win.from) sp.classList.add('cut-l');
             if (it.span[1] > win.to) sp.classList.add('cut-r');
             sp.dataset.id = c.id;
@@ -465,7 +487,8 @@ export function createChronicle(root, h) {
           b.style.width = `${it.lw}px`;
           b.append(el('span', 'chr-dot'), el('span', 'chr-name', c.name_ko));
           const word = linked.get(c.id);
-          b.setAttribute('aria-label', `${TYPE_KO[c.type]} ${c.name_ko}, ${(c.when && c.when.text) || formatYear(it.span[0])}${word ? `, ${word}` : ''}`);
+          b.setAttribute('aria-label', `${TYPE_KO[c.type]} ${c.name_ko}, ${(c.when && c.when.text) || formatYear(it.span[0])}${word ? `, ${word}` : ''}${mapNote ? `, ${mapNote}` : ''}`);
+          if (mapNote && !word) b.title = `줄무늬: 땅 넓이를 그릴 자료가 없는 때. ${mapNote}`;
           if (word) b.title = word;
           if (c.id === selected) b.classList.add('selected');
           if (on) b.classList.add(c.id === selected || linked.has(c.id) ? 'lit' : 'dim');
@@ -599,6 +622,7 @@ export function createChronicle(root, h) {
   // ---- 손으로 다루기 ----
   // 한 손가락(마우스) 가로 끌기 = 옆으로 옮기기, 두 손가락 = 넓히기·좁히기, 노란 선·손잡이 끌기 = 해 옮기기.
   const pts = new Map();
+  let gStart = null; // iPad gesture 이벤트로 넓히는 중
   let mode = null; // 'pan' | 'pinch' | 'year'
   let start = null;
   let moved = false; // 끌었으면 칩 누름(click)은 무시
@@ -610,8 +634,9 @@ export function createChronicle(root, h) {
   const winIdx = () => [toIndex(last[1].from), toIndex(last[1].to)];
 
   function begin(m) {
+    // 이미 다루는 중이면(옮기다 두 손가락이 됨) 손 뗌(onCommit)을 사이에 끼우지 않고 방식만 바꾼다
+    if (!mode && h.hold) h.hold(true);
     mode = m;
-    if (h.hold) h.hold(true);
   }
   function end() {
     if (mode && h.hold) h.hold(false);
@@ -638,8 +663,7 @@ export function createChronicle(root, h) {
       const sc = scaleOf(last[1], W);
       const mid = (p.x + q.x) / 2 - trackLeft();
       start = { d: Math.max(20, Math.abs(p.x - q.x)), anchor: sc.idx(mid), win: winIdx() };
-      if (mode !== 'pinch') { if (mode) end(); begin('pinch'); }
-      start.d = Math.max(20, Math.abs(p.x - q.x));
+      if (mode !== 'pinch') begin('pinch');
       moved = true;
     }
   });
@@ -654,7 +678,10 @@ export function createChronicle(root, h) {
       h.moveYear(Math.max(last[1].from, Math.min(last[1].to, y)));
       return;
     }
-    if (mode === 'pinch' && pts.size >= 2) {
+    if (mode === 'pinch') {
+      // 아이패드 Safari는 두 손가락을 gesture 이벤트로도 보낸다. 둘이 서로 다른 기준으로 창을 옮기면 떨리므로
+      // gesture가 오면 그쪽만 쓴다. 한 손가락만 남아도 다 뗄 때까지 아무것도 옮기지 않는다(뜻밖의 옆 밀기 막기).
+      if (gStart || pts.size < 2) return;
       const [p, q] = [...pts.values()];
       const d = Math.max(20, Math.abs(p.x - q.x));
       const span0 = start.win[1] - start.win[0];
@@ -684,13 +711,7 @@ export function createChronicle(root, h) {
   const up = (e) => {
     if (!pts.has(e.pointerId)) return;
     pts.delete(e.pointerId);
-    if (pts.size === 0) end();
-    else if (mode === 'pinch' && pts.size === 1) {
-      // 한 손가락만 남으면 거기서부터 옆으로 옮기기
-      const [p] = [...pts.values()];
-      end();
-      start = { x: p.x, y: p.y, win: winIdx() };
-    }
+    if (pts.size === 0 && !gStart) end();
   };
   root.addEventListener('pointerup', up);
   root.addEventListener('pointercancel', up);
@@ -704,13 +725,14 @@ export function createChronicle(root, h) {
   });
 
   // iPad Safari 두 손가락(제스처 이벤트): pointer가 끊겨도 넓히기·좁히기는 되게
-  let gStart = null;
   root.addEventListener('gesturestart', (e) => {
     if (!last) return;
     e.preventDefault();
     const sc = scaleOf(last[1], width());
+    if (mode === 'year') return; // 노란 선을 끄는 중에는 넓히기 없음
     gStart = { win: winIdx(), anchor: sc.idx(e.clientX - trackLeft()), x: e.clientX - trackLeft() };
-    if (mode !== 'pinch') { if (mode) end(); begin('pinch'); }
+    if (mode !== 'pinch') begin('pinch');
+    moved = true;
   });
   root.addEventListener('gesturechange', (e) => {
     if (!gStart || !last) return;
@@ -722,6 +744,8 @@ export function createChronicle(root, h) {
     setWin(a, a + span1);
   });
   root.addEventListener('gestureend', () => { gStart = null; if (mode === 'pinch' && !pts.size) end(); });
+  // 손가락이 화면 밖으로 나가 pointerup이 안 오는 경우를 위해: 모든 손을 떼면 끝
+  root.addEventListener('touchend', (e) => { if (!e.touches.length && mode && !gStart) { pts.clear(); end(); } });
 
   // 휠: 옆으로 굴리기(또는 shift) = 옮기기, ctrl+휠(트랙패드 두 손가락 벌리기) = 넓히기·좁히기, 위아래 = 보통 스크롤
   let wheelTimer = 0;
