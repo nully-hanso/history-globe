@@ -707,46 +707,108 @@ function moreBtn(icon, name, sub, fn, label) {
   const b = el('button', 'qmore-btn');
   b.type = 'button';
   if (label) b.setAttribute('aria-label', label);
-  b.append(el('span', 'qmore-icon', icon), el('span', 'qmore-name', name), el('span', 'qmore-sub', sub));
+  const ic = el('span', 'qmore-icon');
+  if (typeof icon === 'string') ic.textContent = icon; else ic.appendChild(icon);
+  b.append(ic, el('span', 'qmore-name', name), el('span', 'qmore-sub', sub));
   b.addEventListener('click', fn);
   return b;
 }
 function totalCards() { return D.countries.length + D.landmarks.length + D.people.length; }
+/** 갈래 카드 그림: 이모지 대신 그 갈래에서 모을 진짜 카드 그림(국기·건물·얼굴) */
+const MODE_ART = { flag: ['KR', 'FR', 'BR'], capital: ['JP'], landmark: 'eiffel-tower', person: 'p-sejong' };
+function modeArt(id) {
+  const art = el('span', `qmode-art a-${id}`);
+  art.setAttribute('aria-hidden', 'true');
+  if (id === 'flag') {
+    MODE_ART.flag.forEach((iso, k) => art.appendChild(flagNode(iso, `qmode-flag f${k}`)));
+  } else if (id === 'capital') {
+    art.appendChild(flagNode(MODE_ART.capital[0], 'qmode-flag f1'));
+    const pin = svgEl('svg', { viewBox: '0 0 24 32', class: 'qmode-pin' });
+    pin.appendChild(svgEl('path', { d: 'M12 1C6 1 1.5 5.4 1.5 11.2 1.5 19 12 31 12 31s10.5-12 10.5-19.8C22.5 5.4 18 1 12 1z' }));
+    pin.appendChild(svgEl('circle', { cx: 12, cy: 11, r: 4.2, class: 'qmode-pin-dot' }));
+    art.appendChild(pin);
+  } else if (id === 'landmark') {
+    const l = landmarkBy(MODE_ART.landmark) || D.landmarks[0];
+    art.appendChild(imgNode(l ? landmarkPic(l) : null, 'qmode-pic', ''));
+  } else {
+    const p = personBy(MODE_ART.person) || D.people[0];
+    if (p) art.appendChild(faceNode(p, 'qmode-face'));
+  }
+  return art;
+}
+/** 갈래마다 모은 카드 수 (국기·수도는 같은 나라 카드) */
+function modeGot(id) {
+  if (id === 'flag' || id === 'capital') return [store.cards.country.length, D.countries.length];
+  if (id === 'landmark') return [store.cards.landmark.length, D.landmarks.length];
+  return [store.cards.person.length, D.people.length];
+}
+/** 작은 선 그림 아이콘(처음으로 단추와 같은 굵기) */
+function lineIcon(name) {
+  const s = svgEl('svg', { viewBox: '0 0 24 24', class: 'qline-ico', 'aria-hidden': 'true' });
+  const P = {
+    cards: ['M8 3.5h9.5a1.5 1.5 0 0 1 1.5 1.5v13', 'M5 7h9.5A1.5 1.5 0 0 1 16 8.5v11A1.5 1.5 0 0 1 14.5 21H5a1.5 1.5 0 0 1-1.5-1.5v-11A1.5 1.5 0 0 1 5 7z'],
+    note: ['M6 3.5h11.5A1.5 1.5 0 0 1 19 5v14.5a1.5 1.5 0 0 1-1.5 1.5H6z', 'M6 3.5v17.5', 'M10 8.5h5.5', 'M10 12.5h5.5'],
+    star: ['M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z'],
+  }[name] || [];
+  for (const d of P) s.appendChild(svgEl('path', { d, fill: 'none', stroke: 'currentColor', 'stroke-width': 2.2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+  return s;
+}
 function home() {
   const main = screen('is-home');
   const wrap = el('div', 'qhome');
   pendingPick(wrap);
+  const htop = el('div', 'qhero');
+  const ht = el('h2', 'qhero-title');
+  ht.append(el('span', 'qhero-text', '퀴즈'));
+  const logo = document.createElement('img');
+  logo.className = 'qhero-logo'; logo.alt = ''; logo.src = versioned('app/home/quiz.webp');
+  ht.appendChild(logo);
+  htop.appendChild(ht);
+  wrap.appendChild(htop);
+
+  // 오늘의 문제: 카드 다섯 장(뒷면)이 오늘 풀 문제. 다 풀면 앞면(별)으로
   const daily = el('section', 'qdaily');
   const done = store.daily === today();
+  const fan = el('div', `qdaily-fan${done ? ' done' : ''}`);
+  fan.setAttribute('aria-hidden', 'true');
+  for (let k = 0; k < 5; k++) fan.appendChild(el('span', 'qdaily-card', done ? '★' : '?'));
   const dtext = el('div', 'qdaily-text');
-  dtext.append(el('p', 'qkicker', '오늘의 문제'), el('h2', 'qdaily-title', done ? '오늘 문제를 다 풀었어요! ⭐' : '오늘의 문제 5개'),
+  dtext.append(el('h2', 'qdaily-title', done ? '오늘 문제를 다 풀었어요!' : '오늘의 문제 5개'),
     el('p', 'qdaily-sub', done ? '내일 새 문제가 나와요. 아래에서 더 풀어 볼까요?' : '다 풀면 스티커를 하나 받아요.'));
   const dueN = dueCount(store.srs, poolsFor('mix'), Date.now());
   if (dueN) dtext.appendChild(el('p', 'qdaily-due', `🔁 다시 볼 때가 된 문제 ${dueN}개가 먼저 나와요.`));
-  daily.appendChild(dtext);
-  if (!done) daily.appendChild(btn('qbtn big', '시작하기', () => play('mix', 5, `daily-${today()}`, true)));
+  daily.append(fan, dtext);
+  if (!done) daily.appendChild(btn('qbtn big qdaily-go', '시작하기', () => play('mix', 5, `daily-${today()}`, true)));
   wrap.appendChild(daily);
 
   const grid = el('div', 'qmodes');
   for (const m of MODES) {
-    const b = el('button', 'qmode');
+    const b = el('button', `qmode m-${m.id}`);
     b.type = 'button';
-    b.append(el('span', 'qmode-icon', m.icon), el('span', 'qmode-name', m.name), el('span', 'qmode-desc', m.desc));
+    const [got, all] = modeGot(m.id);
+    const meter = el('span', 'qmode-meter');
+    const bar = el('span', 'qmode-bar');
+    const fill = el('span', 'qmode-fill');
+    fill.style.width = `${all ? Math.round((got / all) * 100) : 0}%`;
+    bar.appendChild(fill);
+    meter.append(bar, el('span', 'qmode-got', `${got}/${all}`));
+    b.append(modeArt(m.id), el('span', 'qmode-name', m.name), el('span', 'qmode-desc', m.desc), meter);
+    b.setAttribute('aria-label', `${m.name}: ${m.desc}. 카드 ${all}장 중 ${got}장 모았어요`);
     b.addEventListener('click', () => play(m.id, 10));
     grid.appendChild(b);
   }
   wrap.appendChild(grid);
+  wrap.appendChild(el('p', 'qnote', '10문제 중 7개 이상 맞히면 스티커를 하나 골라요.'));
 
   const got = store.cards.country.length + store.cards.landmark.length + store.cards.person.length;
   const more = el('div', 'qmore');
   more.append(
     // 퀴즈로 모은 카드는 카드 도감에서 본다(퀴즈 안 '카드 모음' 페이지는 카드 도감으로 합침)
-    moreBtn('🃏', '카드 도감', `퀴즈로 ${got} / ${totalCards()}장`, () => { location.href = 'cards.html'; }, `카드 도감, 퀴즈로 ${got}장 모았어요`),
-    moreBtn('📒', '오답노트', store.wrong.length ? `${store.wrong.length}개` : '비어 있어요', noteBook, `오답노트, ${store.wrong.length}개`),
-    moreBtn('⭐', '스티커 책', `${store.picks.length + store.stickers.length}개`, stickerBook, '스티커 책'),
+    moreBtn(lineIcon('cards'), '카드 도감', `퀴즈로 ${got} / ${totalCards()}장`, () => { location.href = 'cards.html'; }, `카드 도감, 퀴즈로 ${got}장 모았어요`),
+    moreBtn(lineIcon('note'), '오답노트', store.wrong.length ? `${store.wrong.length}개` : '비어 있어요', noteBook, `오답노트, ${store.wrong.length}개`),
+    moreBtn(lineIcon('star'), '스티커 책', `${store.picks.length + store.stickers.length}개`, stickerBook, '스티커 책'),
   );
   wrap.appendChild(more);
-  wrap.appendChild(el('p', 'qnote', '10문제 중 7개 이상 맞히면 스티커를 하나 골라요.'));
   main.appendChild(wrap);
 }
 
@@ -767,13 +829,21 @@ function play(mode, n, seed, isDaily = false) {
   }
   let stage = null;
 
+  // 위 줄: 이번 판 문제 수(base)만큼 작은 카드 칸. 다시 묻는 문제는 칸을 늘리지 않고 '다시' 표만 단다
+  const marks = []; // base 문제마다 true(맞음)/false(틀림)
   function head() {
     const h = el('div', 'qprogress');
-    h.append(btn('qquit', '✕', quit, '퀴즈 그만하기'), el('span', 'qcount', `${i + 1} / ${qs.length}`));
-    const dots = el('div', 'qdots');
-    dots.setAttribute('aria-hidden', 'true');
-    qs.forEach((_, k) => dots.appendChild(el('span', `qdot${k < i ? ' done' : ''}${k === i ? ' now' : ''}`, k < i ? '★' : '')));
-    h.appendChild(dots);
+    const q = qs[i];
+    const pos = Math.min(marks.length, base - 1);
+    h.append(btn('qquit', '✕', quit, '퀴즈 그만하기'));
+    const slots = el('div', 'qdots');
+    slots.setAttribute('aria-hidden', 'true');
+    for (let k = 0; k < base; k++) {
+      const st = k < marks.length ? (marks[k] ? ' done right' : ' done wrong') : (k === marks.length && !q.retry ? ' now' : '');
+      slots.appendChild(el('span', `qdot${st}`, k < marks.length ? (marks[k] ? '★' : '') : ''));
+    }
+    h.appendChild(slots);
+    h.appendChild(q.retry ? el('span', 'qcount is-retry', '다시 풀기') : el('span', 'qcount', `${pos + 1} / ${base}`));
     return h;
   }
 
@@ -798,7 +868,14 @@ function play(mode, n, seed, isDaily = false) {
     stage = el('section', `qstage k-${q.kind}`);
     // 왼쪽 칸(그림)만 뒤집혀 정답 카드가 된다. 위 줄·보기 칸은 그대로 있다.
     const left = el('div', 'qq-left');
-    left.appendChild(questionPic(q));
+    const pic = questionPic(q);
+    // 문제 그림 = 이름을 가린 카드 앞면. 답하면 뒤집혀 이름이 드러난다
+    if (q.kind !== 'capital') {
+      const tag = el('span', 'qq-name', '?');
+      tag.setAttribute('aria-hidden', 'true');
+      pic.appendChild(tag);
+    }
+    left.appendChild(pic);
     const side = el('div', 'qq-side');
     if (q.retry) side.appendChild(el('p', 'qretry', '🔁 아까 틀린 문제예요. 다시 풀어 봐요!'));
     const ask = el('h2', 'qask', q.ask);
@@ -830,6 +907,7 @@ function play(mode, n, seed, isDaily = false) {
         // 같은 판 다시 묻기: 기억 기록은 그대로(10분 뒤 다음 판에서 또 나온다), 맞히면 카드만 모은다
         if (right) collect(q.card);
       } else {
+        marks.push(right);
         if (right) { score++; rightCards.push(q.card); collect(q.card); }
         if (!seen.some((x) => x.kind === q.card.kind && x.id === q.card.id)) seen.push({ ...q.card, right });
         noteResult(q.kind, q.id, right);
@@ -885,10 +963,17 @@ function play(mode, n, seed, isDaily = false) {
     const main = screen('is-result');
     const card = el('section', 'qresult');
     card.appendChild(el('p', 'qkicker', isDaily ? '오늘의 문제' : mode === 'note' ? '오답노트 다시 풀기' : '결과'));
+    // 큰 숫자(첫 화면 제목과 같은 주황 글씨) + 같은 뜻의 문장
+    const big = el('p', 'qresult-big');
+    big.setAttribute('aria-hidden', 'true');
+    big.append(el('span', 'qresult-n', String(score)), el('span', 'qresult-of', `/ ${base}`));
+    card.appendChild(big);
     card.appendChild(el('h2', 'qresult-score', `${base}문제 중 ${score}개 맞혔어요`));
     const stars = Math.round((score / base) * 5);
-    const sr = el('p', 'qstars', '★'.repeat(stars) + '☆'.repeat(5 - stars));
+    const sr = el('p', 'qstars');
+    for (let k = 0; k < 5; k++) sr.appendChild(el('span', `qstar${k < stars ? ' on' : ''}`, '★'));
     sr.setAttribute('aria-label', `별 5개 중 ${stars}개`);
+    sr.setAttribute('role', 'img');
     card.appendChild(sr);
     let earn = false;
     if (isDaily && store.daily !== today()) { store.daily = today(); saveStore(); earn = true; }
