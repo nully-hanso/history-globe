@@ -395,7 +395,8 @@
 .hcard-related { display: flex; flex-direction: column; gap: calc(var(--w) * 0.03); margin-top: calc(var(--w) * 0.05); }
 .hcard-related:empty { display: none; }
 .hcard-relgroup { display: flex; flex-wrap: wrap; gap: calc(var(--w) * 0.016); }
-.hcard-related-t { width: 100%; font-size: calc(var(--w) * 0.03); font-weight: 800; color: var(--ink-dim); }
+/* 묶음 제목은 화면에 쓰지 않고(읽기 글로만), 묶음 사이는 가는 줄로 나눈다 */
+.hcard-relgroup + .hcard-relgroup { border-top: 1px dashed rgba(42, 36, 25, 0.16); padding-top: calc(var(--w) * 0.03); }
 .hcard-rel {
   --to: #8a7d66;
   display: flex; flex-direction: column; align-items: flex-start;
@@ -404,7 +405,7 @@
   box-shadow: 0 0 0 1.5px rgba(42, 36, 25, 0.14) inset, calc(var(--w) * 0.012) 0 0 0 var(--to) inset;
   border-radius: calc(var(--w) * 0.018) !important;
   padding: 0.5em 0.85em 0.5em 1.1em !important;
-  min-height: calc(var(--w) * 0.09);
+  min-height: calc(var(--w) * 0.075);
   animation: hcard-pop 0.5s ease-out;
 }
 .hcard-rel.to-person { --to: #c4572f; }
@@ -412,7 +413,13 @@
 .hcard-rel.to-nation { --to: #2c7a6c; }
 .hcard-rel.to-place  { --to: #8a6d1f; }
 .hcard-rel:active { transform: scale(0.96); }
-.hcard-rel-w { font-size: calc(var(--w) * 0.024); color: var(--to); font-weight: 700; }
+.hcard-rel { position: relative; -webkit-touch-callout: none; user-select: none; }
+.hcard-rel-tip {
+  position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%);
+  background: #2a2419; color: #fffaf0; white-space: nowrap; pointer-events: none; z-index: 3;
+  font-size: calc(var(--w) * 0.028); font-weight: 700; padding: 0.35em 0.7em; border-radius: 0.6em;
+  animation: hcard-pop 0.25s ease-out;
+}
 .hcard-rel-n { font-size: calc(var(--w) * 0.033); font-weight: 800; line-height: 1.25; }
 
 /* 보이지 않는 면은 누르지 못하게(뒷면이 앞면 단추를 가로채지 않게) */
