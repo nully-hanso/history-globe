@@ -211,9 +211,12 @@ export function createTimeline(els, init, cb) {
   function drawDetail() {
     const { ctx, w, h } = setupCanvas(detailCanvas);
     const x0 = PAD, x1 = w - PAD;
+    // 얇은 모양(높이 70 미만, 지구본 보기 두 줄의 아래 줄): 시대 띠 없이 길·눈금·연도 글자만(눈금자)
+    const thin = h < 70;
     const bandY = 6, bandH = 28;
-    const trackY = 54;
+    const trackY = thin ? 14 : 54;
     // 시대 띠
+    if (!thin) {
     ctx.font = `700 14px ${FONT}`;
     ctx.textBaseline = 'middle';
     ctx.textAlign = 'center';
@@ -234,6 +237,7 @@ export function createTimeline(els, init, cb) {
         ctx.fillText(e.name, (a + b) / 2, bandY + bandH / 2 + 1);
       }
     });
+    }
     // 길
     ctx.fillStyle = 'rgba(150, 178, 225, 0.18)';
     roundRect(ctx, x0, trackY - 3, x1 - x0, 6, 3);
@@ -253,7 +257,7 @@ export function createTimeline(els, init, cb) {
         ctx.stroke();
       }
     }
-    ctx.font = `500 13px ${FONT}`;
+    ctx.font = `${thin ? 600 : 500} 13px ${FONT}`;
     ctx.textBaseline = 'alphabetic';
     for (const y of tickYears(win.from, win.to, step)) {
       const x = dtX(y);
@@ -267,7 +271,7 @@ export function createTimeline(els, init, cb) {
       if (x - tw / 2 < 2 || x + tw / 2 > w - 2) continue;
       ctx.fillStyle = 'rgba(215, 228, 250, 0.75)';
       ctx.textAlign = 'center';
-      ctx.fillText(label, x, h - 8);
+      ctx.fillText(label, x, h - (thin ? 4 : 8));
     }
   }
 

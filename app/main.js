@@ -768,6 +768,7 @@ function setView(mode, save = true) {
   if (save) { try { localStorage.setItem(VIEW_KEY, viewMode); } catch (e) { /* 이번만 */ } }
   if (!selection && panel) showIdle(false);
   if (globe) { syncRunning(); if (viewMode === 'globe') { layout(); requestUpdate(); } }
+  if (timeline) timeline.resize(); // 지구본 보기는 막대 두 줄, 연표는 한 줄: 캔버스 크기가 바뀐다
   renderList();
 }
 
