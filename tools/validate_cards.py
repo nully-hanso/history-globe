@@ -14,7 +14,7 @@ import sys
 sys.dont_write_bytecode = True
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from cards_lib import (ALIVE_RELS, CARDS, IMAGE_KINDS, NO_ALTER_LICENSES, IMAGE_USES, LICENSES, MORE_KINDS, PREFIX, REGIONS, RELS, ROOT,  # noqa
+from cards_lib import (ALIVE_RELS, BEFORE_DEATH_RELS, CARDS, IMAGE_KINDS, NO_ALTER_LICENSES, IMAGE_USES, LICENSES, MORE_KINDS, PREFIX, REGIONS, RELS, ROOT,  # noqa
                        load, load_cards)
 
 ID_RE = re.compile(r"^[a-z]-[a-z0-9]+(-[a-z0-9]+)*$")
@@ -176,7 +176,9 @@ def validate(cards):
             cw, tw = c.get("when") or {}, tgt.get("when") or {}
             if ln.get("check"):
                 W.append(f"{cid} → {to}: 확인할 링크 — {ln['check']}")
-            sink = W if (ln.get("note") or ln.get("check")) else E
+            # 산 때와 맞지 않는 연결은 note로 넘기지 않는다: 사실에 맞는 rel(paved·began 등)로 바꾼다.
+            # 사용자 확인을 기다리는 check만 경고로 둔다.
+            sink = W if ln.get("check") else E
             if rel == "related" and not ln.get("note"):
                 E.append(f"{cid}: related 링크({to})에는 어떻게 이어지는지 note가 있어야 해요")
             if rel in ALIVE_RELS and t == "person" and tgt["type"] == "event" and tw.get("from") is not None:
@@ -185,6 +187,12 @@ def validate(cards):
                     sink.append(f"{cid}: 태어나기 전({cw['from']}) 사건 {to}({y})에 {rel}")
                 if cw.get("to") is not None and y > cw["to"]:
                     sink.append(f"{cid}: 죽은 뒤({cw['to']}) 사건 {to}({y})에 {rel}")
+            if rel in BEFORE_DEATH_RELS and t == "person" and tgt["type"] == "event" and tw.get("from") is not None:
+                y = tw["from"]
+                if cw.get("from") is not None and y < cw["from"]:
+                    sink.append(f"{cid}: 태어나기 전({cw['from']}) 사건 {to}({y})에 {rel}")
+                if cw.get("to") is None or y <= cw["to"]:
+                    sink.append(f"{cid}: {rel}는 사건 {to}({y}) 전에 세상을 떠난 인물만 써요. 살아 있었으면 led·took_part")
             if rel in ("founded", "ruled") and tw.get("from") is not None:
                 b, d = cw.get("from"), cw.get("to")
                 nf, nt = tw["from"], tw.get("to") or 9999

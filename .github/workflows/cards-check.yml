@@ -1,4 +1,4 @@
-name: 카드 검사
+name: 카드·빌드 검사
 
 on:
   push:
@@ -15,6 +15,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: 빌드 번호가 version.json과 모든 화면에서 같은지
+        run: python3 -I tools/bump_build.py --check
       - name: 카드 검사 (오류가 있으면 실패)
         run: python3 -I tools/validate_cards.py -q
       - name: 옛 형식 파일을 손으로 고쳤는지, 카드와 맞는지

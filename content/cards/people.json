@@ -1542,7 +1542,7 @@
     "links": [
       {
         "to": "e-samguk-unification-676",
-        "rel": "took_part",
+        "rel": "paved",
         "note": "삼국 통일 전쟁을 이끌고 673년에 세상을 떠남. 통일 완성(676) 전"
       },
       {
@@ -16062,7 +16062,7 @@
     "links": [
       {
         "to": "e-magellan-voyage-1522",
-        "rel": "led",
+        "rel": "began",
         "note": "1519년 출발과 항해를 이끌었지만, 한 바퀴를 마치기 전인 1521년 필리핀에서 세상을 떠났어요"
       },
       {

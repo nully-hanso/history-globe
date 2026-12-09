@@ -1,4 +1,4 @@
-// 앱 설정. BUILD 값은 index.html의 `const BUILD`가 하나뿐인 원본이다.
+// 앱 설정. BUILD 값의 원본은 version.json, HTML의 `const BUILD`는 tools/bump_build.py가 퍼뜨린다.
 
 export const BUILD = globalThis.HG_BUILD || 'dev';
 

@@ -3,6 +3,10 @@
 `data/`의 국경 조각, 목록, 한국어 이름, 지형 그림을 만드는 스크립트입니다.
 화면이 실행될 때는 외부 호출이 없고, 여기서 미리 만든 파일만 읽습니다.
 
+## 빌드 번호 올리기 (`bump_build.py`)
+
+배포할 때 `python3 -I tools/bump_build.py` 한 번이면 `version.json`과 BUILD를 쓰는 모든 화면 HTML(지금 index·home·cards·quiz)이 함께 다음 번호(한국 날짜 `YYYY.MM.DD-N`)로 바뀝니다. 손으로 다섯 곳을 고치지 않습니다. `--set 번호`로 직접 정하고, `--sync`는 version.json 값을 다시 퍼뜨리기만, `--check`는 CI가 돌리는 불일치 검사입니다(하나라도 다르면 실패 → 아이패드가 옛 화면을 보는 일을 막음).
+
 ## 한 번에 다시 만들기
 
 프로젝트 폴더(`history-globe/`)에서:

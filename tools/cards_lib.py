@@ -32,11 +32,16 @@ RELS = {
     "kept": ({"person"}, {"event", "place"}, "지켰어요", "지킨 사람"),
     "honored_in": ({"person"}, {"event", "place"}, "기려졌어요", "기린 사람"),
     "from": ({"person"}, {"nation"}, "이 나라 사람이에요", "이 나라 사람"),
+    # 2026-12-09 추가: 사건이 끝나기 전에 세상을 떠난 인물을 빼지 않고 잇기
+    "paved": ({"person"}, {"event"}, "바탕을 놓았어요", "바탕을 놓은 사람"),
+    "began": ({"person"}, {"event"}, "처음에 이끌었어요", "처음에 이끈 사람"),
     "related": ({"person", "event", "place", "nation"}, {"person", "event", "place", "nation"},
                 "이어져 있어요", "이어져 있어요"),
 }
 # 인물이 살아 있을 때 일어난 일이어야 하는 관계
 ALIVE_RELS = {"led", "took_part", "made", "opposed", "lived_through", "in_reign"}
+# 사건(카드의 해)보다 먼저 세상을 떠난 인물만 쓰는 관계. 살아 있었으면 led·took_part를 쓴다
+BEFORE_DEATH_RELS = {"paved", "began"}
 LICENSES = {"public-domain", "CC0", "CC BY 4.0", "CC BY-SA 4.0", "CC BY 3.0", "CC BY-SA 3.0", "CC BY 2.0",
             "CC BY-SA 2.0", "CC BY-ND 4.0", "CC BY-NC-ND 4.0", "공공누리 제1유형", "공공누리 제2유형",
             "공공누리 제3유형", "공공누리 제4유형", "Attribution only", "own"}
