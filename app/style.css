@@ -1899,5 +1899,6 @@ a.home-btn:active { background: var(--hg-night-3); }
   }
   .app:not(.mode-list) .readout .ro-era { display: block; margin-bottom: 4px; font-size: 16px; font-weight: 700; color: var(--hg-on-night-soft); }
   .app:not(.mode-list) .cards.evbar { top: 84px; }
+  .app:not(.mode-list) .top .meta { grid-column: 3; } /* 해가 빠진 가운데 칸을 비워 두고 단추 묶음은 오른쪽 끝에 */
   .app:not(.mode-list):has(.readout .ro-era) .cards.evbar { top: 106px; }
 }

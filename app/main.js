@@ -1047,18 +1047,14 @@ function layout() {
   const h = gEl.clientHeight;
   const nav = $('cards').getBoundingClientRect();
   const sr = stage.getBoundingClientRect();
-  let ox = 0;
+  const ox = 0;
   let oy = 0;
   if (stage.clientHeight > stage.clientWidth) {
     // 세로: 지구본 칸은 패널 위쪽만(CSS). 위의 대륙 버튼 줄만큼 조금 아래로
     oy = (nav.bottom - sr.top) / 2;
-  } else {
-    // 가로: 왼쪽 사건 버튼 줄, 오른쪽 설명 패널 → 그 사이 가운데.
-    // 낮은 가로 폰에선 버튼 줄이 위에 가로로 눕는다(CSS) → 왼쪽 자리를 차지하지 않는다
-    // 옆 창은 지구본 위에 떠서 열린다(창이 열고 닫혀도 지구본이 옮겨 가지 않게). 그래서 왼쪽 버튼 줄만 비킨다
-    const left = nav.height > nav.width ? nav.right - sr.left : 0;
-    ox = left / 2;
   }
+  // 가로: 지구본은 화면 한가운데(2026-12-09 한소쌤 '조금 오른쪽으로 치우쳐 있다'). 예전엔 왼쪽 사건 목록만큼 오른쪽으로 비켰다.
+  // 옆 창은 지구본 위에 떠서 열리므로 여기서 비키지 않는다.
   globe.resize(w, h, ox, oy);
   stage.style.setProperty('--globe-cx', `${(w / 2 + ox).toFixed(0)}px`); // 상태 글자를 지구본 가운데에
   timeline.resize();
