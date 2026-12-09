@@ -331,9 +331,19 @@ export function createGlobe(container, handlers) {
     scheduleLayout(40); // globe.gl이 다음 틱에 CSS2D 객체를 만든 뒤
   }
 
+  // 핀 진하기(ev.fade 0~1): 그해에 가까운 사건일수록 진하게, 보이는 범위 끝으로 갈수록 흐리게(뚝 생기고 사라지지 않게)
+  function applyFade(events) {
+    for (const ev of events) {
+      const pin = pins.get(ev.id);
+      if (!pin) continue;
+      const f = Number.isFinite(ev.fade) ? ev.fade : 1;
+      pin.el.style.opacity = f >= 0.999 ? '' : String(Math.max(0.35, f).toFixed(2));
+    }
+  }
+
   function setEvents(events) {
     const next = new Set(events.map((e) => e.id));
-    if (sameIds(pinIds, next)) return;
+    if (sameIds(pinIds, next)) { applyFade(events); return; }
     pinIds = next;
     // 이름을 보일지·어디에 둘지는 layoutLabels가 겹침을 보고 정한다
     pinList = events.map((ev) => {
@@ -343,6 +353,7 @@ export function createGlobe(container, handlers) {
       pin.lng = ev.lng;
       return pin;
     });
+    applyFade(events);
     pushHtml();
   }
 
@@ -589,8 +600,16 @@ export function createGlobe(container, handlers) {
     cam.updateProjectionMatrix();
   }
 
+  // 세로로 긴 칸: 지구본 크기는 칸 높이를 따르므로(세로 시야각), 폭보다 많이 높으면 시야각을 넓혀
+  // 지구본이 폭에 맞는 크기로 보이게 한다(옆 창이 위에 떠서 열리므로 칸은 화면 아래까지 길다)
+  let baseFov = 0;
   function resize(w, h, offsetX, offsetY = 0) {
     g.width(w).height(h).globeOffset([offsetX, offsetY]);
+    const cam = g.camera();
+    if (!baseFov) baseFov = cam.fov;
+    const ref = Math.min(h, w * 1.0);
+    const fov = 2 * Math.atan(Math.tan((baseFov * Math.PI) / 360) * (h / ref)) * (180 / Math.PI);
+    if (Math.abs(cam.fov - fov) > 0.01) { cam.fov = fov; cam.updateProjectionMatrix(); }
   }
 
   // 카메라 움직임 알림: globe.gl onZoom은 하나만 받으므로 여기서 나눠 준다

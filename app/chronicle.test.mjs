@@ -1,7 +1,7 @@
 // 실행: node app/chronicle.test.mjs
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { layoutLanes, bandCaps, importance, linkDegrees, withGwa, BANDS } from './chronicle.js';
+import { layoutLanes, layoutKinds, bandCaps, importance, linkDegrees, withGwa, BANDS, FILTERS } from './chronicle.js';
 import { cardSpan } from './cardsdata.js';
 
 const raw = JSON.parse(readFileSync(new URL('../data/cards.json', import.meta.url)));
@@ -78,4 +78,15 @@ assert.equal(withGwa('USA'), 'USA와');
 // 생몰년이 없으면 시대 기간
 assert.deepEqual(cardSpan({ when: { from: null, to: null }, tags: ['era:goryeo'] }, raw.tags), [raw.tags['era:goryeo'].from, raw.tags['era:goryeo'].to]);
 assert.deepEqual(cardSpan({ when: { from: null, to: 1450 } }), [1450, 1450]);
+// 갈래 줄: 나라·인물·사건 줄에 모든 지역이 섞인다. 지역끼리면 갈래 안이 지역 작은 줄로 나뉜다
+const kinds = layoutKinds(cards, win, 800, raw.tags, { degree });
+checkLanes(kinds.map((k) => ({ ...k, region: k.region })), 800);
+assert.deepEqual(kinds.map((k) => k.region), BANDS.map((b) => b[0]).filter((id) => kinds.some((k) => k.region === id)));
+const kindRegions = new Set(kinds.find((k) => k.region === 'person').bands[0].items.map((it) => it.card.where.region));
+assert.ok(kindRegions.size > 1, '인물 줄에 여러 지역 인물');
+const byRegion = layoutKinds(cards, win, 800, raw.tags, { degree, sort: 'region' });
+checkLanes(byRegion, 800);
+for (const k of byRegion) for (const b of k.bands) for (const it of b.items) assert.equal(it.card.where.region, b.region);
+for (const k of byRegion) assert.equal(k.total, k.bands.reduce((s, b) => s + b.items.length + b.hidden.length, 0));
+assert.ok(!FILTERS.some((f) => f[0] === 'song'), '노래 속 인물 거르개는 뺐다');
 console.log(`chronicle: 줄 ${lanes.length}, 놓은 카드 ${ids.length}, 넓게 ${placed(wide).length}/${placed(wide).length + hidden(wide).length} — 통과`);
