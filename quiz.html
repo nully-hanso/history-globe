@@ -26,7 +26,7 @@
       s.type = 'importmap';
       s.textContent = JSON.stringify(map);
       document.head.appendChild(s);
-      ['app/style.css', 'app/card.css', 'app/quiz.css'].forEach(function (h) {
+      ['app/tokens.css', 'app/style.css', 'app/card.css', 'app/quiz.css'].forEach(function (h) {
         var css = document.createElement('link');
         css.rel = 'stylesheet';
         css.href = h + v;
@@ -36,6 +36,7 @@
   </script>
 </head>
 <body class="qbody">
+  <div class="stars qstars" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="qapp">
     <header class="qtop">
       <a class="home-btn" href="home.html" aria-label="처음으로"><svg class="home-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.2 12 4l8.5 7.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10v9.2c0 .5.4.8.8.8H10v-5.2h4V20h3.2c.4 0 .8-.3.8-.8V10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg><span class="btn-label">처음으로</span></a>

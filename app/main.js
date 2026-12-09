@@ -402,8 +402,8 @@ function peekFor(id) {
 function cardActions(id) {
   const c = data.cardById(id);
   if (!c) return null;
-  const out = [{ label: '🃏 큰 카드로 보기', primary: true, onClick: () => openCard(c.id) }];
-  if (hasModel(c)) out.push({ label: '🧊 3D로 돌려 보기', onClick: () => modelViewer.open(c) });
+  const out = [{ label: '큰 카드로 보기', primary: true, onClick: () => openCard(c.id) }];
+  if (hasModel(c)) out.push({ label: '3D로 돌려 보기', onClick: () => modelViewer.open(c) });
   return out;
 }
 
@@ -863,7 +863,7 @@ function showCardInPanel(c) {
   const actions = cardActions(c.id) || [];
   const w = c.where;
   if (w && Number.isFinite(w.lat) && Number.isFinite(w.lng)) {
-    actions.splice(1, 0, { label: '🌏 지구본에서 보기', onClick: () => showCardOnGlobe(c) });
+    actions.splice(1, 0, { label: '지구본에서 보기', onClick: () => showCardOnGlobe(c) });
   }
   panel.show({
     key: `c:${c.id}`,
@@ -991,7 +991,7 @@ function openClusterPop(ids, pt) {
   const zoom = document.createElement('button');
   zoom.type = 'button';
   zoom.className = 'cluster-zoom';
-  zoom.textContent = '🔍 가까이 보기';
+  zoom.textContent = '가까이 보기';
   zoom.addEventListener('click', () => {
     const lat = pins.reduce((a, p) => a + p.lat, 0) / pins.length;
     const lng = pins.reduce((a, p) => a + p.lng, 0) / pins.length;

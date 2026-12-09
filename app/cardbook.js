@@ -307,7 +307,7 @@ function renderPic(c) {
   // 3D 모형: 그림 칸 안에서 바로 돌린다. '그림으로'·'크게' 단추
   if (hasModel(c)) {
     const bar = el('div', 'cbpic-3dbar');
-    const toggle = el('button', 'cbpic-3d', picMode ? '🧊 3D로 돌려 보기' : '🖼 그림으로');
+    const toggle = el('button', 'cbpic-3d', picMode ? '3D로 돌려 보기' : '그림으로');
     toggle.type = 'button';
     toggle.addEventListener('click', () => { picMode = !picMode; modelFor = null; renderPic(c); });
     bar.append(toggle);
@@ -425,15 +425,15 @@ function renderInfo(c) {
   box.append(relRow);
 
   const acts = el('div', 'cbacts');
-  const openBtn = el('button', 'cardbox-btn primary', '🃏 카드 열기');
+  const openBtn = el('button', 'cardbox-btn primary', '카드 열기');
   openBtn.type = 'button';
   openBtn.addEventListener('click', () => openBig(c, stagePicEl() || openBtn));
   acts.append(openBtn);
   const w = c.where;
   if (w && Number.isFinite(w.lat) && Number.isFinite(w.lng)) {
-    acts.append(linkBtn('🌏 지구본에서 보기', `index.html?view=globe&card=${encodeURIComponent(c.id)}`));
+    acts.append(linkBtn('지구본에서 보기', `index.html?view=globe&card=${encodeURIComponent(c.id)}`));
   }
-  acts.append(linkBtn('📜 연표에서 보기', `index.html?view=list&card=${encodeURIComponent(c.id)}`));
+  acts.append(linkBtn('연표에서 보기', `index.html?view=list&card=${encodeURIComponent(c.id)}`));
   // 퀴즈로 모으는 카드(퀴즈 안 '카드 모음'을 여기로 합침): 모았으면 표시, 아직이면 그 퀴즈로 가는 단추
   const q = quizInfo(c);
   if (q && q.got) box.append(el('p', 'cbquiz-got', '🎯 퀴즈로 모은 카드예요'));

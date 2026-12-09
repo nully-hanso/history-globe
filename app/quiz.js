@@ -512,7 +512,7 @@ function cardBack(ref, box) {
     const head = el('div', 'qcv-head');
     head.append(flagNode(c.iso, 'qflag-sm'), el('h3', 'qcv-title', c.name_ko));
     const chips = el('div', 'qcv-chips');
-    chips.append(el('span', 'qchip', `🏙️ 수도 ${c.capital_ko}`), el('span', 'qchip', `🌏 ${c.region}`));
+    chips.append(el('span', 'qchip', `수도 ${c.capital_ko}`), el('span', 'qchip', `${c.region}`));
     info.append(head, chips, el('p', 'qcv-text', c.kid_text || ''));
     const map = el('div', 'qera');
     map.appendChild(el('p', 'qera-loading', ''));
@@ -546,7 +546,7 @@ function cardBack(ref, box) {
     box.appendChild(head);
     const chips = el('div', 'qcv-chips');
     const era = kEraBy(p.era);
-    if (era) chips.appendChild(el('span', 'qchip', `📜 ${era.name}`));
+    if (era) chips.appendChild(el('span', 'qchip', `${era.name}`));
     if (p.role) chips.appendChild(el('span', 'qchip', p.role));
     if (p.life) chips.appendChild(el('span', 'qchip', p.life));
     box.append(chips, el('p', 'qcv-text', p.kid_text));

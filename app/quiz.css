@@ -1009,3 +1009,103 @@
   .qopt-mark { width: 30px; height: 30px; right: 8px; }
   .qa-row .ghost, .qa-row .next { min-height: 46px; font-size: 18px; }
 }
+
+/* ======================================================================
+   디자인 체계 v1 (2026-12-09, app/tokens.css) — 첫 화면·지구본과 같은 말
+   - 바탕: 그림 대신 밤하늘(남색) + 반짝이는 별. 문제 푸는 동안 덮던 막은 필요 없다
+   - 종이 = 갈래 카드·문제 카드·보기·정답 카드(먹색 글). 귤색 하나 = 지금 칸·주 단추
+   - 단단한 그림자(0 6px 0)·그라데이션 글자·통통 튀는 움직임 걷기. 초록·다홍은 답한 뒤에만
+   ====================================================================== */
+.qbody {
+  --acc: var(--hg-ju); --acc-deep: var(--hg-ju-ink);
+  --ivory: var(--hg-paper); --ivory-2: var(--hg-paper-2); --ivory-edge: var(--hg-paper-line);
+  --toy-ink: var(--hg-ink); --q-ink: var(--hg-ink); --q-ink-soft: var(--hg-ink-soft);
+  --q-right: var(--hg-right); --q-wrong: var(--hg-wrong);
+  background: radial-gradient(ellipse 70% 60% at 50% 42%, var(--hg-night-1) 0%, var(--hg-night-0) 70%) fixed, var(--hg-night-0);
+}
+@media (orientation: portrait) { .qbody { background-image: radial-gradient(ellipse 70% 60% at 50% 42%, var(--hg-night-1) 0%, var(--hg-night-0) 70%); } }
+.qstars { position: fixed; }
+.qapp::before, .qapp:has(.qmain.is-home)::before,
+.qapp:has(.qmain.is-play)::before, .qapp:has(.qmain.is-result)::before, .qapp:has(.qmain.is-list)::before { background: none; }
+.qmore-name, .qmore-sub { text-shadow: none; }
+
+/* 큰 제목: 붓 제목 자리(흰 글 하나) */
+.qhero-title { font-weight: 400; font-size: clamp(52px, 7vw, 76px); }
+.qhero-text { font-family: var(--hg-f-brush); background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--hg-on-night); -webkit-text-stroke: 0; filter: none; }
+.qhero-logo { display: none; }
+
+/* 위 줄 단추: 밤 2색 */
+.qstickers-btn, .qquit, .qback, .qa-row .ghost, .qa-side .ghost, .qrow-small .qbtn, .qmore-icon { box-shadow: none; }
+.qstickers-btn, .qquit, .qback, .qa-row .ghost, .qa-side .ghost, .qrow-small .qbtn { background: var(--hg-night-2); color: var(--hg-on-night); border: 0; }
+.qstickers-btn:active, .qquit:active, .qback:active { background: var(--hg-night-3); }
+.qstickers-btn .qline-ico { color: var(--hg-on-night-soft); }
+
+/* 주 단추 하나: 귤색, 평평하게 */
+.qbtn.big.qdaily-go, .qa-side .next, .qbtn.big:not(.ghost), .qa-row .next { background: var(--hg-ju); color: var(--hg-on-ju); border: 0; box-shadow: none; border-radius: var(--hg-r-m); }
+.qbtn.big.qdaily-go:active, .qa-side .next:active, .qbtn.big:not(.ghost):active { box-shadow: none; filter: brightness(0.95); }
+
+/* 오늘의 문제 */
+.qdaily-sub { color: var(--hg-on-night-soft); }
+.qdaily-due { color: var(--hg-ju); }
+.qdaily-card { background: var(--hg-paper); color: var(--hg-ju-ink); border: 2px solid var(--hg-paper-line); box-shadow: 0 2px 6px rgba(3, 8, 25, 0.35); }
+
+/* 갈래 카드 = 종이, 그림자 하나 */
+.qmode, .m-flag, .m-capital, .m-landmark, .m-person {
+  background: var(--hg-paper); border: 0; border-radius: var(--hg-r-l); box-shadow: var(--hg-lift); color: var(--hg-ink);
+  transition: transform 0.12s var(--hg-ease), background-color 0.12s;
+}
+.qmode:active { transform: translateY(2px); background: var(--hg-paper-2); box-shadow: var(--hg-lift); }
+.qmode:focus-visible { outline: 3px solid var(--hg-ju); }
+.qmode-name { color: var(--hg-ink) !important; }
+.qmode-desc, .qmode-got { color: var(--hg-ink-soft); }
+.qmode-bar { background: var(--hg-paper-line); }
+.qmode-fill { background: var(--hg-ju); }
+.qmode-pic img, .qmode-flag img, .qmode-face { box-shadow: 0 4px 8px rgba(42, 36, 25, 0.2); filter: none; }
+.qmode-pin { fill: var(--hg-seal); filter: none; }
+.qnote, .qnote-lead { color: var(--hg-on-night-soft); }
+.qmore-icon { color: var(--hg-on-night-soft); }
+.qmore-sub { color: var(--hg-on-night-faint); }
+
+/* 문제 화면 */
+.qdot { background: var(--hg-night-2); border: 0; }
+.qdot.now { background: var(--hg-ju); border: 0; box-shadow: none; }
+.qdot.done.right { background: var(--hg-paper); color: var(--hg-right-ink); }
+.qdot.done.wrong { background: var(--hg-wrong); color: var(--hg-ink); }
+.qcount { color: var(--hg-on-night-soft); }
+.qq-pic, .qq-pic.k-landmark { background: var(--hg-paper); border: 0; border-radius: var(--hg-r-l); box-shadow: var(--hg-lift); }
+.qq-flag img { box-shadow: 0 4px 10px rgba(42, 36, 25, 0.2); }
+.qq-name { color: var(--hg-ju-ink); background: var(--hg-paper-2); border: 2px dashed var(--hg-paper-line); }
+.qask { color: var(--hg-on-night); text-shadow: none; }
+.qclue { color: var(--hg-on-night-soft); }
+/* 보기: 종이 단추, 그림자 하나 */
+.qopt { background: var(--hg-paper); color: var(--hg-ink); border: 0; border-radius: var(--hg-r-m); box-shadow: 0 4px 12px rgba(3, 8, 25, 0.35); min-height: 64px; }
+.qopt.pressed { transform: translateY(2px); box-shadow: 0 0 0 4px var(--hg-ju); }
+.qopt.right { background: var(--hg-right); color: var(--hg-ink); box-shadow: 0 0 0 3px var(--hg-paper); animation: none; }
+.qopt.wrong { background: var(--hg-wrong); color: var(--hg-ink); box-shadow: none; }
+.qopt.right:disabled, .qopt.wrong:disabled { color: var(--hg-ink); }
+.qopt.right .qopt-mark { background: var(--hg-paper); color: var(--hg-right-ink); }
+.qopt.wrong .qopt-mark { background: var(--hg-paper); color: var(--hg-wrong-ink); }
+.qopt:disabled { color: var(--hg-ink); }
+.qa-badge.right .qa-mark { background: var(--hg-right); color: var(--hg-ink); animation: none; }
+.qa-badge.wrong .qa-mark { background: var(--hg-night-2); color: var(--hg-wrong); }
+.qcv { border: 0; border-radius: var(--hg-r-l); box-shadow: var(--hg-lift); }
+.qcv-name { background: var(--hg-paper); border-color: var(--hg-paper-line); }
+
+/* 결과·기억노트·스티커판 */
+.qresult-score, .qagain-t { color: var(--hg-on-night); }
+.qstar { color: var(--hg-night-3); }
+.qstar.on { color: var(--hg-ju); filter: none; }
+.qagain-tile { border: 0 !important; box-shadow: var(--hg-lift) !important; }
+.qagain-tile.was-wrong { box-shadow: inset 0 0 0 3px var(--hg-wrong), var(--hg-lift) !important; }
+.qtab { background: var(--hg-night-2); color: var(--hg-on-night-soft); border: 0; }
+.qtab.on { background: var(--hg-on-night); color: var(--hg-night-0); }
+.qtile, .qtile:not(.locked) { background: var(--hg-paper); color: var(--hg-ink); border: 0; box-shadow: var(--hg-lift); }
+.qboard { border: 0; border-radius: var(--hg-r-l); box-shadow: var(--hg-lift); }
+.qtray { background: var(--hg-night-1); border: 0; }
+@media (max-height: 500px) and (orientation: landscape) {
+  .qopt, .qopt.right, .qopt.wrong { box-shadow: none; }
+  .qhero-title { font-size: 40px; }
+}
+/* 통통 튀는 움직임 걷기(축하 꽃가루·별 터짐은 남긴다) */
+.qsticker-new { animation: q-fade 0.3s var(--hg-ease); }
+@keyframes q-fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
