@@ -147,6 +147,12 @@ function flagNode(iso, cls = '') {
   img.decoding = 'async';
   img.draggable = false;
   img.addEventListener('error', () => { img.remove(); emoji(); }, { once: true });
+  // 세로가 긴 국기(네팔)는 칸 폭에 맞추면 칸 위아래로 튀어나온다(2026-12-09 기억노트).
+  // 가로:세로 4:3 틀 높이를 넘지 않게 폭을 줄인다.
+  img.addEventListener('load', () => {
+    const r = img.naturalHeight / img.naturalWidth;
+    if (Number.isFinite(r) && r > 0.75) img.style.width = `${(75 / r).toFixed(1)}%`;
+  }, { once: true });
   img.src = versioned(`app/flags/${iso.toLowerCase()}.svg`);
   box.appendChild(img);
   return box;
@@ -798,7 +804,7 @@ function home() {
   const more = el('div', 'qmore');
   more.append(
     // 퀴즈로 모은 카드는 카드 도감에서 본다(퀴즈 안 '카드 모음' 페이지는 카드 도감으로 합침)
-    moreBtn(lineIcon('cards'), '카드 도감', `퀴즈로 ${got} / ${totalCards()}장`, () => { location.href = 'cards.html'; }, `카드 도감, 퀴즈로 ${got}장 모았어요`),
+    moreBtn(lineIcon('cards'), '카드 도감', `퀴즈로 ${got} / ${totalCards()}장`, () => { location.href = 'cards.html?from=quiz'; }, `카드 도감, 퀴즈로 ${got}장 모았어요`),
     moreBtn(lineIcon('note'), '기억노트', `맞힘 ${knownItems(store.srs, store.wrong).length} · 틀림 ${store.wrong.length}`, () => noteBook(), `기억노트, 헷갈리는 문제 ${store.wrong.length}개`),
     moreBtn(lineIcon('star'), '스티커 책', `${store.picks.length + store.stickers.length}개`, stickerBook, '스티커 책'),
   );

@@ -188,6 +188,20 @@ a.home-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
   }
 }
 
+/* 돌아가기(들어온 화면으로): 처음으로 옆, 같은 높이. 테두리 없는 알약이라 처음으로보다 한 단계 약하다. 폰에서도 글자는 보인다. */
+a.back-btn {
+  box-sizing: border-box; display: inline-flex; align-items: center; gap: 4px; flex: none;
+  height: 48px; padding: 0 16px; border-radius: 999px; background: rgba(255, 255, 255, 0.1);
+  color: #fff; font-size: 17px; font-weight: 800; line-height: 1; text-decoration: none; white-space: nowrap;
+  touch-action: manipulation;
+}
+a.back-btn[hidden] { display: none; }
+a.back-btn:active { background: rgba(255, 255, 255, 0.2); }
+a.back-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+@media (max-width: 600px), (max-height: 500px) and (max-width: 1000px) {
+  a.back-btn { padding: 0 12px; font-size: 16px; }
+}
+
 /* ---------- 가운데 무대 ---------- */
 .stage {
   position: relative;
