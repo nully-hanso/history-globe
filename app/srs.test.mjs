@@ -87,3 +87,18 @@ test('다시 낼 때 글', () => {
   assert.equal(dueText({ due: new Date(2026, 11, 11).getTime() }, T0), '3일 뒤에 다시');
   assert.equal(srsKey('flag', 'KR'), 'flag:KR');
 });
+
+test('기억노트: 맞힌 문제는 기억했어요, 오답노트에 남은 문제는 빠진다', async () => {
+  const { knownItems } = await import('./srs.js');
+  const s = {};
+  review(s, 'flag', 'KR', true, T0); // 처음 맞힘 → 상자 2
+  review(s, 'person', 'p-sejong', false, T0); // 틀림 → 상자 0
+  review(s, 'landmark', 'colosseum', false, T0);
+  review(s, 'landmark', 'colosseum', true, T0 + LEARN_MS); // 틀린 뒤 한 번 맞힘 → 상자 1, 아직 오답노트
+  const wrong = [{ kind: 'person', id: 'p-sejong' }, { kind: 'landmark', id: 'colosseum' }];
+  const k = knownItems(s, wrong);
+  assert.deepEqual(k.map((x) => `${x.kind}:${x.id}`), ['flag:KR']);
+  // 오답노트에서 졸업하면 기억했어요로
+  const k2 = knownItems(s, [{ kind: 'person', id: 'p-sejong' }]);
+  assert.deepEqual(k2.map((x) => `${x.kind}:${x.id}`), ['landmark:colosseum', 'flag:KR']);
+});

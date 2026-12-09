@@ -123,3 +123,19 @@ export function dueText(rec, now) {
   if (days === 1) return '내일 다시';
   return `${days}일 뒤에 다시`;
 }
+
+/**
+ * 기억노트 '기억했어요' 칸: 맞힌 기록이 있고(상자 1 이상) 오답노트(아직 헷갈리는 문제)에 없는 문제.
+ * 오답노트에 있는 문제는 '헷갈려요' 칸에 남는다(두 번 연달아 맞히면 이쪽으로 온다).
+ * 돌려줌: [{ kind, id, rec }] 다시 볼 때가 가까운 것 먼저.
+ */
+export function knownItems(srs, wrong) {
+  const shaky = new Set((Array.isArray(wrong) ? wrong : []).map((w) => srsKey(w.kind, w.id)));
+  const out = [];
+  for (const [k, rec] of Object.entries(srs || {})) {
+    if (!rec || rec.b < 1 || shaky.has(k)) continue;
+    const i = k.indexOf(':');
+    out.push({ kind: k.slice(0, i), id: k.slice(i + 1), rec });
+  }
+  return out.sort((a, b) => a.rec.due - b.rec.due || a.id.localeCompare(b.id));
+}
