@@ -331,9 +331,19 @@ export function createGlobe(container, handlers) {
     scheduleLayout(40); // globe.gl이 다음 틱에 CSS2D 객체를 만든 뒤
   }
 
+  // 핀 진하기(ev.fade 0~1): 그해에 가까운 사건일수록 진하게, 보이는 범위 끝으로 갈수록 흐리게(뚝 생기고 사라지지 않게)
+  function applyFade(events) {
+    for (const ev of events) {
+      const pin = pins.get(ev.id);
+      if (!pin) continue;
+      const f = Number.isFinite(ev.fade) ? ev.fade : 1;
+      pin.el.style.opacity = f >= 0.999 ? '' : String(Math.max(0.35, f).toFixed(2));
+    }
+  }
+
   function setEvents(events) {
     const next = new Set(events.map((e) => e.id));
-    if (sameIds(pinIds, next)) return;
+    if (sameIds(pinIds, next)) { applyFade(events); return; }
     pinIds = next;
     // 이름을 보일지·어디에 둘지는 layoutLabels가 겹침을 보고 정한다
     pinList = events.map((ev) => {
@@ -343,6 +353,7 @@ export function createGlobe(container, handlers) {
       pin.lng = ev.lng;
       return pin;
     });
+    applyFade(events);
     pushHtml();
   }
 
@@ -596,7 +607,7 @@ export function createGlobe(container, handlers) {
     g.width(w).height(h).globeOffset([offsetX, offsetY]);
     const cam = g.camera();
     if (!baseFov) baseFov = cam.fov;
-    const ref = Math.min(h, w * 1.15);
+    const ref = Math.min(h, w * 1.0);
     const fov = 2 * Math.atan(Math.tan((baseFov * Math.PI) / 360) * (h / ref)) * (180 / Math.PI);
     if (Math.abs(cam.fov - fov) > 0.01) { cam.fov = fov; cam.updateProjectionMatrix(); }
   }

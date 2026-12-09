@@ -1680,3 +1680,39 @@ a.home-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
   /* 옆 창이 지구본 위에 뜨므로 거의 불투명하게 */
   .panel { background: rgba(12, 24, 50, 0.95); box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.45); }
 }
+
+/* 연도 막대 한 줄(timeline.js): [◀] [막대] [▶]. 옛 확대 막대는 숨김. 폰·낮은 가로 화면은 ◀▶ 없이(막대 안 톡 = ±1년) */
+.timeline { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: stretch; column-gap: 10px; }
+.timeline .detail-row, .app.mode-list .timeline .detail-row { display: contents; }
+.timeline .detail { display: none; }
+.timeline .overview, .app.mode-list .timeline .overview { grid-column: 2; grid-row: 1; height: 64px; margin: 0; flex: none; }
+#nudgePrev { grid-column: 1; grid-row: 1; }
+#nudgeNext { grid-column: 3; grid-row: 1; }
+.timeline .nudge { width: 54px; height: auto; flex: none; }
+.overview.zoomed { box-shadow: inset 0 0 0 2px rgba(255, 214, 120, 0.6); }
+@media (max-width: 600px), (max-height: 500px) {
+  .timeline .nudge { display: none; }
+  .timeline .overview, .app.mode-list .timeline .overview { height: 58px; }
+}
+
+/* 연표 = 갈래 줄(나라·인물·사건) + 지역 거르개(여럿 고르기). 지역 색: 거르개 단추 점 = 막대 왼쪽 띠 = 점 테두리 */
+.rg-korea { --rc: #ffcf70; } .rg-east-asia { --rc: #ff8f80; } .rg-south-asia { --rc: #c792ff; } .rg-middle-east { --rc: #f2a65a; }
+.rg-europe { --rc: #72b4ff; } .rg-africa { --rc: #86d67e; } .rg-americas { --rc: #5fd3cb; } .rg-oceania { --rc: #ec8fcf; }
+.chr-filterrow { display: flex; align-items: center; gap: 8px; margin: 0 4px 10px; }
+.chr-filterrow .chr-filters { flex: 1 1 auto; min-width: 0; margin: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; touch-action: pan-x; }
+.chr-filterrow .chr-filters::-webkit-scrollbar { display: none; }
+.chr-filter { flex: none; white-space: nowrap; }
+.chr-filter[class*="rg-"]::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 50%; background: var(--rc); vertical-align: 1px; }
+.chr-filter[class*="rg-"][aria-pressed="true"] { color: #1a1206; background: var(--rc); border-color: var(--rc); }
+.chr-filter[class*="rg-"][aria-pressed="true"]::before { background: #1a1206; }
+.chr-legend { flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.chr-keys, .chr-sorts { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.chr-sort { border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; min-height: 34px; background: var(--glass); color: var(--text-dim); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.chr-sort[aria-pressed="true"] { color: #1a1206; background: var(--accent); border-color: var(--accent); }
+.chr-bar[class*="rg-"] { box-shadow: inset 4px 0 0 var(--rc); }
+.chr-chip.is-dot[class*="rg-"] .chr-dot { box-shadow: 0 0 0 2px var(--rc); }
+.chr-band-label { position: absolute; left: 12px; z-index: 1; font-size: 12px; font-weight: 800; color: var(--rc); pointer-events: none; }
+.chr-lane.r-korea { border-color: var(--line); }
+@media (max-height: 560px) and (orientation: landscape) {
+  .chr-top .chr-filterrow { flex: 1 1 auto; min-width: 0; margin: 0; }
+}

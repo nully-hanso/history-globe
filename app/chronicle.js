@@ -1,4 +1,6 @@
-// 연표 보기(연결 보기): 연도 막대의 구간 창 안의 카드를 지역마다 '나라 · 인물 · 사건' 세 줄에 늘어놓는다.
+// 연표 보기(연결 보기): 연도 막대의 구간 창 안의 카드를 '나라 · 인물 · 사건' 갈래 줄에 늘어놓는다(layoutKinds).
+// 2026-12-09 사용자 결정: 줄은 대륙이 아니라 갈래. 지역은 위 거르개 단추(여럿 고르기), 막대·점 왼쪽 색 띠로 구별.
+//   눈 단추 안에서 갈래 켜고 끄기와 줄 세우기(중요한 것 먼저 / 지역끼리). 옛 지역 줄 배치(layoutLanes)는 시험용으로 남긴다.
 // 2026-12-08 사용자 결정: 시간 순서 읽기는 카드 모아보기가 맡고, 연표는 카드끼리 이어진 것을 보는 화면.
 // - 가로 = 연도 막대의 구간 창(0년 없음). 지금 해는 노란 세로 선.
 // - 지역(우리나라 → 동아시아 → …) 안에서 종류마다 줄을 고정: 나라·인물은 기간만큼 긴 막대, 사건·장소는 점.
@@ -96,6 +98,50 @@ export function bandCaps(years) {
   return { nation: 4, person: 6, event: 4 };
 }
 
+/** 한 줄(band)에 카드를 놓는다: 중요한 것부터 빈 칸에, 칸 수는 cap까지(이어진 카드가 많으면 8칸까지 늘림) */
+function placeBand(its, band, capBase, { xOf, right, focus, degree, win }) {
+  for (const it of its) {
+    const c = it.card;
+    it.imp = importance(c, degree) + (focus.has(c.id) ? 1000 : 0);
+    const lw = textWidth(c.name_ko) + 28; // 점·여백
+    if (band === 'event') {
+      // 점은 시작 해에. 이름은 점 오른쪽(오른쪽 끝에 닿으면 왼쪽)
+      it.x = xOf(it.span[0]);
+      it.x2 = it.x;
+      it.lw = lw;
+      it.lx = it.x + lw - 8 > right ? it.x - lw + 8 : it.x - 8;
+      it.l = Math.min(it.lx, it.x - 8);
+      it.r = Math.max(it.lx + lw, it.x + 8);
+    } else {
+      const from = Math.max(it.span[0], win.from);
+      const to = Math.min(it.span[1], win.to);
+      it.x = xOf(from);
+      it.x2 = Math.max(it.x + BAR_MIN, xOf(to));
+      it.lw = lw;
+      // 이름은 막대 왼쪽에서 시작, 오른쪽 끝을 넘으면 끝에 맞춘다
+      it.lx = Math.max(PAD, Math.min(it.x, right - lw));
+      it.l = Math.min(it.x, it.lx);
+      it.r = Math.max(it.x2, it.lx + lw);
+    }
+  }
+  // 중요한 것부터(같으면 이른 것부터) 빈 칸을 찾는다. 칸 수는 caps까지
+  const order = its.slice().sort((a, b) => b.imp - a.imp || a.span[0] - b.span[0] || (a.card.id < b.card.id ? -1 : 1));
+  const rows = [];
+  const placed = [];
+  const hidden = [];
+  const cap = Math.max(capBase, Math.min(8, order.filter((it) => it.imp >= 1000).length));
+  for (const it of order) {
+    let row = rows.findIndex((occ) => occ.every(([l, r]) => it.r + GAP <= l || it.l >= r + GAP));
+    if (row < 0 && rows.length < cap) { row = rows.length; rows.push([]); }
+    if (row < 0) { hidden.push({ card: it.card, x: it.x }); continue; }
+    rows[row].push([it.l, it.r]);
+    it.row = row;
+    placed.push(it);
+  }
+  placed.sort((a, b) => a.row - b.row || a.x - b.x);
+  return { band, rows: rows.length, items: placed, hidden };
+}
+
 /**
  * 구간 창 안의 카드를 지역·종류 줄에 놓는다(순수 함수, 화면 없이 시험 가능).
  * @param cards 카드 목록, win {from,to}, width 가로 px, tags 태그 정의
@@ -128,63 +174,73 @@ export function layoutLanes(cards, win, width, tags = {}, o = {}) {
     for (const [band] of BANDS) {
       const its = list.filter((it) => bandOf(it.card.type) === band);
       if (!its.length) continue;
-      for (const it of its) {
-        const c = it.card;
-        it.imp = importance(c, degree) + (focus.has(c.id) ? 1000 : 0);
-        const lw = textWidth(c.name_ko) + 28; // 점·여백
-        if (band === 'event') {
-          // 점은 시작 해에. 이름은 점 오른쪽(오른쪽 끝에 닿으면 왼쪽)
-          it.x = xOf(it.span[0]);
-          it.x2 = it.x;
-          it.lw = lw;
-          it.lx = it.x + lw - 8 > right ? it.x - lw + 8 : it.x - 8;
-          it.l = Math.min(it.lx, it.x - 8);
-          it.r = Math.max(it.lx + lw, it.x + 8);
-        } else {
-          const from = Math.max(it.span[0], win.from);
-          const to = Math.min(it.span[1], win.to);
-          it.x = xOf(from);
-          it.x2 = Math.max(it.x + BAR_MIN, xOf(to));
-          it.lw = lw;
-          // 이름은 막대 왼쪽에서 시작, 오른쪽 끝을 넘으면 끝에 맞춘다
-          it.lx = Math.max(PAD, Math.min(it.x, right - lw));
-          it.l = Math.min(it.x, it.lx);
-          it.r = Math.max(it.x2, it.lx + lw);
-        }
-      }
-      // 중요한 것부터(같으면 이른 것부터) 빈 칸을 찾는다. 칸 수는 caps까지
-      const order = its.slice().sort((a, b) => b.imp - a.imp || a.span[0] - b.span[0] || (a.card.id < b.card.id ? -1 : 1));
-      const rows = [];
-      const placed = [];
-      const hidden = [];
-      const cap = Math.max(caps[band], Math.min(8, order.filter((it) => it.imp >= 1000).length));
-      for (const it of order) {
-        let row = rows.findIndex((occ) => occ.every(([l, r]) => it.r + GAP <= l || it.l >= r + GAP));
-        if (row < 0 && rows.length < cap) { row = rows.length; rows.push([]); }
-        if (row < 0) { hidden.push({ card: it.card, x: it.x }); continue; }
-        rows[row].push([it.l, it.r]);
-        it.row = row;
-        placed.push(it);
-      }
-      placed.sort((a, b) => a.row - b.row || a.x - b.x);
-      bands.push({ band, rows: rows.length, items: placed, hidden });
+      bands.push(placeBand(its, band, caps[band], { xOf, right, focus, degree, win }));
     }
     out.push({ region, name, total: list.length, bands });
   }
   return out;
 }
 
-// 연표 거르개: 한국사 화면의 '인물 탭'·'노래에 나오는 사람만'을 여기로 옮겼다
+/**
+ * 갈래(종류) 줄 배치(2026-12-09 사용자 결정): 줄은 나라 · 인물 · 사건(장소 포함) 갈래, 지역은 거르개.
+ * sort 'imp'(중요한 것 먼저): 한 갈래 줄에 모든 지역을 섞어 중요한 것부터. 칸은 지역 줄의 두 배까지.
+ * sort 'region'(지역끼리): 갈래 줄 안을 지역마다 작은 줄로 나눈다(band.label = 지역 이름).
+ * 돌려주는 모양은 layoutLanes와 같다(region 자리에 갈래 id).
+ */
+export function layoutKinds(cards, win, width, tags = {}, o = {}) {
+  const i0 = toIndex(win.from);
+  const n = Math.max(1, toIndex(win.to) - i0);
+  const inner = Math.max(1, width - PAD * 2);
+  const right = PAD + inner;
+  const xOf = (y) => PAD + ((toIndex(y) - i0) / n) * inner;
+  const caps = bandCaps(win.to - win.from);
+  const focus = o.focus || new Set();
+  const degree = o.degree || linkDegrees(cards);
+  const regionIds = new Set(LANES.map(([id]) => id));
+  const by = new Map(BANDS.map(([id]) => [id, []]));
+  for (const c of cards) {
+    const region = c.where && regionIds.has(c.where.region) ? c.where.region : null;
+    if (!region) continue;
+    const span = cardSpan(c, tags);
+    if (!span || span[1] < win.from || span[0] > win.to) continue;
+    by.get(bandOf(c.type)).push({ card: c, span, region });
+  }
+  const out = [];
+  for (const [kind, name] of BANDS) {
+    const list = by.get(kind);
+    if (!list.length) continue;
+    const ctx = { xOf, right, focus, degree, win };
+    let bands;
+    if (o.sort === 'region') {
+      bands = [];
+      for (const [rid, rname] of LANES) {
+        const its = list.filter((it) => it.region === rid);
+        if (!its.length) continue;
+        const b = placeBand(its, kind, caps[kind], ctx);
+        b.label = rname;
+        b.region = rid;
+        bands.push(b);
+      }
+    } else {
+      bands = [placeBand(list, kind, Math.min(8, caps[kind] * 2), ctx)];
+    }
+    out.push({ region: kind, name, total: list.length, bands, kind: true });
+  }
+  return out;
+}
+
+// 옛 연표 거르개 이름(주소 ?f=korea|person 받기용). 화면의 거르개는 지역 단추(여럿 고르기)와 갈래 켜기로 바뀌었다
 export const FILTERS = [
   ['all', '모두', () => true],
   ['korea', '우리나라', (c) => !!(c.where && c.where.region === 'korea')],
   ['person', '인물', (c) => c.type === 'person'],
-  ['song', '🎵 노래 속 인물', (c) => Array.isArray(c.tags) && c.tags.some((t) => typeof t === 'string' && t.startsWith('song:'))],
 ];
 export const filterOf = (id) => FILTERS.find((f) => f[0] === id) || FILTERS[0];
 
 const TYPES_KEY = 'hg-off-types'; // 지구본 위 종류 단추와 같은 기록
-const LANES_KEY = 'hg-chr-closed-lanes';
+const LANES_KEY = 'hg-chr-closed-kinds'; // 접은 갈래 줄
+const REGIONS_KEY = 'hg-chr-regions'; // 고른 지역(비면 모든 곳)
+const SORT_KEY = 'hg-chr-sort'; // 'imp' 중요한 것 먼저 | 'region' 지역끼리
 function loadSet(key) {
   try { const v = JSON.parse(localStorage.getItem(key)); return new Set(Array.isArray(v) ? v : []); } catch (e) { return new Set(); }
 }
@@ -212,6 +268,10 @@ export function scaleOf(win, width) {
 export function createChronicle(root, h) {
   let selected = null;
   let filter = 'all';
+  const regions = loadSet(REGIONS_KEY);
+  let sortMode = (() => { try { return localStorage.getItem(SORT_KEY) === 'region' ? 'region' : 'imp'; } catch (e) { return 'imp'; } })();
+  let onlyType = null; // 주소 ?f=person 으로 들어왔을 때만(기억하지 않음)
+  const keepCard = (c) => (!regions.size || (c.where && regions.has(c.where.region))) && (!onlyType || c.type === onlyType);
   let last = null; // [cards, win, year, tags]
   let curYear = 0;
   let degree = null; // 카드 목록은 한 번 읽으면 바뀌지 않는다
@@ -240,12 +300,11 @@ export function createChronicle(root, h) {
     root.replaceChildren();
     const W = width();
     const sc = scaleOf(win, W);
-    const keep = filterOf(filter)[2];
-    const shown = cards.filter((c) => h.visible(c) && keep(c) && !offTypes.has(c.type));
+    const shown = cards.filter((c) => h.visible(c) && keepCard(c) && !offTypes.has(c.type));
     const linked = linkedOf(cards);
     const focus = new Set(linked.keys());
     if (selected) focus.add(selected);
-    const lanes = layoutLanes(shown, win, W, tags, { focus, degree });
+    const lanes = layoutKinds(shown, win, W, tags, { focus, degree, sort: sortMode });
     const on = linked.size > 0;
 
     const top = el('div', 'chr-top');
@@ -253,39 +312,69 @@ export function createChronicle(root, h) {
     // 범위 글자(420년 ~ 900년)는 아래 연도 막대가 이미 보여 주므로 화면 읽기 글로만
     head.setAttribute('aria-label', `${formatYear(win.from)} ~ ${formatYear(win.to)}`);
     // 종류 색 설명(켜고 끄기)은 눈 단추 안에 접어 둔다. 하나라도 꺼져 있으면 단추에 표시
-    const eye = el('button', `chr-eye${offTypes.size ? ' some-off' : ''}`);
+    const eye = el('button', `chr-eye${offTypes.size || onlyType ? ' some-off' : ''}`);
     eye.type = 'button';
-    eye.setAttribute('aria-label', '보이는 종류 고르기');
+    eye.setAttribute('aria-label', '보이는 갈래와 줄 세우기 고르기');
     eye.setAttribute('aria-expanded', legendOpen ? 'true' : 'false');
     eye.innerHTML = EYE_SVG;
     eye.addEventListener('click', () => { legendOpen = !legendOpen; rerender(); });
+    // 눈 단추 안: 갈래 켜고 끄기 + 줄 세우기
     const legend = el('span', `chr-legend${legendOpen ? ' open' : ''}`);
-    legend.setAttribute('role', 'group');
-    legend.setAttribute('aria-label', '종류 켜고 끄기');
+    const kinds = el('span', 'chr-keys');
+    kinds.setAttribute('role', 'group');
+    kinds.setAttribute('aria-label', '갈래 켜고 끄기');
     for (const t of ['nation', 'person', 'event', 'place']) {
       const b = el('button', `chr-key t-${t}`, TYPE_KO[t]);
       b.type = 'button';
-      b.setAttribute('aria-pressed', offTypes.has(t) ? 'false' : 'true');
+      b.setAttribute('aria-pressed', offTypes.has(t) || (onlyType && onlyType !== t) ? 'false' : 'true');
       b.addEventListener('click', () => {
+        if (onlyType) { onlyType = null; filter = 'all'; }
         if (offTypes.has(t)) offTypes.delete(t); else offTypes.add(t);
         saveSet(TYPES_KEY, offTypes);
         rerender();
       });
-      legend.append(b);
+      kinds.append(b);
     }
+    const sorts = el('span', 'chr-sorts');
+    sorts.setAttribute('role', 'group');
+    sorts.setAttribute('aria-label', '줄 세우기');
+    for (const [id, name] of [['imp', '중요한 것 먼저'], ['region', '지역끼리']]) {
+      const b = el('button', 'chr-sort', name);
+      b.type = 'button';
+      b.setAttribute('aria-pressed', sortMode === id ? 'true' : 'false');
+      b.addEventListener('click', () => {
+        sortMode = id;
+        try { localStorage.setItem(SORT_KEY, id); } catch (e) { /* 이번만 */ }
+        rerender();
+      });
+      sorts.append(b);
+    }
+    legend.append(kinds, sorts);
+    // 지역 거르개: 모든 곳 + 지역 단추(여럿 고르기). 지역 색 점은 막대·점 왼쪽 띠와 같은 색
     const bar = el('div', 'chr-filters');
     bar.setAttribute('role', 'group');
-    bar.setAttribute('aria-label', '거르기');
-    for (const [id, name] of FILTERS) {
-      const b = el('button', 'chr-filter', name);
+    bar.setAttribute('aria-label', '지역 거르기');
+    const all = el('button', 'chr-filter', '모든 곳');
+    all.type = 'button';
+    all.setAttribute('aria-pressed', regions.size ? 'false' : 'true');
+    all.addEventListener('click', () => { regions.clear(); saveSet(REGIONS_KEY, regions); rerender(); });
+    bar.append(all);
+    for (const [id, name] of LANES) {
+      const b = el('button', `chr-filter rg-${id}`, name);
       b.type = 'button';
-      b.setAttribute('aria-pressed', id === filter ? 'true' : 'false');
-      b.addEventListener('click', () => setFilter(id));
+      b.setAttribute('aria-pressed', regions.has(id) ? 'true' : 'false');
+      b.addEventListener('click', () => {
+        if (regions.has(id)) regions.delete(id); else regions.add(id);
+        if (regions.size === LANES.length) regions.clear();
+        saveSet(REGIONS_KEY, regions);
+        rerender();
+      });
       bar.append(b);
     }
-    bar.append(eye);
+    const filterRow = el('div', 'chr-filterrow');
+    filterRow.append(bar, eye);
     head.append(legend);
-    top.append(bar, head);
+    top.append(filterRow, head);
     if (on) top.append(linkBar(cards, win, tags, linked));
     root.append(top);
 
@@ -321,7 +410,11 @@ export function createChronicle(root, h) {
       const track = el('div', 'chr-track');
       let y0 = 0;
       const bandTops = [];
-      for (const band of lane.bands) { bandTops.push(y0); y0 += Math.max(1, band.rows) * ROW_H + BAND_GAP; }
+      for (const band of lane.bands) {
+        if (band.label) y0 += 18; // 지역끼리: 지역 이름 자리
+        bandTops.push(y0);
+        y0 += Math.max(1, band.rows) * ROW_H + BAND_GAP;
+      }
       track.style.height = `${y0 + 2}px`;
       for (const t of ticks) {
         const g = el('div', 'chr-grid');
@@ -336,6 +429,11 @@ export function createChronicle(root, h) {
         bg.style.top = `${bt}px`;
         bg.style.height = `${bh}px`;
         track.append(bg);
+        if (band.label) {
+          const lb = el('div', `chr-band-label rg-${band.region}`, band.label);
+          lb.style.top = `${bt - 17}px`;
+          track.append(lb);
+        }
         // 자리가 없어 못 놓은 카드: 줄 아래에 작은 눈금만
         for (const hd of band.hidden) {
           const m = el('div', `chr-hid t-${hd.card.type}${linked.has(hd.card.id) ? ' on' : ''}`);
@@ -346,12 +444,13 @@ export function createChronicle(root, h) {
         for (const it of band.items) {
           const c = it.card;
           const rowTop = bt + it.row * ROW_H + 3;
-          const b = el('button', `chr-chip t-${c.type} ${band.band === 'event' ? 'is-dot' : 'is-bar'}`);
+          const rg = c.where && c.where.region ? ` rg-${c.where.region}` : '';
+          const b = el('button', `chr-chip t-${c.type} ${band.band === 'event' ? 'is-dot' : 'is-bar'}${rg}`);
           b.type = 'button';
           b.dataset.id = c.id;
           if (band.band !== 'event') {
             // 기간 막대(창 밖은 잘림). 이름은 막대 위에 겹쳐 쓴다
-            const sp = el('div', `chr-bar t-${c.type}`);
+            const sp = el('div', `chr-bar t-${c.type}${rg}`);
             sp.style.left = `${it.x}px`;
             sp.style.width = `${it.x2 - it.x}px`;
             sp.style.top = `${rowTop}px`;
@@ -436,7 +535,7 @@ export function createChronicle(root, h) {
     const wrap = el('div', 'chr-linkbar');
     const me = cards.find((c) => c.id === selected);
     const byId = new Map(cards.map((c) => [c.id, c]));
-    const keep = filterOf(filter)[2];
+    const keep = keepCard;
     const outside = [];
     let here = 0;
     for (const id of linked.keys()) {
@@ -665,8 +764,13 @@ export function createChronicle(root, h) {
     }
   }
 
+  /** 옛 거르개 이름 받기(주소 ?f=): korea → 우리나라만, person → 인물만(이번만), all → 모두 */
   function setFilter(id) {
     filter = filterOf(id)[0];
+    if (filter === 'korea') { regions.clear(); regions.add('korea'); onlyType = null; }
+    else if (filter === 'person') onlyType = 'person';
+    else { regions.clear(); onlyType = null; }
+    saveSet(REGIONS_KEY, regions);
     if (h.onFilter) h.onFilter(filter);
     rerender();
   }

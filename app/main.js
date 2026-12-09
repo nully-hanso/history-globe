@@ -3,7 +3,7 @@
 import { d3Geometry, itemBBox, itemArea, bboxContainsPoint, bboxIntersects } from './geo.js';
 import { makeGate } from './gate.js';
 import { BUILD, DEV, PATHS, START, CONTINENTS, START_CONTINENT, GLOBE, versioned, eventWindow } from './config.js';
-import { formatYear, formatRange, isValidYear } from './years.js';
+import { formatYear, formatRange, isValidYear, yearDiff } from './years.js';
 import { loadData } from './data.js';
 import { createGlobe } from './globe.js';
 import { createTimeline } from './timeline.js';
@@ -159,9 +159,12 @@ function doUpdate() {
       featTimer = setTimeout(() => { featTimer = 0; requestUpdate(); }, wait);
     }
   }
-  const events = data.pinsNear(year, eventWindow(timeline.span)).filter((e) => !offKinds.has(e.kind));
-  globe.setEvents(events);
-  eventBar.render(offKinds.has('person') ? events : events.concat(peopleAt(year)));
+  const half = eventWindow(timeline.span);
+  const events = data.pinsNear(year, half).filter((e) => !offKinds.has(e.kind));
+  // 핀 진하기: 바늘에 가까울수록 진하게(자연 장소처럼 해가 없는 핀은 그대로)
+  globe.setEvents(events.map((e) => (Number.isFinite(e.year) && e.kind !== 'nature'
+    ? { ...e, fade: 1 - 0.65 * Math.min(1, Math.abs(yearDiff(e.year, year)) / Math.max(1, half)) ** 1.5 } : e)));
+  eventBar.render(offKinds.has('person') ? events : events.concat(peopleAt(year, half)));
   // 고른 사건이 보이는 범위를 벗어나면 선택을 푼다
   if (selection && selection.kind === 'event' && !events.some((e) => e.id === selection.id)) clearSelection();
 
@@ -910,13 +913,15 @@ function setupKindBar() {
 
 /** 그해에 살았던 인물(사건 버튼 줄의 '인물' 무리). 인물은 지구본 핀이 없다 */
 let peopleCache = { year: null, list: [] };
-function peopleAt(year) {
-  if (peopleCache.year === year) return peopleCache.list;
+function peopleAt(year, half = 0) {
+  // 사건 핀과 같은 범위: 산 기간이 [해 - half, 해 + half]에 걸치면
+  const key = `${year}|${half}`;
+  if (peopleCache.year === key) return peopleCache.list;
   const out = [];
   for (const c of data.cards.values()) {
     if (c.type !== 'person' || !(c.reviewed === true || DEV)) continue;
     const span = cardSpan(c, data.cardTags);
-    if (!span || year < span[0] || year > span[1]) continue;
+    if (!span || year + half < span[0] || year - half > span[1]) continue;
     const w = c.where || {};
     out.push({
       id: c.id, kind: 'person', name_ko: c.name_ko, year: span[0], card: c,
@@ -924,7 +929,7 @@ function peopleAt(year) {
       lat: Number.isFinite(w.lat) ? w.lat : null, lng: Number.isFinite(w.lng) ? w.lng : null,
     });
   }
-  peopleCache = { year, list: out };
+  peopleCache = { year: key, list: out };
   return out;
 }
 
@@ -1091,6 +1096,7 @@ async function boot() {
     onYear: (y) => { setReadout(y); requestUpdate(); if (chronicle && viewMode === 'list') chronicle.setYear(y); },
     onWindow: () => { requestUpdate(); requestListRender(); },
     onCommit: commit,
+    bandHalf: (span) => eventWindow(span), // 핀이 보이는 범위(사건 핀과 같은 계산)
   });
   setReadout(START.year);
 
@@ -1183,6 +1189,8 @@ async function boot() {
     return;
   }
   timeline.setEras(data.eras);
+  // 막대 위 사건 점: 지구본 핀이 되는 사건·장소의 해(자연 장소는 언제나 보여 빼고)
+  timeline.setMarks(data.events.filter((e) => e.reviewed === true || DEV).map((e) => e.year));
   search.invalidate(); // 사건까지 넣어 다시 만든다
   // 찾기 목록(search.json)을 미리 읽어 나라 이름표 자리 힌트로도 쓴다(QID별 한 점)
   search.preload().then((raw) => {
