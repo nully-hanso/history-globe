@@ -23,8 +23,8 @@ export function createCardBox(root, h) {
   const slot = el('div', 'cardbox-slot');
   const bar = el('div', 'cardbox-bar');
   const backBtn = el('button', 'cardbox-btn', '◀ 뒤로');
-  const globeBtn = el('button', 'cardbox-btn primary', '🌏 지구본에서 보기');
-  const modelBtn = el('button', 'cardbox-btn', '🧊 3D로 돌려 보기');
+  const globeBtn = el('button', 'cardbox-btn primary', '지구본에서 보기');
+  const modelBtn = el('button', 'cardbox-btn', '3D로 돌려 보기');
   const closeBtn = el('button', 'cardbox-btn', '닫기');
   // 차례로 보기(퀴즈 끝 '나온 카드 다시 보기'): open(card, { queue: [id…] })이면 '다음 카드'가 생긴다
   const nextBtn = el('button', 'cardbox-btn primary cardbox-next', '다음 카드 ›');

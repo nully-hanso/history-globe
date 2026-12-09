@@ -451,3 +451,19 @@
 .hcard.no-alter .hcard-thumb.main img { filter: none; }
 .hcard-img.whole { object-fit: contain; padding: 3%; filter: none; }
 .hcard-thumb img.whole { object-fit: contain; filter: none !important; background: #fffaf0; }
+
+/* ======================================================================
+   디자인 체계 v1 (2026-12-09, app/tokens.css): 카드 = 종이, 종류 색은 앱 전체 한 쌍(종이 위 진한 쪽)
+   통통 튀는 움직임(bob·pop·stamp 튕김)은 조용히 나타나기로. '찾았어요' 표시는 인주 빨강(완성의 순간)
+   ====================================================================== */
+.hcard { --paper: var(--hg-paper); --paper-2: var(--hg-paper-2); --ink: var(--hg-ink); --ink-dim: var(--hg-ink-soft); }
+.hcard.t-event  { --tc: var(--hg-k-event-ink);  --tc-soft: #D6E2F2; }
+.hcard.t-person { --tc: var(--hg-k-person-ink); --tc-soft: #F2D9E3; }
+.hcard.t-nation { --tc: var(--hg-k-nation-ink); --tc-soft: #D3EBE3; }
+.hcard.t-place  { --tc: var(--hg-k-place-ink);  --tc-soft: #EFE3BF; }
+.hcard-hint.go { animation: none; }
+@keyframes hcard-pop { from { opacity: 0.4; } to { opacity: 1; } }
+.hcard.just-found .hcard-stage::before { animation: hcard-seal 0.4s var(--hg-ease); }
+@keyframes hcard-seal { from { transform: scale(1.3); opacity: 0; } to { transform: none; opacity: 1; } }
+.hcard.no-alter.colored .hcard-stage::before { color: #fff; background: var(--hg-seal); box-shadow: none; }
+.hcard-star-ic { background: var(--hg-seal); }

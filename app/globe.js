@@ -585,6 +585,7 @@ export function createGlobe(container, handlers) {
     eng.scale.setScalar(1 + GLOBE.seaMaskAltitude);
     g.globeCurvatureResolution(GLOBE.tileCurvatureDeg); // 타일이 곡면을 따라 휘는 간격(기본 4°는 늘어짐이 나라 면 높이만큼 커서)
     // 타일 엔진은 그림을 다 읽은 타일을 add()로 붙인다: 그때 재질을 '땅은 버리기'로 바꾼다
+    const seaColorProto = (g.lights().find((l) => l && l.color) || {}).color || null;
     const add = eng.add.bind(eng);
     eng.add = (...objs) => {
       tilesAdded += objs.length;
@@ -593,9 +594,9 @@ export function createGlobe(container, handlers) {
         const m = o && o !== back && o.material;
         if (m && m.map) {
           m.alphaTest = 0.5; m.transparent = false; m.needsUpdate = true;
-          // 타일 바다 #3088D2 → 디자인 체계 바다 #0F1B42. 타일 재질은 color가 비어 있어서 바탕 구 재질의 Color로 새로 만든다.
-          const base = g.globeMaterial();
-          if (!m.color && base && base.color) m.color = base.color.clone();
+          // 타일 바다 #3088D2 → 디자인 체계 바다 #0F1B42. 엔진이 타일 재질 color를 null로 비우므로(지구본 재질도 null)
+          // 빛의 Color를 복제해 새로 만든다. 모든 단계의 타일이 여기로 오므로 확대해도 바다색이 같다.
+          if (!m.color && seaColorProto) m.color = seaColorProto.clone();
           if (m.color) m.color.setRGB(SEA_TINT[0], SEA_TINT[1], SEA_TINT[2]);
           // 확대하면 엔진은 아래 단계 타일을 depthWrite=false로 뒤에 남긴다. 덮개에서는 그 거친 바다가
           // 고운 타일의 투명한 땅 자리로 비쳐 보이므로, 뒤로 밀린 타일은 아예 그리지 않는다.

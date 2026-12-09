@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <title>세계사 지구본</title>
   <meta name="description" content="아이와 함께 보는 세계사 지구본: 지구본, 연표, 카드 도감, 퀴즈">
-  <meta name="theme-color" content="#1D1F5E">
+  <meta name="theme-color" content="#0B1430">
   <meta name="color-scheme" content="dark">
   <meta name="format-detection" content="telephone=no">
   <!-- 홈 화면 앱 (manifest의 start_url이 이 페이지) -->
@@ -32,7 +32,7 @@
       s.type = 'importmap';
       s.textContent = JSON.stringify(map);
       document.head.appendChild(s);
-      ['app/style.css', 'app/home.css'].forEach(function (h) {
+      ['app/tokens.css', 'app/style.css', 'app/home.css'].forEach(function (h) {
         var css = document.createElement('link');
         css.rel = 'stylesheet';
         css.href = h + v;
@@ -66,8 +66,8 @@
   </script>
 </head>
 <body class="hbody">
-  <!-- 배경: Flow 시안에서 따로 받은 밤하늘 그림(app/home/bg-wide·bg-tall.webp), home.css에서 깐다 -->
-  <div class="hsky" aria-hidden="true"></div>
+  <!-- 배경: 디자인 체계 밤하늘(남색) + 반짝이는 별(tokens.css .stars) -->
+  <div class="stars hstars" aria-hidden="true"><i></i><i></i><i></i></div>
 
   <div class="happ scroll" id="home">
     <header class="htop">

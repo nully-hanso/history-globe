@@ -220,3 +220,58 @@
 .hcard.colored .hcard-ph > .nmap .nmap-canvas { filter: none; }
 .hcard-ph > .nmap .nmap-cap { bottom: auto; top: 10px; }
 .cbquiz-got { margin: 12px 0 0; font-size: 15px; font-weight: 700; color: #ffd8a0; }
+
+/* ======================================================================
+   디자인 체계 v1 (2026-12-09, app/tokens.css)
+   밤 = 위 막대·거르개·카드 줄 바탕, 종이 = 큰 그림과 이야기(읽는 것), 귤색 하나 = 고른 카드·주 단추
+   ====================================================================== */
+.cbbody { background: radial-gradient(ellipse 70% 60% at 50% 42%, var(--hg-night-1) 0%, var(--hg-night-0) 70%) fixed, var(--hg-night-0); }
+/* 갈래 탭 = 보기 바꾸기: 고른 쪽은 흰 종이색(귤색은 '지금'만) */
+.cbtab { border: 0; background: var(--hg-night-2); color: var(--hg-on-night-soft); font-weight: 700; }
+.cbtab[aria-selected="true"] { background: var(--hg-on-night); color: var(--hg-night-0); }
+.cbcount { background: var(--hg-night-2); color: var(--hg-on-night-soft); font-family: var(--hg-f-ui); }
+/* 무대 = 종이 한 장 */
+.cbstage {
+  --text: var(--hg-ink); --text-dim: var(--hg-ink-soft); --text-faint: var(--hg-ink-faint); --line: var(--hg-paper-line);
+  background: var(--hg-paper); color: var(--hg-ink); border: 0; border-radius: var(--hg-r-l); box-shadow: var(--hg-lift);
+}
+.cbpic { background: var(--hg-paper-2); }
+.cbpic.t-place, .cbmodel.model3d-inline { background: var(--hg-paper-2); }
+.cbpic-after { background: rgba(42, 36, 25, 0.72); color: var(--hg-paper); border-radius: var(--hg-r-s); }
+.cbpic-hint { background: var(--hg-paper); color: var(--hg-ink); box-shadow: 0 2px 8px rgba(42, 36, 25, 0.18); }
+.cbpic-hint.ready { background: var(--hg-ju); color: var(--hg-on-ju); animation: none; }
+.cbpic-3d { background: var(--hg-night-1); color: var(--hg-on-night); border-radius: 999px; }
+.cbpic-lent-cap, .cbmodel .model3d-msg { color: var(--hg-ink-soft); }
+.cbpic-face { background: var(--hg-paper); color: var(--hg-ink); }
+.cbpic-face img { background: var(--hg-paper-2); }
+.cbpic-ph-word, .cbthumb-ph { color: rgba(103, 92, 74, 0.35); }
+.cbinfo-name { color: var(--hg-ink); font-weight: 800; }
+.cbinfo-meta { color: var(--hg-ink-soft); }
+.cbinfo-text { color: var(--hg-ink); }
+/* 종류 표시: 종이 위 종류 색(진한 쪽)을 글로, 바탕은 종이 2 */
+.cbinfo-type { background: var(--hg-paper-2); color: var(--tc); }
+.cbinfo.t-event { --tc: var(--hg-k-event-ink); }
+.cbinfo.t-person { --tc: var(--hg-k-person-ink); }
+.cbinfo.t-nation { --tc: var(--hg-k-nation-ink); }
+.cbinfo.t-place { --tc: var(--hg-k-place-ink); }
+.cbrel { border: 1px solid var(--hg-paper-line); background: transparent; color: var(--hg-ink); }
+.cbrel:active { background: var(--hg-paper-2); }
+.cbrel-tip { background: var(--hg-ink); color: var(--hg-paper); }
+.cbacts .cardbox-btn { background: var(--hg-paper-2); color: var(--hg-ink); }
+.cbacts .cardbox-btn:active { background: var(--hg-paper-line); }
+.cbacts .cardbox-btn.primary { background: var(--hg-ju); color: var(--hg-on-ju); }
+.cbnav { background: rgba(42, 36, 25, 0.5); color: var(--hg-paper); border-radius: var(--hg-r-m); }
+.cbquiz-got { color: var(--hg-ju-ink); }
+/* 거르개: 보기 바꾸기와 같은 말 */
+.cbfilter { border: 0; background: var(--hg-night-2); color: var(--hg-on-night-soft); }
+.cbfilter[aria-pressed="true"] { background: var(--hg-on-night); color: var(--hg-night-0); }
+/* 카드 줄: 모두 같은 종이(종류마다 바탕색 나누지 않음), 고른 카드만 귤색 테 */
+.cbthumb, .cbthumb.t-event, .cbthumb.t-nation { background: var(--hg-paper); color: var(--hg-ink); border-radius: var(--hg-r-m); }
+.cbthumb.on { border-color: var(--hg-ju); }
+.cbthumb-pic { background: var(--hg-paper-2); border-radius: var(--hg-r-s); }
+.cbthumb-year { color: var(--hg-ink-faint); }
+.cbthumb.colored::after { color: var(--hg-ju); text-shadow: none; }
+.cbshelf-sep, .cbempty { color: var(--hg-on-night-faint); }
+.nmap-cap { background: rgba(42, 36, 25, 0.72); color: var(--hg-paper); border-radius: var(--hg-r-s); }
+.cbtab { flex: none; white-space: nowrap; }
+@media (max-width: 600px) { .cbtab { padding: 0 12px; font-size: 15px; } }

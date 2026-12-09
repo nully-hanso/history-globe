@@ -1769,150 +1769,7 @@ html.fit-screen .app, html.fit-screen .happ, html.fit-screen .hsky { bottom: aut
 body { background: radial-gradient(ellipse 70% 60% at 50% 42%, var(--hg-night-1) 0%, var(--hg-night-0) 70%); }
 body::before { display: none; } /* 옛 정지 별 → 아래 반짝이는 별(.stars) */
 
-/* 밤하늘 별: 지구본 보기에서만. 세 층이 서로 다른 박자로 깜빡인다(투명도만 움직여 가볍다) */
-.stars { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-.stars i {
-  position: absolute; left: 0; top: 0; width: 1px; height: 1px; border-radius: 50%;
-  will-change: opacity; animation: hg-twinkle 3.6s ease-in-out infinite alternate;
-}
-.stars i:nth-child(1) { box-shadow:
-    663px 308px 0 0px rgba(255,255,255,0.64),
-    1681px 1097px 0 0px rgba(255,255,255,0.53),
-    1863px 1039px 0 0px rgba(255,255,255,0.58),
-    856px 143px 0 0px rgba(255,255,255,0.58),
-    121px 253px 0 0px rgba(255,255,255,0.83),
-    1193px 126px 0 0px rgba(255,255,255,0.7),
-    452px 95px 0 0px rgba(255,255,255,0.69),
-    858px 295px 0 0px rgba(255,255,255,0.69),
-    1147px 370px 0 0px rgba(255,255,255,0.54),
-    384px 762px 0 0px rgba(255,255,255,0.53),
-    1155px 122px 0 0px rgba(255,255,255,0.72),
-    1088px 875px 0 0px rgba(255,255,255,0.77),
-    1891px 928px 0 0px rgba(255,255,255,0.63),
-    368px 499px 0 0px rgba(255,255,255,0.53),
-    1013px 703px 0 0px rgba(255,255,255,0.76),
-    149px 241px 0 0px rgba(255,255,255,0.68),
-    700px 311px 0 0px rgba(255,255,255,0.83),
-    1368px 158px 0 0px rgba(255,255,255,0.77),
-    1792px 642px 0 0px rgba(255,255,255,0.62),
-    1017px 934px 0 0px rgba(255,255,255,0.52),
-    552px 970px 0 0px rgba(255,255,255,0.74),
-    1497px 634px 0 0px rgba(200,222,255,0.73),
-    1683px 912px 0 0px rgba(255,255,255,0.6),
-    1369px 710px 0 0px rgba(255,255,255,0.51),
-    344px 239px 0 0px rgba(255,255,255,0.67),
-    588px 264px 0 0px rgba(255,255,255,0.76),
-    1877px 1016px 0 0px rgba(255,255,255,0.53),
-    1125px 569px 0 0px rgba(200,222,255,0.81),
-    1769px 570px 0 0px rgba(200,222,255,0.75),
-    1398px 779px 0 0px rgba(255,255,255,0.84),
-    360px 309px 0 0px rgba(255,255,255,0.58),
-    993px 373px 0 0px rgba(255,255,255,0.59),
-    858px 1094px 0 0px rgba(255,255,255,0.63),
-    257px 1055px 0 0px rgba(255,255,255,0.83),
-    1515px 110px 0 0px rgba(200,222,255,0.66),
-    1791px 803px 0 0px rgba(255,255,255,0.64),
-    986px 820px 0 0px rgba(255,255,255,0.52),
-    427px 902px 0 0px rgba(255,255,255,0.56),
-    107px 209px 0 0px rgba(255,255,255,0.5),
-    207px 744px 0 0px rgba(255,255,255,0.71),
-    425px 770px 0 0px rgba(255,255,255,0.55),
-    711px 745px 0 0px rgba(255,255,255,0.67),
-    999px 954px 0 0px rgba(255,255,255,0.67),
-    295px 209px 0 0px rgba(255,255,255,0.76),
-    980px 330px 0 0px rgba(255,255,255,0.68),
-    1081px 740px 0 0px rgba(255,255,255,0.55),
-    55px 1081px 0 0px rgba(255,255,255,0.6),
-    186px 534px 0 0px rgba(200,222,255,0.68),
-    728px 456px 0 0px rgba(200,222,255,0.69),
-    675px 456px 0 0px rgba(200,222,255,0.71),
-    1553px 399px 0 0px rgba(200,222,255,0.78),
-    1515px 464px 0 0px rgba(255,255,255,0.57),
-    1497px 59px 0 0px rgba(200,222,255,0.85),
-    967px 530px 0 0px rgba(255,255,255,0.57),
-    705px 915px 0 0px rgba(255,255,255,0.78),
-    715px 746px 0 0px rgba(255,255,255,0.53),
-    962px 402px 0 0px rgba(255,255,255,0.62),
-    1843px 3px 0 0px rgba(255,255,255,0.67),
-    1637px 173px 0 0px rgba(255,255,255,0.79),
-    795px 408px 0 0px rgba(255,255,255,0.67),
-    1616px 680px 0 0px rgba(200,222,255,0.53),
-    1478px 810px 0 0px rgba(255,255,255,0.66),
-    173px 325px 0 0px rgba(255,255,255,0.56),
-    309px 953px 0 0px rgba(255,255,255,0.78),
-    1692px 971px 0 0px rgba(255,255,255,0.73),
-    1123px 268px 0 0px rgba(200,222,255,0.51),
-    1487px 210px 0 0px rgba(200,222,255,0.68),
-    888px 398px 0 0px rgba(255,255,255,0.79),
-    515px 435px 0 0px rgba(255,255,255,0.6),
-    1201px 667px 0 0px rgba(255,255,255,0.59); }
-.stars i:nth-child(2) { animation-duration: 2.7s; animation-delay: -1.1s; box-shadow:
-    268px 124px 0 0.5px rgba(255,255,255,0.92),
-    938px 1058px 0 0.5px rgba(200,222,255,0.75),
-    1027px 267px 0 0.5px rgba(255,255,255,0.79),
-    38px 901px 0 0.5px rgba(255,255,255,0.87),
-    1589px 306px 0 0.5px rgba(255,255,255,0.66),
-    1485px 246px 0 0.5px rgba(255,255,255,0.79),
-    1061px 1086px 0 0.5px rgba(200,222,255,0.79),
-    217px 116px 0 0.5px rgba(255,255,255,0.69),
-    1581px 200px 0 0.5px rgba(255,255,255,0.78),
-    1556px 129px 0 0.5px rgba(255,255,255,0.76),
-    1035px 1048px 0 0.5px rgba(255,255,255,0.67),
-    1040px 1092px 0 0.5px rgba(255,255,255,0.88),
-    507px 1071px 0 0.5px rgba(200,222,255,0.91),
-    531px 414px 0 0.5px rgba(255,255,255,0.89),
-    249px 803px 0 0.5px rgba(255,255,255,0.75),
-    492px 877px 0 0.5px rgba(255,255,255,0.63),
-    1605px 250px 0 0.5px rgba(255,255,255,0.91),
-    1466px 749px 0 0.5px rgba(200,222,255,0.65),
-    957px 449px 0 0.5px rgba(255,255,255,0.86),
-    1812px 997px 0 0.5px rgba(255,255,255,0.66),
-    458px 330px 0 0.5px rgba(200,222,255,0.85),
-    827px 694px 0 0.5px rgba(255,255,255,0.75),
-    188px 749px 0 0.5px rgba(255,255,255,0.61),
-    902px 37px 0 0.5px rgba(255,255,255,0.73),
-    605px 1049px 0 0.5px rgba(255,255,255,0.94),
-    1881px 468px 0 0.5px rgba(255,255,255,0.94),
-    543px 556px 0 0.5px rgba(200,222,255,0.61),
-    553px 265px 0 0.5px rgba(200,222,255,0.89),
-    1384px 529px 0 0.5px rgba(255,255,255,0.74),
-    1054px 1012px 0 0.5px rgba(255,255,255,0.85),
-    117px 375px 0 0.5px rgba(255,255,255,0.75),
-    34px 181px 0 0.5px rgba(255,255,255,0.88),
-    1753px 455px 0 0.5px rgba(200,222,255,0.62),
-    929px 23px 0 0.5px rgba(255,255,255,0.72),
-    1897px 548px 0 0.5px rgba(255,255,255,0.82),
-    1453px 488px 0 0.5px rgba(200,222,255,0.93),
-    536px 103px 0 0.5px rgba(200,222,255,0.66),
-    1287px 624px 0 0.5px rgba(255,255,255,0.79),
-    912px 1024px 0 0.5px rgba(255,255,255,0.84),
-    1645px 37px 0 0.5px rgba(255,255,255,0.95),
-    37px 1035px 0 0.5px rgba(255,255,255,0.79),
-    972px 503px 0 0.5px rgba(255,255,255,0.93),
-    1677px 885px 0 0.5px rgba(255,255,255,0.83),
-    1820px 805px 0 0.5px rgba(255,255,255,0.94),
-    440px 470px 0 0.5px rgba(200,222,255,0.72); }
-.stars i:nth-child(3) { animation-duration: 4.4s; animation-delay: -2.3s; box-shadow:
-    1447px 286px 0 1px rgba(255,255,255,0.82),
-    111px 265px 0 1px rgba(255,255,255,0.7),
-    1801px 523px 0 1px rgba(255,255,255,0.83),
-    1362px 780px 0 1px rgba(255,255,255,0.96),
-    577px 496px 0 1px rgba(255,255,255,0.91),
-    379px 322px 0 1px rgba(255,255,255,0.78),
-    745px 673px 0 1px rgba(255,255,255,0.99),
-    500px 70px 0 1px rgba(255,255,255,0.99),
-    730px 374px 0 1px rgba(255,255,255,0.7),
-    972px 571px 0 1px rgba(255,255,255,0.85),
-    1033px 10px 0 1px rgba(200,222,255,0.73),
-    294px 818px 0 1px rgba(255,255,255,0.88),
-    613px 623px 0 1px rgba(255,255,255,0.89),
-    1083px 317px 0 1px rgba(255,255,255,0.9),
-    1800px 797px 0 1px rgba(255,255,255,0.93),
-    1012px 306px 0 1px rgba(255,255,255,0.79),
-    296px 89px 0 1px rgba(255,255,255,0.95),
-    1050px 879px 0 1px rgba(200,222,255,0.92); }
-@keyframes hg-twinkle { from { opacity: 1; } to { opacity: 0.25; } }
-@media (prefers-reduced-motion: reduce) { .stars i { animation: none; opacity: 0.8; } }
+/* 반짝이는 별(.stars)은 tokens.css에 있다(모든 화면 같이 씀). 연표 보기에서는 숨긴다 */
 .app.mode-list .stars { display: none; }
 
 /* 위 막대 */
@@ -1984,3 +1841,50 @@ a.home-btn:active { background: var(--hg-night-3); }
 .panel-action:active { background: var(--hg-paper-line); }
 .panel-action.primary { background: var(--hg-ju); border-color: var(--hg-ju); color: var(--hg-on-ju); }
 .panel a { color: var(--hg-k-event-ink); }
+
+/* 찾기 단추: 이모지 대신 선 그림 돋보기 */
+.search-ico { display: inline-flex; align-items: center; }
+.search-ico svg { display: block; }
+/* 큰 카드·카드 도감의 단추: 보조 = 밤 2색, 주 단추 하나 = 귤색 */
+.cardbox-btn { border: 0; background: var(--hg-night-2); color: var(--hg-on-night); border-radius: var(--hg-r-m); }
+.cardbox-btn:active { background: var(--hg-night-3); }
+.cardbox-btn.primary { background: var(--hg-ju); color: var(--hg-on-ju); border: 0; }
+/* 종이 위에서 연 숨은 말: 귤색 먹(밤 위 옅은 귤색은 종이에서 안 보인다) */
+.cbstage .peek-hide.open .peek-hide-word, .panel .peek-hide.open .peek-hide-word { color: var(--hg-ju-ink); }
+
+/* ---------- 연표 (디자인 체계 v1) ----------
+   줄 묶음(나라·인물·사건)은 상자 없이 제목과 간격으로. 지역 거르개 = 칩(고른 칩은 밤 3 바탕 + 귤색 테·글).
+   종류 색은 앱 전체 한 쌍(밤 위 밝은 쪽), 바늘은 귤색('지금 해') */
+.t-event { --tc: var(--hg-k-event); }
+.t-person { --tc: var(--hg-k-person); }
+.t-nation { --tc: var(--hg-k-nation); }
+.t-place { --tc: var(--hg-k-place); }
+.t-nature { --tc: var(--hg-k-nature); }
+.chr-top { background: var(--hg-night-0); }
+.chr-filter { border: 1px solid transparent; background: var(--hg-night-2); color: var(--hg-on-night-soft); }
+.chr-filter[aria-pressed="true"] { background: var(--hg-night-3); border-color: var(--hg-ju); color: var(--hg-ju); }
+.chr-lane, .chr-lane.r-korea { border: 0; background: transparent; border-top: 1px solid var(--hg-night-line); border-radius: 0; margin-bottom: 6px; }
+.chr-lane-name { color: var(--hg-on-night); }
+.chr-more { color: var(--hg-on-night-faint); }
+.chr-band { background: rgba(170, 190, 235, 0.03); }
+.chr-bar { background: color-mix(in srgb, var(--tc) 18%, var(--hg-night-1)); border: 0; border-left: 3px solid var(--tc); }
+.chr-chip:active { background: var(--hg-night-3); }
+.chr-chip.selected { background: var(--hg-night-3); outline: 2px solid var(--hg-ju); }
+.chr-body.focus .chr-chip.selected { background: var(--hg-night-3); }
+.chr-body.focus .chr-chip.lit { background: rgba(11, 20, 48, 0.85); }
+.chr-dot { box-shadow: none; }
+.chr-now::before { background: var(--hg-ju); }
+.chr-grid { background: rgba(170, 190, 235, 0.06); }
+.chr-key { border: 0; background: var(--hg-night-2); color: var(--hg-on-night); }
+.chr-linkbar { background: var(--hg-night-1); border: 0; }
+.chr-linkbar-title { color: var(--hg-on-night); }
+.chr-out { background: var(--hg-night-2); border: 0; color: var(--hg-on-night); }
+.chr-unlink { background: var(--hg-ju); border: 0; color: var(--hg-on-ju); }
+.chr-tick { font-family: var(--hg-f-num); font-weight: 500; color: var(--hg-on-night-soft); }
+.chr-axis { background: linear-gradient(transparent, var(--hg-night-0) 30%); }
+/* 지구본 위 작은 카드(peek)의 종류 색: 종이 위 진한 쪽 */
+.peek { --tc: var(--hg-k-person-ink); }
+.peek.t-event { --tc: var(--hg-k-event-ink); }
+.peek.t-place { --tc: var(--hg-k-place-ink); }
+.peek.t-nation { --tc: var(--hg-k-nation-ink); }
+.chr-knob { background: #fff; border-color: var(--hg-ju); }
