@@ -1,5 +1,8 @@
 // 카드 크게 보기: 연표에서 카드를 누르면 화면 가운데 카드 한 장(app/card.js 부품)을 연다.
 // - 카드 안의 '문'(이어진 말·이어진 카드)을 누르면 같은 자리에서 그 카드로 바뀌고, '뒤로'로 돌아온다.
+//   2026-12-10 사용자: 키워드로 옮겨 가면 어디서 왔는지 모르고 돌아갈 길이 없었다 →
+//   카드 위에 지나온 길(박혁거세 › 신라 › …)을 보이고, 이름을 누르면 그 카드로 돌아간다.
+//   '뒤로'에는 돌아갈 카드 이름을 쓰고, 돌아가면 그 카드의 뒷면(누른 자리)으로 돌아온다.
 // - '지구본에서 보기'는 그 카드의 때·곳으로 지구본을 옮긴다(main.js가 한다).
 // - 바깥(어두운 곳)이나 닫기, Esc로 닫는다.
 
@@ -30,34 +33,52 @@ export function createCardBox(root, h) {
   const nextBtn = el('button', 'cardbox-btn primary cardbox-next', '다음 카드 ›');
   for (const b of [backBtn, globeBtn, modelBtn, nextBtn, closeBtn]) b.type = 'button';
   bar.append(backBtn, globeBtn, modelBtn, nextBtn, closeBtn);
-  root.append(slot, bar);
+  // 지나온 길: 처음 연 카드부터 지금 카드까지. 둘 이상일 때만 보인다
+  const trail = el('nav', 'cardbox-trail');
+  trail.setAttribute('aria-label', '지나온 카드');
+  trail.hidden = true;
+  root.append(trail, slot, bar);
 
   let current = null;
-  const history = [];
+  let currentCard = null; // createCard가 돌려준 것(뒤집힘 상태를 읽고 쓴다)
+  const history = []; // [{ id, flipped, why }] why = 다음 카드로 건너간 까닭(관계 말)
   let queue = [];
   let qpos = -1; // 차례에서 지금 몇 번째(이어진 카드로 건너가도 그대로)
 
-  function show(card) {
+  function show(card, o = {}) {
     current = card;
     const c = createCard(card, {
       lookup: h.lookup,
       rels: h.rels(),
       placeholder: h.placeholder,
       linksOf: h.linksOf,
-      onOpenCard: (id) => {
+      onOpenCard: (id, why) => {
         const next = h.lookup(id);
         if (!next) return;
-        history.push(current.id);
+        history.push({ id: current.id, flipped: !!(currentCard && currentCard.el.classList.contains('flipped')), why: why || '' });
         show(next);
       },
     });
+    currentCard = c;
+    if (o.flipped) {
+      // 돌아올 때는 뒤집는 움직임 없이 바로 뒷면
+      c.el.classList.add('no-anim');
+      c.flip(true);
+      requestAnimationFrame(() => requestAnimationFrame(() => c.el.classList.remove('no-anim')));
+    }
     slot.replaceChildren(c.el);
+    renderTrail();
     // 카드 아래 덧붙임(퀴즈의 '옛날에는 어땠을까?' 시대 지도 등). h.extra(card)가 요소를 주면
     const more = h.extra && h.extra(card);
     if (more) { more.classList.add('cardbox-extra'); slot.append(more); }
     slot.classList.toggle('has-extra', !!more);
     root.setAttribute('aria-label', card.name_ko);
     backBtn.hidden = !history.length;
+    if (history.length) {
+      const prev = h.lookup(history[history.length - 1].id);
+      backBtn.textContent = prev ? `◀ ${prev.name_ko}` : '◀ 뒤로';
+      backBtn.setAttribute('aria-label', prev ? `${prev.name_ko} 카드로 돌아가기` : '뒤로');
+    }
     globeBtn.hidden = !hasPlace(card);
     modelBtn.hidden = !(h.hasModel && h.hasModel(card));
     nextBtn.hidden = !(qpos >= 0 && qpos < queue.length - 1);
@@ -84,7 +105,10 @@ export function createCardBox(root, h) {
     root.hidden = true;
     root.classList.remove('closing');
     slot.replaceChildren();
+    trail.replaceChildren();
+    trail.hidden = true;
     current = null;
+    currentCard = null;
     closing = false;
   }
   function close() {
@@ -99,11 +123,40 @@ export function createCardBox(root, h) {
     Promise.race([p, new Promise((r) => setTimeout(r, 900))]).catch(() => {}).then(finish);
   }
 
-  backBtn.addEventListener('click', () => {
-    const id = history.pop();
-    const c = id && h.lookup(id);
-    if (c) show(c);
-  });
+  function renderTrail() {
+    trail.replaceChildren();
+    trail.hidden = !history.length;
+    if (!history.length) return;
+    // 길면 앞쪽을 줄인다(처음 카드 … 마지막 셋)
+    const steps = history.map((s, i) => ({ ...s, i }));
+    const shown = steps.length > 4 ? [steps[0], null, ...steps.slice(-3)] : steps;
+    for (const s of shown) {
+      if (!s) { trail.append(el('span', 'cardbox-trail-gap', '…')); continue; }
+      const c = h.lookup(s.id);
+      const b = el('button', 'cardbox-trail-step', c ? c.name_ko : s.id);
+      b.type = 'button';
+      b.setAttribute('aria-label', `${c ? c.name_ko : ''} 카드로 돌아가기`);
+      b.addEventListener('click', () => goBack(s.i));
+      trail.append(b);
+      // 건너간 까닭(관계 말)을 화살표 아래 작게
+      const arrow = el('span', 'cardbox-trail-arrow');
+      arrow.append(el('span', 'cardbox-trail-why', s.why || ''), el('span', 'cardbox-trail-ar', '›'));
+      trail.append(arrow);
+    }
+    trail.append(el('span', 'cardbox-trail-now', current.name_ko));
+    // 오른쪽 끝(지금 카드)이 보이게
+    trail.scrollLeft = trail.scrollWidth;
+  }
+  /** 지나온 길의 i번째 카드로 돌아간다(그 뒤 길은 지운다) */
+  function goBack(i) {
+    const s = history[i];
+    if (!s) return;
+    history.length = i;
+    const c = h.lookup(s.id);
+    if (c) show(c, { flipped: s.flipped });
+  }
+
+  backBtn.addEventListener('click', () => goBack(history.length - 1));
   globeBtn.addEventListener('click', () => { if (current) h.onGlobe(current); });
   modelBtn.addEventListener('click', () => { if (current && h.onModel) h.onModel(current); });
   nextBtn.addEventListener('click', () => {
