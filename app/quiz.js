@@ -804,7 +804,7 @@ function home() {
   const more = el('div', 'qmore');
   more.append(
     // 퀴즈로 모은 카드는 카드 도감에서 본다(퀴즈 안 '카드 모음' 페이지는 카드 도감으로 합침)
-    moreBtn(lineIcon('cards'), '카드 도감', `퀴즈로 ${got} / ${totalCards()}장`, () => { location.href = 'cards.html?from=quiz'; }, `카드 도감, 퀴즈로 ${got}장 모았어요`),
+    moreBtn(lineIcon('cards'), '카드 도감', `퀴즈로 ${got} / ${totalCards()}장`, () => { location.href = 'cards.html'; }, `카드 도감, 퀴즈로 ${got}장 모았어요`),
     moreBtn(lineIcon('note'), '기억노트', `맞힘 ${knownItems(store.srs, store.wrong).length} · 틀림 ${store.wrong.length}`, () => noteBook(), `기억노트, 헷갈리는 문제 ${store.wrong.length}개`),
     moreBtn(lineIcon('star'), '스티커 책', `${store.picks.length + store.stickers.length}개`, stickerBook, '스티커 책'),
   );
