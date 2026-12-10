@@ -7,7 +7,7 @@
 
 import { DEV, versioned } from './config.js';
 import { checkVersion, preventPageGestures, showFatal, enableDragScroll } from './shell.js';
-import { splitText, metaLine, coloredIds, loadCardState, saveCardState, RELS, holdToPeek } from './card.js';
+import { splitText, metaLine, coloredIds, loadCardState, saveCardState, RELS } from './card.js';
 import { createCardBox } from './cardbox.js';
 import { makeLinker } from './cardlinks.js';
 import { createModelViewer, hasModel } from './model3d.js';
@@ -407,17 +407,13 @@ function renderInfo(c) {
       const o = lookup(r.id);
       const b = el('button', `cbrel t-${o.type}`);
       b.type = 'button';
-      // 2026-12-09 사용자: 큰 카드처럼 이름(키워드)만. 관계 말은 읽기 글과 길게 누르면 뜨는 말풍선으로
-      b.append(o.name_ko);
+      // 2026-12-10 사용자: 왜 이어졌는지 보이게(큰 카드와 같이). 이름 아래 관계 말을 작게
+      b.append(el('span', 'cbrel-n', o.name_ko));
       if (r.word) {
-        b.setAttribute('aria-label', `${r.word} ${o.name_ko}`);
-        b.title = r.word;
-        holdToPeek(b, r.word, 'cbrel-tip');
+        b.append(el('span', 'cbrel-w', r.word));
+        b.setAttribute('aria-label', `${o.name_ko} ${r.word}`);
       }
-      b.addEventListener('click', (e) => {
-        if (b.dataset.held) { delete b.dataset.held; e.preventDefault(); return; }
-        select(o.id);
-      });
+      b.addEventListener('click', () => select(o.id));
       relRow.append(b);
     }
   }

@@ -467,10 +467,13 @@ export function createCard(card, opts = {}) {
     for (const g of relatedGroups()) {
       const items = g.items.filter((r) => !doorIds.has(r.id) && nameOf(r.id) && !spoils(r.id));
       if (!items.length) continue;
-      // 화면에는 카드 이름(키워드)만. 묶음 제목·관계 말은 읽기 글(aria)에 남기고, 관계 말은 길게 누르면 말풍선으로 보인다
+      // 2026-12-10 사용자: 왜 이어졌는지가 안 보이면 아이가 연결을 짐작할 수 없다(박혁거세–예수–클레오파트라).
+      // 그래서 묶음마다 한 줄 제목(무슨 까닭으로 모였는지)을 보이고, 칩마다 이름 아래 관계 말을 작게 쓴다.
       const box = el('div', `hcard-relgroup g-${g.key}`);
       box.setAttribute('role', 'group');
-      box.setAttribute('aria-label', g.title);
+      const head = groupHead(g, card);
+      box.setAttribute('aria-label', head);
+      box.append(el('div', 'hcard-relhead', head));
       // 같은 종류(나라·인물·사건·장소)끼리 한 줄: 처음 나온 순서대로 종류를 모으고, 종류가 바뀌면 줄을 바꾼다
       const kinds = [...new Set(items.map((r) => r.type || 'x'))];
       const sorted = kinds.flatMap((k) => items.filter((r) => (r.type || 'x') === k));
@@ -480,14 +483,11 @@ export function createCard(card, opts = {}) {
         lastKind = r.type || 'x';
         const b = el('button', `hcard-rel to-${r.type || 'x'}`);
         b.type = 'button';
-        b.setAttribute('aria-label', `${r.word} ${nameOf(r.id)} ${TO_KO[r.type] || ''} 카드 보기`.trim());
-        b.title = r.word;
+        const why = chipWord(g, r);
+        b.setAttribute('aria-label', `${nameOf(r.id)} ${why} ${TO_KO[r.type] || ''} 카드 보기`.trim());
         b.append(el('span', 'hcard-rel-n', nameOf(r.id)));
-        holdToPeek(b, r.word);
-        b.addEventListener('click', (e) => {
-          if (b.dataset.held) { delete b.dataset.held; e.preventDefault(); return; }
-          if (opts.onOpenCard) opts.onOpenCard(r.id);
-        });
+        if (why) b.append(el('span', 'hcard-rel-w', why));
+        b.addEventListener('click', () => { if (opts.onOpenCard) opts.onOpenCard(r.id, r.word || why); });
         box.append(b);
       }
       related.append(box);
@@ -574,6 +574,38 @@ export function createCard(card, opts = {}) {
     flip: setFlipped,
     get state() { return { opened: [...st.opened], colored: st.colored }; },
   };
+}
+
+/** 받침이 있으면 a, 없으면 b(이/가, 은/는). 한글이 아니면 b */
+export function josa(word, a, b) {
+  const ch = String(word || '').trim().slice(-1);
+  const code = ch.charCodeAt(0) - 0xac00;
+  if (code < 0 || code > 11171) return b;
+  return code % 28 ? a : b;
+}
+/** 묶음 한 줄 제목: 이 카드들이 왜 모였는지 */
+export function groupHead(g, card) {
+  const n = card.name_ko || '';
+  const w = card.when && card.when.text;
+  const at = w ? ` (${w})` : '';
+  if (g.key === 'rel') return `${n}${josa(n, '과', '와')} 이어진 일`;
+  if (g.key === 'world') {
+    if (card.type === 'person') return `${n}${josa(n, '이', '가')} 살던 때${at}, 다른 곳에서는`;
+    if (card.type === 'nation') return `${n}${josa(n, '이', '가')} 있던 때${at}, 다른 곳에서는`;
+    return `${w || '그'} 무렵, 다른 곳에서는`;
+  }
+  if (g.key === 'here') {
+    if (card.type === 'nation') return '이 땅에서';
+    if (card.type === 'place') return '이곳 둘레에서';
+    return '그때 가까이에서';
+  }
+  return g.title || '';
+}
+/** 칩 이름 아래 작은 말. '같은 때 다른 곳'은 묶음 제목이 때를 말하므로 지역만 남긴다 */
+function chipWord(g, r) {
+  const w = r.word || '';
+  if (g.key === 'world') return w.replace(/^(같은 때|비슷한 때) /, (m, t) => (t === '비슷한 때' ? '비슷한 때 · ' : ''));
+  return w;
 }
 
 /** 앞면 이름 아래 한 줄(종류마다 다름) */

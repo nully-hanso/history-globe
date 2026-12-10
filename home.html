@@ -2,6 +2,8 @@
 <html lang="ko">
 <head>
   <meta charset="utf-8">
+  <!-- 아이 / 어른 테스트 기록 나누기. 다른 스크립트보다 먼저 -->
+  <script src="app/profile.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <title>세계사 지구본</title>
   <meta name="description" content="아이와 함께 보는 세계사 지구본: 지구본, 연표, 카드 도감, 퀴즈">
@@ -71,7 +73,7 @@
 
   <div class="happ scroll" id="home">
     <header class="htop">
-      <h1 class="htitle">
+      <h1 class="htitle" data-profile-hold>
         <span class="htitle-text">세계사 지구본</span>
         <img class="hlogo" src="app/home/globe.webp" alt="" aria-hidden="true" width="480" height="480">
       </h1>

@@ -1917,3 +1917,31 @@ a.home-btn:active { background: var(--hg-night-3); }
 }
 .qtop .snav { margin-left: auto; }
 .qtop .snav + .qstickers-btn { margin-left: 0; }
+/* ---- 큰 카드: 지나온 길(2026-12-10, app/cardbox.js) ----
+   박혁거세 ›(세웠어요)› 신라 › … : 이름을 누르면 그 카드로 돌아간다. 까닭(관계 말)은 화살표 위에 작게 */
+.cardbox-trail {
+  display: flex; align-items: center; gap: 4px; max-width: min(96vw, 720px);
+  overflow-x: auto; scrollbar-width: none; touch-action: pan-x; padding: 2px 6px;
+}
+.cardbox-trail::-webkit-scrollbar { display: none; }
+.cardbox-trail[hidden] { display: none; }
+.cardbox-trail-step, .cardbox-trail-now {
+  flex: none; min-height: 40px; padding: 0 14px; border-radius: 20px; font: inherit; font-size: 15px; font-weight: 800;
+  white-space: nowrap; display: inline-flex; align-items: center;
+}
+.cardbox-trail-step { border: 0; background: var(--hg-night-2, rgba(255,255,255,0.12)); color: var(--hg-on-night, #fff); cursor: pointer; touch-action: manipulation; }
+.cardbox-trail-step:active { background: var(--hg-night-3, rgba(255,255,255,0.2)); }
+.cardbox-trail-now { color: var(--hg-ju, #f0a24b); box-shadow: 0 0 0 1.5px var(--hg-ju, #f0a24b) inset; }
+.cardbox-trail-arrow { flex: none; display: inline-flex; flex-direction: column; align-items: center; line-height: 1; color: var(--hg-on-night, #fff); opacity: 0.75; }
+.cardbox-trail-why { font-size: 11px; font-weight: 700; white-space: nowrap; }
+.cardbox-trail-why:empty { display: none; }
+.cardbox-trail-ar { font-size: 20px; font-weight: 800; }
+.cardbox-trail-gap { flex: none; color: var(--hg-on-night, #fff); opacity: 0.6; padding: 0 2px; }
+.cardbox:has(.cardbox-trail:not([hidden])) .hcard { --w: min(480px, 86vw, calc((100vh - 176px) * 5 / 7)); }
+.hcard.no-anim .hcard-flip { transition: none !important; }
+@media (max-height: 500px) and (orientation: landscape) {
+  .cardbox { flex-wrap: wrap; align-content: center; }
+  .cardbox-trail { position: absolute; top: max(6px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); z-index: 2; }
+  .cardbox:has(.cardbox-trail:not([hidden])) .hcard { --w: min(480px, calc((100dvh - 64px) * 5 / 7)); }
+  .cardbox:has(.cardbox-trail:not([hidden])) { padding-top: 48px; }
+}
