@@ -189,20 +189,6 @@ a.home-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
   }
 }
 
-/* 돌아가기(들어온 화면으로): 처음으로 옆, 같은 높이. 테두리 없는 알약이라 처음으로보다 한 단계 약하다. 폰에서도 글자는 보인다. */
-a.back-btn {
-  box-sizing: border-box; display: inline-flex; align-items: center; gap: 4px; flex: none;
-  height: 48px; padding: 0 16px; border-radius: 999px; background: rgba(255, 255, 255, 0.1);
-  color: #fff; font-size: 17px; font-weight: 800; line-height: 1; text-decoration: none; white-space: nowrap;
-  touch-action: manipulation;
-}
-a.back-btn[hidden] { display: none; }
-a.back-btn:active { background: rgba(255, 255, 255, 0.2); }
-a.back-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-@media (max-width: 600px), (max-height: 500px) and (max-width: 1000px) {
-  a.back-btn { padding: 0 12px; font-size: 16px; }
-}
-
 /* ---------- 가운데 무대 ---------- */
 .stage {
   position: relative;
@@ -332,28 +318,6 @@ a.back-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
   word-break: keep-all;
 }
 
-/* 보기 바꾸기: 지구본 | 목록 */
-.view-switch {
-  display: inline-flex;
-  padding: 3px;
-  border-radius: 13px;
-  border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.03);
-}
-.view-switch button {
-  white-space: nowrap;
-  min-height: 38px;
-  min-width: 64px;
-  padding: 0 12px;
-  border: 0;
-  border-radius: 10px;
-  background: transparent;
-  color: var(--text-faint);
-  font-size: 15px;
-  font-weight: 650;
-}
-.view-switch button[aria-pressed="true"] { background: rgba(255, 216, 160, 0.16); color: #fff; }
-.vs-ico { display: none; } /* 아이콘은 폰에서만 */
 .more-btn { display: none; } /* 더보기는 폰에서만 */
 
 /* 더보기 메뉴(폰): 위 막대 오른쪽 아래 */
@@ -1131,7 +1095,6 @@ a.back-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
   .panel-text { font-size: 21px; margin-top: 10px; }
   .status { bottom: calc(40% + 20px); }
   .brand { font-size: 0; gap: 0; } /* 세로에서는 동그라미만(위 줄 자리 아끼기) */
-  .view-switch button { min-width: 56px; padding: 0 10px; }
   .listview { left: 12px; right: 12px; top: 10px; bottom: calc(40% + 20px); }
   .list-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
 }
@@ -1220,12 +1183,6 @@ a.back-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
   }
   .ro-era { display: block; font-size: 12px; font-weight: 700; color: var(--text-dim); text-shadow: none; }
   .meta { flex: none; justify-self: auto; gap: 6px; }
-  .view-switch { flex: none; padding: 1px; border-radius: 12px; }
-  .view-switch button {
-    display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
-    min-height: 44px; min-width: 48px; padding: 0 6px; border-radius: 10px; font-size: 11.5px; line-height: 1.1;
-  }
-  .vs-ico { display: block; width: 19px; height: 19px; }
   .search-sheet { top: calc(var(--vv-top, 0px) + var(--safe-t) + var(--top-gap) + 54px); }
 }
 @media (max-width: 600px) {
@@ -1780,9 +1737,6 @@ a.home-btn { border: 1px solid var(--hg-night-line-strong); background: var(--hg
 a.home-btn:active { background: var(--hg-night-3); }
 .link-btn { border: 0; background: var(--hg-night-2); color: var(--hg-on-night); border-radius: var(--hg-r-m); min-height: 48px; }
 .link-btn:active { background: var(--hg-night-3); }
-.view-switch { border: 0; background: var(--hg-night-2); border-radius: 999px; padding: 4px; }
-.view-switch button { border-radius: 999px; color: var(--hg-on-night-soft); }
-.view-switch button[aria-pressed="true"] { background: var(--hg-on-night); color: var(--hg-night-0); }
 .brand-dot { display: none; }
 
 /* 왼쪽 그해 목록: 줄마다 상자 없이. 고른 줄만 한 단 밝은 바탕 + 귤색 글 */
@@ -1902,3 +1856,64 @@ a.home-btn:active { background: var(--hg-night-3); }
   .app:not(.mode-list) .top .meta { grid-column: 3; } /* 해가 빠진 가운데 칸을 비워 두고 단추 묶음은 오른쪽 끝에 */
   .app:not(.mode-list):has(.readout .ro-era) .cards.evbar { top: 106px; }
 }
+
+/* ---------- 화면 바꾸기(.snav): 지구본·연표·카드 도감·퀴즈를 첫 화면을 거치지 않고 오간다 ----------
+   2026-12-10 사용자 요청. 세 화면(index·cards·quiz)이 같은 마크업을 쓴다. 지구본·연표는 index 안의 단추(main.js setView),
+   나머지는 링크. 지금 화면은 aria-pressed="true"(index) 또는 aria-current="page".
+   넓은 화면·가로 폰: 위 막대 오른쪽 묶음 안 알약. 폰 세로: 아래 탭 막대(위 막대엔 해·찾기 자리가 모자라서). */
+.snav {
+  flex: none; display: inline-flex; align-items: center; gap: 2px;
+  padding: 4px; border-radius: 999px; background: var(--hg-night-2);
+}
+.snav-i {
+  box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 40px; min-width: 64px; padding: 0 14px; border: 0; border-radius: 999px;
+  background: transparent; color: var(--hg-on-night-soft);
+  font: 700 15px/1 var(--hg-f-ui); white-space: nowrap; text-decoration: none;
+  cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.snav-i:active { background: var(--hg-night-3); }
+.snav-i:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.snav-i[aria-pressed="true"], .snav-i[aria-current="page"] { background: var(--hg-on-night); color: var(--hg-night-0); }
+.snav .vs-ico { display: block; flex: none; width: 19px; height: 19px; }
+/* 좁은 넓은 화면(iPad 세로 등): 글자는 아이콘 아래로 작게 */
+@media (max-width: 1000px) {
+  .snav-i { flex-direction: column; gap: 2px; min-width: 52px; min-height: 44px; padding: 0 8px; font-size: 11.5px; line-height: 1.1; }
+  .snav .vs-ico { width: 20px; height: 20px; }
+}
+
+/* 폰 세로: 아래 탭 막대. 세 화면 틀(.app·.cbapp·.qapp)을 막대 높이만큼 올린다 */
+@media (max-width: 600px) and (orientation: portrait) {
+  :root { --snav-h: calc(60px + var(--safe-b)); }
+  /* cardbook.css·quiz.css가 뒤에 읽혀 inset: 0을 다시 쓰므로 body 클래스로 한 단 세게 */
+  .app, .cbbody .cbapp, .qbody .qapp { bottom: var(--snav-h); }
+  .qbody .qapp { height: auto; }
+  .cbbody .cbapp, .qbody .qapp { padding-bottom: 10px; }
+  .timeline { padding-bottom: 8px; }
+  .snav {
+    position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; height: var(--snav-h);
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; align-items: stretch;
+    padding: 0 var(--safe-r) var(--safe-b) var(--safe-l); border-radius: 0;
+    background: var(--hg-night-0); border-top: 1px solid var(--hg-night-line);
+  }
+  .snav-i {
+    flex-direction: column; gap: 3px; min-width: 0; min-height: 0; padding: 0; border-radius: 0;
+    font-size: 12px; color: var(--hg-on-night-faint);
+  }
+  .snav-i:active { background: var(--hg-night-1); }
+  .snav-i[aria-pressed="true"], .snav-i[aria-current="page"] { background: transparent; color: var(--hg-ju); }
+  .snav .vs-ico { width: 40px; height: 26px; padding: 3px 10px; box-sizing: border-box; border-radius: 13px; }
+  .snav-i[aria-pressed="true"] .vs-ico, .snav-i[aria-current="page"] .vs-ico { background: var(--hg-ju-wash); }
+}
+/* 화면 바꾸기가 들어가 위 막대가 붐비는 폭(iPad 세로 등): 처음으로·찾기는 아이콘만 */
+@media (max-width: 1000px) {
+  a.home-btn { width: 48px; padding: 0; justify-content: center; }
+  a.home-btn .btn-label, .search-btn .btn-label {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  .search-btn { justify-content: center; min-width: 48px; padding: 0; }
+  .cbcount { display: none; } /* 모은 장 수는 퀴즈 화면 '카드 도감' 줄에도 있다 */
+}
+.qtop .snav { margin-left: auto; }
+.qtop .snav + .qstickers-btn { margin-left: 0; }
