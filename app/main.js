@@ -657,8 +657,73 @@ function numParam(p, key) {
   return Number.isFinite(n) ? n : null;
 }
 
+// ---- 다른 화면에 다녀와도 보던 자리 그대로(2026-12-10 사용자: '기억하는 쪽이 좋아') ----
+// 화면을 떠날 때(pagehide·숨김) 해·확대 창·지구본 눈높이·고른 것을 sessionStorage에 두고,
+// 주소에 갈 곳(?card= ?event= ?year= …)이 없이 다시 열리면(화면 바꾸기·첫 화면 카드) 되살린다.
+// 탭(앱)을 새로 열면 sessionStorage가 비어 처음 해로 시작한다.
+const RESUME_KEY = 'hg-resume-v1';
+const RESUME_PASS = new Set(['view', 'b', 'r', 'dev']); // 이것만 있는 주소는 '그냥 열기'로 본다
+
+function saveResume() {
+  if (!timeline || !data) return;
+  let sel = null;
+  if (selection && selection.kind === 'polity' && selection.item) {
+    const c = selection.coords || {};
+    sel = { kind: 'polity', qid: selection.item.qid || null, lat: c.lat, lng: c.lng };
+  } else if (selection && (selection.kind === 'event' || selection.kind === 'card')) {
+    sel = { kind: selection.kind, id: selection.id };
+  }
+  const pov = globe ? globe.pointOfView() : null;
+  try {
+    sessionStorage.setItem(RESUME_KEY, JSON.stringify({ year: timeline.year, win: timeline.window, pov, sel }));
+  } catch (e) { /* 저장소를 못 쓰면 처음 해로 */ }
+}
+
+function readResume() {
+  try {
+    const s = JSON.parse(sessionStorage.getItem(RESUME_KEY));
+    return s && typeof s === 'object' && Number.isInteger(s.year) && isValidYear(s.year) ? s : null;
+  } catch (e) { return null; }
+}
+
+async function restoreResume() {
+  const s = readResume();
+  if (!s) return;
+  const seq = ++jumpSeq;
+  const w = s.win;
+  if (w && Number.isFinite(w.from) && Number.isFinite(w.to) && w.from < w.to && s.year >= w.from && s.year <= w.to) {
+    timeline.setWindow(w.from, w.to);
+  }
+  if (s.year !== timeline.year) timeline.jumpTo(s.year);
+  else commit();
+  const ok = await settleYear();
+  if (seq !== jumpSeq) return;
+  const pov = s.pov;
+  if (pov && [pov.lat, pov.lng, pov.altitude].every(Number.isFinite)) {
+    ignoreZoomUntil = performance.now() + 400;
+    const cont = continentAt(pov.lat, pov.lng);
+    selectedContinent = cont ? cont.id : null;
+    globe.flyTo({ lat: pov.lat, lng: pov.lng, altitude: pov.altitude }, 0);
+  }
+  const sel = s.sel;
+  if (!sel || !ok) return;
+  if (sel.kind === 'event' && data.pinsNear(timeline.year, eventWindow(timeline.span)).some((e) => e.id === sel.id)) {
+    selectEvent(sel.id);
+  } else if (sel.kind === 'card') {
+    const c = data.cardById(sel.id);
+    if (c) showCardInPanel(c);
+  } else if (sel.kind === 'polity' && Number.isFinite(sel.lat) && Number.isFinite(sel.lng)) {
+    const coords = { lat: sel.lat, lng: sel.lng };
+    let hit = polityAt(coords);
+    if (hit && sel.qid && hit.qid !== sel.qid) hit = null;
+    if (!hit && sel.qid) hit = visible.polities.filter((it) => it.qid === sel.qid).sort((a, b) => itemArea(b) - itemArea(a))[0] || null;
+    if (hit) selectPolity(hit, coords);
+  }
+}
+
 async function applyDeepLink() {
   const p = new URLSearchParams(location.search);
+  if ([...p.keys()].every((k) => RESUME_PASS.has(k))) { await restoreResume(); return; }
   // ?card=id: 그 카드를 크게 연다(퀴즈·검토 화면의 '카드 보기'). 때·곳이 있으면 뒤의 지구본도 그리로
   const cardId = p.get('card');
   if (cardId) {
@@ -1220,6 +1285,8 @@ async function boot() {
     if (raw && Array.isArray(raw.polities)) { setAnchorHints(raw.polities); requestLabels(); }
   }).catch(() => { /* 힌트 없이도 이름표는 그대로 */ });
   commit();
+  addEventListener('pagehide', saveResume);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') saveResume(); });
   applyDeepLink().catch(() => { /* 주소 값이 틀려도 앱은 그대로 */ });
 }
 
