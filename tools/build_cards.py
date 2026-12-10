@@ -288,7 +288,16 @@ def main():
     if check:
         print("옛 형식 파일과 내용이 다른 것:", changed or "없음")
         sys.exit(1 if changed else 0)
-    save(os.path.join(ROOT, "data", "cards.json"), bundle, indent=None)
+    out_path = os.path.join(ROOT, "data", "cards.json")
+    # 내용이 그대로면 'built' 날짜도 그대로 둔다(날이 바뀌었다고 CI '빌드 결과가 같은지'가 깨지지 않게).
+    try:
+        with open(out_path, encoding="utf-8") as f:
+            prev = json.load(f)
+        if {k: v for k, v in prev.items() if k != "built"} == {k: v for k, v in bundle.items() if k != "built"}:
+            bundle["built"] = prev.get("built", bundle["built"])
+    except (OSError, ValueError):
+        pass
+    save(out_path, bundle, indent=None)
     n = {t: sum(1 for c in cards if c["type"] == t) for t in ("event", "person", "nation", "place")}
     print(f"data/cards.json: 사건 {n['event']}, 인물 {n['person']}, 나라 {n['nation']}, 장소 {n['place']}, "
           f"링크 {sum(len(c.get('links') or []) for c in cards)}")
