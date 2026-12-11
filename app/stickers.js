@@ -325,7 +325,8 @@ function freeBoard() {
   bin.setAttribute('aria-label', '휴지통: 여기로 끌면 떼어져요');
   surface.appendChild(bin);
   const byUid = new Map(allStickers().filter(stickerUsable).map((s) => [s.uid, s]));
-  F.items = F.items.filter((it) => byUid.has(it.uid) && Number.isFinite(it.x) && Number.isFinite(it.y));
+  // 지금 못 쓰는 스티커(데이터를 못 읽었거나 빠진 인물)는 그리지만 않고 기록에는 남긴다. 다음에 돌아오면 다시 보인다
+  F.items = F.items.filter((it) => Number.isFinite(it.x) && Number.isFinite(it.y));
   let selected = null;
   let topZ = 2;
   const tools = el('div', 'qtools');
@@ -414,7 +415,7 @@ function freeBoard() {
     return v;
   }
   surface.addEventListener('pointerdown', (e) => { if (e.target === surface) select(null); });
-  for (const it of F.items) addItem(it);
+  for (const it of F.items) if (byUid.has(it.uid)) addItem(it);
   const refill = () => fillTray(tray, [...byUid.values()].filter((s) => !F.items.some((it) => it.uid === s.uid)), (s) => (x, y) => {
     const br = surface.getBoundingClientRect();
     if (x < br.left || x > br.right || y < br.top || y > br.bottom) return;

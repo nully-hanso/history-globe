@@ -38,6 +38,11 @@ function loadState(id) {
 }
 function saveState(id, st) {
   const all = loadAll();
+  // 찾은 말·색은 늘기만 한다. 다른 화면(큰 카드)이 먼저 저장한 것을 옛 사본(옆 창 작은 카드)이 지우지 않게 합친다.
+  // st도 같이 고쳐서, 옛 사본은 다음 저장 때 최신을 따라잡는다.
+  const old = all[id] || {};
+  for (const i of old.opened || []) st.opened.add(i);
+  st.colored = st.colored || !!old.colored;
   all[id] = { opened: [...st.opened], colored: st.colored };
   try { localStorage.setItem(STORE, JSON.stringify(all)); } catch { /* 저장 못 해도 놀이는 계속 */ }
 }
