@@ -82,6 +82,46 @@ export function splitText(text, hidden) {
   return out;
 }
 
+/**
+ * 가린 말 덮개를 글(textEl)에 넣는다. 큰 카드·옆 창 작은 카드·카드 도감이 같이 쓴다.
+ * 2026-12-11 사용자: 볼 때마다 물음표로 덮인 채 시작하고, 누르면 다시 열린다(반복 놀이).
+ * 기록(st.opened)은 '찾은 적 있음'(색 찾기 진행)에만 쓰고, 화면에서 열림은 이번에 연 말(돌려주는 Set)로 따진다.
+ * 덮인 말을 누르면 연다(처음 찾은 말이면 기록). 열린 말에 이어진 카드(to)가 있으면 다음 누름에 onDoor(to).
+ * @param cls 'hcard-hide' | 'peek-hide' (모양: -word, -lid)
+ * @param on { onOpen(index, fresh), onDoor(id) }
+ * @returns 이번에 연 말 번호 Set(글 안에 없어 덮개가 없는 말은 처음부터 열린 것으로 넣는다)
+ */
+export function hideChips(textEl, card, st, cls, on = {}) {
+  const hidden = Array.isArray(card.hidden) ? card.hidden : [];
+  const shown = new Set();
+  const chipped = new Set();
+  for (const part of splitText(card.kid_text || '', hidden)) {
+    if (part.text != null) { textEl.append(part.text); continue; }
+    const h = hidden[part.index];
+    chipped.add(part.index);
+    const chip = el('button', cls);
+    chip.type = 'button';
+    chip.dataset.index = part.index;
+    chip.append(el('span', `${cls}-word`, part.hide), el('span', `${cls}-lid`));
+    if (h.to) chip.classList.add('door');
+    chip.setAttribute('aria-label', '가린 말, 눌러서 열기');
+    chip.addEventListener('click', () => {
+      if (shown.has(part.index)) { if (h.to && on.onDoor) on.onDoor(h.to); return; }
+      shown.add(part.index);
+      const fresh = !st.opened.has(part.index);
+      if (fresh) { st.opened.add(part.index); saveState(card.id, st); }
+      chip.classList.add('open', 'just');
+      chip.setAttribute('aria-label', part.hide);
+      setTimeout(() => chip.classList.remove('just'), 700);
+      if (on.onOpen) on.onOpen(part.index, fresh);
+    });
+    textEl.append(chip);
+  }
+  // 글 안에 없거나 앞의 말과 겹쳐 덮개를 못 만든 말은 찾은 것으로 친다(검사가 막지만, 놀이가 멈추지 않게)
+  hidden.forEach((_, i) => { if (!chipped.has(i)) { st.opened.add(i); shown.add(i); } });
+  return shown;
+}
+
 /** 덮개에서 불투명한 점의 자리(바이트 위치) 목록. 긁은 정도는 이 점들만 보고 잰다. */
 function sampleCells(ctx, w, h, step = 12) {
   const d = ctx.getImageData(0, 0, w, h).data;
@@ -381,39 +421,19 @@ export function createCard(card, opts = {}) {
   bhead.append(dots);
 
   const text = el('p', 'hcard-text');
-  const chips = [];
-  for (const part of splitText(card.kid_text || '', hidden)) {
-    if (part.text != null) { text.append(part.text); continue; }
-    const h = hidden[part.index];
-    const chip = el('button', 'hcard-hide');
-    chip.type = 'button';
-    chip.dataset.index = part.index;
-    chip.append(el('span', 'hcard-hide-word', part.hide), el('span', 'hcard-hide-lid'));
-    if (h.to) chip.classList.add('door');
-    chip.addEventListener('click', () => {
-      if (!st.opened.has(part.index)) {
-        st.opened.add(part.index);
-        saveState(card.id, st);
-        chip.classList.add('open', 'just');
-        setTimeout(() => chip.classList.remove('just'), 700);
-        renderDots();
-        updateHint();
-        if (hidden.every((_, i) => st.opened.has(i)) && !st.colored) {
-          // 다 찾았으면 잠깐 뒤 앞면으로
-          if (noAlter) finishColor(); // 긁기 없이 바로 완료
-          setTimeout(() => { allDone.hidden = false; }, 500);
-        }
-        return;
+  const shownWords = hideChips(text, card, st, 'hcard-hide', {
+    onOpen(_, fresh) {
+      renderDots();
+      updateHint();
+      if (fresh && hidden.every((__, i) => st.opened.has(i)) && !st.colored) {
+        // 다 찾았으면 잠깐 뒤 앞면으로
+        if (noAlter) finishColor(); // 긁기 없이 바로 완료
+        setTimeout(() => { allDone.hidden = false; }, 500);
       }
-      if (h.to && opts.onOpenCard) opts.onOpenCard(h.to);
-    });
-    text.append(chip);
-    chips.push(chip);
-  }
+    },
+    onDoor: (id) => opts.onOpenCard && opts.onOpenCard(id),
+  });
   if (!hidden.length) text.classList.add('plain');
-  // 글 안에 없거나 앞의 말과 겹쳐 덮개를 못 만든 말은 이미 찾은 것으로 친다(검사가 막지만, 놀이가 멈추지 않게)
-  const chipped = new Set(chips.map((c) => Number(c.dataset.index)));
-  hidden.forEach((_, i) => { if (!chipped.has(i)) st.opened.add(i); });
 
   const allDone = el('button', 'hcard-alldone');
   allDone.type = 'button';
@@ -428,7 +448,7 @@ export function createCard(card, opts = {}) {
   function renderDoors() {
     doors.replaceChildren();
     hidden.forEach((h, i) => {
-      if (!h.to || !st.opened.has(i)) return;
+      if (!h.to || !shownWords.has(i)) return;
       const d = el('button', 'hcard-door');
       d.type = 'button';
       d.innerHTML = '<span class="hcard-door-ic" aria-hidden="true"></span>';
@@ -455,7 +475,7 @@ export function createCard(card, opts = {}) {
   function spoils(id) {
     const name = nameOf(id) || '';
     return hidden.some((h, i) => {
-      if (st.opened.has(i)) return false;
+      if (shownWords.has(i)) return false;
       if (h.to && h.to === id) return true;
       const t = (h.text || '').trim();
       return t.length >= 2 && name.length >= 2 && (name.includes(t) || t.includes(name));
@@ -463,7 +483,7 @@ export function createCard(card, opts = {}) {
   }
   function renderRelated() {
     related.replaceChildren();
-    const doorIds = new Set(hidden.filter((h, i) => h.to && st.opened.has(i)).map((h) => h.to));
+    const doorIds = new Set(hidden.filter((h, i) => h.to && shownWords.has(i)).map((h) => h.to));
     for (const g of relatedGroups()) {
       const items = g.items.filter((r) => !doorIds.has(r.id) && nameOf(r.id) && !spoils(r.id));
       if (!items.length) continue;
@@ -495,7 +515,7 @@ export function createCard(card, opts = {}) {
   }
 
   function renderDots() {
-    dots.replaceChildren(...hidden.map((_, i) => el('i', st.opened.has(i) ? 'on' : '')));
+    dots.replaceChildren(...hidden.map((_, i) => el('i', shownWords.has(i) ? 'on' : '')));
     renderDoors();
   }
 
