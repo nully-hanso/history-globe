@@ -3,6 +3,8 @@
 // - 거르개: 인물·사건 = 시대순·한국·세계·내 모음, 장소 = 대륙·건축·자연·내 모음, 나라 = 대륙·한국·세계·내 모음.
 // - 그림이 없는 사건·나라 카드는 이어진 카드의 그림(인물 얼굴, 장소 그림)을 빌려 큰 그림 자리에 쓴다.
 
+import { mainImage } from './card.js';
+
 export const TABS = {
   person: { label: '인물', types: ['person'] },
   event: { label: '사건', types: ['event'] },
@@ -50,11 +52,8 @@ export function tabOf(card) {
   return null;
 }
 
-/** 카드의 대표 그림(main 우선, 없으면 갤러리 첫 장) */
-export function mainImage(card) {
-  const list = ((card && card.images) || []).filter((im) => im && typeof im.src === 'string' && im.src);
-  return list.find((im) => im.main) || list.find((im) => (im.use || []).includes('gallery')) || null;
-}
+// 대표 그림 고르기는 큰 카드·옆 창 카드와 같은 것(card.js)
+export { mainImage };
 
 /** 줄 세울 해(없으면 아주 큰 수 → 뒤로) */
 function startYear(card, tags = {}) {

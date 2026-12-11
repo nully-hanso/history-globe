@@ -17,7 +17,7 @@ import { silhouetteSvg } from './nopic.js';
 import { loadNationMaps, nationMapOf, nationMapEl } from './nationmap.js';
 import { createCardBox } from './cardbox.js';
 import { makeLinker } from './cardlinks.js';
-import { RELS } from './card.js';
+import { RELS, josa } from './card.js';
 import { initStickers, stickerNode, stickerBook, confetti } from './stickers.js';
 import { normalizeStore } from './quizstore.js';
 import { knownItems, review, planRound, dueCount, dueText, srsKey } from './srs.js';
@@ -199,13 +199,6 @@ function faceNode(p, cls = '') {
   img.src = versioned(src);
   box.appendChild(img);
   return box;
-}
-
-/** 받침이 있으면 a, 없으면 b (괄호 등 한글이 아닌 끝 글자는 앞 한글로 본다) */
-function josa(word, a, b) {
-  const m = word.match(/[가-힣](?=[^가-힣]*$)/);
-  if (!m) return b;
-  return (m[0].charCodeAt(0) - 0xac00) % 28 ? a : b;
 }
 
 /** 설명 글에서 이름을 ○○로 가린다(이름 낱말과 한자, '대왕'·'선생님' 같은 꼬리 앞 이름까지) */

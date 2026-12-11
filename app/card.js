@@ -8,6 +8,8 @@
 //   그림이 없는 카드는 빈 자리 그림(opts.placeholder, 실루엣·아이콘)을 같은 방법으로 긁는다.
 //   '더 자세히 보기'(more) 바깥 링크는 길게 눌러야(어른 확인) 열린다.
 
+import { storedLinks } from './cardlinks.js';
+
 const STORE = 'hg.cards.v1';
 const TYPE_KO = { event: '사건', person: '인물', nation: '나라', place: '장소' };
 const KIND_KO = {
@@ -46,7 +48,7 @@ function saveState(id, st) {
   all[id] = { opened: [...st.opened], colored: st.colored };
   try { localStorage.setItem(STORE, JSON.stringify(all)); } catch { /* 저장 못 해도 놀이는 계속 */ }
 }
-/** 옆 창 카드(cardpeek.js)가 큰 카드와 같은 기록을 쓰게 */
+/** 옆 창 카드(cardpeek.js)가 큰 카드와 같은 기록을 쓰게. saveCardState는 cardstate.test.mjs만 쓴다 */
 export { loadState as loadCardState, saveState as saveCardState };
 /** 모음 화면용: 컬러로 만든 카드 id 목록 */
 export function coloredIds() {
@@ -87,13 +89,31 @@ export function splitText(text, hidden) {
   return out;
 }
 
+/** 카드의 대표 그림(main 우선, 없으면 갤러리 첫 장) */
+export function mainImage(card) {
+  const list = ((card && card.images) || []).filter((im) => im && typeof im.src === 'string' && im.src);
+  return list.find((im) => im.main) || list.find((im) => (im.use || []).includes('gallery')) || null;
+}
+
+/** 아직 안 연 가린 말의 답이 되는 카드인지(그 말로 이어지는 카드, 이름이 그 말과 겹치는 카드). 큰 카드·카드 도감이 같이 쓴다 */
+export function spoilsAnswer(hidden, shownWords, name, id) {
+  const n = (name || '').trim();
+  return hidden.some((h, i) => {
+    if (shownWords.has(i)) return false;
+    if (h.to && h.to === id) return true;
+    const t = (h.text || '').trim();
+    return t.length >= 2 && n.length >= 2 && (n.includes(t) || t.includes(n));
+  });
+}
+
 /**
  * 가린 말 덮개를 글(textEl)에 넣는다. 큰 카드·옆 창 작은 카드·카드 도감이 같이 쓴다.
  * 2026-12-11 사용자: 볼 때마다 물음표로 덮인 채 시작하고, 누르면 다시 열린다(반복 놀이).
  * 기록(st.opened)은 '찾은 적 있음'(색 찾기 진행)에만 쓰고, 화면에서 열림은 이번에 연 말(돌려주는 Set)로 따진다.
  * 덮인 말을 누르면 연다(처음 찾은 말이면 기록). 열린 말에 이어진 카드(to)가 있으면 다음 누름에 onDoor(to).
  * @param cls 'hcard-hide' | 'peek-hide' (모양: -word, -lid)
- * @param on { onOpen(index, fresh), onDoor(id) }
+ * 그림을 바꾸지 않는 카드(no_alter)는 숨은 말을 다 찾으면 모은 카드(colored)로 저장한다. 어느 화면에서 찾든 같은 기록.
+ * @param on { onOpen(index, fresh), onDoor(id), onFound() 그 저장을 대신할 때(큰 카드: 축하 + onCollect) }
  * @returns 이번에 연 말 번호 Set(글 안에 없어 덮개가 없는 말은 처음부터 열린 것으로 넣는다)
  */
 export function hideChips(textEl, card, st, cls, on = {}) {
@@ -118,6 +138,10 @@ export function hideChips(textEl, card, st, cls, on = {}) {
       chip.classList.add('open', 'just');
       chip.setAttribute('aria-label', part.hide);
       setTimeout(() => chip.classList.remove('just'), 700);
+      const im = mainImage(card);
+      if (!st.colored && im && im.no_alter && hidden.every((_, i) => st.opened.has(i))) {
+        if (on.onFound) on.onFound(); else { st.colored = true; saveState(card.id, st); }
+      }
       if (on.onOpen) on.onOpen(part.index, fresh);
     });
     textEl.append(chip);
@@ -273,10 +297,10 @@ export function createCard(card, opts = {}) {
     const canvas = el('canvas', 'hcard-scratch');
     view.append(canvas);
     const ready = () => {
-      const r = view.getBoundingClientRect();
+      // offsetWidth: 여는 움직임(확대 transform) 중에도 실제 크기로 잰다
       const dpr = Math.min(2, window.devicePixelRatio || 1);
-      const w = Math.max(1, Math.round(r.width * dpr));
-      const h = Math.max(1, Math.round(r.height * dpr));
+      const w = Math.max(1, Math.round(view.offsetWidth * dpr));
+      const h = Math.max(1, Math.round(view.offsetHeight * dpr));
       canvas.width = w; canvas.height = h;
       const ctx = canvas.getContext('2d', { willReadFrequently: true });
       if (img) ctx.drawImage(grayCanvas(img, w, h, fit), 0, 0);
@@ -285,12 +309,21 @@ export function createCard(card, opts = {}) {
         ctx.fillStyle = 'rgba(232, 226, 214, 0.0)';
         ctx.fillRect(0, 0, w, h);
       }
-      scratch = { canvas, ctx, w, h, dpr, img, last: null, moves: 0 };
+      scratch = { canvas, ctx, w, h, dpr, img, last: null, moves: 0, done: scratch && scratch.done, redo: ready };
       // 처음에 덮여 있던(불투명한) 점만 센다. 장소 모형처럼 투명 바탕이 많으면 그 바탕은 '이미 긁힌 것'이 아니다
       if (img) scratch.cells = sampleCells(ctx, w, h);
     };
     if (!img || img.complete) requestAnimationFrame(ready);
     else img.addEventListener('load', ready, { once: true });
+  }
+
+  // 크기가 바뀌면(아이패드 돌리기 등) 아직 색을 안 찾았으면 새 덮개로 다시 깐다
+  if (typeof ResizeObserver === 'function') {
+    new ResizeObserver(() => {
+      const s = scratch;
+      if (!s || st.colored) return;
+      if (s.w !== Math.max(1, Math.round(view.offsetWidth * s.dpr)) || s.h !== Math.max(1, Math.round(view.offsetHeight * s.dpr))) s.redo();
+    }).observe(view);
   }
 
   function canScratch() { return !noAlter && !st.colored && hidden.every((_, i) => st.opened.has(i)) && shown === mainIdx; }
@@ -353,7 +386,9 @@ export function createCard(card, opts = {}) {
   let moved = false;
   function local(e) {
     const r = view.getBoundingClientRect();
-    return [(e.clientX - r.left), (e.clientY - r.top)];
+    // 화면 위 크기(transform 포함)를 실제 크기로 되돌린다
+    const k = r.width ? view.offsetWidth / r.width : 1;
+    return [(e.clientX - r.left) * k, (e.clientY - r.top) * k];
   }
   stage.addEventListener('pointerdown', (e) => {
     moved = false;
@@ -430,12 +465,12 @@ export function createCard(card, opts = {}) {
     onOpen(_, fresh) {
       renderDots();
       updateHint();
-      if (fresh && hidden.every((__, i) => st.opened.has(i)) && !st.colored) {
-        // 다 찾았으면 잠깐 뒤 앞면으로
-        if (noAlter) finishColor(); // 긁기 없이 바로 완료
+      // 다 찾았으면 잠깐 뒤 앞면으로(no_alter는 onFound에서 이미 모았다)
+      if (fresh && hidden.every((__, i) => st.opened.has(i)) && (noAlter || !st.colored)) {
         setTimeout(() => { allDone.hidden = false; }, 500);
       }
     },
+    onFound: finishColor, // no_alter: 긁기 없이 바로 완료
     onDoor: (id) => opts.onOpenCard && opts.onOpenCard(id),
   });
   if (!hidden.length) text.classList.add('plain');
@@ -471,26 +506,17 @@ export function createCard(card, opts = {}) {
   const TO_KO = { event: '사건', person: '인물', nation: '나라', place: '장소' };
   function relatedGroups() {
     if (opts.linksOf) return opts.linksOf(card) || [];
-    const items = relatedOf(card, rels).map((r) => {
+    const items = storedLinks(card, rels).map((r) => {
       const c = opts.lookup && opts.lookup(r.id);
       return { id: r.id, word: r.word, type: c ? c.type : '' };
     });
     return items.length ? [{ key: 'rel', title: '이어진 카드', items: items.slice(0, MAX_RELATED) }] : [];
   }
-  function spoils(id) {
-    const name = nameOf(id) || '';
-    return hidden.some((h, i) => {
-      if (shownWords.has(i)) return false;
-      if (h.to && h.to === id) return true;
-      const t = (h.text || '').trim();
-      return t.length >= 2 && name.length >= 2 && (name.includes(t) || t.includes(name));
-    });
-  }
   function renderRelated() {
     related.replaceChildren();
     const doorIds = new Set(hidden.filter((h, i) => h.to && shownWords.has(i)).map((h) => h.to));
     for (const g of relatedGroups()) {
-      const items = g.items.filter((r) => !doorIds.has(r.id) && nameOf(r.id) && !spoils(r.id));
+      const items = g.items.filter((r) => !doorIds.has(r.id) && nameOf(r.id) && !spoilsAnswer(hidden, shownWords, nameOf(r.id), r.id));
       if (!items.length) continue;
       // 2026-12-10 사용자: 왜 이어졌는지가 안 보이면 아이가 연결을 짐작할 수 없다(박혁거세–예수–클레오파트라).
       // 그래서 묶음마다 한 줄 제목(무슨 까닭으로 모였는지)을 보이고, 칩마다 이름 아래 관계 말을 작게 쓴다.
@@ -601,12 +627,11 @@ export function createCard(card, opts = {}) {
   };
 }
 
-/** 받침이 있으면 a, 없으면 b(이/가, 은/는). 한글이 아니면 b */
+/** 받침이 있으면 a, 없으면 b(이/가, 은/는). 괄호 등 한글이 아닌 끝 글자는 앞 한글로 보고, 한글이 없으면 b */
 export function josa(word, a, b) {
-  const ch = String(word || '').trim().slice(-1);
-  const code = ch.charCodeAt(0) - 0xac00;
-  if (code < 0 || code > 11171) return b;
-  return code % 28 ? a : b;
+  const m = String(word || '').match(/[가-힣](?=[^가-힣]*$)/);
+  if (!m) return b;
+  return (m[0].charCodeAt(0) - 0xac00) % 28 ? a : b;
 }
 /** 묶음 한 줄 제목: 이 카드들이 왜 모였는지 */
 export function groupHead(g, card) {
@@ -644,47 +669,6 @@ export function metaLine(card) {
     case 'place': return [card.place_text, w || card.fact].filter(Boolean).join(' · ');
     default: return w || '';
   }
-}
-
-/** 이 카드에 이어진 카드: 내가 적은 links(앞 말) + 남이 나를 가리킨 back(반대쪽 말) */
-export function relatedOf(card, rels = RELS) {
-  const out = [];
-  const seen = new Set();
-  for (const l of card.links || []) {
-    if (!l.to || seen.has(l.to)) continue;
-    seen.add(l.to);
-    out.push({ id: l.to, rel: l.rel, word: (rels[l.rel] && rels[l.rel].ko) || '' });
-  }
-  for (const b of card.back || []) {
-    if (!b.from || seen.has(b.from)) continue;
-    seen.add(b.from);
-    out.push({ id: b.from, rel: b.rel, word: (rels[b.rel] && rels[b.rel].back_ko) || '' });
-  }
-  return out;
-}
-
-/** 길게 누르면(0.45초) 단추 위에 작은 말풍선(관계 말)을 띄운다. 그때는 누름(열기)을 한 번 거른다 */
-export function holdToPeek(btn, word, tipClass = 'hcard-rel-tip') {
-  if (!word) return;
-  let timer = 0;
-  let tip = null;
-  const clear = () => { clearTimeout(timer); timer = 0; };
-  const hide = () => { if (tip) { tip.remove(); tip = null; } };
-  btn.addEventListener('pointerdown', () => {
-    clear();
-    timer = setTimeout(() => {
-      timer = 0;
-      btn.dataset.held = '1';
-      hide();
-      tip = document.createElement('span');
-      tip.className = tipClass;
-      tip.textContent = word;
-      btn.append(tip);
-      setTimeout(hide, 1800);
-    }, 450);
-  });
-  for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) btn.addEventListener(ev, clear);
-  btn.addEventListener('contextmenu', (e) => e.preventDefault());
 }
 
 /** 카드 앞 긴 안내('뒷면의 숨은 말 … 찾으면 색이 돌아와요')를 보여 줄 차례인지. 큰 카드를 연 횟수로 처음 3번만 */
