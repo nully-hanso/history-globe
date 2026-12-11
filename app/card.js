@@ -270,7 +270,8 @@ export function createCard(card, opts = {}) {
       // 그림이 없거나(빈 자리) 데모용 자리표시
       const ph = el('div', 'hcard-ph');
       if (im && im.placeholder_text) ph.append(el('span', 'hcard-ph-note', im.placeholder_text));
-      else ph.append(opts.placeholder ? opts.placeholder(card) : el('span', 'hcard-ph-letter', TYPE_KO[card.type]));
+      // 대신 넣을 그림을 못 받으면(null) 종류 글자: append(null)은 'null' 글자가 된다
+      else ph.append((opts.placeholder && opts.placeholder(card)) || el('span', 'hcard-ph-letter', TYPE_KO[card.type]));
       view.append(ph);
       if (i === mainIdx) setupScratch(ph, null);
     } else {
@@ -600,7 +601,8 @@ export function createCard(card, opts = {}) {
   foot.append(flipBack);
 
   // 글·문·이어진 카드는 가운데 칸에서 위아래로 밀어 본다(카드 크기는 그대로)
-  const bbody = el('div', 'hcard-bbody');
+  // scroll: 페이지 손가락 막기(shell.js preventPageGestures)가 이 칸의 밀기는 놓아 준다
+  const bbody = el('div', 'hcard-bbody scroll');
   bbody.append(text, allDone, doors, related);
   // 아래에 더 있으면 끝을 흐리게(밀어 보라는 표시)
   const markMore = () => bbody.classList.toggle('more-below', bbody.scrollTop + bbody.clientHeight < bbody.scrollHeight - 4);
