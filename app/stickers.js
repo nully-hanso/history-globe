@@ -144,9 +144,11 @@ function boardShell(kind, title) {
   return { bar, area, surface, tray };
 }
 /** 판을 영역 안에 비율 맞춰 넣는다 */
+let fitPrev = null; // 판은 한 번에 하나: 앞 판의 resize 듣기를 떼야 떠난 판이 메모리에 남지 않는다
 function fitBoard(area, surface, ratio, onFit) {
+  if (fitPrev) window.removeEventListener('resize', fitPrev);
   const fit = () => {
-    if (!surface.isConnected) { window.removeEventListener('resize', fit); return; }
+    if (!surface.isConnected) { window.removeEventListener('resize', fit); fitPrev = null; return; }
     const r = area.getBoundingClientRect();
     let w = r.width;
     let h = w / ratio;
@@ -157,6 +159,7 @@ function fitBoard(area, surface, ratio, onFit) {
   };
   fit();
   window.addEventListener('resize', fit);
+  fitPrev = fit;
 }
 function fillTray(tray, list, makeDrop, emptyText) {
   tray.textContent = '';

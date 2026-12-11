@@ -292,13 +292,17 @@ function noteOrder(items) {
   return items.slice().sort((a, b) => rec(a).due - rec(b).due || rec(a).b - rec(b).b);
 }
 
+/** 기억노트 두 칸: 지금 데이터에 없는 카드(빠진 인물 등)는 세지도 내지도 않는다. 기록은 지우지 않는다(데이터가 돌아올 수 있다) */
+function noteShaky() { return noteOrder(store.wrong.filter((w) => refExists(cardRefOf(w.kind, w.id)))); }
+function noteKnown() { return knownItems(store.srs, store.wrong).filter((x) => MAKERS[x.kind] && refExists(cardRefOf(x.kind, x.id))); }
+
 /** mode: 갈래 id | 'mix' | 'note'(오답노트 항목들). daily면 그날 고른 문제를 적어 두고 다시 쓴다 */
 function makeRound(mode, n, seed, daily = false) {
   const r = seed ? rng(seed) : Math.random;
   const now = Date.now();
   const out = [];
   let picks;
-  if (mode === 'note') picks = noteOrder(store.wrong).slice(0, n);
+  if (mode === 'note') picks = noteShaky().slice(0, n);
   else if (daily && store.dailyPlan && store.dailyPlan.date === today()) picks = store.dailyPlan.items;
   else picks = planRound(store.srs, poolsFor(mode), n * 2, now, r); // 넉넉히 골라 같은 답 겹침을 걸러 낸다
   const seen = new Set();
@@ -746,7 +750,9 @@ function lineIcon(name, filled = false) {
   for (const d of P) s.appendChild(svgEl('path', { d, fill, stroke: 'currentColor', 'stroke-width': 2.2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
   return s;
 }
+let homeDay = null; // 첫 화면을 그린 날(밤새 켜 둔 뒤 돌아오면 다시 그린다)
 function home() {
+  homeDay = today();
   const main = screen('is-home');
   const wrap = el('div', 'qhome');
   pendingPick(wrap);
@@ -794,11 +800,12 @@ function home() {
   wrap.appendChild(el('p', 'qnote', '10문제 중 7개 이상 맞히면 스티커를 하나 골라요.'));
 
   const got = store.cards.country.length + store.cards.landmark.length + store.cards.person.length;
+  const shakyN = noteShaky().length;
   const more = el('div', 'qmore');
   more.append(
     // 퀴즈로 모은 카드는 카드 도감에서 본다(퀴즈 안 '카드 모음' 페이지는 카드 도감으로 합침)
     moreBtn(lineIcon('cards'), '카드 도감', `퀴즈로 ${got} / ${totalCards()}장`, () => { location.href = 'cards.html'; }, `카드 도감, 퀴즈로 ${got}장 모았어요`),
-    moreBtn(lineIcon('note'), '기억노트', `맞힘 ${knownItems(store.srs, store.wrong).length} · 틀림 ${store.wrong.length}`, () => noteBook(), `기억노트, 헷갈리는 문제 ${store.wrong.length}개`),
+    moreBtn(lineIcon('note'), '기억노트', `맞힘 ${noteKnown().length} · 틀림 ${shakyN}`, () => noteBook(), `기억노트, 헷갈리는 문제 ${shakyN}개`),
     moreBtn(lineIcon('star'), '스티커 책', `${store.picks.length + store.stickers.length}개`, stickerBook, '스티커 책'),
   );
   wrap.appendChild(more);
@@ -807,6 +814,7 @@ function home() {
 
 // ---------- 풀기 ----------
 function play(mode, n, seed, isDaily = false) {
+  const day = today(); // 자정을 넘겨 끝내도 시작한 날의 문제로 적는다
   const qs = makeRound(mode, n, seed, isDaily);
   if (!qs.length) { home(); return; }
   let i = 0;
@@ -967,7 +975,7 @@ function play(mode, n, seed, isDaily = false) {
     sr.setAttribute('role', 'img');
     card.appendChild(sr);
     let earn = false;
-    if (isDaily && store.daily !== today()) { store.daily = today(); saveStore(); earn = true; }
+    if (isDaily && store.daily !== day) { store.daily = day; saveStore(); earn = true; }
     else if (!isDaily && mode !== 'note' && score >= need) earn = true;
     const pickArea = el('div', 'qpick');
     card.appendChild(pickArea);
@@ -1011,7 +1019,7 @@ function play(mode, n, seed, isDaily = false) {
     }
     const small = el('div', 'qrow qrow-small');
     if (!isDaily && mode !== 'note') small.appendChild(btn('qbtn ghost', '한 번 더 풀기', () => play(mode, n)));
-    if (mode === 'note' && store.wrong.length) small.appendChild(btn('qbtn ghost', '기억노트 보기', () => noteBook()));
+    if (mode === 'note' && noteShaky().length) small.appendChild(btn('qbtn ghost', '기억노트 보기', () => noteBook()));
     small.appendChild(btn('qbtn ghost', '퀴즈 처음으로', home));
     card.append(row, small);
     main.appendChild(card);
@@ -1094,8 +1102,8 @@ function noteBook(tab) {
   const main = screen('is-list');
   const wrap = el('div', 'qlist');
   wrap.appendChild(backRow('기억노트', home));
-  const shaky = noteOrder(store.wrong.filter((w) => refExists(cardRefOf(w.kind, w.id))));
-  const known = knownItems(store.srs, store.wrong).filter((x) => MAKERS[x.kind] && refExists(cardRefOf(x.kind, x.id)));
+  const shaky = noteShaky();
+  const known = noteKnown();
   const now = Date.now();
   if (tab !== 'shaky' && tab !== 'known') tab = shaky.length || !known.length ? 'shaky' : 'known';
   const tabs = el('div', 'qtabs');
@@ -1192,6 +1200,9 @@ async function boot() {
   }
   // 스티커 단추는 데이터를 다 읽은 뒤에: 빈 데이터로 열면 스티커가 '없는 것'으로 보여 기록에서 지워진다
   $('stickersBtn').addEventListener('click', stickerBook);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && homeDay && homeDay !== today() && $('main').classList.contains('is-home')) home();
+  });
   // 시대 지도 목록이 있는지 (없으면 시대 지도 칸은 숨김)
   await fetch(versioned('app/regions/index.json')).then((r) => (r.ok ? r.json() : null)).then((j) => { REG.index = j; }).catch(() => {});
   shareWithCardbook();
