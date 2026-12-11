@@ -126,7 +126,6 @@ export function createGlobe(container, handlers) {
     rendererConfig: { antialias: dpr < 2, alpha: true, powerPreference: 'default' },
   });
   g.renderer().setPixelRatio(dpr);
-  if (DEV) window.__hgGlobe = g; // 개발용 살펴보기
 
   g.backgroundColor('rgba(0,0,0,0)')
     .showAtmosphere(true)
@@ -269,7 +268,8 @@ export function createGlobe(container, handlers) {
       try { assignToyColors(polities, colorGeo); } catch (e) { if (DEV) console.warn('[globe] 색 고르기 실패', e); }
       g.polygonsData(polities);
       g.polygonCapColor(capColor); // 같은 나라 객체가 남아 있어도 새 색이 들게
-      if (selectedId && !nextPoly.has(selectedId) && outline.length) { outline = []; pushPaths(); }
+      // 고른 나라가 빠지면 selectedId도 비운다: 다시 나타나 같은 id로 고를 때 테두리가 돌아오게
+      if (selectedId && !nextPoly.has(selectedId)) { selectedId = null; if (outline.length) { outline = []; pushPaths(); } }
     }
     const nextPath = new Set(relations.map((r) => r.id));
     if (!sameIds(pathIds, nextPath)) {
@@ -525,17 +525,15 @@ export function createGlobe(container, handlers) {
 
   function setSelectedEvent(id) {
     for (const [eid, pin] of pins) pin.el.classList.toggle('selected', eid === id);
-    if (labelList.length) scheduleLayout(0); // 고른 핀의 이름 자리가 바뀌었다
+    if (pinList.length) scheduleLayout(0); // 고른 핀을 묶음에서 꺼내고 이름 자리를 다시 고른다
   }
 
-  function setTexture(url) {
-    if (url) g.globeImageUrl(url);
-    else {
-      g.globeImageUrl(null);
-      const m = g.globeMaterial();
-      if (m && m.color) m.color.set(GLOBE.fallbackColor);
-      g.showGraticules(true);
-    }
+  /** 바탕 그림이 없을 때: 바다색 구 + 위경도 선 (url은 늘 null로 부른다) */
+  function setTexture() {
+    g.globeImageUrl(null);
+    const m = g.globeMaterial();
+    if (m && m.color) m.color.set(GLOBE.fallbackColor);
+    g.showGraticules(true);
   }
 
   // ---- 바다 덮개 타일 ----
@@ -668,7 +666,6 @@ export function createGlobe(container, handlers) {
     /** 경도·위도 → 지구본 칸 안 화면 좌표 {x, y} */
     screenOf: (lat, lng) => g.getScreenCoords(lat, lng, 0),
     onZoom: (fn) => { zoomFns.push(fn); },
-    height: () => g.height(),
     canvas: () => g.renderer().domElement,
     pause: () => g.pauseAnimation(),
     resume: () => g.resumeAnimation(),
