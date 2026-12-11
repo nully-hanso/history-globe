@@ -417,12 +417,6 @@
 .hcard-rel:active { transform: scale(0.96); }
 .hcard-rel-br { flex-basis: 100%; height: 0; }
 .hcard-rel { position: relative; -webkit-touch-callout: none; user-select: none; }
-.hcard-rel-tip {
-  position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%);
-  background: #2a2419; color: #fffaf0; white-space: nowrap; pointer-events: none; z-index: 3;
-  font-size: calc(var(--w) * 0.028); font-weight: 700; padding: 0.35em 0.7em; border-radius: 0.6em;
-  animation: hcard-pop 0.25s ease-out;
-}
 .hcard-rel-n { font-size: calc(var(--w) * 0.033); font-weight: 800; line-height: 1.25; }
 /* 2026-12-10 사용자: 왜 이어졌는지 보이게. 묶음 제목 한 줄 + 칩 이름 아래 관계 말 */
 .hcard-relhead {

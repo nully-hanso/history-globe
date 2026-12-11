@@ -7,7 +7,7 @@
 
 import { DEV, versioned } from './config.js';
 import { checkVersion, preventPageGestures, showFatal, enableDragScroll } from './shell.js';
-import { hideChips, metaLine, coloredIds, loadCardState, RELS } from './card.js';
+import { hideChips, metaLine, coloredIds, loadCardState, spoilsAnswer, RELS } from './card.js';
 import { createCardBox } from './cardbox.js';
 import { makeLinker } from './cardlinks.js';
 import { createModelViewer, hasModel } from './model3d.js';
@@ -177,7 +177,6 @@ function thumbFor(c) {
     w.append(img);
     return w;
   }
-  if (c.type === 'nation' && c.iso) return flagImg(c, 'cbthumb-flag');
   if (c.type === 'person') return silhouetteSvg();
   return el('span', 'cbthumb-ph', TYPE_KO[c.type] || '');
 }
@@ -237,8 +236,9 @@ function renderPic(c) {
   box.replaceChildren();
   box.className = `cbpic t-${c.type}`;
   const im = mainImage(c);
-  const isColored = colored.has(c.id) || !!(im && im.no_alter);
-  box.classList.toggle('colored', isColored);
+  const isColored = colored.has(c.id); // 모은 카드: 저장된 색만(no_alter도 숨은 말을 다 찾아야)
+  const noAlter = !!(im && im.no_alter);
+  box.classList.toggle('colored', isColored || noAlter); // no_alter 그림은 늘 원본 그대로
 
   if (im) {
     const open = el('button', 'cbpic-main');
@@ -301,7 +301,7 @@ function renderPic(c) {
   const left = (c.hidden || []).filter((_, i) => !st.opened.has(i)).length;
   if (isColored) hint.textContent = '★ 모은 카드';
   else if (left > 0) hint.textContent = `숨은 말 ${left}개를 찾아요`;
-  else { hint.textContent = '그림을 눌러 색 찾기'; hint.classList.add('ready'); }
+  else { hint.textContent = noAlter ? '그림을 눌러 별 받기' : '그림을 눌러 색 찾기'; hint.classList.add('ready'); }
   box.append(hint);
 
   // 3D 모형: 그림 칸 안에서 바로 돌린다. '그림으로'·'크게' 단추
@@ -320,7 +320,7 @@ function renderPic(c) {
     }
     box.append(bar);
   }
-  show3d(hasModel(c) && !picMode ? c : null, isColored);
+  show3d(hasModel(c) && !picMode ? c : null, isColored || noAlter);
 }
 
 /** 그림 칸 안 3D 켜고 끄기. 같은 카드면 다시 읽지 않는다 */
@@ -366,7 +366,7 @@ function renderInfo(c) {
   const st = loadCardState(c.id);
   const text = el('p', 'cbinfo-text peek-text');
   const shownWords = hideChips(text, c, st, 'peek-hide', {
-    onOpen() { renderPic(c); renderRels(); }, // 남은 말 수, 답이 되는 이어진 카드
+    onOpen() { refreshColored(); renderPic(c); renderRels(); }, // 모은 수(no_alter는 다 찾으면 모음), 남은 말 수, 답이 되는 이어진 카드
     onDoor: (id) => { if (lookup(id)) select(id); },
   });
   box.append(text);
@@ -375,9 +375,7 @@ function renderInfo(c) {
   // 저장된 관계 + 때·곳으로 계산한 연결(app/cardlinks.js). 가린 말의 답이 되는 카드는 그 말을 열 때까지 숨긴다
   const relRow = el('div', 'cbrels');
   function renderRels() {
-    const shut = hidden.filter((_, i) => !shownWords.has(i));
-    const spoils = (o) => shut.some((h) => h.to === o.id || ((h.text || '').length >= 2 && (o.name_ko.includes(h.text) || h.text.includes(o.name_ko))));
-    const rel = linksOf(c).flatMap((g) => g.items).filter((r) => lookup(r.id) && !spoils(lookup(r.id)));
+    const rel = linksOf(c).flatMap((g) => g.items).filter((r) => lookup(r.id) && !spoilsAnswer(hidden, shownWords, lookup(r.id).name_ko, r.id));
     relRow.replaceChildren();
     relRow.hidden = !rel.length;
     for (const r of rel) {
@@ -493,11 +491,14 @@ function refreshList(wantId) {
   else { $('cbpic').replaceChildren(); $('cbinfo').replaceChildren(); }
 }
 
-/** 큰 카드를 닫은 뒤: 긁어서 컬러가 된 카드를 다시 그린다 */
-function afterCardBox() {
+function refreshColored() {
   colored = new Set(coloredIds());
   renderCount();
   for (const b of $('cbshelf').querySelectorAll('.cbthumb')) b.classList.toggle('colored', colored.has(b.dataset.id));
+}
+/** 큰 카드를 닫은 뒤: 긁어서 컬러가 된 카드를 다시 그린다 */
+function afterCardBox() {
+  refreshColored();
   const c = lookup(state.id);
   if (c) { renderPic(c); renderInfo(c); }
 }
