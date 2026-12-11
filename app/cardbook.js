@@ -7,7 +7,7 @@
 
 import { DEV, versioned } from './config.js';
 import { checkVersion, preventPageGestures, showFatal, enableDragScroll } from './shell.js';
-import { splitText, metaLine, coloredIds, loadCardState, saveCardState, RELS } from './card.js';
+import { hideChips, metaLine, coloredIds, loadCardState, RELS } from './card.js';
 import { createCardBox } from './cardbox.js';
 import { makeLinker } from './cardlinks.js';
 import { createModelViewer, hasModel } from './model3d.js';
@@ -365,40 +365,17 @@ function renderInfo(c) {
   const hidden = Array.isArray(c.hidden) ? c.hidden : [];
   const st = loadCardState(c.id);
   const text = el('p', 'cbinfo-text peek-text');
-  const done = new Set();
-  for (const part of splitText(c.kid_text || '', hidden)) {
-    if (part.text != null) { text.append(part.text); continue; }
-    const hd = hidden[part.index];
-    done.add(part.index);
-    const chip = el('button', 'peek-hide');
-    chip.type = 'button';
-    chip.append(el('span', 'peek-hide-word', part.hide), el('span', 'peek-hide-lid'));
-    if (hd.to) chip.classList.add('door');
-    const isOpen = st.opened.has(part.index);
-    if (isOpen) chip.classList.add('open');
-    chip.setAttribute('aria-label', isOpen ? part.hide : '가린 말, 눌러서 열기');
-    chip.addEventListener('click', () => {
-      if (!st.opened.has(part.index)) {
-        st.opened.add(part.index);
-        saveCardState(c.id, st);
-        chip.classList.add('open');
-        chip.setAttribute('aria-label', part.hide);
-        renderPic(c); // 남은 말 수
-        renderRels();
-        return;
-      }
-      if (hd.to && lookup(hd.to)) select(hd.to);
-    });
-    text.append(chip);
-  }
-  hidden.forEach((_, i) => { if (!done.has(i)) st.opened.add(i); });
+  const shownWords = hideChips(text, c, st, 'peek-hide', {
+    onOpen() { renderPic(c); renderRels(); }, // 남은 말 수, 답이 되는 이어진 카드
+    onDoor: (id) => { if (lookup(id)) select(id); },
+  });
   box.append(text);
 
   // 이어진 카드: 누르면 그 카드로(묶음이 다르면 묶음도 바뀐다)
   // 저장된 관계 + 때·곳으로 계산한 연결(app/cardlinks.js). 가린 말의 답이 되는 카드는 그 말을 열 때까지 숨긴다
   const relRow = el('div', 'cbrels');
   function renderRels() {
-    const shut = hidden.filter((_, i) => !st.opened.has(i));
+    const shut = hidden.filter((_, i) => !shownWords.has(i));
     const spoils = (o) => shut.some((h) => h.to === o.id || ((h.text || '').length >= 2 && (o.name_ko.includes(h.text) || h.text.includes(o.name_ko))));
     const rel = linksOf(c).flatMap((g) => g.items).filter((r) => lookup(r.id) && !spoils(lookup(r.id)));
     relRow.replaceChildren();

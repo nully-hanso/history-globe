@@ -1162,7 +1162,6 @@ async function boot() {
   checkVersion();
   preventPageGestures();
   updateCount();
-  $('stickersBtn').addEventListener('click', stickerBook);
   try {
     const getJSON = (u) => fetch(versioned(u)).then((r) => { if (!r.ok) throw new Error(u); return r.json(); });
     const [cards, l, eras, ke] = await Promise.all([
@@ -1198,6 +1197,8 @@ async function boot() {
     $('status').hidden = false;
     return;
   }
+  // 스티커 단추는 데이터를 다 읽은 뒤에: 빈 데이터로 열면 스티커가 '없는 것'으로 보여 기록에서 지워진다
+  $('stickersBtn').addEventListener('click', stickerBook);
   // 시대 지도 목록이 있는지 (없으면 시대 지도 칸은 숨김)
   await fetch(versioned('app/regions/index.json')).then((r) => (r.ok ? r.json() : null)).then((j) => { REG.index = j; }).catch(() => {});
   shareWithCardbook();

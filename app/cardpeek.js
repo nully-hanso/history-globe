@@ -1,10 +1,10 @@
 // 지구본 옆 창의 작은 카드(보기 화면 6단계): 큰 카드(card.js)의 앞면 그림 + 뒷면 글을 한 화면에.
-// - 가린 말은 여기서 눌러도 열리고, 큰 카드와 같은 기록(localStorage)을 쓴다.
+// - 가린 말은 볼 때마다 물음표로 덮여 있고 눌러서 연다(card.js hideChips). 찾은 기록은 큰 카드와 같이 쓴다.
 // - 그림은 아직 색을 찾지 않았으면 흑백. 긁기는 큰 카드에서만(그림을 누르면 큰 카드가 열린다).
 // - 열린 말 중 다른 카드로 이어지는 말(문)은 한 번 더 누르면 그 카드로.
 // - 글은 모두 textContent로만 넣는다.
 
-import { splitText, metaLine, loadCardState, saveCardState } from './card.js';
+import { hideChips, metaLine, loadCardState } from './card.js';
 
 const TYPE_KO = { event: '사건', person: '인물', nation: '나라', place: '장소' };
 
@@ -59,34 +59,7 @@ export function createCardPeek(card, h = {}) {
   if (!meta.textContent) meta.hidden = true;
 
   const text = el('p', 'peek-text');
-  const done = new Set();
-  for (const part of splitText(card.kid_text || '', hidden)) {
-    if (part.text != null) { text.append(part.text); continue; }
-    const hd = hidden[part.index];
-    done.add(part.index);
-    const chip = el('button', 'peek-hide');
-    chip.type = 'button';
-    chip.append(el('span', 'peek-hide-word', part.hide), el('span', 'peek-hide-lid'));
-    if (hd.to) chip.classList.add('door');
-    const isOpen = st.opened.has(part.index);
-    if (isOpen) chip.classList.add('open');
-    chip.setAttribute('aria-label', isOpen ? part.hide : '가린 말, 눌러서 열기');
-    chip.addEventListener('click', () => {
-      if (!st.opened.has(part.index)) {
-        st.opened.add(part.index);
-        saveCardState(card.id, st);
-        chip.classList.add('open', 'just');
-        chip.setAttribute('aria-label', part.hide);
-        setTimeout(() => chip.classList.remove('just'), 700);
-        update();
-        return;
-      }
-      if (hd.to && h.onOpen) h.onOpen(hd.to);
-    });
-    text.append(chip);
-  }
-  // 글 안에 없는 말은 찾은 것으로 친다(큰 카드와 같이)
-  hidden.forEach((_, i) => { if (!done.has(i)) st.opened.add(i); });
+  hideChips(text, card, st, 'peek-hide', { onOpen: () => update(), onDoor: (id) => h.onOpen && h.onOpen(id) });
 
   function update() {
     const left = hidden.filter((_, i) => !st.opened.has(i)).length;
