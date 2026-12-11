@@ -272,3 +272,32 @@
 .nmap-cap { background: rgba(42, 36, 25, 0.72); color: var(--hg-paper); border-radius: var(--hg-r-s); }
 .cbtab { flex: none; white-space: nowrap; }
 @media (max-width: 600px) { .cbtab { padding: 0 12px; font-size: 15px; } }
+
+/* 작은 카드: 링크로 건너왔을 때 앞 카드로 돌아가기 */
+.cbinfo-back {
+  border: 0; border-radius: 999px; padding: 6px 12px;
+  background: var(--hg-paper-2); color: var(--hg-ju-ink); font: inherit; font-weight: 700; font-size: 14px;
+  cursor: pointer; touch-action: manipulation; max-width: 60%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+/* 거르개 옆: 묶음(시대·대륙)으로 건너가기. 줄을 밀면 보이는 묶음에 불이 켜진다 */
+.cbbar { display: flex; align-items: center; gap: 10px; flex: none; min-width: 0; }
+.cbjump {
+  display: flex; gap: 6px; flex: 1 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none;
+  padding-left: 10px; border-left: 1px solid var(--hg-night-2);
+}
+.cbjump::-webkit-scrollbar { display: none; }
+.cbjump[hidden] { display: none; }
+.cbjump-b {
+  flex: none; min-height: 36px; padding: 0 12px; border-radius: 18px; border: 0; white-space: nowrap;
+  font: inherit; font-size: 14px; font-weight: 700; background: transparent; color: var(--hg-on-night-soft);
+  touch-action: manipulation; cursor: pointer;
+}
+.cbjump-b[aria-pressed="true"] { background: var(--hg-night-2); color: var(--hg-on-night); }
+.cbshelf-sep { color: var(--hg-on-night-soft); }
+/* 좁은 화면: 거르개가 줄을 다 차지하므로 묶음 단추는 아래 줄로 */
+@media (max-width: 760px) {
+  .cbbar { flex-wrap: wrap; row-gap: 6px; }
+  .cbjump { flex-basis: 100%; padding-left: 0; border-left: 0; }
+  .cbjump-b { min-height: 32px; padding: 0 10px; }
+}

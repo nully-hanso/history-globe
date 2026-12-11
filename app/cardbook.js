@@ -14,7 +14,7 @@ import { createModelViewer, hasModel } from './model3d.js';
 import { silhouetteSvg } from './nopic.js';
 import { loadNationMaps, nationMapOf, nationMapEl } from './nationmap.js';
 import { createCardSearch } from './cardsearch.js';
-import { TABS, FILTERS, REGION_KO, BY_REGION, OLD_TABS, tabOf, buildList, countOf, mainImage, borrowedImages } from './cardbooklist.js';
+import { TABS, FILTERS, OLD_TABS, tabOf, buildList, countOf, mainImage, borrowedImages, groupOf } from './cardbooklist.js';
 
 const TYPE_KO = { event: '사건', person: '인물', nation: '나라', place: '장소' };
 const PREF = 'hg.cardbook.v1';
@@ -184,15 +184,24 @@ function thumbFor(c) {
 function renderShelf() {
   const nav = $('cbshelf');
   nav.replaceChildren();
-  let lastRegion = null;
+  const jump = $('cbjump');
+  jump.replaceChildren();
+  jumpPinned = -1;
+  const go = { tab: state.tab, filter: state.filter, tags };
+  let lastGroup = null;
   for (const c of list) {
-    // 장소·나라는 대륙이 바뀌는 곳에 이름표
-    if (BY_REGION.has(state.tab)) {
-      const r = (c.where && c.where.region) || 'etc';
-      if (r !== lastRegion) {
-        lastRegion = r;
-        nav.append(el('span', 'cbshelf-sep', REGION_KO[r] || '그 밖'));
-      }
+    // 묶음(시대·대륙)이 바뀌는 곳에 이름표, 위 줄에는 그 묶음으로 건너가는 단추
+    const g = groupOf(c, go);
+    if (g !== lastGroup) {
+      lastGroup = g;
+      const sep = el('span', 'cbshelf-sep', g);
+      nav.append(sep);
+      const j = el('button', 'cbjump-b', g);
+      const ji = jump.children.length;
+      j.type = 'button';
+      // 바로 건너뛴다(수천 px를 부드럽게 미끄러지면 오래 걸린다)
+      j.addEventListener('click', () => { jumpPinned = ji; nav.scrollLeft = sep.offsetLeft - nav.offsetLeft - 4; markJump(); });
+      jump.append(j);
     }
     const b = el('button', `cbthumb t-${c.type}`);
     b.type = 'button';
@@ -209,10 +218,25 @@ function renderShelf() {
   if (!list.length) nav.append(el('p', 'cbempty', state.filter === 'mine'
     ? '아직 모은 카드가 없어요. 그림을 눌러 카드를 열고, 숨은 말을 찾아 색을 찾아 보세요.'
     : '보여 줄 카드가 없어요.'));
+  $('cbjump').hidden = jump.children.length < 2;
   markShelf();
+  markJump();
+}
+
+/** 줄을 밀면 지금 보이는 묶음 단추에 불을 켠다. 단추로 건너가면 그 단추(줄 끝이라 끝까지 못 밀려도) */
+let jumpPinned = -1;
+function markJump() {
+  const nav = $('cbshelf');
+  if (jumpPinned >= 0) { [...$('cbjump').children].forEach((b, i) => b.setAttribute('aria-pressed', String(i === jumpPinned))); return; }
+  const at = nav.scrollLeft + nav.offsetLeft + 8;
+  const seps = [...nav.querySelectorAll('.cbshelf-sep')];
+  let k = 0;
+  seps.forEach((s, i) => { if (s.offsetLeft <= at) k = i; });
+  [...$('cbjump').children].forEach((b, i) => b.setAttribute('aria-pressed', String(i === k)));
 }
 
 function markShelf(scroll = false) {
+  if (scroll) jumpPinned = -1; // 다른 카드로 옮겨 가면 보이는 묶음을 다시 따른다
   for (const b of $('cbshelf').querySelectorAll('.cbthumb')) {
     const on = b.dataset.id === state.id;
     b.classList.toggle('on', on);
@@ -269,7 +293,7 @@ function renderPic(c) {
     const wrap = el('div', 'cbpic-lent');
     if (c.type === 'nation' && c.iso) wrap.append(flagImg(c, 'cbpic-flag'));
     if (lent.length) {
-      wrap.append(el('p', 'cbpic-lent-cap', c.type === 'event' ? '이 일에 나오는 카드' : '이 나라와 이어진 카드'));
+      wrap.append(el('p', 'cbpic-lent-cap', ({ event: '이 일에 나오는 카드', person: '이 사람과 이어진 카드', place: '이 곳과 이어진 카드' })[c.type] || '이 나라와 이어진 카드'));
       const row = el('div', 'cbpic-lent-row');
       for (const l of lent) {
         const b = el('button', `cbpic-face t-${l.card.type}`);
@@ -281,7 +305,7 @@ function renderPic(c) {
         img.src = l.image.src;
         img.className = l.card.type === 'place' ? 'fit-contain' : 'fit-cover';
         b.append(img, el('span', 'cbpic-face-name', l.card.name_ko));
-        b.addEventListener('click', () => select(l.card.id, { from: img }));
+        b.addEventListener('click', () => select(l.card.id, { from: img, via: true }));
         row.append(b);
       }
       wrap.append(row);
@@ -355,6 +379,15 @@ function renderInfo(c) {
   box.replaceChildren();
   box.className = `cbinfo scroll peek t-${c.type}`;
   const head = el('div', 'cbinfo-head');
+  // 링크로 건너왔으면 앞 카드로 돌아가는 단추(큰 카드의 '◀ 이름'과 같은 말)
+  const prev = trail.length ? lookup(trail[trail.length - 1]) : null;
+  if (prev) {
+    const back = el('button', 'cbinfo-back', `◀ ${prev.name_ko}`);
+    back.type = 'button';
+    back.setAttribute('aria-label', `${prev.name_ko} 카드로 돌아가기`);
+    back.addEventListener('click', () => select(trail.pop(), { back: true }));
+    head.append(back);
+  }
   head.append(el('span', 'cbinfo-type', TYPE_KO[c.type] || ''));
   if (c.type === 'nation' && c.iso) head.append(flagImg(c, 'cbinfo-flag'));
   box.append(head, el('h2', 'cbinfo-name', c.name_ko));
@@ -367,7 +400,7 @@ function renderInfo(c) {
   const text = el('p', 'cbinfo-text peek-text');
   const shownWords = hideChips(text, c, st, 'peek-hide', {
     onOpen() { refreshColored(); renderPic(c); renderRels(); }, // 모은 수(no_alter는 다 찾으면 모음), 남은 말 수, 답이 되는 이어진 카드
-    onDoor: (id) => { if (lookup(id)) select(id); },
+    onDoor: (id) => { if (lookup(id)) select(id, { via: true }); },
   });
   box.append(text);
 
@@ -388,7 +421,7 @@ function renderInfo(c) {
         b.append(el('span', 'cbrel-w', r.word));
         b.setAttribute('aria-label', `${o.name_ko} ${r.word}`);
       }
-      b.addEventListener('click', () => select(o.id));
+      b.addEventListener('click', () => select(o.id, { via: true }));
       relRow.append(b);
     }
   }
@@ -431,9 +464,12 @@ function linkBtn(label, href) {
 }
 
 // ---------- 고르기 ----------
-function select(id, { scroll = true, from = null } = {}) {
+// 작은 카드에서 링크(숨은 말·이어진 카드·빌린 그림)로 건너간 길. 아래 줄·화살표·묶음·찾기로 고르면 새로 시작
+const trail = [];
+function select(id, { scroll = true, from = null, via = false, back = false } = {}) {
   const c = lookup(id);
   if (!c) return;
+  if (via) { if (state.id && state.id !== id) trail.push(state.id); } else if (!back) trail.length = 0;
   const t = tabOf(c);
   if (t !== state.tab) {
     state.tab = t;
@@ -577,7 +613,7 @@ async function main() {
     onGlobe: (c) => { location.href = `index.html?view=globe&card=${encodeURIComponent(c.id)}`; },
     onShow: () => {},
     // 큰 카드의 빈 자리 그림: 나라는 지도 조각(긁으면 색이 돌아온다)
-    placeholder: (c) => (c.type === 'nation' && nationMapOf(c.id) ? nationMapEl(c.id, { caption: true }) : null),
+    placeholder: (c) => (c.type === 'person' ? silhouetteSvg() : c.type === 'nation' && nationMapOf(c.id) ? nationMapEl(c.id, { caption: true }) : null),
     // 닫을 때: 큰 카드 안에서 다른 카드로 건너갔으면 그 카드를 무대에 놓고, 무대 그림 자리로 줄어든다
     beforeClose: (cardEl, id) => {
       if (id && id !== state.id && lookup(id)) select(id);
@@ -605,6 +641,10 @@ async function main() {
   });
   setupSwipe();
   enableDragScroll($('cbshelf'));
+  let jumpRaf = 0;
+  $('cbshelf').addEventListener('pointerdown', () => { jumpPinned = -1; });
+  $('cbshelf').addEventListener('wheel', () => { jumpPinned = -1; }, { passive: true });
+  $('cbshelf').addEventListener('scroll', () => { if (!jumpRaf) jumpRaf = requestAnimationFrame(() => { jumpRaf = 0; markJump(); }); }, { passive: true });
   enableDragScroll($('cbfilters'));
 
   const p = new URLSearchParams(location.search);

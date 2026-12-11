@@ -106,6 +106,24 @@ export function buildList(cards, o = {}) {
   return out;
 }
 
+// 아래 카드 줄 묶음(2026-12-12 사용자: 줄이 너무 길어 찾기 어렵다).
+// 인물·사건: 시대. '한국' 거르기면 우리 역사 시대 이름(B), 그 밖에는 세계 공통 5묶음(A). 장소·나라: 대륙.
+// 줄 세우는 해(startYear)와 같은 해로 가르므로 묶음이 줄 안에서 끊기지 않는다. [이 해 전까지, 이름]
+const ERA_WORLD = [[500, '고대'], [1500, '중세'], [1800, '근세'], [1945, '근대'], [Infinity, '현대']];
+const ERA_KOREA = [[-57, '선사·고조선'], [676, '삼국'], [918, '남북국'], [1392, '고려'], [1876, '조선'], [1945, '근대'], [Infinity, '현대']];
+
+/** 카드의 줄 묶음 이름 */
+export function groupOf(card, o = {}) {
+  if (BY_REGION.has(o.tab)) {
+    const r = (card.where && card.where.region) || 'etc';
+    return REGION_KO[r] || '그 밖';
+  }
+  const y = startYear(card, o.tags || {});
+  if (y >= 1e6) return '그 밖';
+  for (const [end, name] of (o.filter === 'korea' ? ERA_KOREA : ERA_WORLD)) if (y < end) return name;
+  return '그 밖';
+}
+
 /** 모은 수 / 전체 수(이 묶음, 보이는 카드만) */
 export function countOf(cards, o = {}) {
   const all = buildList(cards, { ...o, filter: 'all' });

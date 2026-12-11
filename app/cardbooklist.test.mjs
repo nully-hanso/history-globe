@@ -1,7 +1,7 @@
 // node app/cardbooklist.test.mjs
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { buildList, countOf, borrowedImages, tabOf, mainImage } from './cardbooklist.js';
+import { buildList, countOf, borrowedImages, tabOf, mainImage, groupOf } from './cardbooklist.js';
 
 const raw = JSON.parse(readFileSync(new URL('../data/cards.json', import.meta.url), 'utf8'));
 const cards = raw.cards;
@@ -59,3 +59,21 @@ assert.ok(mainImage(byId.get('e-hunminjeongeum-1446')));
 assert.deepEqual(borrowedImages(null, () => null), []);
 
 console.log('cardbooklist: ok');
+
+// 줄 묶음: 시대(A 세계 공통, B '한국' 거르기)·대륙. 줄 안에서 한 묶음이 두 번 끊겨 나오지 않는다
+assert.equal(groupOf({ when: { from: 1397 } }, { tab: 'person' }), '중세');
+assert.equal(groupOf({ when: { from: 1397 } }, { tab: 'person', filter: 'korea' }), '조선');
+assert.equal(groupOf({ when: { from: -57 } }, { tab: 'event', filter: 'korea' }), '삼국');
+assert.equal(groupOf({ when: { from: -58 } }, { tab: 'event', filter: 'korea' }), '선사·고조선');
+assert.equal(groupOf({ when: { from: 1945 } }, { tab: 'event' }), '현대');
+assert.equal(groupOf({}, { tab: 'person' }), '그 밖');
+assert.equal(groupOf({ where: { region: 'europe' } }, { tab: 'place' }), '유럽');
+for (const tab of ['person', 'event', 'place', 'nation']) {
+  for (const filter of ['all', 'korea', 'world']) {
+    const o = { tab, filter, visible, tags: raw.tags };
+    const runs = [];
+    for (const c of buildList(cards, o)) { const g = groupOf(c, o); if (runs[runs.length - 1] !== g) runs.push(g); }
+    assert.equal(new Set(runs).size, runs.length, `${tab}/${filter} 묶음이 끊김: ${runs.join(' ')}`);
+  }
+}
+console.log('cardbooklist 묶음: 통과');
