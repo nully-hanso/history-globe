@@ -25,6 +25,8 @@ jobs:
         run: |
           python3 -I tools/build_cards.py
           git diff --exit-code -- data content || { echo "::error::카드를 고친 뒤 build_cards.py를 돌려 결과를 함께 올려 주세요."; exit 1; }
+      - name: 지도 데이터 검사 (조각·나라 시대 지도)
+        run: python3 -I tools/validate_data.py
       - name: 나라 지도 조각이 카드·지도와 맞는지
         run: python3 -I tools/build_nation_maps.py --check
       - name: 화면 테스트
