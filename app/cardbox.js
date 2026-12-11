@@ -91,6 +91,10 @@ export function createCardBox(root, h) {
   }
 
   function open(card, o = {}) {
+    // 닫는 움직임 중에 다시 열면 그 닫기는 취소(끝나도 새 카드를 지우지 않게)
+    closeToken++;
+    closing = false;
+    root.classList.remove('closing');
     history.length = 0;
     queue = Array.isArray(o.queue) ? o.queue.slice() : [];
     qpos = queue.indexOf(card.id);
@@ -101,6 +105,7 @@ export function createCardBox(root, h) {
 
   // h.beforeClose(cardEl) → Promise: 닫기 전 움직임(카드 모아보기의 '제자리로 줄어들기'). 없으면 바로 닫는다.
   let closing = false;
+  let closeToken = 0;
   function finish() {
     root.hidden = true;
     root.classList.remove('closing');
@@ -117,10 +122,11 @@ export function createCardBox(root, h) {
     if (!h.beforeClose || !cardEl) { finish(); return; }
     closing = true;
     root.classList.add('closing');
+    const t = ++closeToken;
     let p;
     try { p = Promise.resolve(h.beforeClose(cardEl, current && current.id)); } catch { p = Promise.resolve(); }
     // 움직임이 멈춰도 닫히게 안전망
-    Promise.race([p, new Promise((r) => setTimeout(r, 900))]).catch(() => {}).then(finish);
+    Promise.race([p, new Promise((r) => setTimeout(r, 900))]).catch(() => {}).then(() => { if (t === closeToken) finish(); });
   }
 
   function renderTrail() {

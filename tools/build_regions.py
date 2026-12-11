@@ -7,7 +7,7 @@
 출력  app/regions/<iso 소문자>.json, app/regions/index.json
 
 쓰는 법
-  python3 tools/build_regions.py                 # 54개 나라 전부
+  python3 tools/build_regions.py                 # 퀴즈 나라 전부
   python3 tools/build_regions.py --iso KR,EG     # 일부만
   python3 tools/build_regions.py --iso JO --out /tmp/x   # 목록에 없는 요르단은 EXTRA 로 시험용
   python3 tools/build_regions.py --cache /tmp/c.pkl      # 1차 계산(점유율) 결과를 저장·재사용
@@ -57,7 +57,7 @@ CAPITALS = {
     'ET': (9.03, 38.74), 'NG': (9.08, 7.40), 'GH': (5.60, -0.19), 'US': (38.91, -77.04),
     'CA': (45.42, -75.70), 'MX': (19.43, -99.13), 'CU': (23.11, -82.37), 'BR': (-15.79, -47.88),
     'AR': (-34.60, -58.38), 'CL': (-33.45, -70.67), 'PE': (-12.05, -77.04), 'CO': (4.71, -74.07),
-    'AU': (-35.28, 149.13), 'NZ': (-41.29, 174.78),
+    'AU': (-35.28, 149.13), 'NZ': (-41.29, 174.78), 'ZA': (-25.75, 28.19),
 }
 # 퀴즈 목록에 없지만 시험 삼아 돌려 볼 수 있는 나라 (--iso 로 직접 지정할 때만)
 EXTRA = {'JO': ('요르단', (31.95, 35.93))}
@@ -856,7 +856,7 @@ def _clip_all(p, fr):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--iso', help='쉼표로 나눈 나라 코드(없으면 54개 전부)')
+    ap.add_argument('--iso', help='쉼표로 나눈 나라 코드(없으면 퀴즈 나라 전부)')
     ap.add_argument('--out', default=str(OUT_DEFAULT))
     ap.add_argument('--cache', help='1차 점유율 결과 저장/재사용 파일(pkl)')
     args = ap.parse_args()

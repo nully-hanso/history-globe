@@ -4,7 +4,7 @@
 // - 열린 말 중 다른 카드로 이어지는 말(문)은 한 번 더 누르면 그 카드로.
 // - 글은 모두 textContent로만 넣는다.
 
-import { hideChips, metaLine, loadCardState } from './card.js';
+import { hideChips, metaLine, loadCardState, mainImage } from './card.js';
 
 const TYPE_KO = { event: '사건', person: '인물', nation: '나라', place: '장소' };
 
@@ -13,12 +13,6 @@ function el(tag, cls, text) {
   if (cls) n.className = cls;
   if (text != null) n.textContent = text;
   return n;
-}
-
-/** 카드의 대표 그림(있으면): main 우선, 없으면 갤러리 첫 장 */
-export function mainImage(card) {
-  const list = (card.images || []).filter((im) => im && typeof im.src === 'string' && im.src);
-  return list.find((im) => im.main) || list.find((im) => (im.use || []).includes('gallery')) || null;
 }
 
 /**
@@ -63,7 +57,7 @@ export function createCardPeek(card, h = {}) {
 
   function update() {
     const left = hidden.filter((_, i) => !st.opened.has(i)).length;
-    const colored = st.colored || (noAlter && left === 0);
+    const colored = st.colored; // no_alter는 다 찾으면 hideChips가 저장한다
     root.classList.toggle('colored', colored);
     root.classList.toggle('ready', !colored && left === 0);
     if (colored) hint.textContent = '';

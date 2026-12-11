@@ -5,7 +5,7 @@
 //    손을 떼지 않아도 빨리 끌면 다시 전체 시대로(2026-12-10 사용자 제안, 속도 판단은 scrubzoom.js).
 //    펼치고 접을 때 막대 그림이 부드럽게 바뀐다. 창 안을 톡 누르면 바늘 쪽으로 ±1년.
 //  - ◀ ▶ : ±1년, 길게 누르면 반복(폰에서는 숨김).
-//  - 옛 확대 막대(#detail)는 숨겨 두고 코드만 남는다.
+//  - 확대 막대(#detail): 지구본 보기에서는 아래 줄 얇은 연도 눈금자로 보이고, 연표 보기에서는 숨긴다(style.css).
 // 끄는 동안 onYear/onWindow를 계속 부르고, 손을 떼면 onCommit을 한 번 부른다.
 
 import {
@@ -577,7 +577,6 @@ export function createTimeline(els, init, cb) {
     resize() { schedule({ ov: true, detail: true, handle: true }); },
     /** 사건 해(막대 위 작은 점) */
     setMarks(list) { marks = [...new Set(list.filter(Number.isFinite))].sort((a, b) => a - b); schedule({ ov: true }); },
-    setYear(y) { setYear(y, false); },
     /**
      * 찾기 등에서 한 해로 바로 옮기기. 그해가 확대 막대 창 밖이면 창을 그해 가운데로 옮긴다
      * (폭은 지금 폭을 40~600년 사이로 맞춰 쓴다). onYear/onWindow를 부르고 끝에 onCommit을 한 번 부른다.

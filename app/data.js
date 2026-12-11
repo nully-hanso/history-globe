@@ -174,7 +174,6 @@ class DataStore {
     this.items = new Map(); // id → 항목 (조각 사이 중복 제거)
     this.cache = new Map(); // 조각 번호 → { status, promise, ids }
     this.lru = [];
-    this.onChunkLoaded = null;
 
     this.spans = readSpans(spans); // Cliopatria: QID → [가장 이른 from, 가장 늦은 to]
 
@@ -241,7 +240,6 @@ class DataStore {
       }
       entry.status = 'ready';
       this.evict();
-      if (this.onChunkLoaded) this.onChunkLoaded(i);
       return entry;
     });
     this.cache.set(i, entry);

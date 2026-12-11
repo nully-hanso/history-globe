@@ -312,7 +312,7 @@ function refreshRelated() {
     base = { year: timeline.year, region: regionOf(lng, lat), selfQid: selection.item.qid, selfEventId: null, selfKorea: !!selection.item.korea };
   } else if (selection && selection.kind === 'event') {
     const ev = data.eventById(selection.id);
-    if (ev) base = { year: ev.year != null ? ev.year : timeline.year, region: regionOf(ev.lng, ev.lat), selfQid: null, selfEventId: ev.id, selfKorea: regionOf(ev.lng, ev.lat) === '동아시아' && ev.lat > 33 && ev.lat < 43.5 && ev.lng > 124 && ev.lng < 131.5 };
+    if (ev) base = { year: ev.year != null ? ev.year : timeline.year, region: regionOf(ev.lng, ev.lat), selfQid: null, selfEventId: ev.id, selfKorea: isKoreaPoint(ev.lat, ev.lng) };
   }
   if (!base) { relatedItems = []; panel.setRelated([]); return; }
   relatedItems = pickRelated({
@@ -329,12 +329,17 @@ function refreshRelated() {
     : { kind: 'polity', tag: r.region, title: r.name, sub: periodLine(r.item, data.descFor(r.item.qid)) || '나라' })), onRelatedPick);
 }
 
+/** 넓은 나라일수록 높이서 본다(1.4~1.8). 나라를 못 찾았으면 가장 낮게 */
+function polityAltitude(item) {
+  return Math.max(1.4, Math.min(1.8, 1.2 + Math.sqrt(item ? itemArea(item) : 0) * 1.2));
+}
+
 function onRelatedPick(i) {
   const r = relatedItems[i];
   if (!r || !data) return;
   if (r.kind === 'event') { goToResult({ kind: 'event', id: r.ev.id }); return; }
   if (!visible.polities.includes(r.item)) { refreshRelated(); return; } // 그새 해가 바뀌었다
-  flyToPoint(r.lat, r.lng, Math.max(1.4, Math.min(1.8, 1.2 + Math.sqrt(itemArea(r.item)) * 1.2)));
+  flyToPoint(r.lat, r.lng, polityAltitude(r.item));
   selectPolity(r.item, { lat: r.lat, lng: r.lng });
 }
 
@@ -407,6 +412,9 @@ function cardActions(id) {
   return out;
 }
 
+/** 핀·사건 버튼의 해 글자 */
+function pinYearText(p) { return p.yearText || (p.year != null ? formatYear(p.year) : ''); }
+
 /** 핀 종류 말: 사건 / 장소 */
 function kindWord(ev) { return ev.kind === 'place' || ev.kind === 'nature' ? '장소' : '사건'; }
 
@@ -417,7 +425,7 @@ function showEvent(ev) {
     kicker: kindWord(ev),
     badge: ev.reviewed !== true ? '검토 전' : '',
     title: ev.name_ko,
-    period: ev.yearText || (ev.year != null ? formatYear(ev.year) : ''),
+    period: pinYearText(ev),
     text: shown && typeof ev.kid_text === 'string' ? ev.kid_text : '',
     more: shown ? ev.more : null,
     // 사건 근거(sources): 글자면 주소를 빼고 보이고, 허용된 주소면 길게 눌러 '자료 보기'
@@ -467,11 +475,20 @@ function smallPolityNear(screen) {
   return best;
 }
 
+/** 앞에 고른 강조(나라 테두리·이름표, 핀, 사건 버튼)를 모두 끈다. 고르는 길마다 먼저 부른다 */
+function resetHighlights() {
+  const hadPolity = selection && selection.kind === 'polity';
+  globe.setSelected(null);
+  globe.setSelectedEvent(null);
+  eventBar.setSelected(null);
+  if (hadPolity) requestLabels();
+}
+
 function selectPolity(item, coords) {
+  resetHighlights();
   selection = { kind: 'polity', item, coords };
   syncListSelection();
   globe.setSelected(item.id);
-  globe.setSelectedEvent(null);
   showPolity(item, coords);
   requestLabels();
 }
@@ -479,26 +496,21 @@ function selectPolity(item, coords) {
 function selectEvent(id) {
   const ev = data.eventById(id);
   if (!ev) return;
-  const hadPolity = selection && selection.kind === 'polity';
+  showKind(ev.kind); // 찾기·주소·되살리기로 꺼진 종류의 핀을 골라도 바로 풀리지 않게
+  resetHighlights();
   selection = { kind: 'event', id: ev.id }; // 옛 id로 왔어도 카드 id로
   syncListSelection();
-  globe.setSelected(null);
   globe.setSelectedEvent(ev.id);
   eventBar.setSelected(ev.id);
   closeClusterPop();
   showEvent(ev);
-  if (hadPolity) requestLabels();
 }
 
 function clearSelection(animate = true) {
-  const hadPolity = selection && selection.kind === 'polity';
+  resetHighlights();
   selection = null;
   syncListSelection();
-  globe.setSelected(null);
-  globe.setSelectedEvent(null);
-  eventBar.setSelected(null);
   showIdle(animate);
-  if (hadPolity) requestLabels();
 }
 
 // ---- 나라 이름표 (지구본 위) ----
@@ -579,15 +591,20 @@ async function settleYear() {
   return false;
 }
 
+/** 지금 보이는 나라 중 이 QID의 가장 넓은 것 */
+function largestWithQid(qid) {
+  return visible.polities.filter((p) => p.qid === qid).sort((a, b) => itemArea(b) - itemArea(a))[0] || null;
+}
+
 /** 고른 결과의 나라 찾기: 그 자리(polityAt)가 같은 나라면 그것 → 같은 QID의 보이는 나라(가장 넓은 것) → QID 없으면 그 자리 나라 */
 function findPolity(r, coords) {
   const hit = polityAt(coords);
   if (r.qid) {
     if (hit && hit.qid === r.qid) return { item: hit, coords };
-    const same = visible.polities.filter((p) => p.qid === r.qid).sort((a, b) => itemArea(b) - itemArea(a));
-    if (same.length) {
-      const [lng, lat] = labelAnchor(same[0]);
-      return { item: same[0], coords: { lat, lng } };
+    const same = largestWithQid(r.qid);
+    if (same) {
+      const [lng, lat] = labelAnchor(same);
+      return { item: same, coords: { lat, lng } };
     }
     return null;
   }
@@ -624,9 +641,7 @@ async function goToResult(r) {
       found = findPolity(r, { lat: r.lat, lng: r.lng });
     }
     const target = found ? found.coords : { lat: r.lat, lng: r.lng };
-    // 넓은 나라일수록 높이서 본다(1.4~1.8)
-    const area = found ? itemArea(found.item) : 0;
-    flyToPoint(target.lat, target.lng, Math.max(1.4, Math.min(1.8, 1.2 + Math.sqrt(area) * 1.2)));
+    flyToPoint(target.lat, target.lng, polityAltitude(found && found.item));
     if (found) selectPolity(found.item, found.coords);
     else {
       clearSelection();
@@ -716,7 +731,7 @@ async function restoreResume() {
     const coords = { lat: sel.lat, lng: sel.lng };
     let hit = polityAt(coords);
     if (hit && sel.qid && hit.qid !== sel.qid) hit = null;
-    if (!hit && sel.qid) hit = visible.polities.filter((it) => it.qid === sel.qid).sort((a, b) => itemArea(b) - itemArea(a))[0] || null;
+    if (!hit && sel.qid) hit = largestWithQid(sel.qid);
     if (hit) selectPolity(hit, coords);
   }
 }
@@ -781,11 +796,11 @@ async function applyDeepLink() {
   if (y !== timeline.year) timeline.jumpTo(y);
   await settleYear();
   if (seq !== jumpSeq || !qid) return;
-  const same = visible.polities.filter((it) => it.qid === qid).sort((a, b) => itemArea(b) - itemArea(a));
-  if (!same.length) return;
-  const [alng, alat] = labelAnchor(same[0]);
+  const same = largestWithQid(qid);
+  if (!same) return;
+  const [alng, alat] = labelAnchor(same);
   flyToPoint(alat, alng, 1.6);
-  selectPolity(same[0], { lat: alat, lng: alng });
+  selectPolity(same, { lat: alat, lng: alng });
 }
 
 // ---- 연표 보기 (지구본 ↔ 연표, 연도 막대·고른 것은 같이 쓴다) ----
@@ -923,6 +938,7 @@ function setupViewSwitch() {
 /** 연표에서 고른 카드: 옆 창에 작은 카드로. '지구본에서 보기'로 그 때·곳에 간다 */
 function showCardInPanel(c) {
   const shown = c.reviewed === true || DEV;
+  resetHighlights();
   selection = { kind: 'card', id: c.id };
   syncListSelection();
   const actions = cardActions(c.id) || [];
@@ -1003,6 +1019,13 @@ function setupKindBar() {
   }
 }
 
+/** 꺼 둔 종류를 켠다(단추를 누른 것과 똑같이: 단추 모양·기억도 같이) */
+function showKind(k) {
+  if (!offKinds.has(k)) return;
+  const b = document.querySelector(`#kindbar .k-${k}`);
+  if (b) b.click(); else { offKinds.delete(k); requestUpdate(); }
+}
+
 /** 그해에 살았던 인물(사건 버튼 줄의 '인물' 무리). 인물은 지구본 핀이 없다 */
 let peopleCache = { year: null, list: [] };
 function peopleAt(year, half = 0) {
@@ -1013,7 +1036,7 @@ function peopleAt(year, half = 0) {
   for (const c of data.cards.values()) {
     if (c.type !== 'person' || !(c.reviewed === true || DEV)) continue;
     const span = cardSpan(c, data.cardTags);
-    if (!span || year + half < span[0] || year - half > span[1]) continue;
+    if (!span || yearDiff(year, span[0]) > half || yearDiff(span[1], year) > half) continue;
     const w = c.where || {};
     out.push({
       id: c.id, kind: 'person', name_ko: c.name_ko, year: span[0], card: c,
@@ -1048,7 +1071,7 @@ function openClusterPop(ids, pt) {
   pop.setAttribute('aria-label', `이 자리 ${pins.length}개`);
   const bar = createEventBar(pop, {
     isKorea: (p) => isKoreaPoint(p.lat, p.lng),
-    yearText: (p) => p.yearText || (p.year != null ? formatYear(p.year) : ''),
+    yearText: pinYearText,
     onPick: (p) => selectEvent(p.id),
     groups: false,
   });
@@ -1181,7 +1204,10 @@ async function boot() {
     prevBtn: $('nudgePrev'),
     nextBtn: $('nudgeNext'),
   }, START, {
-    onYear: (y) => { setReadout(y); requestUpdate(); if (chronicle && viewMode === 'list') chronicle.setYear(y); },
+    onYear: (y) => {
+      if (timeline && timeline.dragging) jumpSeq++; // 아이가 막대를 끌면 기다리던 찾기 이동은 멈춘다
+      setReadout(y); requestUpdate(); if (chronicle && viewMode === 'list') chronicle.setYear(y);
+    },
     onWindow: () => { requestUpdate(); requestListRender(); },
     onCommit: commit,
     bandHalf: (span) => eventWindow(span), // 핀이 보이는 범위(사건 핀과 같은 계산)
@@ -1196,7 +1222,7 @@ async function boot() {
   $('cards').setAttribute('aria-label', '그해 사건');
   eventBar = createEventBar($('cards'), {
     isKorea: (pin) => isKoreaPoint(pin.lat, pin.lng),
-    yearText: (pin) => pin.yearText || (pin.year != null ? formatYear(pin.year) : ''),
+    yearText: pinYearText,
     onPick: (it) => {
       if (it.kind === 'person') { showCardInPanel(it.card); eventBar.setSelected(it.id); return; }
       flyToPoint(it.lat, it.lng, 1.5);

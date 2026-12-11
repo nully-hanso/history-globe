@@ -116,11 +116,6 @@
 .cbrel { display: inline-flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 4px 12px; border-radius: 12px; text-align: left; }
 .cbrel-n { line-height: 1.2; }
 .cbrel-w { font-size: 12px; font-weight: 600; line-height: 1.2; opacity: 0.7; margin-top: 1px; }
-.cbrel-tip {
-  position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%); z-index: 3;
-  background: #2a2419; color: #fffaf0; white-space: nowrap; pointer-events: none;
-  font-size: 14px; font-weight: 700; padding: 5px 10px; border-radius: 10px;
-}
 .cbacts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 .cbacts a.cardbox-btn { display: inline-flex; align-items: center; text-decoration: none; }
 
@@ -259,7 +254,6 @@
 .cbinfo.t-place { --tc: var(--hg-k-place-ink); }
 .cbrel { border: 1px solid var(--hg-paper-line); background: transparent; color: var(--hg-ink); }
 .cbrel:active { background: var(--hg-paper-2); }
-.cbrel-tip { background: var(--hg-ink); color: var(--hg-paper); }
 .cbacts .cardbox-btn { background: var(--hg-paper-2); color: var(--hg-ink); }
 .cbacts .cardbox-btn:active { background: var(--hg-paper-line); }
 .cbacts .cardbox-btn.primary { background: var(--hg-ju); color: var(--hg-on-ju); }
