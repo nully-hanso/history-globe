@@ -1640,5 +1640,191 @@
     "reviewed": true,
     "review_note": "브리태니커: 낙타 80마리에 금을 300파운드씩, 카이로 금 시장은 12년 뒤에도 다 회복하지 못함.",
     "more": []
+  },
+  {
+    "id": "e-silla-buddhism-527",
+    "name_ko": "신라 불교 공인",
+    "year": 527,
+    "lat": 35.84,
+    "lng": 129.21,
+    "kid_text": "신라 법흥왕은 불교를 나라에 받아들이고 싶었지만, 많은 신하가 반대했어요. 이때 이차돈이 목숨을 바쳤고, 그 뒤 신라는 불교를 받아들였어요. 고구려와 백제보다 늦었지만, 불교는 신라 문화의 큰 바탕이 되었어요.",
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 「이차돈」",
+        "url": "https://encykorea.aks.ac.kr/Article/E0046157"
+      }
+    ],
+    "reviewed": false,
+    "review_note": "연도는 대백과 이차돈 항목대로 527년(법흥왕 14년)으로 적었어요. 『삼국사기』는 528년으로 적어서 책마다 1년 차이가 있어요. (6단계 28묶음)",
+    "more": []
+  },
+  {
+    "id": "e-ansi-645",
+    "name_ko": "안시성 싸움",
+    "year": 645,
+    "lat": 40.9,
+    "lng": 122.8,
+    "kid_text": "645년, 당나라 황제 당 태종이 큰 군대를 이끌고 고구려에 쳐들어왔어요. 안시성 사람들은 두 달 넘게 성을 지켜 냈어요. 당나라 군대는 흙으로 산을 쌓아 공격했지만, 끝내 성을 빼앗지 못하고 돌아갔어요.",
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 「양만춘」",
+        "url": "https://encykorea.aks.ac.kr/Article/E0035506"
+      },
+      {
+        "title": "한국어 위키백과 「안시성 전투」",
+        "url": "https://ko.wikipedia.org/wiki/안시성_전투"
+      },
+      {
+        "title": "Wikipedia, Emperor Taizong of Tang",
+        "url": "https://en.wikipedia.org/wiki/Emperor_Taizong_of_Tang"
+      }
+    ],
+    "reviewed": false,
+    "review_note": "포위 기간은 위키백과대로 '두 달 넘게'라고 썼어요. 88일, 태종이 비단을 주었다는 이야기는 연 자료에서 확인하지 못해 넣지 않았어요. (6단계 28묶음)",
+    "more": []
+  },
+  {
+    "id": "e-sambyeolcho-1270",
+    "name_ko": "삼별초 항쟁",
+    "year": 1270,
+    "lat": 34.53,
+    "lng": 126.3,
+    "kid_text": "고려는 오랫동안 몽골과 싸우다가 끝내 화해하기로 했어요. 그러자 삼별초라는 군대는 이를 따르지 않고, 강화도에서 진도로, 다시 제주도로 옮겨 가며 싸웠어요. 1273년 제주도에서 마지막으로 졌어요.",
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 「삼별초항쟁」",
+        "url": "https://encykorea.aks.ac.kr/Article/E0026605"
+      }
+    ],
+    "reviewed": false,
+    "review_note": "장소 좌표는 진도 용장성으로 잡았어요. (6단계 28묶음)",
+    "more": []
+  },
+  {
+    "id": "e-noryang-1598",
+    "name_ko": "노량 해전",
+    "year": 1598,
+    "lat": 34.94,
+    "lng": 127.87,
+    "kid_text": "1598년, 도요토미 히데요시가 죽자 일본 군대는 조선에서 물러나려 했어요. 이순신은 명나라 수군과 함께 노량 바다에서 일본 배들을 크게 무찔렀어요. 이 싸움에서 이순신은 총에 맞아 목숨을 잃었고, 7년 동안의 전쟁도 끝났어요.",
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 「노량해전」",
+        "url": "https://encykorea.aks.ac.kr/Article/E0012716"
+      }
+    ],
+    "reviewed": false,
+    "review_note": "이순신의 죽음은 이 싸움과 인물을 또렷하게 만드는 일이라 카드 글에 바로 적었어요. 고니시가 진린에게 보낸 것은 대백과의 '뇌물'을 '선물'로 쉽게 바꿨어요. (6단계 28묶음)",
+    "more": []
+  },
+  {
+    "id": "e-eulmi-1895",
+    "name_ko": "을미사변",
+    "year": 1895,
+    "lat": 37.583,
+    "lng": 126.977,
+    "kid_text": "1895년 10월 8일 새벽, 일본 공사 미우라 고로가 보낸 일본 사람들이 경복궁에 몰래 들어왔어요. 명성 황후는 이때 일본 사람들에게 목숨을 잃었어요. 이 일에 화가 난 사람들이 나라 곳곳에서 의병을 일으켰어요.",
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 「을미사변」",
+        "url": "https://encykorea.aks.ac.kr/Article/E0042948"
+      }
+    ],
+    "reviewed": false,
+    "review_note": "죽음은 '일본 사람들에게 목숨을 잃었어요'로만 적고 장면은 쓰지 않았어요. 당시 이름은 왕후였지만 앱의 인물 카드 이름(명성 황후)에 맞췄어요. (6단계 28묶음)",
+    "more": []
+  },
+  {
+    "id": "e-reformation-1517",
+    "name_ko": "종교 개혁",
+    "year": 1517,
+    "lat": 51.87,
+    "lng": 12.65,
+    "kid_text": "1517년, 독일의 수도자 마르틴 루터가 교회가 고쳐야 할 점을 적은 95개 조 반박문을 내놓았어요. 인쇄술 덕분에 이 글은 빠르게 퍼졌고, 서방 교회는 가톨릭 교회와 여러 개신교 교회로 나뉘었어요.",
+    "sources": [
+      {
+        "title": "Wikipedia, Reformation",
+        "url": "https://en.wikipedia.org/wiki/Reformation"
+      }
+    ],
+    "reviewed": false,
+    "review_note": "끝나는 해는 학자마다 달라서, 위키백과가 드는 아우크스부르크 화의(1555)로 잡았어요. 어느 한쪽이 옳다고 하지 않고 두 교회의 생각을 나란히 적었어요. (6단계 28묶음)",
+    "more": []
+  },
+  {
+    "id": "e-us-independence-1776",
+    "name_ko": "미국 독립 선언",
+    "year": 1776,
+    "lat": 39.95,
+    "lng": -75.15,
+    "kid_text": "1776년 7월 4일, 영국의 다스림을 받던 아메리카의 13개 식민지가 필라델피아에서 독립을 선언했어요. 선언문은 사람은 누구나 태어날 때부터 지닌 권리가 있다고 말했어요. 미국은 이날을 독립 기념일로 지켜요.",
+    "sources": [
+      {
+        "title": "Wikipedia, United States Declaration of Independence",
+        "url": "https://en.wikipedia.org/wiki/United_States_Declaration_of_Independence"
+      }
+    ],
+    "reviewed": false,
+    "review_note": "장소는 필라델피아로 잡았어요. (6단계 28묶음)",
+    "more": []
+  },
+  {
+    "id": "e-french-revolution-1789",
+    "name_ko": "프랑스 혁명",
+    "year": 1789,
+    "lat": 48.853,
+    "lng": 2.369,
+    "kid_text": "1789년 7월 14일, 파리 사람들이 바스티유 감옥으로 몰려갔어요. 이 일로 왕이 모든 것을 다스리던 프랑스가 크게 바뀌기 시작했어요. 사람은 자유롭고 평등하게 태어난다는 인권 선언도 이때 나왔어요.",
+    "sources": [
+      {
+        "title": "Wikipedia, French Revolution",
+        "url": "https://en.wikipedia.org/wiki/French_Revolution"
+      }
+    ],
+    "reviewed": false,
+    "review_note": "루이 16세의 처형은 장면 없이 '재판을 받고 목숨을 잃었어요'로만 적었어요. (6단계 28묶음)",
+    "more": []
+  },
+  {
+    "id": "e-ww1-1914",
+    "name_ko": "제1차 세계 대전",
+    "year": 1914,
+    "lat": 43.86,
+    "lng": 18.41,
+    "kid_text": "1914년, 오스트리아의 황태자가 사라예보에서 총에 맞아 목숨을 잃었어요. 이 일로 유럽의 여러 나라가 두 편으로 나뉘어 큰 전쟁을 벌였어요. 탱크, 비행기, 독가스 같은 새 무기가 쓰였고, 1918년까지 1,500만 명이 넘게 숨졌어요.",
+    "sources": [
+      {
+        "title": "Wikipedia, World War I",
+        "url": "https://en.wikipedia.org/wiki/World_War_I"
+      },
+      {
+        "title": "한국민족문화대백과사전 「3·1운동」",
+        "url": "https://encykorea.aks.ac.kr/Article/E0026772"
+      }
+    ],
+    "reviewed": false,
+    "review_note": "사망자는 위키백과의 1,500만~2,200만 명 가운데 낮은 쪽으로 '1,500만 명이 넘게'라고 적었어요. 3·1 운동과의 연결은 대백과 3·1운동 항목에 근거했어요. (6단계 28묶음)",
+    "more": []
+  },
+  {
+    "id": "e-ww2-1939",
+    "name_ko": "제2차 세계 대전",
+    "year": 1939,
+    "lat": 52.23,
+    "lng": 21.01,
+    "kid_text": "1939년, 독일이 폴란드에 쳐들어가면서 두 번째 세계 대전이 시작되었어요. 1941년에는 일본이 미국 진주만을 공격해 전쟁이 태평양으로 번졌어요. 1945년 일본이 항복하면서 전쟁이 끝났고, 우리나라도 해방되었어요.",
+    "sources": [
+      {
+        "title": "Wikipedia, World War II",
+        "url": "https://en.wikipedia.org/wiki/World_War_II"
+      },
+      {
+        "title": "Wikipedia, The Holocaust",
+        "url": "https://en.wikipedia.org/wiki/The_Holocaust"
+      }
+    ],
+    "reviewed": false,
+    "review_note": "사망자는 위키백과의 6천만~7천5백만 명 가운데 낮은 쪽으로 적었어요. 홀로코스트는 숫자로만 적고 장면은 쓰지 않았어요. (6단계 28묶음)",
+    "more": []
   }
 ]
