@@ -198,7 +198,13 @@
         ]
       }
     ],
-    "links": [],
+    "links": [
+      {
+        "to": "n-sui",
+        "rel": "related",
+        "note": "수나라의 큰 군대가 고구려에 쳐들어왔다가 살수에서 크게 졌어요"
+      }
+    ],
     "tags": [
       "era:samguk"
     ],
@@ -293,7 +299,13 @@
         ]
       }
     ],
-    "links": [],
+    "links": [
+      {
+        "to": "n-tang",
+        "rel": "related",
+        "note": "당나라와 함께 백제와 고구려를 무너뜨린 뒤, 한반도를 차지하려던 당나라 군대를 몰아냈어요"
+      }
+    ],
     "tags": [
       "era:nambuk"
     ],
@@ -397,7 +409,13 @@
         ]
       }
     ],
-    "links": [],
+    "links": [
+      {
+        "to": "n-mongol-empire",
+        "rel": "related",
+        "note": "몽골이 쳐들어왔을 때, 부처님의 힘으로 나라를 지키고 싶은 마음을 담아 새겼어요"
+      }
+    ],
     "tags": [
       "era:goryeo"
     ],
@@ -4380,7 +4398,13 @@
         ]
       }
     ],
-    "links": [],
+    "links": [
+      {
+        "to": "n-tang",
+        "rel": "related",
+        "note": "신라와 당나라 연합군이 백제를 무너뜨렸어요"
+      }
+    ],
     "tags": [
       "era:samguk",
       "page:korea"
@@ -4576,7 +4600,13 @@
         ]
       }
     ],
-    "links": [],
+    "links": [
+      {
+        "to": "n-liao",
+        "rel": "related",
+        "note": "거란(요나라) 장수 소손녕이 쳐들어오자 서희가 말로 물러가게 했어요"
+      }
+    ],
     "tags": [
       "era:goryeo",
       "page:korea"
@@ -4636,7 +4666,13 @@
         ]
       }
     ],
-    "links": [],
+    "links": [
+      {
+        "to": "n-liao",
+        "rel": "related",
+        "note": "다시 쳐들어온 거란(요나라) 군대를 강감찬이 귀주에서 크게 물리쳤어요"
+      }
+    ],
     "tags": [
       "era:goryeo",
       "page:korea"
@@ -4890,7 +4926,13 @@
         ]
       }
     ],
-    "links": [],
+    "links": [
+      {
+        "to": "n-mongol-empire",
+        "rel": "related",
+        "note": "몽골 제국의 군대가 고려에 쳐들어왔을 때 처인성에서 몽골 장군을 물리쳤어요"
+      }
+    ],
     "tags": [
       "era:goryeo",
       "page:korea"
@@ -6310,7 +6352,13 @@
         ]
       }
     ],
-    "links": [],
+    "links": [
+      {
+        "to": "n-qing",
+        "rel": "related",
+        "note": "청나라가 조선에 쳐들어온 전쟁이에요"
+      }
+    ],
     "tags": [
       "era:joseon2",
       "page:korea"

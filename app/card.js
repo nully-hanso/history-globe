@@ -198,6 +198,7 @@ function grayCanvas(img, w, h, fit) {
  *   placeholder(card): 그림 없을 때 넣을 요소(실루엣·아이콘). 없으면 종류 글자.
  *   onOpenCard(id): 열린 문·이어진 카드를 눌렀을 때
  *   linksOf(card): 이어진 카드 묶음 [{key,title,items:[{id,word,type}]}] (app/cardlinks.js)
+ *   onTimeline(card): '연표에서 이 때 보기'를 눌렀을 때(해가 적힌 카드만 단추가 생긴다)
  *   onCollect(id): 처음 컬러가 되었을 때
  */
 export function createCard(card, opts = {}) {
@@ -604,6 +605,16 @@ export function createCard(card, opts = {}) {
   // scroll: 페이지 손가락 막기(shell.js preventPageGestures)가 이 칸의 밀기는 놓아 준다
   const bbody = el('div', 'hcard-bbody scroll');
   bbody.append(text, allDone, doors, related);
+  // 2026-12-12 결정: 같은 때 다른 곳 칩 대신, 연표를 이 카드의 해에 맞춰 연다
+  if (opts.onTimeline && card.when && Number.isFinite(card.when.from)) {
+    const tl = el('button', 'hcard-timeline');
+    tl.type = 'button';
+    tl.innerHTML = '<span class="hcard-timeline-ic" aria-hidden="true"></span>';
+    tl.append(el('span', null, '연표에서 이 때 보기'));
+    tl.setAttribute('aria-label', `연표에서 ${card.when.text || '이 때'} 보기`);
+    tl.addEventListener('click', () => opts.onTimeline(card));
+    bbody.append(tl);
+  }
   // 아래에 더 있으면 끝을 흐리게(밀어 보라는 표시)
   const markMore = () => bbody.classList.toggle('more-below', bbody.scrollTop + bbody.clientHeight < bbody.scrollHeight - 4);
   bbody.addEventListener('scroll', markMore, { passive: true });
@@ -638,14 +649,7 @@ export function josa(word, a, b) {
 /** 묶음 한 줄 제목: 이 카드들이 왜 모였는지 */
 export function groupHead(g, card) {
   const n = card.name_ko || '';
-  const w = card.when && card.when.text;
-  const at = w ? ` (${w})` : '';
   if (g.key === 'rel') return `${n}${josa(n, '과', '와')} 이어진 일`;
-  if (g.key === 'world') {
-    if (card.type === 'person') return `${n}${josa(n, '이', '가')} 살던 때${at}, 다른 곳에서는`;
-    if (card.type === 'nation') return `${n}${josa(n, '이', '가')} 있던 때${at}, 다른 곳에서는`;
-    return `${w || '그'} 무렵, 다른 곳에서는`;
-  }
   if (g.key === 'here') {
     if (card.type === 'nation') return '이 땅에서';
     if (card.type === 'place') return '이곳 둘레에서';
@@ -653,11 +657,9 @@ export function groupHead(g, card) {
   }
   return g.title || '';
 }
-/** 칩 이름 아래 작은 말. '같은 때 다른 곳'은 묶음 제목이 때를 말하므로 지역만 남긴다 */
+/** 칩 이름 아래 작은 말 */
 function chipWord(g, r) {
-  const w = r.word || '';
-  if (g.key === 'world') return w.replace(/^(같은 때|비슷한 때) /, (m, t) => (t === '비슷한 때' ? '비슷한 때 · ' : ''));
-  return w;
+  return r.word || '';
 }
 
 /** 앞면 이름 아래 한 줄(종류마다 다름) */
