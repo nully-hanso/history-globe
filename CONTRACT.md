@@ -145,7 +145,7 @@ content/cards/heritage.json    세계유산 표시(카드 id → 등재 사실, 
 | `hidden` | 카드를 뒤집었을 때 가려 둘 말 **2~3개**. `text`는 `kid_text` 안에 글자 그대로 있어야 하고, 화면은 **처음 나오는 자리**를 가린다(서로 겹치면 오류). `to`는 그 말이 가리키는 다른 카드 id(되도록 채움, 맞는 카드가 없으면 `null`). 비어 있으면(`[]`) 가리기 없이 보인다. |
 | `images` | 사진·그림 목록(아래 '이미지'). 비어 있어도 공개할 수 있다. 흑백은 화면이 만든다(컬러 원본만 저장). |
 | `links` | 손으로 잇는 관계. **한쪽에만 적는다**(아래 rel 표의 방향대로). 반대쪽은 빌드가 만든다. 카드당 6개 안팎. |
-| `tags` | `era:<한국사 시대 id>`(`content/korea/eras.json`의 id), `song:100`·`song:40`, `page:korea`(지금 한국사 화면에 나오는 것, 옛 파일 나누기에도 씀). 목록은 `content/cards/tags.json`. |
+| `tags` | `era:<한국사 시대 id>`(`content/korea/eras.json`의 id), `song:100`·`song:40`, `page:korea`(지금 한국사 화면에 나오는 것, 옛 파일 나누기에도 씀), `hide:priority`(2026-12 우선순위 정리로 화면에서 빼 둔 카드. `reviewed:false`와 함께 쓰고, 카드는 지우지 않음). 목록은 `content/cards/tags.json`. |
 | `sources` | `{title, url}` 배열. 직접 열어 본 주소만. |
 | `more` | '더 자세히 보기' 바깥 링크 `{title, url, kind, note}`. `kind`: `encyclopedia`(사전) · `museum`(박물관·소장처) · `heritage`(국가유산·유네스코) · `official`(공식 누리집) · `video`(EBS 등 영상) · `view`(사진·현장 보기) · `map` · `paper`(논문) · `wiki`. 카드당 3개 안팎, 직접 열어 본 주소만. 아이가 바로 열지 않게 화면은 부모 확인(길게 누르기 등) 뒤에 연다. 나라의 옛 `wiki_ko`는 여기로 옮긴다(`kind: wiki`). |
 | `story` | (선택, 2026-12-12) **이어진 이야기**. 본문(`kid_text`) 아래 접힌 단추를 누르면 뒷면 위에 덮는 판에 보인다(판 안에서만 위아래로 밀고, 열린 동안 카드 손짓은 쉰다). 손 링크의 까닭처럼 본문에 다 못 담는 흐름을 쓴다. 문단은 줄바꿈으로 나눈다. 600자까지, `kid_text`와 같으면 안 된다. 아직 안 연 가린 말이 이야기에 나오면 그 말을 열 때까지 단추를 감춘다. 없으면 칸을 뺀다. |

@@ -1,8 +1,8 @@
 {
-  "content/events.json": "3bf7f4d6d370942a5c67180e1e13886ad6e70f90",
-  "content/korea/events.json": "70302b4a033e11088728a210915db7a60682c27d",
-  "content/korea/people.json": "a18e3a22b2bcdc1a5b3ba7c8e5d0582e8d1b1cc1",
-  "content/descriptions.json": "383b965edc93bacb7c25012f345b105ca80f163d",
+  "content/events.json": "e5b98a9e626fbfe113e67e828be043c5f4f52e52",
+  "content/korea/events.json": "c67d90be9793bf781d5a760debf0b0ef81bb145e",
+  "content/korea/people.json": "9ee0677a589c7e1afe470d2d20483766e0574943",
+  "content/descriptions.json": "cfa0df9a5384905e61c51b183afa19cc754d46c3",
   "content/quiz/countries.json": "cf17088d44e68643ea7091d048c347384716912a",
-  "content/landmarks.json": "5101e9c77579945bf5653cddfe2fd390c46a90ca"
+  "content/landmarks.json": "5557585e758de2bc46fec7395209e0afd87c60af"
 }
