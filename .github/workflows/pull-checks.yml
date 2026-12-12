@@ -1,0 +1,30 @@
+name: 확인 체크 가져오기
+
+# 관리자 화면에서 한 '확인' 체크(Supabase)를 저장소로 가져온다. 손으로 눌러야만 돈다(Actions → 이 일 → Run workflow).
+# content/cards/review-state.json(checked)과 카드 목록·내용 문서(content/review/cards-*.md)를 새로 만들어 main에 올린다.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Supabase에서 체크 읽기
+        run: python3 -I tools/pull_checks.py
+      - name: 카드 목록·내용 문서 다시 만들기
+        run: python3 -I tools/build_card_docs.py
+      - name: 바뀌었으면 올리기
+        run: |
+          if git diff --quiet -- content; then echo "바뀐 것 없음"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/cards/review-state.json content/review/cards-*.md
+          git commit -m "확인 체크 가져오기 (Supabase → review-state.json, 카드 문서)"
+          git push

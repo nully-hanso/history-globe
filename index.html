@@ -41,12 +41,12 @@
   <script async src="https://cdn.jsdelivr.net/npm/es-module-shims@1.10.1/dist/es-module-shims.js"></script>
   <script>
     // 손으로 고치지 않는다: python3 -I tools/bump_build.py 가 version.json에서 퍼뜨린다(CI가 불일치를 막음). 모든 데이터 주소에 ?v=BUILD가 붙는다.
-    const BUILD = "2026.12.12-27";
+    const BUILD = "2026.12.12-28";
     window.HG_BUILD = BUILD;
     (function () {
       var v = '?v=' + encodeURIComponent(BUILD);
       // 앱 모듈도 BUILD마다 새 주소로. 새 모듈 파일을 만들면 여기에 꼭 더한다.
-      var mods = ['main', 'config', 'years', 'data', 'globe', 'timeline', 'scrubzoom', 'panel', 'shell', 'colors', 'relations', 'geo', 'gate', 'labels', 'match', 'search', 'related', 'eventbar', 'cardsdata', 'chronicle', 'cardbox', 'card', 'cardpeek', 'nopic', 'model3d', 'cardlinks'];
+      var mods = ['main', 'config', 'years', 'data', 'globe', 'timeline', 'scrubzoom', 'panel', 'shell', 'colors', 'relations', 'geo', 'gate', 'labels', 'match', 'search', 'related', 'eventbar', 'cardsdata', 'chronicle', 'cardbox', 'card', 'cardpeek', 'nopic', 'model3d', 'cardlinks', 'checkui', 'checks', 'account', 'checkmerge'];
       // three: 3D 랜드마크(GLB) 읽기용. globe.gl 안에 묶인 three와 같은 판(r185)으로 고정한다
       var map = { imports: {
         'hg/main': './app/main.js' + v,

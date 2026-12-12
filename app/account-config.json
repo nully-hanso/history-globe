@@ -1,0 +1,6 @@
+{
+  "_about": "회원·관리자 기능 설정(supabase/README.md). 이 값들은 공개돼도 되는 값이에요(비밀 키를 넣지 마세요). 비어 있으면 계정 기능이 꺼지고, 확인 상태는 content/cards/review-state.json만 써요.",
+  "supabaseUrl": "",
+  "supabaseKey": "",
+  "idDomain": ""
+}

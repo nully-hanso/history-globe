@@ -4,7 +4,7 @@
     python3 -I tools/build_cards.py            # 검사 → data/cards.json + 옛 형식 파일
     python3 -I tools/build_cards.py --check    # 쓰지 않고, 옛 형식 파일이 지금 것과 같은지만 본다
 
-입력: content/cards/{events,people,nations,places,tags}.json, content/cards/_legacy/*.json,
+입력: content/cards/{events,people,nations,places,tags}.json, content/cards/review-state.json(숨김), content/cards/_legacy/*.json,
       content/korea/eras.json(시대 태그 이름·색), data/chunks/2020_2024.json·data/korea/korea.geojson(지금 나라 땅)
 출력: data/cards.json
       옛 형식(옮기는 동안): content/events.json, content/korea/events.json, content/korea/people.json,
@@ -19,8 +19,8 @@ import sys
 sys.dont_write_bytecode = True
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from cards_lib import (CARDS, LEGACY, RELS, ROOT, load, load_cards, norm_source, point_in_geom,  # noqa: E402
-                       save)
+from cards_lib import (CARDS, LEGACY, RELS, ROOT, apply_review_state, load, load_cards,  # noqa: E402
+                       norm_source, point_in_geom, save, validate_review_state)
 import validate_cards  # noqa: E402
 
 C = os.path.join(ROOT, "content")
@@ -259,6 +259,13 @@ def main():
         for e in errors:
             print("오류:", e)
         sys.exit(f"오류 {len(errors)}개 — 빌드하지 않았어요.")
+    rs_err, _ = validate_review_state(cards)
+    if rs_err:
+        for e in rs_err:
+            print("오류:", e)
+        sys.exit("확인 상태 파일(content/cards/review-state.json) 오류 — 빌드하지 않았어요.")
+    # 화면용 reviewed = 숨김(review-state.json hide)이 아님. 카드 원본의 reviewed는 쓰지 않는다(2026-12-12).
+    cards = apply_review_state(cards)
     bundle, by = build_bundle(cards)
     legacy = legacy_files(cards, by)
     changed = []

@@ -66,6 +66,59 @@ def save(path, data, indent=2):
         f.write("\n")
 
 
+REVIEW_STATE = os.path.join(CARDS, "review-state.json")
+REVIEW_ID_RE = re.compile(r"^[elnp]-[a-z0-9-]+$")
+
+
+def load_review_state():
+    """content/cards/review-state.json → {"checked": {id: {...}}, "hide": {id: 까닭}}. 없으면 빈 표.
+
+    2026-12-12 한소쌤: 모든 카드를 '미확인'으로 보이게 하고, 관리자 화면에서 하나씩 확인한다.
+    카드 글 파일의 reviewed 칸은 화면에 쓰지 않는다(숨김은 hide, 확인은 checked)."""
+    st = load(REVIEW_STATE, {}) or {}
+    return {"checked": st.get("checked") or {}, "hide": st.get("hide") or {}}
+
+
+def validate_review_state(cards):
+    """확인 상태 파일 검사 → (오류, 경고)."""
+    E, W = [], []
+    raw = load(REVIEW_STATE, None)
+    if raw is None:
+        return E, W
+    ids = {c.get("id") for c in cards}
+    for key in ("checked", "hide"):
+        v = raw.get(key, {})
+        if not isinstance(v, dict):
+            E.append(f"review-state.json: {key}는 {{카드 id: …}} 모양이어야 해요")
+            continue
+        for cid, val in v.items():
+            if not REVIEW_ID_RE.match(cid):
+                E.append(f"review-state.json {key}: 카드 id 모양이 아니에요: {cid}")
+            elif cid not in ids:
+                W.append(f"review-state.json {key}: 없는 카드예요: {cid}")
+            if key == "hide" and not (isinstance(val, str) and val.strip()):
+                E.append(f"review-state.json hide {cid}: 뺀 까닭을 글로 적어 주세요")
+            if key == "checked" and not isinstance(val, dict):
+                E.append(f"review-state.json checked {cid}: {{\"at\": 시각}} 모양이어야 해요")
+    return E, W
+
+
+def hide_reason(card, hide=None):
+    """숨길 카드면 까닭 글, 아니면 None.
+    숨김 = review-state.json hide에 있거나, 'hide:'로 시작하는 꼬리표가 있음(예: hide:priority, 카드 개선 6단계에서 뺀 인물)."""
+    hide = load_review_state()["hide"] if hide is None else hide
+    if card.get("id") in hide:
+        return hide[card["id"]]
+    tag = next((t for t in card.get("tags") or [] if isinstance(t, str) and t.startswith("hide:")), None)
+    return f"꼬리표 {tag}" if tag else None
+
+
+def apply_review_state(cards):
+    """화면용 사본: reviewed = 숨김이 아님(보여도 됨). 원본 카드는 건드리지 않는다."""
+    hide = load_review_state()["hide"]
+    return [dict(c, reviewed=hide_reason(c, hide) is None) for c in cards]
+
+
 def load_cards():
     """content/cards/*.json → 카드 목록(파일 순서)."""
     out = []
