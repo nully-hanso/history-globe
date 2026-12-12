@@ -18,7 +18,7 @@ function el(tag, cls, text) {
 
 /**
  * @param root 비어 있는 상자 요소(hidden)
- * @param h { lookup(id)→카드|null, linksOf(card)→이어진 카드 묶음(app/cardlinks.js), rels()→rel 말 표, onGlobe(card), onShow(id), hasModel(card), onModel(card), beforeClose(cardEl, id)→Promise, placeholder(card)→요소|null }
+ * @param h { lookup(id)→카드|null, linksOf(card)→이어진 카드 묶음(app/cardlinks.js), rels()→rel 말 표, onGlobe(card), onTimeline(card)→연표를 그 해에, onShow(id), hasModel(card), onModel(card), beforeClose(cardEl, id)→Promise, placeholder(card)→요소|null }
  */
 export function createCardBox(root, h) {
   root.classList.add('cardbox');
@@ -55,6 +55,7 @@ export function createCardBox(root, h) {
       rels: h.rels(),
       placeholder: h.placeholder,
       linksOf: h.linksOf,
+      onTimeline: h.onTimeline ? (c) => h.onTimeline(c) : null,
       onOpenCard: (id, why) => {
         const next = h.lookup(id);
         if (!next) return;

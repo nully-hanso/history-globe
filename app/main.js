@@ -956,6 +956,7 @@ function setupViewSwitch() {
     hasModel,
     onModel: (c) => modelViewer.open(c),
     onGlobe: (c) => { cardBox.close(); showCardOnGlobe(c); },
+    onTimeline: (c) => { cardBox.close(); showCardInList(c); },
     onShow: (id) => chronicle.setSelected(id),
   });
   $('viewSwitch').addEventListener('click', (e) => {

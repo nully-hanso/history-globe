@@ -614,6 +614,7 @@ async function main() {
     hasModel,
     onModel: (c) => modelViewer.open(c),
     onGlobe: (c) => { location.href = `index.html?view=globe&card=${encodeURIComponent(c.id)}`; },
+    onTimeline: (c) => { location.href = `index.html?view=list&card=${encodeURIComponent(c.id)}`; },
     onShow: () => {},
     // 큰 카드의 빈 자리 그림: 나라는 지도 조각(긁으면 색이 돌아온다)
     placeholder: (c) => (c.type === 'person' ? silhouetteSvg() : c.type === 'nation' && nationMapOf(c.id) ? nationMapEl(c.id, { caption: true }) : null),
