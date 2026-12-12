@@ -1,0 +1,826 @@
+{
+  "_about": "유네스코 세계유산 표시(CONTRACT.md '세계유산' 절). 등재 해·번호·기준은 유네스코 세계유산 목록 페이지에서 사실만 옮겼고, 유네스코 설명 글은 옮기지 않았어요. criteria는 등재 기준 i~x를 9살 말로 붙인 이름표예요.",
+  "criteria": {
+    "i": "사람 솜씨의 걸작이에요",
+    "ii": "문화가 서로 오간 흔적이에요",
+    "iii": "옛 문화를 잘 보여 줘요",
+    "iv": "그 시대 건축을 잘 보여 줘요",
+    "v": "사람이 땅과 어울려 산 모습이에요",
+    "vi": "인류가 기억할 일과 생각이 담겼어요",
+    "vii": "자연이 아주 아름다워요",
+    "viii": "지구의 역사를 보여 줘요",
+    "ix": "생물이 살아가는 과정을 보여 줘요",
+    "x": "귀한 생물이 많이 살아요"
+  },
+  "sites": [
+    {
+      "card": "l-cheomseongdae",
+      "whc": 976,
+      "name_ko": "경주역사유적지구",
+      "year": 2000,
+      "criteria": [
+        "ii",
+        "iii"
+      ],
+      "category": "cultural"
+    },
+    {
+      "card": "l-dabotap",
+      "whc": 736,
+      "name_ko": "석굴암과 불국사",
+      "year": 1995,
+      "criteria": [
+        "i",
+        "iv"
+      ],
+      "category": "cultural"
+    },
+    {
+      "card": "l-bulguksa",
+      "whc": 736,
+      "name_ko": "석굴암과 불국사",
+      "year": 1995,
+      "criteria": [
+        "i",
+        "iv"
+      ],
+      "category": "cultural"
+    },
+    {
+      "card": "l-stbasil",
+      "whc": 545,
+      "name_ko": "모스크바 크렘린과 붉은 광장",
+      "year": 1990,
+      "criteria": [
+        "i",
+        "ii",
+        "iv",
+        "vi"
+      ],
+      "category": "cultural"
+    },
+    {
+      "card": "l-notredame",
+      "whc": 600,
+      "name_ko": "파리의 센강 기슭",
+      "year": 1991,
+      "criteria": [
+        "i",
+        "ii",
+        "iv"
+      ],
+      "category": "cultural"
+    },
+    {
+      "card": "l-eiffel-tower",
+      "whc": 600,
+      "name_ko": "파리의 센강 기슭",
+      "year": 1991,
+      "criteria": [
+        "i",
+        "ii",
+        "iv"
+      ],
+      "category": "cultural"
+    },
+    {
+      "card": "l-giza-pyramid",
+      "whc": 86,
+      "name_ko": "멤피스와 그 묘지 - 기자에서 다슈르까지의 피라미드 지대",
+      "year": 1979,
+      "criteria": [
+        "i",
+        "iii",
+        "vi"
+      ],
+      "category": "cultural"
+    },
+    {
+      "card": "l-great-sphinx",
+      "whc": 86,
+      "name_ko": "멤피스와 그 묘지 - 기자에서 다슈르까지의 피라미드 지대",
+      "year": 1979,
+      "criteria": [
+        "i",
+        "iii",
+        "vi"
+      ],
+      "category": "cultural"
+    },
+    {
+      "card": "l-great-wall",
+      "whc": 438,
+      "name_ko": "만리장성",
+      "year": 1987,
+      "criteria": [
+        "i",
+        "ii",
+        "iii",
+        "iv",
+        "vi"
+      ],
+      "category": "cultural"
+    },
+    {
+      "card": "l-terracotta-army",
+      "whc": 441,
+      "name_ko": "진시황릉",
+      "year": 1987,
+      "criteria": [
+        "i",
+        "iii",
+        "iv",
+        "vi"
+      ],
+      "category": "cultural"
+    },
+    {
+      "card": "l-forbidden-city",
+      "whc": 439,
+      "name_ko": "베이징과 선양의 명·청 황궁",
+      "year": 1987,
+      "criteria": [
+        "i",
+        "ii",
+        "iii",
+        "iv"
+      ],
+      "category": "cultural"
+    },
+    {
+      "card": "l-colosseum",
+      "whc": 91,
+      "name_ko": "로마 역사 지구",
+      "year": 1980,
+      "criteria": [
+        "i",
+        "ii",
+        "iii",
+        "iv",
+        "vi"
+      ],
+      "category": "cultural"
+    },
+    {
+      "card": "l-pisa-tower",
+      "whc": 395,
+      "name_ko": "피사의 두오모 광장",
+      "year": 1987,
+      "criteria": [
+        "i",
+        "ii",
+        "iv",
+        "vi"
+      ],
+      "category": "cultural"
+    },
+    {
+      "card": "l-parthenon",
+      "whc": 404,
+      "name_ko": "아테네의 아크로폴리스",
+      "year": 1987,
+      "criteria": [
+        "i",
+        "ii",
+        "iii",
+        "iv",
+        "vi"
+      ],
+      "category": "cultural"
+    },
+    {
+      "card": "l-big-ben",
+      "whc": 426,
+      "name_ko": "웨스트민스터 궁전과 사원",
+      "year": 1987,
+      "criteria": [
+        "i",
+        "ii",
+        "iv"
+      ],
+      "category": "cultural"
+    },
+    {
+      "card": "l-stonehenge",
+      "whc": 373,
+      "name_ko": "스톤헨지와 에이브버리 유적",
+      "year": 1986,
+      "criteria": [
+        "i",
+        "ii",
+        "iii"
+      ],
+      "category": "cultural"
+    },
+    {
+      "card": "l-statue-of-liberty",
+      "whc": 307,
+      "name_ko": "자유의 여신상",
+      "year": 1984,
+      "criteria": [
+        "i",
+        "vi"
+      ],
+      "category": "cultural"
+    },
+    {
+      "card": "l-taj-mahal",
+      "whc": 252,
+      "name_ko": "타지마할",
+      "year": 1983,
+      "criteria": [
+        "i"
+      ],
+      "category": "cultural"
+    },
+    {
+      "card": "l-angkor-wat",
+      "whc": 668,
+      "name_ko": "앙코르",
+      "year": 1992,
+      "criteria": [
+        "i",
+        "ii",
+        "iii",
+        "iv"
+      ],
+      "category": "cultural"
+    },
+    {
+      "card": "l-sydney-opera",
+      "whc": 166,
+      "name_ko": "시드니 오페라 하우스",
+      "year": 2007,
+      "criteria": [
+        "i"
+      ],
+      "category": "cultural"
+    },
+    {
+      "card": "l-machu-picchu",
+      "whc": 274,
+      "name_ko": "마추픽추 역사 보호 지구",
+      "year": 1983,
+      "criteria": [
+        "i",
+        "iii",
+        "vii",
+        "ix"
+      ],
+      "category": "mixed"
+    },
+    {
+      "card": "l-moai",
+      "whc": 715,
+      "name_ko": "라파누이 국립공원",
+      "year": 1995,
+      "criteria": [
+        "i",
+        "iii",
+        "v"
+      ],
+      "category": "cultural"
+    },
+    {
+      "card": "l-sagrada-familia",
+      "whc": 320,
+      "name_ko": "안토니 가우디의 작품들",
+      "year": 1984,
+      "criteria": [
+        "i",
+        "ii",
+        "iv"
+      ],
+      "category": "cultural"
+    },
+    {
+      "card": "l-hwaseong",
+      "whc": 817,
+      "name_ko": "수원 화성",
+      "year": 1997,
+      "criteria": [
+        "ii",
+        "iii"
+      ],
+      "category": "cultural"
+    },
+    {
+      "card": "l-petra",
+      "whc": 326,
+      "name_ko": "페트라",
+      "year": 1985,
+      "criteria": [
+        "i",
+        "iii",
+        "iv"
+      ],
+      "category": "cultural"
+    },
+    {
+      "card": "l-hagia-sophia",
+      "whc": 356,
+      "name_ko": "이스탄불 역사 지구",
+      "year": 1985,
+      "criteria": [
+        "i",
+        "ii",
+        "iii",
+        "iv"
+      ],
+      "category": "cultural"
+    },
+    {
+      "card": "l-suleymaniye-mosque",
+      "whc": 356,
+      "name_ko": "이스탄불 역사 지구",
+      "year": 1985,
+      "criteria": [
+        "i",
+        "ii",
+        "iii",
+        "iv"
+      ],
+      "category": "cultural"
+    },
+    {
+      "card": "l-cappadocia",
+      "whc": 357,
+      "name_ko": "괴레메 국립공원과 카파도키아 바위 유적",
+      "year": 1985,
+      "criteria": [
+        "i",
+        "iii",
+        "v",
+        "vii"
+      ],
+      "category": "mixed"
+    },
+    {
+      "card": "l-persepolis",
+      "whc": 114,
+      "name_ko": "페르세폴리스",
+      "year": 1979,
+      "criteria": [
+        "i",
+        "iii",
+        "vi"
+      ],
+      "category": "cultural"
+    },
+    {
+      "card": "l-ziggurat-of-ur",
+      "whc": 1481,
+      "name_ko": "이라크 남부 습지와 메소포타미아 옛 도시들",
+      "year": 2016,
+      "criteria": [
+        "iii",
+        "v",
+        "ix",
+        "x"
+      ],
+      "category": "mixed"
+    },
+    {
+      "card": "l-abu-simbel",
+      "whc": 88,
+      "name_ko": "아부심벨에서 필레까지의 누비아 유적",
+      "year": 1979,
+      "criteria": [
+        "i",
+        "iii",
+        "vi"
+      ],
+      "category": "cultural"
+    },
+    {
+      "card": "l-kilimanjaro",
+      "whc": 403,
+      "name_ko": "킬리만자로 국립공원",
+      "year": 1987,
+      "criteria": [
+        "vii"
+      ],
+      "category": "natural"
+    },
+    {
+      "card": "l-victoria-falls",
+      "whc": 509,
+      "name_ko": "빅토리아 폭포",
+      "year": 1989,
+      "criteria": [
+        "vii",
+        "viii"
+      ],
+      "category": "natural"
+    },
+    {
+      "card": "l-table-mountain",
+      "whc": 1007,
+      "name_ko": "케이프 식물 지구 보호 구역",
+      "year": 2004,
+      "criteria": [
+        "ix",
+        "x"
+      ],
+      "category": "natural"
+    },
+    {
+      "card": "l-uluru",
+      "whc": 447,
+      "name_ko": "울루루-카타추타 국립공원",
+      "year": 1987,
+      "criteria": [
+        "v",
+        "vi",
+        "vii",
+        "viii"
+      ],
+      "category": "mixed"
+    },
+    {
+      "card": "l-great-barrier-reef",
+      "whc": 154,
+      "name_ko": "그레이트 배리어 리프",
+      "year": 1981,
+      "criteria": [
+        "vii",
+        "viii",
+        "ix",
+        "x"
+      ],
+      "category": "natural"
+    },
+    {
+      "card": "l-milford-sound",
+      "whc": 551,
+      "name_ko": "테와히포우나무(뉴질랜드 남서부)",
+      "year": 1990,
+      "criteria": [
+        "vii",
+        "viii",
+        "ix",
+        "x"
+      ],
+      "category": "natural"
+    },
+    {
+      "card": "l-grand-canyon",
+      "whc": 75,
+      "name_ko": "그랜드 캐니언 국립공원",
+      "year": 1979,
+      "criteria": [
+        "vii",
+        "viii",
+        "ix",
+        "x"
+      ],
+      "category": "natural"
+    },
+    {
+      "card": "l-iguazu-falls",
+      "whc": 303,
+      "name_ko": "이구아수 국립공원(아르헨티나)",
+      "year": 1984,
+      "criteria": [
+        "vii",
+        "x"
+      ],
+      "category": "natural"
+    },
+    {
+      "card": "l-everest",
+      "whc": 120,
+      "name_ko": "사가르마타 국립공원",
+      "year": 1979,
+      "criteria": [
+        "vii"
+      ],
+      "category": "natural"
+    },
+    {
+      "card": "l-mount-fuji",
+      "whc": 1418,
+      "name_ko": "후지산, 신앙의 대상이자 예술의 원천",
+      "year": 2013,
+      "criteria": [
+        "iii",
+        "vi"
+      ],
+      "category": "cultural"
+    },
+    {
+      "card": "l-ha-long-bay",
+      "whc": 672,
+      "name_ko": "하롱베이-깟바 군도",
+      "year": 1994,
+      "criteria": [
+        "vii",
+        "viii"
+      ],
+      "category": "natural"
+    },
+    {
+      "card": "l-banaue-rice-terraces",
+      "whc": 722,
+      "name_ko": "필리핀 코르디예라스의 계단식 논",
+      "year": 1995,
+      "criteria": [
+        "iii",
+        "iv",
+        "v"
+      ],
+      "category": "cultural"
+    },
+    {
+      "card": "l-hue-imperial-city",
+      "whc": 678,
+      "name_ko": "후에 기념물 지구",
+      "year": 1993,
+      "criteria": [
+        "iv"
+      ],
+      "category": "cultural"
+    },
+    {
+      "card": "l-borobudur",
+      "whc": 592,
+      "name_ko": "보로부두르 사원 지구",
+      "year": 1991,
+      "criteria": [
+        "i",
+        "ii",
+        "vi"
+      ],
+      "category": "cultural"
+    },
+    {
+      "card": "l-bagan",
+      "whc": 1588,
+      "name_ko": "바간",
+      "year": 2019,
+      "criteria": [
+        "iii",
+        "iv",
+        "vi"
+      ],
+      "category": "cultural"
+    },
+    {
+      "card": "l-shwezigon-pagoda",
+      "whc": 1588,
+      "name_ko": "바간",
+      "year": 2019,
+      "criteria": [
+        "iii",
+        "iv",
+        "vi"
+      ],
+      "category": "cultural"
+    },
+    {
+      "card": "l-chichen-itza",
+      "whc": 483,
+      "name_ko": "치첸이트사 고대 도시",
+      "year": 1988,
+      "criteria": [
+        "i",
+        "ii",
+        "iii"
+      ],
+      "category": "cultural"
+    },
+    {
+      "card": "l-zhangjiajie",
+      "whc": 640,
+      "name_ko": "우링위안 경관 역사 지구",
+      "year": 1992,
+      "criteria": [
+        "vii"
+      ],
+      "category": "natural"
+    },
+    {
+      "card": "l-angel-falls",
+      "whc": 701,
+      "name_ko": "카나이마 국립공원",
+      "year": 1994,
+      "criteria": [
+        "vii",
+        "viii",
+        "ix",
+        "x"
+      ],
+      "category": "natural"
+    },
+    {
+      "card": "l-galapagos",
+      "whc": 1,
+      "name_ko": "갈라파고스 제도",
+      "year": 1978,
+      "criteria": [
+        "vii",
+        "viii",
+        "ix",
+        "x"
+      ],
+      "category": "natural"
+    },
+    {
+      "card": "l-perito-moreno",
+      "whc": 145,
+      "name_ko": "로스 글라시아레스 국립공원",
+      "year": 1981,
+      "criteria": [
+        "vii",
+        "viii"
+      ],
+      "category": "natural"
+    },
+    {
+      "card": "l-qufu-confucius-temple",
+      "whc": 704,
+      "name_ko": "취푸의 공자 사당·묘지·공부",
+      "year": 1994,
+      "criteria": [
+        "i",
+        "iv",
+        "vi"
+      ],
+      "category": "cultural"
+    },
+    {
+      "card": "l-potala-palace",
+      "whc": 707,
+      "name_ko": "라싸 포탈라궁 역사 지구",
+      "year": 1994,
+      "criteria": [
+        "i",
+        "iv",
+        "vi"
+      ],
+      "category": "cultural"
+    },
+    {
+      "card": "l-mahabodhi",
+      "whc": 1056,
+      "name_ko": "보드가야 마하보디 사원 단지",
+      "year": 2002,
+      "criteria": [
+        "i",
+        "ii",
+        "iii",
+        "iv",
+        "vi"
+      ],
+      "category": "cultural"
+    },
+    {
+      "card": "l-church-of-nativity",
+      "whc": 1433,
+      "name_ko": "예수 탄생지: 예수 탄생 기념 성당과 순례길",
+      "year": 2012,
+      "criteria": [
+        "iv",
+        "vi"
+      ],
+      "category": "cultural"
+    },
+    {
+      "card": "l-aachen-cathedral",
+      "whc": 3,
+      "name_ko": "아헨 대성당",
+      "year": 1978,
+      "criteria": [
+        "i",
+        "ii",
+        "iv",
+        "vi"
+      ],
+      "category": "cultural"
+    },
+    {
+      "card": "l-christ-redeemer",
+      "whc": 1100,
+      "name_ko": "리우데자네이루: 산과 바다 사이 카리오카 경관",
+      "year": 2012,
+      "criteria": [
+        "v",
+        "vi"
+      ],
+      "category": "cultural"
+    },
+    {
+      "card": "l-haeinsa-janggyeong-panjeon",
+      "whc": 737,
+      "name_ko": "해인사 장경판전",
+      "year": 1995,
+      "criteria": [
+        "iv",
+        "vi"
+      ],
+      "category": "cultural",
+      "why": "대장경판만을 위해 지은, 세계에 하나뿐인 보관 건물이에요. 바람과 습기를 자연 그대로 다스려 나무판을 오래 지켜 온 지혜가 담겨 있어요."
+    },
+    {
+      "card": "l-jongmyo",
+      "whc": 738,
+      "name_ko": "종묘",
+      "year": 1995,
+      "criteria": [
+        "iv"
+      ],
+      "category": "cultural",
+      "why": "유교 예법에 따라 지은 왕실 사당이 옛 모습 그대로 잘 남아 있어요. 건물과 음악, 노래, 춤이 어우러진 제사도 지금까지 이어지고 있어요."
+    },
+    {
+      "card": "l-changdeokgung",
+      "whc": 816,
+      "name_ko": "창덕궁",
+      "year": 1997,
+      "criteria": [
+        "ii",
+        "iii",
+        "iv"
+      ],
+      "category": "cultural",
+      "why": "건물을 자연 지형에 맞춰 앉혀 자연과 어우러진 궁궐의 좋은 본보기예요. 후원은 우리 전통 정원의 모습을 잘 보여 줘요."
+    },
+    {
+      "card": "l-dolmen-sites",
+      "whc": 977,
+      "name_ko": "고창·화순·강화 고인돌 유적",
+      "year": 2000,
+      "criteria": [
+        "iii"
+      ],
+      "category": "cultural",
+      "parts": 3,
+      "why": "고인돌이 한곳에 아주 많이, 여러 모양으로 모여 있어요. 글자가 없던 때 사람들의 기술과 장례 모습을 알려 주는 귀한 증거예요."
+    },
+    {
+      "card": "l-jeju-volcanic-island",
+      "whc": 1264,
+      "name_ko": "제주 화산섬과 용암 동굴",
+      "year": 2007,
+      "criteria": [
+        "vii",
+        "viii"
+      ],
+      "category": "natural",
+      "parts": 3,
+      "why": "화산이 어떻게 생기고 변하는지 잘 보여 주는 아름다운 땅이에요. 용암동굴 안에 종유석이 자라는 모습은 세계에서도 드물어요."
+    },
+    {
+      "card": "l-joseon-royal-tombs",
+      "whc": 1319,
+      "name_ko": "조선 왕릉",
+      "year": 2009,
+      "criteria": [
+        "iii",
+        "iv",
+        "vi"
+      ],
+      "category": "cultural",
+      "parts": 40,
+      "why": "500년 넘게 이어진 왕실 무덤 제도와, 유교 예법과 풍수에 맞춘 배치가 잘 남아 있어요. 제사도 지금까지 이어지고 있어요."
+    },
+    {
+      "card": "l-hahoe-yangdong",
+      "whc": 1324,
+      "name_ko": "한국의 역사 마을: 하회와 양동",
+      "year": 2010,
+      "criteria": [
+        "iii",
+        "iv"
+      ],
+      "category": "cultural",
+      "parts": 2,
+      "why": "조선 시대 한 집안이 모여 살던 마을의 집과 배치, 살아가는 전통이 거의 그대로 남아 있어요. 강가와 산기슭에 터를 잡은 옛사람들의 방식도 잘 보여 줘요."
+    },
+    {
+      "card": "l-namhansanseong",
+      "whc": 1439,
+      "name_ko": "남한산성",
+      "year": 2014,
+      "criteria": [
+        "ii",
+        "iv"
+      ],
+      "category": "cultural",
+      "why": "7세기부터 19세기까지 성 쌓는 기술과 무기가 바뀐 모습을 한눈에 보여 줘요. 위급할 때 임시 수도로 쓰려고 계획한 산성 도시예요."
+    },
+    {
+      "card": "l-baekje-historic-areas",
+      "whc": 1477,
+      "name_ko": "백제역사유적지구",
+      "year": 2015,
+      "criteria": [
+        "ii",
+        "iii"
+      ],
+      "category": "cultural",
+      "parts": 8,
+      "why": "중국과 백제, 일본을 잇던 옛 동아시아 교류의 중심이었던 백제의 건축 기술과 불교, 예술을 보여 줘요."
+    }
+  ]
+}

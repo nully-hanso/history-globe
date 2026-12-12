@@ -19,8 +19,8 @@ import sys
 sys.dont_write_bytecode = True
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from cards_lib import (CARDS, LEGACY, RELS, ROOT, load, load_cards, norm_source, point_in_geom,  # noqa: E402
-                       save)
+from cards_lib import (CARDS, LEGACY, RELS, ROOT, load, load_cards, load_heritage, norm_source,  # noqa: E402
+                       point_in_geom, save)
 import validate_cards  # noqa: E402
 
 C = os.path.join(ROOT, "content")
@@ -80,11 +80,14 @@ def build_bundle(cards):
             if t.startswith("era:") and t[4:] in eras:
                 e = eras[t[4:]]
                 tags_meta[t] = {"name": e["name"], "from": e["from"], "to": e["to"], "color": e["color"]}
+    her = heritage_of(load_heritage())
     out = []
     for c in cards:
         o = dict(c)
         o["back"] = back[c["id"]]
         o["now_in"] = now_in(c, shapes, qid_to_nation)
+        if c["id"] in her:
+            o["heritage"] = her[c["id"]]
         out.append(o)
     return {
         "built": datetime.date.today().isoformat(),
@@ -93,6 +96,20 @@ def build_bundle(cards):
         "alias": alias,
         "cards": out,
     }, by
+
+
+def heritage_of(h):
+    """heritage.json → 카드 id마다 화면이 쓰는 세계유산 표시(기준 이름표를 풀어 넣는다)."""
+    labels = h.get("criteria") or {}
+    out = {}
+    for s in h.get("sites") or []:
+        d = {"whc": s["whc"], "name_ko": s["name_ko"], "year": s["year"], "category": s["category"],
+             "criteria": [{"id": x, "ko": labels.get(x, "")} for x in s["criteria"]]}
+        for k in ("parts", "danger", "why"):
+            if s.get(k) not in (None, False, ""):
+                d[k] = s[k]
+        out[s["card"]] = d
+    return out
 
 
 # ── 옛 형식 파일 ─────────────────────────────────────────────────────

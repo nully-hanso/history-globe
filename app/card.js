@@ -101,6 +101,24 @@ export function storySpoils(story, hidden, shownWords) {
   return (hidden || []).some((h, i) => h && h.text && !shownWords.has(i) && story.includes(h.text));
 }
 
+/** 세계유산 표시 한 줄(2026-12-12): '유네스코 세계유산 · 1995년 등재 · 모두 8곳'. 표시가 없으면 '' */
+export function heritageLine(h) {
+  if (!h || !Number.isInteger(h.year)) return '';
+  const bits = ['유네스코 세계유산', `${h.year}년 등재`];
+  if (Number.isInteger(h.parts) && h.parts > 1) bits.push(`모두 ${h.parts}곳`);
+  return bits.join(' · ');
+}
+/** 등재 이름이 카드 이름과 다를 때만 그 이름(예: 첨성대 → 경주역사유적지구) */
+export function heritageName(h, card) {
+  const n = h && typeof h.name_ko === 'string' ? h.name_ko.trim() : '';
+  return n && n !== ((card && card.name_ko) || '').trim() ? n : '';
+}
+/** 세계유산이 된 까닭(접힌 판 끝에 보인다) */
+export function heritageWhy(card) {
+  const w = card && card.heritage && card.heritage.why;
+  return typeof w === 'string' && w.trim() ? w.trim() : '';
+}
+
 export function mainImage(card) {
   const list = ((card && card.images) || []).filter((im) => im && typeof im.src === 'string' && im.src);
   return list.find((im) => im.main) || list.find((im) => (im.use || []).includes('gallery')) || null;
@@ -499,20 +517,26 @@ export function createCard(card, opts = {}) {
 
   // 이어진 이야기(2026-12-12 결정 5): 본문(3~4문장)은 늘 보이고, 손 링크의 까닭 같은 긴 이야기는 접어 둔다.
   // 펼치면 뒷면 위에 판을 덮고, 판 안에서만 위아래로 민다. 판이 열린 동안 카드 손짓(뒤집기·더 보기·닫기 키)은 쉰다.
-  const story = storyParts(card.story).length ? makeStory(card, () => storyBtn && storyBtn.focus()) : null;
+  // 세계유산(2026-12-12): 이야기가 없어도 '세계유산이 된 까닭'이 있으면 같은 판으로 연다
+  const story = storyParts(card.story).length || heritageWhy(card) ? makeStory(card, () => storyBtn && storyBtn.focus()) : null;
   const storyBtn = story ? el('button', 'hcard-storybtn') : null;
   if (storyBtn) {
     storyBtn.type = 'button';
     storyBtn.setAttribute('aria-expanded', 'false');
     storyBtn.innerHTML = '<span class="hcard-storybtn-ic" aria-hidden="true"></span>';
-    storyBtn.append(el('span', null, '이어진 이야기'));
+    storyBtn.append(el('span', null, storyTitle(card)));
     storyBtn.addEventListener('click', () => story.open(storyBtn));
   }
+
+  // 유네스코 세계유산 표시: 등재 해와 '인류에게 남긴 의미'(등재 기준 이름표). 본문 바로 아래
+  const whc = makeHeritage(card);
 
   // 열린 문 목록(다른 카드로)
   const doors = el('div', 'hcard-doors');
   function renderDoors() {
     if (storyBtn) storyBtn.hidden = storySpoils(card.story, hidden, shownWords);
+    // 등재 이름에 아직 안 연 가린 말이 들어 있으면(답이 미리 보이면) 그 줄만 감춘다
+    if (whc && whc.name) whc.name.hidden = storySpoils(whc.name.textContent, hidden, shownWords);
     doors.replaceChildren();
     hidden.forEach((h, i) => {
       if (!h.to || !shownWords.has(i)) return;
@@ -630,6 +654,7 @@ export function createCard(card, opts = {}) {
   // scroll: 페이지 손가락 막기(shell.js preventPageGestures)가 이 칸의 밀기는 놓아 준다
   const bbody = el('div', 'hcard-bbody scroll');
   bbody.append(text);
+  if (whc) bbody.append(whc.box);
   if (storyBtn) bbody.append(storyBtn);
   bbody.append(allDone, doors, related);
   // 2026-12-12 결정: 같은 때 다른 곳 칩 대신, 연표를 이 카드의 해에 맞춰 연다
@@ -669,19 +694,55 @@ export function createCard(card, opts = {}) {
   };
 }
 
+/** 접힌 판의 이름: 이야기가 있으면 '이어진 이야기', 세계유산 까닭만 있으면 그 이름 */
+export function storyTitle(card) {
+  return storyParts(card && card.story).length ? '이어진 이야기' : '세계유산이 된 까닭';
+}
+
+/** 세계유산 표시 상자. 표시가 없으면 null. name은 등재 이름 줄(없으면 null) */
+function makeHeritage(card) {
+  const h = card.heritage;
+  const line = heritageLine(h);
+  if (!line) return null;
+  const box = el('div', 'hcard-whc');
+  const t = el('div', 'hcard-whc-t');
+  t.innerHTML = '<span class="hcard-whc-ic" aria-hidden="true"></span>';
+  t.append(el('span', null, line));
+  box.append(t);
+  const nm = heritageName(h, card);
+  const name = nm ? el('div', 'hcard-whc-name', nm) : null;
+  if (name) box.append(name);
+  if (h.danger === true) box.append(el('div', 'hcard-whc-danger', '지금은 위험에 처한 세계유산이에요'));
+  const crit = (Array.isArray(h.criteria) ? h.criteria : []).filter((c) => c && typeof c.ko === 'string' && c.ko);
+  if (crit.length) {
+    const list = el('ul', 'hcard-whc-crit');
+    list.setAttribute('aria-label', '세계유산이 된 기준');
+    for (const c of crit) list.append(el('li', null, c.ko));
+    box.append(list);
+  }
+  return { box, name };
+}
+
 /** 이어진 이야기 판: 뒷면 위에 덮는다. 안의 글만 밀어 보고, 판 밖으로 손짓이 새지 않게 막는다 */
 function makeStory(card, onClosed) {
+  const title = storyTitle(card);
   const panel = el('div', 'hcard-story');
   panel.hidden = true;
   panel.setAttribute('role', 'dialog');
-  panel.setAttribute('aria-label', `${card.name_ko || ''} 이어진 이야기`.trim());
+  panel.setAttribute('aria-label', `${card.name_ko || ''} ${title}`.trim());
   const head = el('div', 'hcard-story-head');
-  head.append(el('div', 'hcard-story-t', '이어진 이야기'));
+  head.append(el('div', 'hcard-story-t', title));
   const x = el('button', 'hcard-story-x', '접기');
   x.type = 'button';
   head.append(x);
   const body = el('div', 'hcard-story-body scroll');
-  for (const t of storyParts(card.story)) body.append(el('p', null, t));
+  const parts = storyParts(card.story);
+  for (const t of parts) body.append(el('p', null, t));
+  const why = heritageWhy(card);
+  if (why) {
+    if (parts.length) body.append(el('h4', 'hcard-story-sub', '세계유산이 된 까닭'));
+    body.append(el('p', null, why));
+  }
   panel.append(head, body);
   // 판 안의 누르기·밀기는 카드(긁기·뒤집기)와 바깥 상자(넘기기·닫기)로 올라가지 않는다
   for (const type of ['pointerdown', 'pointerup', 'click']) panel.addEventListener(type, (e) => e.stopPropagation());

@@ -11,6 +11,12 @@ ROOT = os.path.dirname(TOOLS)
 CARDS = os.path.join(ROOT, "content", "cards")
 LEGACY = os.path.join(CARDS, "_legacy")
 KINDS = {"event": "events", "person": "people", "nation": "nations", "place": "places"}
+# 한 종류를 여러 파일로 나눠 둘 때 덧붙는 파일(2026-12-12: 유네스코 세계유산으로 새로 넣은 장소)
+EXTRA_FILES = {"place": ["places-heritage"]}
+# 세계유산 표시(카드 id → 등재 사실). CONTRACT.md '세계유산' 절
+HERITAGE = os.path.join(CARDS, "heritage.json")
+WHC_CRITERIA = ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x"]
+WHC_CATEGORIES = {"cultural", "natural", "mixed"}
 PREFIX = {"event": "e-", "person": "p-", "nation": "n-", "place": "l-"}
 REGIONS = ["korea", "east-asia", "south-asia", "middle-east", "europe", "africa", "americas", "oceania"]
 
@@ -70,9 +76,15 @@ def load_cards():
     """content/cards/*.json → 카드 목록(파일 순서)."""
     out = []
     for kind, name in KINDS.items():
-        for c in load(os.path.join(CARDS, name + ".json"), []) or []:
-            out.append(c)
+        for n in [name] + EXTRA_FILES.get(kind, []):
+            for c in load(os.path.join(CARDS, n + ".json"), []) or []:
+                out.append(c)
     return out
+
+
+def load_heritage():
+    """content/cards/heritage.json → {criteria: {i: 이름표}, sites: [...]}. 없으면 빈 것."""
+    return load(HERITAGE, None) or {"criteria": {}, "sites": []}
 
 
 def region_of(lat, lng):

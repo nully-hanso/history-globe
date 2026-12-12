@@ -2433,5 +2433,322 @@
     ],
     "reviewed": true,
     "check": "2026-12-09 검토: 사실 확인해 공개."
+  },
+  {
+    "id": "haeinsa-janggyeong-panjeon",
+    "name": "해인사 장경판전",
+    "place": "대한민국 합천",
+    "iso": "KR",
+    "region": "korea",
+    "lat": 35.802,
+    "lon": 128.099,
+    "kind": "built",
+    "year": 1488,
+    "yearText": "1488년 무렵",
+    "yearBasis": "지금 건물을 다시 지은 해(기와의 '홍치원년' 글자). 처음 지은 해는 알려지지 않았어요",
+    "fact": "대장경판 81,258장을 보관해요",
+    "note": "팔만대장경 나무판을 지키려고 지은 건물이에요",
+    "line": "고려 사람들이 새긴 팔만대장경 나무판을 보관하는 해인사의 건물이에요. 창문 크기를 위아래로 다르게 내서 바람이 저절로 드나들게 했어요. 바닥에는 숯과 소금, 석회를 다져 넣어 습기를 빨아들이게 했어요. 그래서 나무판이 500년 넘게 상하지 않았어요.",
+    "sources": [
+      {
+        "title": "UNESCO World Heritage Centre 「Haeinsa Temple Janggyeong Panjeon」",
+        "url": "https://whc.unesco.org/en/list/737/"
+      },
+      {
+        "title": "한국민족문화대백과사전 「합천 해인사 장경판전」",
+        "url": "https://encykorea.aks.ac.kr/Article/E0062725"
+      },
+      {
+        "title": "국가유산포털 유네스코 등재유산 「해인사 장경판전」",
+        "url": "https://www.heritage.go.kr/heri/html/HtmlPage.do?pg=/unesco/Heritage/Heritage_02.jsp&pageNo=1_2_2_0"
+      }
+    ],
+    "reviewed": false,
+    "check": "UNESCO #737(1995, iv·vi), 국가유산포털, 한국민족문화대백과사전으로 81,258장·1237~1248년·1488년 중건·창문과 바닥 구조를 확인했어요."
+  },
+  {
+    "id": "jongmyo",
+    "name": "종묘",
+    "place": "대한민국 서울",
+    "iso": "KR",
+    "region": "korea",
+    "lat": 37.575,
+    "lon": 126.994,
+    "kind": "built",
+    "year": 1394,
+    "yearText": "1394~1395년",
+    "yearBasis": "태조가 한양으로 도읍을 옮긴 뒤 짓기 시작한 해(1395년 완공, 임진왜란 뒤 1608년 다시 지음)",
+    "fact": "왕과 왕비 49분의 신주를 모신 정전",
+    "note": "조선 태조가 지었어요",
+    "line": "조선의 왕과 왕비를 모시고 제사를 지내던 왕실 사당이에요. 태조가 한양으로 도읍을 옮긴 뒤 1395년에 다 지었어요. 정전에는 방 19칸에 왕과 왕비 49분의 신주(이름을 적은 나무패)가 모셔져 있어요. 지금도 해마다 5월에 음악과 춤이 어우러진 종묘제례를 지내요.",
+    "sources": [
+      {
+        "title": "UNESCO World Heritage Centre 「Jongmyo Shrine」",
+        "url": "https://whc.unesco.org/en/list/738/"
+      },
+      {
+        "title": "한국민족문화대백과사전 「종묘」",
+        "url": "https://encykorea.aks.ac.kr/Article/E0052928"
+      },
+      {
+        "title": "국가유산포털 유네스코 등재유산 「종묘」",
+        "url": "https://www.heritage.go.kr/heri/html/HtmlPage.do?pg=/unesco/Heritage/Heritage_03.jsp&pageNo=1_2_2_0"
+      }
+    ],
+    "reviewed": false,
+    "check": "UNESCO #738(1995, iv), 국가유산포털, 한국민족문화대백과사전으로 1394~1395년, 정전 19칸·49분, 영녕전 16칸·34분, 1608년 중건, 5월 종묘제례를 확인했어요."
+  },
+  {
+    "id": "changdeokgung",
+    "name": "창덕궁",
+    "place": "대한민국 서울",
+    "iso": "KR",
+    "region": "korea",
+    "lat": 37.579,
+    "lon": 126.991,
+    "kind": "built",
+    "year": 1405,
+    "yearText": "1405년",
+    "yearBasis": "태종이 경복궁을 돕는 궁궐로 지은 해",
+    "fact": "임금이 258년 동안 주로 머문 궁궐",
+    "note": "조선 태종이 지었어요",
+    "line": "조선의 태종이 1405년에 지은 궁궐이에요. 산과 언덕의 생김새를 그대로 살려 건물을 앉혔어요. 1610년부터 258년 동안 임금이 주로 머문 궁궐이었어요. 뒤뜰 정원인 후원에는 300살이 넘은 나무가 많아요.",
+    "sources": [
+      {
+        "title": "UNESCO World Heritage Centre 「Changdeokgung Palace Complex」",
+        "url": "https://whc.unesco.org/en/list/816/"
+      },
+      {
+        "title": "한국민족문화대백과사전 「창덕궁」",
+        "url": "https://encykorea.aks.ac.kr/Article/E0055378"
+      },
+      {
+        "title": "국가유산포털 유네스코 등재유산 「창덕궁」",
+        "url": "https://www.heritage.go.kr/heri/html/HtmlPage.do?pg=/unesco/Heritage/Heritage_04.jsp&pageNo=1_2_2_0"
+      }
+    ],
+    "reviewed": false,
+    "check": "UNESCO #816(1997, ii·iii·iv), 국가유산포털, 한국민족문화대백과사전으로 1405년, 1610~1868년 으뜸 궁궐, 돈화문 1412년, 낙선재, 300년 넘은 나무·600살 다래나무를 확인했어요."
+  },
+  {
+    "id": "dolmen-sites",
+    "name": "고창·화순·강화 고인돌",
+    "place": "대한민국 강화·고창·화순",
+    "iso": "KR",
+    "region": "korea",
+    "lat": 37.773,
+    "lon": 126.437,
+    "kind": "built",
+    "year": -1200,
+    "yearText": "청동기 시대(지금부터 약 3,000~2,000년 전)",
+    "yearBasis": "한국 고인돌을 만든 때(한국민족문화대백과사전 「고인돌」, 자료마다 폭이 달라요)",
+    "fact": "고창·화순·강화에 1,200기 넘게",
+    "note": "청동기 시대 사람들이 만들었어요",
+    "line": "청동기 시대 사람들이 커다란 돌을 옮겨 만든 무덤이에요. 고창·화순·강화 세 곳에 고인돌이 1,200기 넘게 모여 있어요. 강화 부근리 고인돌은 위에 얹은 덮개돌만 약 53톤이나 돼요. 화순에서는 돌을 떼어 내던 곳도 찾았어요.",
+    "sources": [
+      {
+        "title": "UNESCO World Heritage Centre 「Gochang, Hwasun and Ganghwa Dolmen Sites」",
+        "url": "https://whc.unesco.org/en/list/977/"
+      },
+      {
+        "title": "국가유산포털 유네스코 등재유산 「고창ㆍ화순ㆍ강화 고인돌 유적」",
+        "url": "https://www.heritage.go.kr/heri/html/HtmlPage.do?pg=/unesco/Heritage/Heritage_07.jsp&pageNo=1_2_2_0"
+      },
+      {
+        "title": "한국민족문화대백과사전 「고인돌」",
+        "url": "https://encykorea.aks.ac.kr/Article/E0003901"
+      },
+      {
+        "title": "한국학중앙연구원 문화유산 위키 「강화 부근리 지석묘」",
+        "url": "https://dh.aks.ac.kr/~heritage/wiki/index.php/%EA%B0%95%ED%99%94_%EB%B6%80%EA%B7%BC%EB%A6%AC_%EC%A7%80%EC%84%9D%EB%AC%98"
+      },
+      {
+        "title": "koreacharts 「Dolmen in Bugeun-ri」(좌표)",
+        "url": "https://info.koreacharts.com/tour/en/586575/contents.html"
+      }
+    ],
+    "reviewed": false,
+    "check": "UNESCO #977(2000, iii), 국가유산포털(고창 447·화순 596·강화 160여 기), 한국민족문화대백과사전, 문화유산 위키(부근리 53톤)로 확인했어요. 53톤은 크기 수치와 출처가 달라요. 핀은 강화 부근리(좌표는 관광 자료)."
+  },
+  {
+    "id": "jeju-volcanic-island",
+    "name": "제주 화산섬과 용암동굴",
+    "place": "대한민국 제주",
+    "iso": "KR",
+    "region": "korea",
+    "lat": 33.459,
+    "lon": 126.942,
+    "kind": "nature",
+    "fact": "한라산 높이 1,950m · 오름 약 360개",
+    "note": "약 180만 년 전부터 이어진 화산 활동으로 생겼어요",
+    "line": "제주도는 약 180만 년 전부터 화산이 여러 번 터져서 만들어진 섬이에요. 세계유산은 한라산, 성산일출봉, 거문오름 용암동굴계 세 곳이에요. 용암이 흘러간 자리에는 만장굴 같은 긴 동굴이 생겼어요. 제주에는 작은 화산인 오름이 약 360개나 있어요.",
+    "sources": [
+      {
+        "title": "UNESCO World Heritage Centre 「Jeju Volcanic Island and Lava Tubes」",
+        "url": "https://whc.unesco.org/en/list/1264/"
+      },
+      {
+        "title": "국가유산포털 유네스코 등재유산 「제주 화산섬과 용암동굴」",
+        "url": "https://www.heritage.go.kr/heri/html/HtmlPage.do?pg=/unesco/Heritage/Heritage_08.jsp&pageNo=1_2_2_0"
+      },
+      {
+        "title": "Wikipedia 「Seongsan Ilchulbong」",
+        "url": "https://en.wikipedia.org/wiki/Seongsan_Ilchulbong"
+      }
+    ],
+    "reviewed": false,
+    "check": "UNESCO #1264(2007, vii·viii, 자연유산), 국가유산포털로 180만 년, 성산일출봉 179m·12만~5만 년 전, 거문오름 동굴들, 오름 약 360개를 확인했어요. 한라산 1,950m는 UNESCO 설명. 핀은 성산일출봉."
+  },
+  {
+    "id": "joseon-royal-tombs",
+    "name": "조선 왕릉",
+    "place": "대한민국 구리 등 18곳",
+    "iso": "KR",
+    "region": "korea",
+    "lat": 37.623,
+    "lon": 127.132,
+    "kind": "built",
+    "year": 1408,
+    "yearText": "1408~1966년",
+    "yearBasis": "첫 왕릉인 태조의 건원릉부터 마지막 왕릉까지(UNESCO)",
+    "fact": "18곳에 흩어진 왕릉 40기",
+    "note": "조선 왕실이 500년 넘게 만들었어요",
+    "line": "조선의 왕과 왕비가 잠든 무덤으로, 18곳에 흩어진 40기가 세계유산이에요. 1408년 태조의 건원릉부터 500년 넘게 이어서 만들었어요. 경기도 구리의 동구릉에는 왕릉 9곳이 모여 있어요. 지금도 해마다 왕릉에서 제사를 지내요.",
+    "sources": [
+      {
+        "title": "UNESCO World Heritage Centre 「Royal Tombs of the Joseon Dynasty」",
+        "url": "https://whc.unesco.org/en/list/1319/"
+      },
+      {
+        "title": "국가유산포털 유네스코 등재유산 「조선왕릉」",
+        "url": "https://www.heritage.go.kr/heri/html/HtmlPage.do?pg=/unesco/Heritage/Heritage_09.jsp&pageNo=1_2_2_0"
+      },
+      {
+        "title": "한국민족문화대백과사전 「구리 동구릉」",
+        "url": "https://encykorea.aks.ac.kr/Article/E0016240"
+      },
+      {
+        "title": "Wikipedia 「Donggureung」",
+        "url": "https://en.wikipedia.org/wiki/Donggureung"
+      }
+    ],
+    "reviewed": false,
+    "check": "UNESCO #1319(2009, iii·iv·vi; 40기 18곳, 1408~1966), 국가유산포털, 한국민족문화대백과사전 「구리 동구릉」으로 확인했어요. 국가유산포털 영상은 44기라고 말해 출처가 엇갈려요(UNESCO 40기를 따름). 핀은 동구릉."
+  },
+  {
+    "id": "hahoe-yangdong",
+    "name": "하회마을과 양동마을",
+    "place": "대한민국 안동·경주",
+    "iso": "KR",
+    "region": "korea",
+    "lat": 36.539,
+    "lon": 128.517,
+    "kind": "built",
+    "year": 1400,
+    "yearText": "14~15세기에 생기기 시작",
+    "yearBasis": "마을이 자리 잡기 시작한 때(UNESCO). 지금 모습은 18~19세기",
+    "fact": "두 마을은 약 90km 떨어져 있어요",
+    "note": "양반 집안들이 대대로 모여 살았어요",
+    "line": "조선의 양반 집안이 대대로 모여 살아온 마을 두 곳이에요. 안동 하회마을은 낙동강이 마을을 S자로 휘감아 돌아요. 경주 양동마을은 산기슭에 자리 잡았어요. 두 마을의 옛집과 살아가는 모습이 지금도 거의 그대로 남아 있어요.",
+    "sources": [
+      {
+        "title": "UNESCO World Heritage Centre 「Historic Villages of Korea: Hahoe and Yangdong」",
+        "url": "https://whc.unesco.org/en/list/1324/"
+      },
+      {
+        "title": "국가유산포털 유네스코 등재유산 「한국의 역사마을: 하회와 양동」",
+        "url": "https://www.heritage.go.kr/heri/html/HtmlPage.do?pg=/unesco/Heritage/Heritage_10.jsp&pageNo=1_2_2_0"
+      },
+      {
+        "title": "한국민족문화대백과사전 「안동 하회마을」",
+        "url": "https://encykorea.aks.ac.kr/Article/E0034689"
+      },
+      {
+        "title": "Wikipedia 「Hahoe Folk Village」",
+        "url": "https://en.wikipedia.org/wiki/Hahoe_Folk_Village"
+      }
+    ],
+    "reviewed": false,
+    "check": "UNESCO #1324(2010, iii·iv), 국가유산포털, 한국민족문화대백과사전 「안동 하회마을」로 S자 물길, 90km, 하회탈 국보, 류성룡, 만송정을 확인했어요. 양동마을 가문 이름은 열어 본 자료에 없어 쓰지 않았어요. 핀은 하회."
+  },
+  {
+    "id": "namhansanseong",
+    "name": "남한산성",
+    "place": "대한민국 광주(경기)",
+    "iso": "KR",
+    "region": "korea",
+    "lat": 37.479,
+    "lon": 127.181,
+    "kind": "built",
+    "year": 1624,
+    "yearText": "1624~1626년",
+    "yearBasis": "지금 성벽을 다시 쌓은 때(처음 흔적은 673년 신라 주장성)",
+    "fact": "성벽 약 12km · 성문 4개",
+    "note": "위급할 때 임시 수도로 쓰려고 쌓았어요",
+    "line": "위급할 때 임금과 백성이 피하려고 산 위에 쌓은 성이에요. 1636년 청나라가 쳐들어오자 인조가 이곳으로 피했어요. 성벽을 모두 이으면 약 12km이고, 성 안에는 지금도 사람들이 사는 마을이 있어요.",
+    "sources": [
+      {
+        "title": "UNESCO World Heritage Centre 「Namhansanseong」",
+        "url": "https://whc.unesco.org/en/list/1439/"
+      },
+      {
+        "title": "국가유산포털 유네스코 등재유산 「남한산성」",
+        "url": "https://www.heritage.go.kr/heri/html/HtmlPage.do?pg=/unesco/Heritage/Heritage_11.jsp&pageNo=1_2_2_0"
+      },
+      {
+        "title": "한국민족문화대백과사전 「남한산성」",
+        "url": "https://encykorea.aks.ac.kr/Article/E0012258"
+      },
+      {
+        "title": "Wikipedia 「Namhansanseong」",
+        "url": "https://en.wikipedia.org/wiki/Namhansanseong"
+      },
+      {
+        "title": "국가유산포털 「한국의 세계유산」 목록(등재연도)",
+        "url": "https://www.heritage.go.kr/heri/html/HtmlPage.do?pg=%2Funesco%2FkorHeritageInfo.jsp&pageNo=1_2_2_0"
+      }
+    ],
+    "reviewed": false,
+    "check": "UNESCO #1439(2014, ii·iv), 국가유산포털, 한국민족문화대백과사전으로 673년 주장성, 1624~1626년, 12km, 성문 4·암문 16, 4,000명, 건물터·기와를 확인했어요. 인조의 피난은 위키백과로 확인했어요."
+  },
+  {
+    "id": "baekje-historic-areas",
+    "name": "백제역사유적지구",
+    "place": "대한민국 공주·부여·익산",
+    "iso": "KR",
+    "region": "korea",
+    "lat": 36.461,
+    "lon": 127.113,
+    "kind": "built",
+    "year": 475,
+    "yearText": "475~660년",
+    "yearBasis": "백제가 웅진(공주)·사비(부여)에 도읍하고 익산을 꾸린 때",
+    "fact": "공주·부여·익산의 유적 8곳",
+    "note": "백제가 남겼어요",
+    "line": "백제가 공주·부여·익산에 남긴 성과 궁궐 터, 절터, 무덤 8곳이에요. 공주의 무령왕릉은 1971년 물길 공사를 하다 우연히 찾았어요. 무덤 안 돌판에 '백제 사마왕'이라고 적혀 있어 주인을 알 수 있었어요. 중국 도자기와 일본산 나무로 짠 관도 나와, 이웃 나라와 사귄 흔적을 보여 줘요.",
+    "sources": [
+      {
+        "title": "UNESCO World Heritage Centre 「Baekje Historic Areas」",
+        "url": "https://whc.unesco.org/en/list/1477/"
+      },
+      {
+        "title": "국가유산포털 유네스코 등재유산 「백제역사유적지구」",
+        "url": "https://www.heritage.go.kr/heri/html/HtmlPage.do?pg=/unesco/Heritage/Heritage_12.jsp&pageNo=1_2_2_0"
+      },
+      {
+        "title": "한국민족문화대백과사전 「무령왕릉」",
+        "url": "https://encykorea.aks.ac.kr/Article/E0019018"
+      },
+      {
+        "title": "Wikipedia 「Royal Tombs in Songsan-ri」",
+        "url": "https://en.wikipedia.org/wiki/Royal_Tombs_in_Songsan-ri"
+      },
+      {
+        "title": "국가유산포털 「한국의 세계유산」 목록(등재연도)",
+        "url": "https://www.heritage.go.kr/heri/html/HtmlPage.do?pg=%2Funesco%2FkorHeritageInfo.jsp&pageNo=1_2_2_0"
+      }
+    ],
+    "reviewed": false,
+    "check": "UNESCO #1477(2015, ii·iii), 국가유산포털, 한국민족문화대백과사전 「무령왕릉」으로 8곳, 1971년 발견, 지석의 '사마왕', 4,600점, 진묘수, 금송 관·중국 도자기를 확인했어요. 핀은 무령왕릉."
   }
 ]

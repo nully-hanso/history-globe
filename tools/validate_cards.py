@@ -14,8 +14,8 @@ import sys
 sys.dont_write_bytecode = True
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from cards_lib import (ALIVE_RELS, BEFORE_DEATH_RELS, CARDS, IMAGE_KINDS, NO_ALTER_LICENSES, IMAGE_USES, LICENSES, MORE_KINDS, PREFIX, REGIONS, RELS, ROOT,  # noqa
-                       load, load_cards)
+from cards_lib import (ALIVE_RELS, BEFORE_DEATH_RELS, CARDS, EXTRA_FILES, IMAGE_KINDS, NO_ALTER_LICENSES, IMAGE_USES, LICENSES, MORE_KINDS, PREFIX, REGIONS, RELS, ROOT,  # noqa
+                       WHC_CATEGORIES, WHC_CRITERIA, load, load_cards, load_heritage)
 
 KID_MAX = 220  # kid_text 글자 수 한도(2026-12-12, 9살 기준 3~4문장)
 KID_SENT_MAX = 4
@@ -220,6 +220,71 @@ def validate(cards):
                     sink.append(f"{cid}: 산 때({b}~{d})와 나라 {to}({nf}~{nt})가 겹치지 않아요")
         if len(c.get("links") or []) > 10:
             W.append(f"{cid}: 링크가 {len(c['links'])}개(6개 안팎 권장)")
+    he, hw = validate_heritage(by, load_heritage())
+    return E + he, W + hw
+
+
+WHY_MAX = 120  # 세계유산이 된 까닭(1~2문장)
+NATURAL = {"vii", "viii", "ix", "x"}
+
+
+def validate_heritage(by, her):
+    """content/cards/heritage.json 검사 (CONTRACT.md '세계유산' 절)."""
+    E, W = [], []
+    crit = her.get("criteria") or {}
+    if crit and (set(crit) != set(WHC_CRITERIA) or not all(isinstance(v, str) and v.strip() for v in crit.values())):
+        E.append("heritage.json: criteria는 i~x 열 개 모두에 이름표(글자)가 있어야 해요")
+    new_ids = {c["id"] for n in EXTRA_FILES.get("place", [])
+               for c in load(os.path.join(CARDS, n + ".json"), []) or []}
+    seen = set()
+    for s in her.get("sites") or []:
+        cid = s.get("card")
+        tag = f"heritage.json {cid}"
+        c = by.get(cid)
+        if not c or c.get("type") != "place":
+            E.append(f"{tag}: 장소 카드가 아니거나 없는 카드예요")
+            continue
+        if cid in seen:
+            E.append(f"{tag}: 두 번 있어요")
+        seen.add(cid)
+        if not (isinstance(s.get("whc"), int) and s["whc"] > 0):
+            E.append(f"{tag}: whc(유네스코 번호)는 양의 정수")
+        if not (isinstance(s.get("year"), int) and 1978 <= s["year"] <= 2100):
+            E.append(f"{tag}: year(등재 해)는 1978년부터")
+        if not isinstance(s.get("name_ko"), str) or not s["name_ko"].strip():
+            E.append(f"{tag}: name_ko(등재 이름)가 비었어요")
+        cr = s.get("criteria")
+        cat = s.get("category")
+        if cat not in WHC_CATEGORIES:
+            E.append(f"{tag}: category는 cultural·natural·mixed")
+        if not isinstance(cr, list) or not cr or any(x not in WHC_CRITERIA for x in cr) or len(set(cr)) != len(cr):
+            E.append(f"{tag}: criteria는 i~x 가운데 하나 이상")
+        elif cat in WHC_CATEGORIES:
+            nat = [x for x in cr if x in NATURAL]
+            if (cat == "cultural" and nat) or (cat == "natural" and len(nat) != len(cr)) or \
+                    (cat == "mixed" and (not nat or len(nat) == len(cr))):
+                E.append(f"{tag}: category {cat}와 criteria {cr}가 맞지 않아요(i~vi 문화, vii~x 자연)")
+            if cr != sorted(cr, key=WHC_CRITERIA.index):
+                W.append(f"{tag}: criteria를 i~x 순서로")
+        if s.get("parts") is not None and not (isinstance(s["parts"], int) and s["parts"] >= 2):
+            E.append(f"{tag}: parts(모두 몇 곳)는 2 이상의 정수 또는 빼기")
+        if "danger" in s and not isinstance(s["danger"], bool):
+            E.append(f"{tag}: danger는 true/false")
+        hidden = [h.get("text") for h in c.get("hidden") or [] if h.get("text")]
+        why = s.get("why")
+        if why is not None:
+            if not isinstance(why, str) or not why.strip():
+                E.append(f"{tag}: why는 비어 있지 않은 글(없으면 칸을 빼요)")
+            elif len(why) > WHY_MAX:
+                E.append(f"{tag}: why가 {len(why)}자예요({WHY_MAX}자까지)")
+            else:
+                for h in hidden:
+                    if h in why:
+                        E.append(f"{tag}: why에 가릴 말 '{h}'가 나와 답이 미리 보여요")
+        elif cid in new_ids:
+            W.append(f"{tag}: 새로 넣은 세계유산 카드에 why(세계유산이 된 까닭)가 없어요")
+    for cid in sorted(new_ids - seen):
+        E.append(f"{cid}: 세계유산으로 넣은 카드인데 heritage.json에 없어요")
     return E, W
 
 
