@@ -103,10 +103,20 @@ def validate_review_state(cards):
     return E, W
 
 
+def hide_reason(card, hide=None):
+    """숨길 카드면 까닭 글, 아니면 None.
+    숨김 = review-state.json hide에 있거나, 'hide:'로 시작하는 꼬리표가 있음(예: hide:priority, 카드 개선 6단계에서 뺀 인물)."""
+    hide = load_review_state()["hide"] if hide is None else hide
+    if card.get("id") in hide:
+        return hide[card["id"]]
+    tag = next((t for t in card.get("tags") or [] if isinstance(t, str) and t.startswith("hide:")), None)
+    return f"꼬리표 {tag}" if tag else None
+
+
 def apply_review_state(cards):
     """화면용 사본: reviewed = 숨김이 아님(보여도 됨). 원본 카드는 건드리지 않는다."""
     hide = load_review_state()["hide"]
-    return [dict(c, reviewed=c.get("id") not in hide) for c in cards]
+    return [dict(c, reviewed=hide_reason(c, hide) is None) for c in cards]
 
 
 def load_cards():

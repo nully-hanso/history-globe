@@ -6,7 +6,7 @@
 출력:
   content/review/cards-list.md                 모든 카드 한 줄씩(상태·종류·이름·때·id). 미확인이 먼저.
   content/review/cards-content-{people,events,nations,places}.md   카드 글 전체(상태 표시와 함께)
-상태: 확인함 = content/cards/review-state.json checked, 숨김 = hide, 나머지 = 미확인.
+상태: 확인함 = content/cards/review-state.json checked, 숨김 = hide 또는 hide: 꼬리표, 나머지 = 미확인.
 Supabase에서 방금 체크한 것은 tools/pull_checks.py로 가져온 뒤에 문서에 나온다.
 """
 import os
@@ -14,17 +14,17 @@ import sys
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from cards_lib import ROOT, load_cards, load_review_state  # noqa: E402
+from cards_lib import ROOT, hide_reason, load_cards, load_review_state  # noqa: E402
 
 OUT = os.path.join(ROOT, "content", "review")
 TYPES = [("person", "people", "인물"), ("event", "events", "사건"), ("nation", "nations", "나라"), ("place", "places", "장소")]
 ORDER = {"미확인": 0, "숨김": 1, "확인함": 2}
 
 
-def status(cid, st):
-    if cid in st["hide"]:
+def status(c, st):
+    if hide_reason(c, st["hide"]):
         return "숨김"
-    return "확인함" if cid in st["checked"] else "미확인"
+    return "확인함" if c["id"] in st["checked"] else "미확인"
 
 
 def cell(s):
@@ -81,19 +81,19 @@ def main():
     st = load_review_state()
     names = {c["id"]: c["name_ko"] for c in cards}
     os.makedirs(OUT, exist_ok=True)
-    counts = {s: sum(1 for c in cards if status(c["id"], st) == s) for s in ORDER}
+    counts = {s: sum(1 for c in cards if status(c, st) == s) for s in ORDER}
     head = (f"> 자동으로 만든 문서예요(`python3 -I tools/build_card_docs.py`). 손으로 고치지 마세요.\n"
             f"> 상태는 `content/cards/review-state.json` 기준이에요. 앱에서 방금 체크한 것은 `tools/pull_checks.py`로 가져온 뒤에 여기 나와요.\n\n"
             f"전체 {len(cards)}장 · **미확인 {counts['미확인']}** · 확인함 {counts['확인함']} · 숨김 {counts['숨김']}\n")
     lines = ["# 카드 목록", "", head]
     for t, fname, ko in TYPES:
-        part = sorted((c for c in cards if c["type"] == t), key=lambda c: ORDER[status(c["id"], st)])
+        part = sorted((c for c in cards if c["type"] == t), key=lambda c: ORDER[status(c, st)])
         if not part:
             continue
         lines += [f"## {ko} {len(part)}장 ([내용 문서](cards-content-{fname}.md))", "",
                   "| 상태 | 이름 | 때 | id |", "|---|---|---|---|"]
         for c in part:
-            s = status(c["id"], st)
+            s = status(c, st)
             lines.append(f"| {'**미확인**' if s == '미확인' else s} | {cell(c['name_ko'])} | "
                          f"{cell((c.get('when') or {}).get('text') or c.get('period'))} | `{c['id']}` |")
         lines.append("")
@@ -104,8 +104,8 @@ def main():
         out = [f"# 카드 내용 · {ko} {len(part)}장", "", head.replace(f"전체 {len(cards)}장", f"모든 종류 {len(cards)}장"),
                "[카드 목록으로](cards-list.md)", ""]
         for c in part:
-            s = status(c["id"], st)
-            mark = "🟧 미확인" if s == "미확인" else ("✅ 확인함" if s == "확인함" else f"⛔ 숨김 ({st['hide'][c['id']]})")
+            s = status(c, st)
+            mark = "🟧 미확인" if s == "미확인" else ("✅ 확인함" if s == "확인함" else f"⛔ 숨김 ({hide_reason(c, st['hide'])})")
             out += [f"## {c['name_ko']}", "", f"{mark} · `{c['id']}`", ""]
             for key, label, get in FIELDS:
                 v = get(c, names)
