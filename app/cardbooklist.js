@@ -1,6 +1,6 @@
 // 카드 모아보기(cards.html)의 목록 계산. 화면(DOM) 없이 시험할 수 있게 따로 둔다.
 // - 네 묶음(사용자 요청 2026-12-08): 인물 / 사건 / 장소 / 나라.
-// - 거르개: 인물·사건 = 시대순·한국·세계·내 모음, 장소 = 대륙·건축·자연·내 모음, 나라 = 대륙·한국·세계·내 모음.
+// - 거르개: 인물·사건 = 시대순·한국·세계·내 모음, 장소 = 대륙·건축·자연·세계유산·내 모음, 나라 = 대륙·한국·세계·내 모음.
 // - 그림이 없는 사건·나라 카드는 이어진 카드의 그림(인물 얼굴, 장소 그림)을 빌려 큰 그림 자리에 쓴다.
 
 import { mainImage } from './card.js';
@@ -29,6 +29,8 @@ export const FILTERS = {
     { id: 'all', label: '대륙' },
     { id: 'built', label: '건축' },
     { id: 'nature', label: '자연' },
+    // 유네스코 세계유산 표시(heritage)가 있는 장소만(사용자 요청 2026-12-12)
+    { id: 'heritage', label: '세계유산' },
     { id: 'mine', label: '내 모음' },
   ],
   nation: [
@@ -98,6 +100,7 @@ export function buildList(cards, o = {}) {
     if (filter === 'built' && !(c.type === 'place' && c.kind !== 'nature')) continue;
     if (filter === 'nature' && !(c.type === 'place' && c.kind === 'nature')) continue;
     if (filter === 'nation' && c.type !== 'nation') continue;
+    if (filter === 'heritage' && !c.heritage) continue;
     out.push(c);
   }
   const byTime = (a, b) => startYear(a, tags) - startYear(b, tags) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
