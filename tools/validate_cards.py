@@ -17,6 +17,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from cards_lib import (ALIVE_RELS, BEFORE_DEATH_RELS, CARDS, IMAGE_KINDS, NO_ALTER_LICENSES, IMAGE_USES, LICENSES, MORE_KINDS, PREFIX, REGIONS, RELS, ROOT,  # noqa
                        load, load_cards)
 
+KID_MAX = 220  # kid_text 글자 수 한도(2026-12-12, 9살 기준 3~4문장)
+KID_SENT_MAX = 4
+SENT_END = re.compile(r"[.!?](?=[\s\"'”’」』)]|$)")
 STORY_MAX = 600  # 이어진 이야기 글자 수 한도(판 안에서 밀어 보지만 아이가 읽을 만큼)
 ID_RE = re.compile(r"^[a-z]-[a-z0-9]+(-[a-z0-9]+)*$")
 COMMON = ["id", "type", "name_ko", "when", "where", "kid_text", "hidden", "images", "links", "tags", "sources",
@@ -67,6 +70,13 @@ def validate(cards):
             E.append(f"{cid}: name_ko가 비었어요")
         if not c.get("kid_text"):
             E.append(f"{cid}: kid_text가 비었어요")
+        else:
+            kt = c["kid_text"]
+            if len(kt) > KID_MAX:
+                E.append(f"{cid}: kid_text가 {len(kt)}자예요({KID_MAX}자까지, 더 할 이야기는 story로)")
+            ns = len(SENT_END.findall(kt.strip()))
+            if ns > KID_SENT_MAX:
+                W.append(f"{cid}: kid_text가 {ns}문장이에요({KID_SENT_MAX}문장 권장)")
         # 이어진 이야기(선택, 2026-12-12): 본문 아래 접힌 판에 보이는 글. 문단은 줄바꿈으로 나눈다
         if "story" in c:
             sv = c["story"]
