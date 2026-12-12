@@ -74,19 +74,23 @@
 
 ## 고창·화순·강화 고인돌 (`l-dolmen-sites`)
 
-- **세계유산 표시:** 유네스코 세계유산 · 2000년 등재 · 모두 3곳 · 등재 이름 「고창·화순·강화 고인돌 유적」
+> 검토 뒤 고침: 덮개돌 '약 53톤'을 빼고 숫자 없이 썼어요(국가유산청 자료로 확인되면 그때 넣기).
+
+- **세계유산 표시:** 유네스코 세계유산 · 2000년 등재 · 모두 3곳
+- **세계유산 이름:** 고창·화순·강화 고인돌 유적
 - **등재 기준:** iii 옛 문화를 잘 보여 줘요
 - **때·곳:** 청동기 시대(지금부터 약 3,000~2,000년 전) · 대한민국 강화·고창·화순
 
 | | 글 |
 |---|---|
-| 카드 글 | 청동기 시대 사람들이 커다란 돌을 옮겨 만든 무덤이에요. 고창·화순·강화 세 곳에 고인돌이 1,200기 넘게 모여 있어요. 강화 부근리 고인돌은 위에 얹은 덮개돌만 약 53톤이나 돼요. 화순에서는 돌을 떼어 내던 곳도 찾았어요. |
+| 카드 글 | 청동기 시대 사람들이 커다란 돌을 옮겨 만든 무덤이에요. 고창·화순·강화 세 곳에 고인돌이 1,200기 넘게 모여 있어요. 위에 얹은 덮개돌은 아주 무거운 큰 바위예요. 화순에서는 돌을 떼어 내던 곳도 찾았어요. |
 | 이어진 이야기 | 고창에 447기, 화순에 596기, 강화에 160기 남짓 있어요. <br> 강화 부근리 고인돌은 길이 약 6.4m, 높이 약 2.5m로, 탁자 모양 고인돌 가운데 우리나라에서 가장 커요. <br> 고창에는 10톤이 안 되는 작은 것부터 300톤에 이르는 큰 것까지 있어요. 한반도에는 고인돌이 3만~4만 기쯤 있다고 알려져 있어요. |
 | 세계유산이 된 까닭 | 고인돌이 한곳에 아주 많이, 여러 모양으로 모여 있어요. 글자가 없던 때 사람들의 기술과 장례 모습을 알려 주는 귀한 증거예요. |
 
 - **가릴 말:** 청동기 시대, 덮개돌
-- **근거:** [UNESCO World Heritage Centre 「Gochang, Hwasun and Ganghwa Dolmen Sites」](https://whc.unesco.org/en/list/977/), [국가유산포털 유네스코 등재유산 「고창ㆍ화순ㆍ강화 고인돌 유적」](https://www.heritage.go.kr/heri/html/HtmlPage.do?pg=/unesco/Heritage/Heritage_07.jsp&pageNo=1_2_2_0), [한국민족문화대백과사전 「고인돌」](https://encykorea.aks.ac.kr/Article/E0003901), [한국학중앙연구원 문화유산 위키 「강화 부근리 지석묘」](https://dh.aks.ac.kr/~heritage/wiki/index.php/%EA%B0%95%ED%99%94_%EB%B6%80%EA%B7%BC%EB%A6%AC_%EC%A7%80%EC%84%9D%EB%AC%98), [koreacharts 「Dolmen in Bugeun-ri」(좌표)](https://info.koreacharts.com/tour/en/586575/contents.html)
-- **확인 메모:** UNESCO #977(2000, iii), 국가유산포털(고창 447·화순 596·강화 160여 기), 한국민족문화대백과사전, 문화유산 위키(부근리 53톤)로 확인했어요. 53톤은 크기 수치와 출처가 달라요. 핀은 강화 부근리(좌표는 관광 자료).
+- **이은 카드:** 없음
+- **근거:** [UNESCO World Heritage Centre 「Gochang, Hwasun and Ganghwa Dolmen Sites」](https://whc.unesco.org/en/list/977/), [국가유산포털 유네스코 등재유산 「고창ㆍ화순ㆍ강화 고인돌 유적」](https://www.heritage.go.kr/heri/html/HtmlPage.do?pg=/unesco/Heritage/Heritage_07.jsp&pageNo=1_2_2_0), [한국민족문화대백과사전 「고인돌」](https://encykorea.aks.ac.kr/Article/E0003901), [koreacharts 「Dolmen in Bugeun-ri」(좌표)](https://info.koreacharts.com/tour/en/586575/contents.html)
+- **확인 메모:** UNESCO #977(2000, iii), 국가유산포털(고창 447·화순 596·강화 160여 기), 한국민족문화대백과사전으로 확인했어요. 부근리 덮개돌 무게(약 53톤)는 국가유산청 자료로 확인되지 않아 숫자 없이 썼어요. 핀은 강화 부근리(좌표는 관광 자료).
 
 ## 제주 화산섬과 용암동굴 (`l-jeju-volcanic-island`)
 

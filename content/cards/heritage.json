@@ -821,6 +821,108 @@
       "category": "cultural",
       "parts": 8,
       "why": "중국과 백제, 일본을 잇던 옛 동아시아 교류의 중심이었던 백제의 건축 기술과 불교, 예술을 보여 줘요."
+    },
+    {
+      "card": "l-sansa-mountain-monasteries",
+      "whc": 1562,
+      "name_ko": "산사, 한국의 산지승원",
+      "year": 2018,
+      "criteria": [
+        "iii"
+      ],
+      "category": "cultural",
+      "parts": 7,
+      "why": "산속에 자리 잡은 절들이 1,000년 넘게 신앙과 수행, 생활의 중심으로 이어져 왔어요. 지금도 스님들이 살며 옛 모습을 지켜 가요."
+    },
+    {
+      "card": "l-seowon-academies",
+      "whc": 1498,
+      "name_ko": "한국의 서원",
+      "year": 2019,
+      "criteria": [
+        "iii"
+      ],
+      "category": "cultural",
+      "parts": 9,
+      "why": "조선의 성리학이 어떻게 가르쳐지고 퍼졌는지 잘 보여 줘요. 자연과 어울리게 지은 건물과 배치도 잘 남아 있어요."
+    },
+    {
+      "card": "l-getbol-tidal-flats",
+      "whc": 1591,
+      "name_ko": "한국의 갯벌",
+      "year": 2021,
+      "criteria": [
+        "x"
+      ],
+      "category": "natural",
+      "parts": 6,
+      "why": "사라질 위기의 새를 비롯해 아주 많은 생물이 기대어 사는 곳이에요. 황해를 따라 먼 길을 나는 철새들에게 꼭 필요한 쉼터예요."
+    },
+    {
+      "card": "l-gaya-tumuli",
+      "whc": 1666,
+      "name_ko": "가야고분군",
+      "year": 2023,
+      "criteria": [
+        "iii"
+      ],
+      "category": "cultural",
+      "parts": 7,
+      "why": "가야가 여러 나라로 나뉘어 서로 대등하게 어울려 살던 모습을 무덤으로 보여 줘요."
+    },
+    {
+      "card": "l-bangucheon-petroglyphs",
+      "whc": 1740,
+      "name_ko": "반구천의 암각화",
+      "year": 2025,
+      "criteria": [
+        "i",
+        "iii"
+      ],
+      "category": "cultural",
+      "parts": 2,
+      "why": "약 6,000년 동안 이어 새긴 그림과 글로, 바닷가 사람들의 삶과 생각이 바뀌어 온 모습을 보여 줘요. 고래를 이렇게 자세히 새긴 바위 그림은 드물어요."
+    },
+    {
+      "card": "l-goguryeo-tombs",
+      "whc": 1091,
+      "name_ko": "고구려 고분군",
+      "year": 2004,
+      "criteria": [
+        "i",
+        "ii",
+        "iii",
+        "iv"
+      ],
+      "category": "cultural",
+      "parts": 63,
+      "why": "무덤 짓는 기술과 벽화가 아주 뛰어나요. 고구려 사람들의 생활과 믿음, 이웃 나라와 주고받은 문화를 그림으로 보여 줘요."
+    },
+    {
+      "card": "l-kaesong-historic-sites",
+      "whc": 1278,
+      "name_ko": "개성역사유적지구",
+      "year": 2013,
+      "criteria": [
+        "ii",
+        "iii"
+      ],
+      "category": "cultural",
+      "parts": 12,
+      "why": "고려의 도읍에 궁궐, 성, 무덤, 학교가 함께 남아 있어요. 불교에서 유교로 넘어가던 고려의 문화와 생각을 보여 줘요."
+    },
+    {
+      "card": "l-mount-kumgang",
+      "whc": 1642,
+      "name_ko": "금강산",
+      "year": 2025,
+      "criteria": [
+        "iii",
+        "vii"
+      ],
+      "category": "mixed",
+      "parts": 2,
+      "why": "바위 봉우리와 폭포, 바다가 어우러진 경치가 아주 아름다워요. 1,500년 넘게 절이 들어서며 사람들이 아끼고 우러러 온 산이에요."
     }
   ]
 }
