@@ -536,9 +536,17 @@
     "year": 1522,
     "lat": 36.78,
     "lng": -6.35,
-    "kid_text": "1519년 스페인을 떠난 마젤란의 배 다섯 척이 대서양과 태평양을 건넜어요. 마젤란은 도중에 필리핀에서 세상을 떠났지만, 엘카노가 이끈 빅토리아호 한 척이 1522년에 돌아와 처음으로 배로 지구를 한 바퀴 돌았어요. 바다가 모두 이어져 있다는 것을 배로 직접 보여 주었어요.",
+    "kid_text": "1519년 스페인을 떠난 마젤란의 배 다섯 척이 대서양과 태평양을 건넜어요. 마젤란은 도중에 필리핀에서 싸우다 목숨을 잃었지만, 엘카노가 이끈 빅토리아호 한 척이 1522년에 돌아와 처음으로 배로 지구를 한 바퀴 돌았어요. 바다가 모두 이어져 있다는 것을 배로 직접 보여 주었어요.",
     "sources": [
-      "한국어 위키백과 「페르디난드 마젤란」 https://ko.wikipedia.org/wiki/페르디난드_마젤란"
+      {
+        "title": "한국어 위키백과 「페르디난드 마젤란」",
+        "url": "https://ko.wikipedia.org/wiki/페르디난드_마젤란"
+      },
+      {
+        "title": "240 men started Magellan's voyage around the world. Only 18 finished it",
+        "url": "https://www.nationalgeographic.com/history/history-magazine/article/240-men-started-magellan-voyage-around-world-only-18-finished-it",
+        "publisher": "National Geographic"
+      }
     ],
     "reviewed": true,
     "more": [
@@ -549,7 +557,7 @@
         "note": "마젤란은 필리핀 막탄섬에서 그곳 지도자 라푸라푸의 군사와 싸우다 세상을 떠났어요. 필리핀에서는 라푸라푸를 나라를 지킨 영웅으로 기려요."
       }
     ],
-    "review_note": "원래 글은 '배 다섯 척이 지구를 한 바퀴 돌았다'로 읽혀서, 돌아온 배는 빅토리아호 한 척이고 엘카노가 이끌었다는 사실을 넣었어요."
+    "review_note": "마젤란 카드와 같은 근거(Wikipedia 「Battle of Mactan」, National Geographic). (2026-12-12 9살 기준 다시 쓰기 4묶음: '세상을 떠났지만'을 바로잡음)"
   },
   {
     "id": "e-galileo-telescope-1609",

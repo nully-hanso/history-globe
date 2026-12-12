@@ -14309,7 +14309,7 @@
       "region": "south-asia",
       "text": null
     },
-    "kid_text": "간디는 영국의 다스림을 받던 인도가 스스로 서도록 앞장선 사람이에요. 때리거나 싸우지 않고 법을 따르지 않는 방법으로 맞섰고, 1930년에는 바닷가까지 걸어가 소금을 만들며 영국의 소금 법에 항의했어요. 사람들은 간디를 '위대한 영혼'이라는 뜻의 '마하트마'라고 불러요.",
+    "kid_text": "간디는 영국의 다스림을 받던 인도가 스스로 서도록 앞장선 사람이에요. 때리거나 싸우지 않는 방법으로 맞섰고, 1930년에는 바닷가까지 걸어가 소금을 만들며 영국의 소금 법에 항의했어요. 사람들은 간디를 '위대한 영혼'이라는 뜻의 '마하트마'라고 불러요. 인도가 독립한 이듬해인 1948년, 간디를 미워한 한 힌두교도가 쏜 총에 맞아 목숨을 잃었어요.",
     "hidden": [
       {
         "text": "영국",
@@ -14338,6 +14338,11 @@
       {
         "to": "e-salt-march-1930",
         "rel": "led"
+      },
+      {
+        "to": "n-pakistan",
+        "rel": "related",
+        "note": "1947년 인도와 파키스탄이 나뉘며 벌어진 싸움을 멈추려 애썼어요"
       }
     ],
     "tags": [
@@ -14347,14 +14352,20 @@
       {
         "title": "Britannica 「Mahatma Gandhi」 요약",
         "url": "https://www.britannica.com/summary/Mahatma-Gandhi"
+      },
+      {
+        "title": "Assassination of Mahatma Gandhi",
+        "url": "https://en.wikipedia.org/wiki/Assassination_of_Mahatma_Gandhi",
+        "publisher": "English Wikipedia"
       }
     ],
     "more": [],
     "reviewed": true,
-    "review_note": "★ 지금 이을 카드가 없어요(사건 카드 '인도 독립 1947' 또는 '소금 행진 1930' 제안). 1948년 총에 맞아 세상을 떠났어요(본문에서 뺌). 인도와 파키스탄이 나뉘어 독립한 것을 몹시 안타까워했어요. 3·1 운동과 같은 비폭력 저항이라 한국사 카드와 이을 거리가 있어요.",
+    "review_note": "Wikipedia 「Assassination of Mahatma Gandhi」: 1948년 1월 30일 오후 5시 17분 무렵 뉴델리 비를라 하우스 기도 모임, 나투람 고드세(힌두 민족주의자), 동기는 간디가 무슬림·파키스탄을 달랜다는 것, 78세. 1948년 1월 13일 단식은 파키스탄에 줄 돈 문제와 이어진다고 그 문서는 써요. '단식으로 서로 해치지 말라고 호소'는 1947년 9월 콜카타 단식 등을 가리키는 일반적 서술. Britannica는 이 환경에서 열리지 않았어요. (2026-12-12 9살 기준 다시 쓰기 4묶음: 죽음을 더함)",
     "hanja": "Mohandas Karamchand Gandhi",
     "role": "독립운동가",
-    "members": null
+    "members": null,
+    "story": "1947년 인도는 독립했지만, 힌두교도가 많은 인도와 이슬람교도가 많은 파키스탄으로 나뉘면서 큰 싸움이 벌어졌어요. 간디는 음식을 끊는 단식으로 서로 해치지 말라고 호소했어요.\n1948년 1월 30일 저녁, 뉴델리에서 기도 모임에 가던 간디는 나투람 고드세가 쏜 총에 맞았어요. 고드세는 간디가 이슬람교도와 파키스탄 편을 든다고 여겼어요. 간디는 일흔여덟 살이었어요."
   },
   {
     "id": "p-anawrahta",
@@ -15141,7 +15152,7 @@
       "region": "africa",
       "text": null
     },
-    "kid_text": "클레오파트라는 고대 이집트의 마지막 여왕이에요. 로마의 힘센 장군 카이사르, 안토니우스와 손을 잡고 이집트를 지키려 했어요. 하지만 기원전 31년 악티움 바다 싸움에서 옥타비아누스(뒤의 아우구스투스)에게 졌고, 이집트는 로마 땅이 되었어요.",
+    "kid_text": "클레오파트라는 고대 이집트의 마지막 여왕이에요. 로마의 힘센 장군 카이사르, 안토니우스와 손을 잡고 이집트를 지키려 했어요. 하지만 기원전 31년 악티움 바다 싸움에서 옥타비아누스(뒤의 아우구스투스)에게 졌어요. 이듬해 로마로 끌려가지 않으려고 스스로 목숨을 끊었고, 이집트는 로마 땅이 되었어요.",
     "hidden": [
       {
         "text": "마지막 여왕",
@@ -15183,7 +15194,8 @@
     "links": [
       {
         "to": "p-augustus",
-        "rel": "met"
+        "rel": "met",
+        "note": "악티움 바다 싸움에서 옥타비아누스(뒤의 아우구스투스)에게 졌어요"
       },
       {
         "to": "n-roman-republic",
@@ -15193,7 +15205,7 @@
       {
         "to": "e-alexandria-331",
         "rel": "related",
-        "note": "알렉산드리아에서 이집트를 다스렸고, 그곳에서 세상을 떠났어요"
+        "note": "알렉산드리아에서 이집트를 다스렸고, 그곳에서 숨을 거두었어요"
       }
     ],
     "tags": [
@@ -15203,14 +15215,20 @@
       {
         "title": "Britannica 「Cleopatra」 요약",
         "url": "https://www.britannica.com/summary/Cleopatra-queen-of-Egypt"
+      },
+      {
+        "title": "Death of Cleopatra",
+        "url": "https://en.wikipedia.org/wiki/Death_of_Cleopatra",
+        "publisher": "English Wikipedia"
       }
     ],
     "more": [],
     "reviewed": true,
-    "review_note": "마케도니아 혈통 프톨레마이오스 왕조의 마지막 왕이에요. 기원전 30년 스스로 목숨을 끊었어요(본문에서 뺌). '이집트는 로마 땅이 되었어요'는 열어 본 요약에 없는 교과서 상식이라 한 번 더 확인할게요. 이을 나라 카드(프톨레마이오스 왕조)가 없어 met 하나뿐이에요.",
+    "review_note": "Wikipedia 「Death of Cleopatra」: 기원전 30년 8월 10일 또는 12일 알렉산드리아, 옥타비아누스의 로마 개선식에 포로로 끌려가지 않으려고 스스로 목숨을 끊음, 이집트는 로마 속주, 기원전 27년 아우구스투스. 독사 이야기는 새 기준(사인 논쟁은 옮기지 않기)에 따라 넣지 않았어요. (2026-12-12 9살 기준 다시 쓰기 4묶음: 죽음을 더함)",
     "hanja": "Kleopatra",
     "role": "여왕",
-    "members": null
+    "members": null,
+    "story": "옥타비아누스는 클레오파트라를 로마로 데려가 개선 행진에서 포로로 사람들 앞에 세우려 했어요.\n클레오파트라가 죽은 뒤 이집트는 로마의 한 지방이 되었고, 옥타비아누스는 몇 해 뒤 로마의 첫 황제 아우구스투스가 되었어요."
   },
   {
     "id": "p-ezana",
@@ -16282,7 +16300,7 @@
       "region": "europe",
       "text": null
     },
-    "kid_text": "마젤란은 스페인 왕을 위해 일한 포르투갈의 뱃사람이에요. 1519년 배 다섯 척으로 떠나 남아메리카 끝의 좁은 바닷길을 지나고, 아주 잔잔한 큰 바다에 '태평양'이라는 이름을 붙였어요. 마젤란은 필리핀에서 세상을 떠났지만, 남은 배 한 척이 1522년 스페인으로 돌아와 처음으로 지구를 한 바퀴 돌았어요.",
+    "kid_text": "마젤란은 스페인 왕을 위해 일한 포르투갈의 뱃사람이에요. 1519년 배 다섯 척으로 떠나 남아메리카 끝의 좁은 바닷길을 지나고, 아주 잔잔한 큰 바다에 '태평양'이라는 이름을 붙였어요. 1521년 필리핀 막탄섬 사람들과 싸우다 목숨을 잃었지만, 남은 배 한 척이 1522년 스페인으로 돌아와 처음으로 지구를 한 바퀴 돌았어요.",
     "hidden": [
       {
         "text": "포르투갈",
@@ -16325,7 +16343,7 @@
       {
         "to": "e-magellan-voyage-1522",
         "rel": "began",
-        "note": "1519년 출발과 항해를 이끌었지만, 한 바퀴를 마치기 전인 1521년 필리핀에서 세상을 떠났어요"
+        "note": "1519년 출발과 항해를 이끌었지만, 한 바퀴를 마치기 전인 1521년 필리핀에서 싸우다 목숨을 잃었어요"
       },
       {
         "to": "n-portugal",
@@ -16338,7 +16356,7 @@
       {
         "to": "n-philippines",
         "rel": "related",
-        "note": "필리핀 막탄섬 사람들과 싸우다 세상을 떠났어요"
+        "note": "필리핀 막탄섬 사람들과 싸우다 목숨을 잃었어요"
       }
     ],
     "tags": [
@@ -16348,14 +16366,25 @@
       {
         "title": "Britannica 「Ferdinand Magellan」 요약",
         "url": "https://www.britannica.com/summary/Ferdinand-Magellan"
+      },
+      {
+        "title": "Battle of Mactan",
+        "url": "https://en.wikipedia.org/wiki/Battle_of_Mactan",
+        "publisher": "English Wikipedia"
+      },
+      {
+        "title": "240 men started Magellan's voyage around the world. Only 18 finished it",
+        "url": "https://www.nationalgeographic.com/history/history-magazine/article/240-men-started-magellan-voyage-around-world-only-18-finished-it",
+        "publisher": "National Geographic"
       }
     ],
     "more": [],
     "reviewed": true,
-    "review_note": "필리핀 막탄섬 사람들과 싸우다 죽었어요(막탄의 지도자 라푸라푸는 필리핀에서 영웅이에요). 돌아온 빅토리아호의 선장은 엘카노예요.",
+    "review_note": "Wikipedia 「Battle of Mactan」: 1521년 4월 27일, 세부의 라자 후마본 쪽 권유로 후마본을 따르지 않던 라푸라푸를 치러 감, 독화살과 근접전 끝에 전사. National Geographic: 1519년 240명·다섯 척, 1522년 9월 8일 빅토리아호로 18명 귀환, 엘카노. 라푸라푸를 영웅으로 기리는 것은 일반적 서술. (2026-12-12 9살 기준 다시 쓰기 4묶음: '세상을 떠났지만'을 바로잡음)",
     "hanja": "Fernão de Magalhães",
     "role": "탐험가",
-    "members": null
+    "members": null,
+    "story": "마젤란은 세부섬의 왕 편을 들어, 그 왕을 따르지 않던 막탄섬의 족장 라푸라푸를 치러 갔어요. 라푸라푸의 군사들이 맞서 싸웠고, 마젤란은 그 싸움에서 죽었어요. 필리핀에서는 라푸라푸를 땅을 지킨 영웅으로 기려요.\n떠날 때 240명쯤이던 사람들 가운데, 1522년 빅토리아호를 타고 돌아온 사람은 18명뿐이었어요. 돌아오는 배는 엘카노가 이끌었어요."
   },
   {
     "id": "p-galileo",
@@ -16765,7 +16794,7 @@
       "region": "americas",
       "text": null
     },
-    "kid_text": "링컨은 켄터키의 통나무집에서 태어나 미국의 16번째 대통령이 되었어요. 미국 남쪽과 북쪽이 갈라져 싸운 남북 전쟁 동안 나라를 이끌었고, 1863년 노예를 풀어 준다는 선언을 했어요. 정직하다고 해서 '정직한 에이브'라는 별명으로도 불렸어요.",
+    "kid_text": "링컨은 켄터키의 통나무집에서 태어나 미국의 16번째 대통령이 되었어요. 남쪽과 북쪽이 갈라져 싸운 남북 전쟁 동안 나라를 이끌었고, 1863년 노예를 풀어 준다는 선언을 했어요. 정직해서 '정직한 에이브'라고도 불렸어요. 전쟁이 끝나 가던 1865년 4월, 남부 편을 들던 배우 부스가 쏜 총에 맞아 목숨을 잃었어요.",
     "hidden": [
       {
         "text": "통나무집",
@@ -16798,14 +16827,20 @@
       {
         "title": "Britannica 「Abraham Lincoln」 요약",
         "url": "https://britannica.com/summary/Abraham-Lincoln"
+      },
+      {
+        "title": "Frequently Asked Questions: The Assassination",
+        "url": "https://www.nps.gov/foth/learn/historyculture/faq-the-assassination.htm",
+        "publisher": "미국 국립공원청"
       }
     ],
     "more": [],
     "reviewed": true,
-    "review_note": "전쟁이 끝나고 닷새 뒤 1865년 총에 맞아 세상을 떠났어요(본문에서 뺌). 브리태니커는 그가 노예제에 도덕적으로 반대했지만 노예 폐지 운동가는 아니었고, 노예 해방 선언은 북부를 묶고 다른 나라 여론을 움직이려는 뜻도 있었다고 적어요. 이을 사건 카드(남북 전쟁)가 없어요.",
+    "review_note": "미국 국립공원청 「Ford's Theatre FAQ: The Assassination」: 1865년 4월 14일 밤 10시 15분 무렵 포드 극장, 남부 지지자인 배우 존 윌크스 부스, 4월 15일 아침 7시 22분 길 건너 피터슨 하숙집에서 숨짐. 리의 항복(4월 9일)은 일반적 서술. 게티즈버그 연설 구절은 연설 원문 'government of the people, by the people, for the people, shall not perish from the earth'를 옮김. (2026-12-12 9살 기준 다시 쓰기 4묶음: 죽음을 더함)",
     "hanja": "Abraham Lincoln",
     "role": "대통령",
-    "members": null
+    "members": null,
+    "story": "1863년 게티즈버그에서 한 짧은 연설에서 링컨은 \"국민의, 국민에 의한, 국민을 위한 정부\"가 이 땅에서 사라지지 않게 하자고 했어요.\n1865년 4월 14일 밤, 링컨은 워싱턴의 포드 극장에서 연극을 보다가 총에 맞았고 이튿날 아침 숨을 거두었어요. 남부군 장군 리가 항복한 지 닷새 뒤였어요."
   },
   {
     "id": "p-elisha-otis",
@@ -18014,7 +18049,7 @@
       "region": "americas",
       "text": "애틀랜타"
     },
-    "kid_text": "마틴 루서 킹은 미국 애틀랜타에서 태어난 목사예요. 흑인이 피부색 때문에 버스 자리나 학교에서 차별받던 때, 때리거나 싸우지 않는 방법으로 맞서는 운동을 이끌었어요. 1963년 25만 명 앞에서 '나에게는 꿈이 있습니다'라는 연설을 했고, 1964년 노벨 평화상을 받았어요.",
+    "kid_text": "마틴 루서 킹은 미국 애틀랜타에서 태어난 목사예요. 흑인이 피부색 때문에 차별받던 때, 때리거나 싸우지 않는 방법으로 맞서는 운동을 이끌었어요. 1963년 '나에게는 꿈이 있습니다'라는 연설을 했고, 이듬해 노벨 평화상을 받았어요. 1968년 멤피스에서 파업한 노동자들을 도우러 갔다가 총에 맞아 목숨을 잃었어요.",
     "hidden": [
       {
         "text": "목사",
@@ -18056,6 +18091,11 @@
           "title": "Britannica 「I Have a Dream」",
           "url": "https://www.britannica.com/topic/I-Have-A-Dream"
         }
+      },
+      {
+        "to": "p-rosa-parks",
+        "rel": "related",
+        "note": "로자 파크스가 붙잡힌 뒤 시작된 버스 타지 않기 운동을 킹이 이끌었어요"
       }
     ],
     "tags": [
@@ -18069,14 +18109,20 @@
       {
         "title": "Britannica 「Montgomery bus boycott」",
         "url": "https://www.britannica.com/event/Montgomery-bus-boycott"
+      },
+      {
+        "title": "Assassination of Martin Luther King, Jr.",
+        "url": "https://kinginstitute.stanford.edu/assassination-martin-luther-king-jr",
+        "publisher": "Stanford King Institute"
       }
     ],
     "more": [],
     "reviewed": true,
-    "review_note": "1968년 멤피스에서 총에 맞아 세상을 떠났어요(아이 글에는 넣지 않았어요). 침례교 목사예요.",
+    "review_note": "스탠퍼드 킹 연구소 「Assassination of Martin Luther King, Jr.」: 1968년 4월 4일 오후 6시 5분 멤피스 로레인 모텔 발코니, 청소 노동자 파업을 돕는 행진 준비, 제임스 얼 레이가 1969년 유죄를 인정해 99년형(뒤에 말을 바꿈). 레이의 번복은 사인 논쟁에 가까워 넣지 않았어요. (2026-12-12 9살 기준 다시 쓰기 4묶음: 죽음을 더하고 25만 명은 이어진 이야기로)",
     "hanja": "Martin Luther King, Jr.",
     "role": "목사·인권 운동가",
-    "members": null
+    "members": null,
+    "story": "1955년 몽고메리에서 로자 파크스가 백인에게 버스 자리를 내주지 않아 붙잡히자, 킹은 흑인들이 버스를 타지 않는 운동을 이끌었어요.\n'꿈' 연설은 워싱턴 링컨 기념관 앞에 모인 25만 명 앞에서 했어요.\n1968년 4월 4일, 킹은 쓰레기를 치우는 노동자들의 파업을 도우러 간 멤피스의 모텔 발코니에서 총에 맞았어요. 제임스 얼 레이가 범인으로 감옥에 갔어요."
   },
   {
     "id": "p-marco-polo",
@@ -18724,7 +18770,7 @@
       "region": "europe",
       "text": "아테네"
     },
-    "kid_text": "소크라테스는 고대 그리스 아테네의 철학자예요. 길에서 만난 사람들에게 '정말 그런가요?' 하고 묻고 또 물으며 함께 생각했어요. '나는 내가 모른다는 것을 안다'고 하며, 지혜는 자기가 모른다는 것을 아는 데서 시작한다고 보았어요.",
+    "kid_text": "소크라테스는 고대 그리스 아테네의 철학자예요. 길에서 만난 사람들에게 '정말 그런가요?' 하고 묻고 또 물으며, 자기가 모른다는 것을 아는 데서 지혜가 시작된다고 보았어요. 기원전 399년 신을 믿지 않고 젊은이들을 망친다는 죄로 사형을 받았고, 도망칠 수 있었지만 법을 어길 수 없다며 받아들였어요.",
     "hidden": [
       {
         "text": "아테네",
@@ -18764,14 +18810,30 @@
       {
         "title": "Britannica 「Socrates」",
         "url": "https://www.britannica.com/biography/Socrates"
+      },
+      {
+        "title": "Trial of Socrates",
+        "url": "https://en.wikipedia.org/wiki/Trial_of_Socrates",
+        "publisher": "English Wikipedia"
+      },
+      {
+        "title": "I know that I know nothing",
+        "url": "https://en.wikipedia.org/wiki/I_know_that_I_know_nothing",
+        "publisher": "English Wikipedia"
+      },
+      {
+        "title": "Know thyself",
+        "url": "https://en.wikipedia.org/wiki/Know_thyself",
+        "publisher": "English Wikipedia"
       }
     ],
     "more": [],
     "reviewed": true,
-    "review_note": "'너 자신을 알라'는 델포이 신전에 새겨진 말이라 소크라테스의 말로 쓰지 않았어요. 대신 브리태니커의 '사람의 지혜는 자기 무지를 아는 데서 시작한다'를 아이 말로 옮겼어요. '나는 내가 모른다는 것을 안다'는 그 뜻을 줄여 널리 쓰는 말이에요(직접 인용 아님). 재판과 독배(기원전 399년)는 넣지 않았어요. 책을 쓰지 않아 플라톤·크세노폰의 글로 전해져요. 플라톤→아리스토텔레스 사제 관계는 열어 본 페이지에 없어 널리 알려진 사실로 썼어요.",
+    "review_note": "Wikipedia 「Trial of Socrates」: 죄목은 불경(나라의 신을 인정하지 않고 새 신을 들임)과 젊은이를 타락시킴, 배심원 약 501명, 사형, 독미나리(헴록, 『파이돈』은 '약'이라고만 씀), 『크리톤』에서 도망을 거절. 「I know that I know nothing」: 그 말 그대로는 플라톤 어디에도 없고, 『변론』 21d가 가장 가까움('I neither know nor think I know'). 「Know thyself」: 델포이 아폴론 신전에 새겨진 격언, 『파이드로스』·『알키비아데스』에서 소크라테스가 인용. 유명한 말 원칙에 따라 '너 자신을 알라'는 유래와 함께, '모른다는 것을 안다'는 바로잡는 문장으로. (2026-12-12 9살 기준 다시 쓰기 4묶음: 재판과 죽음을 더함)",
     "hanja": "Σωκράτης",
     "role": "철학자",
-    "members": null
+    "members": null,
+    "story": "'너 자신을 알라'는 원래 델포이의 아폴론 신전에 새겨진 말이에요. 소크라테스가 이 말을 자주 꺼내며 사람들에게 생각하게 해서, 그의 말처럼 널리 알려졌어요.\n'나는 내가 모른다는 것을 안다'는 말로도 유명하지만, 플라톤의 책에 실린 말은 \"나는 모르는 것을 안다고 생각하지 않는다\"에 가까워요.\n소크라테스는 글을 남기지 않았어요. 제자 플라톤이 쓴 책으로 그의 생각이 전해지고, 플라톤의 제자가 아리스토텔레스예요. 소크라테스가 젊었을 때 아테네는 페리클레스가 이끌었어요.\n그는 감옥에서 독이 든 잔을 받아 마셨어요."
   },
   {
     "id": "p-laozi",
