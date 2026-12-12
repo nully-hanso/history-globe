@@ -53,7 +53,7 @@
 
 - **바뀐 사실:** 기원전 399년 재판과 사형, 도망치지 않은 일을 더함. '나는 내가 모른다는 것을 안다'를 본문에서 빼고, 이어진 이야기에 바로잡는 문장과 '너 자신을 알라'(델포이 신전에 새겨진 말)를 유래와 함께 넣음. 페리클레스·아리스토텔레스 링크 이유를 글에 씀.
 - **근거:** [Britannica 「Socrates」](https://www.britannica.com/biography/Socrates); [Trial of Socrates](https://en.wikipedia.org/wiki/Trial_of_Socrates); [I know that I know nothing](https://en.wikipedia.org/wiki/I_know_that_I_know_nothing); [Know thyself](https://en.wikipedia.org/wiki/Know_thyself)
-- **확인 못 한 것·정할 것:** 이어진 이야기 끝의 '감옥에서 독이 든 잔을 받아 마셨어요'를 둘지 정해 주세요. 처형 방식이지만 소크라테스를 떠올리는 장면이라 둘 것을 권해요.
+- **확인 못 한 것·정할 것:** 정한 것(2026-12-12): 이어진 이야기 끝의 '감옥에서 독이 든 잔을 받아 마셨어요'는 소크라테스를 떠올리는 장면이라 그대로 둠.
 
 ## 마젤란 (`p-magellan`)
 
