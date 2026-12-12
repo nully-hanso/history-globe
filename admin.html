@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <!-- 아이 / 어른 테스트 기록 나누기. 다른 스크립트보다 먼저 -->
+  <script src="app/profile.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>카드 확인 · 세계사 지구본</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b1430">
+  <meta name="color-scheme" content="dark">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" type="image/png" sizes="192x192" href="app/icons/icon-192.png">
+  <!-- index.html과 같은 방식: 번호는 tools/bump_build.py가 version.json에서 퍼뜨린다. -->
+  <script async src="https://cdn.jsdelivr.net/npm/es-module-shims@1.10.1/dist/es-module-shims.js"></script>
+  <script>
+    const BUILD = "2026.12.12-3";
+    window.HG_BUILD = BUILD;
+    (function () {
+      var v = '?v=' + encodeURIComponent(BUILD);
+      // 새 모듈 파일을 만들면 여기에 꼭 더한다.
+      var mods = ['admin', 'account', 'config', 'checks', 'checkmerge', 'checkui'];
+      var map = { imports: { 'hg/admin': './app/admin.js' + v } };
+      mods.forEach(function (m) { map.imports['./app/' + m + '.js'] = './app/' + m + '.js' + v; });
+      var s = document.createElement('script');
+      s.type = 'importmap';
+      s.textContent = JSON.stringify(map);
+      document.head.appendChild(s);
+      ['app/tokens.css', 'app/admin.css'].forEach(function (h) {
+        var css = document.createElement('link');
+        css.rel = 'stylesheet';
+        css.href = h + v;
+        document.head.appendChild(css);
+      });
+    })();
+  </script>
+</head>
+<body class="adbody">
+  <div class="adapp">
+    <header class="adtop">
+      <h1>카드 확인</h1>
+      <a href="cards.html">카드 도감</a>
+      <a href="account.html">계정</a>
+      <a href="home.html">처음으로</a>
+    </header>
+    <section class="adbox" id="gate">
+      <p id="gateMsg">확인하는 중…</p>
+      <a class="adbtn primary" href="account.html" id="gateLink" hidden>로그인하러 가기</a>
+    </section>
+    <section id="main" hidden>
+      <div class="adbox">
+        <div class="adrow" id="status" role="group" aria-label="확인 상태"></div>
+        <div class="adrow" id="types" role="group" aria-label="카드 종류" style="margin-top:8px"></div>
+        <div class="adrow" style="margin-top:8px"><input class="adsearch" id="q" type="search" placeholder="이름이나 id로 찾기" aria-label="찾기"></div>
+        <p class="adcount" id="count"></p>
+        <div class="adprogress" aria-hidden="true"><i id="bar"></i></div>
+      </div>
+      <div id="list"></div>
+      <div class="adrow" style="justify-content:center"><button type="button" class="adbtn" id="more" hidden>더 보기</button></div>
+    </section>
+  </div>
+  <script type="module">import 'hg/admin';</script>
+</body>
+</html>

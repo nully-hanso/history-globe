@@ -1,0 +1,36 @@
+/* 계정(account.html)·관리자 확인(admin.html) 화면. 어른용이라 단순하게. */
+.adbody { margin: 0; min-height: 100dvh; background: #0b1430; color: #eef2ff; font-family: var(--hg-font, system-ui, sans-serif); -webkit-text-size-adjust: 100%; }
+.adapp { max-width: 980px; margin: 0 auto; padding: calc(env(safe-area-inset-top) + 16px) 18px 60px; }
+.adtop { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+.adtop h1 { font-size: 1.35rem; margin: 0; flex: 1; }
+.adtop a { color: #c7d2fe; text-decoration: none; font-weight: 700; padding: 8px 12px; border-radius: 10px; background: rgba(255,255,255,.07); }
+.adbox { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: 16px; padding: 18px; margin-bottom: 16px; }
+.adbox h2 { font-size: 1.05rem; margin: 0 0 12px; }
+.adbox p { line-height: 1.6; margin: 0 0 10px; color: #cbd5e1; }
+.adform { display: grid; gap: 10px; max-width: 380px; }
+.adform label { display: grid; gap: 4px; font-size: .9rem; color: #cbd5e1; }
+.adform input { font: inherit; font-size: 1.05rem; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,.2); background: #0f1d44; color: #fff; }
+.adrow { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.adbtn { appearance: none; font: inherit; font-weight: 700; padding: 10px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.08); color: #fff; cursor: pointer; text-decoration: none; display: inline-block; }
+.adbtn.primary { background: #f59e0b; border-color: #f59e0b; color: #1f1300; }
+.adbtn[aria-pressed="true"] { background: #c7d2fe; color: #0b1430; border-color: #c7d2fe; }
+.admsg { min-height: 1.4em; font-weight: 700; color: #fde68a; }
+.admsg[data-kind="ok"] { color: #6ee7b7; }
+.adsearch { font: inherit; padding: 9px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.2); background: #0f1d44; color: #fff; min-width: 180px; }
+.adcount { color: #cbd5e1; font-weight: 700; margin: 10px 0 0; }
+.adprogress { height: 10px; border-radius: 999px; background: rgba(255,255,255,.1); overflow: hidden; margin-top: 8px; }
+.adprogress i { display: block; height: 100%; background: #34d399; }
+.adcard { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); border-radius: 14px; padding: 14px 16px; margin-bottom: 12px; }
+.adcard.is-ok { border-color: rgba(52,211,153,.4); }
+.adcard-head { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.adcard-head h3 { margin: 0; font-size: 1.1rem; }
+.adtype { font-size: .8rem; font-weight: 700; color: #ffdcaa; background: rgba(255,200,120,.13); padding: 2px 8px; border-radius: 999px; }
+.adid { font-size: .75rem; color: #94a3b8; font-family: ui-monospace, monospace; }
+.adhid { font-size: .78rem; font-weight: 700; color: #ffb4b4; background: rgba(255,120,120,.14); padding: 2px 8px; border-radius: 999px; }
+.adfields { margin: 10px 0; display: grid; gap: 8px; }
+.adfield { display: grid; grid-template-columns: 7.5em 1fr; gap: 8px; line-height: 1.6; }
+.adfield b { color: #94a3b8; font-weight: 700; font-size: .85rem; padding-top: .15em; }
+.adfield span { white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere; }
+.adfield.main span { font-size: 1.05rem; color: #fff; }
+.adactions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+@media (max-width: 560px) { .adfield { grid-template-columns: 1fr; gap: 0; } }

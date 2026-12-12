@@ -194,3 +194,6 @@
 }
 .hkorea:active { background: var(--hg-night-3); }
 .hkorea:focus-visible { outline: 3px solid var(--hg-ju); outline-offset: 4px; }
+
+/* 계정 바로가기(어른용, 작게). account.html */
+.haccount { display: block; width: max-content; margin: 18px auto 0; padding: 6px 14px; border-radius: 999px; font-size: 14px; font-weight: 700; color: rgba(255, 255, 255, 0.7); text-decoration: none; background: rgba(255, 255, 255, 0.07); }

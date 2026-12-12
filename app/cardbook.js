@@ -9,6 +9,7 @@ import { DEV, versioned } from './config.js';
 import { checkVersion, preventPageGestures, showFatal, enableDragScroll } from './shell.js';
 import { hideChips, metaLine, coloredIds, loadCardState, spoilsAnswer, RELS } from './card.js';
 import { createCardBox } from './cardbox.js';
+import { checkChip, checkButton } from './checkui.js';
 import { makeLinker } from './cardlinks.js';
 import { createModelViewer, hasModel } from './model3d.js';
 import { silhouetteSvg } from './nopic.js';
@@ -390,7 +391,9 @@ function renderInfo(c) {
   }
   head.append(el('span', 'cbinfo-type', TYPE_KO[c.type] || ''));
   if (c.type === 'nation' && c.iso) head.append(flagImg(c, 'cbinfo-flag'));
+  head.append(checkChip(c.id)); // 확인 상태(2026-12-12): '미확인' / '확인함'
   box.append(head, el('h2', 'cbinfo-name', c.name_ko));
+  box.append(checkButton(c.id, 'cbinfo-check')); // 관리자만 보임
   const meta = metaLine(c);
   if (meta) box.append(el('p', 'cbinfo-meta', meta));
 

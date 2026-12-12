@@ -63,7 +63,7 @@ feature.properties:
     "kid_text": "2~3문장, 6살에게 읽어주는 말투", "wiki_ko": "https://ko.wikipedia.org/wiki/고구려",
     "influence_note": null, "reviewed": false } ]
 ```
-- `reviewed: false`면 화면에 보이지 않는다. 부모가 검토한 뒤 `true`로 바꾼다. 단, 개발 중에는 `?dev=1`이면 미검토 항목도 보인다.
+- `reviewed: false`면 화면에 보이지 않는다(`?dev=1`이면 보인다). 카드에서 만든 파일에서는 이 값을 빌드가 '숨김이 아님'으로 채운다(아래 '확인 상태').
 
 ## content/events.json
 ```json
@@ -147,9 +147,20 @@ content/cards/places.json   ┘
 | `tags` | `era:<한국사 시대 id>`(`content/korea/eras.json`의 id), `song:100`·`song:40`, `page:korea`(지금 한국사 화면에 나오는 것, 옛 파일 나누기에도 씀). 목록은 `content/cards/tags.json`. |
 | `sources` | `{title, url}` 배열. 직접 열어 본 주소만. |
 | `more` | '더 자세히 보기' 바깥 링크 `{title, url, kind, note}`. `kind`: `encyclopedia`(사전) · `museum`(박물관·소장처) · `heritage`(국가유산·유네스코) · `official`(공식 누리집) · `video`(EBS 등 영상) · `view`(사진·현장 보기) · `map` · `paper`(논문) · `wiki`. 카드당 3개 안팎, 직접 열어 본 주소만. 아이가 바로 열지 않게 화면은 부모 확인(길게 누르기 등) 뒤에 연다. 나라의 옛 `wiki_ko`는 여기로 옮긴다(`kind: wiki`). |
-| `reviewed`, `review_note` | 지금 규칙 그대로(`false`면 `?dev=1`에서만 보임). |
+| `reviewed`, `review_note` | `reviewed`는 **화면에 쓰지 않는다**(2026-12-12, 아래 '확인 상태'). 지난 기록으로만 남긴다. `review_note`는 부모용 메모. |
 
 시간 축('같은 때 다른 곳')과 장소 축('이곳에서는')은 **저장하지 않고** `when`·`where`로 계산한다.
+
+## 확인 상태 (2026-12-12)
+
+한소쌤: "전체 카드 미확인으로 해줘. 내가 내용 꼼꼼히 보면서 체크 한 건 사실상 거의 없어." → 카드 글 파일과 **따로** 둔다.
+
+- `content/cards/review-state.json` = `{ "checked": { 카드 id: { "at": 시각 } }, "hide": { 카드 id: "뺀 까닭" } }`.
+- **숨김(hide)**: 화면에서 뺄 카드(예: 계획 문서 결정 7의 '뺄 인물'). 빌드가 `data/cards.json`과 옛 형식 파일의 `reviewed`를 `false`로 써서 화면에서 뺀다(`?dev=1`에서는 '숨김' 배지로 보임). 카드 원본의 `reviewed: false`로는 더 이상 숨겨지지 않는다.
+- **확인(checked)**: 한소쌤이 관리자 화면에서 체크한 카드. 화면은 `app/checks.js`가 이 파일 위에 Supabase `card_checks` 표를 덮어 읽는다. 확인 안 된 카드는 모두 **'미확인'** 표시(귤색)와 함께 보인다. 확인은 화면에 보이는지와 상관없다.
+- 체크는 관리자만 한다: `admin.html`(목록), 카드 크게 보기·카드 도감·지구본 옆 창의 '확인했어요' 단추. 계정은 `account.html`, 연결은 `supabase/README.md`.
+- 저장소로 가져오기: `tools/pull_checks.py` → `tools/build_card_docs.py`(카드 목록 `content/review/cards-list.md`, 내용 `content/review/cards-content-*.md`). GitHub Actions '확인 체크 가져오기'가 둘을 함께 돌린다.
+- Claude 세션은 `checked`를 손으로 채우지 않는다(한소쌤이 직접 확인했다는 뜻이라서).
 
 ## 종류별 필드
 **사건 `event`** — 공통만.

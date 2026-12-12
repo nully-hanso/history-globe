@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 
 const root = new URL('..', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
-const PAGES = { 'index.html': 'main', 'home.html': 'home', 'cards.html': 'cardbook', 'quiz.html': 'quiz' };
+const PAGES = { 'index.html': 'main', 'home.html': 'home', 'cards.html': 'cardbook', 'quiz.html': 'quiz', 'account.html': 'accountpage', 'admin.html': 'admin' };
 
 function deps(mod, seen = new Set()) {
   if (seen.has(mod)) return seen;
