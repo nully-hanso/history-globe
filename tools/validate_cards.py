@@ -17,6 +17,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from cards_lib import (ALIVE_RELS, BEFORE_DEATH_RELS, CARDS, IMAGE_KINDS, NO_ALTER_LICENSES, IMAGE_USES, LICENSES, MORE_KINDS, PREFIX, REGIONS, RELS, ROOT,  # noqa
                        load, load_cards)
 
+STORY_MAX = 600  # 이어진 이야기 글자 수 한도(판 안에서 밀어 보지만 아이가 읽을 만큼)
 ID_RE = re.compile(r"^[a-z]-[a-z0-9]+(-[a-z0-9]+)*$")
 COMMON = ["id", "type", "name_ko", "when", "where", "kid_text", "hidden", "images", "links", "tags", "sources",
           "more", "reviewed", "review_note"]
@@ -66,6 +67,15 @@ def validate(cards):
             E.append(f"{cid}: name_ko가 비었어요")
         if not c.get("kid_text"):
             E.append(f"{cid}: kid_text가 비었어요")
+        # 이어진 이야기(선택, 2026-12-12): 본문 아래 접힌 판에 보이는 글. 문단은 줄바꿈으로 나눈다
+        if "story" in c:
+            sv = c["story"]
+            if not isinstance(sv, str) or not sv.strip():
+                E.append(f"{cid}: story는 비어 있지 않은 글이어야 해요(없으면 칸을 빼요)")
+            elif len(sv) > STORY_MAX:
+                E.append(f"{cid}: story가 {len(sv)}자예요({STORY_MAX}자까지)")
+            elif sv.strip() == (c.get("kid_text") or "").strip():
+                E.append(f"{cid}: story가 kid_text와 같아요")
         if not isinstance(c.get("reviewed"), bool):
             E.append(f"{cid}: reviewed는 true/false")
 

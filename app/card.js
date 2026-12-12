@@ -90,6 +90,17 @@ export function splitText(text, hidden) {
 }
 
 /** 카드의 대표 그림(main 우선, 없으면 갤러리 첫 장) */
+/** 이어진 이야기(story)를 문단으로. 빈 줄·앞뒤 빈칸은 버린다 */
+export function storyParts(story) {
+  if (typeof story !== 'string') return [];
+  return story.split(/\n+/).map((t) => t.trim()).filter(Boolean);
+}
+/** 아직 안 연 가린 말이 이야기에 나오면(답이 미리 보이면) 단추를 감춘다 */
+export function storySpoils(story, hidden, shownWords) {
+  if (typeof story !== 'string') return false;
+  return (hidden || []).some((h, i) => h && h.text && !shownWords.has(i) && story.includes(h.text));
+}
+
 export function mainImage(card) {
   const list = ((card && card.images) || []).filter((im) => im && typeof im.src === 'string' && im.src);
   return list.find((im) => im.main) || list.find((im) => (im.use || []).includes('gallery')) || null;
@@ -199,6 +210,7 @@ function grayCanvas(img, w, h, fit) {
  *   onOpenCard(id): 열린 문·이어진 카드를 눌렀을 때
  *   linksOf(card): 이어진 카드 묶음 [{key,title,items:[{id,word,type}]}] (app/cardlinks.js)
  *   onTimeline(card): '연표에서 이 때 보기'를 눌렀을 때(해가 적힌 카드만 단추가 생긴다)
+ *   카드에 story가 있으면 본문 아래 '이어진 이야기' 단추 → 뒷면 위에 덮는 판(안에서만 밀어 봄)
  *   onCollect(id): 처음 컬러가 되었을 때
  */
 export function createCard(card, opts = {}) {
@@ -485,9 +497,22 @@ export function createCard(card, opts = {}) {
   allDone.hidden = true;
   allDone.addEventListener('click', () => { allDone.hidden = true; setFlipped(false); });
 
+  // 이어진 이야기(2026-12-12 결정 5): 본문(3~4문장)은 늘 보이고, 손 링크의 까닭 같은 긴 이야기는 접어 둔다.
+  // 펼치면 뒷면 위에 판을 덮고, 판 안에서만 위아래로 민다. 판이 열린 동안 카드 손짓(뒤집기·더 보기·닫기 키)은 쉰다.
+  const story = storyParts(card.story).length ? makeStory(card, () => storyBtn && storyBtn.focus()) : null;
+  const storyBtn = story ? el('button', 'hcard-storybtn') : null;
+  if (storyBtn) {
+    storyBtn.type = 'button';
+    storyBtn.setAttribute('aria-expanded', 'false');
+    storyBtn.innerHTML = '<span class="hcard-storybtn-ic" aria-hidden="true"></span>';
+    storyBtn.append(el('span', null, '이어진 이야기'));
+    storyBtn.addEventListener('click', () => story.open(storyBtn));
+  }
+
   // 열린 문 목록(다른 카드로)
   const doors = el('div', 'hcard-doors');
   function renderDoors() {
+    if (storyBtn) storyBtn.hidden = storySpoils(card.story, hidden, shownWords);
     doors.replaceChildren();
     hidden.forEach((h, i) => {
       if (!h.to || !shownWords.has(i)) return;
@@ -604,7 +629,9 @@ export function createCard(card, opts = {}) {
   // 글·문·이어진 카드는 가운데 칸에서 위아래로 밀어 본다(카드 크기는 그대로)
   // scroll: 페이지 손가락 막기(shell.js preventPageGestures)가 이 칸의 밀기는 놓아 준다
   const bbody = el('div', 'hcard-bbody scroll');
-  bbody.append(text, allDone, doors, related);
+  bbody.append(text);
+  if (storyBtn) bbody.append(storyBtn);
+  bbody.append(allDone, doors, related);
   // 2026-12-12 결정: 같은 때 다른 곳 칩 대신, 연표를 이 카드의 해에 맞춰 연다
   if (opts.onTimeline && card.when && Number.isFinite(card.when.from)) {
     const tl = el('button', 'hcard-timeline');
@@ -622,8 +649,10 @@ export function createCard(card, opts = {}) {
   const relObs = new MutationObserver(markMore);
   relObs.observe(related, { childList: true });
   back.prepend(bhead, bbody, foot);
+  if (story) back.append(story.panel);
 
   function setFlipped(on) {
+    if (!on && story) story.close();
     root.classList.toggle('flipped', on);
     if (!on) updateHint();
   }
@@ -638,6 +667,46 @@ export function createCard(card, opts = {}) {
     flip: setFlipped,
     get state() { return { opened: [...st.opened], colored: st.colored }; },
   };
+}
+
+/** 이어진 이야기 판: 뒷면 위에 덮는다. 안의 글만 밀어 보고, 판 밖으로 손짓이 새지 않게 막는다 */
+function makeStory(card, onClosed) {
+  const panel = el('div', 'hcard-story');
+  panel.hidden = true;
+  panel.setAttribute('role', 'dialog');
+  panel.setAttribute('aria-label', `${card.name_ko || ''} 이어진 이야기`.trim());
+  const head = el('div', 'hcard-story-head');
+  head.append(el('div', 'hcard-story-t', '이어진 이야기'));
+  const x = el('button', 'hcard-story-x', '접기');
+  x.type = 'button';
+  head.append(x);
+  const body = el('div', 'hcard-story-body scroll');
+  for (const t of storyParts(card.story)) body.append(el('p', null, t));
+  panel.append(head, body);
+  // 판 안의 누르기·밀기는 카드(긁기·뒤집기)와 바깥 상자(넘기기·닫기)로 올라가지 않는다
+  for (const type of ['pointerdown', 'pointerup', 'click']) panel.addEventListener(type, (e) => e.stopPropagation());
+  let opener = null;
+  // Esc는 상자를 닫기 전에 판부터 접는다(문서 단계에서 먼저 받는다)
+  const onKey = (e) => { if (e.key === 'Escape') { e.stopImmediatePropagation(); e.preventDefault(); close(); } };
+  function open(btn) {
+    opener = btn || null;
+    panel.hidden = false;
+    body.scrollTop = 0;
+    panel.closest('.hcard')?.classList.add('story-open');
+    if (opener) opener.setAttribute('aria-expanded', 'true');
+    document.addEventListener('keydown', onKey, true);
+    x.focus({ preventScroll: true });
+  }
+  function close() {
+    if (panel.hidden) return;
+    panel.hidden = true;
+    panel.closest('.hcard')?.classList.remove('story-open');
+    if (opener) opener.setAttribute('aria-expanded', 'false');
+    document.removeEventListener('keydown', onKey, true);
+    onClosed && onClosed();
+  }
+  x.addEventListener('click', close);
+  return { panel, open, close, get isOpen() { return !panel.hidden; } };
 }
 
 /** 받침이 있으면 a, 없으면 b(이/가, 은/는). 괄호 등 한글이 아닌 끝 글자는 앞 한글로 보고, 한글이 없으면 b */

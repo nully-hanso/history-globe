@@ -392,6 +392,61 @@
           mask-image: linear-gradient(#000 82%, transparent);
 }
 
+/* 이어진 이야기(2026-12-12): 본문 아래 접힌 단추 → 뒷면 위에 덮는 판. 판 안에서만 위아래로 민다 */
+.hcard-storybtn {
+  display: flex; align-items: center; gap: 0.5em;
+  margin-top: calc(var(--w) * 0.035);
+  font-size: calc(var(--w) * 0.034) !important;
+  font-weight: 800 !important;
+  color: var(--tc) !important;
+  background: var(--tc-soft) !important;
+  border-radius: calc(var(--w) * 0.02) !important;
+  padding: 0.5em 0.9em 0.5em 0.7em !important;
+}
+.hcard-storybtn[hidden] { display: none; }
+.hcard-storybtn:active { transform: scale(0.96); }
+.hcard-storybtn-ic {
+  width: 0.9em; height: 0.9em; flex: none;
+  border-right: 0.18em solid currentColor; border-bottom: 0.18em solid currentColor;
+  transform: rotate(45deg) translate(-0.15em, -0.15em);
+}
+.hcard-story {
+  position: absolute; inset: calc(var(--w) * 0.035);
+  z-index: 3;
+  display: flex; flex-direction: column;
+  background: #fffaf0;
+  border-radius: calc(var(--w) * 0.035);
+  box-shadow: 0 0 0 calc(var(--w) * 0.008) var(--tc) inset, 0 10px 30px rgba(0, 0, 0, 0.3);
+  padding: calc(var(--w) * 0.05) calc(var(--w) * 0.055);
+  animation: hcard-pop 0.3s ease-out;
+}
+.hcard-story[hidden] { display: none; }
+.hcard-story-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5em; flex: none; }
+.hcard-story-t { font-size: calc(var(--w) * 0.04); font-weight: 800; color: var(--tc); }
+.hcard-story-x {
+  font-size: calc(var(--w) * 0.032) !important; font-weight: 800 !important;
+  background: var(--paper-2) !important; border-radius: calc(var(--w) * 0.02) !important;
+  padding: 0.45em 0.9em !important;
+}
+.hcard-story-body {
+  flex: 1 1 auto; min-height: 0;
+  margin-top: calc(var(--w) * 0.03);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+}
+.hcard-story-body p {
+  margin: 0 0 0.8em;
+  font-size: calc(var(--w) * 0.044);
+  line-height: 1.8;
+  font-weight: 500;
+  word-break: keep-all;
+}
+/* 판이 열린 동안 뒤쪽 칸은 누를 수 없다(판이 덮고 있지만 혹시 모를 가장자리 손짓까지) */
+.hcard.story-open .hcard-bbody,
+.hcard.story-open .hcard-foot,
+.hcard.story-open .hcard-sheet { pointer-events: none; }
 /* 연표에서 이 때 보기(2026-12-12): 같은 때 다른 곳은 연표에서 본다 */
 .hcard-timeline {
   display: flex; align-items: center; gap: 0.5em;
