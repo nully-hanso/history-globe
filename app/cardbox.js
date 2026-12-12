@@ -7,6 +7,7 @@
 // - 바깥(어두운 곳)이나 닫기, Esc로 닫는다.
 
 import { createCard } from './card.js';
+import { checkChip, checkButton } from './checkui.js';
 
 function el(tag, cls, text) {
   const e = document.createElement(tag);
@@ -32,7 +33,9 @@ export function createCardBox(root, h) {
   // 차례로 보기(퀴즈 끝 '나온 카드 다시 보기'): open(card, { queue: [id…] })이면 '다음 카드'가 생긴다
   const nextBtn = el('button', 'cardbox-btn primary cardbox-next', '다음 카드 ›');
   for (const b of [backBtn, globeBtn, modelBtn, nextBtn, closeBtn]) b.type = 'button';
-  bar.append(backBtn, globeBtn, modelBtn, nextBtn, closeBtn);
+  // 확인 상태(2026-12-12): 카드 왼쪽 위 '미확인' 표시 + 관리자 '확인했어요' 단추(관리자가 아니면 숨김)
+  let checkBtn = el('span');
+  bar.append(backBtn, globeBtn, modelBtn, nextBtn, checkBtn, closeBtn);
   // 지나온 길: 처음 연 카드부터 지금 카드까지. 둘 이상일 때만 보인다
   const trail = el('nav', 'cardbox-trail');
   trail.setAttribute('aria-label', '지나온 카드');
@@ -67,7 +70,10 @@ export function createCardBox(root, h) {
       c.flip(true);
       requestAnimationFrame(() => requestAnimationFrame(() => c.el.classList.remove('no-anim')));
     }
-    slot.replaceChildren(c.el);
+    slot.replaceChildren(c.el, checkChip(card.id, { float: true }));
+    const nb = checkButton(card.id, 'cardbox-btn');
+    checkBtn.replaceWith(nb);
+    checkBtn = nb;
     renderTrail();
     // 카드 아래 덧붙임(퀴즈의 '옛날에는 어땠을까?' 시대 지도 등). h.extra(card)가 요소를 주면
     const more = h.extra && h.extra(card);
