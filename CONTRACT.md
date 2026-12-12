@@ -147,6 +147,7 @@ content/cards/places.json   ┘
 | `tags` | `era:<한국사 시대 id>`(`content/korea/eras.json`의 id), `song:100`·`song:40`, `page:korea`(지금 한국사 화면에 나오는 것, 옛 파일 나누기에도 씀). 목록은 `content/cards/tags.json`. |
 | `sources` | `{title, url}` 배열. 직접 열어 본 주소만. |
 | `more` | '더 자세히 보기' 바깥 링크 `{title, url, kind, note}`. `kind`: `encyclopedia`(사전) · `museum`(박물관·소장처) · `heritage`(국가유산·유네스코) · `official`(공식 누리집) · `video`(EBS 등 영상) · `view`(사진·현장 보기) · `map` · `paper`(논문) · `wiki`. 카드당 3개 안팎, 직접 열어 본 주소만. 아이가 바로 열지 않게 화면은 부모 확인(길게 누르기 등) 뒤에 연다. 나라의 옛 `wiki_ko`는 여기로 옮긴다(`kind: wiki`). |
+| `story` | (선택, 2026-12-12) **이어진 이야기**. 본문(`kid_text`) 아래 접힌 단추를 누르면 뒷면 위에 덮는 판에 보인다(판 안에서만 위아래로 밀고, 열린 동안 카드 손짓은 쉰다). 손 링크의 까닭처럼 본문에 다 못 담는 흐름을 쓴다. 문단은 줄바꿈으로 나눈다. 600자까지, `kid_text`와 같으면 안 된다. 아직 안 연 가린 말이 이야기에 나오면 그 말을 열 때까지 단추를 감춘다. 없으면 칸을 뺀다. |
 | `reviewed`, `review_note` | 지금 규칙 그대로(`false`면 `?dev=1`에서만 보임). |
 
 시간 축('같은 때 다른 곳')과 장소 축('이곳에서는')은 **저장하지 않고** `when`·`where`로 계산한다.
