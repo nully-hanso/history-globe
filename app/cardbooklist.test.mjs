@@ -37,6 +37,12 @@ assert.equal(pn[0].where && pn[0].where.region, 'korea');
 const bu = buildList(cards, { tab: 'place', filter: 'built', visible });
 const na = buildList(cards, { tab: 'place', filter: 'nature', visible });
 assert.equal(bu.length + na.length, pn.length);
+// 장소 '세계유산': 세계유산 표시가 있는 장소만, 우리나라가 앞
+const he = buildList(cards, { tab: 'place', filter: 'heritage', visible });
+assert.ok(he.length > 0 && he.every((c) => c.type === 'place' && c.heritage));
+assert.equal(he.length, pn.filter((c) => c.heritage).length);
+assert.equal(he[0].where && he[0].where.region, 'korea');
+assert.equal(buildList(cards, { tab: 'place', filter: 'heritage', visible: () => true }).length, cards.filter((c) => c.type === 'place' && c.heritage).length);
 // 나라: 우리나라가 앞, 한국 + 세계 = 모두
 const nat = buildList(cards, { tab: 'nation', visible });
 assert.ok(nat.every((c) => c.type === 'nation'));

@@ -436,6 +436,40 @@
   -webkit-overflow-scrolling: touch;
   touch-action: pan-y;
 }
+.hcard-story-sub {
+  margin: 1.1em 0 0.4em;
+  font-size: 1em; font-weight: 800; color: var(--tc);
+}
+/* 유네스코 세계유산 표시(2026-12-12): 등재 해 한 줄 + 등재 기준 이름표 */
+.hcard-whc {
+  margin-top: calc(var(--w) * 0.035);
+  padding: calc(var(--w) * 0.03) calc(var(--w) * 0.035);
+  border-radius: calc(var(--w) * 0.025);
+  background: #eef4fb;
+  box-shadow: 0 0 0 calc(var(--w) * 0.005) #9db8d8 inset;
+  color: #234;
+  font-size: calc(var(--w) * 0.032);
+  line-height: 1.4;
+}
+.hcard-whc-t { display: flex; align-items: center; gap: 0.45em; font-weight: 800; color: #1f5a96; }
+.hcard-whc-ic {
+  flex: none; width: 1em; height: 1em; border-radius: 50%;
+  border: 0.16em solid currentColor; box-sizing: border-box;
+  background: radial-gradient(circle, currentColor 0 28%, transparent 30%);
+}
+.hcard-whc-name { margin-top: 0.25em; font-weight: 700; }
+.hcard-whc-name[hidden] { display: none; }
+.hcard-whc-danger { margin-top: 0.3em; font-weight: 800; color: #b3261e; }
+.hcard-whc-crit {
+  list-style: none; margin: 0.5em 0 0; padding: 0;
+  display: flex; flex-wrap: wrap; gap: 0.35em;
+}
+.hcard-whc-crit li {
+  background: #fff; border-radius: 1em;
+  padding: 0.2em 0.65em;
+  box-shadow: 0 0 0 calc(var(--w) * 0.004) #9db8d8 inset;
+  font-weight: 700;
+}
 .hcard-story-body p {
   margin: 0 0 0.8em;
   font-size: calc(var(--w) * 0.044);
