@@ -13,26 +13,27 @@ assert.equal(overlap([1545, 1598], [1592, 1598]), 6);
 assert.ok(overlap([1, 10], [20, 30]) < 0);
 assert.ok(Math.abs(distKm({ where: { lat: 37.5, lng: 127 } }, { where: { lat: 35.1, lng: 129 } }) - 320) < 30);
 
-// 이순신: 저장된 두 해전 + 조선 + 같은 때 사람 + 다른 지역
+// 2026-12-12 결정: 같은 때라는 이유만으로 잇는 칩은 없다(같은 때 다른 곳은 연표 단추로)
+// 이순신: 저장된 두 해전 + 그때 있던 나라. 같은 때 살았던 사람·다른 지역 칩은 없다
 const sun = links('p-i-sunsin');
-assert.deepEqual(sun.map((g) => g.key), ['rel', 'here', 'world']);
+assert.deepEqual(sun.map((g) => g.key), ['rel', 'here']);
 assert.ok(ids(sun).includes('e-hansando-1592'));
-assert.ok(sun[1].items.some((i) => i.type === 'nation'), '그때 있던 나라');
-assert.ok(sun[1].items.some((i) => i.type === 'person' && i.word === '같은 때 살았어요'));
-// 같은 때 살았어요: 실제로 해가 겹친다
-for (const i of sun[1].items.filter((x) => x.word === '같은 때 살았어요')) {
-  const w = by.get(i.id).when;
-  assert.ok(w.from <= 1598 && w.to >= 1545, i.id);
+assert.ok(sun[1].items.some((i) => i.type === 'nation' && i.word === '그때 있던 나라'));
+const TIME_ONLY = ['같은 때 살았어요', '그때 살았어요', '살았을 때 일어났어요', '비슷한 때 일어났어요', '같은 해에 일어났어요', '같은 시대예요', '그때 일어났어요'];
+for (const c of cards) {
+  if (c.reviewed !== true) continue;
+  const gs = cardLinks(c, cards, { rels: raw.rels });
+  assert.ok(gs.every((g) => g.key === 'rel' || g.key === 'here'), `${c.id}: 같은 때 다른 곳 묶음이 남아 있어요`);
+  for (const g of gs.filter((x) => x.key === 'here')) {
+    for (const i of g.items) assert.ok(!TIME_ONLY.includes(i.word), `${c.id} → ${i.id}: 때만 같은 칩 '${i.word}'`);
+  }
 }
-// 다른 곳은 지역마다 하나, 우리나라가 아닌 곳
-const regs = sun[2].items.map((i) => by.get(i.id).where.region);
-assert.equal(new Set(regs).size, regs.length);
-assert.ok(!regs.includes('korea'));
-
-// 세계 인물은 우리나라를 먼저 잇는다
-const leo = links('p-leonardo-da-vinci');
-const w = leo.find((g) => g.key === 'world');
-assert.equal(by.get(w.items[0].id).where.region, 'korea');
+// 동아시아 이웃 나라는 계산 칩이 아니라 저장된 흐름 링크로: 살수 대첩 ↔ 수나라
+assert.ok(storedLinks(by.get('e-salsu-612'), raw.rels).some((s) => s.id === 'n-sui'));
+assert.ok(storedLinks(by.get('n-sui'), raw.rels).some((s) => s.id === 'e-salsu-612'));
+// 삼국 통일 흐름: 문무왕 → 태종 무열왕(아버지), 태종 무열왕 → 김유신
+assert.ok(ids(links('p-munmu')).includes('p-taejong-muyeol'));
+assert.ok(ids(links('p-taejong-muyeol')).includes('p-gim-yusin'));
 
 // 한 카드가 두 번 나오지 않고, 자기 자신은 없고, 검토 안 된 카드는 없다
 for (const c of cards) {
@@ -46,14 +47,12 @@ for (const c of cards) {
 // 저장된 관계는 back(반대쪽 말)도 읽는다
 assert.ok(storedLinks(by.get('n-gaya'), raw.rels).some((s) => s.id === 'p-gimsuro' && s.word === '세운 사람'));
 
-// 살아 있는 사람(죽은 해 비어 있고 1900년 뒤 출생)도 '같은 때'로 잇는다
-assert.ok(links('p-malala').some((g) => g.key === 'world'));
 // 종교·책 카드로 이어진다: 석가모니→불교, 노자→『도덕경』
 assert.ok(ids(links('p-buddha')).includes('e-buddhism-begins'));
 assert.ok(ids(links('p-laozi')).includes('e-daodejing'));
 
-// 거의 모든 검토된 카드가 둘 이상 이어진다
+// 이어진 카드가 하나도 없는 검토된 카드 수를 본다(때만 같은 칩을 뺀 뒤 흐름 링크로 채울 일거리)
 const reviewed = cards.filter((c) => c.reviewed === true);
-const thin = reviewed.filter((c) => ids(cardLinks(c, cards, { rels: raw.rels })).length < 2);
-assert.ok(thin.length / reviewed.length < 0.05, `이어진 카드가 적은 카드 ${thin.length}장`);
+const none = reviewed.filter((c) => ids(cardLinks(c, cards, { rels: raw.rels })).length === 0);
+assert.ok(none.length / reviewed.length < 0.05, `이어진 카드가 없는 카드 ${none.length}장`);
 console.log('cardlinks ok');

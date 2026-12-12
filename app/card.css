@@ -392,7 +392,26 @@
           mask-image: linear-gradient(#000 82%, transparent);
 }
 
-/* 이어진 카드: 묶음(이어진 카드 / 그때 그곳 / 같은 때 다른 곳)마다 한 줄 제목 + 칩.
+/* 연표에서 이 때 보기(2026-12-12): 같은 때 다른 곳은 연표에서 본다 */
+.hcard-timeline {
+  display: flex; align-items: center; gap: 0.5em;
+  margin-top: calc(var(--w) * 0.05);
+  font-size: calc(var(--w) * 0.032) !important;
+  font-weight: 800 !important;
+  background: #fffaf0 !important;
+  box-shadow: 0 0 0 1.5px rgba(42, 36, 25, 0.18) inset;
+  border-radius: calc(var(--w) * 0.02) !important;
+  padding: 0.55em 0.9em 0.55em 0.7em !important;
+}
+.hcard-timeline:active { transform: scale(0.96); }
+.hcard-timeline-ic {
+  width: 1.2em; height: 1.2em; flex: none;
+  border-bottom: 0.18em solid currentColor;
+  background: radial-gradient(circle at 30% 70%, currentColor 0.16em, transparent 0.18em),
+              radial-gradient(circle at 70% 70%, currentColor 0.16em, transparent 0.18em);
+  opacity: 0.75;
+}
+/* 이어진 카드: 묶음(이어진 카드 / 그때 그곳)마다 한 줄 제목 + 칩.
    칩 왼쪽 색 띠 = 가는 카드의 종류 색(인물 주황, 사건 파랑, 나라 초록, 장소 황토) */
 .hcard-related { display: flex; flex-direction: column; gap: calc(var(--w) * 0.03); margin-top: calc(var(--w) * 0.05); }
 .hcard-related:empty { display: none; }

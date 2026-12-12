@@ -523,6 +523,11 @@
       {
         "to": "n-goguryeo",
         "rel": "ruled"
+      },
+      {
+        "to": "p-gwanggaeto",
+        "rel": "related",
+        "note": "광개토 대왕의 아들로, 아버지의 업적을 적은 광개토 대왕릉비를 세웠어요"
       }
     ],
     "tags": [
@@ -1223,6 +1228,16 @@
       {
         "to": "n-silla",
         "rel": "ruled"
+      },
+      {
+        "to": "p-gim-yusin",
+        "rel": "related",
+        "note": "김유신의 누이 문희와 혼인해, 김유신은 김춘추의 처남이에요. 둘이 힘을 합쳐 나라를 이끌었어요"
+      },
+      {
+        "to": "n-tang",
+        "rel": "related",
+        "note": "당나라와 손잡고 백제를 물리쳤어요"
       }
     ],
     "tags": [
@@ -1631,6 +1646,20 @@
       {
         "to": "n-silla",
         "rel": "ruled"
+      },
+      {
+        "to": "p-taejong-muyeol",
+        "rel": "related",
+        "note": "태종 무열왕의 맏아들이에요"
+      },
+      {
+        "to": "p-gim-yusin",
+        "rel": "related",
+        "note": "외삼촌 김유신의 도움을 받아 고구려를 무너뜨리고 삼국 통일을 이루었어요"
+      },
+      {
+        "to": "n-unified-silla",
+        "rel": "ruled"
       }
     ],
     "tags": [
@@ -1852,7 +1881,13 @@
         ]
       }
     ],
-    "links": [],
+    "links": [
+      {
+        "to": "n-tang",
+        "rel": "related",
+        "note": "당나라에 가서 화엄 불교를 공부하고 돌아왔어요"
+      }
+    ],
     "tags": [
       "era:nambuk",
       "page:korea"
@@ -1921,7 +1956,13 @@
         ]
       }
     ],
-    "links": [],
+    "links": [
+      {
+        "to": "p-wonhyo",
+        "rel": "related",
+        "note": "원효 스님의 아들이에요"
+      }
+    ],
     "tags": [
       "era:nambuk",
       "page:korea"
@@ -2222,7 +2263,13 @@
         ]
       }
     ],
-    "links": [],
+    "links": [
+      {
+        "to": "n-tang",
+        "rel": "related",
+        "note": "어려서 당나라에 유학해 글솜씨로 이름을 날렸어요"
+      }
+    ],
     "tags": [
       "era:nambuk",
       "song:40",
@@ -3311,7 +3358,13 @@
         ]
       }
     ],
-    "links": [],
+    "links": [
+      {
+        "to": "p-dangun",
+        "rel": "related",
+        "note": "일연이 쓴 『삼국유사』에 단군 이야기가 실려 있어요"
+      }
+    ],
     "tags": [
       "era:goryeo",
       "song:100",
@@ -4150,6 +4203,16 @@
       {
         "to": "n-joseon",
         "rel": "ruled"
+      },
+      {
+        "to": "p-taejo",
+        "rel": "related",
+        "note": "태조 이성계의 다섯째 아들이에요"
+      },
+      {
+        "to": "p-sejong",
+        "rel": "related",
+        "note": "세종 대왕의 아버지예요"
       }
     ],
     "tags": [
@@ -5609,7 +5672,13 @@
         ]
       }
     ],
-    "links": [],
+    "links": [
+      {
+        "to": "p-i-i",
+        "rel": "related",
+        "note": "학자 이이(율곡)의 어머니예요"
+      }
+    ],
     "tags": [
       "era:joseon1",
       "song:100",
@@ -7462,7 +7531,13 @@
         ]
       }
     ],
-    "links": [],
+    "links": [
+      {
+        "to": "p-jeongjo",
+        "rel": "related",
+        "note": "정조 임금 때 관리로 일했어요"
+      }
+    ],
     "tags": [
       "era:joseon2",
       "song:100",
@@ -8065,6 +8140,11 @@
       {
         "to": "l-gyeongbokgung",
         "rel": "built"
+      },
+      {
+        "to": "p-gojong",
+        "rel": "related",
+        "note": "고종 임금의 아버지로, 어린 아들 대신 나라 일을 이끌었어요"
       }
     ],
     "tags": [
@@ -8344,6 +8424,11 @@
         "to": "e-daehan-empire-1897",
         "rel": "honored_in",
         "note": "1895년에 세상을 떠났고, 1897년 대한제국을 세울 때 '황후'로 올려짐"
+      },
+      {
+        "to": "p-gojong",
+        "rel": "related",
+        "note": "고종 임금의 왕비예요"
       }
     ],
     "tags": [
@@ -14991,11 +15076,6 @@
         "to": "p-jesus",
         "rel": "related",
         "note": "예수를 따르는 그리스도교를 받아들였어요"
-      },
-      {
-        "to": "p-constantine-1",
-        "rel": "related",
-        "note": "비슷한 무렵 그리스도교를 받아들인 로마 황제예요"
       }
     ],
     "tags": [
@@ -16830,11 +16910,6 @@
           "title": "Royal Museums Greenwich 「Charles Darwin」",
           "url": "https://www.rmg.co.uk/stories/topics/charles-darwin-one-britains-most-celebrated-naturalists"
         }
-      },
-      {
-        "to": "p-abraham-lincoln",
-        "rel": "related",
-        "note": "링컨과 같은 날(1809년 2월 12일) 태어났어요"
       }
     ],
     "tags": [
@@ -17981,11 +18056,6 @@
       {
         "to": "n-kingdom-of-england",
         "rel": "from"
-      },
-      {
-        "to": "p-cervantes",
-        "rel": "related",
-        "note": "『돈키호테』를 쓴 세르반테스와 같은 해(1616년)에 세상을 떠났어요"
       }
     ],
     "tags": [

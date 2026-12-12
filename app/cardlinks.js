@@ -1,13 +1,14 @@
 // 카드 하나에서 다른 카드로 넘나드는 길(이어진 카드). 순수 함수(시험: node app/cardlinks.test.mjs).
 // 2026-12-08 결정: 사람·사실 관계는 카드 links(저장), 때·곳 연결은 계산.
-// 묶음 세 개:
-//   1) rel   '이어진 카드'      저장된 links + 남이 나를 가리킨 back (관계 말 그대로)
-//   2) here  '그때 그곳'(나라 '이 땅에서', 장소 '이곳 둘레')        그때 가까이 있던 나라, 지금의 나라, 같은 때 같은 지역의 인물·사건(장소는 가까운 곳)
-//   3) world '같은 때 다른 곳'  다른 지역마다 하나(인물 먼저), 우리나라가 아니면 우리나라를 먼저
-// 말은 데이터로 참인 것만 쓴다: 둘 다 해가 적혀 있으면 '같은 때', 시대 꼬리표만 같으면 '같은 시대'.
+// 2026-12-12 결정: 같은 때라는 이유만으로 잇는 칩은 뺀다(흐름이 없는 연결이 개연성을 떨어뜨림).
+//   같은 때 다른 곳은 카드의 '연표에서 이 때 보기' 단추가 맡는다. 삼국 통일처럼 흐름이 있는 것은 저장된 links로.
+// 묶음 두 개:
+//   1) rel   '이어진 카드'  저장된 links + 남이 나를 가리킨 back (관계 말 그대로)
+//   2) here  '그때 그곳'(나라 '이 땅에서', 장소 '이곳 둘레')
+//            그때 가까이 있던 나라, 지금의 나라, 장소는 가까운 곳, 나라는 지금 이 땅의 장소·옛 나라·사람·일,
+//            옛 나라는 같은 때 이웃 나라. 때만 같은 인물·사건 칩(같은 때 살았어요 등)과 '같은 시대예요'는 없다.
 
 import { cardSpan } from './cardsdata.js';
-import { relatedWindow } from './related.js';
 
 export const REGION_KO = {
   korea: '우리나라', 'east-asia': '동아시아', 'south-asia': '남·동남아시아', 'middle-east': '서아시아',
@@ -17,9 +18,8 @@ const FALLBACK_RELS = {};
 // now_in은 카드 자리(where) 기준이라 인물은 '활동한 곳', 사건은 '일어난 곳'으로 말한다
 const NOW_WORD = { nation: '지금은 이 나라', person: '활동한 곳은 지금', event: '일어난 곳은 지금', place: '지금은 이 나라에' };
 const HERE_TITLE = { nation: '이 땅에서', place: '이곳 둘레' };
-const TYPE_ORDER = { person: 0, event: 1, nation: 2 };
 const ALIVE_FROM = 1900;
-const MAX = { rel: 8, nation: 2, people: 3, events: 3, near: 4, world: 3 };
+const MAX = { rel: 8, nation: 2, near: 4 };
 
 /** 카드에 적힌 해(시대 꼬리표로 짐작한 것 말고) */
 function ownSpan(c) {
@@ -31,9 +31,6 @@ function ownSpan(c) {
   if (c.type === 'person' && ok(w.from) && w.to == null && w.from >= ALIVE_FROM) return [w.from, new Date().getFullYear()];
   if (c.type === 'person' && !(ok(w.from) && ok(w.to))) return null;
   return cardSpan({ when: w }, {});
-}
-function eraTags(c) {
-  return (Array.isArray(c && c.tags) ? c.tags : []).filter((t) => typeof t === 'string' && t.startsWith('era:'));
 }
 function hasPoint(c) {
   return !!(c && c.where && Number.isFinite(c.where.lat) && Number.isFinite(c.where.lng));
@@ -51,7 +48,6 @@ export function distKm(a, b) {
 export function overlap(a, b) {
   return Math.min(a[1], b[1]) - Math.max(a[0], b[0]);
 }
-const mid = (s) => (s[0] + s[1]) / 2;
 const regionOf = (c) => (c && c.where && c.where.region) || null;
 
 /** 해 순서로 늘어놓고 n개를 고루(처음·끝 포함) 고른다. 해 없는 카드는 뒤에 */
@@ -106,11 +102,10 @@ export function cardLinks(card, all, o = {}) {
   if (rel.length) groups.push({ key: 'rel', title: '이어진 카드', items: rel });
 
   const span = ownSpan(card);
-  const eras = eraTags(card);
   const region = regionOf(card);
   const here = [];
 
-  // 2-1) 그때 가까이 있던 나라(해가 적힌 옛 나라만). 나라 카드면 건너뛴다(아래 '같은 때 다른 곳'에서)
+  // 2-1) 그때 가까이 있던 나라(해가 적힌 옛 나라만). 나라 카드는 아래에서 따로
   if (span && card.type !== 'nation') {
     const ns = list.filter((c) => c.type === 'nation' && ok(c) && regionOf(c) === region && ownSpan(c)
       && overlap(ownSpan(c), span) >= 0 && distKm(card, c) <= 1500)
@@ -148,68 +143,16 @@ export function cardLinks(card, all, o = {}) {
     else for (const c of onLand('nation')) here.push(item(c, '옛날 이 땅에 있던 나라'));
     for (const c of onLand('person')) here.push(item(c, '이 땅에서 살았어요'));
     for (const c of onLand('event')) here.push(item(c, '이 땅에서 일어났어요'));
-    // 옛 나라: 같은 지역에서 그때 있던 이웃 나라·인물·사건(나라 사람이라고는 말하지 않는다). 지금 나라(iso)는 위로 충분
+    // 옛 나라: 같은 지역에서 그때 있던 이웃 나라. 지금 나라(iso)는 위로 충분
     if (span && !card.iso) {
       const same = (c) => ok(c) && regionOf(c) === region && ownSpan(c) && overlap(ownSpan(c), span) >= 0;
       const ns = list.filter((c) => c.type === 'nation' && same(c) && distKm(card, c) <= 1500)
         .sort((a, b) => distKm(card, a) - distKm(card, b));
       for (const c of ns.slice(0, MAX.nation)) here.push(item(c, '같은 때 있던 나라'));
-      const ps = list.filter((c) => c.type === 'person' && same(c) && distKm(card, c) <= 1000)
-        .sort((a, b) => distKm(card, a) - distKm(card, b));
-      for (const c of ps.slice(0, MAX.people)) here.push(item(c, '그때 살았어요'));
-      const es = list.filter((c) => c.type === 'event' && same(c) && distKm(card, c) <= 600)
-        .sort((a, b) => distKm(card, a) - distKm(card, b));
-      for (const c of es.slice(0, MAX.events)) here.push(item(c, '그때 일어났어요'));
     }
-  } else if (span) {
-    // 인물·사건: 같은 지역, 해가 겹치는 인물·사건
-    const single = span[0] === span[1];
-    const win = single ? relatedWindow(span[0]) : 0;
-    const same = (c) => ok(c) && regionOf(c) === region && ownSpan(c);
-    const people = list.filter((c) => c.type === 'person' && same(c) && overlap(ownSpan(c), span) >= 0)
-      .sort((a, b) => overlap(ownSpan(b), span) - overlap(ownSpan(a), span) || distKm(card, a) - distKm(card, b));
-    const pWord = card.type === 'person' ? '같은 때 살았어요' : '그때 살았어요';
-    for (const c of people.slice(0, MAX.people)) here.push(item(c, pWord));
-    const events = list.filter((c) => c.type === 'event' && same(c)
-      && (single ? Math.abs(mid(ownSpan(c)) - span[0]) <= win : overlap(ownSpan(c), span) >= 0))
-      .sort((a, b) => distKm(card, a) - distKm(card, b) || Math.abs(mid(ownSpan(a)) - mid(span)) - Math.abs(mid(ownSpan(b)) - mid(span)));
-    const eWord = card.type === 'person' ? '살았을 때 일어났어요' : '비슷한 때 일어났어요';
-    for (const c of events.slice(0, MAX.events)) {
-      const exact = card.type === 'event' && ownSpan(c)[0] === span[0];
-      here.push(item(c, exact ? '같은 해에 일어났어요' : eWord));
-    }
-  } else if (eras.length) {
-    // 해가 없으면 같은 시대 꼬리표끼리
-    const same = list.filter((c) => (c.type === 'person' || c.type === 'event') && ok(c) && eraTags(c).some((t) => eras.includes(t)))
-      .sort((a, b) => distKm(card, a) - distKm(card, b));
-    for (const c of same.slice(0, MAX.people)) here.push(item(c, '같은 시대예요'));
   }
   if (here.length) groups.push({ key: 'here', title: HERE_TITLE[card.type] || '그때 그곳', items: here });
 
-  // 3) 같은 때 다른 곳: 해가 적힌 카드끼리만
-  if (span) {
-    const single = span[0] === span[1];
-    const win = single ? relatedWindow(span[0]) : 0;
-    const cands = list.filter((c) => c.type !== 'place' && ok(c) && regionOf(c) && regionOf(c) !== region && ownSpan(c))
-      .map((c) => {
-        const s = ownSpan(c);
-        const ov = overlap(s, span);
-        const gap = Math.abs(mid(s) - mid(span));
-        return { c, ov, gap, exact: ov >= 0 };
-      })
-      .filter((x) => x.exact || (single && x.gap <= win))
-      .sort((a, b) => TYPE_ORDER[a.c.type] - TYPE_ORDER[b.c.type] || a.gap - b.gap);
-    const order = [];
-    if (region !== 'korea') order.push('korea');
-    for (const x of cands) if (!order.includes(regionOf(x.c))) order.push(regionOf(x.c));
-    const world = [];
-    for (const r of order) {
-      if (world.length >= MAX.world) break;
-      const x = cands.find((y) => regionOf(y.c) === r && !used.has(y.c.id));
-      if (x) world.push(item(x.c, `${x.exact ? '같은 때' : '비슷한 때'} ${REGION_KO[r] || r}`));
-    }
-    if (world.length) groups.push({ key: 'world', title: '같은 때 다른 곳', items: world });
-  }
   return groups;
 }
 

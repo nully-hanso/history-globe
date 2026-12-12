@@ -645,6 +645,7 @@ function ensureCardBox() {
     // 그림 없는 카드의 빈 자리: 인물은 실루엣, 나라는 시대 지도 조각(카드 모아보기와 같게)
     placeholder: (c) => (c.type === 'person' ? silhouetteSvg() : c.type === 'nation' && nationMapOf(c.id) ? nationMapEl(c.id, { caption: true }) : null),
     onGlobe: (c) => { location.href = `index.html?view=globe&card=${encodeURIComponent(c.id)}`; },
+    onTimeline: (c) => { location.href = `index.html?view=list&card=${encodeURIComponent(c.id)}`; },
     onShow: () => {},
     // 나라 카드: 아래에 '옛날에는 어땠을까?' 시대 지도(퀴즈에만 있던 것)
     extra: (c) => {
