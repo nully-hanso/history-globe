@@ -273,7 +273,7 @@ export function createPanel(root) {
     setText(el.influence, c.influence);
     setText(el.text, c.peek ? '' : c.text);
     setText(el.note, c.note);
-    renderActions(c.actions);
+    renderActions(c.actions, c.peek);
     const same = c.key != null && c.key === lastKey;
     lastKey = c.key != null ? c.key : null;
     if (!same) {
@@ -308,23 +308,37 @@ export function createPanel(root) {
     peekEl.hidden = !node;
   }
   // 글 아래 큰 단추 줄(없으면 숨김). 요소가 없으면 글 바로 뒤에 만든다
+  // 2026-12-12 사용자: 작은 카드에서 '큰 카드로 보기'가 글 아래에 있어 내려야 보여 불편 →
+  //   작은 카드가 있으면 주 단추(primary)는 작은 카드 안 글 위(이름·때 바로 아래)로, 나머지 단추는 그대로 글 아래
   let actionsEl = root.querySelector('.panel-actions');
-  function renderActions(list) {
+  const topEl = document.createElement('div');
+  topEl.className = 'panel-actions peek-acts';
+  topEl.hidden = true;
+  function actionBtn(a) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = a.primary ? 'panel-action primary' : 'panel-action';
+    b.textContent = a.label;
+    b.addEventListener('click', a.onClick);
+    return b;
+  }
+  function renderActions(list, peekNode) {
     if (!actionsEl) {
       actionsEl = document.createElement('div');
       actionsEl.className = 'panel-actions';
       el.text.after(actionsEl);
     }
+    const all = list || [];
+    const peekText = peekNode && peekNode.querySelector('.peek-text');
+    const top = peekText ? all.filter((a) => a.primary) : [];
+    const rest = all.filter((a) => !top.includes(a));
+    topEl.replaceChildren(...top.map(actionBtn));
+    topEl.hidden = !top.length;
+    if (top.length) peekText.before(topEl);
+    else topEl.remove();
     actionsEl.textContent = '';
-    actionsEl.hidden = !list || !list.length;
-    for (const a of list || []) {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = a.primary ? 'panel-action primary' : 'panel-action';
-      b.textContent = a.label;
-      b.addEventListener('click', a.onClick);
-      actionsEl.appendChild(b);
-    }
+    actionsEl.hidden = !rest.length;
+    for (const a of rest) actionsEl.appendChild(actionBtn(a));
   }
   let fadeTimer = 0;
   root.addEventListener('animationend', () => root.classList.remove('fade'));

@@ -117,6 +117,8 @@
 .cbrel-n { line-height: 1.2; }
 .cbrel-w { font-size: 12px; font-weight: 600; line-height: 1.2; opacity: 0.7; margin-top: 1px; }
 .cbacts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+/* 카드 열기: 이름·때 아래, 글 위(2026-12-12) */
+.cbopen { display: inline-flex; align-items: center; margin: 2px 0 14px; }
 .cbacts a.cardbox-btn { display: inline-flex; align-items: center; text-decoration: none; }
 
 .cbnav {
@@ -256,7 +258,7 @@
 .cbrel:active { background: var(--hg-paper-2); }
 .cbacts .cardbox-btn { background: var(--hg-paper-2); color: var(--hg-ink); }
 .cbacts .cardbox-btn:active { background: var(--hg-paper-line); }
-.cbacts .cardbox-btn.primary { background: var(--hg-ju); color: var(--hg-on-ju); }
+.cbacts .cardbox-btn.primary, .cbopen.cardbox-btn.primary { background: var(--hg-ju); color: var(--hg-on-ju); }
 .cbnav { background: rgba(42, 36, 25, 0.5); color: var(--hg-paper); border-radius: var(--hg-r-m); }
 .cbquiz-got { color: var(--hg-ju-ink); }
 /* 거르개: 보기 바꾸기와 같은 말 */

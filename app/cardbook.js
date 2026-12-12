@@ -396,6 +396,12 @@ function renderInfo(c) {
   box.append(checkButton(c.id, 'cbinfo-check')); // 관리자만 보임
   const meta = metaLine(c);
   if (meta) box.append(el('p', 'cbinfo-meta', meta));
+  // 2026-12-12 사용자: '카드 열기'가 글 아래에 있어 내려야 보여 불편 → 이름·때 바로 아래, 글 위로.
+  // 나머지 단추(지구본·연표에서 보기, 퀴즈)는 그대로 글 아래
+  const openBtn = el('button', 'cardbox-btn primary cbopen', '카드 열기');
+  openBtn.type = 'button';
+  openBtn.addEventListener('click', () => openBig(c, stagePicEl() || openBtn));
+  box.append(openBtn);
 
   // 가린 말: 작은 카드(cardpeek)와 같은 방식·같은 기록
   const hidden = Array.isArray(c.hidden) ? c.hidden : [];
@@ -432,10 +438,6 @@ function renderInfo(c) {
   box.append(relRow);
 
   const acts = el('div', 'cbacts');
-  const openBtn = el('button', 'cardbox-btn primary', '카드 열기');
-  openBtn.type = 'button';
-  openBtn.addEventListener('click', () => openBig(c, stagePicEl() || openBtn));
-  acts.append(openBtn);
   const w = c.where;
   if (w && Number.isFinite(w.lat) && Number.isFinite(w.lng)) {
     acts.append(linkBtn('지구본에서 보기', `index.html?view=globe&card=${encodeURIComponent(c.id)}`));
