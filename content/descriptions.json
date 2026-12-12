@@ -3,7 +3,7 @@
     "qid": "Q28405",
     "name_ko": "고조선",
     "period": "기원전 2333년(전해지는 해) ~ 기원전 108년",
-    "kid_text": "우리 역사에서 처음 세워진 나라예요. 곰이 쑥과 마늘을 먹고 사람이 되어 단군왕검을 낳았다는 건국 이야기가 전해져요. 고조선이 있던 곳에서는 청동으로 만든 칼과 커다란 돌무덤인 고인돌이 많이 발견돼요.",
+    "kid_text": "우리 역사에서 처음 세워진 나라예요. 곰이 쑥과 마늘을 먹고 사람이 되어 단군왕검을 낳았다는 건국 이야기가 전해져요. 고조선이 있던 곳에서는 청동으로 만든 칼과 커다란 돌무덤인 고인돌이 많이 발견돼요. 기원전 108년 한나라 군대의 공격을 받아 무너졌어요.",
     "wiki_ko": "https://ko.wikipedia.org/wiki/고조선",
     "influence_note": null,
     "reviewed": true,
@@ -21,22 +21,26 @@
         "note": "중심지를 대동강(평양)으로 보는 설, 요동으로 보는 설, 옮겨 갔다고 보는 설이 있어요"
       }
     ],
-    "review_note": "기원전 2333년은 『삼국유사』가 인용한 『고기』의 연대를 『동국통감』 등이 서기로 환산해 전하는 해예요. 고고학으로 확인된 해가 아니라서 '(전해지는 해)'를 그대로 둡니다.",
+    "review_note": "1단계에서 미룬 고조선↔한나라 흐름 링크를 이었어요. 대백과 「우거왕」: 기원전 109년 한나라가 쳐들어왔고 기원전 108년 왕검성이 함락되어 고조선이 멸망. 링크 이유를 본문 마지막 문장에 넣었어요. (2026-12-12 23묶음(5단계 남은 링크))",
     "evidence": [
       {
         "title": "고조선",
-        "publisher": "한국학중앙연구원 한국민족문화대백과사전",
-        "url": "https://encykorea.aks.ac.kr/Article/E0003937"
+        "url": "https://encykorea.aks.ac.kr/Article/E0003937",
+        "publisher": "한국학중앙연구원 한국민족문화대백과사전"
       },
       {
         "title": "단군 신화",
-        "publisher": "한국학중앙연구원 한국민족문화대백과사전",
-        "url": "https://encykorea.aks.ac.kr/Article/E0013553"
+        "url": "https://encykorea.aks.ac.kr/Article/E0013553",
+        "publisher": "한국학중앙연구원 한국민족문화대백과사전"
       },
       {
         "title": "주요사업 소개 — 한국 고중세사 연구",
-        "publisher": "동북아역사재단",
-        "url": "https://www.nahf.or.kr/web/portal/contents/AA010101"
+        "url": "https://www.nahf.or.kr/web/portal/contents/AA010101",
+        "publisher": "동북아역사재단"
+      },
+      {
+        "title": "한국민족문화대백과사전 「우거왕」",
+        "url": "https://encykorea.aks.ac.kr/Article/E0039783"
       }
     ]
   },
