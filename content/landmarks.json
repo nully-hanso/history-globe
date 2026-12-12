@@ -2433,5 +2433,1616 @@
     ],
     "reviewed": true,
     "check": "2026-12-09 검토: 사실 확인해 공개."
+  },
+  {
+    "id": "haeinsa-janggyeong-panjeon",
+    "name": "해인사 장경판전",
+    "place": "대한민국 합천",
+    "iso": "KR",
+    "region": "korea",
+    "lat": 35.802,
+    "lon": 128.099,
+    "kind": "built",
+    "year": 1488,
+    "yearText": "1488년 무렵",
+    "yearBasis": "지금 건물을 다시 지은 해(기와의 '홍치원년' 글자). 처음 지은 해는 알려지지 않았어요",
+    "fact": "대장경판 81,258장을 보관해요",
+    "note": "팔만대장경 나무판을 지키려고 지은 건물이에요",
+    "line": "고려 사람들이 새긴 팔만대장경 나무판을 보관하는 해인사의 건물이에요. 창문 크기를 위아래로 다르게 내서 바람이 저절로 드나들게 했어요. 바닥에는 숯과 소금, 석회를 다져 넣어 습기를 빨아들이게 했어요. 그래서 나무판이 500년 넘게 상하지 않았어요.",
+    "sources": [
+      {
+        "title": "UNESCO World Heritage Centre 「Haeinsa Temple Janggyeong Panjeon」",
+        "url": "https://whc.unesco.org/en/list/737/"
+      },
+      {
+        "title": "한국민족문화대백과사전 「합천 해인사 장경판전」",
+        "url": "https://encykorea.aks.ac.kr/Article/E0062725"
+      },
+      {
+        "title": "국가유산포털 유네스코 등재유산 「해인사 장경판전」",
+        "url": "https://www.heritage.go.kr/heri/html/HtmlPage.do?pg=/unesco/Heritage/Heritage_02.jsp&pageNo=1_2_2_0"
+      }
+    ],
+    "reviewed": true,
+    "check": "UNESCO #737(1995, iv·vi), 국가유산포털, 한국민족문화대백과사전으로 81,258장·1237~1248년·1488년 중건·창문과 바닥 구조를 확인했어요."
+  },
+  {
+    "id": "jongmyo",
+    "name": "종묘",
+    "place": "대한민국 서울",
+    "iso": "KR",
+    "region": "korea",
+    "lat": 37.575,
+    "lon": 126.994,
+    "kind": "built",
+    "year": 1394,
+    "yearText": "1394~1395년",
+    "yearBasis": "태조가 한양으로 도읍을 옮긴 뒤 짓기 시작한 해(1395년 완공, 임진왜란 뒤 1608년 다시 지음)",
+    "fact": "왕과 왕비 49분의 신주를 모신 정전",
+    "note": "조선 태조가 지었어요",
+    "line": "조선의 왕과 왕비를 모시고 제사를 지내던 왕실 사당이에요. 태조가 한양으로 도읍을 옮긴 뒤 1395년에 다 지었어요. 정전에는 방 19칸에 왕과 왕비 49분의 신주(이름을 적은 나무패)가 모셔져 있어요. 지금도 해마다 5월에 음악과 춤이 어우러진 종묘제례를 지내요.",
+    "sources": [
+      {
+        "title": "UNESCO World Heritage Centre 「Jongmyo Shrine」",
+        "url": "https://whc.unesco.org/en/list/738/"
+      },
+      {
+        "title": "한국민족문화대백과사전 「종묘」",
+        "url": "https://encykorea.aks.ac.kr/Article/E0052928"
+      },
+      {
+        "title": "국가유산포털 유네스코 등재유산 「종묘」",
+        "url": "https://www.heritage.go.kr/heri/html/HtmlPage.do?pg=/unesco/Heritage/Heritage_03.jsp&pageNo=1_2_2_0"
+      }
+    ],
+    "reviewed": true,
+    "check": "UNESCO #738(1995, iv), 국가유산포털, 한국민족문화대백과사전으로 1394~1395년, 정전 19칸·49분, 영녕전 16칸·34분, 1608년 중건, 5월 종묘제례를 확인했어요."
+  },
+  {
+    "id": "changdeokgung",
+    "name": "창덕궁",
+    "place": "대한민국 서울",
+    "iso": "KR",
+    "region": "korea",
+    "lat": 37.579,
+    "lon": 126.991,
+    "kind": "built",
+    "year": 1405,
+    "yearText": "1405년",
+    "yearBasis": "태종이 경복궁을 돕는 궁궐로 지은 해",
+    "fact": "임금이 258년 동안 주로 머문 궁궐",
+    "note": "조선 태종이 지었어요",
+    "line": "조선의 태종이 1405년에 지은 궁궐이에요. 산과 언덕의 생김새를 그대로 살려 건물을 앉혔어요. 1610년부터 258년 동안 임금이 주로 머문 궁궐이었어요. 뒤뜰 정원인 후원에는 300살이 넘은 나무가 많아요.",
+    "sources": [
+      {
+        "title": "UNESCO World Heritage Centre 「Changdeokgung Palace Complex」",
+        "url": "https://whc.unesco.org/en/list/816/"
+      },
+      {
+        "title": "한국민족문화대백과사전 「창덕궁」",
+        "url": "https://encykorea.aks.ac.kr/Article/E0055378"
+      },
+      {
+        "title": "국가유산포털 유네스코 등재유산 「창덕궁」",
+        "url": "https://www.heritage.go.kr/heri/html/HtmlPage.do?pg=/unesco/Heritage/Heritage_04.jsp&pageNo=1_2_2_0"
+      }
+    ],
+    "reviewed": true,
+    "check": "UNESCO #816(1997, ii·iii·iv), 국가유산포털, 한국민족문화대백과사전으로 1405년, 1610~1868년 으뜸 궁궐, 돈화문 1412년, 낙선재, 300년 넘은 나무·600살 다래나무를 확인했어요."
+  },
+  {
+    "id": "dolmen-sites",
+    "name": "고창·화순·강화 고인돌",
+    "place": "대한민국 강화·고창·화순",
+    "iso": "KR",
+    "region": "korea",
+    "lat": 37.773,
+    "lon": 126.437,
+    "kind": "built",
+    "year": -1200,
+    "yearText": "청동기 시대(지금부터 약 3,000~2,000년 전)",
+    "yearBasis": "한국 고인돌을 만든 때(한국민족문화대백과사전 「고인돌」, 자료마다 폭이 달라요)",
+    "fact": "고창·화순·강화에 1,200기 넘게",
+    "note": "청동기 시대 사람들이 만들었어요",
+    "line": "청동기 시대 사람들이 커다란 돌을 옮겨 만든 무덤이에요. 고창·화순·강화 세 곳에 고인돌이 1,200기 넘게 모여 있어요. 위에 얹은 덮개돌은 아주 무거운 큰 바위예요. 화순에서는 돌을 떼어 내던 곳도 찾았어요.",
+    "sources": [
+      {
+        "title": "UNESCO World Heritage Centre 「Gochang, Hwasun and Ganghwa Dolmen Sites」",
+        "url": "https://whc.unesco.org/en/list/977/"
+      },
+      {
+        "title": "국가유산포털 유네스코 등재유산 「고창ㆍ화순ㆍ강화 고인돌 유적」",
+        "url": "https://www.heritage.go.kr/heri/html/HtmlPage.do?pg=/unesco/Heritage/Heritage_07.jsp&pageNo=1_2_2_0"
+      },
+      {
+        "title": "한국민족문화대백과사전 「고인돌」",
+        "url": "https://encykorea.aks.ac.kr/Article/E0003901"
+      },
+      {
+        "title": "koreacharts 「Dolmen in Bugeun-ri」(좌표)",
+        "url": "https://info.koreacharts.com/tour/en/586575/contents.html"
+      }
+    ],
+    "reviewed": true,
+    "check": "UNESCO #977(2000, iii), 국가유산포털(고창 447·화순 596·강화 160여 기), 한국민족문화대백과사전으로 확인했어요. 부근리 덮개돌 무게(약 53톤)는 국가유산청 자료로 확인되지 않아 숫자 없이 썼어요. 핀은 강화 부근리(좌표는 관광 자료)."
+  },
+  {
+    "id": "jeju-volcanic-island",
+    "name": "제주 화산섬과 용암동굴",
+    "place": "대한민국 제주",
+    "iso": "KR",
+    "region": "korea",
+    "lat": 33.459,
+    "lon": 126.942,
+    "kind": "nature",
+    "fact": "한라산 높이 1,950m · 오름 약 360개",
+    "note": "약 180만 년 전부터 이어진 화산 활동으로 생겼어요",
+    "line": "제주도는 약 180만 년 전부터 화산이 여러 번 터져서 만들어진 섬이에요. 세계유산은 한라산, 성산일출봉, 거문오름 용암동굴계 세 곳이에요. 용암이 흘러간 자리에는 만장굴 같은 긴 동굴이 생겼어요. 제주에는 작은 화산인 오름이 약 360개나 있어요.",
+    "sources": [
+      {
+        "title": "UNESCO World Heritage Centre 「Jeju Volcanic Island and Lava Tubes」",
+        "url": "https://whc.unesco.org/en/list/1264/"
+      },
+      {
+        "title": "국가유산포털 유네스코 등재유산 「제주 화산섬과 용암동굴」",
+        "url": "https://www.heritage.go.kr/heri/html/HtmlPage.do?pg=/unesco/Heritage/Heritage_08.jsp&pageNo=1_2_2_0"
+      },
+      {
+        "title": "Wikipedia 「Seongsan Ilchulbong」",
+        "url": "https://en.wikipedia.org/wiki/Seongsan_Ilchulbong"
+      }
+    ],
+    "reviewed": true,
+    "check": "UNESCO #1264(2007, vii·viii, 자연유산), 국가유산포털로 180만 년, 성산일출봉 179m·12만~5만 년 전, 거문오름 동굴들, 오름 약 360개를 확인했어요. 한라산 1,950m는 UNESCO 설명. 핀은 성산일출봉."
+  },
+  {
+    "id": "joseon-royal-tombs",
+    "name": "조선 왕릉",
+    "place": "대한민국 구리 등 18곳",
+    "iso": "KR",
+    "region": "korea",
+    "lat": 37.623,
+    "lon": 127.132,
+    "kind": "built",
+    "year": 1408,
+    "yearText": "1408~1966년",
+    "yearBasis": "첫 왕릉인 태조의 건원릉부터 마지막 왕릉까지(UNESCO)",
+    "fact": "18곳에 흩어진 왕릉 40기",
+    "note": "조선 왕실이 500년 넘게 만들었어요",
+    "line": "조선의 왕과 왕비가 잠든 무덤으로, 18곳에 흩어진 40기가 세계유산이에요. 1408년 태조의 건원릉부터 500년 넘게 이어서 만들었어요. 경기도 구리의 동구릉에는 왕릉 9곳이 모여 있어요. 지금도 해마다 왕릉에서 제사를 지내요.",
+    "sources": [
+      {
+        "title": "UNESCO World Heritage Centre 「Royal Tombs of the Joseon Dynasty」",
+        "url": "https://whc.unesco.org/en/list/1319/"
+      },
+      {
+        "title": "국가유산포털 유네스코 등재유산 「조선왕릉」",
+        "url": "https://www.heritage.go.kr/heri/html/HtmlPage.do?pg=/unesco/Heritage/Heritage_09.jsp&pageNo=1_2_2_0"
+      },
+      {
+        "title": "한국민족문화대백과사전 「구리 동구릉」",
+        "url": "https://encykorea.aks.ac.kr/Article/E0016240"
+      },
+      {
+        "title": "Wikipedia 「Donggureung」",
+        "url": "https://en.wikipedia.org/wiki/Donggureung"
+      }
+    ],
+    "reviewed": true,
+    "check": "UNESCO #1319(2009, iii·iv·vi; 40기 18곳, 1408~1966), 국가유산포털, 한국민족문화대백과사전 「구리 동구릉」으로 확인했어요. 국가유산포털 영상은 44기라고 말해 출처가 엇갈려요(UNESCO 40기를 따름). 핀은 동구릉."
+  },
+  {
+    "id": "hahoe-yangdong",
+    "name": "하회마을과 양동마을",
+    "place": "대한민국 안동·경주",
+    "iso": "KR",
+    "region": "korea",
+    "lat": 36.539,
+    "lon": 128.517,
+    "kind": "built",
+    "year": 1400,
+    "yearText": "14~15세기에 생기기 시작",
+    "yearBasis": "마을이 자리 잡기 시작한 때(UNESCO). 지금 모습은 18~19세기",
+    "fact": "두 마을은 약 90km 떨어져 있어요",
+    "note": "양반 집안들이 대대로 모여 살았어요",
+    "line": "조선의 양반 집안이 대대로 모여 살아온 마을 두 곳이에요. 안동 하회마을은 낙동강이 마을을 S자로 휘감아 돌아요. 경주 양동마을은 산기슭에 자리 잡았어요. 두 마을의 옛집과 살아가는 모습이 지금도 거의 그대로 남아 있어요.",
+    "sources": [
+      {
+        "title": "UNESCO World Heritage Centre 「Historic Villages of Korea: Hahoe and Yangdong」",
+        "url": "https://whc.unesco.org/en/list/1324/"
+      },
+      {
+        "title": "국가유산포털 유네스코 등재유산 「한국의 역사마을: 하회와 양동」",
+        "url": "https://www.heritage.go.kr/heri/html/HtmlPage.do?pg=/unesco/Heritage/Heritage_10.jsp&pageNo=1_2_2_0"
+      },
+      {
+        "title": "한국민족문화대백과사전 「안동 하회마을」",
+        "url": "https://encykorea.aks.ac.kr/Article/E0034689"
+      },
+      {
+        "title": "Wikipedia 「Hahoe Folk Village」",
+        "url": "https://en.wikipedia.org/wiki/Hahoe_Folk_Village"
+      }
+    ],
+    "reviewed": true,
+    "check": "UNESCO #1324(2010, iii·iv), 국가유산포털, 한국민족문화대백과사전 「안동 하회마을」로 S자 물길, 90km, 하회탈 국보, 류성룡, 만송정을 확인했어요. 양동마을 가문 이름은 열어 본 자료에 없어 쓰지 않았어요. 핀은 하회."
+  },
+  {
+    "id": "namhansanseong",
+    "name": "남한산성",
+    "place": "대한민국 광주(경기)",
+    "iso": "KR",
+    "region": "korea",
+    "lat": 37.479,
+    "lon": 127.181,
+    "kind": "built",
+    "year": 1624,
+    "yearText": "1624~1626년",
+    "yearBasis": "지금 성벽을 다시 쌓은 때(처음 흔적은 673년 신라 주장성)",
+    "fact": "성벽 약 12km · 성문 4개",
+    "note": "위급할 때 임시 수도로 쓰려고 쌓았어요",
+    "line": "위급할 때 임금과 백성이 피하려고 산 위에 쌓은 성이에요. 1636년 청나라가 쳐들어오자 인조가 이곳으로 피했어요. 성벽을 모두 이으면 약 12km이고, 성 안에는 지금도 사람들이 사는 마을이 있어요.",
+    "sources": [
+      {
+        "title": "UNESCO World Heritage Centre 「Namhansanseong」",
+        "url": "https://whc.unesco.org/en/list/1439/"
+      },
+      {
+        "title": "국가유산포털 유네스코 등재유산 「남한산성」",
+        "url": "https://www.heritage.go.kr/heri/html/HtmlPage.do?pg=/unesco/Heritage/Heritage_11.jsp&pageNo=1_2_2_0"
+      },
+      {
+        "title": "한국민족문화대백과사전 「남한산성」",
+        "url": "https://encykorea.aks.ac.kr/Article/E0012258"
+      },
+      {
+        "title": "Wikipedia 「Namhansanseong」",
+        "url": "https://en.wikipedia.org/wiki/Namhansanseong"
+      },
+      {
+        "title": "국가유산포털 「한국의 세계유산」 목록(등재연도)",
+        "url": "https://www.heritage.go.kr/heri/html/HtmlPage.do?pg=%2Funesco%2FkorHeritageInfo.jsp&pageNo=1_2_2_0"
+      }
+    ],
+    "reviewed": true,
+    "check": "UNESCO #1439(2014, ii·iv), 국가유산포털, 한국민족문화대백과사전으로 673년 주장성, 1624~1626년, 12km, 성문 4·암문 16, 4,000명, 건물터·기와를 확인했어요. 인조의 피난은 위키백과로 확인했어요."
+  },
+  {
+    "id": "baekje-historic-areas",
+    "name": "백제역사유적지구",
+    "place": "대한민국 공주·부여·익산",
+    "iso": "KR",
+    "region": "korea",
+    "lat": 36.461,
+    "lon": 127.113,
+    "kind": "built",
+    "year": 475,
+    "yearText": "475~660년",
+    "yearBasis": "백제가 웅진(공주)·사비(부여)에 도읍하고 익산을 꾸린 때",
+    "fact": "공주·부여·익산의 유적 8곳",
+    "note": "백제가 남겼어요",
+    "line": "백제가 공주·부여·익산에 남긴 성과 궁궐 터, 절터, 무덤 8곳이에요. 공주의 무령왕릉은 1971년 물길 공사를 하다 우연히 찾았어요. 무덤 안 돌판에 '백제 사마왕'이라고 적혀 있어 주인을 알 수 있었어요. 중국 도자기와 일본산 나무로 짠 관도 나와, 이웃 나라와 사귄 흔적을 보여 줘요.",
+    "sources": [
+      {
+        "title": "UNESCO World Heritage Centre 「Baekje Historic Areas」",
+        "url": "https://whc.unesco.org/en/list/1477/"
+      },
+      {
+        "title": "국가유산포털 유네스코 등재유산 「백제역사유적지구」",
+        "url": "https://www.heritage.go.kr/heri/html/HtmlPage.do?pg=/unesco/Heritage/Heritage_12.jsp&pageNo=1_2_2_0"
+      },
+      {
+        "title": "한국민족문화대백과사전 「무령왕릉」",
+        "url": "https://encykorea.aks.ac.kr/Article/E0019018"
+      },
+      {
+        "title": "Wikipedia 「Royal Tombs in Songsan-ri」",
+        "url": "https://en.wikipedia.org/wiki/Royal_Tombs_in_Songsan-ri"
+      },
+      {
+        "title": "국가유산포털 「한국의 세계유산」 목록(등재연도)",
+        "url": "https://www.heritage.go.kr/heri/html/HtmlPage.do?pg=%2Funesco%2FkorHeritageInfo.jsp&pageNo=1_2_2_0"
+      }
+    ],
+    "reviewed": true,
+    "check": "UNESCO #1477(2015, ii·iii), 국가유산포털, 한국민족문화대백과사전 「무령왕릉」으로 8곳, 1971년 발견, 지석의 '사마왕', 4,600점, 진묘수, 금송 관·중국 도자기를 확인했어요. 핀은 무령왕릉."
+  },
+  {
+    "id": "sansa-mountain-monasteries",
+    "name": "한국의 산사",
+    "place": "대한민국 양산 등 7곳",
+    "iso": "KR",
+    "region": "korea",
+    "lat": 35.488,
+    "lon": 129.064,
+    "kind": "built",
+    "year": 646,
+    "yearText": "7~9세기(통도사는 646년)",
+    "yearBasis": "일곱 절을 처음 세운 때(UNESCO). 핀을 꽂은 통도사는 646년(한국민족문화대백과사전)",
+    "fact": "7~9세기에 세운 절 일곱 곳",
+    "note": "1,000년 넘게 스님들이 수행해 왔어요",
+    "line": "깊은 산속에 자리 잡은 우리나라 절 일곱 곳이에요. 모두 7~9세기에 세워져 1,000년 넘게 스님들이 공부하고 수행해 왔어요. 양산 통도사는 646년 자장이 당나라에서 가져온 부처님 사리를 모시려고 세웠어요. 그래서 대웅전에 불상을 두지 않고, 사리를 모신 곳을 바라보며 절해요.",
+    "sources": [
+      {
+        "title": "UNESCO World Heritage Centre 「Sansa, Buddhist Mountain Monasteries in Korea」",
+        "url": "https://whc.unesco.org/en/list/1562/"
+      },
+      {
+        "title": "국가유산포털 유네스코 등재유산 「산사, 한국의 산지승원」",
+        "url": "https://www.heritage.go.kr/heri/html/HtmlPage.do?pg=/unesco/Heritage/Heritage_13.jsp&pageNo=1_2_2_0"
+      },
+      {
+        "title": "한국민족문화대백과사전 「영축산 통도사」",
+        "url": "https://encykorea.aks.ac.kr/Article/E0059253"
+      },
+      {
+        "title": "Wikipedia 「Tongdosa」",
+        "url": "https://en.wikipedia.org/wiki/Tongdosa"
+      },
+      {
+        "title": "한국민족문화대백과사전 「영주 부석사 무량수전」",
+        "url": "https://encykorea.aks.ac.kr/Article/E0024299"
+      }
+    ],
+    "reviewed": true,
+    "check": "UNESCO #1562(2018, iii), 국가유산포털, 한국민족문화대백과사전 「영축산 통도사」로 일곱 절, 646년 자장, 불상 없는 대웅전과 금강계단, 삼보사찰을 확인했어요. 부석사 676년 의상은 한국민족문화대백과사전 「영주 부석사 무량수전」으로 확인했어요. 핀은 통도사."
+  },
+  {
+    "id": "seowon-academies",
+    "name": "한국의 서원",
+    "place": "대한민국 영주 등 9곳",
+    "iso": "KR",
+    "region": "korea",
+    "lat": 36.926,
+    "lon": 128.58,
+    "kind": "built",
+    "year": 1542,
+    "yearText": "16세기 중반~17세기 중반(첫 서원은 1542년)",
+    "yearBasis": "서원들을 세운 때(UNESCO). 첫 서원 백운동서원은 1542년(한국민족문화대백과사전)",
+    "fact": "첫 서원은 1542년",
+    "note": "선비들이 공부하고 제사를 지냈어요",
+    "line": "조선의 선비들이 공부하고, 존경하는 학자를 모셔 제사를 지내던 곳이에요. 첫 서원은 1542년 주세붕이 세운 백운동서원으로, 지금의 영주 소수서원이에요. 1550년 이황이 청해서 임금이 '소수서원'이라는 이름을 내려 주었어요. 세계유산은 이런 서원 아홉 곳이에요.",
+    "sources": [
+      {
+        "title": "UNESCO World Heritage Centre 「Seowon, Korean Neo-Confucian Academies」",
+        "url": "https://whc.unesco.org/en/list/1498/"
+      },
+      {
+        "title": "국가유산포털 유네스코 등재유산 「한국의 서원」",
+        "url": "https://www.heritage.go.kr/heri/html/HtmlPage.do?pg=/unesco/Heritage/Heritage_14.jsp&pageNo=1_2_2_0"
+      },
+      {
+        "title": "한국민족문화대백과사전 「영주 소수서원」",
+        "url": "https://encykorea.aks.ac.kr/Article/E0030146"
+      },
+      {
+        "title": "Wikipedia 「Sosu Seowon」",
+        "url": "https://en.wikipedia.org/wiki/Sosu_Seowon"
+      }
+    ],
+    "reviewed": true,
+    "check": "UNESCO #1498(2019, iii), 국가유산포털, 한국민족문화대백과사전 「영주 소수서원」으로 아홉 곳, 1542년 주세붕, 1550년 사액, 47곳에 남은 일을 확인했어요. 서원을 없앤 해는 자료마다 1868·1871년으로 달라 해를 쓰지 않았어요. 핀은 소수서원."
+  },
+  {
+    "id": "getbol-tidal-flats",
+    "name": "한국의 갯벌",
+    "place": "대한민국 서천·고창·신안 등 6곳",
+    "iso": "KR",
+    "region": "korea",
+    "lat": 34.8,
+    "lon": 127.4,
+    "kind": "nature",
+    "fact": "동식물 2,000종 넘게 살아요",
+    "note": "서해와 남해의 넓은 진흙 땅이에요",
+    "line": "밀물과 썰물이 드나드는 서해와 남해의 넓은 진흙 땅이에요. 동식물이 2,000종 넘게 살고, 새도 216종이나 찾아와요. 부리가 숟가락처럼 생긴 넓적부리도요처럼 사라질 위기에 놓인 새도 들러 쉬어 가요. 세계유산은 이런 갯벌 여섯 곳이에요.",
+    "sources": [
+      {
+        "title": "UNESCO World Heritage Centre 「Getbol, Korean Tidal Flats」",
+        "url": "https://whc.unesco.org/en/list/1591/"
+      },
+      {
+        "title": "국가유산포털 유네스코 등재유산 「한국의 갯벌」",
+        "url": "https://www.heritage.go.kr/heri/html/HtmlPage.do?pg=/unesco/Heritage/Heritage_15.jsp&pageNo=1_2_2_0"
+      },
+      {
+        "title": "Wikipedia 「Suncheon Bay」",
+        "url": "https://en.wikipedia.org/wiki/Suncheon_Bay"
+      },
+      {
+        "title": "한국민족문화대백과사전 「세계유산」",
+        "url": "https://encykorea.aks.ac.kr/Article/E0029756"
+      }
+    ],
+    "reviewed": true,
+    "check": "UNESCO #1591(2021, x, 자연유산; 2026년 확장 뒤 6곳), 국가유산포털로 확인했어요. 종 수는 2021년 2,169종(포털), 확장 뒤 2,454종(UNESCO)이라 '2,000종 넘게'로 썼어요. 새 216종·멸종위기 24종은 포털, 5,000만 마리·22개국은 UNESCO. 황해 고유종은 47종(포털)·53종(UNESCO)이라 '50종 가까이'로 썼어요. 새로 들어간 곳의 한국어 공식 이름은 확인하지 못해 지역 이름으로만 썼어요. 핀은 순천만(대략 좌표)."
+  },
+  {
+    "id": "gaya-tumuli",
+    "name": "가야고분군",
+    "place": "대한민국 고령·김해 등 7곳",
+    "iso": "KR",
+    "region": "korea",
+    "lat": 35.724,
+    "lon": 128.253,
+    "kind": "built",
+    "year": 1,
+    "yearText": "1세기~6세기 중엽",
+    "yearBasis": "무덤들을 만든 때(UNESCO·국가유산포털)",
+    "fact": "무덤 언덕 일곱 곳",
+    "note": "1세기~6세기 중엽에 만들었어요",
+    "line": "가야의 지배층이 묻힌 큰 무덤들이 모인 곳 일곱 군데예요. 1세기부터 6세기 중엽까지 만들었고, 바다나 넓은 들이 내려다보이는 언덕에 줄지어 있어요. 고령 지산동에서는 금동관과 갑옷, 큰 칼이 나왔어요. 비슷하게 귀한 물건이 여러 곳에서 나와 가야 나라들이 서로 대등했음을 알 수 있어요.",
+    "sources": [
+      {
+        "title": "UNESCO World Heritage Centre 「Gaya Tumuli」",
+        "url": "https://whc.unesco.org/en/list/1666/"
+      },
+      {
+        "title": "국가유산포털 유네스코 등재유산 「가야고분군」",
+        "url": "https://www.heritage.go.kr/heri/html/HtmlPage.do?pg=/unesco/Heritage/Heritage_16.jsp&pageNo=1_2_2_0"
+      },
+      {
+        "title": "한국민족문화대백과사전 「고령 지산동 고분군」",
+        "url": "https://encykorea.aks.ac.kr/Article/E0003521"
+      },
+      {
+        "title": "Wikipedia 「Ancient Tombs in Jisan-dong, Goryeong」",
+        "url": "https://en.wikipedia.org/wiki/Ancient_Tombs_in_Jisan-dong,_Goryeong"
+      }
+    ],
+    "reviewed": true,
+    "check": "UNESCO #1666(2023, iii), 국가유산포털, 한국민족문화대백과사전 「고령 지산동 고분군」으로 일곱 곳, 1세기~6세기 중엽, 44호분 둘레 돌무덤 32기, 출토 유물, 대등한 관계를 확인했어요. 핀은 고령 지산동."
+  },
+  {
+    "id": "bangucheon-petroglyphs",
+    "name": "반구천의 암각화",
+    "place": "대한민국 울산",
+    "iso": "KR",
+    "region": "korea",
+    "lat": 35.608,
+    "lon": 129.174,
+    "kind": "built",
+    "year": -5000,
+    "yearText": "약 7,000년 전부터 9세기까지",
+    "yearBasis": "그림과 글을 새긴 때(UNESCO: 기원전 5000년~9세기)",
+    "fact": "바위 그림 약 300점",
+    "note": "약 7,000년 전부터 새겼어요",
+    "line": "울산 반구천 가의 바위 두 곳에 새긴 그림과 글이에요. 반구대 바위에는 고래, 호랑이, 사슴 같은 그림이 약 300점 새겨져 있어요. 배를 탄 사람들이 작살로 고래를 잡는 장면이 있어, 가장 오래된 고래사냥 그림 가운데 하나로 꼽혀요. 지금부터 약 7,000년 전부터 새기기 시작했어요.",
+    "sources": [
+      {
+        "title": "UNESCO World Heritage Centre 「Petroglyphs along the Bangucheon Stream」",
+        "url": "https://whc.unesco.org/en/list/1740/"
+      },
+      {
+        "title": "UNESCO World Heritage Centre 「Petroglyphs along the Bangucheon Stream — Maps」",
+        "url": "https://whc.unesco.org/en/list/1740/maps/"
+      },
+      {
+        "title": "국가유산포털 유네스코 등재유산 「반구천의 암각화」",
+        "url": "https://www.heritage.go.kr/heri/html/HtmlPage.do?pg=/unesco/Heritage/Heritage_17.jsp&pageNo=1_2_2_0"
+      },
+      {
+        "title": "한국민족문화대백과사전 「울주 대곡리 반구대 암각화」",
+        "url": "https://encykorea.aks.ac.kr/Article/E0040463"
+      },
+      {
+        "title": "한국민족문화대백과사전 「울주 천전리 명문과 암각화」",
+        "url": "https://encykorea.aks.ac.kr/Article/E0040503"
+      },
+      {
+        "title": "Wikipedia 「Bangudae Petroglyphs」",
+        "url": "https://en.wikipedia.org/wiki/Bangudae_Petroglyphs"
+      },
+      {
+        "title": "국가유산포털 「한국의 세계유산」 목록(등재연도)",
+        "url": "https://www.heritage.go.kr/heri/html/HtmlPage.do?pg=%2Funesco%2FkorHeritageInfo.jsp&pageNo=1_2_2_0"
+      }
+    ],
+    "reviewed": true,
+    "check": "UNESCO #1740(2025, i·iii), 국가유산포털, 한국민족문화대백과사전 「울주 대곡리 반구대 암각화」「울주 천전리 명문과 암각화」로 발견 날짜, 약 300점(2013년 조사 307점), 고래 종류, 고래사냥 장면, 525·539년 글을 확인했어요. 물에 잠기는 기간(약 8개월)은 위키백과 기준이에요. 핀은 UNESCO 지도의 대표점이라 바위와 조금 떨어져 있을 수 있어요."
+  },
+  {
+    "id": "goguryeo-tombs",
+    "name": "고구려 고분군",
+    "place": "북한 평양·남포 등",
+    "iso": "KP",
+    "region": "korea",
+    "lat": 38.965,
+    "lon": 125.425,
+    "kind": "built",
+    "year": 301,
+    "yearText": "4~7세기 무렵",
+    "yearBasis": "벽화 무덤을 만든 때(UNESCO, 한국민족문화대백과사전 「고구려 고분」)",
+    "fact": "무덤 63기, 그중 벽화 무덤 16기",
+    "note": "북한의 첫 세계유산이에요",
+    "line": "고구려 사람들이 평양과 그 둘레에 남긴 무덤들이에요. 무덤 안 벽에는 옷차림과 사냥 모습, 그리고 동서남북을 지키는 청룡·백호·주작·현무가 그려져 있어요. 강서대묘의 네 동물 그림은 고구려 벽화 가운데 으뜸으로 꼽혀요. 세계유산에 든 무덤은 63기이고, 그중 16기에 벽화가 있어요.",
+    "sources": [
+      {
+        "title": "UNESCO World Heritage Centre 「Complex of Koguryo Tombs」",
+        "url": "https://whc.unesco.org/en/list/1091/"
+      },
+      {
+        "title": "한국민족문화대백과사전 「고구려 고분」",
+        "url": "https://encykorea.aks.ac.kr/Article/E0003324"
+      },
+      {
+        "title": "한국민족문화대백과사전 「강서 대묘」",
+        "url": "https://encykorea.aks.ac.kr/Article/E0001199"
+      },
+      {
+        "title": "Wikipedia 「Kangso Three Tombs」",
+        "url": "https://en.wikipedia.org/wiki/Kangso_Three_Tombs"
+      },
+      {
+        "title": "한국민족문화대백과사전 「세계유산」",
+        "url": "https://encykorea.aks.ac.kr/Article/E0029756"
+      }
+    ],
+    "reviewed": true,
+    "check": "UNESCO #1091(2004, i·ii·iii·iv), 한국민족문화대백과사전 「고구려 고분」「강서 대묘」로 63기·벽화 16기, 사신도, 강서대묘 크기, 1만 기·약 100기를 확인했어요. UNESCO 요약문은 '약 30기'라고도 적어 본문(63기)을 따랐어요. 핀은 강서대묘(강서삼묘 묶음 좌표)."
+  },
+  {
+    "id": "kaesong-historic-sites",
+    "name": "개성역사유적지구",
+    "place": "북한 개성",
+    "iso": "KP",
+    "region": "korea",
+    "lat": 37.985,
+    "lon": 126.543,
+    "kind": "built",
+    "year": 919,
+    "yearText": "919~1392년",
+    "yearBasis": "만월대가 고려의 궁궐로 쓰인 때(한국민족문화대백과사전)",
+    "fact": "궁궐터, 성벽, 무덤 등 12곳",
+    "note": "북한의 두 번째 세계유산이에요",
+    "line": "고려의 도읍이었던 개성에 남은 궁궐터, 성벽, 무덤 등 12곳이에요. 만월대는 919년부터 1392년까지 고려 왕이 살며 나라를 다스린 궁궐터예요. 2007년부터 남과 북이 함께 여덟 번 땅을 파서 금속활자 등 유물 약 3,000점을 찾았어요. 고려를 세운 왕건의 무덤도 여기 있어요.",
+    "sources": [
+      {
+        "title": "UNESCO World Heritage Centre 「Historic Monuments and Sites in Kaesong」",
+        "url": "https://whc.unesco.org/en/list/1278/"
+      },
+      {
+        "title": "한국민족문화대백과사전 「개성 만월대 유적」",
+        "url": "https://encykorea.aks.ac.kr/Article/E0001650"
+      },
+      {
+        "title": "서울신문 「북한 개성역사지구 세계유산 등재」(2013-06-23)",
+        "url": "https://seoul.co.kr/news/life/2013/06/23/20130623800074"
+      },
+      {
+        "title": "Wikipedia 「Manwŏltae」",
+        "url": "https://en.wikipedia.org/wiki/Manw%C5%8Fltae"
+      },
+      {
+        "title": "한국민족문화대백과사전 「세계유산」",
+        "url": "https://encykorea.aks.ac.kr/Article/E0029756"
+      },
+      {
+        "title": "한국민족문화대백과사전 「선죽교」",
+        "url": "https://encykorea.aks.ac.kr/Article/E0028936"
+      },
+      {
+        "title": "한국민족문화대백과사전 「현릉」",
+        "url": "https://encykorea.aks.ac.kr/Article/E0063323"
+      }
+    ],
+    "reviewed": true,
+    "check": "UNESCO #1278(2013, ii·iii), 한국민족문화대백과사전 「개성 만월대 유적」, 서울신문(2013-06-23)으로 12곳, 919~1392년, 남북 공동 발굴 8번·금속활자·약 3,000점, 왕건릉·공민왕릉을 확인했어요. 홍건적 때 파괴는 1361·1362년으로 자료가 엇갈려 '1361년 무렵'으로 썼어요. 정몽주가 이방원 쪽 사람들에게 목숨을 잃은 일은 기록에 있지만 그 자리가 선죽교라는 건 전해 오는 이야기라 '전해지는'으로 썼어요(한국민족문화대백과사전 「선죽교」는 '피살된 곳으로 유명하다'고 적음). 공민왕릉은 한국민족문화대백과사전 「현릉」으로 두 봉분이 나란히 붙은 쌍릉임을 확인했어요. 핀은 만월대."
+  },
+  {
+    "id": "mount-kumgang",
+    "name": "금강산",
+    "place": "북한 강원도",
+    "iso": "KP",
+    "region": "korea",
+    "lat": 38.657,
+    "lon": 128.105,
+    "kind": "nature",
+    "fact": "가장 높은 봉우리 1,638m",
+    "note": "'1만 2천 봉'으로 불려요",
+    "line": "북한 강원도의 동쪽 바닷가에 솟은 이름난 산이에요. 봉우리가 아주 많아 '1만 2천 봉'이라고 불러요. 가장 높은 비로봉은 높이가 1,638m예요. 계절마다 이름이 달라서 봄엔 금강산, 여름엔 봉래산, 가을엔 풍악산, 겨울엔 개골산이라고 해요.",
+    "sources": [
+      {
+        "title": "UNESCO World Heritage Centre 「Mount Kumgang – Diamond Mountain from the Sea」",
+        "url": "https://whc.unesco.org/en/list/1642/"
+      },
+      {
+        "title": "한국민족문화대백과사전 「금강산」",
+        "url": "https://encykorea.aks.ac.kr/Article/E0007529"
+      },
+      {
+        "title": "Wikipedia 「Mount Kumgang」",
+        "url": "https://en.wikipedia.org/wiki/Keumgang"
+      },
+      {
+        "title": "한국민족문화대백과사전 「세계유산」",
+        "url": "https://encykorea.aks.ac.kr/Article/E0029756"
+      }
+    ],
+    "reviewed": true,
+    "check": "UNESCO #1642(2025, iii·vii, 복합유산), 한국민족문화대백과사전 「금강산」으로 1만 2천 봉, 계절 이름, 내·외·해금강, 구룡폭포 74m, 4대 사찰을 확인했어요. 비로봉 1,638m는 위키백과(UNESCO는 '약 1,600m'). 북한 유산은 국가유산포털에 상세 페이지가 없어요. 핀은 비로봉 부근."
+  },
+  {
+    "id": "lascaux-cave",
+    "name": "라스코 동굴 벽화",
+    "place": "프랑스 몽티냐크",
+    "iso": "FR",
+    "region": "europe",
+    "lat": 45.054,
+    "lon": 1.17,
+    "kind": "built",
+    "year": -20000,
+    "yearText": "약 2만 2천~1만 7천 년 전",
+    "yearBasis": "벽화를 그린 때(위키백과, 학자마다 조금씩 달라요)",
+    "fact": "동물 그림 900개 넘게",
+    "note": "1940년에 입구를 찾았어요",
+    "line": "프랑스의 한 동굴 벽에 구석기 시대 사람들이 그린 그림이에요. 황소와 말, 사슴 같은 동물 그림이 900개 넘게 남아 있어요. 1940년 한 소년이 개를 따라가다 나무뿌리 밑 구멍에서 입구를 찾았어요. 가장 큰 황소 그림은 길이가 약 5.2m나 돼요.",
+    "sources": [
+      {
+        "title": "UNESCO WHC – Prehistoric Sites and Decorated Caves of the Vézère Valley",
+        "url": "https://whc.unesco.org/en/list/85/"
+      },
+      {
+        "title": "Wikipedia – Lascaux",
+        "url": "https://en.wikipedia.org/wiki/Lascaux"
+      },
+      {
+        "title": "Wikipedia – List of World Heritage in Danger",
+        "url": "https://en.wikipedia.org/wiki/List_of_World_Heritage_in_Danger"
+      }
+    ],
+    "reviewed": true,
+    "check": "UNESCO #85(1979, i·iii, 모두 15곳), 위키백과 「Lascaux」로 1940년 발견, 그림 약 6,000개·동물 900개 넘게, 황소 5.2m, 1963년 폐쇄, 복제 동굴(1983·2016)을 확인했어요. 그린 때는 학자마다 달라요. 말·사슴은 라스코 대표 그림이라 넣었어요."
+  },
+  {
+    "id": "mohenjo-daro",
+    "name": "모헨조다로",
+    "place": "파키스탄 신드주",
+    "iso": "PK",
+    "region": "south-asia",
+    "lat": 27.329,
+    "lon": 68.139,
+    "kind": "built",
+    "year": -2500,
+    "yearText": "기원전 2500년 무렵",
+    "yearBasis": "도시를 세운 때(위키백과). 기원전 1700년 무렵 버려졌어요",
+    "fact": "우물 700개가 넘는 도시",
+    "note": "4,500년 전 계획도시예요",
+    "line": "약 4,500년 전 인더스강 가에 세워진 계획도시의 유적이에요. 길을 따라 뚜껑 덮인 하수도를 깔았고, 우물도 700개가 넘었어요. 벽돌로 만든 큰 목욕탕에는 물이 새지 않게 끈적한 역청을 발랐어요. 이름은 '죽은 자의 언덕'이라는 뜻으로 풀이돼요.",
+    "sources": [
+      {
+        "title": "UNESCO WHC – Archaeological Ruins at Moenjodaro",
+        "url": "https://whc.unesco.org/en/list/138/"
+      },
+      {
+        "title": "Wikipedia – Mohenjo-daro",
+        "url": "https://en.wikipedia.org/wiki/Mohenjo-daro"
+      },
+      {
+        "title": "Wikipedia – List of World Heritage in Danger",
+        "url": "https://en.wikipedia.org/wiki/List_of_World_Heritage_in_Danger"
+      }
+    ],
+    "reviewed": true,
+    "check": "UNESCO #138(1980, ii·iii), 위키백과 「Mohenjo-daro」로 기원전 2500~1700년, 하수도·우물 700개, 대목욕탕 크기, 춤추는 소녀·사제왕, 이름 풀이, 3분의 1 발굴을 확인했어요. 인구 4만 명은 짐작이라 '짐작해요'로 썼어요."
+  },
+  {
+    "id": "yinxu",
+    "name": "은허",
+    "place": "중국 안양",
+    "iso": "CN",
+    "region": "east-asia",
+    "lat": 36.123,
+    "lon": 114.319,
+    "kind": "built",
+    "year": -1300,
+    "yearText": "기원전 1300년 무렵~기원전 1046년 무렵",
+    "yearBasis": "반경 왕이 도읍을 옮긴 뒤 상나라가 망할 때까지(UNESCO·위키백과)",
+    "fact": "왕 12명이 255년 동안 다스린 도읍",
+    "note": "한자의 조상이 나온 곳이에요",
+    "line": "중국 상나라의 마지막 도읍 터예요. 255년 동안 왕 12명이 이곳에서 나라를 다스렸어요. 거북 등딱지와 소뼈에 새긴 옛 글자, 갑골문이 10만 조각 넘게 나왔어요. 갑골문은 지금 쓰는 한자의 조상이에요.",
+    "sources": [
+      {
+        "title": "UNESCO WHC – Yin Xu",
+        "url": "https://whc.unesco.org/en/list/1114/"
+      },
+      {
+        "title": "Wikipedia – Yinxu",
+        "url": "https://en.wikipedia.org/wiki/Yinxu"
+      }
+    ],
+    "reviewed": true,
+    "check": "UNESCO #1114(2006, ii·iii·iv·vi), 위키백과 「Yinxu」로 255년·왕 12명, 1899년 용뼈, 10만 조각 넘게(15만이라는 설명도 있어요), 부호 무덤 1976년, 수레 구덩이를 확인했어요."
+  },
+  {
+    "id": "thebes",
+    "name": "테베",
+    "place": "이집트 나일강 가",
+    "iso": "EG",
+    "region": "africa",
+    "lat": 25.718,
+    "lon": 32.658,
+    "kind": "built",
+    "year": -1971,
+    "yearText": "기원전 1971년 무렵부터",
+    "yearBasis": "카르나크 신전을 짓기 시작한 때(위키백과). 그 뒤 기원전 30년 무렵까지 계속 덧붙였어요",
+    "fact": "기둥 134개가 선 기둥 방",
+    "note": "2,000년 가까이 덧붙여 지은 신전",
+    "line": "옛 이집트의 수도 테베, 지금의 룩소르에 남은 신전과 무덤들이에요. 카르나크 신전은 파라오 약 30명이 2,000년 가까이 조금씩 덧붙여 지었어요. 큰 기둥 방에는 기둥 134개가 숲처럼 서 있어요. 가장 큰 기둥은 높이가 21m나 돼요.",
+    "sources": [
+      {
+        "title": "UNESCO WHC – Ancient Thebes with its Necropolis",
+        "url": "https://whc.unesco.org/en/list/87/"
+      },
+      {
+        "title": "Wikipedia – Karnak",
+        "url": "https://en.wikipedia.org/wiki/Karnak"
+      }
+    ],
+    "reviewed": true,
+    "check": "UNESCO #87(1979, i·iii·vi, 모두 3곳), 위키백과 「Karnak」로 기원전 1971년 무렵 시작, 파라오 약 30명, 기둥 134개·21m, 약 5,000㎡, 스핑크스 길을 확인했어요. 투탕카멘 무덤은 열어 본 자료에서 확인하지 않아 쓰지 않았어요."
+  },
+  {
+    "id": "babylon",
+    "name": "바빌론",
+    "place": "이라크 힐라",
+    "iso": "IQ",
+    "region": "middle-east",
+    "lat": 32.543,
+    "lon": 44.421,
+    "kind": "built",
+    "year": -2200,
+    "yearText": "기원전 2200년 무렵~기원전 539년",
+    "yearBasis": "작은 마을로 처음 기록된 때부터 페르시아에 정복될 때까지(위키백과)",
+    "fact": "도시의 문 8개",
+    "note": "7대 불가사의 이야기가 남은 도시",
+    "line": "이라크 유프라테스강 가에 있는 옛 도시 바빌론의 유적이에요. 함무라비 왕이 이곳에서 함무라비 법전을 정리했어요. 뒤에 네부카드네자르 2세가 파란 벽돌로 이슈타르 문을 지었어요. 성벽과 공중정원은 고대 세계 7대 불가사의로 꼽혔어요.",
+    "sources": [
+      {
+        "title": "UNESCO WHC – Babylon",
+        "url": "https://whc.unesco.org/en/list/278/"
+      },
+      {
+        "title": "Wikipedia – Babylon",
+        "url": "https://en.wikipedia.org/wiki/Babylon"
+      },
+      {
+        "title": "Wikipedia – List of World Heritage in Danger",
+        "url": "https://en.wikipedia.org/wiki/List_of_World_Heritage_in_Danger"
+      }
+    ],
+    "reviewed": true,
+    "check": "UNESCO #278(2019, iii·vi), 위키백과 「Babylon」으로 기원전 2200년 첫 기록, 함무라비, 네부카드네자르 2세와 파란 벽돌 성문, 7대 불가사의, 20만 명, 베를린 복원, 85% 미발굴을 확인했어요. 바벨탑과 이어진다는 말은 위키백과도 단정하지 않아 쓰지 않았어요."
+  },
+  {
+    "id": "pompeii",
+    "name": "폼페이",
+    "place": "이탈리아 나폴리 근처",
+    "iso": "IT",
+    "region": "europe",
+    "lat": 40.75,
+    "lon": 14.486,
+    "kind": "built",
+    "year": -700,
+    "yearText": "기원전 7~6세기~서기 79년",
+    "yearBasis": "도시가 생긴 때부터 화산재에 묻힌 해까지(위키백과)",
+    "fact": "약 1만 1천 명이 살던 도시",
+    "note": "서기 79년 화산 폭발로 묻혔어요",
+    "line": "서기 79년 베수비오 화산이 터지면서 화산재에 묻혀 버린 고대 로마 도시예요. 그때 약 1만 1천 명이 살고 있었어요. 집과 가게, 거리가 한순간에 멈춘 모습 그대로 남았어요. 지금까지 도시의 3분의 2를 파냈어요.",
+    "sources": [
+      {
+        "title": "UNESCO WHC – Archaeological Areas of Pompei, Herculaneum and Torre Annunziata",
+        "url": "https://whc.unesco.org/en/list/829/"
+      },
+      {
+        "title": "Wikipedia – Pompeii",
+        "url": "https://en.wikipedia.org/wiki/Pompeii"
+      }
+    ],
+    "reviewed": true,
+    "check": "UNESCO #829(1997, iii·iv·v, 모두 3곳), 위키백과 「Pompeii」로 서기 79년, 4~6m, 약 1만 1천 명, 1748·1763년, 1863년 석고 본뜨기, 3분의 2 발굴을 확인했어요. 사람들이 목숨을 잃은 일은 석고 본뜨기를 설명하려고 짧게 썼어요."
+  },
+  {
+    "id": "olympia",
+    "name": "올림피아",
+    "place": "그리스 펠로폰네소스",
+    "iso": "GR",
+    "region": "europe",
+    "lat": 37.638,
+    "lon": 21.63,
+    "kind": "built",
+    "year": -1000,
+    "yearText": "기원전 10세기~서기 393년",
+    "yearBasis": "성지로 쓰인 때(UNESCO)",
+    "fact": "달리기 트랙 약 192m",
+    "note": "올림픽이 처음 열린 곳이에요",
+    "line": "고대 그리스 사람들이 제우스 신을 모시던 성지이자, 올림픽 경기가 처음 열린 곳이에요. 기원전 776년에 첫 경기가 열렸다고 전해지고, 그 뒤 4년마다 열렸어요. 달리기 경기장의 트랙 길이는 약 192m예요. 지금도 올림픽 성화는 이곳에서 햇빛을 모아 불을 붙여요.",
+    "sources": [
+      {
+        "title": "UNESCO WHC – Archaeological Site of Olympia",
+        "url": "https://whc.unesco.org/en/list/517/"
+      },
+      {
+        "title": "Wikipedia – Olympia, Greece",
+        "url": "https://en.wikipedia.org/wiki/Olympia,_Greece"
+      }
+    ],
+    "reviewed": true,
+    "check": "UNESCO #517(1989, i·ii·iii·iv·vi), 위키백과 「Olympia, Greece」로 기원전 776년(전해지는 해), 서기 393년, 페이디아스의 신상, 트랙 약 192m, 헤라 신전 앞 채화, 1896년을 확인했어요."
+  },
+  {
+    "id": "carthage",
+    "name": "카르타고",
+    "place": "튀니지 튀니스 근처",
+    "iso": "TN",
+    "region": "africa",
+    "lat": 36.853,
+    "lon": 10.323,
+    "kind": "built",
+    "year": -814,
+    "yearText": "기원전 9세기~기원전 146년",
+    "yearBasis": "도시를 세운 때부터 로마에 무너질 때까지(UNESCO). 기원전 814년은 전해 오는 해예요",
+    "fact": "군함 220척이 머문 항구",
+    "note": "로마와 세 번 전쟁을 벌였어요",
+    "line": "지중해 무역으로 크게 번성했던 옛 도시 카르타고의 유적이에요. 기원전 9세기에 바다를 누비던 페니키아 사람들이 세웠어요. 이름은 페니키아 말로 '새 도시'라는 뜻이에요. 로마와 세 번이나 큰 전쟁을 벌였어요.",
+    "sources": [
+      {
+        "title": "UNESCO WHC – Archaeological Site of Carthage",
+        "url": "https://whc.unesco.org/en/list/37/"
+      },
+      {
+        "title": "Wikipedia – Carthage",
+        "url": "https://en.wikipedia.org/wiki/Carthage"
+      }
+    ],
+    "reviewed": true,
+    "check": "UNESCO #37(1979, ii·iii·vi), 위키백과 「Carthage」로 기원전 9세기, '새 도시', 디도 전설, 포에니 전쟁, 기원전 146년, 군함 220척, 카이사르의 새 도시를 확인했어요. 노예로 팔린 사람 수(약 5만 명)는 넣지 않았어요."
+  },
+  {
+    "id": "ajanta-caves",
+    "name": "아잔타 석굴",
+    "place": "인도 마하라슈트라주",
+    "iso": "IN",
+    "region": "south-asia",
+    "lat": 20.553,
+    "lon": 75.7,
+    "kind": "built",
+    "year": -200,
+    "yearText": "기원전 2세기~서기 5세기",
+    "yearBasis": "석굴을 판 때(위키백과). 두 번째로 크게 판 때는 460~480년 무렵",
+    "fact": "절벽에 판 석굴 30개",
+    "note": "400년 사이를 두고 두 번 팠어요",
+    "line": "인도의 말굽 모양 골짜기 절벽을 사람 손으로 파서 만든 불교 석굴 30개예요. 약 400년 사이를 두고 두 번에 걸쳐 팠어요. 벽에는 부처의 일생과 전생 이야기를 그린 그림이 가득해요. 연꽃을 든 보살 그림이 특히 유명해요.",
+    "sources": [
+      {
+        "title": "UNESCO WHC – Ajanta Caves",
+        "url": "https://whc.unesco.org/en/list/242/"
+      },
+      {
+        "title": "Wikipedia – Ajanta Caves",
+        "url": "https://en.wikipedia.org/wiki/Ajanta_Caves"
+      }
+    ],
+    "reviewed": true,
+    "check": "UNESCO #242(1983, i·ii·iii·vi), 위키백과 「Ajanta Caves」로 석굴 30개, 두 시기(기원전 2세기, 460~480년), 자타카 벽화, 파드마파니, 1819년 존 스미스를 확인했어요. 두 번째 시기를 400~650년으로 보는 옛 설도 있어요."
+  },
+  {
+    "id": "sanchi",
+    "name": "산치 대탑",
+    "place": "인도 마디아프라데시주",
+    "iso": "IN",
+    "region": "south-asia",
+    "lat": 23.479,
+    "lon": 77.74,
+    "kind": "built",
+    "year": -250,
+    "yearText": "기원전 3세기~서기 1세기",
+    "yearBasis": "아소카 왕이 처음 세우고 돌문을 더한 때(위키백과)",
+    "fact": "대탑 높이 약 16.5m",
+    "note": "기원전 3세기에 처음 세웠어요",
+    "line": "인도 중부 언덕 위에 있는 불교 탑과 절 유적이에요. 가장 큰 대탑은 기원전 3세기 아소카 왕이 처음 세웠어요. 부처의 유골 위에 반구 모양으로 쌓았고, 높이가 약 16.5m예요. 동서남북 돌문에는 부처의 일생이 새겨져 있어요.",
+    "sources": [
+      {
+        "title": "UNESCO WHC – Buddhist Monuments at Sanchi",
+        "url": "https://whc.unesco.org/en/list/524/"
+      },
+      {
+        "title": "Wikipedia – Sanchi",
+        "url": "https://en.wikipedia.org/wiki/Sanchi"
+      },
+      {
+        "title": "Wikipedia (Kiwix mirror, 2024-02) – Sanchi",
+        "url": "https://kiwix.lema.org/wikipedia_en_all_mini_2024-02/A/Sanchi"
+      }
+    ],
+    "reviewed": true,
+    "check": "UNESCO #524(1989, i·ii·iii·iv·vi), 위키백과 「Sanchi」로 아소카 왕, 높이 16.46m·지름 36.6m, 벽돌에서 돌로, 돌문 4개, 상징으로 나타난 부처, 200루피 지폐를 확인했어요."
+  },
+  {
+    "id": "mogao-caves",
+    "name": "둔황 막고굴",
+    "place": "중국 간쑤성 둔황",
+    "iso": "CN",
+    "region": "east-asia",
+    "lat": 40.037,
+    "lon": 94.804,
+    "kind": "built",
+    "year": 366,
+    "yearText": "366~14세기",
+    "yearBasis": "첫 굴을 판 해부터 마지막까지(UNESCO)",
+    "fact": "굴 492개",
+    "note": "약 1,000년 동안 판 석굴",
+    "line": "중국 둔황 근처 절벽에 판 불교 석굴이에요. 366년부터 약 1,000년 동안 실크로드를 오가던 사람들이 굴을 팠어요. 굴 492개에 벽화와 채색 조각상 2,000개 넘게 남아 있어요. 1900년에는 옛 문서 약 5만 점이 숨겨진 굴도 찾았어요.",
+    "sources": [
+      {
+        "title": "UNESCO WHC – Mogao Caves",
+        "url": "https://whc.unesco.org/en/list/440/"
+      },
+      {
+        "title": "Wikipedia – Mogao Caves",
+        "url": "https://en.wikipedia.org/wiki/Mogao_Caves"
+      },
+      {
+        "title": "Wikipedia – Hyecho",
+        "url": "https://en.wikipedia.org/wiki/Hyecho"
+      }
+    ],
+    "reviewed": true,
+    "check": "UNESCO #440(1987, i~vi), 위키백과 「Mogao Caves」「Hyecho」로 366년, 굴 492개(자료마다 달라요), 조각상 2,000개 넘게, 96굴 35.5m·695년, 1900년 장경동과 문서 약 5만 점, 868년 금강경, 왕오천축국전 1908년 펠리오를 확인했어요."
+  },
+  {
+    "id": "longmen-grottoes",
+    "name": "룽먼 석굴",
+    "place": "중국 허난성",
+    "iso": "CN",
+    "region": "east-asia",
+    "lat": 34.556,
+    "lon": 112.47,
+    "kind": "built",
+    "year": 493,
+    "yearText": "493년~8세기 중반",
+    "yearBasis": "북위가 도읍을 옮기며 새기기 시작해 당나라 때까지(위키백과·UNESCO)",
+    "fact": "불상 약 10만 개",
+    "note": "250년 넘게 새긴 석굴이에요",
+    "line": "중국 뤄양의 강가 돌 절벽에 판 불교 굴과 불상들이에요. 굴이 2,300개가 넘고, 불상은 약 10만 개나 돼요. 가장 작은 불상은 키가 2.5cm쯤이에요. 가장 큰 비로자나불은 높이가 17m가 넘어요.",
+    "sources": [
+      {
+        "title": "UNESCO WHC – Longmen Grottoes",
+        "url": "https://whc.unesco.org/en/list/1003/"
+      },
+      {
+        "title": "Wikipedia – Longmen Grottoes",
+        "url": "https://en.wikipedia.org/wiki/Longmen_Grottoes"
+      }
+    ],
+    "reviewed": true,
+    "check": "UNESCO #1003(2000, i·ii·iii), 위키백과 「Longmen Grottoes」로 493년 시작, 굴 2,300개·불상 약 10만·글 2,800, 가장 작은 불상 2.5cm, 큰 불상 17.14m(672~676년)를 확인했어요. 측천무후 얼굴 이야기는 '전해져요'로 썼어요."
+  },
+  {
+    "id": "ancient-nara",
+    "name": "옛 수도 나라",
+    "place": "일본 나라현",
+    "iso": "JP",
+    "region": "east-asia",
+    "lat": 34.689,
+    "lon": 135.84,
+    "kind": "built",
+    "year": 710,
+    "yearText": "710년~784년",
+    "yearBasis": "나라(헤이조쿄)가 일본의 수도였던 때(UNESCO). 위키백과는 794년까지로 적어요",
+    "fact": "높이 약 15m의 대불",
+    "note": "8세기 일본의 수도였어요",
+    "line": "8세기에 일본의 수도였던 나라에 남은 절과 신사, 궁궐 터예요. 도다이지에는 높이 약 15m, 무게 약 500톤인 청동 대불이 있어요. 대불을 모신 나무 건물은 오랫동안 세계에서 가장 큰 나무 건물이었어요. 중국, 한국과 문화를 주고받으며 꽃핀 도시예요.",
+    "sources": [
+      {
+        "title": "UNESCO WHC – Historic Monuments of Ancient Nara",
+        "url": "https://whc.unesco.org/en/list/870/"
+      },
+      {
+        "title": "Wikipedia – Historic Monuments of Ancient Nara",
+        "url": "https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Nara"
+      },
+      {
+        "title": "Wikipedia – Tōdai-ji",
+        "url": "https://en.wikipedia.org/wiki/T%C5%8Ddai-ji"
+      }
+    ],
+    "reviewed": true,
+    "check": "UNESCO #870(1998, ii·iii·iv·vi, 모두 8곳), 위키백과 「Tōdai-ji」로 대불 743~751년·8번 부음·약 15m·500톤, 752년 개안식 1만 명, 대불전 1709년 재건·30% 작아짐, 1998년까지 가장 큰 나무 건물을 확인했어요. 수도 기간은 UNESCO(784년)를 따랐어요."
+  },
+  {
+    "id": "ancient-kyoto",
+    "name": "옛 수도 교토",
+    "place": "일본 교토·우지·오쓰",
+    "iso": "JP",
+    "region": "east-asia",
+    "lat": 34.995,
+    "lon": 135.785,
+    "kind": "built",
+    "year": 794,
+    "yearText": "794년~19세기 중반",
+    "yearBasis": "헤이안쿄로 세워져 천황이 머문 수도였던 때(UNESCO). 1868년은 끝을 나타내려고 고른 해예요",
+    "fact": "절과 신사, 성 17곳",
+    "note": "천 년 넘게 일본의 수도였어요",
+    "line": "794년부터 천 년 넘게 일본의 수도였던 교토의 절과 신사, 성 17곳이에요. 교토는 중국의 옛 수도를 본떠 바둑판처럼 길을 낸 계획도시예요. 기요미즈데라는 불에 타서 9번이나 다시 지었어요. 물 없이 돌과 모래로만 꾸민 정원도 있어요.",
+    "sources": [
+      {
+        "title": "UNESCO WHC – Historic Monuments of Ancient Kyoto",
+        "url": "https://whc.unesco.org/en/list/688/"
+      },
+      {
+        "title": "Wikipedia – Historic Monuments of Ancient Kyoto (Kyoto, Uji and Otsu Cities)",
+        "url": "https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)"
+      }
+    ],
+    "reviewed": true,
+    "check": "UNESCO #688(1994, ii·iv, 모두 17곳), 위키백과로 794년 계획도시(중국 옛 수도 본뜸), 건물 198채·정원 12곳·국보 38채, 기요미즈데라 780년·9번 재건, 금각사 1950·1955년, 료안지, 원폭 후보에서 빠진 일을 확인했어요. 핀은 기요미즈데라예요."
+  },
+  {
+    "id": "himeji-castle",
+    "name": "히메지성",
+    "place": "일본 히메지",
+    "iso": "JP",
+    "region": "east-asia",
+    "lat": 34.839,
+    "lon": 134.694,
+    "kind": "built",
+    "year": 1601,
+    "yearText": "1601~1609년",
+    "yearBasis": "지금 모습으로 지은 때(위키백과). 처음 요새는 1333년에 쌓았어요",
+    "fact": "천수각 높이 46.4m",
+    "note": "1993년 일본에서 처음 세계유산이 된 곳 가운데 하나예요",
+    "line": "일본 효고현 언덕 위에 선 하얀 나무 성이에요. 하얀 벽과 날개를 편 듯한 모습 때문에 '백로성'이라고 불려요. 성문에서 가장 높은 건물까지 곧장 가면 130m지만, 꼬불꼬불한 길로는 325m를 걸어야 해요. 적이 오래 헤매는 동안 위에서 지켜볼 수 있게 한 거예요.",
+    "sources": [
+      {
+        "title": "UNESCO WHC – Himeji-jo",
+        "url": "https://whc.unesco.org/en/list/661/"
+      },
+      {
+        "title": "Wikipedia – Himeji Castle",
+        "url": "https://en.wikipedia.org/wiki/Himeji_Castle"
+      }
+    ],
+    "reviewed": true,
+    "check": "UNESCO #661(1993, i·iv), 위키백과 「Himeji Castle」로 1333년 요새, 1581년 히데요시, 1600년 이에야스가 이케다 데루마사에게 줌(세키가하라 전투), 1601~1609년, 46.4m, 130m·325m 길, 1945·1995년을 확인했어요. 꼬인 길은 침입자를 오래 지켜보며 막으려는 설계라고 위키백과가 설명해요."
+  },
+  {
+    "id": "naqsh-e-jahan",
+    "name": "이스파한 이맘 광장",
+    "place": "이란 이스파한",
+    "iso": "IR",
+    "region": "middle-east",
+    "lat": 32.657,
+    "lon": 51.678,
+    "kind": "built",
+    "year": 1598,
+    "yearText": "1598~1629년",
+    "yearBasis": "광장과 둘레 건물을 지은 때(위키백과)",
+    "fact": "넓이 약 9만㎡",
+    "note": "1598~1629년에 지은 광장이에요",
+    "line": "이란 이스파한에 있는, 세계에서 손꼽히게 넓은 광장이에요. 길이 약 560m, 폭 약 160m로 축구장 12개쯤 돼요. 네 면에 왕의 모스크와 궁전, 큰 시장 입구가 마주 서 있어요. 옛날에는 이 광장에서 말을 타고 공을 치는 폴로 경기를 했어요.",
+    "sources": [
+      {
+        "title": "UNESCO WHC – Meidan Emam, Esfahan",
+        "url": "https://whc.unesco.org/en/list/115/"
+      },
+      {
+        "title": "Wikipedia – Naqsh-e Jahan Square",
+        "url": "https://en.wikipedia.org/wiki/Naqsh-e_Jahan_Square"
+      }
+    ],
+    "reviewed": true,
+    "check": "UNESCO #115(1979, i·v·vi), 위키백과 「Naqsh-e Jahan Square」로 1598~1629년, 560×160m, 네 면의 건물, 회랑, 폴로, 2만 리알 지폐를 확인했어요."
+  },
+  {
+    "id": "samarkand",
+    "name": "사마르칸트",
+    "place": "우즈베키스탄 사마르칸트",
+    "iso": "UZ",
+    "region": "east-asia",
+    "lat": 39.655,
+    "lon": 66.976,
+    "kind": "built",
+    "year": -700,
+    "yearText": "기원전 8~7세기~1660년",
+    "yearBasis": "도시가 생긴 때(위키백과·UNESCO)부터 레기스탄 광장의 마지막 학교를 다 지은 때까지",
+    "fact": "2,500년 넘은 도시",
+    "note": "1370년부터 큰 제국의 수도였어요",
+    "line": "중앙아시아 우즈베키스탄에 있는, 2,500년 넘은 비단길 도시예요. 동쪽과 서쪽을 오가던 상인들이 이곳에서 만났어요. 1370년 티무르가 수도로 삼고 도시를 거의 새로 지었어요. 레기스탄 광장에는 큰 이슬람 학교 세 채가 마주 서 있어요.",
+    "sources": [
+      {
+        "title": "UNESCO WHC – Samarkand – Crossroad of Cultures",
+        "url": "https://whc.unesco.org/en/list/603/"
+      },
+      {
+        "title": "Wikipedia – Samarkand",
+        "url": "https://en.wikipedia.org/wiki/Samarkand"
+      },
+      {
+        "title": "Wikipedia – Registan",
+        "url": "https://en.wikipedia.org/wiki/Registan"
+      },
+      {
+        "title": "Wikipedia – Afrasiab murals",
+        "url": "https://en.wikipedia.org/wiki/Afrasiab_murals"
+      }
+    ],
+    "reviewed": true,
+    "check": "UNESCO #603(2001, i·ii·iv), 위키백과 「Samarkand」「Registan」「Afrasiab murals」로 기원전 329년, 1220년, 1370년, 1428년 천문대, 학교 1417~1660년을 확인했어요. 벽화 사신은 위키백과가 'Korea'로만 적고 주제에 논쟁이 있다고 해서, 고구려라고 단정하지 않았어요. 중앙아시아는 다른 카드처럼 east-asia로 두었어요."
+  },
+  {
+    "id": "alhambra",
+    "name": "알람브라",
+    "place": "스페인 안달루시아",
+    "iso": "ES",
+    "region": "europe",
+    "lat": 37.178,
+    "lon": -3.59,
+    "kind": "built",
+    "year": 1238,
+    "yearText": "1238~1492년",
+    "yearBasis": "짓기 시작한 때부터 이슬람 왕국이 끝날 때까지(위키백과)",
+    "fact": "대리석 사자 12마리",
+    "note": "1492년까지 이슬람 왕의 궁전이었어요",
+    "line": "스페인 그라나다 언덕 위에 있는 이슬람 왕의 궁전과 요새예요. 이름은 아랍어로 '붉은 것'이라는 뜻으로, 붉은 흙벽 색에서 왔어요. 벽마다 아랍어 글씨와 섬세한 무늬를 새겼어요. 대리석 사자 12마리가 물그릇을 떠받친 분수도 있어요.",
+    "sources": [
+      {
+        "title": "UNESCO WHC – Alhambra, Generalife and Albayzín, Granada",
+        "url": "https://whc.unesco.org/en/list/314/"
+      },
+      {
+        "title": "Wikipedia – Alhambra",
+        "url": "https://en.wikipedia.org/wiki/Alhambra"
+      }
+    ],
+    "reviewed": true,
+    "check": "UNESCO #314(1984, 1994년 넓힘, i·iii·iv), 위키백과 「Alhambra」로 1238년, '붉은 것', 사자 12마리, 1492년 1월 항복(가톨릭 공동 왕에게 열쇠), 콜럼버스가 항복을 지켜보고 이곳에서 항해 승인을 받은 일을 확인했어요. 4월 17일 계약 장소(산타페)는 위키백과에 없어 날짜와 장소는 쓰지 않았어요."
+  },
+  {
+    "id": "cologne-cathedral",
+    "name": "쾰른 대성당",
+    "place": "독일 노르트라인베스트팔렌주",
+    "iso": "DE",
+    "region": "europe",
+    "lat": 50.941,
+    "lon": 6.958,
+    "kind": "built",
+    "year": 1248,
+    "yearText": "1248~1880년",
+    "yearBasis": "짓기 시작해 다 지을 때까지(UNESCO·위키백과)",
+    "fact": "탑 높이 약 157m",
+    "note": "1880년에 다 지었어요",
+    "line": "독일 쾰른에 있는 뾰족한 고딕 양식의 큰 성당이에요. 1248년에 짓기 시작해 1880년에야 다 지었으니, 632년이나 걸렸어요. 두 탑의 높이는 약 157m예요. 다 지었을 때는 세계에서 가장 높은 건물이었어요.",
+    "sources": [
+      {
+        "title": "UNESCO WHC – Cologne Cathedral",
+        "url": "https://whc.unesco.org/en/list/292/"
+      },
+      {
+        "title": "Wikipedia – Cologne Cathedral",
+        "url": "https://en.wikipedia.org/wiki/Cologne_Cathedral"
+      },
+      {
+        "title": "Wikipedia – List of World Heritage in Danger",
+        "url": "https://en.wikipedia.org/wiki/List_of_World_Heritage_in_Danger"
+      }
+    ],
+    "reviewed": true,
+    "check": "UNESCO #292(1996, i·ii·iv), 위키백과 「Cologne Cathedral」로 1248·1473·1842·1880년, 157m, 1880년 세계 최고 건물, 1164년 동방 박사 유물, 폭탄 14발, 24톤 종을 확인했어요."
+  },
+  {
+    "id": "chartres-cathedral",
+    "name": "샤르트르 대성당",
+    "place": "프랑스 샤르트르",
+    "iso": "FR",
+    "region": "europe",
+    "lat": 48.448,
+    "lon": 1.488,
+    "kind": "built",
+    "year": 1145,
+    "yearText": "1145~1220년 무렵",
+    "yearBasis": "서쪽 정면을 짓기 시작해 큰불 뒤 다시 지을 때까지(UNESCO·위키백과)",
+    "fact": "중세 유리창 150개쯤",
+    "note": "1194년 큰불 뒤 다시 지었어요",
+    "line": "프랑스 샤르트르에 있는 중세 성당으로, 색유리 창이 아름답기로 유명해요. 창 가운데 150개쯤이 800년 전 유리 그대로예요. 1180년쯤 만든 '푸른 성모' 창이 특히 이름나 있어요. 바닥에는 빙글빙글 도는 미로 무늬가 있어요.",
+    "sources": [
+      {
+        "title": "UNESCO WHC – Chartres Cathedral",
+        "url": "https://whc.unesco.org/en/list/81/"
+      },
+      {
+        "title": "Wikipedia – Chartres Cathedral",
+        "url": "https://en.wikipedia.org/wiki/Chartres_Cathedral"
+      }
+    ],
+    "reviewed": true,
+    "check": "UNESCO #81(1979, i·ii·iv), 위키백과 「Chartres Cathedral」로 1145·1194·1260년, 중세 유리 약 152개, 푸른 성모 창 1180년쯤, 미로, 탑 105·113m, 1506년 벼락, 전쟁 중 유리를 숨긴 일을 확인했어요. 창 개수는 위키백과 안에서 176·167로 갈려 쓰지 않았어요."
+  },
+  {
+    "id": "mont-saint-michel",
+    "name": "몽생미셸",
+    "place": "프랑스 노르망디",
+    "iso": "FR",
+    "region": "europe",
+    "lat": 48.636,
+    "lon": -1.511,
+    "kind": "built",
+    "year": 966,
+    "yearText": "966년~16세기",
+    "yearBasis": "수도원이 들어선 때부터 다 지을 때까지(UNESCO). 1600년은 16세기 끝을 나타내려고 고른 해예요",
+    "fact": "물높이 차이 약 14m",
+    "note": "966년 수도원이 들어섰어요",
+    "line": "프랑스 바닷가의 작은 바위섬 위에 세운 수도원과 마을이에요. 밀물과 썰물의 차이가 약 14m나 돼요. 물이 들어오면 섬이 되고, 물이 빠지면 걸어서 건널 수 있어요. 섬 꼭대기는 바다에서 92m 높이예요.",
+    "sources": [
+      {
+        "title": "UNESCO WHC – Mont-Saint-Michel and its Bay",
+        "url": "https://whc.unesco.org/en/list/80/"
+      },
+      {
+        "title": "Wikipedia – Mont-Saint-Michel",
+        "url": "https://en.wikipedia.org/wiki/Mont-Saint-Michel"
+      }
+    ],
+    "reviewed": true,
+    "check": "UNESCO #80(1979, i·iii·vi), 위키백과 「Mont-Saint-Michel」로 708년 전설, 92m, 조수 차 약 14m, 백년 전쟁, 1863년까지 감옥, 주민 23명, 300만 명을 확인했어요. 966년은 UNESCO에서만 확인했어요."
+  },
+  {
+    "id": "vatican-city",
+    "name": "바티칸 시국",
+    "place": "이탈리아 로마",
+    "iso": "VA",
+    "region": "europe",
+    "lat": 41.902,
+    "lon": 12.453,
+    "kind": "built",
+    "year": 1506,
+    "yearText": "1506~1626년",
+    "yearBasis": "지금의 성 베드로 대성당을 지은 때(위키백과). 처음 성당은 326년",
+    "fact": "넓이 약 0.44㎢",
+    "note": "세계에서 가장 작은 나라예요",
+    "line": "이탈리아 로마 안에 있는, 세계에서 가장 작은 나라예요. 넓이가 약 0.44㎢로 축구장 60개쯤이에요. 가톨릭 교회의 중심으로, 교황이 살아요. 성 베드로 대성당은 짓는 데 120년이 걸렸어요.",
+    "sources": [
+      {
+        "title": "UNESCO WHC – Vatican City",
+        "url": "https://whc.unesco.org/en/list/286/"
+      },
+      {
+        "title": "Wikipedia – Vatican City",
+        "url": "https://en.wikipedia.org/wiki/Vatican_City"
+      },
+      {
+        "title": "Wikipedia – St. Peter's Basilica",
+        "url": "https://en.wikipedia.org/wiki/St._Peter%27s_Basilica"
+      }
+    ],
+    "reviewed": true,
+    "check": "UNESCO #286(1984, i·ii·iv·vi), 위키백과 「Vatican City」「St. Peter's Basilica」로 0.44㎢, 1929년, 약 880명, 1506~1626년·136.6m, 미켈란젤로·베르니니, 스위스 근위대 1506년을 확인했어요. 축구장 60개쯤은 넓이로 셈한 값이에요."
+  },
+  {
+    "id": "florence-historic-centre",
+    "name": "피렌체 역사지구",
+    "place": "이탈리아 토스카나",
+    "iso": "IT",
+    "region": "europe",
+    "lat": 43.773,
+    "lon": 11.257,
+    "kind": "built",
+    "year": 1296,
+    "yearText": "1296~1436년",
+    "yearBasis": "꽃의 성모 대성당을 짓기 시작해 돔을 다 올릴 때까지(위키백과). 둘레 건물은 14~17세기에 지었어요",
+    "fact": "벽돌 400만 개 넘게 쌓은 돔",
+    "note": "1436년에 돔을 다 올렸어요",
+    "line": "르네상스가 시작된 이탈리아 도시 피렌체의 옛 중심가예요. 꽃의 성모 대성당의 둥근 지붕은 브루넬레스키가 1420~1436년에 쌓았어요. 나무 받침틀 없이 벽돌 400만 개 넘게 쌓아 올렸어요. 지금도 벽돌과 돌로 지은 돔 가운데 세계에서 가장 커요.",
+    "sources": [
+      {
+        "title": "UNESCO WHC – Historic Centre of Florence",
+        "url": "https://whc.unesco.org/en/list/174/"
+      },
+      {
+        "title": "Wikipedia – Florence Cathedral",
+        "url": "https://en.wikipedia.org/wiki/Florence_Cathedral"
+      }
+    ],
+    "reviewed": true,
+    "check": "UNESCO #174(1982, i~iv·vi), 위키백과 「Florence Cathedral」로 1296년, 돔 1420~1436년·받침틀 없음·벽돌 400만 개·114.5m·가장 큰 벽돌 돔, 조토 종탑, 1401년 기베르티를 확인했어요. 메디치는 UNESCO 설명이에요. 레오나르도·미켈란젤로는 열어 본 자료에 없어 쓰지 않았어요."
+  },
+  {
+    "id": "venice-lagoon",
+    "name": "베네치아",
+    "place": "이탈리아 베네토",
+    "iso": "IT",
+    "region": "europe",
+    "lat": 45.434,
+    "lon": 12.338,
+    "kind": "built",
+    "year": 421,
+    "yearText": "421년 무렵~1797년",
+    "yearBasis": "전해 오는 도시의 시작부터 베네치아 공화국이 끝날 때까지(위키백과)",
+    "fact": "섬 118개, 다리 400개 넘게",
+    "note": "약 1,000년 동안 바다 무역으로 번성했어요",
+    "line": "이탈리아의 바닷물 호수 위 118개 섬에 세운 물의 도시예요. 길 대신 운하 약 177개가 흐르고, 다리가 400개 넘게 놓여 있어요. 건물들은 진흙 속에 박은 나무 말뚝 위에 서 있어요. 약 1,000년 동안 바다 무역으로 크게 번성했어요.",
+    "sources": [
+      {
+        "title": "UNESCO WHC – Venice and its Lagoon",
+        "url": "https://whc.unesco.org/en/list/394/"
+      },
+      {
+        "title": "Wikipedia – Venice",
+        "url": "https://en.wikipedia.org/wiki/Venice"
+      },
+      {
+        "title": "Wikipedia – Piazza San Marco",
+        "url": "https://en.wikipedia.org/wiki/Piazza_San_Marco"
+      },
+      {
+        "title": "Wikipedia – List of World Heritage in Danger",
+        "url": "https://en.wikipedia.org/wiki/List_of_World_Heritage_in_Danger"
+      }
+    ],
+    "reviewed": true,
+    "check": "UNESCO #394(1987, i~vi), 위키백과 「Venice」로 섬 118개·운하 177개·다리 400개 넘게(자료마다 달라요), 나무 말뚝, 421년 전설, 1797년, 마르코 폴로, 2019년 1.87m, 물막이 78개를 확인했어요. 공화국 기간은 설명이 갈려 '약 1,000년'으로 썼어요. 위험 목록에는 없어요."
+  },
+  {
+    "id": "versailles",
+    "name": "베르사유 궁전",
+    "place": "프랑스 이블린",
+    "iso": "FR",
+    "region": "europe",
+    "lat": 48.805,
+    "lon": 2.12,
+    "kind": "built",
+    "year": 1623,
+    "yearText": "1623~1682년",
+    "yearBasis": "사냥 별장으로 시작해 왕궁을 옮길 때까지(위키백과). 그 뒤에도 공사는 이어졌어요",
+    "fact": "방 약 2,300개",
+    "note": "1682년부터 1789년까지 왕궁이었어요",
+    "line": "프랑스 파리 서쪽에 있는 아주 화려한 왕궁과 넓은 정원이에요. 루이 14세가 사냥 별장을 크게 넓혀 1682년 왕궁을 이곳으로 옮겼어요. 방이 약 2,300개나 돼요. '거울의 방'에는 거울 578개가 창문 17개와 마주 보고 있어요.",
+    "sources": [
+      {
+        "title": "UNESCO WHC – Palace and Park of Versailles",
+        "url": "https://whc.unesco.org/en/list/83/"
+      },
+      {
+        "title": "Wikipedia – Palace of Versailles",
+        "url": "https://en.wikipedia.org/wiki/Palace_of_Versailles"
+      }
+    ],
+    "reviewed": true,
+    "check": "UNESCO #83(1979, i·ii·vi), 위키백과 「Palace of Versailles」로 1623년, 1661년 확장, 1682년 왕궁 옮김, 1789년 10월, 방 약 2,300개, 거울 578개·창 17개, 1871·1919년, 815ha를 확인했어요. '짐이 곧 국가'는 열어 본 자료에 없어 쓰지 않았어요."
+  },
+  {
+    "id": "independence-hall",
+    "name": "필라델피아 독립기념관",
+    "place": "미국 펜실베이니아주",
+    "iso": "US",
+    "region": "americas",
+    "lat": 39.949,
+    "lon": -75.15,
+    "kind": "built",
+    "year": 1732,
+    "yearText": "1732~1753년",
+    "yearBasis": "건물을 지은 때(UNESCO·위키백과)",
+    "fact": "1776년 7월 4일",
+    "note": "미국이 태어난 건물이에요",
+    "line": "미국 필라델피아에 있는 붉은 벽돌 건물이에요. 1776년 7월 4일 이곳에서 미국 독립 선언서를 정하고 서명했어요. 1787년 여름에는 미국 헌법도 이곳에서 만들었어요. 미국 100달러 지폐 뒷면에 이 건물이 그려져 있어요.",
+    "sources": [
+      {
+        "title": "UNESCO WHC – Independence Hall",
+        "url": "https://whc.unesco.org/en/list/78/"
+      },
+      {
+        "title": "Wikipedia – Independence Hall",
+        "url": "https://en.wikipedia.org/wiki/Independence_Hall"
+      }
+    ],
+    "reviewed": true,
+    "check": "UNESCO #78(1979, vi), 위키백과 「Independence Hall」로 1732~1753년, 1776년 7월 4일, 1787년 5월 25일~9월 17일, 대륙 회의, 자유의 종 1976년, 100달러 지폐, 약 51m를 확인했어요. 워싱턴이 1787년 회의 의장이었다는 것은 널리 알려진 사실로 넣었어요(열어 본 자료 밖이에요)."
+  },
+  {
+    "id": "teotihuacan",
+    "name": "테오티와칸",
+    "place": "멕시코 멕시코주",
+    "iso": "MX",
+    "region": "americas",
+    "lat": 19.693,
+    "lon": -98.844,
+    "kind": "built",
+    "year": -100,
+    "yearText": "기원전 100년 무렵~550년 무렵",
+    "yearBasis": "도시가 세워진 때부터 불타고 쇠퇴할 때까지(위키백과)",
+    "fact": "높이 약 65m의 큰 신전",
+    "note": "아메리카에서 가장 큰 옛 도시였어요",
+    "line": "멕시코시티 가까이에 있는 아주 큰 옛 도시 유적이에요. 가장 번성했을 때는 아메리카에서 가장 큰 도시였어요. 태양의 피라미드는 높이가 약 65m로, 세계에서 세 번째로 큰 피라미드예요. 도시 한가운데를 '죽은 자의 길'이라는 넓은 길이 가로질러요.",
+    "sources": [
+      {
+        "title": "UNESCO WHC – Pre-Hispanic City of Teotihuacan",
+        "url": "https://whc.unesco.org/en/list/414/"
+      },
+      {
+        "title": "Wikipedia – Teotihuacan",
+        "url": "https://en.wikipedia.org/wiki/Teotihuacan"
+      }
+    ],
+    "reviewed": true,
+    "check": "UNESCO #414(1987, i~iv·vi), 위키백과 「Teotihuacan」으로 기원전 100년 무렵·550년 무렵, 가장 큰 도시, 태양 신전 약 65m·세 번째, 죽은 자의 길, 이름 뜻을 확인했어요. 높이는 UNESCO가 약 75m로 적어 위키백과 값을 썼어요. 인구는 추정이 크게 갈려 쓰지 않았어요."
+  },
+  {
+    "id": "cusco",
+    "name": "쿠스코",
+    "place": "페루 쿠스코주",
+    "iso": "PE",
+    "region": "americas",
+    "lat": -13.52,
+    "lon": -71.976,
+    "kind": "built",
+    "year": 1200,
+    "yearText": "13세기~1533년",
+    "yearBasis": "잉카 제국의 수도였던 때(위키백과). 1200년은 13세기 시작을 나타내려고 고른 해예요",
+    "fact": "해발 약 3,400m",
+    "note": "잉카 제국의 수도였어요",
+    "line": "남아메리카 페루의 안데스산맥, 해발 약 3,400m 높은 곳에 있는 잉카 제국의 옛 수도예요. 태양 신전 코리칸차는 벽이 금판으로 덮여 있었어요. 거리에는 모서리가 12개인 돌을 빈틈없이 맞춘 돌담이 있어요. 도시를 퓨마 모양으로 설계했다는 이야기가 전해져요.",
+    "sources": [
+      {
+        "title": "UNESCO WHC – City of Cuzco",
+        "url": "https://whc.unesco.org/en/list/273/"
+      },
+      {
+        "title": "Wikipedia – Cusco",
+        "url": "https://en.wikipedia.org/wiki/Cusco"
+      },
+      {
+        "title": "Wikipedia – Coricancha",
+        "url": "https://en.wikipedia.org/wiki/Coricancha"
+      }
+    ],
+    "reviewed": true,
+    "check": "UNESCO #273(1983, iii·iv), 위키백과 「Cusco」「Coricancha」로 13세기 수도·1533년 스페인, 3,400m, 금판 벽, 산토도밍고 성당과 지진, 12각 돌을 확인했어요. 퓨마 모양은 '전해져요'로 썼어요. 금을 몸값으로 바친 이야기는 길어져서 넣지 않았어요."
+  },
+  {
+    "id": "great-zimbabwe",
+    "name": "그레이트 짐바브웨",
+    "place": "짐바브웨 마스빙고주",
+    "iso": "ZW",
+    "region": "africa",
+    "lat": -20.267,
+    "lon": 30.933,
+    "kind": "built",
+    "year": 1100,
+    "yearText": "1100년 무렵~1450년 무렵",
+    "yearBasis": "돌 도시를 지은 때(UNESCO)",
+    "fact": "돌담 높이 11m",
+    "note": "나라 이름이 여기서 왔어요",
+    "line": "아프리카 남부 짐바브웨에 있는 중세의 돌 도시 유적이에요. '짐바브웨'는 쇼나어로 '돌로 지은 집'이라는 뜻이고, 나라 이름도 여기서 왔어요. 큰 돌담은 회반죽 없이 돌만 쌓았는데 높이가 11m나 돼요. 14세기에는 1만 명 넘게 살았던 것으로 보여요.",
+    "sources": [
+      {
+        "title": "UNESCO WHC – Great Zimbabwe National Monument",
+        "url": "https://whc.unesco.org/en/list/364/"
+      },
+      {
+        "title": "Wikipedia – Great Zimbabwe",
+        "url": "https://en.wikipedia.org/wiki/Great_Zimbabwe"
+      }
+    ],
+    "reviewed": true,
+    "check": "UNESCO #364(1986, i·iii·vi), 위키백과 「Great Zimbabwe」로 1100~1450년, 이름 뜻, 돌담 11m·약 250m, 1만 명 넘게(1만 8천 명 추정도 있어요), 무역 유물, 국기의 새, 식민지 시대 부정과 1950년대 정정을 확인했어요."
+  },
+  {
+    "id": "timbuktu",
+    "name": "팀북투",
+    "place": "말리 통북투주",
+    "iso": "ML",
+    "region": "africa",
+    "lat": 16.771,
+    "lon": -3.01,
+    "kind": "built",
+    "year": 1100,
+    "yearText": "12세기 초~1583년",
+    "yearBasis": "사람들이 머물러 살기 시작한 때부터 큰 모스크를 다시 지을 때까지(위키백과·UNESCO)",
+    "fact": "옛 책 약 35만 권을 지켜 냈어요",
+    "note": "위험에 처한 세계유산이에요",
+    "line": "아프리카 말리, 사하라 사막 남쪽 끝에 있는 흙으로 지은 도시예요. 사막을 건너온 소금과 금을 사고팔던 무역의 중심지였어요. 1327년 만사 무사 황제가 흙에 짚과 나무를 섞어 큰 모스크를 지었어요. 16세기에는 학생 약 2만 5천 명이 공부한 학문의 도시였어요.",
+    "sources": [
+      {
+        "title": "UNESCO WHC – Timbuktu",
+        "url": "https://whc.unesco.org/en/list/119/"
+      },
+      {
+        "title": "Wikipedia – Timbuktu",
+        "url": "https://en.wikipedia.org/wiki/Timbuktu"
+      },
+      {
+        "title": "Wikipedia – Djinguereber Mosque",
+        "url": "https://en.wikipedia.org/wiki/Djinguereber_Mosque"
+      },
+      {
+        "title": "Wikipedia – List of World Heritage in Danger",
+        "url": "https://en.wikipedia.org/wiki/List_of_World_Heritage_in_Danger"
+      }
+    ],
+    "reviewed": true,
+    "check": "UNESCO #119(1988, ii·iv·v, 위험 목록 2012년부터), 위키백과 「Timbuktu」「Djinguereber Mosque」로 12세기 초 정착, 소금·금 무역, 1327년 모스크·2,000명, 학생 2만 5천, 2012~2013년 책 35만 권을 확인했어요. 도시가 생긴 때는 UNESCO(5세기)와 위키백과(12세기 초)가 달라 위키백과를 따랐어요."
+  },
+  {
+    "id": "lalibela",
+    "name": "랄리벨라 암굴 교회",
+    "place": "암하라주 랄리벨라",
+    "iso": "ET",
+    "region": "africa",
+    "lat": 12.032,
+    "lon": 39.041,
+    "kind": "built",
+    "year": 1181,
+    "yearText": "12세기 말~13세기 초",
+    "yearBasis": "랄리벨라 왕이 다스리던 때(위키백과). 여러 번에 나누어 만들었을 것으로 봐요",
+    "fact": "바위를 깎은 교회 11개",
+    "note": "1978년 첫 세계유산 가운데 하나예요",
+    "line": "아프리카 에티오피아의 산에 있는, 큰 바위를 깎아 만든 교회 11개예요. 땅 위에 쌓아 올린 게 아니라, 바위를 위에서 아래로 파 내려가 만들었어요. 성 게오르기우스 교회는 위에서 보면 십자가 모양이에요. 교회들은 굴과 도랑으로 서로 이어져 있어요.",
+    "sources": [
+      {
+        "title": "UNESCO WHC – Rock-Hewn Churches, Lalibela",
+        "url": "https://whc.unesco.org/en/list/18/"
+      },
+      {
+        "title": "Wikipedia – Rock-Hewn Churches, Lalibela",
+        "url": "https://en.wikipedia.org/wiki/Rock-Hewn_Churches,_Lalibela"
+      }
+    ],
+    "reviewed": true,
+    "check": "UNESCO #18(1978, i·ii·iii), 위키백과 「Rock-Hewn Churches, Lalibela」로 랄리벨라 왕(1181~1221년 무렵), 교회 11개, 새 예루살렘, 십자가 모양 교회, 굴과 도랑, 요르단강, 순례를 확인했어요. 연대는 UNESCO 안에서도 12·13세기로 엇갈려요."
+  },
+  {
+    "id": "auschwitz-birkenau",
+    "name": "아우슈비츠-비르케나우",
+    "place": "폴란드 오시비엥침",
+    "iso": "PL",
+    "region": "europe",
+    "lat": 50.036,
+    "lon": 19.178,
+    "kind": "built",
+    "year": 1940,
+    "yearText": "1940~1945년",
+    "yearBasis": "수용소를 연 때부터 해방될 때까지(위키백과)",
+    "fact": "1945년 1월 27일 해방",
+    "note": "잊지 않으려고 남긴 곳이에요",
+    "line": "2차 세계 대전 때 나치 독일이 폴란드에 세운 가장 큰 수용소예요. 유럽 곳곳에서 약 130만 명이 이곳으로 끌려왔어요. 그 가운데 100만 명이 넘는 사람이 목숨을 잃었고, 대부분이 유대인이었어요. 1945년 1월 27일 소련군이 수용소를 해방했어요.",
+    "sources": [
+      {
+        "title": "UNESCO WHC – Auschwitz Birkenau",
+        "url": "https://whc.unesco.org/en/list/31/"
+      },
+      {
+        "title": "Wikipedia – Auschwitz concentration camp",
+        "url": "https://en.wikipedia.org/wiki/Auschwitz_concentration_camp"
+      }
+    ],
+    "reviewed": true,
+    "check": "UNESCO #31(1979, vi, 모두 3곳), 위키백과 「Auschwitz concentration camp」로 1940년, 1941년 비르케나우, 약 130만 명, 적어도 110만 명 희생(대부분 유대인), 1945년 1월 27일, 1947년 박물관을 확인했어요. 희생자 수는 UNESCO 약 150만 명과 달라 '100만 명이 넘는'으로 썼어요. 학살 방법은 쓰지 않았어요."
+  },
+  {
+    "id": "hiroshima-genbaku-dome",
+    "name": "히로시마 원폭 돔",
+    "place": "일본 히로시마",
+    "iso": "JP",
+    "region": "east-asia",
+    "lat": 34.396,
+    "lon": 132.454,
+    "kind": "built",
+    "year": 1915,
+    "yearText": "1915~1945년",
+    "yearBasis": "전시관을 다 지은 때부터 원자 폭탄에 부서진 때까지(위키백과). UNESCO는 1914년으로 적어요",
+    "fact": "1945년 8월 6일",
+    "note": "평화를 바라며 그대로 남긴 건물이에요",
+    "line": "1945년 8월 6일 원자 폭탄이 떨어진 일본 히로시마에서, 무너지지 않고 남은 건물 뼈대예요. 폭탄은 이 건물 위 약 600m 높이에서 터졌어요. 안에 있던 사람은 모두 숨졌지만, 돌과 철골 뼈대는 서 있었어요. 핵무기 없는 평화를 바라는 뜻으로 부서진 모습 그대로 남겼어요.",
+    "sources": [
+      {
+        "title": "UNESCO WHC – Hiroshima Peace Memorial (Genbaku Dome)",
+        "url": "https://whc.unesco.org/en/list/775/"
+      },
+      {
+        "title": "Wikipedia – Hiroshima Peace Memorial",
+        "url": "https://en.wikipedia.org/wiki/Hiroshima_Peace_Memorial"
+      }
+    ],
+    "reviewed": true,
+    "check": "UNESCO #775(1996, vi), 위키백과 「Hiroshima Peace Memorial」로 1915년 완공(UNESCO는 1914년), 얀 레첼, 8월 6일, 약 600m, 안의 사람 모두 사망, 유일하게 남은 건물, 1966년 보존 결정, 미국·중국의 우려를 확인했어요. 8월 15일 항복과 광복은 날짜가 분명한 일이라 넣었어요. 한국인 피해자 이야기는 열어 본 자료에 없어 넣지 않았어요."
   }
 ]

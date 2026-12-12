@@ -106,7 +106,8 @@ feature.properties:
 content/cards/events.json   ┐
 content/cards/people.json   │  손으로 고치는 원본 (카드 배열, id 순서는 자유)
 content/cards/nations.json  │
-content/cards/places.json   ┘
+content/cards/places.json   ┘  (+ places-heritage.json: 세계유산으로 새로 넣은 장소, 모양은 places.json과 같다)
+content/cards/heritage.json    세계유산 표시(카드 id → 등재 사실, 아래 '세계유산' 절)
         │  python3 -I tools/build_cards.py      (검사: tools/validate_cards.py)
         ├─▶ data/cards.json            화면이 읽는 합본 (반대 방향 링크·계산 필드 포함)
         └─▶ 옛 형식 파일(아래 '옮기는 동안')  지금 화면이 그대로 돌게
@@ -283,6 +284,20 @@ content/cards/places.json   ┘
 ```
 - `back` = 다른 카드가 이 카드를 가리킨 링크(빌드가 만듦). `now_in` = 좌표가 오늘 속한 나라 카드 id(계산, 바다·모름은 `null`).
 - `aliases`로 들어온 옛 id도 찾을 수 있게 `"alias": { "e-giza-pyramid-2560": "l-giza-pyramid" }` 표를 함께 둔다.
+
+## 세계유산 (content/cards/heritage.json, 2026-12-12)
+유네스코 세계유산인 장소 카드에 등재 사실과 '인류에게 남긴 의미'를 붙인다. 카드 원본(`places.json`)은 건드리지 않고 이 파일 하나에 모은다.
+```json
+{ "criteria": { "i": "사람 솜씨의 걸작이에요", …, "x": "귀한 생물이 많이 살아요" },
+  "sites": [ { "card": "l-jongmyo", "whc": 738, "name_ko": "종묘", "year": 1995, "criteria": ["iv"],
+               "category": "cultural", "parts": 8, "danger": true, "why": "…" } ] }
+```
+- `criteria`(맨 위): 등재 기준 i~x의 9살 이름표. 화면은 카드마다 이 이름표를 칩으로 보인다.
+- `sites[]`: `card` 장소 카드 id, `whc` 유네스코 목록 번호, `name_ko` 등재 이름(카드 이름과 다르면 화면에 함께 보인다. 아직 안 연 가린 말이 들어 있으면 그 줄은 열 때까지 감춘다), `year` 등재 해, `criteria` 기준(i~vi 문화, vii~x 자연), `category` cultural·natural·mixed, `parts` 여러 곳을 묶은 유산이면 모두 몇 곳(선택), `danger` 지금 위험에 처한 유산이면 true(선택), `why` 세계유산이 된 까닭 1~2문장·120자까지(선택, 새로 넣은 카드에는 꼭). `why`는 '이어진 이야기' 판 끝에 '세계유산이 된 까닭'으로 보이고, 이야기가 없는 카드는 그 이름의 단추로 연다. 가릴 말이 들어가면 오류.
+- 근거: 번호·해·기준·묶음 수만 유네스코 목록 페이지에서 사실로 옮긴다. 유네스코의 설명 글·사진·자료 파일은 옮기지 않는다. 카드 글은 국가유산청·한국민족문화대백과사전 등을 보고 새로 쓴다.
+- 연표 자리는 카드의 `when`(지은 때)을 쓴다. 등재 해는 표시에만.
+- `data/cards.json`의 카드에는 빌드가 `"heritage": { whc, name_ko, year, category, criteria: [{id, ko}], parts?, danger?, why? }`로 넣는다.
+- 검사: 없는 카드·장소가 아닌 카드, 같은 카드 두 번, 기준·종류가 맞지 않음, 해가 1978년 전, `places-heritage.json` 카드인데 이 파일에 없음(모두 오류).
 
 ## 검사 (tools/validate_cards.py) — 오류면 빌드 중단
 - id 겹침·접두사·형식, `type`과 접두사 불일치

@@ -104,8 +104,8 @@ function placeBand(its, band, capBase, { xOf, right, focus, degree, win }) {
     it.imp = importance(c, degree) + (focus.has(c.id) ? 1000 : 0);
     const lw = textWidth(c.name_ko) + 28; // 점·여백
     if (band === 'event') {
-      // 점은 시작 해에. 이름은 점 오른쪽(오른쪽 끝에 닿으면 왼쪽)
-      it.x = xOf(it.span[0]);
+      // 점은 시작 해에(창보다 먼저 시작해 창 안까지 이어지는 장소는 창 왼쪽 끝에). 이름은 점 오른쪽(오른쪽 끝에 닿으면 왼쪽)
+      it.x = xOf(Math.max(it.span[0], win.from));
       it.x2 = it.x;
       it.lw = lw;
       it.lx = it.x + lw - 8 > right ? it.x - lw + 8 : it.x - 8;
