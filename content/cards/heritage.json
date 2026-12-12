@@ -1076,6 +1076,296 @@
       ],
       "category": "cultural",
       "why": "중국과 중앙아시아, 인도 문화가 만난 흔적이 1,000년 동안 쌓인 곳이에요. 세계에서 가장 큰 불교 미술 보물 창고예요."
+    },
+    {
+      "card": "l-longmen-grottoes",
+      "whc": 1003,
+      "name_ko": "룽먼 석굴",
+      "year": 2000,
+      "criteria": [
+        "i",
+        "ii",
+        "iii"
+      ],
+      "category": "cultural",
+      "why": "중국 돌조각 예술이 가장 뛰어났을 때를 보여 줘요. 이 솜씨가 아시아 여러 나라의 불상에 영향을 주었어요."
+    },
+    {
+      "card": "l-ancient-nara",
+      "whc": 870,
+      "name_ko": "고대 나라",
+      "year": 1998,
+      "criteria": [
+        "ii",
+        "iii",
+        "iv",
+        "vi"
+      ],
+      "category": "cultural",
+      "parts": 8,
+      "why": "중국, 한국과 문화를 주고받으며 꽃핀 8세기 일본 수도의 모습을 절과 궁궐 터로 보여 줘요."
+    },
+    {
+      "card": "l-ancient-kyoto",
+      "whc": 688,
+      "name_ko": "교토",
+      "year": 1994,
+      "criteria": [
+        "ii",
+        "iv"
+      ],
+      "category": "cultural",
+      "parts": 17,
+      "why": "8~17세기 일본 건축과 정원의 중심지예요. 일본 전통 문화가 가장 높은 수준에 이른 모습을 보여 줘요."
+    },
+    {
+      "card": "l-himeji-castle",
+      "whc": 661,
+      "name_ko": "히메지성",
+      "year": 1993,
+      "criteria": [
+        "i",
+        "iv"
+      ],
+      "category": "cultural",
+      "why": "일본 나무 성 건축이 가장 완성된 모습을 거의 그대로 간직하고 있어요."
+    },
+    {
+      "card": "l-naqsh-e-jahan",
+      "whc": 115,
+      "name_ko": "이스파한 이맘 광장",
+      "year": 1979,
+      "criteria": [
+        "i",
+        "v",
+        "vi"
+      ],
+      "category": "cultural",
+      "why": "하나의 계획으로 짧은 동안 지은 화려한 광장이에요. 페르시아 사람들의 생활과 문화의 중심이었어요."
+    },
+    {
+      "card": "l-samarkand",
+      "whc": 603,
+      "name_ko": "사마르칸트",
+      "year": 2001,
+      "criteria": [
+        "i",
+        "ii",
+        "iv"
+      ],
+      "category": "cultural",
+      "why": "동쪽과 서쪽 문명이 만나던 길목이에요. 이곳의 이슬람 건축이 넓은 지역의 건축에 영향을 주었어요."
+    },
+    {
+      "card": "l-alhambra",
+      "whc": 314,
+      "name_ko": "알람브라",
+      "year": 1984,
+      "criteria": [
+        "i",
+        "iii",
+        "iv"
+      ],
+      "category": "cultural",
+      "why": "이슬람 스페인 예술의 기술이 모두 담긴 궁전 도시예요. 이슬람 시대 궁전 도시로는 오직 이곳만 남아 있어요."
+    },
+    {
+      "card": "l-cologne-cathedral",
+      "whc": 292,
+      "name_ko": "쾰른 대성당",
+      "year": 1996,
+      "criteria": [
+        "i",
+        "ii",
+        "iv"
+      ],
+      "category": "cultural",
+      "why": "중세에 시작해 원래 설계도대로 600년 넘게 지은 성당이에요. 유럽 사람들의 믿음이 얼마나 컸는지 보여 줘요."
+    },
+    {
+      "card": "l-chartres-cathedral",
+      "whc": 81,
+      "name_ko": "샤르트르 대성당",
+      "year": 1979,
+      "criteria": [
+        "i",
+        "ii",
+        "iv"
+      ],
+      "category": "cultural",
+      "why": "프랑스 고딕 건축의 으뜸이에요. 12~13세기의 유리창과 조각이 거의 그대로 남아 있어요."
+    },
+    {
+      "card": "l-mont-saint-michel",
+      "whc": 80,
+      "name_ko": "몽생미셸",
+      "year": 1979,
+      "criteria": [
+        "i",
+        "iii",
+        "vi"
+      ],
+      "category": "cultural",
+      "why": "바다와 섬, 수도원이 어우러진 놀라운 풍경이에요. 중세 기독교 문명의 중요한 중심지였어요."
+    },
+    {
+      "card": "l-vatican-city",
+      "whc": 286,
+      "name_ko": "바티칸 시국",
+      "year": 1984,
+      "criteria": [
+        "i",
+        "ii",
+        "iv",
+        "vi"
+      ],
+      "category": "cultural",
+      "why": "성 베드로의 무덤이 있는 기독교의 중심이에요. 르네상스와 바로크 예술의 걸작이 가득해요."
+    },
+    {
+      "card": "l-florence-historic-centre",
+      "whc": 174,
+      "name_ko": "피렌체 역사지구",
+      "year": 1982,
+      "criteria": [
+        "i",
+        "ii",
+        "iii",
+        "iv",
+        "vi"
+      ],
+      "category": "cultural",
+      "why": "새로운 예술과 생각이 태어난 곳이에요. 600년 넘게 이어진 작품들이 유럽 건축과 미술에 큰 영향을 주었어요."
+    },
+    {
+      "card": "l-venice-lagoon",
+      "whc": 394,
+      "name_ko": "베네치아",
+      "year": 1987,
+      "criteria": [
+        "i",
+        "ii",
+        "iii",
+        "iv",
+        "v",
+        "vi"
+      ],
+      "category": "cultural",
+      "why": "물 위에 세운 도시 전체가 예술 작품이에요. 동서양을 잇는 바다 무역의 중심으로 유럽 미술과 건축에 영향을 주었어요."
+    },
+    {
+      "card": "l-versailles",
+      "whc": 83,
+      "name_ko": "베르사유 궁전",
+      "year": 1979,
+      "criteria": [
+        "i",
+        "ii",
+        "vi"
+      ],
+      "category": "cultural",
+      "why": "왕의 힘이 가장 컸던 때를 보여 주는 궁전이에요. 유럽 여러 나라가 이곳을 본떠 궁전과 정원을 지었어요."
+    },
+    {
+      "card": "l-independence-hall",
+      "whc": 78,
+      "name_ko": "필라델피아 독립기념관",
+      "year": 1979,
+      "criteria": [
+        "vi"
+      ],
+      "category": "cultural",
+      "why": "사람들이 스스로 나라를 다스릴 권리를 밝힌 곳이에요. 그 정신이 세계 여러 나라의 법에 영향을 주었어요."
+    },
+    {
+      "card": "l-teotihuacan",
+      "whc": 414,
+      "name_ko": "테오티와칸",
+      "year": 1987,
+      "criteria": [
+        "i",
+        "ii",
+        "iii",
+        "iv",
+        "vi"
+      ],
+      "category": "cultural",
+      "why": "아메리카에서 가장 큰 옛 도시이자 하늘의 질서에 맞춰 설계한 계획도시예요. 그 문화가 넓은 지역으로 퍼졌어요."
+    },
+    {
+      "card": "l-cusco",
+      "whc": 273,
+      "name_ko": "쿠스코",
+      "year": 1983,
+      "criteria": [
+        "iii",
+        "iv"
+      ],
+      "category": "cultural",
+      "why": "잉카 문명의 심장이에요. 잉카와 스페인 문화가 한 도시에 겹쳐 새로운 건축을 만든 드문 예예요."
+    },
+    {
+      "card": "l-great-zimbabwe",
+      "whc": 364,
+      "name_ko": "그레이트 짐바브웨",
+      "year": 1986,
+      "criteria": [
+        "i",
+        "iii",
+        "vi"
+      ],
+      "category": "cultural",
+      "why": "아프리카 남부의 쇼나 문명이 큰 돌 도시를 세웠다는 것을 보여 주는 유적이에요."
+    },
+    {
+      "card": "l-timbuktu",
+      "whc": 119,
+      "name_ko": "팀북투",
+      "year": 1988,
+      "criteria": [
+        "ii",
+        "iv",
+        "v"
+      ],
+      "category": "cultural",
+      "danger": true,
+      "why": "아프리카에 이슬람이 퍼진 중심지이자 학문의 도시였음을 흙 건축으로 보여 줘요. 지금은 위험에 처해 있어요."
+    },
+    {
+      "card": "l-lalibela",
+      "whc": 18,
+      "name_ko": "랄리벨라 암굴 교회",
+      "year": 1978,
+      "criteria": [
+        "i",
+        "ii",
+        "iii"
+      ],
+      "category": "cultural",
+      "why": "바위를 통째로 깎아 만든 놀라운 중세 교회들이에요. 아프리카의 오래된 기독교 문명을 생생하게 보여 줘요."
+    },
+    {
+      "card": "l-auschwitz-birkenau",
+      "whc": 31,
+      "name_ko": "아우슈비츠-비르케나우",
+      "year": 1979,
+      "criteria": [
+        "vi"
+      ],
+      "category": "cultural",
+      "parts": 3,
+      "why": "끔찍한 학살이 실제로 있었다는 증거예요. 다시는 이런 일이 없도록 모두가 기억하는 곳이에요."
+    },
+    {
+      "card": "l-hiroshima-genbaku-dome",
+      "whc": 775,
+      "name_ko": "히로시마 평화기념관(원폭 돔)",
+      "year": 1996,
+      "criteria": [
+        "vi"
+      ],
+      "category": "cultural",
+      "why": "가장 무서운 무기가 처음 쓰인 곳에 남은 건물이에요. 핵무기 없는 세계 평화를 바라는 상징이 되었어요."
     }
   ]
 }

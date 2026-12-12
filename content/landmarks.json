@@ -3388,5 +3388,661 @@
     ],
     "reviewed": false,
     "check": "UNESCO #440(1987, i~vi), 위키백과 「Mogao Caves」「Hyecho」로 366년, 굴 492개(자료마다 달라요), 조각상 2,000개 넘게, 96굴 35.5m·695년, 1900년 장경동과 문서 약 5만 점, 868년 금강경, 왕오천축국전 1908년 펠리오를 확인했어요."
+  },
+  {
+    "id": "longmen-grottoes",
+    "name": "룽먼 석굴",
+    "place": "중국 허난성",
+    "iso": "CN",
+    "region": "east-asia",
+    "lat": 34.556,
+    "lon": 112.47,
+    "kind": "built",
+    "year": 493,
+    "yearText": "493년~8세기 중반",
+    "yearBasis": "북위가 도읍을 옮기며 새기기 시작해 당나라 때까지(위키백과·UNESCO)",
+    "fact": "불상 약 10만 개",
+    "note": "250년 넘게 새긴 석굴이에요",
+    "line": "중국 뤄양의 강가 돌 절벽에 판 불교 굴과 불상들이에요. 굴이 2,300개가 넘고, 불상은 약 10만 개나 돼요. 가장 작은 불상은 키가 2.5cm쯤이에요. 가장 큰 비로자나불은 높이가 17m가 넘어요.",
+    "sources": [
+      {
+        "title": "UNESCO WHC – Longmen Grottoes",
+        "url": "https://whc.unesco.org/en/list/1003/"
+      },
+      {
+        "title": "Wikipedia – Longmen Grottoes",
+        "url": "https://en.wikipedia.org/wiki/Longmen_Grottoes"
+      }
+    ],
+    "reviewed": false,
+    "check": "UNESCO #1003(2000, i·ii·iii), 위키백과 「Longmen Grottoes」로 493년 시작, 굴 2,300개·불상 약 10만·글 2,800, 가장 작은 불상 2.5cm, 큰 불상 17.14m(672~676년)를 확인했어요. 측천무후 얼굴 이야기는 '전해져요'로 썼어요."
+  },
+  {
+    "id": "ancient-nara",
+    "name": "옛 수도 나라",
+    "place": "일본 나라현",
+    "iso": "JP",
+    "region": "east-asia",
+    "lat": 34.689,
+    "lon": 135.84,
+    "kind": "built",
+    "year": 710,
+    "yearText": "710년~784년",
+    "yearBasis": "나라(헤이조쿄)가 일본의 수도였던 때(UNESCO). 위키백과는 794년까지로 적어요",
+    "fact": "높이 약 15m의 대불",
+    "note": "8세기 일본의 수도였어요",
+    "line": "8세기에 일본의 수도였던 나라에 남은 절과 신사, 궁궐 터예요. 도다이지에는 높이 약 15m, 무게 약 500톤인 청동 대불이 있어요. 대불을 모신 나무 건물은 오랫동안 세계에서 가장 큰 나무 건물이었어요. 중국, 한국과 문화를 주고받으며 꽃핀 도시예요.",
+    "sources": [
+      {
+        "title": "UNESCO WHC – Historic Monuments of Ancient Nara",
+        "url": "https://whc.unesco.org/en/list/870/"
+      },
+      {
+        "title": "Wikipedia – Historic Monuments of Ancient Nara",
+        "url": "https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Nara"
+      },
+      {
+        "title": "Wikipedia – Tōdai-ji",
+        "url": "https://en.wikipedia.org/wiki/T%C5%8Ddai-ji"
+      }
+    ],
+    "reviewed": false,
+    "check": "UNESCO #870(1998, ii·iii·iv·vi, 모두 8곳), 위키백과 「Tōdai-ji」로 대불 743~751년·8번 부음·약 15m·500톤, 752년 개안식 1만 명, 대불전 1709년 재건·30% 작아짐, 1998년까지 가장 큰 나무 건물을 확인했어요. 수도 기간은 UNESCO(784년)를 따랐어요."
+  },
+  {
+    "id": "ancient-kyoto",
+    "name": "옛 수도 교토",
+    "place": "일본 교토·우지·오쓰",
+    "iso": "JP",
+    "region": "east-asia",
+    "lat": 34.995,
+    "lon": 135.785,
+    "kind": "built",
+    "year": 794,
+    "yearText": "794년~19세기 중반",
+    "yearBasis": "헤이안쿄로 세워져 천황이 머문 수도였던 때(UNESCO). 1868년은 끝을 나타내려고 고른 해예요",
+    "fact": "절과 신사, 성 17곳",
+    "note": "천 년 넘게 일본의 수도였어요",
+    "line": "794년부터 천 년 넘게 일본의 수도였던 교토의 절과 신사, 성 17곳이에요. 교토는 중국의 옛 수도를 본떠 바둑판처럼 길을 낸 계획도시예요. 기요미즈데라는 불에 타서 9번이나 다시 지었어요. 물 없이 돌과 모래로만 꾸민 정원도 있어요.",
+    "sources": [
+      {
+        "title": "UNESCO WHC – Historic Monuments of Ancient Kyoto",
+        "url": "https://whc.unesco.org/en/list/688/"
+      },
+      {
+        "title": "Wikipedia – Historic Monuments of Ancient Kyoto (Kyoto, Uji and Otsu Cities)",
+        "url": "https://en.wikipedia.org/wiki/Historic_Monuments_of_Ancient_Kyoto_(Kyoto,_Uji_and_Otsu_Cities)"
+      }
+    ],
+    "reviewed": false,
+    "check": "UNESCO #688(1994, ii·iv, 모두 17곳), 위키백과로 794년 계획도시(중국 옛 수도 본뜸), 건물 198채·정원 12곳·국보 38채, 기요미즈데라 780년·9번 재건, 금각사 1950·1955년, 료안지, 원폭 후보에서 빠진 일을 확인했어요. 핀은 기요미즈데라예요."
+  },
+  {
+    "id": "himeji-castle",
+    "name": "히메지성",
+    "place": "일본 히메지",
+    "iso": "JP",
+    "region": "east-asia",
+    "lat": 34.839,
+    "lon": 134.694,
+    "kind": "built",
+    "year": 1601,
+    "yearText": "1601~1609년",
+    "yearBasis": "지금 모습으로 지은 때(위키백과). 처음 요새는 1333년에 쌓았어요",
+    "fact": "천수각 높이 46.4m",
+    "note": "1993년 일본에서 처음 세계유산이 된 곳 가운데 하나예요",
+    "line": "일본 효고현 언덕 위에 선 하얀 나무 성이에요. 하얀 벽과 날개를 편 듯한 모습 때문에 '백로성'이라고 불려요. 성문에서 가장 높은 건물까지 곧장 가면 130m지만, 꼬불꼬불한 길로는 325m를 걸어야 해요. 적이 오래 헤매는 동안 위에서 지켜볼 수 있게 한 거예요.",
+    "sources": [
+      {
+        "title": "UNESCO WHC – Himeji-jo",
+        "url": "https://whc.unesco.org/en/list/661/"
+      },
+      {
+        "title": "Wikipedia – Himeji Castle",
+        "url": "https://en.wikipedia.org/wiki/Himeji_Castle"
+      }
+    ],
+    "reviewed": false,
+    "check": "UNESCO #661(1993, i·iv), 위키백과 「Himeji Castle」로 1333년 요새, 1581년 히데요시, 1600년 이에야스가 이케다 데루마사에게 줌(세키가하라 전투), 1601~1609년, 46.4m, 130m·325m 길, 1945·1995년을 확인했어요. 꼬인 길은 침입자를 오래 지켜보며 막으려는 설계라고 위키백과가 설명해요."
+  },
+  {
+    "id": "naqsh-e-jahan",
+    "name": "이스파한 이맘 광장",
+    "place": "이란 이스파한",
+    "iso": "IR",
+    "region": "middle-east",
+    "lat": 32.657,
+    "lon": 51.678,
+    "kind": "built",
+    "year": 1598,
+    "yearText": "1598~1629년",
+    "yearBasis": "광장과 둘레 건물을 지은 때(위키백과)",
+    "fact": "넓이 약 9만㎡",
+    "note": "1598~1629년에 지은 광장이에요",
+    "line": "이란 이스파한에 있는, 세계에서 손꼽히게 넓은 광장이에요. 길이 약 560m, 폭 약 160m로 축구장 12개쯤 돼요. 네 면에 왕의 모스크와 궁전, 큰 시장 입구가 마주 서 있어요. 옛날에는 이 광장에서 말을 타고 공을 치는 폴로 경기를 했어요.",
+    "sources": [
+      {
+        "title": "UNESCO WHC – Meidan Emam, Esfahan",
+        "url": "https://whc.unesco.org/en/list/115/"
+      },
+      {
+        "title": "Wikipedia – Naqsh-e Jahan Square",
+        "url": "https://en.wikipedia.org/wiki/Naqsh-e_Jahan_Square"
+      }
+    ],
+    "reviewed": false,
+    "check": "UNESCO #115(1979, i·v·vi), 위키백과 「Naqsh-e Jahan Square」로 1598~1629년, 560×160m, 네 면의 건물, 회랑, 폴로, 2만 리알 지폐를 확인했어요."
+  },
+  {
+    "id": "samarkand",
+    "name": "사마르칸트",
+    "place": "우즈베키스탄 사마르칸트",
+    "iso": "UZ",
+    "region": "east-asia",
+    "lat": 39.655,
+    "lon": 66.976,
+    "kind": "built",
+    "year": -700,
+    "yearText": "기원전 8~7세기~1660년",
+    "yearBasis": "도시가 생긴 때(위키백과·UNESCO)부터 레기스탄 광장의 마지막 학교를 다 지은 때까지",
+    "fact": "2,500년 넘은 도시",
+    "note": "1370년부터 큰 제국의 수도였어요",
+    "line": "중앙아시아 우즈베키스탄에 있는, 2,500년 넘은 비단길 도시예요. 동쪽과 서쪽을 오가던 상인들이 이곳에서 만났어요. 1370년 티무르가 수도로 삼고 도시를 거의 새로 지었어요. 레기스탄 광장에는 큰 이슬람 학교 세 채가 마주 서 있어요.",
+    "sources": [
+      {
+        "title": "UNESCO WHC – Samarkand – Crossroad of Cultures",
+        "url": "https://whc.unesco.org/en/list/603/"
+      },
+      {
+        "title": "Wikipedia – Samarkand",
+        "url": "https://en.wikipedia.org/wiki/Samarkand"
+      },
+      {
+        "title": "Wikipedia – Registan",
+        "url": "https://en.wikipedia.org/wiki/Registan"
+      },
+      {
+        "title": "Wikipedia – Afrasiab murals",
+        "url": "https://en.wikipedia.org/wiki/Afrasiab_murals"
+      }
+    ],
+    "reviewed": false,
+    "check": "UNESCO #603(2001, i·ii·iv), 위키백과 「Samarkand」「Registan」「Afrasiab murals」로 기원전 329년, 1220년, 1370년, 1428년 천문대, 학교 1417~1660년을 확인했어요. 벽화 사신은 위키백과가 'Korea'로만 적고 주제에 논쟁이 있다고 해서, 고구려라고 단정하지 않았어요. 중앙아시아는 다른 카드처럼 east-asia로 두었어요."
+  },
+  {
+    "id": "alhambra",
+    "name": "알람브라",
+    "place": "스페인 안달루시아",
+    "iso": "ES",
+    "region": "europe",
+    "lat": 37.178,
+    "lon": -3.59,
+    "kind": "built",
+    "year": 1238,
+    "yearText": "1238~1492년",
+    "yearBasis": "짓기 시작한 때부터 이슬람 왕국이 끝날 때까지(위키백과)",
+    "fact": "대리석 사자 12마리",
+    "note": "1492년까지 이슬람 왕의 궁전이었어요",
+    "line": "스페인 그라나다 언덕 위에 있는 이슬람 왕의 궁전과 요새예요. 이름은 아랍어로 '붉은 것'이라는 뜻으로, 붉은 흙벽 색에서 왔어요. 벽마다 아랍어 글씨와 섬세한 무늬를 새겼어요. 대리석 사자 12마리가 물그릇을 떠받친 분수도 있어요.",
+    "sources": [
+      {
+        "title": "UNESCO WHC – Alhambra, Generalife and Albayzín, Granada",
+        "url": "https://whc.unesco.org/en/list/314/"
+      },
+      {
+        "title": "Wikipedia – Alhambra",
+        "url": "https://en.wikipedia.org/wiki/Alhambra"
+      }
+    ],
+    "reviewed": false,
+    "check": "UNESCO #314(1984, 1994년 넓힘, i·iii·iv), 위키백과 「Alhambra」로 1238년, '붉은 것', 사자 12마리, 1492년 1월 항복(가톨릭 공동 왕에게 열쇠), 콜럼버스가 항복을 지켜보고 이곳에서 항해 승인을 받은 일을 확인했어요. 4월 17일 계약 장소(산타페)는 위키백과에 없어 날짜와 장소는 쓰지 않았어요."
+  },
+  {
+    "id": "cologne-cathedral",
+    "name": "쾰른 대성당",
+    "place": "독일 노르트라인베스트팔렌주",
+    "iso": "DE",
+    "region": "europe",
+    "lat": 50.941,
+    "lon": 6.958,
+    "kind": "built",
+    "year": 1248,
+    "yearText": "1248~1880년",
+    "yearBasis": "짓기 시작해 다 지을 때까지(UNESCO·위키백과)",
+    "fact": "탑 높이 약 157m",
+    "note": "1880년에 다 지었어요",
+    "line": "독일 쾰른에 있는 뾰족한 고딕 양식의 큰 성당이에요. 1248년에 짓기 시작해 1880년에야 다 지었으니, 632년이나 걸렸어요. 두 탑의 높이는 약 157m예요. 다 지었을 때는 세계에서 가장 높은 건물이었어요.",
+    "sources": [
+      {
+        "title": "UNESCO WHC – Cologne Cathedral",
+        "url": "https://whc.unesco.org/en/list/292/"
+      },
+      {
+        "title": "Wikipedia – Cologne Cathedral",
+        "url": "https://en.wikipedia.org/wiki/Cologne_Cathedral"
+      },
+      {
+        "title": "Wikipedia – List of World Heritage in Danger",
+        "url": "https://en.wikipedia.org/wiki/List_of_World_Heritage_in_Danger"
+      }
+    ],
+    "reviewed": false,
+    "check": "UNESCO #292(1996, i·ii·iv), 위키백과 「Cologne Cathedral」로 1248·1473·1842·1880년, 157m, 1880년 세계 최고 건물, 1164년 동방 박사 유물, 폭탄 14발, 24톤 종을 확인했어요."
+  },
+  {
+    "id": "chartres-cathedral",
+    "name": "샤르트르 대성당",
+    "place": "프랑스 샤르트르",
+    "iso": "FR",
+    "region": "europe",
+    "lat": 48.448,
+    "lon": 1.488,
+    "kind": "built",
+    "year": 1145,
+    "yearText": "1145~1220년 무렵",
+    "yearBasis": "서쪽 정면을 짓기 시작해 큰불 뒤 다시 지을 때까지(UNESCO·위키백과)",
+    "fact": "중세 유리창 150개쯤",
+    "note": "1194년 큰불 뒤 다시 지었어요",
+    "line": "프랑스 샤르트르에 있는 중세 성당으로, 색유리 창이 아름답기로 유명해요. 창 가운데 150개쯤이 800년 전 유리 그대로예요. 1180년쯤 만든 '푸른 성모' 창이 특히 이름나 있어요. 바닥에는 빙글빙글 도는 미로 무늬가 있어요.",
+    "sources": [
+      {
+        "title": "UNESCO WHC – Chartres Cathedral",
+        "url": "https://whc.unesco.org/en/list/81/"
+      },
+      {
+        "title": "Wikipedia – Chartres Cathedral",
+        "url": "https://en.wikipedia.org/wiki/Chartres_Cathedral"
+      }
+    ],
+    "reviewed": false,
+    "check": "UNESCO #81(1979, i·ii·iv), 위키백과 「Chartres Cathedral」로 1145·1194·1260년, 중세 유리 약 152개, 푸른 성모 창 1180년쯤, 미로, 탑 105·113m, 1506년 벼락, 전쟁 중 유리를 숨긴 일을 확인했어요. 창 개수는 위키백과 안에서 176·167로 갈려 쓰지 않았어요."
+  },
+  {
+    "id": "mont-saint-michel",
+    "name": "몽생미셸",
+    "place": "프랑스 노르망디",
+    "iso": "FR",
+    "region": "europe",
+    "lat": 48.636,
+    "lon": -1.511,
+    "kind": "built",
+    "year": 966,
+    "yearText": "966년~16세기",
+    "yearBasis": "수도원이 들어선 때부터 다 지을 때까지(UNESCO). 1600년은 16세기 끝을 나타내려고 고른 해예요",
+    "fact": "물높이 차이 약 14m",
+    "note": "966년 수도원이 들어섰어요",
+    "line": "프랑스 바닷가의 작은 바위섬 위에 세운 수도원과 마을이에요. 밀물과 썰물의 차이가 약 14m나 돼요. 물이 들어오면 섬이 되고, 물이 빠지면 걸어서 건널 수 있어요. 섬 꼭대기는 바다에서 92m 높이예요.",
+    "sources": [
+      {
+        "title": "UNESCO WHC – Mont-Saint-Michel and its Bay",
+        "url": "https://whc.unesco.org/en/list/80/"
+      },
+      {
+        "title": "Wikipedia – Mont-Saint-Michel",
+        "url": "https://en.wikipedia.org/wiki/Mont-Saint-Michel"
+      }
+    ],
+    "reviewed": false,
+    "check": "UNESCO #80(1979, i·iii·vi), 위키백과 「Mont-Saint-Michel」로 708년 전설, 92m, 조수 차 약 14m, 백년 전쟁, 1863년까지 감옥, 주민 23명, 300만 명을 확인했어요. 966년은 UNESCO에서만 확인했어요."
+  },
+  {
+    "id": "vatican-city",
+    "name": "바티칸 시국",
+    "place": "이탈리아 로마",
+    "iso": "VA",
+    "region": "europe",
+    "lat": 41.902,
+    "lon": 12.453,
+    "kind": "built",
+    "year": 1506,
+    "yearText": "1506~1626년",
+    "yearBasis": "지금의 성 베드로 대성당을 지은 때(위키백과). 처음 성당은 326년",
+    "fact": "넓이 약 0.44㎢",
+    "note": "세계에서 가장 작은 나라예요",
+    "line": "이탈리아 로마 안에 있는, 세계에서 가장 작은 나라예요. 넓이가 약 0.44㎢로 축구장 60개쯤이에요. 가톨릭 교회의 중심으로, 교황이 살아요. 성 베드로 대성당은 짓는 데 120년이 걸렸어요.",
+    "sources": [
+      {
+        "title": "UNESCO WHC – Vatican City",
+        "url": "https://whc.unesco.org/en/list/286/"
+      },
+      {
+        "title": "Wikipedia – Vatican City",
+        "url": "https://en.wikipedia.org/wiki/Vatican_City"
+      },
+      {
+        "title": "Wikipedia – St. Peter's Basilica",
+        "url": "https://en.wikipedia.org/wiki/St._Peter%27s_Basilica"
+      }
+    ],
+    "reviewed": false,
+    "check": "UNESCO #286(1984, i·ii·iv·vi), 위키백과 「Vatican City」「St. Peter's Basilica」로 0.44㎢, 1929년, 약 880명, 1506~1626년·136.6m, 미켈란젤로·베르니니, 스위스 근위대 1506년을 확인했어요. 축구장 60개쯤은 넓이로 셈한 값이에요."
+  },
+  {
+    "id": "florence-historic-centre",
+    "name": "피렌체 역사지구",
+    "place": "이탈리아 토스카나",
+    "iso": "IT",
+    "region": "europe",
+    "lat": 43.773,
+    "lon": 11.257,
+    "kind": "built",
+    "year": 1296,
+    "yearText": "1296~1436년",
+    "yearBasis": "꽃의 성모 대성당을 짓기 시작해 돔을 다 올릴 때까지(위키백과). 둘레 건물은 14~17세기에 지었어요",
+    "fact": "벽돌 400만 개 넘게 쌓은 돔",
+    "note": "1436년에 돔을 다 올렸어요",
+    "line": "르네상스가 시작된 이탈리아 도시 피렌체의 옛 중심가예요. 꽃의 성모 대성당의 둥근 지붕은 브루넬레스키가 1420~1436년에 쌓았어요. 나무 받침틀 없이 벽돌 400만 개 넘게 쌓아 올렸어요. 지금도 벽돌과 돌로 지은 돔 가운데 세계에서 가장 커요.",
+    "sources": [
+      {
+        "title": "UNESCO WHC – Historic Centre of Florence",
+        "url": "https://whc.unesco.org/en/list/174/"
+      },
+      {
+        "title": "Wikipedia – Florence Cathedral",
+        "url": "https://en.wikipedia.org/wiki/Florence_Cathedral"
+      }
+    ],
+    "reviewed": false,
+    "check": "UNESCO #174(1982, i~iv·vi), 위키백과 「Florence Cathedral」로 1296년, 돔 1420~1436년·받침틀 없음·벽돌 400만 개·114.5m·가장 큰 벽돌 돔, 조토 종탑, 1401년 기베르티를 확인했어요. 메디치는 UNESCO 설명이에요. 레오나르도·미켈란젤로는 열어 본 자료에 없어 쓰지 않았어요."
+  },
+  {
+    "id": "venice-lagoon",
+    "name": "베네치아",
+    "place": "이탈리아 베네토",
+    "iso": "IT",
+    "region": "europe",
+    "lat": 45.434,
+    "lon": 12.338,
+    "kind": "built",
+    "year": 421,
+    "yearText": "421년 무렵~1797년",
+    "yearBasis": "전해 오는 도시의 시작부터 베네치아 공화국이 끝날 때까지(위키백과)",
+    "fact": "섬 118개, 다리 400개 넘게",
+    "note": "약 1,000년 동안 바다 무역으로 번성했어요",
+    "line": "이탈리아의 바닷물 호수 위 118개 섬에 세운 물의 도시예요. 길 대신 운하 약 177개가 흐르고, 다리가 400개 넘게 놓여 있어요. 건물들은 진흙 속에 박은 나무 말뚝 위에 서 있어요. 약 1,000년 동안 바다 무역으로 크게 번성했어요.",
+    "sources": [
+      {
+        "title": "UNESCO WHC – Venice and its Lagoon",
+        "url": "https://whc.unesco.org/en/list/394/"
+      },
+      {
+        "title": "Wikipedia – Venice",
+        "url": "https://en.wikipedia.org/wiki/Venice"
+      },
+      {
+        "title": "Wikipedia – Piazza San Marco",
+        "url": "https://en.wikipedia.org/wiki/Piazza_San_Marco"
+      },
+      {
+        "title": "Wikipedia – List of World Heritage in Danger",
+        "url": "https://en.wikipedia.org/wiki/List_of_World_Heritage_in_Danger"
+      }
+    ],
+    "reviewed": false,
+    "check": "UNESCO #394(1987, i~vi), 위키백과 「Venice」로 섬 118개·운하 177개·다리 400개 넘게(자료마다 달라요), 나무 말뚝, 421년 전설, 1797년, 마르코 폴로, 2019년 1.87m, 물막이 78개를 확인했어요. 공화국 기간은 설명이 갈려 '약 1,000년'으로 썼어요. 위험 목록에는 없어요."
+  },
+  {
+    "id": "versailles",
+    "name": "베르사유 궁전",
+    "place": "프랑스 이블린",
+    "iso": "FR",
+    "region": "europe",
+    "lat": 48.805,
+    "lon": 2.12,
+    "kind": "built",
+    "year": 1623,
+    "yearText": "1623~1682년",
+    "yearBasis": "사냥 별장으로 시작해 왕궁을 옮길 때까지(위키백과). 그 뒤에도 공사는 이어졌어요",
+    "fact": "방 약 2,300개",
+    "note": "1682년부터 1789년까지 왕궁이었어요",
+    "line": "프랑스 파리 서쪽에 있는 아주 화려한 왕궁과 넓은 정원이에요. 루이 14세가 사냥 별장을 크게 넓혀 1682년 왕궁을 이곳으로 옮겼어요. 방이 약 2,300개나 돼요. '거울의 방'에는 거울 578개가 창문 17개와 마주 보고 있어요.",
+    "sources": [
+      {
+        "title": "UNESCO WHC – Palace and Park of Versailles",
+        "url": "https://whc.unesco.org/en/list/83/"
+      },
+      {
+        "title": "Wikipedia – Palace of Versailles",
+        "url": "https://en.wikipedia.org/wiki/Palace_of_Versailles"
+      }
+    ],
+    "reviewed": false,
+    "check": "UNESCO #83(1979, i·ii·vi), 위키백과 「Palace of Versailles」로 1623년, 1661년 확장, 1682년 왕궁 옮김, 1789년 10월, 방 약 2,300개, 거울 578개·창 17개, 1871·1919년, 815ha를 확인했어요. '짐이 곧 국가'는 열어 본 자료에 없어 쓰지 않았어요."
+  },
+  {
+    "id": "independence-hall",
+    "name": "필라델피아 독립기념관",
+    "place": "미국 펜실베이니아주",
+    "iso": "US",
+    "region": "americas",
+    "lat": 39.949,
+    "lon": -75.15,
+    "kind": "built",
+    "year": 1732,
+    "yearText": "1732~1753년",
+    "yearBasis": "건물을 지은 때(UNESCO·위키백과)",
+    "fact": "1776년 7월 4일",
+    "note": "미국이 태어난 건물이에요",
+    "line": "미국 필라델피아에 있는 붉은 벽돌 건물이에요. 1776년 7월 4일 이곳에서 미국 독립 선언서를 정하고 서명했어요. 1787년 여름에는 미국 헌법도 이곳에서 만들었어요. 미국 100달러 지폐 뒷면에 이 건물이 그려져 있어요.",
+    "sources": [
+      {
+        "title": "UNESCO WHC – Independence Hall",
+        "url": "https://whc.unesco.org/en/list/78/"
+      },
+      {
+        "title": "Wikipedia – Independence Hall",
+        "url": "https://en.wikipedia.org/wiki/Independence_Hall"
+      }
+    ],
+    "reviewed": false,
+    "check": "UNESCO #78(1979, vi), 위키백과 「Independence Hall」로 1732~1753년, 1776년 7월 4일, 1787년 5월 25일~9월 17일, 대륙 회의, 자유의 종 1976년, 100달러 지폐, 약 51m를 확인했어요. 워싱턴이 1787년 회의 의장이었다는 것은 널리 알려진 사실로 넣었어요(열어 본 자료 밖이에요)."
+  },
+  {
+    "id": "teotihuacan",
+    "name": "테오티와칸",
+    "place": "멕시코 멕시코주",
+    "iso": "MX",
+    "region": "americas",
+    "lat": 19.693,
+    "lon": -98.844,
+    "kind": "built",
+    "year": -100,
+    "yearText": "기원전 100년 무렵~550년 무렵",
+    "yearBasis": "도시가 세워진 때부터 불타고 쇠퇴할 때까지(위키백과)",
+    "fact": "높이 약 65m의 큰 신전",
+    "note": "아메리카에서 가장 큰 옛 도시였어요",
+    "line": "멕시코시티 가까이에 있는 아주 큰 옛 도시 유적이에요. 가장 번성했을 때는 아메리카에서 가장 큰 도시였어요. 태양의 피라미드는 높이가 약 65m로, 세계에서 세 번째로 큰 피라미드예요. 도시 한가운데를 '죽은 자의 길'이라는 넓은 길이 가로질러요.",
+    "sources": [
+      {
+        "title": "UNESCO WHC – Pre-Hispanic City of Teotihuacan",
+        "url": "https://whc.unesco.org/en/list/414/"
+      },
+      {
+        "title": "Wikipedia – Teotihuacan",
+        "url": "https://en.wikipedia.org/wiki/Teotihuacan"
+      }
+    ],
+    "reviewed": false,
+    "check": "UNESCO #414(1987, i~iv·vi), 위키백과 「Teotihuacan」으로 기원전 100년 무렵·550년 무렵, 가장 큰 도시, 태양 신전 약 65m·세 번째, 죽은 자의 길, 이름 뜻을 확인했어요. 높이는 UNESCO가 약 75m로 적어 위키백과 값을 썼어요. 인구는 추정이 크게 갈려 쓰지 않았어요."
+  },
+  {
+    "id": "cusco",
+    "name": "쿠스코",
+    "place": "페루 쿠스코주",
+    "iso": "PE",
+    "region": "americas",
+    "lat": -13.52,
+    "lon": -71.976,
+    "kind": "built",
+    "year": 1200,
+    "yearText": "13세기~1533년",
+    "yearBasis": "잉카 제국의 수도였던 때(위키백과). 1200년은 13세기 시작을 나타내려고 고른 해예요",
+    "fact": "해발 약 3,400m",
+    "note": "잉카 제국의 수도였어요",
+    "line": "남아메리카 페루의 안데스산맥, 해발 약 3,400m 높은 곳에 있는 잉카 제국의 옛 수도예요. 태양 신전 코리칸차는 벽이 금판으로 덮여 있었어요. 거리에는 모서리가 12개인 돌을 빈틈없이 맞춘 돌담이 있어요. 도시를 퓨마 모양으로 설계했다는 이야기가 전해져요.",
+    "sources": [
+      {
+        "title": "UNESCO WHC – City of Cuzco",
+        "url": "https://whc.unesco.org/en/list/273/"
+      },
+      {
+        "title": "Wikipedia – Cusco",
+        "url": "https://en.wikipedia.org/wiki/Cusco"
+      },
+      {
+        "title": "Wikipedia – Coricancha",
+        "url": "https://en.wikipedia.org/wiki/Coricancha"
+      }
+    ],
+    "reviewed": false,
+    "check": "UNESCO #273(1983, iii·iv), 위키백과 「Cusco」「Coricancha」로 13세기 수도·1533년 스페인, 3,400m, 금판 벽, 산토도밍고 성당과 지진, 12각 돌을 확인했어요. 퓨마 모양은 '전해져요'로 썼어요. 금을 몸값으로 바친 이야기는 길어져서 넣지 않았어요."
+  },
+  {
+    "id": "great-zimbabwe",
+    "name": "그레이트 짐바브웨",
+    "place": "짐바브웨 마스빙고주",
+    "iso": "ZW",
+    "region": "africa",
+    "lat": -20.267,
+    "lon": 30.933,
+    "kind": "built",
+    "year": 1100,
+    "yearText": "1100년 무렵~1450년 무렵",
+    "yearBasis": "돌 도시를 지은 때(UNESCO)",
+    "fact": "돌담 높이 11m",
+    "note": "나라 이름이 여기서 왔어요",
+    "line": "아프리카 남부 짐바브웨에 있는 중세의 돌 도시 유적이에요. '짐바브웨'는 쇼나어로 '돌로 지은 집'이라는 뜻이고, 나라 이름도 여기서 왔어요. 큰 돌담은 회반죽 없이 돌만 쌓았는데 높이가 11m나 돼요. 14세기에는 1만 명 넘게 살았던 것으로 보여요.",
+    "sources": [
+      {
+        "title": "UNESCO WHC – Great Zimbabwe National Monument",
+        "url": "https://whc.unesco.org/en/list/364/"
+      },
+      {
+        "title": "Wikipedia – Great Zimbabwe",
+        "url": "https://en.wikipedia.org/wiki/Great_Zimbabwe"
+      }
+    ],
+    "reviewed": false,
+    "check": "UNESCO #364(1986, i·iii·vi), 위키백과 「Great Zimbabwe」로 1100~1450년, 이름 뜻, 돌담 11m·약 250m, 1만 명 넘게(1만 8천 명 추정도 있어요), 무역 유물, 국기의 새, 식민지 시대 부정과 1950년대 정정을 확인했어요."
+  },
+  {
+    "id": "timbuktu",
+    "name": "팀북투",
+    "place": "말리 통북투주",
+    "iso": "ML",
+    "region": "africa",
+    "lat": 16.771,
+    "lon": -3.01,
+    "kind": "built",
+    "year": 1100,
+    "yearText": "12세기 초~1583년",
+    "yearBasis": "사람들이 머물러 살기 시작한 때부터 큰 모스크를 다시 지을 때까지(위키백과·UNESCO)",
+    "fact": "옛 책 약 35만 권을 지켜 냈어요",
+    "note": "위험에 처한 세계유산이에요",
+    "line": "아프리카 말리, 사하라 사막 남쪽 끝에 있는 흙으로 지은 도시예요. 사막을 건너온 소금과 금을 사고팔던 무역의 중심지였어요. 1327년 만사 무사 황제가 흙에 짚과 나무를 섞어 큰 모스크를 지었어요. 16세기에는 학생 약 2만 5천 명이 공부한 학문의 도시였어요.",
+    "sources": [
+      {
+        "title": "UNESCO WHC – Timbuktu",
+        "url": "https://whc.unesco.org/en/list/119/"
+      },
+      {
+        "title": "Wikipedia – Timbuktu",
+        "url": "https://en.wikipedia.org/wiki/Timbuktu"
+      },
+      {
+        "title": "Wikipedia – Djinguereber Mosque",
+        "url": "https://en.wikipedia.org/wiki/Djinguereber_Mosque"
+      },
+      {
+        "title": "Wikipedia – List of World Heritage in Danger",
+        "url": "https://en.wikipedia.org/wiki/List_of_World_Heritage_in_Danger"
+      }
+    ],
+    "reviewed": false,
+    "check": "UNESCO #119(1988, ii·iv·v, 위험 목록 2012년부터), 위키백과 「Timbuktu」「Djinguereber Mosque」로 12세기 초 정착, 소금·금 무역, 1327년 모스크·2,000명, 학생 2만 5천, 2012~2013년 책 35만 권을 확인했어요. 도시가 생긴 때는 UNESCO(5세기)와 위키백과(12세기 초)가 달라 위키백과를 따랐어요."
+  },
+  {
+    "id": "lalibela",
+    "name": "랄리벨라 암굴 교회",
+    "place": "암하라주 랄리벨라",
+    "iso": "ET",
+    "region": "africa",
+    "lat": 12.032,
+    "lon": 39.041,
+    "kind": "built",
+    "year": 1181,
+    "yearText": "12세기 말~13세기 초",
+    "yearBasis": "랄리벨라 왕이 다스리던 때(위키백과). 여러 번에 나누어 만들었을 것으로 봐요",
+    "fact": "바위를 깎은 교회 11개",
+    "note": "1978년 첫 세계유산 가운데 하나예요",
+    "line": "아프리카 에티오피아의 산에 있는, 큰 바위를 깎아 만든 교회 11개예요. 땅 위에 쌓아 올린 게 아니라, 바위를 위에서 아래로 파 내려가 만들었어요. 성 게오르기우스 교회는 위에서 보면 십자가 모양이에요. 교회들은 굴과 도랑으로 서로 이어져 있어요.",
+    "sources": [
+      {
+        "title": "UNESCO WHC – Rock-Hewn Churches, Lalibela",
+        "url": "https://whc.unesco.org/en/list/18/"
+      },
+      {
+        "title": "Wikipedia – Rock-Hewn Churches, Lalibela",
+        "url": "https://en.wikipedia.org/wiki/Rock-Hewn_Churches,_Lalibela"
+      }
+    ],
+    "reviewed": false,
+    "check": "UNESCO #18(1978, i·ii·iii), 위키백과 「Rock-Hewn Churches, Lalibela」로 랄리벨라 왕(1181~1221년 무렵), 교회 11개, 새 예루살렘, 십자가 모양 교회, 굴과 도랑, 요르단강, 순례를 확인했어요. 연대는 UNESCO 안에서도 12·13세기로 엇갈려요."
+  },
+  {
+    "id": "auschwitz-birkenau",
+    "name": "아우슈비츠-비르케나우",
+    "place": "폴란드 오시비엥침",
+    "iso": "PL",
+    "region": "europe",
+    "lat": 50.036,
+    "lon": 19.178,
+    "kind": "built",
+    "year": 1940,
+    "yearText": "1940~1945년",
+    "yearBasis": "수용소를 연 때부터 해방될 때까지(위키백과)",
+    "fact": "1945년 1월 27일 해방",
+    "note": "잊지 않으려고 남긴 곳이에요",
+    "line": "2차 세계 대전 때 나치 독일이 폴란드에 세운 가장 큰 수용소예요. 유럽 곳곳에서 약 130만 명이 이곳으로 끌려왔어요. 그 가운데 100만 명이 넘는 사람이 목숨을 잃었고, 대부분이 유대인이었어요. 1945년 1월 27일 소련군이 수용소를 해방했어요.",
+    "sources": [
+      {
+        "title": "UNESCO WHC – Auschwitz Birkenau",
+        "url": "https://whc.unesco.org/en/list/31/"
+      },
+      {
+        "title": "Wikipedia – Auschwitz concentration camp",
+        "url": "https://en.wikipedia.org/wiki/Auschwitz_concentration_camp"
+      }
+    ],
+    "reviewed": false,
+    "check": "UNESCO #31(1979, vi, 모두 3곳), 위키백과 「Auschwitz concentration camp」로 1940년, 1941년 비르케나우, 약 130만 명, 적어도 110만 명 희생(대부분 유대인), 1945년 1월 27일, 1947년 박물관을 확인했어요. 희생자 수는 UNESCO 약 150만 명과 달라 '100만 명이 넘는'으로 썼어요. 학살 방법은 쓰지 않았어요."
+  },
+  {
+    "id": "hiroshima-genbaku-dome",
+    "name": "히로시마 원폭 돔",
+    "place": "일본 히로시마",
+    "iso": "JP",
+    "region": "east-asia",
+    "lat": 34.396,
+    "lon": 132.454,
+    "kind": "built",
+    "year": 1915,
+    "yearText": "1915~1945년",
+    "yearBasis": "전시관을 다 지은 때부터 원자 폭탄에 부서진 때까지(위키백과). UNESCO는 1914년으로 적어요",
+    "fact": "1945년 8월 6일",
+    "note": "평화를 바라며 그대로 남긴 건물이에요",
+    "line": "1945년 8월 6일 원자 폭탄이 떨어진 일본 히로시마에서, 무너지지 않고 남은 건물 뼈대예요. 폭탄은 이 건물 위 약 600m 높이에서 터졌어요. 안에 있던 사람은 모두 숨졌지만, 돌과 철골 뼈대는 서 있었어요. 핵무기 없는 평화를 바라는 뜻으로 부서진 모습 그대로 남겼어요.",
+    "sources": [
+      {
+        "title": "UNESCO WHC – Hiroshima Peace Memorial (Genbaku Dome)",
+        "url": "https://whc.unesco.org/en/list/775/"
+      },
+      {
+        "title": "Wikipedia – Hiroshima Peace Memorial",
+        "url": "https://en.wikipedia.org/wiki/Hiroshima_Peace_Memorial"
+      }
+    ],
+    "reviewed": false,
+    "check": "UNESCO #775(1996, vi), 위키백과 「Hiroshima Peace Memorial」로 1915년 완공(UNESCO는 1914년), 얀 레첼, 8월 6일, 약 600m, 안의 사람 모두 사망, 유일하게 남은 건물, 1966년 보존 결정, 미국·중국의 우려를 확인했어요. 8월 15일 항복과 광복은 날짜가 분명한 일이라 넣었어요. 한국인 피해자 이야기는 열어 본 자료에 없어 넣지 않았어요."
   }
 ]
