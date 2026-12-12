@@ -5046,7 +5046,7 @@
     "hidden": [
       {
         "text": "송첸캄포",
-        "to": "p-songtsen-gampo"
+        "to": null
       }
     ],
     "images": [],
@@ -5328,7 +5328,7 @@
     "hidden": [
       {
         "text": "아노라타 왕",
-        "to": "p-anawrahta"
+        "to": null
       }
     ],
     "images": [],
@@ -5375,7 +5375,7 @@
     "hidden": [
       {
         "text": "미나모토노 요리토모",
-        "to": "p-minamoto-yoritomo"
+        "to": null
       },
       {
         "text": "가마쿠라",
