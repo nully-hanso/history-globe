@@ -14,6 +14,7 @@ import sys
 sys.dont_write_bytecode = True
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from cards_lib import validate_review_state  # noqa: E402
 from cards_lib import (ALIVE_RELS, BEFORE_DEATH_RELS, CARDS, IMAGE_KINDS, NO_ALTER_LICENSES, IMAGE_USES, LICENSES, MORE_KINDS, PREFIX, REGIONS, RELS, ROOT,  # noqa
                        load, load_cards)
 
@@ -224,7 +225,10 @@ def validate(cards):
 
 
 def main():
-    E, W = validate(load_cards())
+    cards = load_cards()
+    E, W = validate(cards)
+    E2, W2 = validate_review_state(cards)
+    E, W = E + E2, W + W2
     quiet = "-q" in sys.argv
     if not quiet:
         for w in W:

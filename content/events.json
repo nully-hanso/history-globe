@@ -1654,7 +1654,7 @@
         "url": "https://encykorea.aks.ac.kr/Article/E0046157"
       }
     ],
-    "reviewed": false,
+    "reviewed": true,
     "review_note": "연도는 대백과 이차돈 항목대로 527년(법흥왕 14년)으로 적었어요. 『삼국사기』는 528년으로 적어서 책마다 1년 차이가 있어요. (6단계 28묶음)",
     "more": []
   },
@@ -1679,7 +1679,7 @@
         "url": "https://en.wikipedia.org/wiki/Emperor_Taizong_of_Tang"
       }
     ],
-    "reviewed": false,
+    "reviewed": true,
     "review_note": "포위 기간은 위키백과대로 '두 달 넘게'라고 썼어요. 88일, 태종이 비단을 주었다는 이야기는 연 자료에서 확인하지 못해 넣지 않았어요. (6단계 28묶음)",
     "more": []
   },
@@ -1696,7 +1696,7 @@
         "url": "https://encykorea.aks.ac.kr/Article/E0026605"
       }
     ],
-    "reviewed": false,
+    "reviewed": true,
     "review_note": "장소 좌표는 진도 용장성으로 잡았어요. (6단계 28묶음)",
     "more": []
   },
@@ -1713,7 +1713,7 @@
         "url": "https://encykorea.aks.ac.kr/Article/E0012716"
       }
     ],
-    "reviewed": false,
+    "reviewed": true,
     "review_note": "이순신의 죽음은 이 싸움과 인물을 또렷하게 만드는 일이라 카드 글에 바로 적었어요. 고니시가 진린에게 보낸 것은 대백과의 '뇌물'을 '선물'로 쉽게 바꿨어요. (6단계 28묶음)",
     "more": []
   },
@@ -1730,7 +1730,7 @@
         "url": "https://encykorea.aks.ac.kr/Article/E0042948"
       }
     ],
-    "reviewed": false,
+    "reviewed": true,
     "review_note": "죽음은 '일본 사람들에게 목숨을 잃었어요'로만 적고 장면은 쓰지 않았어요. 당시 이름은 왕후였지만 앱의 인물 카드 이름(명성 황후)에 맞췄어요. (6단계 28묶음)",
     "more": []
   },
@@ -1747,7 +1747,7 @@
         "url": "https://en.wikipedia.org/wiki/Reformation"
       }
     ],
-    "reviewed": false,
+    "reviewed": true,
     "review_note": "끝나는 해는 학자마다 달라서, 위키백과가 드는 아우크스부르크 화의(1555)로 잡았어요. 어느 한쪽이 옳다고 하지 않고 두 교회의 생각을 나란히 적었어요. (6단계 28묶음)",
     "more": []
   },
@@ -1764,7 +1764,7 @@
         "url": "https://en.wikipedia.org/wiki/United_States_Declaration_of_Independence"
       }
     ],
-    "reviewed": false,
+    "reviewed": true,
     "review_note": "장소는 필라델피아로 잡았어요. (6단계 28묶음)",
     "more": []
   },
@@ -1781,7 +1781,7 @@
         "url": "https://en.wikipedia.org/wiki/French_Revolution"
       }
     ],
-    "reviewed": false,
+    "reviewed": true,
     "review_note": "루이 16세의 처형은 장면 없이 '재판을 받고 목숨을 잃었어요'로만 적었어요. (6단계 28묶음)",
     "more": []
   },
@@ -1802,7 +1802,7 @@
         "url": "https://encykorea.aks.ac.kr/Article/E0026772"
       }
     ],
-    "reviewed": false,
+    "reviewed": true,
     "review_note": "사망자는 위키백과의 1,500만~2,200만 명 가운데 낮은 쪽으로 '1,500만 명이 넘게'라고 적었어요. 3·1 운동과의 연결은 대백과 3·1운동 항목에 근거했어요. (6단계 28묶음)",
     "more": []
   },
@@ -1823,7 +1823,7 @@
         "url": "https://en.wikipedia.org/wiki/The_Holocaust"
       }
     ],
-    "reviewed": false,
+    "reviewed": true,
     "review_note": "사망자는 위키백과의 6천만~7천5백만 명 가운데 낮은 쪽으로 적었어요. 홀로코스트는 숫자로만 적고 장면은 쓰지 않았어요. (6단계 28묶음)",
     "more": []
   }
