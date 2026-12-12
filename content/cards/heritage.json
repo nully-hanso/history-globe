@@ -923,6 +923,159 @@
       "category": "mixed",
       "parts": 2,
       "why": "바위 봉우리와 폭포, 바다가 어우러진 경치가 아주 아름다워요. 1,500년 넘게 절이 들어서며 사람들이 아끼고 우러러 온 산이에요."
+    },
+    {
+      "card": "l-lascaux-cave",
+      "whc": 85,
+      "name_ko": "라스코 동굴 벽화",
+      "year": 1979,
+      "criteria": [
+        "i",
+        "iii"
+      ],
+      "category": "cultural",
+      "parts": 15,
+      "why": "아주 오래전 사람들이 남긴 뛰어난 동굴 그림이 모여 있어요. 사람이 그림을 그리기 시작한 모습을 보여 줘요."
+    },
+    {
+      "card": "l-mohenjo-daro",
+      "whc": 138,
+      "name_ko": "모헨조다로",
+      "year": 1980,
+      "criteria": [
+        "ii",
+        "iii"
+      ],
+      "category": "cultural",
+      "why": "남아시아에서 가장 오래된 계획도시예요. 4,500년 전 문명이 얼마나 앞서 있었는지 보여 줘요."
+    },
+    {
+      "card": "l-yinxu",
+      "whc": 1114,
+      "name_ko": "은허",
+      "year": 2006,
+      "criteria": [
+        "ii",
+        "iii",
+        "iv",
+        "vi"
+      ],
+      "category": "cultural",
+      "parts": 2,
+      "why": "중국 역사에서 처음으로 확인된 도읍이에요. 한자의 조상이 되는 글자를 널리 쓴 가장 이른 증거가 나왔어요."
+    },
+    {
+      "card": "l-thebes",
+      "whc": 87,
+      "name_ko": "테베",
+      "year": 1979,
+      "criteria": [
+        "i",
+        "iii",
+        "vi"
+      ],
+      "category": "cultural",
+      "parts": 3,
+      "why": "이집트 문명이 가장 번성했을 때의 신전과 무덤이 한곳에 모여 있어요. 옛 이집트를 알려면 꼭 보아야 할 유적이에요."
+    },
+    {
+      "card": "l-babylon",
+      "whc": 278,
+      "name_ko": "바빌론",
+      "year": 2019,
+      "criteria": [
+        "iii",
+        "vi"
+      ],
+      "category": "cultural",
+      "why": "메소포타미아 문명을 대표하는 도시예요. 법전과 공중정원 이야기로 2,000년 넘게 세계 문화에 영향을 주었어요."
+    },
+    {
+      "card": "l-pompeii",
+      "whc": 829,
+      "name_ko": "폼페이",
+      "year": 1997,
+      "criteria": [
+        "iii",
+        "iv",
+        "v"
+      ],
+      "category": "cultural",
+      "parts": 3,
+      "why": "2,000년 전 로마 사람들의 집과 거리가 멈춘 모습 그대로 남아, 그때의 일상을 생생하게 보여 줘요."
+    },
+    {
+      "card": "l-olympia",
+      "whc": 517,
+      "name_ko": "올림피아",
+      "year": 1989,
+      "criteria": [
+        "i",
+        "ii",
+        "iii",
+        "iv",
+        "vi"
+      ],
+      "category": "cultural",
+      "why": "올림픽 경기가 태어난 곳이에요. 평화롭게 겨루는 정신을 오늘날까지 전해 주었어요."
+    },
+    {
+      "card": "l-carthage",
+      "whc": 37,
+      "name_ko": "카르타고",
+      "year": 1979,
+      "criteria": [
+        "ii",
+        "iii",
+        "vi"
+      ],
+      "category": "cultural",
+      "why": "바다를 누빈 옛 무역 강국과 그 뒤 들어선 로마 도시가 한자리에 겹겹이 남아 있어요."
+    },
+    {
+      "card": "l-ajanta-caves",
+      "whc": 242,
+      "name_ko": "아잔타 석굴",
+      "year": 1983,
+      "criteria": [
+        "i",
+        "ii",
+        "iii",
+        "vi"
+      ],
+      "category": "cultural",
+      "why": "불교 미술의 걸작인 벽화와 조각이 남아 있어요. 이 그림의 모습이 아시아 여러 나라 미술에 영향을 주었어요."
+    },
+    {
+      "card": "l-sanchi",
+      "whc": 524,
+      "name_ko": "산치 대탑",
+      "year": 1989,
+      "criteria": [
+        "i",
+        "ii",
+        "iii",
+        "iv",
+        "vi"
+      ],
+      "category": "cultural",
+      "why": "지금 남아 있는 가장 오래된 불교 성지예요. 1,300년 넘게 불교 미술과 건축이 자라 온 모습을 보여 줘요."
+    },
+    {
+      "card": "l-mogao-caves",
+      "whc": 440,
+      "name_ko": "둔황 막고굴",
+      "year": 1987,
+      "criteria": [
+        "i",
+        "ii",
+        "iii",
+        "iv",
+        "v",
+        "vi"
+      ],
+      "category": "cultural",
+      "why": "중국과 중앙아시아, 인도 문화가 만난 흔적이 1,000년 동안 쌓인 곳이에요. 세계에서 가장 큰 불교 미술 보물 창고예요."
     }
   ]
 }
