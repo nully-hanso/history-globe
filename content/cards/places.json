@@ -757,8 +757,17 @@
     "note": "피사 대성당의 종탑으로 지었어요",
     "place_text": "이탈리아 피사",
     "iso": "IT",
-    "model": null,
-    "aliases": []
+    "model": "app/models/pisa.glb",
+    "aliases": [],
+    "model_info": {
+      "credit": "Aglaiapoulida (Sketchfab)",
+      "license": "CC BY 4.0",
+      "source": {
+        "title": "Leaning tower of Pisa",
+        "url": "https://sketchfab.com/3d-models/leaning-tower-of-pisa-f0456bc36bdc4bfd8890f0dfdaf86656"
+      },
+      "changed": "면 수를 1만 2천 개로 줄이고, 텍스처를 1024px로 줄이고, 밝기·채도를 앱의 다른 모형에 맞췄어요(Zenodo 10336268에서 받음)"
+    }
   },
   {
     "id": "l-parthenon",
@@ -4435,8 +4444,17 @@
     "note": "마야 사람들이 깃털 달린 뱀 신 쿠쿨칸을 모시려고 지었어요",
     "place_text": "멕시코 유카탄주",
     "iso": "MX",
-    "model": null,
-    "aliases": []
+    "model": "app/models/chichenitza.glb",
+    "aliases": [],
+    "model_info": {
+      "credit": "elopez7 (OpenGameArt)",
+      "license": "CC0",
+      "source": {
+        "title": "Chichen Itza - El Castillo",
+        "url": "https://opengameart.org/content/chichen-itza-el-castillo"
+      },
+      "changed": "FBX를 GLB로 바꾸고, 텍스처를 1024px로 줄이고, 밝기·채도를 앱의 다른 모형에 맞췄어요"
+    }
   },
   {
     "id": "l-cn-tower",
