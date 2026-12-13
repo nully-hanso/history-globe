@@ -1,6 +1,6 @@
 # 받아 올 3D 모형 목록
 
-작업 환경이 아래 사이트(공공데이터포털·OpenGameArt·Zenodo)에 접속하지 못해서 직접 받지 못했어요. 한소쌤이 받아 주시면 넣는 일은 이어서 할 수 있어요.
+작업 환경이 아래 사이트(공공데이터포털·OpenGameArt·Zenodo·Sketchfab)에서 파일을 받지 못해서 직접 받지 못했어요. 한소쌤이 받아 주시면 넣는 일은 이어서 할 수 있어요.
 
 **넘겨주는 방법:** 받은 파일(압축 그대로 가능)을 저장소의 `raw/models-in/` 폴더에 넣고(이 폴더는 깃에 올라가지 않아요), 로컬 Claude Code에 "content/review/model-downloads.md대로 모형 넣어줘"라고 하면 돼요. 넣는 순서는 `content/review/model-decisions.md` 5번에 있어요.
 
@@ -13,21 +13,32 @@
 | 다보탑 3D 데이터 | `l-dabotap` | [공공데이터포털 15150537](https://www.data.go.kr/data/15150537/fileData.do) | 공공누리 제1유형 | OBJ | 지금 다보탑 모형을 바꿀지 비교할 후보. 지금 파일은 지우지 않아요 |
 | 치첸이트사 엘 카스티요 | `l-chichen-itza` | [OpenGameArt](https://opengameart.org/content/chichen-itza-el-castillo) `chichenitza.zip` | CC0 | 압축(34MB) | 만든 사람 elopez7 |
 | 피사의 사탑 | `l-pisa-tower` | [Zenodo 10336268](https://zenodo.org/records/10336268) `f0456bc36bdc4bfd8890f0dfdaf86656.glb` | CC BY 4.0 | GLB(2.6MB) | 만든 사람 Aglaiapoulida. Sketchfab 원본과 같은 모형이고, Sketchfab 쪽 이용허락도 2026-12-13에 CC BY 4.0으로 확인 |
+| 스톤헨지 | `l-stonehenge` | [Zenodo 10229605](https://zenodo.org/records/10229605) `7e7febabef2045a68755cc39c8c7c91f.glb` | CC BY 4.0 | GLB(13.9MB) | Sketchfab 원본 [Stonehenge England - VR](https://sketchfab.com/3d-models/stonehenge-england-vr-7e7febabef2045a68755cc39c8c7c91f)과 같은 파일(번호 같음). 만든 사람 gsxn. 둘 중 받기 쉬운 곳 하나에서 받으면 돼요 |
 
 Zenodo는 Sketchfab의 CC 모형을 옮겨 둔 곳(Objaverse)이라 가입 없이 받을 수 있어요. 파일 이름의 32자리가 Sketchfab 주소 끝 번호와 같으면 같은 모형이에요.
 
-## B. Sketchfab에만 있을 수 있는 것
+## B. Sketchfab에서 받을 것 (한소쌤, 로그인 필요)
 
-먼저 Zenodo 검색창에 Sketchfab 주소 끝의 32자리 번호를 넣어 보세요. 나오면 가입 없이 받으면 되고, 안 나오면 Sketchfab 가입이 필요해요. (작업 환경에서 Zenodo 검색이 막혀 이 네 개는 확인하지 못했어요.)
+받을 형식은 **GLB**예요. Sketchfab 모형 페이지의 "Download 3D Model"을 누르면 나오는 목록에서 "Autoconverted format"의 GLB를 고르세요(없으면 glTF zip). 이용허락은 2026-12-13에 각 페이지에서 다시 확인했어요.
 
-| 모형 | 카드 | Sketchfab 페이지 | 이용허락(조사 때) | 받을 형식 | 메모 |
-|---|---|---|---|---|---|
-| 기자의 대피라미드 | `l-giza-pyramid` | [ianicolo](https://sketchfab.com/3d-models/the-great-pyramid-of-giza-4a251113722f4d969b6cf2ca5f35c502) | CC BY | glTF(.glb) | 36만 면이라 크게 줄여요 |
-| 스톤헨지 | `l-stonehenge` | [hermes3](https://sketchfab.com/3d-models/stonehenge-england-vr-7e7febabef2045a68755cc39c8c7c91f) | CC BY | glTF(.glb) | 35만 면 |
-| 타지마할 | `l-taj-mahal` | [Mihir](https://sketchfab.com/3d-models/3d-taj-mahal-82ed9638a1f24d24b7bd301e3bcff57a) | CC BY | glTF(.glb) | 19만 면 |
-| 에펠탑 | `l-eiffel-tower` | [Jonathan To](https://sketchfab.com/3d-models/eiffel-tower-toshueyi-3a1c5d841d424ee8a8c18ae077473e41) | CC BY | glTF(.glb) | 2천 면, 단순한 모양이라 다른 모형과 어울리는지 보고 정해요 |
+| 모형 | 카드 | Sketchfab 페이지 이름 | 만든 사람 | 이용허락 | 형식 | 메모 |
+|---|---|---|---|---|---|---|
+| 기자의 대피라미드 | `l-giza-pyramid` | [The Great Pyramid of Giza](https://sketchfab.com/3d-models/the-great-pyramid-of-giza-4a251113722f4d969b6cf2ca5f35c502) | ianicolo | CC BY 4.0 | GLB | 36만 면, 넣을 때 줄여요 |
+| 타지마할 | `l-taj-mahal` | [3D Taj mahal](https://sketchfab.com/3d-models/3d-taj-mahal-82ed9638a1f24d24b7bd301e3bcff57a) | Mihir (@hacked909) | CC BY 4.0 | GLB | 19만 면 |
+| 에펠탑 | `l-eiffel-tower` | [Eiffel Tower - Toshueyi 3D Model](https://sketchfab.com/3d-models/eiffel-tower-toshueyi-3a1c5d841d424ee8a8c18ae077473e41) | Joanthan To (@jonathanto99) | CC BY 4.0 | GLB | 2천 면. 단순한 모양이라 다른 모형과 어울리는지 넣은 뒤 봐요 |
 
-Sketchfab에서 받을 때는 "glTF" 또는 "GLB"를 고르세요(원본 형식은 받지 않아도 돼요). 이용허락이 페이지에서 CC BY·CC0이 아니면 받지 말아 주세요.
+받을 때 페이지의 이용허락이 "CC Attribution"인지 한 번 더 봐 주세요. 받은 GLB는 위 A와 같이 `raw/models-in/`에 넣으면 돼요.
+
+## C. 예비 (가입 없이, Zenodo)
+
+B에서 받은 모형이 앱에 어울리지 않을 때 대신 써요.
+
+| 모형 | 카드 | 받는 곳 | 만든 사람 | 이용허락 | 형식 | 메모 |
+|---|---|---|---|---|---|---|
+| 타지마할 | `l-taj-mahal` | [Zenodo 10334151](https://zenodo.org/records/10334151) | choi4641 | CC BY 4.0 | GLB(1.1MB) | B와 다른 모형 |
+| 기자 피라미드 | `l-giza-pyramid` | [Zenodo 10313356](https://zenodo.org/records/10313356) | pierre391 | CC BY 4.0 | GLB(39MB) | 사진 측량본이라 피라미드 세 개와 주변이 함께 있을 수 있어요 |
+
+에펠탑은 예비가 없어요. Zenodo에 있는 것은 아주 단순한 모형(19KB), 색 없는 3D 프린트용(3.5MB), 주변까지 담긴 155MB 측량본뿐이라 맞지 않았어요. 피라미드 후보 중 Zenodo 10332373(68KB, 단순)과 10336627(내부 통로 설명용)도 맞지 않았어요.
 
 ## 넣지 않은 것
 
