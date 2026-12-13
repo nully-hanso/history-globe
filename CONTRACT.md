@@ -216,7 +216,10 @@ content/cards/heritage.json    세계유산 표시(카드 id → 등재 사실, 
 ```
 - `kind`: `built`(지은 것) / `nature`(자연, `when: null`, 대신 `fact`).
 - 지금 `landmarks.json`의 `year`·`yearText`·`yearBasis` → `when.from`·`when.text`·`when.basis`, `check` → `review_note`, `line` → `kid_text`.
-- `model` = 3D 모형 경로(있는 4곳만). 옛 `era` 글("신라", "로마 제국")은 옛 파일에만 남긴다(시대·나라는 `when`·`where`로 계산).
+- `model` = 3D 모형 경로(`app/models/이름.glb`). 모형이 있는 카드는 `model_info`도 꼭 둔다:
+  `{ "credit": "만든 사람 (어디서)", "license": "CC BY 4.0", "source": {"title": "원본 이름", "url": "원본 쪽"}, "changed": "줄인 것·바꾼 것" }`.
+  한소쌤이 만든 모형은 `license: "own"`, `source`·`changed`는 `null`. 남의 모형은 `source`·`changed`가 꼭 있어야 하고, 변경 금지(ND)·비영리(NC) 이용허락은 받지 않는다. 3D 화면 오른쪽 위에 `3D 모형: credit · license` 한 줄로 보인다. 새 모형을 넣는 방법은 `content/review/model-decisions.md`.
+- 옛 `era` 글("신라", "로마 제국")은 옛 파일에만 남긴다(시대·나라는 `when`·`where`로 계산).
 - 사건과 겹치던 10곳(피라미드·만리장성·병마용·콜로세움·파르테논·에펠탑·파나마 운하·불국사·경복궁·화성)은 장소 카드 하나로 합쳤다. 옛 사건 id는 `aliases`에 남겨 옛 링크가 그대로 찾아온다: `"aliases": ["e-giza-pyramid-2560"]`.
 
 ## 이미지 (`images`, 4종 공통)

@@ -169,6 +169,34 @@ def validate(cards):
                 E.append(f"{cid}: 더 보기 '{m.get('title')}'에 주소가 없어요")
             if m.get("kind") and m["kind"] not in MORE_KINDS:
                 E.append(f"{cid}: 더 보기 kind '{m['kind']}'는 목록 밖")
+        # 3D 모형과 그 출처(2026-12-13): 모형이 있으면 model_info(출처·이용 조건)가 반드시 있어야 한다
+        if t == "place":
+            md, mi = c.get("model"), c.get("model_info")
+            if md is not None:
+                if not re.match(r"^app/models/[\w-]+\.glb$", md) or not os.path.isfile(os.path.join(ROOT, md)):
+                    E.append(f"{cid}: 3D 모형 {md}가 저장소에 없거나 경로 모양(app/models/이름.glb)이 아니에요")
+                if not isinstance(mi, dict):
+                    E.append(f"{cid}: 3D 모형이 있으면 model_info(credit·license·source·changed)가 있어야 해요")
+                else:
+                    if not isinstance(mi.get("credit"), str) or not mi["credit"].strip():
+                        E.append(f"{cid}: model_info.credit(화면에 밝힐 만든 사람·출처)가 비었어요")
+                    lic = mi.get("license")
+                    if lic not in LICENSES:
+                        E.append(f"{cid}: model_info.license '{lic}'는 목록 밖(비상업·확인 못 한 모형은 넣지 않아요)")
+                    elif lic in NO_ALTER_LICENSES:
+                        E.append(f"{cid}: model_info.license '{lic}'는 변경 금지라 줄이거나 다듬은 모형에 쓸 수 없어요")
+                    elif lic == "공공누리 제2유형":
+                        E.append(f"{cid}: model_info.license '{lic}'는 상업적 이용 금지라 모형에 쓸 수 없어요")
+                    src = mi.get("source")
+                    if lic != "own" and not (isinstance(src, dict) and src.get("title") and src.get("url")):
+                        E.append(f"{cid}: 남이 만든 모형은 model_info.source에 {{title, url}}(받은 페이지)가 있어야 해요")
+                    if lic != "own" and not mi.get("changed"):
+                        E.append(f"{cid}: 남이 만든 모형은 model_info.changed(앱에 맞춰 무엇을 바꿨는지)를 적어요")
+                    for k in mi:
+                        if k not in ("credit", "license", "source", "changed"):
+                            E.append(f"{cid}: model_info에 모르는 칸 '{k}'")
+            elif mi is not None:
+                E.append(f"{cid}: 모형이 없는데 model_info가 있어요")
         # 나라 계보
         for n in c.get("lineage") or []:
             if not resolve(n) or resolve(n)["type"] != "nation":
