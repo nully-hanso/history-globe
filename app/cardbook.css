@@ -117,6 +117,8 @@
 .cbrel-n { line-height: 1.2; }
 .cbrel-w { font-size: 12px; font-weight: 600; line-height: 1.2; opacity: 0.7; margin-top: 1px; }
 .cbacts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+/* 카드 열기: 이름·때 아래, 글 위(2026-12-12) */
+.cbopen { display: inline-flex; align-items: center; margin: 2px 0 14px; }
 .cbacts a.cardbox-btn { display: inline-flex; align-items: center; text-decoration: none; }
 
 .cbnav {
@@ -234,7 +236,9 @@
   background: var(--hg-paper); color: var(--hg-ink); border: 0; border-radius: var(--hg-r-l); box-shadow: var(--hg-lift);
 }
 .cbpic { background: var(--hg-paper-2); }
-.cbpic.t-place, .cbmodel.model3d-inline { background: var(--hg-paper-2); }
+/* 2026-12-13 작은 카드에서 3D가 안 보임: 이 줄이 위의 .cbpic.has3d { background: none }보다 뒤에 있어 장소 카드(3D는 모두 장소)의
+   그림 칸이 종이색으로 3D를 덮었다. 3D가 올라온 칸(has3d)은 빼서 밑에 깔린 3D가 보이게 */
+.cbpic.t-place:not(.has3d), .cbmodel.model3d-inline { background: var(--hg-paper-2); }
 .cbpic-after { background: rgba(42, 36, 25, 0.72); color: var(--hg-paper); border-radius: var(--hg-r-s); }
 .cbpic-hint { background: var(--hg-paper); color: var(--hg-ink); box-shadow: 0 2px 8px rgba(42, 36, 25, 0.18); }
 .cbpic-hint.ready { background: var(--hg-ju); color: var(--hg-on-ju); animation: none; }
@@ -256,7 +260,7 @@
 .cbrel:active { background: var(--hg-paper-2); }
 .cbacts .cardbox-btn { background: var(--hg-paper-2); color: var(--hg-ink); }
 .cbacts .cardbox-btn:active { background: var(--hg-paper-line); }
-.cbacts .cardbox-btn.primary { background: var(--hg-ju); color: var(--hg-on-ju); }
+.cbacts .cardbox-btn.primary, .cbopen.cardbox-btn.primary { background: var(--hg-ju); color: var(--hg-on-ju); }
 .cbnav { background: rgba(42, 36, 25, 0.5); color: var(--hg-paper); border-radius: var(--hg-r-m); }
 .cbquiz-got { color: var(--hg-ju-ink); }
 /* 거르개: 보기 바꾸기와 같은 말 */
