@@ -2,6 +2,9 @@
 // - three r185 + GLTFLoader(index.html import map). 처음 열 때 받고, 닫으면 모두 버린다(지구본과 메모리를 나눠 쓰므로).
 // - 한 손가락: 돌리기(좌우)·오르내리기(위아래), 두 손가락·휠: 확대. 손을 떼고 3초 뒤 저절로 돈다(움직임 줄이기 설정이면 안 돔).
 // - 그리기는 필요할 때만: 손으로 돌리는 동안 매 프레임, 저절로 돌 때 약 30fps, 숨겨지면 멈춘다.
+// - 출처가 다른 모형도 한결같이 보이게(2026-12-13): 크기·바닥·가운데·조명은 여기서 모두 같게, 재질은 tidy()가 모두 무광으로,
+//   빛을 받지 않는 재질(unlit, 스캔 모형에 흔함)은 빛을 받는 재질로 바꾼다. 파일 쪽 규칙은 tools/model_pipeline.mjs.
+// - 모형 출처·이용 조건(card.model_info.credit)을 화면 한쪽에 작게 밝힌다(이미지 출처 표기와 같은 방식).
 
 const H = 2; // 모형 높이(장면 단위)
 const BASE_FOV = 32;
@@ -19,6 +22,14 @@ function el(tag, cls, text) {
   if (cls) e.className = cls;
   if (text != null) e.textContent = text;
   return e;
+}
+
+/** 화면에 밝힐 모형 출처 한 줄(예: "3D 모형: 한소쌤 (AI 생성 + 블렌더 모델링)") */
+export function modelCredit(card) {
+  const mi = card && card.model_info;
+  if (!mi || typeof mi.credit !== 'string' || !mi.credit.trim()) return '';
+  const lic = mi.license && mi.license !== 'own' ? ` · ${mi.license}` : '';
+  return `3D 모형: ${mi.credit.trim()}${lic}`;
 }
 
 /** 이 카드에 3D 모형이 있는가(경로 검사 포함) */
@@ -44,7 +55,8 @@ export function createModelViewer(root, opts = {}) {
   canvas.tabIndex = 0;
   const msg = el('div', 'model3d-msg');
   const hint = el('div', 'model3d-hint', '손가락으로 돌려 보세요');
-  stage.append(canvas, msg, hint);
+  const credit = el('div', 'model3d-credit');
+  stage.append(canvas, msg, hint, credit);
   const head = el('div', 'model3d-head');
   const title = el('h2', 'model3d-title');
   const closeBtn = el('button', 'cardbox-btn', '닫기');
@@ -94,11 +106,19 @@ export function createModelViewer(root, opts = {}) {
     return { THREE, renderer, scene, camera, target, loader: new GLTFLoader() };
   }
 
-  /** 환경맵이 없으니 금속감을 빼고 거칠게. 금 재질만 금빛 */
+  /** 환경맵이 없으니 금속감을 빼고 거칠게. 금 재질만 금빛. 빛을 안 받는 재질은 빛을 받게, 스스로 빛나는 것은 끈다 */
   function tidy(rootObj) {
     const { THREE } = three;
+    const lit = (m) => {
+      if (!m || !m.isMeshBasicMaterial) return m;
+      const n = new THREE.MeshStandardMaterial({ name: m.name, map: m.map, color: m.color, vertexColors: m.vertexColors,
+        side: m.side, transparent: m.transparent, opacity: m.opacity, alphaTest: m.alphaTest });
+      m.dispose();
+      return n;
+    };
     rootObj.traverse((o) => {
       if (!o.isMesh || !o.material) return;
+      o.material = Array.isArray(o.material) ? o.material.map(lit) : lit(o.material);
       for (const m of Array.isArray(o.material) ? o.material : [o.material]) {
         if (m.name === 'gold') {
           m.color = new THREE.Color(0xe9b13a);
@@ -108,6 +128,7 @@ export function createModelViewer(root, opts = {}) {
         } else {
           if ('metalness' in m) m.metalness = 0;
           if ('roughness' in m) m.roughness = 1;
+          if (m.emissive) { m.emissive.setRGB(0, 0, 0); m.emissiveMap = null; }
         }
       }
     });
@@ -265,6 +286,8 @@ export function createModelViewer(root, opts = {}) {
     root.hidden = false;
     title.textContent = card.name_ko;
     root.setAttribute('aria-label', `${card.name_ko} 3D 모형`);
+    credit.textContent = modelCredit(card);
+    credit.hidden = !credit.textContent;
     hint.classList.remove('is-gone');
     Object.assign(view, { theta: 0.45, phi: 0.3, zoom: opts.zoom || 1, vel: 0 });
     say('모형을 불러오는 중…');

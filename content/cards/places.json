@@ -72,6 +72,12 @@
     "place_text": "대한민국 경주",
     "iso": "KR",
     "model": "app/models/cheomseongdae.glb",
+    "model_info": {
+      "credit": "한소쌤 (AI 생성 + 블렌더 모델링)",
+      "license": "own",
+      "source": null,
+      "changed": null
+    },
     "aliases": []
   },
   {
@@ -143,6 +149,12 @@
     "place_text": "대한민국 경주 불국사",
     "iso": "KR",
     "model": "app/models/dabotap.glb",
+    "model_info": {
+      "credit": "한소쌤 (AI 생성 + 블렌더 모델링)",
+      "license": "own",
+      "source": null,
+      "changed": null
+    },
     "aliases": []
   },
   {
@@ -211,6 +223,12 @@
     "place_text": "러시아 모스크바 붉은 광장",
     "iso": "RU",
     "model": "app/models/stbasil.glb",
+    "model_info": {
+      "credit": "한소쌤 (AI 생성 + 블렌더 모델링)",
+      "license": "own",
+      "source": null,
+      "changed": null
+    },
     "aliases": []
   },
   {
@@ -288,6 +306,12 @@
     "place_text": "프랑스 파리",
     "iso": "FR",
     "model": "app/models/notredame.glb",
+    "model_info": {
+      "credit": "한소쌤 (AI 생성 + 블렌더 모델링)",
+      "license": "own",
+      "source": null,
+      "changed": null
+    },
     "aliases": []
   },
   {

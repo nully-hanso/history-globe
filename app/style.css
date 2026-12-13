@@ -1945,3 +1945,11 @@ a.home-btn:active { background: var(--hg-night-3); }
   .cardbox:has(.cardbox-trail:not([hidden])) .hcard { --w: min(480px, calc((100dvh - 64px) * 5 / 7)); }
   .cardbox:has(.cardbox-trail:not([hidden])) { padding-top: 48px; }
 }
+
+/* 3D 모형 출처(app/model3d.js modelCredit, 2026-12-13): 이미지 출처처럼 작게, 돌려 보는 손을 가리지 않게 위 오른쪽 */
+.model3d-credit {
+  position: absolute; top: 8px; right: calc(var(--safe-r, 0px) + 12px); max-width: min(70%, 420px);
+  font-size: 12px; line-height: 1.35; text-align: right; color: var(--text-dim); opacity: 0.85; pointer-events: none;
+}
+.model3d-credit[hidden] { display: none; }
+.model3d-inline .model3d-credit { top: auto; bottom: 4px; right: 6px; font-size: 10px; max-width: 90%; color: inherit; opacity: 0.6; }
