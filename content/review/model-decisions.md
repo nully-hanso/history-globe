@@ -49,9 +49,10 @@
 1. `raw/models-in/`의 파일을 확인(압축은 새 빈 폴더에 풀기, 받은 파일 안의 스크립트는 실행하지 않기).
 2. `cd tools && npm ci` 후 `node tools/model_pipeline.mjs make raw/models-in/원본 app/models/이름.glb` (FBX는 블렌더에서 glTF로 내보낸 뒤).
 3. 결과 표의 `height:width`가 실제 건물 비율과 맞는지 보고, 누워 있으면 `--zup`, 정면이 옆이면 `--turn 90`.
-4. 카드에 `model`과 `model_info` 넣기 → `python3 tools/validate_cards.py` → `python3 tools/build_cards.py`.
+4. 카드에 `model`과 `model_info`(실제 높이 `height_m` 포함, 근거 있는 값) 넣기 → `python3 tools/validate_cards.py` → `python3 tools/build_cards.py`.
 5. iPad에서 3D로 열어 크기·색·출처 한 줄을 확인.
 
 ## 실기기에서 아직 확인 못 한 것
 - 출처 한 줄이 iPad·iPhone에서 닫기 버튼이나 안내 글과 겹치지 않는지.
+- 크게 보기 두 손가락 옮기기(패닝)가 iPad에서 확대와 섞이지 않고 자연스러운지, '키 1m 아이' 이름표가 잘 보이는지(2026-12-14).
 - 3D 화면 전체의 느낌. 다만 지금 4개 파일은 빛을 안 받는 재질(unlit)·발광을 쓰지 않는 것을 확인해서, 이번 화면 변경으로 모양이 바뀌지 않아요.
