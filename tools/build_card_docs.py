@@ -72,7 +72,7 @@ FIELDS = [
     ("more", "더 볼거리", lambda c, n: "\n".join(t for t in (src(s) for s in c.get("more") or []) if t)),
     ("review_note", "메모", lambda c, n: c.get("review_note")),
 ]
-SKIP = {"id", "type", "name_ko", "images", "reviewed", "aliases", "model", "model_info", "qids", "lineage", "members", "iso"}
+SKIP = {"id", "type", "name_ko", "images", "reviewed", "aliases", "qids", "lineage", "members", "iso"}
 KNOWN = {f[0] for f in FIELDS}
 
 

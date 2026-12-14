@@ -192,8 +192,5 @@ python3 -I tools/merge_reviews.py --reapply   # applied/ 안의 파일까지 일
   넘어가는 곳을 미리 알 수 없지만, 부모용 '더 볼거리'·근거에서 논문을 여는 데 꼭 필요하고
   링크는 길게 눌러야만 열리며(아이가 실수로 열기 어렵다) 새 창(noopener)으로 열리므로 그대로 둡니다(검토에서 받아들임).
 
-## 3D 모형 넣기 (`model_pipeline.mjs`)
-다른 곳에서 받은 모형을 앱 기준(높이 방향, 면 1만 2천, 텍스처 1024 JPEG, 무광, 색 보정, 2MB 이하)에 맞춰요. 준비: `cd tools && npm ci`.
-- `node tools/model_pipeline.mjs check app/models/*.glb` — 용량·면·텍스처·밝기·채도와 기준 통과 여부.
-- `node tools/model_pipeline.mjs make 원본(.glb/.gltf/.obj) app/models/이름.glb [--zup] [--turn 90] [--tris 12000] [--tex 1024]`.
-기준과 이유, 넣는 순서는 `content/review/model-decisions.md`.
+## 3D 모형 (뺐음, 2026-12-14)
+모형 도구(`model_pipeline.mjs`, 블렌더 굽기 스크립트)와 모형은 지웠어요. 되살릴 때는 git 기록을 보세요.

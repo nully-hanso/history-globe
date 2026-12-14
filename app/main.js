@@ -18,11 +18,9 @@ import { createCardPeek } from './cardpeek.js';
 import { silhouetteSvg } from './nopic.js';
 import { createCardBox } from './cardbox.js';
 import { makeLinker } from './cardlinks.js';
-import { createModelViewer, hasModel } from './model3d.js';
 import { cardSpan } from './cardsdata.js';
 import { checkWord, isAdminNow, onChecksChange } from './checkui.js';
 import { isChecked, setChecked } from './checks.js';
-// 3D 랜드마크(landmarks3d.js)는 지구본 화면에서 뺐다: 따로 테마 화면에서 다시 쓴다
 
 // index.html의 감시 타이머에게 "모듈이 제대로 실행됨"을 알린다(못 받으면 12초 뒤 오류 안내)
 window.__hgBooted = true;
@@ -424,12 +422,11 @@ onChecksChange(() => {
   b.hidden = !b.textContent;
 });
 
-/** 패널 단추: 카드로 보기(+ 3D 모형이 있으면 돌려 보기, 관리자면 '확인했어요') */
+/** 패널 단추: 카드로 보기(관리자면 '확인했어요') */
 function cardActions(id) {
   const c = data.cardById(id);
   if (!c) return null;
   const out = [{ label: '큰 카드로 보기', primary: true, onClick: () => openCard(c.id) }];
-  if (hasModel(c)) out.push({ label: '3D로 돌려 보기', onClick: () => modelViewer.open(c) });
   if (isAdminNow()) {
     out.push({
       label: isChecked(c.id) ? '✓ 확인함 (누르면 취소)' : '확인했어요',
@@ -844,7 +841,6 @@ const VIEW_KEY = 'hg-view';
 let viewMode = 'globe';
 let chronicle = null;
 let cardBox = null;
-let modelViewer = null;
 
 /** 지금 고른 것의 카드 id(사건·장소 핀은 그 id, 나라는 설명의 카드 id) */
 function selectedCardId() {
@@ -948,13 +944,10 @@ function setupViewSwitch() {
     // 나라 카드: 지구본에 땅이 그려지는 때(한국사 영토 → Cliopatria 기간). 없으면 null(막대 전체 진하게)
     mapSpan: (c) => (data && Array.isArray(c.qids) && c.qids.length ? data.spanFor({ qid: c.qids[0] }) : null),
   });
-  modelViewer = createModelViewer($('modelBox'), { versioned });
   cardBox = createCardBox($('cardBox'), {
     lookup: (id) => data.cardById(id),
     rels: () => data.cardRels,
     linksOf: (c) => linksOf(c), // data를 읽은 뒤 처음 부를 때 만든다
-    hasModel,
-    onModel: (c) => modelViewer.open(c),
     onGlobe: (c) => { cardBox.close(); showCardOnGlobe(c); },
     onTimeline: (c) => { cardBox.close(); showCardInList(c); },
     onShow: (id) => chronicle.setSelected(id),

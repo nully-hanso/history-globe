@@ -60,7 +60,6 @@
     "note": "팔만대장경 나무판을 지키려고 지은 건물이에요",
     "place_text": "대한민국 합천",
     "iso": "KR",
-    "model": null,
     "aliases": []
   },
   {
@@ -124,7 +123,6 @@
     "note": "조선 태조가 지었어요",
     "place_text": "대한민국 서울",
     "iso": "KR",
-    "model": null,
     "aliases": []
   },
   {
@@ -193,7 +191,6 @@
     "note": "조선 태종이 지었어요",
     "place_text": "대한민국 서울",
     "iso": "KR",
-    "model": null,
     "aliases": []
   },
   {
@@ -255,7 +252,6 @@
     "note": "청동기 시대 사람들이 만들었어요",
     "place_text": "대한민국 강화·고창·화순",
     "iso": "KR",
-    "model": null,
     "aliases": []
   },
   {
@@ -306,7 +302,6 @@
     "note": "약 180만 년 전부터 이어진 화산 활동으로 생겼어요",
     "place_text": "대한민국 제주",
     "iso": "KR",
-    "model": null,
     "aliases": []
   },
   {
@@ -379,7 +374,6 @@
     "note": "조선 왕실이 500년 넘게 만들었어요",
     "place_text": "대한민국 구리 등 18곳",
     "iso": "KR",
-    "model": null,
     "aliases": []
   },
   {
@@ -441,7 +435,6 @@
     "note": "양반 집안들이 대대로 모여 살았어요",
     "place_text": "대한민국 안동·경주",
     "iso": "KR",
-    "model": null,
     "aliases": []
   },
   {
@@ -513,7 +506,6 @@
     "note": "위급할 때 임시 수도로 쓰려고 쌓았어요",
     "place_text": "대한민국 광주(경기)",
     "iso": "KR",
-    "model": null,
     "aliases": []
   },
   {
@@ -590,7 +582,6 @@
     "note": "백제가 남겼어요",
     "place_text": "대한민국 공주·부여·익산",
     "iso": "KR",
-    "model": null,
     "aliases": []
   },
   {
@@ -662,7 +653,6 @@
     "note": "1,000년 넘게 스님들이 수행해 왔어요",
     "place_text": "대한민국 양산 등 7곳",
     "iso": "KR",
-    "model": null,
     "aliases": []
   },
   {
@@ -735,7 +725,6 @@
     "note": "선비들이 공부하고 제사를 지냈어요",
     "place_text": "대한민국 영주 등 9곳",
     "iso": "KR",
-    "model": null,
     "aliases": []
   },
   {
@@ -790,7 +779,6 @@
     "note": "서해와 남해의 넓은 진흙 땅이에요",
     "place_text": "대한민국 서천·고창·신안 등 6곳",
     "iso": "KR",
-    "model": null,
     "aliases": []
   },
   {
@@ -858,7 +846,6 @@
     "note": "1세기~6세기 중엽에 만들었어요",
     "place_text": "대한민국 고령·김해 등 7곳",
     "iso": "KR",
-    "model": null,
     "aliases": []
   },
   {
@@ -930,7 +917,6 @@
     "note": "약 7,000년 전부터 새겼어요",
     "place_text": "대한민국 울산",
     "iso": "KR",
-    "model": null,
     "aliases": []
   },
   {
@@ -1002,7 +988,6 @@
     "note": "북한의 첫 세계유산이에요",
     "place_text": "북한 평양·남포 등",
     "iso": "KP",
-    "model": null,
     "aliases": []
   },
   {
@@ -1097,7 +1082,6 @@
     "note": "북한의 두 번째 세계유산이에요",
     "place_text": "북한 개성",
     "iso": "KP",
-    "model": null,
     "aliases": []
   },
   {
@@ -1152,7 +1136,6 @@
     "note": "'1만 2천 봉'으로 불려요",
     "place_text": "북한 강원도",
     "iso": "KP",
-    "model": null,
     "aliases": []
   },
   {
@@ -1208,7 +1191,6 @@
     "note": "1940년에 입구를 찾았어요",
     "place_text": "프랑스 몽티냐크",
     "iso": "FR",
-    "model": null,
     "aliases": []
   },
   {
@@ -1264,7 +1246,6 @@
     "note": "4,500년 전 계획도시예요",
     "place_text": "파키스탄 신드주",
     "iso": "PK",
-    "model": null,
     "aliases": []
   },
   {
@@ -1322,7 +1303,6 @@
     "note": "한자의 조상이 나온 곳이에요",
     "place_text": "중국 안양",
     "iso": "CN",
-    "model": null,
     "aliases": []
   },
   {
@@ -1380,7 +1360,6 @@
     "note": "2,000년 가까이 덧붙여 지은 신전",
     "place_text": "이집트 나일강 가",
     "iso": "EG",
-    "model": null,
     "aliases": []
   },
   {
@@ -1447,7 +1426,6 @@
     "note": "7대 불가사의 이야기가 남은 도시",
     "place_text": "이라크 힐라",
     "iso": "IQ",
-    "model": null,
     "aliases": []
   },
   {
@@ -1505,7 +1483,6 @@
     "note": "서기 79년 화산 폭발로 묻혔어요",
     "place_text": "이탈리아 나폴리 근처",
     "iso": "IT",
-    "model": null,
     "aliases": []
   },
   {
@@ -1563,7 +1540,6 @@
     "note": "올림픽이 처음 열린 곳이에요",
     "place_text": "그리스 펠로폰네소스",
     "iso": "GR",
-    "model": null,
     "aliases": []
   },
   {
@@ -1621,7 +1597,6 @@
     "note": "로마와 세 번 전쟁을 벌였어요",
     "place_text": "튀니지 튀니스 근처",
     "iso": "TN",
-    "model": null,
     "aliases": []
   },
   {
@@ -1679,7 +1654,6 @@
     "note": "400년 사이를 두고 두 번 팠어요",
     "place_text": "인도 마하라슈트라주",
     "iso": "IN",
-    "model": null,
     "aliases": []
   },
   {
@@ -1746,7 +1720,6 @@
     "note": "기원전 3세기에 처음 세웠어요",
     "place_text": "인도 마디아프라데시주",
     "iso": "IN",
-    "model": null,
     "aliases": []
   },
   {
@@ -1808,7 +1781,6 @@
     "note": "약 1,000년 동안 판 석굴",
     "place_text": "중국 간쑤성 둔황",
     "iso": "CN",
-    "model": null,
     "aliases": []
   },
   {
@@ -1866,7 +1838,6 @@
     "note": "250년 넘게 새긴 석굴이에요",
     "place_text": "중국 허난성",
     "iso": "CN",
-    "model": null,
     "aliases": []
   },
   {
@@ -1922,7 +1893,6 @@
     "note": "8세기 일본의 수도였어요",
     "place_text": "일본 나라현",
     "iso": "JP",
-    "model": null,
     "aliases": []
   },
   {
@@ -1974,7 +1944,6 @@
     "note": "천 년 넘게 일본의 수도였어요",
     "place_text": "일본 교토·우지·오쓰",
     "iso": "JP",
-    "model": null,
     "aliases": []
   },
   {
@@ -2032,7 +2001,6 @@
     "note": "1993년 일본에서 처음 세계유산이 된 곳 가운데 하나예요",
     "place_text": "일본 히메지",
     "iso": "JP",
-    "model": null,
     "aliases": []
   },
   {
@@ -2090,7 +2058,6 @@
     "note": "1598~1629년에 지은 광장이에요",
     "place_text": "이란 이스파한",
     "iso": "IR",
-    "model": null,
     "aliases": []
   },
   {
@@ -2161,7 +2128,6 @@
     "note": "1370년부터 큰 제국의 수도였어요",
     "place_text": "우즈베키스탄 사마르칸트",
     "iso": "UZ",
-    "model": null,
     "aliases": []
   },
   {
@@ -2224,7 +2190,6 @@
     "note": "1492년까지 이슬람 왕의 궁전이었어요",
     "place_text": "스페인 안달루시아",
     "iso": "ES",
-    "model": null,
     "aliases": []
   },
   {
@@ -2280,7 +2245,6 @@
     "note": "1880년에 다 지었어요",
     "place_text": "독일 노르트라인베스트팔렌주",
     "iso": "DE",
-    "model": null,
     "aliases": []
   },
   {
@@ -2332,7 +2296,6 @@
     "note": "1194년 큰불 뒤 다시 지었어요",
     "place_text": "프랑스 샤르트르",
     "iso": "FR",
-    "model": null,
     "aliases": []
   },
   {
@@ -2384,7 +2347,6 @@
     "note": "966년 수도원이 들어섰어요",
     "place_text": "프랑스 노르망디",
     "iso": "FR",
-    "model": null,
     "aliases": []
   },
   {
@@ -2451,7 +2413,6 @@
     "note": "세계에서 가장 작은 나라예요",
     "place_text": "이탈리아 로마",
     "iso": "VA",
-    "model": null,
     "aliases": []
   },
   {
@@ -2503,7 +2464,6 @@
     "note": "1436년에 돔을 다 올렸어요",
     "place_text": "이탈리아 토스카나",
     "iso": "IT",
-    "model": null,
     "aliases": []
   },
   {
@@ -2569,7 +2529,6 @@
     "note": "약 1,000년 동안 바다 무역으로 번성했어요",
     "place_text": "이탈리아 베네토",
     "iso": "IT",
-    "model": null,
     "aliases": []
   },
   {
@@ -2627,7 +2586,6 @@
     "note": "1682년부터 1789년까지 왕궁이었어요",
     "place_text": "프랑스 이블린",
     "iso": "FR",
-    "model": null,
     "aliases": []
   },
   {
@@ -2690,7 +2648,6 @@
     "note": "미국이 태어난 건물이에요",
     "place_text": "미국 펜실베이니아주",
     "iso": "US",
-    "model": null,
     "aliases": []
   },
   {
@@ -2753,7 +2710,6 @@
     "note": "아메리카에서 가장 큰 옛 도시였어요",
     "place_text": "멕시코 멕시코주",
     "iso": "MX",
-    "model": null,
     "aliases": []
   },
   {
@@ -2820,7 +2776,6 @@
     "note": "잉카 제국의 수도였어요",
     "place_text": "페루 쿠스코주",
     "iso": "PE",
-    "model": null,
     "aliases": []
   },
   {
@@ -2872,7 +2827,6 @@
     "note": "나라 이름이 여기서 왔어요",
     "place_text": "짐바브웨 마스빙고주",
     "iso": "ZW",
-    "model": null,
     "aliases": []
   },
   {
@@ -2948,7 +2902,6 @@
     "note": "위험에 처한 세계유산이에요",
     "place_text": "말리 통북투주",
     "iso": "ML",
-    "model": null,
     "aliases": []
   },
   {
@@ -3006,7 +2959,6 @@
     "note": "1978년 첫 세계유산 가운데 하나예요",
     "place_text": "암하라주 랄리벨라",
     "iso": "ET",
-    "model": null,
     "aliases": []
   },
   {
@@ -3058,7 +3010,6 @@
     "note": "잊지 않으려고 남긴 곳이에요",
     "place_text": "폴란드 오시비엥침",
     "iso": "PL",
-    "model": null,
     "aliases": []
   },
   {
@@ -3116,7 +3067,6 @@
     "note": "평화를 바라며 그대로 남긴 건물이에요",
     "place_text": "일본 히로시마",
     "iso": "JP",
-    "model": null,
     "aliases": []
   }
 ]

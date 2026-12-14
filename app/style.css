@@ -1202,25 +1202,6 @@ a.home-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
   .bubble { display: none; } /* 해는 위 막대 큰 글씨로 보인다 */
 }
 
-/* 3D로 돌려 보기 */
-.panel-3d {
-  align-self: flex-start; min-height: 48px; margin: 4px 0 6px; padding: 0 18px; border-radius: 14px;
-  border: 1px solid rgba(140, 190, 255, 0.45); background: rgba(90, 140, 220, 0.18); color: #d8e8ff; font-size: 17px; font-weight: 750;
-}
-.viewer3d {
-  position: fixed; inset: 0; z-index: 50; display: grid; grid-template-rows: auto 1fr auto;
-  padding: calc(var(--safe-t) + var(--top-gap)) calc(var(--safe-r) + 16px) calc(var(--safe-b) + 16px) calc(var(--safe-l) + 16px);
-  background: radial-gradient(ellipse at 50% 45%, #1d3560 0%, #0a1430 70%); touch-action: none;
-}
-.viewer3d-head { display: flex; align-items: center; gap: 12px; }
-.viewer3d-head h2 { margin: 0; font-size: 26px; font-weight: 850; }
-.viewer3d-close {
-  margin-left: auto; min-height: 48px; padding: 0 20px; border-radius: 14px;
-  border: 1px solid var(--line-strong); background: rgba(255, 255, 255, 0.06); color: var(--text); font-size: 18px; font-weight: 700;
-}
-.viewer3d-canvas { width: 100%; height: 100%; min-height: 0; touch-action: none; cursor: grab; }
-.viewer3d-hint { margin: 0; text-align: center; font-size: 16px; color: var(--text-faint); }
-
 /* ---- 연표 보기 (app/chronicle.js) ---- */
 .chronicle { padding-right: 8px; }
 .chr-head {
@@ -1337,37 +1318,6 @@ a.home-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 .panel-action:active { background: rgba(255, 255, 255, 0.14); }
 /* 작은 카드 안 주 단추(큰 카드로 보기): 이름·때 아래, 글 위(app/panel.js renderActions) */
 .panel-actions.peek-acts { margin: 6px 0 12px; }
-
-/* 3D 모형 보기 (app/model3d.js) */
-.model3d {
-  position: fixed; inset: 0; z-index: 70; display: flex; flex-direction: column;
-  background: radial-gradient(ellipse at 50% 40%, #2a4a7a 0%, #0b1733 70%);
-}
-.model3d[hidden] { display: none; }
-/* 2026-12-12 아이폰에서 닫기 단추가 안 보임: 홈 화면 앱(상태 표시줄 비침, viewport-fit=cover)에서는 화면 맨 위가 상태 표시줄·노치 밑이다.
-   다른 화면처럼 안전 영역(--safe-*)만큼 띄우고, 제목이 길어도 닫기 단추는 줄지 않게 */
-.model3d-head {
-  display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  padding: calc(var(--safe-t) + 14px) calc(var(--safe-r) + 18px) 14px calc(var(--safe-l) + 18px);
-}
-.model3d-title { margin: 0; min-width: 0; font-size: 24px; font-weight: 800; color: var(--text); overflow-wrap: anywhere; }
-.model3d-head .cardbox-btn { flex: none; }
-.model3d-btns { display: flex; gap: 8px; flex: none; }
-.model3d-stage { position: relative; flex: 1; min-height: 0; }
-.model3d-canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; outline: none; }
-.model3d-msg { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 18px; color: var(--text-dim); }
-.model3d-msg[hidden] { display: none; }
-.model3d-hint {
-  position: absolute; left: 50%; bottom: calc(var(--safe-b) + 22px); transform: translateX(-50%); padding: 8px 16px; border-radius: 18px;
-  background: rgba(0, 0, 0, 0.35); color: var(--text); font-size: 15px; transition: opacity 0.4s;
-}
-.model3d-hint.is-gone { opacity: 0; }
-.model3d-kidtag {
-  position: absolute; left: 0; top: 0; pointer-events: none; padding: 3px 9px; border-radius: 10px; white-space: nowrap;
-  background: #f2b134; color: #1d2433; font-size: 13px; font-weight: 800; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
-}
-.model3d-kidtag::after { content: ""; position: absolute; left: 50%; bottom: -5px; margin-left: -5px; border: 5px solid transparent; border-bottom: 0; border-top-color: #f2b134; }
-.model3d-kidtag[hidden] { display: none; }
 
 /* 그해 사건 버튼 줄(app/eventbar.js, 옛 대륙 버튼 자리). 많으면 위아래로 밀어 본다 */
 .cards.evbar {
@@ -1964,10 +1914,3 @@ a.home-btn:active { background: var(--hg-night-3); }
   .cardbox:has(.cardbox-trail:not([hidden])) { padding-top: 48px; }
 }
 
-/* 3D 모형 출처(app/model3d.js modelCredit, 2026-12-13): 이미지 출처처럼 작게, 돌려 보는 손을 가리지 않게 위 오른쪽 */
-.model3d-credit {
-  position: absolute; top: 8px; right: calc(var(--safe-r, 0px) + 12px); max-width: min(70%, 420px);
-  font-size: 12px; line-height: 1.35; text-align: right; color: var(--text-dim); opacity: 0.85; pointer-events: none;
-}
-.model3d-credit[hidden] { display: none; }
-.model3d-inline .model3d-credit { top: auto; bottom: 4px; right: 6px; font-size: 10px; max-width: 90%; color: inherit; opacity: 0.6; }
