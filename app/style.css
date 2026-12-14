@@ -1671,7 +1671,8 @@ a.home-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 
 /* 홈 화면 앱(아이패드)에서 아래 빈 띠: app/fitscreen.js가 화면 높이를 --app-h로 줄 때만 */
 html.fit-screen, html.fit-screen body { height: var(--app-h); }
-html.fit-screen .app, html.fit-screen .happ, html.fit-screen .hsky { bottom: auto; height: var(--app-h); }
+html.fit-screen .app, html.fit-screen .happ, html.fit-screen .hsky,
+html.fit-screen .cbbody .cbapp, html.fit-screen .qbody .qapp { bottom: auto; height: var(--app-h); }
 .result-tag.person { color: #ffd0bd; background: rgba(240, 154, 118, 0.16); }
 
 /* ---------- 지구본 보기: 연도 막대 두 줄(2026-12-09 사용자). 위 = 전체 막대, 아래 = 얇은 연도 눈금자 ----------
@@ -1856,6 +1857,9 @@ a.home-btn:active { background: var(--hg-night-3); }
   /* cardbook.css·quiz.css가 뒤에 읽혀 inset: 0을 다시 쓰므로 body 클래스로 한 단 세게 */
   .app, .cbbody .cbapp, .qbody .qapp { bottom: var(--snav-h); }
   .qbody .qapp { height: auto; }
+  /* 홈 화면 앱에서 진짜 높이로 맞출 때도 탭 막대 높이만큼은 비운다 */
+  html.fit-screen .app, html.fit-screen .cbbody .cbapp, html.fit-screen .qbody .qapp { height: calc(var(--app-h) - var(--snav-h)); }
+  html.fit-screen .snav { bottom: auto; top: calc(var(--app-h) - var(--snav-h)); }
   .cbbody .cbapp, .qbody .qapp { padding-bottom: 10px; }
   .timeline { padding-bottom: 8px; }
   .snav {
