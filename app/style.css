@@ -1352,6 +1352,7 @@ a.home-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 }
 .model3d-title { margin: 0; min-width: 0; font-size: 24px; font-weight: 800; color: var(--text); overflow-wrap: anywhere; }
 .model3d-head .cardbox-btn { flex: none; }
+.model3d-btns { display: flex; gap: 8px; flex: none; }
 .model3d-stage { position: relative; flex: 1; min-height: 0; }
 .model3d-canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; outline: none; }
 .model3d-msg { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 18px; color: var(--text-dim); }
@@ -1361,6 +1362,12 @@ a.home-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
   background: rgba(0, 0, 0, 0.35); color: var(--text); font-size: 15px; transition: opacity 0.4s;
 }
 .model3d-hint.is-gone { opacity: 0; }
+.model3d-kidtag {
+  position: absolute; left: 0; top: 0; pointer-events: none; padding: 3px 9px; border-radius: 10px; white-space: nowrap;
+  background: #f2b134; color: #1d2433; font-size: 13px; font-weight: 800; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+.model3d-kidtag::after { content: ""; position: absolute; left: 50%; bottom: -5px; margin-left: -5px; border: 5px solid transparent; border-bottom: 0; border-top-color: #f2b134; }
+.model3d-kidtag[hidden] { display: none; }
 
 /* 그해 사건 버튼 줄(app/eventbar.js, 옛 대륙 버튼 자리). 많으면 위아래로 밀어 본다 */
 .cards.evbar {

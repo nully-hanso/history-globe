@@ -76,7 +76,8 @@
       "credit": "한소쌤 (AI 생성 + 블렌더 모델링)",
       "license": "own",
       "source": null,
-      "changed": null
+      "changed": null,
+      "height_m": 9.17
     },
     "aliases": []
   },
@@ -156,7 +157,8 @@
         "title": "국가유산청_경주 불국사 다보탑 3D 모델링_20241231",
         "url": "https://www.data.go.kr/data/15150537/fileData.do"
       },
-      "changed": "둘레의 바닥을 잘라 내고 세워서, 면 수를 1,070만 개에서 1만 5천 개로 줄이고, 텍스처를 1024px로 줄이고, 밝기·채도를 앱의 다른 모형에 맞췄어요"
+      "changed": "둘레의 바닥을 잘라 내고 세워서, 면 수를 1,070만 개에서 1만 5천 개로 줄이고, 텍스처를 1024px로 줄이고, 밝기·채도를 앱의 다른 모형에 맞췄어요",
+      "height_m": 10.29
     },
     "aliases": []
   },
@@ -230,7 +232,8 @@
       "credit": "한소쌤 (AI 생성 + 블렌더 모델링)",
       "license": "own",
       "source": null,
-      "changed": null
+      "changed": null,
+      "height_m": 47.5
     },
     "aliases": []
   },
@@ -313,7 +316,8 @@
       "credit": "한소쌤 (AI 생성 + 블렌더 모델링)",
       "license": "own",
       "source": null,
-      "changed": null
+      "changed": null,
+      "height_m": 96
     },
     "aliases": []
   },
@@ -398,7 +402,8 @@
         "title": "The Great Pyramid of Giza",
         "url": "https://sketchfab.com/3d-models/the-great-pyramid-of-giza-4a251113722f4d969b6cf2ca5f35c502"
       },
-      "changed": "피라미드 둘레 밖의 땅을 잘라 내고, 면 수를 36만 개에서 1만 4천 개로 줄이고, 밝기·채도를 앱의 다른 모형에 맞췄어요(Objaverse(Hugging Face)에서 받음)"
+      "changed": "피라미드 둘레 밖의 땅을 잘라 내고, 면 수를 36만 개에서 1만 4천 개로 줄이고, 밝기·채도를 앱의 다른 모형에 맞췄어요(Objaverse(Hugging Face)에서 받음)",
+      "height_m": 138.5
     }
   },
   {
@@ -778,7 +783,8 @@
         "title": "Leaning tower of Pisa",
         "url": "https://sketchfab.com/3d-models/leaning-tower-of-pisa-f0456bc36bdc4bfd8890f0dfdaf86656"
       },
-      "changed": "면 수를 1만 2천 개로 줄이고, 텍스처를 1024px로 줄이고, 밝기·채도를 앱의 다른 모형에 맞췄어요(Zenodo 10336268에서 받음)"
+      "changed": "면 수를 1만 2천 개로 줄이고, 텍스처를 1024px로 줄이고, 밝기·채도를 앱의 다른 모형에 맞췄어요(Zenodo 10336268에서 받음)",
+      "height_m": 56.7
     }
   },
   {
@@ -921,7 +927,8 @@
         "title": "Eiffel Tower - Toshueyi 3D Model",
         "url": "https://sketchfab.com/3d-models/eiffel-tower-toshueyi-3a1c5d841d424ee8a8c18ae077473e41"
       },
-      "changed": "바닥의 위성 사진 판을 빼고, 텍스처를 줄이고, 밝기·채도를 앱의 다른 모형에 맞췄어요(Objaverse(Hugging Face)에서 받음)"
+      "changed": "바닥의 위성 사진 판을 빼고, 텍스처를 줄이고, 밝기·채도를 앱의 다른 모형에 맞췄어요(Objaverse(Hugging Face)에서 받음)",
+      "height_m": 330
     }
   },
   {
@@ -1068,7 +1075,8 @@
         "title": "Stonehenge England - VR",
         "url": "https://sketchfab.com/3d-models/stonehenge-england-vr-7e7febabef2045a68755cc39c8c7c91f"
       },
-      "changed": "돌 둘레 23m 밖의 들판을 잘라 내고, 면 수를 35만 개에서 1만 2천 개로 줄이고, 밝기·채도를 앱의 다른 모형에 맞췄어요(Zenodo 10229605에서 받음)"
+      "changed": "돌 둘레 23m 밖의 들판을 잘라 내고, 면 수를 35만 개에서 1만 2천 개로 줄이고, 밝기·채도를 앱의 다른 모형에 맞췄어요(Zenodo 10229605에서 받음)",
+      "height_m": 7.3
     }
   },
   {
@@ -1349,7 +1357,8 @@
         "title": "3D Taj mahal",
         "url": "https://sketchfab.com/3d-models/3d-taj-mahal-82ed9638a1f24d24b7bd301e3bcff57a"
       },
-      "changed": "넓은 바닥판을 빼고, 면 수를 18만 개에서 1만 3천 개로 줄였어요(Objaverse(Hugging Face)에서 받음)"
+      "changed": "넓은 바닥판을 빼고, 면 수를 18만 개에서 1만 3천 개로 줄였어요(Objaverse(Hugging Face)에서 받음)",
+      "height_m": 73
     }
   },
   {
@@ -4492,7 +4501,8 @@
         "title": "Chichen Itza - El Castillo",
         "url": "https://opengameart.org/content/chichen-itza-el-castillo"
       },
-      "changed": "FBX를 GLB로 바꾸고, 텍스처를 1024px로 줄이고, 밝기·채도를 앱의 다른 모형에 맞췄어요"
+      "changed": "FBX를 GLB로 바꾸고, 텍스처를 1024px로 줄이고, 밝기·채도를 앱의 다른 모형에 맞췄어요",
+      "height_m": 30
     }
   },
   {

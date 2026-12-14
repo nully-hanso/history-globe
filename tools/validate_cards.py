@@ -192,8 +192,11 @@ def validate(cards):
                         E.append(f"{cid}: 남이 만든 모형은 model_info.source에 {{title, url}}(받은 페이지)가 있어야 해요")
                     if lic != "own" and not mi.get("changed"):
                         E.append(f"{cid}: 남이 만든 모형은 model_info.changed(앱에 맞춰 무엇을 바꿨는지)를 적어요")
+                    hm = mi.get("height_m")  # 실제 높이(m): 3D 크게 보기의 1m 아이 피규어 크기를 맞춘다(2026-12-14)
+                    if isinstance(hm, bool) or not isinstance(hm, (int, float)) or not 0.5 <= hm <= 1000:
+                        E.append(f"{cid}: model_info.height_m(모형의 실제 높이, m)이 있어야 해요")
                     for k in mi:
-                        if k not in ("credit", "license", "source", "changed"):
+                        if k not in ("credit", "license", "source", "changed", "height_m"):
                             E.append(f"{cid}: model_info에 모르는 칸 '{k}'")
             elif mi is not None:
                 E.append(f"{cid}: 모형이 없는데 model_info가 있어요")
