@@ -6,9 +6,11 @@
 
 받기 전에 다운로드 페이지의 이용허락이 아래와 같은지 한 번 더 봐 주세요. 상업적 이용 또는 변경이 막혀 있으면(NC, ND, 공공누리 제2~4유형) 받지 않아요.
 
-**받은 결과 (2026-12-13, 로컬 Claude Code):** A의 세 개를 받았어요. 받는 페이지의 이용허락은 모두 아래 표와 같았어요(다보탑 공공누리 제1유형, 치첸이트사 CC0, 피사 Zenodo·Sketchfab 모두 CC BY 4.0).
-- 피사의 사탑 → `app/models/pisa.glb` (0.65MB, 1만 2천 면), 치첸이트사 → `app/models/chichenitza.glb` (0.74MB, Blender로 FBX→GLB). 두 카드에 `model`·`model_info`를 넣었어요.
-- 다보탑 국가유산청 데이터(OBJ 1.5GB)는 비교 후보라 카드는 그대로 두고, 원본은 `raw/models-in/`에만 있어요.
+**받은 결과 (2026-12-14, 로컬 Claude Code):** A의 네 개를 받았어요. 받는 페이지의 이용허락은 모두 아래 표와 같았어요(다보탑 공공누리 제1유형, 치첸이트사 CC0, 피사·스톤헨지 Zenodo·Sketchfab 모두 CC BY 4.0).
+- 피사의 사탑 → `app/models/pisa.glb`, 치첸이트사 → `app/models/chichenitza.glb`(Blender로 FBX→GLB).
+- 스톤헨지 → `app/models/stonehenge.glb`. 들판이 넓어 돌이 아주 작게 보여서 돌 둘레 23m 밖을 잘라 냈어요. Sketchfab의 만든 사람 표시 이름은 "Graphic solutions"(계정 hermes3)이고, Zenodo에는 gsxn으로 적혀 있어요.
+- 다보탑 → `app/models/dabotap-scan.glb`로 바꿨어요(한소쌤 결정, 2026-12-14). 스캔에 둘레 바닥이 함께 있고 거꾸로 누워 있어서 바닥을 잘라 내고 세운 뒤 1,070만 면을 1만 5천 면으로 줄였어요. 예전 `app/models/dabotap.glb`는 지우지 않았어요.
+- B(Sketchfab, 로그인 필요) 세 개는 아직 `raw/models-in/`에 없어요.
 
 ## A. 가입 없이 받을 수 있는 것 (먼저)
 
