@@ -52,28 +52,10 @@
   background: rgba(255, 250, 240, 0.94); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15); pointer-events: none;
 }
 .cbpic-hint.ready { background: #ffb347; animation: hcard-wiggle 2.4s ease-in-out infinite; }
-.cbpic-3dbar { position: absolute; right: 14px; top: 12px; display: flex; gap: 8px; z-index: 2; }
-.cbpic-3d {
-  min-height: 46px; padding: 0 16px; border-radius: 23px;
-  font-size: 16px; font-weight: 850; border: 0; background: #1d1f5e; color: #fff;
-}
 
-/* 그림 칸 안 3D: 같은 칸(grid 1·1)에 깔고, 모형이 올라오면 그림만 감춘다. 단추·안내는 위에 남는다 */
-.cbpic, .cbmodel { grid-area: 1 / 1; }
+.cbpic { grid-area: 1 / 1; }
 .cbinfo { grid-area: 1 / 2; }
-.cbmodel.model3d-inline {
-  position: relative; inset: auto; z-index: 0; min-height: 0;
-  background: radial-gradient(ellipse at 50% 45%, #ffffff 0%, #d9d4c7 100%);
-}
-.cbmodel[hidden] { display: none; }
-.cbmodel .model3d-stage { position: absolute; inset: 0; }
-.cbmodel .model3d-hint { display: none; }
-.cbmodel .model3d-msg { color: #6b5a3e; font-weight: 700; }
-.cbmodel:not(.colored) .model3d-canvas { filter: grayscale(1); }
 .cbpic { z-index: 1; }
-.cbpic.has3d { background: none; pointer-events: none; }
-.cbpic.has3d .cbpic-main { visibility: hidden; }
-.cbpic.has3d .cbpic-3dbar, .cbpic.has3d .cbpic-hint { pointer-events: auto; }
 
 /* 그림이 없는 카드: 국기 + 이어진 카드 그림 */
 .cbpic-lent { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 48px 20px 60px; max-width: 100%; }
@@ -236,14 +218,11 @@
   background: var(--hg-paper); color: var(--hg-ink); border: 0; border-radius: var(--hg-r-l); box-shadow: var(--hg-lift);
 }
 .cbpic { background: var(--hg-paper-2); }
-/* 2026-12-13 작은 카드에서 3D가 안 보임: 이 줄이 위의 .cbpic.has3d { background: none }보다 뒤에 있어 장소 카드(3D는 모두 장소)의
-   그림 칸이 종이색으로 3D를 덮었다. 3D가 올라온 칸(has3d)은 빼서 밑에 깔린 3D가 보이게 */
-.cbpic.t-place:not(.has3d), .cbmodel.model3d-inline { background: var(--hg-paper-2); }
+.cbpic.t-place { background: var(--hg-paper-2); }
 .cbpic-after { background: rgba(42, 36, 25, 0.72); color: var(--hg-paper); border-radius: var(--hg-r-s); }
 .cbpic-hint { background: var(--hg-paper); color: var(--hg-ink); box-shadow: 0 2px 8px rgba(42, 36, 25, 0.18); }
 .cbpic-hint.ready { background: var(--hg-ju); color: var(--hg-on-ju); animation: none; }
-.cbpic-3d { background: var(--hg-night-1); color: var(--hg-on-night); border-radius: 999px; }
-.cbpic-lent-cap, .cbmodel .model3d-msg { color: var(--hg-ink-soft); }
+.cbpic-lent-cap { color: var(--hg-ink-soft); }
 .cbpic-face { background: var(--hg-paper); color: var(--hg-ink); }
 .cbpic-face img { background: var(--hg-paper-2); }
 .cbpic-ph-word, .cbthumb-ph { color: rgba(103, 92, 74, 0.35); }

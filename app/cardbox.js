@@ -18,7 +18,7 @@ function el(tag, cls, text) {
 
 /**
  * @param root 비어 있는 상자 요소(hidden)
- * @param h { lookup(id)→카드|null, linksOf(card)→이어진 카드 묶음(app/cardlinks.js), rels()→rel 말 표, onGlobe(card), onTimeline(card)→연표를 그 해에, onShow(id), hasModel(card), onModel(card), beforeClose(cardEl, id)→Promise, placeholder(card)→요소|null }
+ * @param h { lookup(id)→카드|null, linksOf(card)→이어진 카드 묶음(app/cardlinks.js), rels()→rel 말 표, onGlobe(card), onTimeline(card)→연표를 그 해에, onShow(id), beforeClose(cardEl, id)→Promise, placeholder(card)→요소|null }
  */
 export function createCardBox(root, h) {
   root.classList.add('cardbox');
@@ -28,14 +28,13 @@ export function createCardBox(root, h) {
   const bar = el('div', 'cardbox-bar');
   const backBtn = el('button', 'cardbox-btn', '◀ 뒤로');
   const globeBtn = el('button', 'cardbox-btn primary', '지구본에서 보기');
-  const modelBtn = el('button', 'cardbox-btn', '3D로 돌려 보기');
   const closeBtn = el('button', 'cardbox-btn', '닫기');
   // 차례로 보기(퀴즈 끝 '나온 카드 다시 보기'): open(card, { queue: [id…] })이면 '다음 카드'가 생긴다
   const nextBtn = el('button', 'cardbox-btn primary cardbox-next', '다음 카드 ›');
-  for (const b of [backBtn, globeBtn, modelBtn, nextBtn, closeBtn]) b.type = 'button';
+  for (const b of [backBtn, globeBtn, nextBtn, closeBtn]) b.type = 'button';
   // 확인 상태(2026-12-12): 카드 왼쪽 위 '미확인' 표시 + 관리자 '확인했어요' 단추(관리자가 아니면 숨김)
   let checkBtn = el('span');
-  bar.append(backBtn, globeBtn, modelBtn, nextBtn, checkBtn, closeBtn);
+  bar.append(backBtn, globeBtn, nextBtn, checkBtn, closeBtn);
   // 지나온 길: 처음 연 카드부터 지금 카드까지. 둘 이상일 때만 보인다
   const trail = el('nav', 'cardbox-trail');
   trail.setAttribute('aria-label', '지나온 카드');
@@ -87,7 +86,6 @@ export function createCardBox(root, h) {
       backBtn.setAttribute('aria-label', prev ? `${prev.name_ko} 카드로 돌아가기` : '뒤로');
     }
     globeBtn.hidden = !hasPlace(card);
-    modelBtn.hidden = !(h.hasModel && h.hasModel(card));
     nextBtn.hidden = !(qpos >= 0 && qpos < queue.length - 1);
     if (!nextBtn.hidden) nextBtn.textContent = `다음 카드 › ${qpos + 2}/${queue.length}`;
     if (h.onShow) h.onShow(card.id);
@@ -171,7 +169,6 @@ export function createCardBox(root, h) {
 
   backBtn.addEventListener('click', () => goBack(history.length - 1));
   globeBtn.addEventListener('click', () => { if (current) h.onGlobe(current); });
-  modelBtn.addEventListener('click', () => { if (current && h.onModel) h.onModel(current); });
   nextBtn.addEventListener('click', () => {
     // 이어진 카드로 건너갔다가도 '다음 카드'는 차례의 다음 카드로
     const c = h.lookup(queue[qpos + 1]);

@@ -236,7 +236,6 @@ HIDDEN_ADD = {
     "p-i-jungseop": [("6·25 전쟁", "e-korean-war-1950")],
 }
 
-MODELS = {"cheomseongdae", "dabotap", "stbasil", "notredame"}
 
 report = []
 
@@ -429,7 +428,6 @@ def main():
                             "caption": lm["name"], "license": "own", "face": None, "use": ["gallery", "sticker"]}]
         c.update({"kind": lm["kind"], "fact": lm.get("fact"), "note": lm.get("note"),
                   "place_text": lm.get("place"), "iso": lm.get("iso"),
-                  "model": f"app/models/{lm['id']}.glb" if lm["id"] in MODELS else None,
                   "aliases": aliases})
         if aliases:
             ev = ev_by[aliases[0]]

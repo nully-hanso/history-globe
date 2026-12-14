@@ -2,7 +2,6 @@
 // - 두 묶음: 인물·사건 / 장소·나라. 아래 카드 줄에서 고르고, 큰 그림 옆에 이야기(가린 말은 눌러서 열기).
 // - 그림은 아직 색을 찾지 않았으면 흑백. 그림을 누르면 큰 카드(card.js)가 열려 긁어서 컬러로 만든다.
 // - 그림이 없는 사건·나라는 이어진 카드의 그림(인물 얼굴·장소)을 빌려 와 보여 준다. 나라는 국기도.
-// - 3D 모형이 있는 장소는 '3D로 돌려 보기'(옛 랜드마크 화면 방식, model3d.js).
 // - 글은 모두 textContent로만 넣는다.
 
 import { DEV, versioned } from './config.js';
@@ -11,7 +10,6 @@ import { hideChips, metaLine, coloredIds, loadCardState, spoilsAnswer, RELS } fr
 import { createCardBox } from './cardbox.js';
 import { checkChip, checkButton } from './checkui.js';
 import { makeLinker } from './cardlinks.js';
-import { createModelViewer, hasModel } from './model3d.js';
 import { silhouetteSvg } from './nopic.js';
 import { loadNationMaps, nationMapOf, nationMapEl } from './nationmap.js';
 import { createCardSearch } from './cardsearch.js';
@@ -97,10 +95,6 @@ let list = [];
 let colored = new Set();
 let cardBox = null;
 let cardSearch = null;
-let modelViewer = null;
-let inlineModel = null; // 그림 칸 안 3D
-let modelFor = null;    // 지금 칸 안에 올린 카드 id
-let picMode = false;    // 사용자가 '그림으로'를 골랐으면 3D를 띄우지 않는다(묶음 안에서 유지)
 
 const visible = (c) => c.reviewed === true || DEV;
 let linksOf = () => [];
@@ -329,50 +323,8 @@ function renderPic(c) {
   else { hint.textContent = noAlter ? '그림을 눌러 별 받기' : '그림을 눌러 색 찾기'; hint.classList.add('ready'); }
   box.append(hint);
 
-  // 3D 모형: 그림 칸 안에서 바로 돌린다. '그림으로'·'크게' 단추
-  if (hasModel(c)) {
-    const bar = el('div', 'cbpic-3dbar');
-    const toggle = el('button', 'cbpic-3d', picMode ? '3D로 돌려 보기' : '그림으로');
-    toggle.type = 'button';
-    toggle.addEventListener('click', () => { picMode = !picMode; modelFor = null; renderPic(c); });
-    bar.append(toggle);
-    if (!picMode) {
-      const big = el('button', 'cbpic-3d', '⤢ 크게');
-      big.type = 'button';
-      big.setAttribute('aria-label', '3D 모형 크게 보기');
-      big.addEventListener('click', () => modelViewer.open(c));
-      bar.append(big);
-    }
-    box.append(bar);
-  }
-  show3d(hasModel(c) && !picMode ? c : null, isColored || noAlter);
 }
 
-/** 그림 칸 안 3D 켜고 끄기. 같은 카드면 다시 읽지 않는다 */
-function show3d(c, isColored) {
-  const host = $('cbmodel');
-  host.classList.toggle('colored', !!isColored);
-  if (!c) {
-    if (modelFor) { inlineModel.close(); modelFor = null; }
-    host.hidden = true;
-    $('cbpic').classList.remove('has3d');
-    return;
-  }
-  if (modelFor === c.id) {
-    if (!host.hidden && host.dataset.ready === c.id) {
-      $('cbpic').classList.add('has3d');
-      setBadge3d();
-    }
-    return;
-  }
-  modelFor = c.id;
-  host.dataset.ready = '';
-  inlineModel.open(c);
-}
-function setBadge3d() {
-  const b = $('cbpic').querySelector('.cbpic-after');
-  if (b) b.textContent = '3D · 손가락으로 돌려 보기';
-}
 
 // ---------- 이야기 ----------
 function renderInfo(c) {
@@ -549,8 +501,7 @@ function setupSwipe() {
   const stage = $('cbstage');
   let start = null;
   stage.addEventListener('pointerdown', (e) => {
-    // 3D 모형을 돌리는 손가락은 카드 넘기기가 아니다
-    start = e.target.closest('.model3d') ? null : { x: e.clientX, y: e.clientY, t: performance.now() };
+    start = { x: e.clientX, y: e.clientY, t: performance.now() };
   });
   stage.addEventListener('pointerup', (e) => {
     if (!start) return;
@@ -591,30 +542,10 @@ async function main() {
     const cur = lookup(state.id);
     if (cur && cur.type === 'nation') renderPic(cur);
   });
-  modelViewer = createModelViewer($('modelBox'), { versioned });
-  inlineModel = createModelViewer($('cbmodel'), {
-    versioned,
-    inline: true,
-    zoom: 1.18, // 칸이 낮아 꼭대기가 잘리지 않게 조금 물러서서
-    onReady: (c) => {
-      if (c.id !== modelFor) return;
-      $('cbmodel').dataset.ready = c.id;
-      $('cbpic').classList.add('has3d');
-      setBadge3d();
-    },
-    onFail: (c) => {
-      if (c.id !== modelFor) return;
-      inlineModel.close();
-      $('cbmodel').hidden = true;
-      $('cbpic').classList.remove('has3d');
-    },
-  });
   cardBox = createCardBox($('cardBox'), {
     lookup,
     rels: () => rels,
     linksOf: (c) => linksOf(c),
-    hasModel,
-    onModel: (c) => modelViewer.open(c),
     onGlobe: (c) => { location.href = `index.html?view=globe&card=${encodeURIComponent(c.id)}`; },
     onTimeline: (c) => { location.href = `index.html?view=list&card=${encodeURIComponent(c.id)}`; },
     onShow: () => {},
@@ -633,7 +564,7 @@ async function main() {
   $('cbprev').addEventListener('click', () => step(-1));
   $('cbnext').addEventListener('click', () => step(1));
   document.addEventListener('keydown', (e) => {
-    if (cardBox.isOpen || !$('modelBox').hidden || (cardSearch && cardSearch.isOpen)) return;
+    if (cardBox.isOpen || (cardSearch && cardSearch.isOpen)) return;
     if (e.key === 'ArrowLeft') step(-1);
     else if (e.key === 'ArrowRight') step(1);
   });

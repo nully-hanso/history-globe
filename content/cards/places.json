@@ -71,14 +71,6 @@
     "note": "선덕여왕 때 하늘을 살피려고 지었어요",
     "place_text": "대한민국 경주",
     "iso": "KR",
-    "model": "app/models/cheomseongdae.glb",
-    "model_info": {
-      "credit": "한소쌤 (AI 생성 + 블렌더 모델링)",
-      "license": "own",
-      "source": null,
-      "changed": null,
-      "height_m": 9.17
-    },
     "aliases": []
   },
   {
@@ -149,17 +141,6 @@
     "note": "김대성이 불국사를 지을 때 세웠어요",
     "place_text": "대한민국 경주 불국사",
     "iso": "KR",
-    "model": "app/models/dabotap-scan.glb",
-    "model_info": {
-      "credit": "국가유산청 (공공데이터포털)",
-      "license": "공공누리 제1유형",
-      "source": {
-        "title": "국가유산청_경주 불국사 다보탑 3D 모델링_20241231",
-        "url": "https://www.data.go.kr/data/15150537/fileData.do"
-      },
-      "changed": "둘레의 바닥을 잘라 내고 세워서, 면 수를 1,070만 개에서 1만 5천 개로 줄이고, 텍스처를 1024px로 줄이고, 밝기·채도를 앱의 다른 모형에 맞췄어요",
-      "height_m": 10.29
-    },
     "aliases": []
   },
   {
@@ -227,14 +208,6 @@
     "note": "이반 4세가 큰 승리를 기념해 지었어요",
     "place_text": "러시아 모스크바 붉은 광장",
     "iso": "RU",
-    "model": "app/models/stbasil.glb",
-    "model_info": {
-      "credit": "한소쌤 (AI 생성 + 블렌더 모델링)",
-      "license": "own",
-      "source": null,
-      "changed": null,
-      "height_m": 47.5
-    },
     "aliases": []
   },
   {
@@ -311,14 +284,6 @@
     "note": "180년 넘게 걸려 지었어요",
     "place_text": "프랑스 파리",
     "iso": "FR",
-    "model": "app/models/notredame.glb",
-    "model_info": {
-      "credit": "한소쌤 (AI 생성 + 블렌더 모델링)",
-      "license": "own",
-      "source": null,
-      "changed": null,
-      "height_m": 96
-    },
     "aliases": []
   },
   {
@@ -391,20 +356,9 @@
     "note": "쿠푸 왕이 자기 무덤으로 지었어요",
     "place_text": "이집트 기자",
     "iso": "EG",
-    "model": "app/models/giza.glb",
     "aliases": [
       "e-giza-pyramid-2560"
-    ],
-    "model_info": {
-      "credit": "ianicolo (Sketchfab)",
-      "license": "CC BY 4.0",
-      "source": {
-        "title": "The Great Pyramid of Giza",
-        "url": "https://sketchfab.com/3d-models/the-great-pyramid-of-giza-4a251113722f4d969b6cf2ca5f35c502"
-      },
-      "changed": "피라미드 둘레 밖의 땅을 잘라 내고, 면 수를 36만 개에서 1만 4천 개로 줄이고, 밝기·채도를 앱의 다른 모형에 맞췄어요(Objaverse(Hugging Face)에서 받음)",
-      "height_m": 138.5
-    }
+    ]
   },
   {
     "id": "l-great-wall",
@@ -476,7 +430,6 @@
     "note": "북쪽에서 쳐들어오는 사람들을 막으려고 쌓았어요",
     "place_text": "중국 베이징 바다링",
     "iso": "CN",
-    "model": null,
     "aliases": [
       "e-great-wall-qin-214"
     ]
@@ -547,7 +500,6 @@
     "note": "진시황의 무덤을 지키라고 만들어 묻었어요",
     "place_text": "중국 시안",
     "iso": "CN",
-    "model": null,
     "aliases": [
       "e-terracotta-army-210"
     ]
@@ -622,7 +574,6 @@
     "note": "명나라 영락제가 새 궁궐로 지었어요",
     "place_text": "중국 베이징",
     "iso": "CN",
-    "model": null,
     "aliases": []
   },
   {
@@ -699,7 +650,6 @@
     "note": "베스파시아누스 황제가 짓기 시작하고 아들 티투스 황제 때 문을 열었어요",
     "place_text": "이탈리아 로마",
     "iso": "IT",
-    "model": null,
     "aliases": [
       "e-colosseum-80"
     ]
@@ -774,18 +724,7 @@
     "note": "피사 대성당의 종탑으로 지었어요",
     "place_text": "이탈리아 피사",
     "iso": "IT",
-    "model": "app/models/pisa.glb",
-    "aliases": [],
-    "model_info": {
-      "credit": "Aglaiapoulida (Sketchfab)",
-      "license": "CC BY 4.0",
-      "source": {
-        "title": "Leaning tower of Pisa",
-        "url": "https://sketchfab.com/3d-models/leaning-tower-of-pisa-f0456bc36bdc4bfd8890f0dfdaf86656"
-      },
-      "changed": "면 수를 1만 2천 개로 줄이고, 텍스처를 1024px로 줄이고, 밝기·채도를 앱의 다른 모형에 맞췄어요(Zenodo 10336268에서 받음)",
-      "height_m": 56.7
-    }
+    "aliases": []
   },
   {
     "id": "l-parthenon",
@@ -849,7 +788,6 @@
     "note": "아테나 여신을 모시려고 지었어요",
     "place_text": "그리스 아테네 아크로폴리스",
     "iso": "GR",
-    "model": null,
     "aliases": [
       "e-parthenon-432"
     ]
@@ -916,20 +854,9 @@
     "note": "1889년 파리 만국 박람회를 위해 귀스타브 에펠의 회사가 세웠어요",
     "place_text": "프랑스 파리",
     "iso": "FR",
-    "model": "app/models/eiffel.glb",
     "aliases": [
       "e-eiffel-tower-1889"
-    ],
-    "model_info": {
-      "credit": "Joanthan To (jonathanto99, Sketchfab)",
-      "license": "CC BY 4.0",
-      "source": {
-        "title": "Eiffel Tower - Toshueyi 3D Model",
-        "url": "https://sketchfab.com/3d-models/eiffel-tower-toshueyi-3a1c5d841d424ee8a8c18ae077473e41"
-      },
-      "changed": "바닥의 위성 사진 판을 빼고, 텍스처를 줄이고, 밝기·채도를 앱의 다른 모형에 맞췄어요(Objaverse(Hugging Face)에서 받음)",
-      "height_m": 330
-    }
+    ]
   },
   {
     "id": "l-big-ben",
@@ -997,7 +924,6 @@
     "note": "불탄 국회의사당을 다시 지으면서 시계탑을 세웠어요",
     "place_text": "영국 런던 웨스트민스터",
     "iso": "GB",
-    "model": null,
     "aliases": []
   },
   {
@@ -1066,18 +992,7 @@
     "note": "아주 옛날 사람들이 오랜 세월에 걸쳐 만들었어요",
     "place_text": "영국 솔즈베리 평원",
     "iso": "GB",
-    "model": "app/models/stonehenge.glb",
-    "aliases": [],
-    "model_info": {
-      "credit": "Graphic solutions (hermes3, Sketchfab)",
-      "license": "CC BY 4.0",
-      "source": {
-        "title": "Stonehenge England - VR",
-        "url": "https://sketchfab.com/3d-models/stonehenge-england-vr-7e7febabef2045a68755cc39c8c7c91f"
-      },
-      "changed": "돌 둘레 23m 밖의 들판을 잘라 내고, 면 수를 35만 개에서 1만 2천 개로 줄이고, 밝기·채도를 앱의 다른 모형에 맞췄어요(Zenodo 10229605에서 받음)",
-      "height_m": 7.3
-    }
+    "aliases": []
   },
   {
     "id": "l-statue-of-liberty",
@@ -1145,7 +1060,6 @@
     "note": "프랑스가 미국 독립 100주년을 기념해 선물했어요",
     "place_text": "미국 뉴욕",
     "iso": "US",
-    "model": null,
     "aliases": []
   },
   {
@@ -1214,7 +1128,6 @@
     "note": "바다 건너 두 땅을 이으려고 지었어요",
     "place_text": "미국 샌프란시스코",
     "iso": "US",
-    "model": null,
     "aliases": []
   },
   {
@@ -1283,7 +1196,6 @@
     "note": "1년 남짓 만에 빠르게 지었어요",
     "place_text": "미국 뉴욕",
     "iso": "US",
-    "model": null,
     "aliases": []
   },
   {
@@ -1348,18 +1260,7 @@
     "note": "샤 자한 황제가 세상을 떠난 왕비를 기리려고 지었어요",
     "place_text": "인도 아그라",
     "iso": "IN",
-    "model": "app/models/tajmahal.glb",
-    "aliases": [],
-    "model_info": {
-      "credit": "Mihir (hacked909, Sketchfab)",
-      "license": "CC BY 4.0",
-      "source": {
-        "title": "3D Taj mahal",
-        "url": "https://sketchfab.com/3d-models/3d-taj-mahal-82ed9638a1f24d24b7bd301e3bcff57a"
-      },
-      "changed": "넓은 바닥판을 빼고, 면 수를 18만 개에서 1만 3천 개로 줄였어요(Objaverse(Hugging Face)에서 받음)",
-      "height_m": 73
-    }
+    "aliases": []
   },
   {
     "id": "l-angkor-wat",
@@ -1423,7 +1324,6 @@
     "note": "크메르 제국의 수리아바르만 2세가 사원으로 지었어요",
     "place_text": "캄보디아 시엠레아프",
     "iso": "KH",
-    "model": null,
     "aliases": []
   },
   {
@@ -1492,7 +1392,6 @@
     "note": "덴마크 건축가 예른 웃손이 설계했어요",
     "place_text": "오스트레일리아 시드니",
     "iso": "AU",
-    "model": null,
     "aliases": []
   },
   {
@@ -1561,7 +1460,6 @@
     "note": "잉카의 왕 파차쿠티가 지었다고 알려져 있어요",
     "place_text": "페루 쿠스코 지방",
     "iso": "PE",
-    "model": null,
     "aliases": []
   },
   {
@@ -1630,7 +1528,6 @@
     "note": "섬 사람들이 조상을 기리려고 만들었다고 여겨져요",
     "place_text": "칠레 라파누이(이스터섬)",
     "iso": "CL",
-    "model": null,
     "aliases": []
   },
   {
@@ -1703,7 +1600,6 @@
     "note": "건축가 가우디가 평생을 바쳐 설계했어요",
     "place_text": "스페인 바르셀로나",
     "iso": "ES",
-    "model": null,
     "aliases": []
   },
   {
@@ -1768,7 +1664,6 @@
     "note": "프로이센 왕 프리드리히 빌헬름 2세 때 도시의 문으로 세웠어요",
     "place_text": "독일 베를린",
     "iso": "DE",
-    "model": null,
     "aliases": []
   },
   {
@@ -1833,7 +1728,6 @@
     "note": "코르코바두산 꼭대기에 세운 커다란 조각상이에요",
     "place_text": "브라질 리우데자네이루",
     "iso": "BR",
-    "model": null,
     "aliases": []
   },
   {
@@ -1913,7 +1807,6 @@
     "note": "대서양과 태평양을 잇는 뱃길을 만들려고 팠어요",
     "place_text": "파나마",
     "iso": "PA",
-    "model": null,
     "aliases": [
       "e-panama-canal-1914"
     ]
@@ -2001,7 +1894,6 @@
     "note": "김대성이 짓기 시작했다고 전해져요",
     "place_text": "대한민국 경주",
     "iso": "KR",
-    "model": null,
     "aliases": [
       "e-bulguksa-751"
     ]
@@ -2074,7 +1966,6 @@
     "note": "태조 이성계가 새 도읍 한양에 지었어요",
     "place_text": "대한민국 서울",
     "iso": "KR",
-    "model": null,
     "aliases": [
       "e-gyeongbokgung-1395"
     ]
@@ -2151,7 +2042,6 @@
     "note": "정조 임금이 새 도시 수원을 지키려고 쌓았어요",
     "place_text": "대한민국 수원",
     "iso": "KR",
-    "model": null,
     "aliases": [
       "e-hwaseong-1796"
     ]
@@ -2224,7 +2114,6 @@
     "note": "텔레비전과 라디오 전파를 보내려고 세웠어요",
     "place_text": "대한민국 서울 남산",
     "iso": "KR",
-    "model": null,
     "aliases": []
   },
   {
@@ -2291,7 +2180,6 @@
     "note": "7년쯤 걸려 지어 2017년에 문을 열었어요",
     "place_text": "대한민국 서울 잠실",
     "iso": "KR",
-    "model": null,
     "aliases": []
   },
   {
@@ -2364,7 +2252,6 @@
     "note": "방송 전파를 보내려고 세운 탑이에요",
     "place_text": "일본 도쿄",
     "iso": "JP",
-    "model": null,
     "aliases": []
   },
   {
@@ -2433,7 +2320,6 @@
     "note": "나바테아 사람들이 왕국의 수도로 삼았어요",
     "place_text": "요르단 와디무사",
     "iso": "JO",
-    "model": null,
     "aliases": []
   },
   {
@@ -2498,7 +2384,6 @@
     "note": "사막 도시 두바이에 세계에서 가장 높은 건물로 지었어요",
     "place_text": "아랍에미리트 두바이",
     "iso": "AE",
-    "model": null,
     "aliases": []
   },
   {
@@ -2563,7 +2448,6 @@
     "note": "말레이시아 석유 회사의 건물로 지었어요",
     "place_text": "말레이시아 쿠알라룸푸르",
     "iso": "MY",
-    "model": null,
     "aliases": []
   },
   {
@@ -2632,7 +2516,6 @@
     "note": "호텔과 전시장이 있는 건물로 지었어요",
     "place_text": "싱가포르",
     "iso": "SG",
-    "model": null,
     "aliases": []
   },
   {
@@ -2701,7 +2584,6 @@
     "note": "유스티니아누스 황제가 큰 성당으로 지었어요",
     "place_text": "튀르키예 이스탄불",
     "iso": "TR",
-    "model": null,
     "aliases": []
   },
   {
@@ -2761,7 +2643,6 @@
     "note": "화산이 뿜은 재가 굳어 바위가 되고, 비바람에 깎였어요",
     "place_text": "튀르키예 중부 괴레메",
     "iso": "TR",
-    "model": null,
     "aliases": []
   },
   {
@@ -2830,7 +2711,6 @@
     "note": "다리우스 1세가 왕의 도시로 짓기 시작했어요",
     "place_text": "이란 시라즈 근처",
     "iso": "IR",
-    "model": null,
     "aliases": []
   },
   {
@@ -2895,7 +2775,6 @@
     "note": "우르남무 왕이 달의 신 난나를 모시려고 지었어요",
     "place_text": "이라크 나시리야 근처",
     "iso": "IQ",
-    "model": null,
     "aliases": []
   },
   {
@@ -2968,7 +2847,6 @@
     "note": "람세스 2세가 바위산을 깎아 지었어요",
     "place_text": "이집트 아스완 남쪽",
     "iso": "EG",
-    "model": null,
     "aliases": []
   },
   {
@@ -3032,7 +2910,6 @@
     "note": "화산이 쌓여 만들어진 산이에요",
     "place_text": "탄자니아 북부",
     "iso": "TZ",
-    "model": null,
     "aliases": []
   },
   {
@@ -3096,7 +2973,6 @@
     "note": "잠베지강이 바위 틈으로 떨어지며 생긴 폭포예요",
     "place_text": "잠비아·짐바브웨 국경(잠베지강)",
     "iso": "ZM",
-    "model": null,
     "aliases": []
   },
   {
@@ -3160,7 +3036,6 @@
     "note": "비가 아주 적게 내려 모래와 돌로 덮인 땅이에요",
     "place_text": "아프리카 북부 여러 나라",
     "iso": null,
-    "model": null,
     "aliases": []
   },
   {
@@ -3224,7 +3099,6 @@
     "note": "단단한 사암층이 오랜 세월 깎여 평평한 꼭대기가 남았어요",
     "place_text": "남아프리카 공화국 케이프타운",
     "iso": "ZA",
-    "model": null,
     "aliases": []
   },
   {
@@ -3292,7 +3166,6 @@
     "note": "땅속 사암층이 솟아오른 뒤 주변이 깎여 나가고 남았어요",
     "place_text": "오스트레일리아 노던 준주",
     "iso": "AU",
-    "model": null,
     "aliases": []
   },
   {
@@ -3356,7 +3229,6 @@
     "note": "작은 산호가 오랜 세월 쌓여 만들어졌어요",
     "place_text": "오스트레일리아 퀸즐랜드 앞바다",
     "iso": "AU",
-    "model": null,
     "aliases": []
   },
   {
@@ -3420,7 +3292,6 @@
     "note": "빙하가 깎은 골짜기에 바닷물이 들어왔어요",
     "place_text": "뉴질랜드 남섬 피오르랜드",
     "iso": "NZ",
-    "model": null,
     "aliases": []
   },
   {
@@ -3488,7 +3359,6 @@
     "note": "콜로라도강이 아주 오랫동안 땅을 깎아 만들었어요",
     "place_text": "미국 애리조나",
     "iso": "US",
-    "model": null,
     "aliases": []
   },
   {
@@ -3552,7 +3422,6 @@
     "note": "빙하가 녹은 뒤 강물이 절벽을 깎으며 생겼어요",
     "place_text": "미국·캐나다 국경(나이아가라강)",
     "iso": "US",
-    "model": null,
     "aliases": []
   },
   {
@@ -3616,7 +3485,6 @@
     "note": "용암이 굳은 단단한 바위 끝에서 강물이 떨어져요",
     "place_text": "아르헨티나·브라질 국경(이구아수강)",
     "iso": "AR",
-    "model": null,
     "aliases": []
   },
   {
@@ -3676,7 +3544,6 @@
     "note": "인도 땅덩어리가 아시아 쪽으로 밀고 들어오며 솟아올랐어요",
     "place_text": "네팔·중국 국경(히말라야산맥)",
     "iso": "NP",
-    "model": null,
     "aliases": []
   },
   {
@@ -3736,7 +3603,6 @@
     "note": "화산이 여러 번 터지며 쌓인 산이에요",
     "place_text": "일본 시즈오카·야마나시",
     "iso": "JP",
-    "model": null,
     "aliases": []
   },
   {
@@ -3800,7 +3666,6 @@
     "note": "화산이 터져 만들어졌고, 꼭대기 분화구에 물이 고여 천지가 되었어요",
     "place_text": "북한·중국 국경",
     "iso": "KP",
-    "model": null,
     "aliases": []
   },
   {
@@ -3864,7 +3729,6 @@
     "note": "석회암이 오랜 세월 비와 바닷물에 깎여 생겼어요",
     "place_text": "베트남 꽝닌",
     "iso": "VN",
-    "model": null,
     "aliases": []
   },
   {
@@ -3928,7 +3792,6 @@
     "note": "빙하가 산의 여러 면을 깎아 뾰족해졌어요",
     "place_text": "스위스·이탈리아 국경(알프스산맥)",
     "iso": "CH",
-    "model": null,
     "aliases": []
   },
   {
@@ -4001,7 +3864,6 @@
     "note": "101층 건물로, 2004년 마지막 날에 문을 열었어요",
     "place_text": "대만 타이베이",
     "iso": "TW",
-    "model": null,
     "aliases": []
   },
   {
@@ -4074,7 +3936,6 @@
     "note": "이푸가오 사람들이 산비탈을 깎아 계단처럼 논을 만들었어요",
     "place_text": "필리핀 루손섬 이푸가오주 바나우에",
     "iso": "PH",
-    "model": null,
     "aliases": []
   },
   {
@@ -4147,7 +4008,6 @@
     "note": "응우옌 왕조의 첫 황제 자롱이 새 수도에 궁궐을 짓게 했어요",
     "place_text": "베트남 후에",
     "iso": "VN",
-    "model": null,
     "aliases": []
   },
   {
@@ -4216,7 +4076,6 @@
     "note": "아유타야 시대부터 있던 절에 라마 2세·3세가 큰 탑을 높이 쌓았어요",
     "place_text": "태국 방콕 톤부리(짜오프라야강 서쪽)",
     "iso": "TH",
-    "model": null,
     "aliases": []
   },
   {
@@ -4285,7 +4144,6 @@
     "note": "샤일렌드라 왕조 때 화산 돌을 쌓아 거대한 불교 사원을 지었어요",
     "place_text": "인도네시아 자와섬 중부 마글랑",
     "iso": "ID",
-    "model": null,
     "aliases": []
   },
   {
@@ -4354,7 +4212,6 @@
     "note": "바간 왕국 사람들이 넓은 들판에 수많은 절과 탑을 세웠어요",
     "place_text": "미얀마 만달레이 지방 바간",
     "iso": "MM",
-    "model": null,
     "aliases": []
   },
   {
@@ -4419,7 +4276,6 @@
     "note": "카프레 왕 때 바위 언덕을 깎아 만든 것으로 보고 있어요",
     "place_text": "이집트 기자",
     "iso": "EG",
-    "model": null,
     "aliases": []
   },
   {
@@ -4492,18 +4348,7 @@
     "note": "마야 사람들이 깃털 달린 뱀 신 쿠쿨칸을 모시려고 지었어요",
     "place_text": "멕시코 유카탄주",
     "iso": "MX",
-    "model": "app/models/chichenitza.glb",
-    "aliases": [],
-    "model_info": {
-      "credit": "elopez7 (OpenGameArt)",
-      "license": "CC0",
-      "source": {
-        "title": "Chichen Itza - El Castillo",
-        "url": "https://opengameart.org/content/chichen-itza-el-castillo"
-      },
-      "changed": "FBX를 GLB로 바꾸고, 텍스처를 1024px로 줄이고, 밝기·채도를 앱의 다른 모형에 맞췄어요",
-      "height_m": 30
-    }
+    "aliases": []
   },
   {
     "id": "l-cn-tower",
@@ -4567,7 +4412,6 @@
     "note": "40개월쯤 걸려 지어 1976년에 문을 열었어요",
     "place_text": "캐나다 토론토",
     "iso": "CA",
-    "model": null,
     "aliases": []
   },
   {
@@ -4631,7 +4475,6 @@
     "note": "땅속 대리석이 솟아오르고, 리우강이 오랜 세월 깎아 냈어요",
     "place_text": "대만 화롄현 타이루거 국가공원",
     "iso": "TW",
-    "model": null,
     "aliases": []
   },
   {
@@ -4691,7 +4534,6 @@
     "note": "바다 밑에 쌓인 석회암이 솟아오른 뒤 빗물에 녹고 깎여 생겼어요",
     "place_text": "필리핀 보홀섬 카르멘",
     "iso": "PH",
-    "model": null,
     "aliases": []
   },
   {
@@ -4755,7 +4597,6 @@
     "note": "높은 산맥이 바다의 습기를 막아 비가 아주 적게 내려요",
     "place_text": "몽골 남고비(바양작)",
     "iso": "MN",
-    "model": null,
     "aliases": []
   },
   {
@@ -4815,7 +4656,6 @@
     "note": "단단한 사암이 땅이 솟고 물에 깎이면서 기둥만 남았어요",
     "place_text": "중국 후난성 장자제",
     "iso": "CN",
-    "model": null,
     "aliases": []
   },
   {
@@ -4879,7 +4719,6 @@
     "note": "아주 옛날 큰 호수가 마르면서 소금만 하얗게 남았어요",
     "place_text": "볼리비아 포토시주 알티플라노 고원",
     "iso": "BO",
-    "model": null,
     "aliases": []
   },
   {
@@ -4943,7 +4782,6 @@
     "note": "꼭대기가 평평한 바위산(아우얀테푸이) 절벽 끝에서 물이 떨어져요",
     "place_text": "베네수엘라 볼리바르주 카나이마 국립공원",
     "iso": "VE",
-    "model": null,
     "aliases": []
   },
   {
@@ -5011,7 +4849,6 @@
     "note": "바다 밑 화산이 솟아올라 섬이 되었어요",
     "place_text": "에콰도르 태평양(본토에서 약 1,000킬로미터)",
     "iso": "EC",
-    "model": null,
     "aliases": []
   },
   {
@@ -5071,7 +4908,6 @@
     "note": "안데스산맥에 쌓인 눈이 얼음이 되어 호수까지 천천히 흘러내려요",
     "place_text": "아르헨티나 산타크루스주 로스 글라시아레스 국립공원",
     "iso": "AR",
-    "model": null,
     "aliases": []
   },
   {
@@ -5114,7 +4950,6 @@
     "note": "공자를 기리려고 세운 사당이에요",
     "place_text": "중국 산둥성 취푸",
     "iso": "CN",
-    "model": null,
     "aliases": []
   },
   {
@@ -5161,7 +4996,6 @@
     "note": "1645년 5대 달라이 라마가 새로 짓기 시작했어요",
     "place_text": "중국 티베트 자치구 라싸",
     "iso": "CN",
-    "model": null,
     "aliases": []
   },
   {
@@ -5208,7 +5042,6 @@
     "note": "석가모니가 깨달음을 얻은 자리를 기리는 절이에요",
     "place_text": "인도 비하르주 보드가야",
     "iso": "IN",
-    "model": null,
     "aliases": []
   },
   {
@@ -5255,7 +5088,6 @@
     "note": "예수님이 태어나셨다고 전해 오는 곳에 세운 성당이에요",
     "place_text": "팔레스타인 베들레헴",
     "iso": "PS",
-    "model": null,
     "aliases": []
   },
   {
@@ -5298,7 +5130,6 @@
     "note": "카롤루스 대제가 궁전 성당으로 지었어요",
     "place_text": "독일 아헨",
     "iso": "DE",
-    "model": null,
     "aliases": []
   },
   {
@@ -5345,7 +5176,6 @@
     "note": "술레이만 1세를 위해 건축가 시난이 지었어요",
     "place_text": "튀르키예 이스탄불",
     "iso": "TR",
-    "model": null,
     "aliases": []
   },
   {
@@ -5396,7 +5226,6 @@
     "note": "이슬람교에서 가장 거룩하게 여기는 곳이에요",
     "place_text": "사우디아라비아 메카",
     "iso": "SA",
-    "model": null,
     "aliases": []
   },
   {
@@ -5443,7 +5272,6 @@
     "note": "아노라타 왕이 짓기 시작하고 짠싯타 왕이 완성했어요",
     "place_text": "미얀마 바간(낭우)",
     "iso": "MM",
-    "model": null,
     "aliases": []
   },
   {
@@ -5490,7 +5318,6 @@
     "note": "요리토모가 지금 자리로 옮겨 세웠어요",
     "place_text": "일본 가나가와현 가마쿠라",
     "iso": "JP",
-    "model": null,
     "aliases": []
   }
 ]
