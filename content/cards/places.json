@@ -387,10 +387,19 @@
     "note": "쿠푸 왕이 자기 무덤으로 지었어요",
     "place_text": "이집트 기자",
     "iso": "EG",
-    "model": null,
+    "model": "app/models/giza.glb",
     "aliases": [
       "e-giza-pyramid-2560"
-    ]
+    ],
+    "model_info": {
+      "credit": "ianicolo (Sketchfab)",
+      "license": "CC BY 4.0",
+      "source": {
+        "title": "The Great Pyramid of Giza",
+        "url": "https://sketchfab.com/3d-models/the-great-pyramid-of-giza-4a251113722f4d969b6cf2ca5f35c502"
+      },
+      "changed": "피라미드 둘레 밖의 땅을 잘라 내고, 면 수를 36만 개에서 1만 4천 개로 줄이고, 밝기·채도를 앱의 다른 모형에 맞췄어요(Objaverse(Hugging Face)에서 받음)"
+    }
   },
   {
     "id": "l-great-wall",
@@ -901,10 +910,19 @@
     "note": "1889년 파리 만국 박람회를 위해 귀스타브 에펠의 회사가 세웠어요",
     "place_text": "프랑스 파리",
     "iso": "FR",
-    "model": null,
+    "model": "app/models/eiffel.glb",
     "aliases": [
       "e-eiffel-tower-1889"
-    ]
+    ],
+    "model_info": {
+      "credit": "Joanthan To (jonathanto99, Sketchfab)",
+      "license": "CC BY 4.0",
+      "source": {
+        "title": "Eiffel Tower - Toshueyi 3D Model",
+        "url": "https://sketchfab.com/3d-models/eiffel-tower-toshueyi-3a1c5d841d424ee8a8c18ae077473e41"
+      },
+      "changed": "바닥의 위성 사진 판을 빼고, 텍스처를 줄이고, 밝기·채도를 앱의 다른 모형에 맞췄어요(Objaverse(Hugging Face)에서 받음)"
+    }
   },
   {
     "id": "l-big-ben",
@@ -1322,8 +1340,17 @@
     "note": "샤 자한 황제가 세상을 떠난 왕비를 기리려고 지었어요",
     "place_text": "인도 아그라",
     "iso": "IN",
-    "model": null,
-    "aliases": []
+    "model": "app/models/tajmahal.glb",
+    "aliases": [],
+    "model_info": {
+      "credit": "Mihir (hacked909, Sketchfab)",
+      "license": "CC BY 4.0",
+      "source": {
+        "title": "3D Taj mahal",
+        "url": "https://sketchfab.com/3d-models/3d-taj-mahal-82ed9638a1f24d24b7bd301e3bcff57a"
+      },
+      "changed": "넓은 바닥판을 빼고, 면 수를 18만 개에서 1만 3천 개로 줄였어요(Objaverse(Hugging Face)에서 받음)"
+    }
   },
   {
     "id": "l-angkor-wat",

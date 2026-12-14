@@ -10,7 +10,10 @@
 - 피사의 사탑 → `app/models/pisa.glb`, 치첸이트사 → `app/models/chichenitza.glb`(Blender로 FBX→GLB).
 - 스톤헨지 → `app/models/stonehenge.glb`. 들판이 넓어 돌이 아주 작게 보여서 돌 둘레 23m 밖을 잘라 냈어요. Sketchfab의 만든 사람 표시 이름은 "Graphic solutions"(계정 hermes3)이고, Zenodo에는 gsxn으로 적혀 있어요.
 - 다보탑 → `app/models/dabotap-scan.glb`로 바꿨어요(한소쌤 결정, 2026-12-14). 스캔에 둘레 바닥이 함께 있고 거꾸로 누워 있어서 바닥을 잘라 내고 세운 뒤 1,070만 면을 1만 5천 면으로 줄였어요. 예전 `app/models/dabotap.glb`는 지우지 않았어요.
-- B(Sketchfab, 로그인 필요) 세 개는 아직 `raw/models-in/`에 없어요.
+- B 세 개는 Sketchfab 로그인 없이 받았어요(2026-12-14). Sketchfab의 CC 모형을 모아 둔 Objaverse가 Hugging Face(`allenai/objaverse`)에도 있어서, 같은 32자리 번호의 GLB를 받았어요. 이용허락은 Sketchfab 페이지에서 세 개 모두 CC BY 4.0으로 다시 확인했어요.
+  - 기자의 대피라미드 → `app/models/giza.glb`: 둘레의 땅을 잘라 냈어요.
+  - 타지마할 → `app/models/tajmahal.glb`: 넓은 바닥판을 뺐어요. 색 텍스처가 없는 흰 모형이에요(대리석이라 그대로 씀). C의 예비(choi464, Zenodo 10334151)도 받아 봤는데 역시 텍스처가 없고 정원이 길게 붙어 있어서 쓰지 않았어요.
+  - 에펠탑 → `app/models/eiffel.glb`: 바닥의 위성 사진 판을 뺐어요.
 
 ## A. 가입 없이 받을 수 있는 것 (먼저)
 
