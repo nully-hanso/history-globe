@@ -94,6 +94,11 @@ feature.properties:
 - 데이터가 아직 없으면 `dev-fixtures/`의 작은 견본으로 돌아가야 한다(화면 담당이 만든다).
 - 이름 표시 순서: 큐레이션 설명의 `name_ko` → `names.json` → 영어 `name`.
 
+## 퍼즐 그림책 (data/puzzles.json, app/puzzle.js, 2026-12-15)
+- 도감(cards.html) 위 막대의 '🧩 퍼즐 그림책' 단추가 여는 전체 화면 층. 컬러 카드 3장 = 조각 1개, 그림 하나 = 조각 9개. 그림은 목록 순서대로 열리고, 칸 수는 순서대로 3,3,4,4,5,5,6,…(폰 600px 이하는 5×5까지).
+- `data/puzzles.json`(손으로 쓰는 파일): `{ "books": [{ "id", "title" }], "puzzles": [{ "id", "card", "src", "title", "book", "story": [2~3줄], "credit" }] }`. `src`·`credit`은 그 카드의 대표 이미지(`kind: artwork`, `no_alter` 아님) 값 그대로 — `app/puzzle.test.mjs`가 `data/cards.json`과 맞는지 본다. 이야기는 카드 `kid_text`에서만 가져온다. 책을 늘리려면 `books`에 더하고 퍼즐의 `book`을 그 id로.
+- 기록: localStorage `hg.puzzle.v1` = `{ "done": [퍼즐 id] }`(다 맞춘 그림). `hg.cards.v1`은 읽기만 한다(컬러 장 수).
+
 ---
 
 # 카드 (2026-12 재설계, 2026-12-08 확정)

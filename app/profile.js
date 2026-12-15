@@ -31,7 +31,7 @@
   P.removeItem = function (k) { return rawRm.call(this, mapKey(this, k)); };
 
   // 아이 '배운 기록'(퀴즈·카드 긁기). 화면 설정은 넣지 않는다.
-  var PROGRESS = ['hg-quiz', 'hg-quiz-cards', 'hg.cards.v1', 'hg-card-hint-n'];
+  var PROGRESS = ['hg-quiz', 'hg-quiz-cards', 'hg.cards.v1', 'hg-card-hint-n', 'hg.puzzle.v1'];
   function allKeys() {
     var out = [];
     try { for (var i = 0; i < local.length; i++) out.push(local.key(i)); } catch (e) { /* 그만 */ }
