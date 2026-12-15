@@ -10,14 +10,16 @@
 // - 순위표·연속 일수는 넣지 않는다(6살용). 기록은 이 기기에만(localStorage 'hg-quiz', v:2).
 // - 글은 모두 textContent로만 넣는다.
 
-import { versioned } from './config.js';
+import { DEV, versioned } from './config.js';
 import { checkVersion, preventPageGestures } from './shell.js';
 import { quizFromCards } from './quizcards.js';
 import { silhouetteSvg } from './nopic.js';
 import { loadNationMaps, nationMapOf, nationMapEl } from './nationmap.js';
 import { createCardBox } from './cardbox.js';
 import { makeLinker } from './cardlinks.js';
-import { RELS, josa } from './card.js';
+import { RELS, josa, coloredIds } from './card.js';
+import { lineIcon, svgEl } from './lineicon.js';
+import { initPuzzle } from './puzzle.js';
 import { initStickers, stickerNode, stickerBook, confetti } from './stickers.js';
 import { normalizeStore } from './quizstore.js';
 import { knownItems, review, planRound, dueCount, dueText, srsKey } from './srs.js';
@@ -335,11 +337,6 @@ function btn(cls, text, onClick, label) {
   if (label) b.setAttribute('aria-label', label);
   b.addEventListener('click', onClick);
   return b;
-}
-function svgEl(tag, attrs = {}) {
-  const n = document.createElementNS('http://www.w3.org/2000/svg', tag);
-  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, String(v));
-  return n;
 }
 /** 제자리 뒤집기: 반쯤 돌려 감추고 → 내용 바꾸고 → 마저 돌려 보인다 (움직임 줄이기면 엷게 바뀜) */
 function flipSwap(node, swap) {
@@ -735,21 +732,19 @@ function withIcon(tag, cls, name, text, filled = false) {
   n.append(lineIcon(name, filled), document.createTextNode(text));
   return n;
 }
-/** 작은 선 그림 아이콘(처음으로 단추와 같은 굵기) */
-function lineIcon(name, filled = false) {
-  const s = svgEl('svg', { viewBox: '0 0 24 24', class: 'qline-ico', 'aria-hidden': 'true' });
-  const P = {
-    cards: ['M8 3.5h9.5a1.5 1.5 0 0 1 1.5 1.5v13', 'M5 7h9.5A1.5 1.5 0 0 1 16 8.5v11A1.5 1.5 0 0 1 14.5 21H5a1.5 1.5 0 0 1-1.5-1.5v-11A1.5 1.5 0 0 1 5 7z'],
-    note: ['M6 3.5h11.5A1.5 1.5 0 0 1 19 5v14.5a1.5 1.5 0 0 1-1.5 1.5H6z', 'M6 3.5v17.5', 'M10 8.5h5.5', 'M10 12.5h5.5'],
-    star: ['M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z'],
-    check: ['M5 12.5l4.5 4.5L19 7.5'],
-    cross: ['M6.5 6.5l11 11', 'M17.5 6.5l-11 11'],
-    repeat: ['M4.5 11a7.5 7.5 0 0 1 13-4.6L19.5 8.5', 'M19.5 3.8v4.7h-4.7', 'M19.5 13a7.5 7.5 0 0 1-13 4.6L4.5 15.5', 'M4.5 20.2v-4.7h4.7'],
-    bulb: ['M9.5 18h5', 'M10.5 21h3', 'M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3z'],
-  }[name] || [];
-  const fill = filled ? 'currentColor' : 'none';
-  for (const d of P) s.appendChild(svgEl('path', { d, fill, stroke: 'currentColor', 'stroke-width': 2.2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
-  return s;
+let puzzle = null;
+let pzTile = null;
+/** 퍼즐 칸의 진행: 조각 수는 바로, 그림 수는 퍼즐 목록을 읽은 뒤 */
+function fillPuzzleTile() {
+  const b = pzTile;
+  if (!b || !puzzle) return;
+  const show = (s) => {
+    const text = s.total ? `조각 ${s.pieces}개 · 그림 ${s.done}/${s.total}` : `조각 ${s.pieces}개`;
+    b.querySelector('.qmode-desc').textContent = text;
+    b.setAttribute('aria-label', `퍼즐 그림책: ${text}`);
+  };
+  show(puzzle.summary());
+  puzzle.load().then(() => { if (b.isConnected) show(puzzle.summary()); }, () => {});
 }
 let homeDay = null; // 첫 화면을 그린 날(밤새 켜 둔 뒤 돌아오면 다시 그린다)
 function home() {
@@ -799,6 +794,25 @@ function home() {
   }
   wrap.appendChild(grid);
   wrap.appendChild(el('p', 'qnote', '10문제 중 7개 이상 맞히면 스티커를 하나 골라요.'));
+
+  // 놀이: 퍼즐 그림책(app/puzzle.js). 다음 놀이도 이 칸에 더한다
+  if (puzzle) {
+    const sec = el('section', 'qplay');
+    sec.appendChild(el('h2', 'qsec-title', '놀이'));
+    const pg = el('div', 'qmodes');
+    const b = el('button', 'qmode m-puzzle');
+    b.type = 'button';
+    const art = el('span', 'qmode-art');
+    art.setAttribute('aria-hidden', 'true');
+    art.appendChild(lineIcon('puzzle'));
+    b.append(art, el('span', 'qmode-name', '퍼즐 그림책'), el('span', 'qmode-desc'));
+    b.addEventListener('click', () => puzzle.open());
+    pg.appendChild(b);
+    sec.appendChild(pg);
+    wrap.appendChild(sec);
+    pzTile = b;
+    fillPuzzleTile();
+  }
 
   const got = store.cards.country.length + store.cards.landmark.length + store.cards.person.length;
   const shakyN = noteShaky().length;
@@ -1207,6 +1221,13 @@ async function boot() {
   // 시대 지도 목록이 있는지 (없으면 시대 지도 칸은 숨김)
   await fetch(versioned('app/regions/index.json')).then((r) => (r.ok ? r.json() : null)).then((j) => { REG.index = j; }).catch(() => {});
   shareWithCardbook();
+  // 퍼즐 그림책: 컬러 카드 3장 = 조각 하나. 밑그림 문제는 이미 읽은 카드(D.cards)로
+  puzzle = initPuzzle({
+    coloredCount: () => coloredIds().length,
+    dataUrl: versioned('data/puzzles.json'),
+    cards: () => [...D.cards.values()].filter((c) => c.reviewed === true || DEV),
+    onClose: fillPuzzleTile,
+  });
   // 카드 도감의 '퀴즈로 모으기'(quiz.html?play=flag|capital|landmark|person): 바로 그 갈래 10문제
   const want = new URLSearchParams(location.search).get('play');
   if (want && MODES.some((m) => m.id === want)) { play(want, 10); return; }

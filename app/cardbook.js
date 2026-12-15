@@ -13,7 +13,6 @@ import { makeLinker } from './cardlinks.js';
 import { silhouetteSvg } from './nopic.js';
 import { loadNationMaps, nationMapOf, nationMapEl } from './nationmap.js';
 import { createCardSearch } from './cardsearch.js';
-import { initPuzzle } from './puzzle.js';
 import { TABS, FILTERS, OLD_TABS, tabOf, buildList, countOf, mainImage, borrowedImages, groupOf } from './cardbooklist.js';
 
 const TYPE_KO = { event: '사건', person: '인물', nation: '나라', place: '장소' };
@@ -96,7 +95,6 @@ let list = [];
 let colored = new Set();
 let cardBox = null;
 let cardSearch = null;
-let puzzle = null;
 
 const visible = (c) => c.reviewed === true || DEV;
 let linksOf = () => [];
@@ -489,7 +487,6 @@ function refreshList(wantId) {
 function refreshColored() {
   colored = new Set(coloredIds());
   renderCount();
-  if (puzzle) puzzle.refresh();
   for (const b of $('cbshelf').querySelectorAll('.cbthumb')) b.classList.toggle('colored', colored.has(b.dataset.id));
 }
 /** 큰 카드를 닫은 뒤: 긁어서 컬러가 된 카드를 다시 그린다 */
@@ -567,7 +564,7 @@ async function main() {
   $('cbprev').addEventListener('click', () => step(-1));
   $('cbnext').addEventListener('click', () => step(1));
   document.addEventListener('keydown', (e) => {
-    if (cardBox.isOpen || (cardSearch && cardSearch.isOpen) || (puzzle && puzzle.isOpen)) return;
+    if (cardBox.isOpen || (cardSearch && cardSearch.isOpen)) return;
     if (e.key === 'ArrowLeft') step(-1);
     else if (e.key === 'ArrowRight') step(1);
   });
@@ -579,8 +576,6 @@ async function main() {
     cards: () => [...byId.values()].filter(visible),
     onPick: (id) => select(id),
   });
-  // 퍼즐 그림책(app/puzzle.js): 컬러 카드 3장 = 조각 하나
-  puzzle = initPuzzle({ button: $('pzBtn'), coloredCount: () => coloredIds().length, dataUrl: versioned('data/puzzles.json'), cards: () => [...byId.values()].filter(visible) });
   setupSwipe();
   enableDragScroll($('cbshelf'));
   let jumpRaf = 0;

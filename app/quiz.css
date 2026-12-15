@@ -1109,3 +1109,9 @@
 /* 통통 튀는 움직임 걷기(축하 꽃가루·별 터짐은 남긴다) */
 .qsticker-new { animation: q-fade 0.3s var(--hg-ease); }
 @keyframes q-fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* 놀이 칸(퍼즐 그림책 등): 갈래 카드와 같은 상아색 카드, 그림 자리에 선 그림 아이콘 */
+.qplay { display: flex; flex-direction: column; gap: 10px; }
+.qsec-title { margin: 0 4px; font-size: 22px; font-weight: 800; color: #fff; text-shadow: 0 1px 3px rgba(8, 12, 50, 0.8); }
+.m-puzzle .qmode-art .qline-ico { width: 72px; height: 72px; color: var(--acc); }
+@media (max-width: 760px) { .m-puzzle .qmode-art .qline-ico { width: 56px; height: 56px; } }

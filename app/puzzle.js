@@ -1,12 +1,14 @@
-// 퍼즐 그림책(cards.html 안의 전체 화면 층). 보상 길 1 (2026-12-15 사용자 결정).
+// 퍼즐 그림책(quiz.html '놀이' 칸이 여는 전체 화면 층). 보상 길 1 (2026-12-15 사용자 결정).
 // - 컬러 카드 3장 = 퍼즐 조각 1개. 그림 하나는 조각 9개(컬러 카드 27장)면 열린다. 그림은 차례대로 열린다.
 // - 다 열린 그림은 직소 퍼즐로 맞춘다. 뒤 그림일수록 칸이 많다(3,3,4,4,5,5,6,…, 폰은 5×5까지).
 //   3×3은 네모 조각, 4×4부터는 볼록·오목 조각(이웃끼리 같은 선, 바깥은 곧은 선). 돌리기 없음.
 // - 다 맞춘 그림은 그림책(명화 그림책 등, data/puzzles.json의 book)의 한 장이 된다.
-// - 기록은 'hg.puzzle.v1'({ done: [퍼즐 id] })에만. 'hg.cards.v1'은 읽기만(cardbook.js가 컬러 장 수를 넘겨준다).
-// - 글은 모두 textContent로만 넣는다.
+// - 기록은 'hg.puzzle.v1'({ done: [퍼즐 id] })에만. 'hg.cards.v1'은 읽기만(부르는 쪽이 컬러 장 수를 넘겨준다).
+// - 글은 모두 textContent로만 넣는다. 아이콘은 이모지 대신 선 그림(lineicon.js).
 // - 다 맞춘 그림도 '다시 맞추기'로 또 할 수 있다(그림책 장은 그대로). 받침 구석에 완성 그림 미리보기(늘 공짜).
 // - 밑그림(판 위 흐린 흑백)은 그 그림 카드의 빈칸 문제를 맞히면 15초. 3분이 지나거나 8번 헛놓으면 한 번 공짜.
+
+import { lineIcon } from './lineicon.js';
 
 export const STORE = 'hg.puzzle.v1';
 export const CARDS_PER_PIECE = 3;
@@ -151,6 +153,18 @@ function btn(cls, text, onClick) {
   if (onClick) b.addEventListener('click', onClick);
   return b;
 }
+const ico = (name) => lineIcon(name, false, 'pz-ico');
+/** 아이콘 + 글. 요소 안을 바꾼다 */
+function setLabel(n, name, text) {
+  n.replaceChildren(...(name ? [ico(name)] : []), ...(text ? [document.createTextNode(text)] : []));
+  return n;
+}
+/** 아이콘 붙은 단추. 글이 없으면 aria-label을 꼭 준다 */
+function ibtn(cls, name, text, onClick, label) {
+  const b = setLabel(btn(cls, null, onClick), name, text);
+  if (label) b.setAttribute('aria-label', label);
+  return b;
+}
 const cssUrl = (src) => `url(${JSON.stringify(src)})`;
 function loadImg(src) {
   return new Promise((ok, fail) => {
@@ -162,22 +176,24 @@ function loadImg(src) {
 }
 
 /**
- * button: 도감 위 막대의 '퍼즐 그림책' 단추(안에 .pz-open-n 조각 수 자리), coloredCount: 컬러 카드 수를 돌려주는 함수,
+ * coloredCount: 컬러 카드 수를 돌려주는 함수,
  * dataUrl: data/puzzles.json 주소(?v=BUILD 붙인 것. config.js는 node 시험에서 못 읽어 여기서 받는다),
- * cards: 보이는 카드 목록을 돌려주는 함수(밑그림 문제용. cardbook.js가 이미 읽은 것을 넘긴다)
+ * cards: 보이는 카드 목록을 돌려주는 함수(밑그림 문제용. 부르는 쪽이 이미 읽은 것을 넘긴다),
+ * onClose: 층을 닫은 뒤 부른다(부르는 쪽 진행 표시 새로 그리기).
+ * 돌려주는 것: { open(), load(), summary() → { pieces, done, total }, refresh(), isOpen }
  */
-export function initPuzzle({ button, coloredCount, dataUrl, cards = () => [] }) {
+export function initPuzzle({ coloredCount, dataUrl, cards = () => [], onClose = () => {} }) {
   const layer = el('div', 'pz');
   layer.hidden = true;
   layer.setAttribute('role', 'dialog');
   layer.setAttribute('aria-modal', 'true');
   layer.setAttribute('aria-label', '퍼즐 그림책');
   const head = el('header', 'pz-head');
-  const back = btn('pz-back', '◀ 퍼즐 목록', () => showHome());
+  const back = ibtn('pz-back', 'back', '퍼즐 목록', () => showHome());
   back.hidden = true;
   const title = el('h2', 'pz-title');
   const chip = el('span', 'pz-chip');
-  const close = btn('pz-close', '닫기', () => closeLayer());
+  const close = ibtn('pz-close', 'cross', '닫기', () => closeLayer());
   head.append(back, title, chip, close);
   const body = el('div', 'pz-body');
   layer.append(head, body);
@@ -189,11 +205,22 @@ export function initPuzzle({ button, coloredCount, dataUrl, cards = () => [] }) 
   let returnFocus = null;
 
   function refresh() {
-    const n = piecesFrom(coloredCount());
-    const num = button.querySelector('.pz-open-n');
-    if (num) num.textContent = String(n);
-    button.setAttribute('aria-label', `퍼즐 그림책, 조각 ${n}개`);
-    chip.textContent = `🧩 조각 ${n}개`;
+    setLabel(chip, 'puzzle', `조각 ${piecesFrom(coloredCount())}개`);
+  }
+  /** 퍼즐 목록을 한 번만 읽는다. 실패하면 다음에 다시 */
+  let loading = null;
+  function load() {
+    if (!loading) {
+      loading = fetch(dataUrl).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+        .then((j) => { data = j; return j; }, (e) => { loading = null; throw e; });
+    }
+    return loading;
+  }
+  /** 부르는 쪽 진행 표시용. total은 목록을 읽기 전엔 0 */
+  function summary() {
+    const done = loadDone();
+    const list = data ? data.puzzles : [];
+    return { pieces: piecesFrom(coloredCount()), done: list.filter((p) => done.has(p.id)).length, total: list.length };
   }
 
   async function open() {
@@ -202,14 +229,11 @@ export function initPuzzle({ button, coloredCount, dataUrl, cards = () => [] }) 
     refresh();
     if (!data) {
       body.replaceChildren(el('p', 'pz-msg', '그림을 가져오고 있어요…'));
-      try {
-        const r = await fetch(dataUrl);
-        if (!r.ok) throw new Error(String(r.status));
-        data = await r.json();
-      } catch {
+      try { await load(); } catch {
         body.replaceChildren(el('p', 'pz-msg', '퍼즐을 읽지 못했어요. 잠시 뒤 다시 열어 주세요.'));
         return;
       }
+      if (layer.hidden) return; // 읽는 동안 닫았다
     }
     showHome();
     close.focus();
@@ -218,27 +242,27 @@ export function initPuzzle({ button, coloredCount, dataUrl, cards = () => [] }) 
     if (cleanup) { cleanup(); cleanup = null; }
     layer.hidden = true;
     body.replaceChildren();
-    if (returnFocus && returnFocus.focus) returnFocus.focus();
+    if (returnFocus && returnFocus.isConnected && returnFocus.focus) returnFocus.focus();
+    onClose();
   }
-  button.addEventListener('click', open);
   document.addEventListener('keydown', (e) => {
     if (layer.hidden) return;
     if (e.key === 'Escape') { e.preventDefault(); closeLayer(); } else if (onKey) onKey(e);
   });
 
-  function setView(name, text) {
+  function setView(name, text, icon = null) {
     if (cleanup) { cleanup(); cleanup = null; }
     onKey = null;
     layer.dataset.view = name;
     back.hidden = name === 'home';
-    title.textContent = text;
+    setLabel(title, icon, text);
     body.replaceChildren();
     refresh();
   }
 
   // ---- 목록: 그림마다 3×3 칸(드러난 조각만 보임) ----
   function showHome() {
-    setView('home', '🧩 퍼즐 그림책');
+    setView('home', '퍼즐 그림책', 'puzzle');
     const colored = coloredCount();
     const pieces = piecesFrom(colored);
     const done = loadDone();
@@ -247,7 +271,7 @@ export function initPuzzle({ button, coloredCount, dataUrl, cards = () => [] }) 
     const books = el('div', 'pz-books');
     for (const b of data.books) {
       const k = bookPages(data.puzzles, done, b.id).length;
-      books.append(btn('pz-bookbtn', `📖 ${b.title} · ${k}장`, () => showBook(b.id, 0)));
+      books.append(ibtn('pz-bookbtn', 'book', `${b.title} · ${k}장`, () => showBook(b.id, 0)));
     }
     home.append(books);
     const grid = el('div', 'pz-grid');
@@ -271,16 +295,16 @@ export function initPuzzle({ button, coloredCount, dataUrl, cards = () => [] }) 
       if (done.has(p.id)) {
         tile.classList.add('done');
         const at = bookPages(data.puzzles, done, p.book).findIndex((x) => x.id === p.id);
-        tile.append(btn('pz-tile-btn', '📖 그림책에서 보기', () => showBook(p.book, at)), btn('pz-tile-btn', '🧩 다시 맞추기', () => showPlay(i)));
+        tile.append(ibtn('pz-tile-btn', 'book', '그림책에서 보기', () => showBook(p.book, at)), ibtn('pz-tile-btn', 'puzzle', '다시 맞추기', () => showPlay(i)));
       } else if (rev === PIECES_PER_PICTURE) {
         tile.classList.add('ready');
-        tile.append(btn('pz-tile-btn primary', `🧩 퍼즐 맞추기 · ${n * n}조각`, () => showPlay(i)));
+        tile.append(ibtn('pz-tile-btn primary', 'puzzle', `퍼즐 맞추기 · ${n * n}조각`, () => showPlay(i)));
       } else if (i === nowAt) {
         tile.append(el('p', 'pz-tile-n', `조각 ${rev} / 9`));
         tile.append(el('p', 'pz-tile-hint', `컬러 카드 ${cardsToNextPiece(colored)}장 더 모으면 조각 하나!`));
       } else {
         tile.classList.add('locked');
-        tile.append(el('p', 'pz-tile-hint', '🔒 앞 그림을 먼저 모아요'));
+        tile.append(setLabel(el('p', 'pz-tile-hint'), 'lock', '앞 그림을 먼저 모아요'));
       }
       grid.append(tile);
     });
@@ -312,10 +336,9 @@ export function initPuzzle({ button, coloredCount, dataUrl, cards = () => [] }) 
     lid.setAttribute('role', 'img');
     lid.setAttribute('aria-label', '완성 그림 미리보기. 누르고 있으면 커져요');
     lid.style.backgroundImage = cssUrl(p.src);
-    const lidHide = btn('pz-lid-x', '✕', () => setLid(false));
-    lidHide.setAttribute('aria-label', '미리보기 숨기기');
+    const lidHide = ibtn('pz-lid-x', 'cross', '', () => setLid(false), '미리보기 숨기기');
     lid.append(lidHide);
-    const lidShow = btn('pz-lid-show', '🖼️ 완성 그림', () => setLid(true));
+    const lidShow = ibtn('pz-lid-show', 'picture', '완성 그림', () => setLid(true));
     lidShow.hidden = true;
     area.append(board, bar, lid, lidShow);
     body.append(tools, area);
@@ -326,7 +349,7 @@ export function initPuzzle({ button, coloredCount, dataUrl, cards = () => [] }) 
     }
     const unbig = () => lid.classList.remove('big');
     lid.addEventListener('pointerdown', (e) => {
-      if (e.target === lidHide) return;
+      if (lidHide.contains(e.target)) return;
       e.preventDefault();
       try { lid.setPointerCapture(e.pointerId); } catch { /* 괜찮다 */ }
       lid.classList.add('big');
@@ -358,7 +381,7 @@ export function initPuzzle({ button, coloredCount, dataUrl, cards = () => [] }) 
     let guideLeft = 0;
     let guideTimer = 0;
     let quizBox = null;
-    const label = () => { guide.textContent = free ? '🎁 밑그림 공짜로 보기' : '밑그림 보기'; };
+    const label = () => { setLabel(guide, free ? 'gift' : null, free ? '밑그림 공짜로 보기' : '밑그림 보기'); };
     function guideOff() {
       clearInterval(guideTimer);
       guideLeft = 0;
@@ -524,10 +547,10 @@ export function initPuzzle({ button, coloredCount, dataUrl, cards = () => [] }) 
       lidShow.hidden = true;
       board.classList.add('guide', 'whole');
       const box = el('div', 'pz-win');
-      box.append(el('p', 'pz-win-big', '🎉 다 맞췄어요!'), el('p', 'pz-win-sub', replay ? '또 다 맞췄어요! 그림책에 잘 있어요.' : '그림책에 새 그림이 한 장 들어갔어요.'));
+      box.append(setLabel(el('p', 'pz-win-big'), 'sparkle', '다 맞췄어요!'), el('p', 'pz-win-sub', replay ? '또 다 맞췄어요! 그림책에 잘 있어요.' : '그림책에 새 그림이 한 장 들어갔어요.'));
       const acts = el('div', 'pz-win-acts');
       const at = bookPages(data.puzzles, loadDone(), p.book).findIndex((x) => x.id === p.id);
-      acts.append(btn('pz-tile-btn primary', '📖 그림책 보기', () => showBook(p.book, at)), btn('pz-tile-btn', '퍼즐 목록', () => showHome()));
+      acts.append(ibtn('pz-tile-btn primary', 'book', '그림책 보기', () => showBook(p.book, at)), btn('pz-tile-btn', '퍼즐 목록', () => showHome()));
       box.append(acts);
       setTimeout(() => { if (area.isConnected) area.append(box); }, 500);
     }
@@ -575,7 +598,7 @@ export function initPuzzle({ button, coloredCount, dataUrl, cards = () => [] }) 
   // ---- 그림책: 다 맞춘 그림이 한 장씩 ----
   function showBook(bookId, at = 0) {
     const book = data.books.find((b) => b.id === bookId) || data.books[0];
-    setView('book', `📖 ${book.title}`);
+    setView('book', book.title, 'book');
     const pages = bookPages(data.puzzles, loadDone(), book.id);
     const wrap = el('div', 'pz-book');
     if (data.books.length > 1) {
@@ -595,12 +618,10 @@ export function initPuzzle({ button, coloredCount, dataUrl, cards = () => [] }) 
     let k = Math.max(0, Math.min(pages.length - 1, at));
     const page = el('article', 'pz-page');
     const nav = el('div', 'pz-pagenav');
-    const prev = btn('pz-flip', '◀', () => go(-1));
-    prev.setAttribute('aria-label', '앞 장');
-    const next = btn('pz-flip', '▶', () => go(1));
-    next.setAttribute('aria-label', '다음 장');
+    const prev = ibtn('pz-flip', 'back', '', () => go(-1), '앞 장');
+    const next = ibtn('pz-flip', 'next', '', () => go(1), '다음 장');
     const num = el('span', 'pz-pagenum');
-    const again = btn('pz-tile-btn', '🧩 다시 맞추기', () => showPlay(data.puzzles.indexOf(pages[k])));
+    const again = ibtn('pz-tile-btn', 'puzzle', '다시 맞추기', () => showPlay(data.puzzles.indexOf(pages[k])));
     nav.append(prev, num, next, again);
     wrap.append(page, nav);
 
@@ -644,7 +665,7 @@ export function initPuzzle({ button, coloredCount, dataUrl, cards = () => [] }) 
   }
 
   refresh();
-  return { refresh, get isOpen() { return !layer.hidden; } };
+  return { open, load, summary, refresh, get isOpen() { return !layer.hidden; } };
 }
 
 const small = () => !!(window.matchMedia && window.matchMedia('(max-width: 600px)').matches);
