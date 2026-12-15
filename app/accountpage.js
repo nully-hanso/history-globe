@@ -1,5 +1,5 @@
 // 계정 화면(account.html): 로그인 / 새 아이디 만들기 / 로그아웃. 관리자면 '카드 확인하러 가기'.
-import { loadConfig, enabled, signIn, signUp, signOut, currentSession, cachedSession } from './account.js';
+import { loadConfig, enabled, signupOpen, signIn, signUp, signOut, currentSession, cachedSession } from './account.js';
 
 const $ = (id) => document.getElementById(id);
 let mode = 'in';
@@ -28,6 +28,17 @@ async function main() {
   if (!enabled(cfg)) { $('off').hidden = false; return; }
   render(cachedSession());
   render(await currentSession({ recheckAdmin: true }));
+  if (!signupOpen(cfg)) {
+    // 틈틈의 세계와 같은 프로젝트: 새 아이디는 받지 않고 가족 계정 이메일로 로그인
+    $('tabs').hidden = true;
+    $('uidLabel').firstChild.textContent = '가족 계정 이메일 ';
+    $('uidHint').textContent = '';
+    $('uid').type = 'email';
+    $('uid').removeAttribute('pattern');
+    $('uid').removeAttribute('maxlength');
+    $('uid').autocomplete = 'username';
+    $('privacy').textContent = '틈틈의 세계와 같은 가족 계정으로 로그인해요. 새 아이디는 만들지 않아요.';
+  }
   $('tabIn').addEventListener('click', () => setMode('in'));
   $('tabUp').addEventListener('click', () => setMode('up'));
   $('form').addEventListener('submit', async (e) => {
