@@ -9,6 +9,7 @@
 //   '더 자세히 보기'(more) 바깥 링크는 길게 눌러야(어른 확인) 열린다.
 
 import { storedLinks } from './cardlinks.js';
+import { createScratch } from './scratch.js';
 
 const STORE = 'hg.cards.v1';
 const TYPE_KO = { event: '사건', person: '인물', nation: '나라', place: '장소' };
@@ -27,7 +28,6 @@ export const RELS = {
   met: { ko: '만났어요', back_ko: '만났어요' },
 };
 const MAX_RELATED = 6;
-const CLEAR_AT = 0.55; // 이만큼 긁으면 나머지는 저절로 컬러
 const HOLD_MS = 1200;  // 어른 확인 길게 누르기
 
 // ---------- 저장(모음과 같이 쓰는 상태) ----------
@@ -48,7 +48,7 @@ function saveState(id, st) {
   all[id] = { opened: [...st.opened], colored: st.colored };
   try { localStorage.setItem(STORE, JSON.stringify(all)); } catch { /* 저장 못 해도 놀이는 계속 */ }
 }
-/** 옆 창 카드(cardpeek.js)가 큰 카드와 같은 기록을 쓰게. saveCardState는 cardstate.test.mjs만 쓴다 */
+/** 옆 창 카드(cardpeek.js)·카드 도감 무대가 큰 카드와 같은 기록을 쓰게. saveCardState는 도감 무대 긁기와 cardstate.test.mjs가 쓴다 */
 export { loadState as loadCardState, saveState as saveCardState };
 /** 모음 화면용: 컬러로 만든 카드 id 목록 */
 export function coloredIds() {
@@ -180,42 +180,6 @@ export function hideChips(textEl, card, st, cls, on = {}) {
   return shown;
 }
 
-/** 덮개에서 불투명한 점의 자리(바이트 위치) 목록. 긁은 정도는 이 점들만 보고 잰다. */
-function sampleCells(ctx, w, h, step = 12) {
-  const d = ctx.getImageData(0, 0, w, h).data;
-  const out = [];
-  for (let y = step / 2; y < h; y += step) {
-    for (let x = step / 2; x < w; x += step) {
-      const at = (Math.floor(y) * w + Math.floor(x)) * 4;
-      if (d[at + 3] >= 40) out.push(at);
-    }
-  }
-  return out;
-}
-
-/** 이미지 한 장을 흑백 캔버스로(긁기 덮개). 같은 출처 그림만. */
-function grayCanvas(img, w, h, fit) {
-  const c = document.createElement('canvas');
-  c.width = w; c.height = h;
-  const ctx = c.getContext('2d', { willReadFrequently: true });
-  // object-fit(cover/contain)과 같은 자리에 그린다
-  const r = (fit === 'contain' ? Math.min : Math.max)(w / img.naturalWidth, h / img.naturalHeight);
-  const dw = img.naturalWidth * r;
-  const dh = img.naturalHeight * r;
-  ctx.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh);
-  const d = ctx.getImageData(0, 0, w, h);
-  const p = d.data;
-  for (let k = 0; k < p.length; k += 4) {
-    // 살짝 바랜 종이 느낌의 흑백(완전 회색보다 따뜻하게)
-    if (p[k + 3] === 0) continue; // 투명한 곳(장소 모형 그림 바탕)은 그대로
-    const y = 0.299 * p[k] + 0.587 * p[k + 1] + 0.114 * p[k + 2];
-    const v = 28 + y * 0.84;
-    p[k] = v + 6; p[k + 1] = v + 3; p[k + 2] = v - 4;
-  }
-  ctx.putImageData(d, 0, 0);
-  return c;
-}
-
 /**
  * 카드 하나를 만든다.
  * @param {object} card  CONTRACT 형식 카드
@@ -290,12 +254,11 @@ export function createCard(card, opts = {}) {
 
   // ----- 대표 이미지 + 긁기 -----
   let shown = mainIdx;
-  let scratch = null; // { canvas, ctx, done }
 
   function showImage(i) {
     shown = i;
+    sc.drop();
     view.replaceChildren();
-    scratch = null;
     const im = images[i];
     if (!im || !im.src) {
       // 그림이 없거나(빈 자리) 데모용 자리표시
@@ -304,7 +267,7 @@ export function createCard(card, opts = {}) {
       // 대신 넣을 그림을 못 받으면(null) 종류 글자: append(null)은 'null' 글자가 된다
       else ph.append((opts.placeholder && opts.placeholder(card)) || el('span', 'hcard-ph-letter', TYPE_KO[card.type]));
       view.append(ph);
-      if (i === mainIdx) setupScratch(ph, null);
+      if (i === mainIdx) setupScratch(null);
     } else {
       const img = new Image();
       // no_alter: 자르지도 바꾸지도 않는다(비율 그대로, 남는 자리는 여백)
@@ -314,85 +277,24 @@ export function createCard(card, opts = {}) {
       img.draggable = false;
       if (im.face && fit === 'cover' && !im.no_alter) img.style.objectPosition = `${im.face[0] * 100}% ${Math.min(100, im.face[1] * 100 + 10)}%`;
       view.append(img);
-      if (i === mainIdx && !noAlter) setupScratch(img, img);
+      if (i === mainIdx && !noAlter) setupScratch(img);
     }
     badge.hidden = !(im && im.after);
-    credit.textContent = im ? [im.caption, im.credit || im.holder].filter(Boolean).join(' · ') : '';
+    credit.textContent = creditOf(im);
     for (const [k, b] of [...thumbs.children].entries()) b.classList.toggle('on', k === i);
     updateHint();
   }
 
-  /** 대표 그림 위에 흑백 덮개를 깐다. img가 null이면 빈 자리 그림을 회색으로 덮는다. */
-  function setupScratch(target, img) {
+  /** 대표 그림 위에 흑백 덮개를 깐다(app/scratch.js). img가 null이면 빈 자리 그림: 긁은 만큼 --ph-color */
+  function setupScratch(img) {
     root.classList.toggle('colored', st.colored);
-    if (st.colored) return;
-    const canvas = el('canvas', 'hcard-scratch');
-    view.append(canvas);
-    const ready = () => {
-      // offsetWidth: 여는 움직임(확대 transform) 중에도 실제 크기로 잰다
-      const dpr = Math.min(2, window.devicePixelRatio || 1);
-      const w = Math.max(1, Math.round(view.offsetWidth * dpr));
-      const h = Math.max(1, Math.round(view.offsetHeight * dpr));
-      canvas.width = w; canvas.height = h;
-      const ctx = canvas.getContext('2d', { willReadFrequently: true });
-      if (img) ctx.drawImage(grayCanvas(img, w, h, fit), 0, 0);
-      else {
-        // 빈 자리: 그림 자체를 CSS로 회색 처리하고, 덮개는 종이 결만
-        ctx.fillStyle = 'rgba(232, 226, 214, 0.0)';
-        ctx.fillRect(0, 0, w, h);
-      }
-      scratch = { canvas, ctx, w, h, dpr, img, last: null, moves: 0, done: scratch && scratch.done, redo: ready };
-      // 처음에 덮여 있던(불투명한) 점만 센다. 장소 모형처럼 투명 바탕이 많으면 그 바탕은 '이미 긁힌 것'이 아니다
-      if (img) scratch.cells = sampleCells(ctx, w, h);
-    };
-    if (!img || img.complete) requestAnimationFrame(ready);
-    else img.addEventListener('load', ready, { once: true });
-  }
-
-  // 크기가 바뀌면(아이패드 돌리기 등) 아직 색을 안 찾았으면 새 덮개로 다시 깐다
-  if (typeof ResizeObserver === 'function') {
-    new ResizeObserver(() => {
-      const s = scratch;
-      if (!s || st.colored) return;
-      if (s.w !== Math.max(1, Math.round(view.offsetWidth * s.dpr)) || s.h !== Math.max(1, Math.round(view.offsetHeight * s.dpr))) s.redo();
-    }).observe(view);
+    if (!st.colored) sc.cover(img);
   }
 
   function canScratch() { return !noAlter && !st.colored && hidden.every((_, i) => st.opened.has(i)) && shown === mainIdx; }
 
-  function scratchAt(x, y) {
-    const s = scratch;
-    if (!s) return;
-    const rad = s.w * 0.085;
-    s.ctx.globalCompositeOperation = 'destination-out';
-    s.ctx.lineCap = 'round';
-    s.ctx.lineWidth = rad * 2;
-    s.ctx.beginPath();
-    if (s.last) s.ctx.moveTo(s.last[0], s.last[1]); else s.ctx.moveTo(x, y);
-    s.ctx.lineTo(x, y);
-    s.ctx.stroke();
-    s.last = [x, y];
-    // 빈 자리 그림은 덮개 대신 '긁은 양'만 센다
-    if (!s.img) {
-      s.done = (s.done || 0) + 1;
-      paintPlaceholder(Math.min(1, s.done / 60));
-      if (s.done >= 60) finishColor();
-      return;
-    }
-    if (++s.moves % 8 === 0 && clearedRatio() >= CLEAR_AT) finishColor();
-  }
-
   function paintPlaceholder(t) {
     root.style.setProperty('--ph-color', t.toFixed(2));
-  }
-
-  function clearedRatio() {
-    const { ctx, w, h, cells } = scratch;
-    if (!cells || !cells.length) return 1;
-    const d = ctx.getImageData(0, 0, w, h).data;
-    let clear = 0;
-    for (const at of cells) if (d[at + 3] < 40) clear++;
-    return clear / cells.length;
   }
 
   function finishColor() {
@@ -402,51 +304,18 @@ export function createCard(card, opts = {}) {
     saveState(card.id, st);
     root.classList.add('colored', 'just-colored');
     paintPlaceholder(1);
-    coin.hidden = true;
-    if (scratch) scratch.canvas.classList.add('gone');
+    sc.clear();
     setTimeout(() => root.classList.remove('just-colored', 'just-found'), 1600);
     updateHint();
     if (opts.onCollect) opts.onCollect(card.id);
   }
 
-  // 동전(긁개) — 손가락 아래를 따라다닌다
-  const coin = el('div', 'hcard-coin');
-  coin.hidden = true;
-  stage.append(coin);
-
-  let dragging = false;
-  let moved = false;
-  function local(e) {
-    const r = view.getBoundingClientRect();
-    // 화면 위 크기(transform 포함)를 실제 크기로 되돌린다
-    const k = r.width ? view.offsetWidth / r.width : 1;
-    return [(e.clientX - r.left) * k, (e.clientY - r.top) * k];
-  }
-  stage.addEventListener('pointerdown', (e) => {
-    moved = false;
-    if (!canScratch()) return;
-    dragging = true;
-    stage.setPointerCapture(e.pointerId);
-    const [x, y] = local(e);
-    coin.hidden = false;
-    coin.style.transform = `translate(${x}px, ${y}px)`;
-    if (scratch) { scratch.last = null; scratchAt(x * scratch.dpr, y * scratch.dpr); }
-    e.preventDefault();
-  });
-  stage.addEventListener('pointermove', (e) => {
-    if (!dragging) return;
-    moved = true;
-    const [x, y] = local(e);
-    coin.style.transform = `translate(${x}px, ${y}px)`;
-    if (scratch) scratchAt(x * scratch.dpr, y * scratch.dpr);
-  });
-  const end = () => { dragging = false; coin.hidden = true; if (scratch) scratch.last = null; };
-  stage.addEventListener('pointerup', end);
-  stage.addEventListener('pointercancel', end);
+  // 긁기(동전·덮개·긁은 정도)는 app/scratch.js
+  const sc = createScratch(stage, view, { place: { fit }, can: canScratch, onProgress: paintPlaceholder, onDone: finishColor });
 
   // 앞면 그림을 그냥 누르면(긁을 때가 아니면) 뒤집는다
   stage.addEventListener('click', () => {
-    if (moved) return;
+    if (sc.moved) return;
     if (!canScratch()) setFlipped(true);
     else { hint.classList.remove('go'); void hint.offsetWidth; hint.classList.add('go'); } // 긁을 때: 안내를 한 번 더 흔든다
   });
@@ -609,44 +478,10 @@ export function createCard(card, opts = {}) {
   flipBack.innerHTML = flipBtn.innerHTML;
   flipBack.addEventListener('click', () => setFlipped(false));
 
-  const more = card.more || [];
-  const sources = card.sources || [];
-  if (more.length || sources.length) {
-    const hold = el('button', 'hcard-hold');
-    hold.type = 'button';
-    hold.innerHTML = '<span class="hcard-hold-ring" aria-hidden="true"></span><span>어른과 함께 더 보기</span>';
-    const sheet = el('div', 'hcard-sheet');
-    sheet.hidden = true;
-    sheet.append(el('div', 'hcard-sheet-t', '더 자세히 보기 (바깥 누리집으로 나가요)'));
-    const list = [...more, ...sources.filter((s) => !more.some((m) => m.url === s.url)).map((s) => ({ ...s, kind: 'source' }))];
-    for (const m of list) {
-      const a = el('a', 'hcard-link');
-      a.href = m.url;
-      a.target = '_blank';
-      a.rel = 'noopener';
-      a.append(el('span', 'hcard-link-t', m.title));
-      if (m.note) a.append(el('span', 'hcard-link-n', m.note));
-      sheet.append(a);
-    }
-    const close = el('button', 'hcard-sheet-x', '닫기');
-    close.type = 'button';
-    close.addEventListener('click', () => { sheet.hidden = true; });
-    sheet.append(close);
-
-    let timer = null;
-    const start = (e) => {
-      e.preventDefault();
-      hold.classList.add('holding');
-      timer = setTimeout(() => { hold.classList.remove('holding'); sheet.hidden = false; }, HOLD_MS);
-    };
-    const stop = () => { clearTimeout(timer); hold.classList.remove('holding'); };
-    hold.addEventListener('pointerdown', start);
-    hold.addEventListener('pointerup', stop);
-    hold.addEventListener('pointerleave', stop);
-    hold.addEventListener('pointercancel', stop);
-    hold.addEventListener('contextmenu', (e) => e.preventDefault());
-    foot.append(hold);
-    back.append(sheet);
+  const more = makeMore(card);
+  if (more) {
+    foot.append(more.hold);
+    back.append(more.sheet);
   }
   foot.append(flipBack);
 
@@ -692,6 +527,52 @@ export function createCard(card, opts = {}) {
     flip: setFlipped,
     get state() { return { opened: [...st.opened], colored: st.colored }; },
   };
+}
+
+/** 이미지 아래 한 줄: 설명 · 지은이(소장처). 큰 카드와 카드 도감 무대가 같이 쓴다 */
+export function creditOf(im) {
+  return im ? [im.caption, im.credit || im.holder].filter(Boolean).join(' · ') : '';
+}
+
+/** '어른과 함께 더 보기': 길게 누르면(어른 확인) 바깥 링크 판이 열린다. 링크가 없으면 null. 큰 카드 뒷면·카드 도감 이야기 */
+export function makeMore(card) {
+  const more = card.more || [];
+  const sources = card.sources || [];
+  if (!more.length && !sources.length) return null;
+  const hold = el('button', 'hcard-hold');
+  hold.type = 'button';
+  hold.innerHTML = '<span class="hcard-hold-ring" aria-hidden="true"></span><span>어른과 함께 더 보기</span>';
+  const sheet = el('div', 'hcard-sheet');
+  sheet.hidden = true;
+  sheet.append(el('div', 'hcard-sheet-t', '더 자세히 보기 (바깥 누리집으로 나가요)'));
+  const list = [...more, ...sources.filter((s) => !more.some((m) => m.url === s.url)).map((s) => ({ ...s, kind: 'source' }))];
+  for (const m of list) {
+    const a = el('a', 'hcard-link');
+    a.href = m.url;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.append(el('span', 'hcard-link-t', m.title));
+    if (m.note) a.append(el('span', 'hcard-link-n', m.note));
+    sheet.append(a);
+  }
+  const close = el('button', 'hcard-sheet-x', '닫기');
+  close.type = 'button';
+  close.addEventListener('click', () => { sheet.hidden = true; });
+  sheet.append(close);
+
+  let timer = null;
+  const start = (e) => {
+    e.preventDefault();
+    hold.classList.add('holding');
+    timer = setTimeout(() => { hold.classList.remove('holding'); sheet.hidden = false; }, HOLD_MS);
+  };
+  const stop = () => { clearTimeout(timer); hold.classList.remove('holding'); };
+  hold.addEventListener('pointerdown', start);
+  hold.addEventListener('pointerup', stop);
+  hold.addEventListener('pointerleave', stop);
+  hold.addEventListener('pointercancel', stop);
+  hold.addEventListener('contextmenu', (e) => e.preventDefault());
+  return { hold, sheet };
 }
 
 /** 접힌 판의 이름: 이야기가 있으면 '이어진 이야기', 세계유산 까닭만 있으면 그 이름 */
