@@ -1629,7 +1629,6 @@ a.home-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 #nudgePrev { grid-column: 1; grid-row: 1; }
 #nudgeNext { grid-column: 3; grid-row: 1; }
 .timeline .nudge { width: 54px; height: auto; flex: none; }
-.overview.zoomed { box-shadow: inset 0 0 0 2px rgba(255, 214, 120, 0.6); }
 @media (max-width: 600px), (max-height: 500px) {
   .timeline .nudge { display: none; }
   .timeline .overview, .app.mode-list .timeline .overview { height: 58px; }

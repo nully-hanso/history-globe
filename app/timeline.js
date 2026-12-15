@@ -1,9 +1,9 @@
 // 연도 막대 한 줄 (2026-12-09 사용자 결정: 두 줄 → 한 줄).
 //  - 막대: -3400..2024 비선형 + 한국사 시대 띠. 노란 바늘 = 지금 해, 노란 테두리 창 = 확대 범위(양 끝을 끌어 넓이).
 //    바늘 둘레 옅은 띠 = 지구본에 핀이 보이는 범위(cb.bandHalf), 작은 점 = 사건 해(setMarks). 점이 띠에 들면 핀이 생긴다.
-//  - 끌면 바늘(해)이 손가락을 따라가고 창이 같이 움직인다. 천천히 끌거나 멈추면 막대가 창 범위로 크게 펼쳐지고(1년 단위),
-//    손을 떼지 않아도 빨리 끌면 다시 전체 시대로(2026-12-10 사용자 제안, 속도 판단은 scrubzoom.js).
-//    펼치고 접을 때 막대 그림이 부드럽게 바뀐다. 창 안을 톡 누르면 바늘 쪽으로 ±1년.
+//  - 끌면 창이 손가락만큼 움직이고, 바늘(해)은 창 안 같은 자리(확대 막대 기준 비율)를 따라간다(2026-12-15 사용자 결정).
+//    창 밖을 누르면 창이 그리로 가고 바늘은 역시 같은 자리. 창 양 끝으로 넓이를 바꿀 때는 해가 그대로.
+//    창 안을 톡 누르면 바늘 쪽으로 ±1년. (천천히 끌면 막대가 펼쳐지던 기능은 2026-12-15에 뺐다)
 //  - ◀ ▶ : ±1년, 길게 누르면 반복(폰에서는 숨김).
 //  - 확대 막대(#detail): 지구본 보기에서는 아래 줄 얇은 연도 눈금자로 보이고, 연표 보기에서는 숨긴다(style.css).
 // 끄는 동안 onYear/onWindow를 계속 부르고, 손을 떼면 onCommit을 한 번 부른다.
@@ -13,7 +13,6 @@ import {
   overviewPos, overviewYear, detailPos, detailYear, niceStep, tickYears, OVERVIEW_TICKS,
 } from './years.js';
 import { MIN_WINDOW_SPAN } from './config.js';
-import { createScrubZoom } from './scrubzoom.js';
 
 const PAD = 24; // 막대 안쪽 여백(px): 끝에서도 손잡이를 잡을 수 있게
 const EDGE = 22; // 구간 창 끝 잡는 폭
@@ -100,6 +99,11 @@ export function eraTone(hex) {
   return out;
 }
 
+/** 창 왼쪽 끝(px)을 막대 [x0, x1] 안에 들게 맞춘다(폭 wpx는 그대로) */
+export function windowLeft(l, wpx, x0, x1) {
+  return Math.max(x0, Math.min(x1 - wpx, l));
+}
+
 export function createTimeline(els, init, cb) {
   const { overview, overviewCanvas, ovWindow, detail, detailCanvas, handle, bubble, prevBtn, nextBtn } = els;
   let year = init.year;
@@ -109,10 +113,6 @@ export function createTimeline(els, init, cb) {
   let raf = 0;
   let nudging = 0; // ◀ ▶ 를 누르고 있는 수
   let marks = []; // 사건 해(점)
-  let zoom = false; // 끄는 중 천천히·멈춰서 창 범위로 펼친 상태
-  let zt = 0; // 그림이 펼쳐진 정도 0..1(zoom 쪽으로 부드럽게 따라감)
-  let zAnim = null; // { from, to, start }
-  const Z_ANIM_MS = 240;
 
   // 접근성: 슬라이더 범위(값은 placeOverlays에서)
   handle.setAttribute('aria-valuemin', String(MIN_YEAR));
@@ -126,10 +126,6 @@ export function createTimeline(els, init, cb) {
   const dtX = (y) => PAD + detailPos(y, win.from, win.to) * dtWidth();
   const dtYearAt = (x) => detailYear((x - PAD) / dtWidth(), win.from, win.to);
   const span = () => toIndex(win.to) - toIndex(win.from);
-  // 펼친 상태(zoom)의 좌표: 창을 막대 폭에 선형으로
-  const zX = (y) => PAD + detailPos(y, win.from, win.to) * ovWidth();
-  const zYearAt = (x) => detailYear((x - PAD) / ovWidth(), win.from, win.to);
-  const barX = (y) => (zt <= 0 ? ovX(y) : zt >= 1 ? zX(y) : ovX(y) + (zX(y) - ovX(y)) * zt);
   const bandHalf = () => (cb.bandHalf ? cb.bandHalf(span()) : 0);
 
   function schedule(parts) {
@@ -139,13 +135,6 @@ export function createTimeline(els, init, cb) {
 
   function render() {
     raf = 0;
-    if (zAnim) {
-      const k = Math.min(1, (performance.now() - zAnim.start) / Z_ANIM_MS);
-      const e = 1 - Math.pow(1 - k, 3); // 끝에서 천천히
-      zt = zAnim.from + (zAnim.to - zAnim.from) * e;
-      dirty.ov = true;
-      if (k >= 1) { zt = zAnim.to; zAnim = null; } else raf = requestAnimationFrame(render);
-    }
     if (dirty.ov) drawOverview();
     if (dirty.detail) drawDetail();
     if (dirty.ov || dirty.handle || dirty.detail) placeOverlays();
@@ -192,20 +181,19 @@ export function createTimeline(els, init, cb) {
     const x0 = PAD, x1 = w - PAD;
     const bandY = 7, bandH = Math.max(18, Math.min(26, h - 34));
     const dotY = bandY + bandH + 6;
-    const zFull = zt >= 1, zNone = zt <= 0;
-    const lo = zFull ? win.from : MIN_YEAR, hi = zFull ? win.to : MAX_YEAR;
+    const lo = MIN_YEAR, hi = MAX_YEAR;
     // 바탕 길(시대가 없는 때도 보이게)
     ctx.fillStyle = 'rgba(150, 178, 225, 0.12)';
     roundRect(ctx, x0, bandY, x1 - x0, bandH, 7);
     ctx.fill();
     // 시대 띠(이름은 들어갈 때만)
-    ctx.font = `700 ${zoom ? 14 : 12.5}px ${FONT}`;
+    ctx.font = `700 12.5px ${FONT}`;
     ctx.textBaseline = 'middle';
     ctx.textAlign = 'center';
     eras.forEach((e, k) => {
       if (e.to < lo || e.from > hi) return;
-      const a = Math.max(x0, barX(Math.max(e.from, lo)));
-      const b = Math.min(x1, barX(Math.min(e.to, hi)));
+      const a = Math.max(x0, ovX(Math.max(e.from, lo)));
+      const b = Math.min(x1, ovX(Math.min(e.to, hi)));
       if (b - a < 1.5) return;
       const color = eraColor(e, k);
       ctx.fillStyle = color;
@@ -222,14 +210,14 @@ export function createTimeline(els, init, cb) {
     // 핀이 보이는 범위(바늘 ± bandHalf)
     const half = bandHalf();
     if (half > 0) {
-      const a = Math.max(x0, barX(clampYear(addYears(year, -half)))), b = Math.min(x1, barX(clampYear(addYears(year, half))));
+      const a = Math.max(x0, ovX(clampYear(addYears(year, -half)))), b = Math.min(x1, ovX(clampYear(addYears(year, half))));
       ctx.fillStyle = 'rgba(246, 176, 49, 0.22)';
       if (b > x0 && a < x1) ctx.fillRect(a, 3, Math.max(2, b - a), h - 6);
     }
     // 사건 점
     for (const y of marks) {
       if (y < lo || y > hi) continue;
-      const x = barX(y);
+      const x = ovX(y);
       if (x < x0 - 3 || x > x1 + 3) continue;
       const inBand = half > 0 && Math.abs(toIndex(y) - toIndex(year)) <= half;
       ctx.fillStyle = inBand ? JU : 'rgba(225, 235, 252, 0.5)';
@@ -242,20 +230,16 @@ export function createTimeline(els, init, cb) {
     ctx.textBaseline = 'alphabetic';
     ctx.fillStyle = 'rgba(215, 228, 250, 0.7)';
     let lastRight = -Infinity;
-    const zTicks = zt >= 0.5; // 눈금은 반쯤 펼쳤을 때 바꾼다
-    if (!zFull && !zNone) ctx.globalAlpha = Math.abs(zt - 0.5) * 2; // 바뀌는 순간 흐리게
-    const ticks = zTicks ? tickYears(win.from, win.to, niceStep(span(), x1 - x0, 76)) : OVERVIEW_TICKS;
-    for (const y of ticks) {
-      const x = barX(y);
-      const label = y === 1 ? '1년' : zTicks && y > 0 ? `${y}` : formatYearShort(y);
+    for (const y of OVERVIEW_TICKS) {
+      const x = ovX(y);
+      const label = y === 1 ? '1년' : formatYearShort(y);
       const tw = ctx.measureText(label).width;
       if (x - tw / 2 < lastRight + 10 || x - tw / 2 < x0 - 6 || x + tw / 2 > x1 + 6) continue;
       ctx.fillText(label, x, h - 4);
       lastRight = x + tw / 2;
     }
-    ctx.globalAlpha = 1;
     // 바늘(지금 해)
-    const nx = Math.round(barX(year)) + 0.5;
+    const nx = Math.round(ovX(year)) + 0.5;
     ctx.strokeStyle = JU;
     ctx.lineWidth = 2.5;
     ctx.beginPath();
@@ -340,7 +324,6 @@ export function createTimeline(els, init, cb) {
     const left = (a + b) / 2 - vw / 2;
     ovWindow.style.transform = `translateX(${left.toFixed(1)}px)`;
     ovWindow.style.width = `${vw.toFixed(1)}px`;
-    ovWindow.style.opacity = zoom || zt > 0.05 ? '0' : '';
     overview.setAttribute('aria-valuenow', String(year));
     overview.setAttribute('aria-valuetext', formatYear(year));
     // 손잡이
@@ -351,68 +334,17 @@ export function createTimeline(els, init, cb) {
   }
 
   // ---- 막대 조작 ----
-  // 창 양 끝: 넓이 바꾸기. 그 밖: 바늘이 손가락을 따라가고(창도 같이) 천천히·멈추면 펼침(zoom), 빨라지면 접음. 창 안 톡: ±1년
+  // 창 양 끝: 넓이 바꾸기(해는 그대로). 그 밖: 창이 손가락만큼 움직이고 바늘은 창 안 같은 자리. 창 안 톡: ±1년
   overview.setAttribute('role', 'slider');
-  overview.setAttribute('aria-label', '연도 막대: 끌어서 해 옮기기, 노란 창 끝을 끌어 범위 바꾸기');
+  overview.setAttribute('aria-label', '연도 막대: 끌어서 시대 창 옮기기, 노란 창 끝을 끌어 범위 바꾸기');
   overview.setAttribute('aria-valuemin', String(MIN_YEAR));
   overview.setAttribute('aria-valuemax', String(MAX_YEAR));
-  const TICK_MS = 40; // 손가락이 멈춰 있어도 속도를 이 간격으로 다시 잰다
   let ovDrag = null;
-  let tickTimer = 0;
-  let zRaf = 0;
-  const gate = createScrubZoom(1000);
-  function setZoom(on) {
-    if (zoom === on) return;
-    // 펼칠 때: 지금 해가 손가락 바로 밑에 오도록 창을 옮긴다(폭은 그대로) → 바늘이 튀지 않는다
-    if (on && ovDrag) {
-      const f = Math.max(0, Math.min(1, (ovDrag.lastX - PAD) / ovWidth()));
-      const s = span();
-      const a = Math.round(toIndex(year) - f * s);
-      setWindowIdx(a, a + s);
-      ovDrag.off = 0;
-    }
-    // 접을 때: 바늘은 전체 막대의 제자리에 두고, 손가락과의 거리(off)는 움직이는 동안 줄여 간다
-    if (!on && ovDrag) ovDrag.off = ovX(year) - ovDrag.lastX;
-    zoom = on;
-    overview.classList.toggle('zoomed', on);
-    zAnim = { from: zt, to: on ? 1 : 0, start: performance.now() };
-    schedule({ ov: true, handle: true });
-  }
-  function speedTick() {
-    if (!ovDrag || ovDrag.mode !== 'scrub') return;
-    const z = gate.update(performance.now(), ovDrag.lastX);
-    if (z !== zoom) setZoom(z);
-  }
-  // 끄는 동안 노란 창은 화면 폭을 그대로 둔다(2026-12-09 사용자 결정). 막대가 로그 눈금이라
-  // 창이 담는 햇수는 옛날일수록 길고 지금에 가까울수록 짧아진다(기록 밀도에 맞음).
-  function scrubTo(x) {
-    if (zoom) { setYear(zYearAt(x)); return; }
-    // 접은 직후: 손가락과 바늘 사이 거리를 움직인 만큼 줄인다(바늘이 멀리 튀지 않게)
-    if (ovDrag && ovDrag.off) {
-      const x0 = PAD, x1 = PAD + ovWidth();
-      ovDrag.off *= Math.exp(-Math.abs(x - ovDrag.prevX) / 90);
-      ovDrag.off = Math.max(x0, Math.min(x1, x + ovDrag.off)) - x; // 끝에 닿으면 그만큼 줄어든다
-      if (Math.abs(ovDrag.off) < 0.5) ovDrag.off = 0;
-      x += ovDrag.off;
-    }
-    const wpx = ovDrag && ovDrag.wpx ? ovDrag.wpx : Math.max(ovX(win.to) - ovX(win.from), MIN_WIN_PX);
-    const x0 = PAD, x1 = PAD + ovWidth();
-    let l = x - wpx / 2, r = x + wpx / 2;
-    if (l < x0) { r += x0 - l; l = x0; }
-    if (r > x1) { l -= r - x1; r = x1; }
-    setWindowIdx(toIndex(ovYearAt(Math.max(x0, l))), toIndex(ovYearAt(r)));
-    setYear(ovYearAt(x));
-  }
-  function zoomEdgePan() {
-    zRaf = 0;
-    if (!ovDrag || !zoom) return;
-    const x = ovDrag.lastX;
-    const over = x < PAD ? -1 : x > overview.clientWidth - PAD ? 1 : 0;
-    if (!over) return;
-    const d = Math.max(1, Math.round(span() * 0.006)) * over;
-    setWindowIdx(toIndex(win.from) + d, toIndex(win.to) + d);
-    setYear(over < 0 ? win.from : win.to);
-    zRaf = requestAnimationFrame(zoomEdgePan);
+  // 창 왼쪽 끝을 l(px)로 옮기고(폭 px는 그대로, 2026-12-09 결정), 바늘은 확대 막대 기준 비율 f 자리로
+  function moveWindowTo(l, wpx, f) {
+    l = windowLeft(l, wpx, PAD, PAD + ovWidth());
+    setWindowIdx(toIndex(ovYearAt(l)), toIndex(ovYearAt(l + wpx)));
+    setYear(detailYear(f, win.from, win.to));
   }
   overview.addEventListener('pointerdown', (e) => {
     if (ovDrag) return;
@@ -424,21 +356,23 @@ export function createTimeline(els, init, cb) {
     const vl = (a + b) / 2 - vw / 2, vr = vl + vw;
     const inner = Math.min(EDGE, vw / 4);
     let mode;
-    if (x >= vl - EDGE && x <= vl + inner && Math.abs(x - ovX(year)) > 8) mode = 'left';
-    else if (x >= vr - inner && x <= vr + EDGE && Math.abs(x - ovX(year)) > 8) mode = 'right';
+    // 바늘은 창을 따라다니기만 하니 끝 가까이 있어도 끝 잡기가 먼저
+    if (x >= vl - EDGE && x <= vl + inner) mode = 'left';
+    else if (x >= vr - inner && x <= vr + EDGE) mode = 'right';
     else mode = 'scrub';
     const inside = x > vl && x < vr;
     const grabDx = mode === 'left' ? ovX(win.from) - x : mode === 'right' ? ovX(win.to) - x : 0;
-    ovDrag = { id: e.pointerId, mode, grabDx, rectLeft: rect.left, startX: x, lastX: x, prevX: x, off: 0, moved: false, inside, wpx: Math.max(b - a, MIN_WIN_PX) };
+    const wpx = Math.max(b - a, MIN_WIN_PX);
+    ovDrag = { id: e.pointerId, mode, grabDx, rectLeft: rect.left, startX: x, moved: false, inside, wpx, left: a, f: detailPos(year, win.from, win.to) };
     overview.setPointerCapture(e.pointerId);
     ovWindow.classList.add('active');
-    // 창 밖을 누르면 바로 그리로(창 안은 끌기 시작하거나 톡으로 끝날 때까지 기다린다)
-    if (mode === 'scrub' && !inside) { ovDrag.moved = true; scrubTo(x); }
-    if (mode === 'scrub') {
-      gate.setWidth(ovWidth());
-      gate.start(performance.now(), x, false);
-      clearInterval(tickTimer);
-      tickTimer = setInterval(speedTick, TICK_MS);
+    // 창 밖을 누르면 창 가운데를 그리로(바늘은 창 안 같은 자리)
+    if (mode === 'scrub' && !inside) {
+      ovDrag.moved = true;
+      ovDrag.left = x - wpx / 2;
+      ovDrag.startX = x;
+      moveWindowTo(ovDrag.left, wpx, ovDrag.f);
+      ovDrag.left = ovX(win.from);
     }
   });
   overview.addEventListener('pointermove', (e) => {
@@ -446,14 +380,7 @@ export function createTimeline(els, init, cb) {
     const x = e.clientX - ovDrag.rectLeft;
     if (!ovDrag.moved && Math.abs(x - ovDrag.startX) < 6) return;
     ovDrag.moved = true;
-    ovDrag.prevX = ovDrag.lastX;
-    ovDrag.lastX = x;
-    if (ovDrag.mode === 'scrub') {
-      speedTick();
-      scrubTo(x);
-      if (zoom && !zRaf && (x < PAD || x > overview.clientWidth - PAD)) zRaf = requestAnimationFrame(zoomEdgePan);
-      return;
-    }
+    if (ovDrag.mode === 'scrub') { moveWindowTo(ovDrag.left + x - ovDrag.startX, ovDrag.wpx, ovDrag.f); return; }
     const i = toIndex(ovYearAt(x + ovDrag.grabDx));
     if (ovDrag.mode === 'left') setWindowIdx(Math.min(i, toIndex(win.to) - MIN_WINDOW_SPAN), toIndex(win.to));
     else setWindowIdx(toIndex(win.from), Math.max(i, toIndex(win.from) + MIN_WINDOW_SPAN));
@@ -462,13 +389,9 @@ export function createTimeline(els, init, cb) {
     if (!ovDrag || e.pointerId !== ovDrag.id) return;
     const d = ovDrag;
     ovDrag = null;
-    clearInterval(tickTimer);
-    tickTimer = 0;
-    if (zRaf) { cancelAnimationFrame(zRaf); zRaf = 0; }
     ovWindow.classList.remove('active');
     // 창 안을 톡: 바늘 쪽으로 1년
     if (d.mode === 'scrub' && !d.moved && d.inside && e.type === 'pointerup') setYear(addYears(year, d.startX < ovX(year) ? -1 : 1));
-    setZoom(false);
     cb.onCommit();
   };
   overview.addEventListener('pointerup', ovEnd);
