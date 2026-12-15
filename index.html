@@ -41,7 +41,7 @@
   <script async src="https://cdn.jsdelivr.net/npm/es-module-shims@1.10.1/dist/es-module-shims.js"></script>
   <script>
     // 손으로 고치지 않는다: python3 -I tools/bump_build.py 가 version.json에서 퍼뜨린다(CI가 불일치를 막음). 모든 데이터 주소에 ?v=BUILD가 붙는다.
-    const BUILD = "2026.12.15-9";
+    const BUILD = "2026.12.16-1";
     window.HG_BUILD = BUILD;
     (function () {
       var v = '?v=' + encodeURIComponent(BUILD);
@@ -97,6 +97,7 @@
   <script src="https://cdn.jsdelivr.net/npm/globe.gl@2.46.2/dist/globe.gl.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/d3-array@3.2.4/dist/d3-array.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/d3-geo@3.1.1/dist/d3-geo.min.js" defer></script>
+<script src="/kids-hub/shared/tt.js" defer></script>
 </head>
 <body>
   <div id="app" class="app">
