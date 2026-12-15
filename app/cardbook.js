@@ -580,7 +580,7 @@ async function main() {
     onPick: (id) => select(id),
   });
   // 퍼즐 그림책(app/puzzle.js): 컬러 카드 3장 = 조각 하나
-  puzzle = initPuzzle({ button: $('pzBtn'), coloredCount: () => coloredIds().length, dataUrl: versioned('data/puzzles.json') });
+  puzzle = initPuzzle({ button: $('pzBtn'), coloredCount: () => coloredIds().length, dataUrl: versioned('data/puzzles.json'), cards: () => [...byId.values()].filter(visible) });
   setupSwipe();
   enableDragScroll($('cbshelf'));
   let jumpRaf = 0;
