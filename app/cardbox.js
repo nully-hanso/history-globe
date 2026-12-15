@@ -5,6 +5,7 @@
 //   '뒤로'에는 돌아갈 카드 이름을 쓰고, 돌아가면 그 카드의 뒷면(누른 자리)으로 돌아온다.
 // - '지구본에서 보기'는 그 카드의 때·곳으로 지구본을 옮긴다(main.js가 한다).
 // - 바깥(어두운 곳)이나 닫기, Esc로 닫는다.
+// - open(card, { nav: [id…] })이면 카드를 옆으로 밀어 그 목록의 앞·다음 카드로 간다(카드 도감 폰 화면만 쓴다).
 
 import { createCard } from './card.js';
 import { checkChip, checkButton } from './checkui.js';
@@ -46,6 +47,8 @@ export function createCardBox(root, h) {
   const history = []; // [{ id, flipped, why }] why = 다음 카드로 건너간 까닭(관계 말)
   let queue = [];
   let qpos = -1; // 차례에서 지금 몇 번째(이어진 카드로 건너가도 그대로)
+  let nav = [];
+  let npos = -1; // 밀어 넘기기 목록에서 지금 몇 번째(이어진 카드로 건너가도 그대로)
 
   function show(card, o = {}) {
     current = card;
@@ -103,6 +106,8 @@ export function createCardBox(root, h) {
     history.length = 0;
     queue = Array.isArray(o.queue) ? o.queue.slice() : [];
     qpos = queue.indexOf(card.id);
+    nav = Array.isArray(o.nav) ? o.nav : [];
+    npos = nav.indexOf(card.id);
     root.hidden = false;
     show(card);
     closeBtn.focus({ preventScroll: true });
@@ -177,6 +182,23 @@ export function createCardBox(root, h) {
     history.length = 0;
     show(c);
   });
+  // 옆으로 밀기 → 앞·다음 카드(긁기는 scratch.js가 pointerdown을 멈춰 여기로 오지 않는다)
+  let sw = null;
+  slot.addEventListener('pointerdown', (e) => { sw = npos >= 0 ? { x: e.clientX, y: e.clientY, t: performance.now() } : null; });
+  slot.addEventListener('pointerup', (e) => {
+    if (!sw) return;
+    const dx = e.clientX - sw.x;
+    const dy = e.clientY - sw.y;
+    const quick = performance.now() - sw.t < 600;
+    sw = null;
+    if (!quick || Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    const c = h.lookup(nav[npos + (dx < 0 ? 1 : -1)]);
+    if (!c) return;
+    npos += dx < 0 ? 1 : -1;
+    history.length = 0;
+    show(c);
+  });
+  slot.addEventListener('pointercancel', () => { sw = null; });
   closeBtn.addEventListener('click', close);
   root.addEventListener('click', (e) => { if (e.target === root) close(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !root.hidden) close(); });

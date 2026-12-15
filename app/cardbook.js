@@ -1,12 +1,15 @@
 // 카드 모아보기(cards.html): 지구본·연표가 '연결'을 따라가는 화면이라면, 여기는 그림을 크게 한 장씩 오래 보는 화면.
 // - 두 묶음: 인물·사건 / 장소·나라. 아래 카드 줄에서 고르고, 큰 그림 옆에 이야기(가린 말은 눌러서 열기).
-// - 그림은 아직 색을 찾지 않았으면 흑백. 그림을 누르면 큰 카드(card.js)가 열려 긁어서 컬러로 만든다.
+// - 그림은 아직 색을 찾지 않았으면 흑백. 이야기의 숨은 말을 다 찾으면 무대 그림 위에서 바로 동전으로 긁어 컬러로(app/scratch.js).
+//   큰 카드에만 있던 이미지 출처·다른 그림 고르기·'어른과 함께 더 보기'도 무대에 있다.
+// - 폰 세로(600px 이하)는 무대 없이 카드 줄만: 카드를 누르면 큰 카드(cardbox)가 열리고, 옆으로 밀면 줄의 앞·다음 카드.
 // - 그림이 없는 사건·나라는 이어진 카드의 그림(인물 얼굴·장소)을 빌려 와 보여 준다. 나라는 국기도.
 // - 글은 모두 textContent로만 넣는다.
 
 import { DEV, versioned } from './config.js';
 import { checkVersion, preventPageGestures, showFatal, enableDragScroll } from './shell.js';
-import { hideChips, metaLine, coloredIds, loadCardState, spoilsAnswer, RELS } from './card.js';
+import { hideChips, metaLine, coloredIds, loadCardState, saveCardState, spoilsAnswer, creditOf, makeMore, RELS } from './card.js';
+import { createScratch } from './scratch.js';
 import { createCardBox } from './cardbox.js';
 import { checkChip, checkButton } from './checkui.js';
 import { makeLinker } from './cardlinks.js';
@@ -25,6 +28,10 @@ function el(tag, cls, text) {
   if (text != null) n.textContent = text;
   return n;
 }
+
+// 폰 세로: 무대를 숨기고 카드를 누르면 큰 카드(style.css 아래 탭 막대와 같은 조건)
+const phoneMq = window.matchMedia('(max-width: 600px) and (orientation: portrait)');
+const phone = () => phoneMq.matches;
 
 const reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
@@ -80,9 +87,14 @@ function stagePicEl() {
   return $('cbpic').querySelector('.cbpic-main img, .cbpic-lent, .cbpic-ph');
 }
 
-/** 큰 카드를 from 자리에서 커지며 연다 */
-function openBig(c, from) {
-  cardBox.open(c);
+/** 큰 카드가 닫히며 돌아갈 곳: 폰은 카드 줄의 고른 카드, 아니면 무대 그림 */
+function backTarget() {
+  return phone() ? $('cbshelf').querySelector('.cbthumb.on .cbthumb-pic') : stagePicEl();
+}
+
+/** 큰 카드를 from 자리에서 커지며 연다. nav = 옆으로 밀어 넘길 카드 id 목록 */
+function openBig(c, from, nav) {
+  cardBox.open(c, nav ? { nav } : {});
   const card = $('cardBox').querySelector('.hcard');
   zoomFrom(from, card, 460);
 }
@@ -195,7 +207,7 @@ function renderShelf() {
       const ji = jump.children.length;
       j.type = 'button';
       // 바로 건너뛴다(수천 px를 부드럽게 미끄러지면 오래 걸린다)
-      j.addEventListener('click', () => { jumpPinned = ji; nav.scrollLeft = sep.offsetLeft - nav.offsetLeft - 4; markJump(); });
+      j.addEventListener('click', () => { const [o, sc] = shelfAxis(); jumpPinned = ji; nav[sc] = sep[o] - nav[o] - 4; markJump(); });
       jump.append(j);
     }
     const b = el('button', `cbthumb t-${c.type}`);
@@ -207,11 +219,15 @@ function renderShelf() {
     b.append(pic, el('span', 'cbthumb-name', c.name_ko));
     const y = c.when && c.when.text;
     if (y) b.append(el('span', 'cbthumb-year', String(y).split('~')[0].trim()));
-    b.addEventListener('click', () => select(c.id, { from: pic }));
+    b.addEventListener('click', () => {
+      if (!phone()) { select(c.id, { from: pic }); return; }
+      select(c.id, { scroll: false });
+      openBig(c, pic, list.map((x) => x.id));
+    });
     nav.append(b);
   }
   if (!list.length) nav.append(el('p', 'cbempty', state.filter === 'mine'
-    ? '아직 모은 카드가 없어요. 그림을 눌러 카드를 열고, 숨은 말을 찾아 색을 찾아 보세요.'
+    ? '아직 모은 카드가 없어요. 카드의 숨은 말을 다 찾고, 그림을 동전으로 긁어 색을 찾아 보세요.'
     : '보여 줄 카드가 없어요.'));
   $('cbjump').hidden = jump.children.length < 2;
   markShelf();
@@ -220,13 +236,16 @@ function renderShelf() {
 
 /** 줄을 밀면 지금 보이는 묶음 단추에 불을 켠다. 단추로 건너가면 그 단추(줄 끝이라 끝까지 못 밀려도) */
 let jumpPinned = -1;
+/** 카드 줄이 미는 쪽: 폰은 위아래(여러 줄), 아니면 옆으로 */
+const shelfAxis = () => (phone() ? ['offsetTop', 'scrollTop'] : ['offsetLeft', 'scrollLeft']);
 function markJump() {
   const nav = $('cbshelf');
   if (jumpPinned >= 0) { [...$('cbjump').children].forEach((b, i) => b.setAttribute('aria-pressed', String(i === jumpPinned))); return; }
-  const at = nav.scrollLeft + nav.offsetLeft + 8;
+  const [o, sc] = shelfAxis();
+  const at = nav[sc] + nav[o] + 8;
   const seps = [...nav.querySelectorAll('.cbshelf-sep')];
   let k = 0;
-  seps.forEach((s, i) => { if (s.offsetLeft <= at) k = i; });
+  seps.forEach((s, i) => { if (s[o] <= at) k = i; });
   [...$('cbjump').children].forEach((b, i) => b.setAttribute('aria-pressed', String(i === k)));
 }
 
@@ -250,38 +269,54 @@ function flagImg(c, cls) {
   return f;
 }
 
+// 무대 그림: 고른 그림 번호(카드가 바뀌면 대표 그림부터)와 긁기 판
+let picShown = { id: null, i: 0 };
+let stageScratch = null;
+
 function renderPic(c) {
+  if (stageScratch) { stageScratch.destroy(); stageScratch = null; }
   const box = $('cbpic');
   box.replaceChildren();
   box.className = `cbpic t-${c.type}`;
-  const im = mainImage(c);
-  const isColored = colored.has(c.id); // 모은 카드: 저장된 색만(no_alter도 숨은 말을 다 찾아야)
-  const noAlter = !!(im && im.no_alter);
+  box.style.removeProperty('--ph-color');
+  // 큰 카드(card.js)와 같은 그림 목록·대표 그림
+  const images = (c.images || []).filter((im) => im && im.src && (im.main || (im.use || []).includes('gallery')));
+  const mainIdx = Math.max(0, images.findIndex((im) => im.main));
+  if (picShown.id !== c.id) picShown = { id: c.id, i: mainIdx };
+  const idx = images[picShown.i] ? picShown.i : mainIdx;
+  const im = images[idx] || null;
+  const st = loadCardState(c.id);
+  const allFound = (c.hidden || []).every((_, i) => st.opened.has(i));
+  const noAlter = !!(images[mainIdx] && images[mainIdx].no_alter);
+  // no_alter: 긁기 없이 숨은 말을 다 찾으면 모은 카드(큰 카드와 같이)
+  if (noAlter && allFound && !st.colored) { st.colored = true; saveCardState(c.id, st); refreshColored(); }
+  const isColored = st.colored; // 모은 카드: 저장된 색만(no_alter도 숨은 말을 다 찾아야)
   box.classList.toggle('colored', isColored || noAlter); // no_alter 그림은 늘 원본 그대로
+  const canScratch = !isColored && !noAlter && allFound && idx === mainIdx;
+  let scratchArea = null; // [누르는 곳, 덮개가 덮는 곳, 덮을 그림|null]
 
   if (im) {
-    const open = el('button', 'cbpic-main');
-    open.type = 'button';
-    open.setAttribute('aria-label', `${c.name_ko} 큰 카드 열기`);
+    const main = el('div', 'cbpic-main');
+    main.setAttribute('role', 'img');
+    main.setAttribute('aria-label', c.name_ko);
+    if (idx !== mainIdx) main.classList.add('alt'); // 다른 그림은 큰 카드처럼 컬러 그대로
     const img = new Image();
     img.alt = '';
     img.decoding = 'async';
+    img.draggable = false;
     img.src = im.src;
     img.className = c.type === 'place' ? 'fit-contain' : 'fit-cover';
-    open.append(img);
-    open.addEventListener('click', () => openBig(c, img));
-    box.append(open);
+    main.append(img);
+    box.append(main);
     if (im.after) box.append(el('span', 'cbpic-after', '나중에 그린 그림'));
+    if (canScratch) scratchArea = [main, main, img];
   } else if (c.type === 'nation' && nationMapOf(c.id)) {
-    // 나라: 그 시대 지도 조각을 큰 그림으로, 국기가 있으면 왼쪽 위에
-    const open = el('button', 'cbpic-main cbpic-map');
-    open.type = 'button';
-    open.setAttribute('aria-label', `${c.name_ko} 큰 카드 열기`);
-    const map = nationMapEl(c.id, { caption: true });
-    open.append(map);
-    open.addEventListener('click', () => openBig(c, map));
-    box.append(open);
+    // 나라: 그 시대 지도 조각을 큰 그림으로, 국기가 있으면 왼쪽 위에. 긁으면 지도에 색이 돌아온다(--ph-color)
+    const main = el('div', 'cbpic-main cbpic-map');
+    main.append(nationMapEl(c.id, { caption: true }));
+    box.append(main);
     if (c.iso) box.append(flagImg(c, 'cbpic-flag-corner'));
+    if (canScratch) scratchArea = [main, main, null];
   } else {
     // 그림이 없는 카드: 국기 + 이어진 카드의 그림을 빌려 온다(나라는 빌리지 않는다)
     const lent = c.type === 'nation' ? [] : borrowedImages(c, lookup, 3);
@@ -305,24 +340,70 @@ function renderPic(c) {
       }
       wrap.append(row);
     } else if (!(c.type === 'nation' && c.iso)) {
-      const ph = el('button', 'cbpic-ph');
-      ph.type = 'button';
+      const ph = el('div', 'cbpic-ph');
       ph.append(c.type === 'person' ? silhouetteSvg({ label: c.name_ko }) : el('span', 'cbpic-ph-word', TYPE_KO[c.type] || ''));
-      ph.addEventListener('click', () => openBig(c, ph));
       wrap.append(ph);
     }
     box.append(wrap);
     if (c.type !== 'nation') box.append(el('span', 'cbpic-after', '아직 이 카드의 그림이 없어요'));
+    // 큰 카드의 빈 자리처럼 그림 칸 전체를 긁는다(긁은 획만 센다)
+    if (canScratch) scratchArea = [box, box, null];
   }
 
+  // 그림 아래: 안내 · 다른 그림 고르기 · 이미지 출처
+  const foot = el('div', 'cbpic-foot');
   const hint = el('span', 'cbpic-hint');
-  const st = loadCardState(c.id);
   const left = (c.hidden || []).filter((_, i) => !st.opened.has(i)).length;
   if (isColored) hint.textContent = '★ 모은 카드';
   else if (left > 0) hint.textContent = `숨은 말 ${left}개를 찾아요`;
-  else { hint.textContent = noAlter ? '그림을 눌러 별 받기' : '그림을 눌러 색 찾기'; hint.classList.add('ready'); }
-  box.append(hint);
+  else if (canScratch) { hint.textContent = '동전으로 긁어서 색을 찾아요!'; hint.classList.add('ready'); }
+  else hint.hidden = true; // 다른 그림을 보는 중
+  foot.append(hint);
+  if (images.length > 1) {
+    const row = el('div', 'cbpic-thumbs');
+    images.forEach((g, i) => {
+      const b = el('button', 'cbpic-thumb');
+      b.type = 'button';
+      b.setAttribute('aria-label', g.caption || `그림 ${i + 1}`);
+      b.setAttribute('aria-pressed', String(i === idx));
+      if (i === mainIdx) b.classList.add('main');
+      const t = new Image();
+      t.alt = '';
+      t.decoding = 'async';
+      t.loading = 'lazy';
+      t.src = g.src;
+      b.append(t);
+      b.addEventListener('click', () => { picShown = { id: c.id, i }; renderPic(c); });
+      row.append(b);
+    });
+    foot.append(row);
+  }
+  const credit = creditOf(im);
+  if (credit) foot.append(el('span', 'cbpic-credit', credit));
+  box.append(foot);
 
+  if (scratchArea) {
+    const [area, view, img] = scratchArea;
+    box.classList.add('scratch');
+    const sc = createScratch(area, view, {
+      place: c.type === 'place' ? { fit: 'contain', pad: 0.06 } : { fit: 'contain', ay: 1 }, // cardbook.css .cbpic-main img와 같은 자리
+      onProgress: (t) => box.style.setProperty('--ph-color', t.toFixed(2)),
+      onDone() {
+        const s2 = loadCardState(c.id);
+        if (s2.colored) return;
+        s2.colored = true;
+        saveCardState(c.id, s2);
+        sc.clear();
+        box.style.setProperty('--ph-color', '1');
+        box.classList.add('colored');
+        hint.textContent = '★ 모은 카드';
+        hint.classList.remove('ready');
+        refreshColored();
+      },
+    });
+    sc.cover(img);
+    stageScratch = sc;
+  }
 }
 
 
@@ -348,12 +429,7 @@ function renderInfo(c) {
   box.append(checkButton(c.id, 'cbinfo-check')); // 관리자만 보임
   const meta = metaLine(c);
   if (meta) box.append(el('p', 'cbinfo-meta', meta));
-  // 2026-12-12 사용자: '카드 열기'가 글 아래에 있어 내려야 보여 불편 → 이름·때 바로 아래, 글 위로.
-  // 나머지 단추(지구본·연표에서 보기, 퀴즈)는 그대로 글 아래
-  const openBtn = el('button', 'cardbox-btn primary cbopen', '카드 열기');
-  openBtn.type = 'button';
-  openBtn.addEventListener('click', () => openBig(c, stagePicEl() || openBtn));
-  box.append(openBtn);
+  // 2026-12-15 사용자: '카드 열기'(큰 카드)는 뺐다. 숨은 말을 다 찾으면 무대 그림을 바로 긁는다
 
   // 가린 말: 작은 카드(cardpeek)와 같은 방식·같은 기록
   const hidden = Array.isArray(c.hidden) ? c.hidden : [];
@@ -399,7 +475,11 @@ function renderInfo(c) {
   const q = quizInfo(c);
   if (q && q.got) box.append(el('p', 'cbquiz-got', '🎯 퀴즈로 모은 카드예요'));
   else if (q) acts.append(linkBtn(`🎯 ${QUIZ_KO[q.mode]} 퀴즈로 모으기`, `quiz.html?play=${q.mode}`));
+  // 어른과 함께 더 보기(큰 카드 뒷면과 같은 길게 누르기)
+  const more = makeMore(c);
+  if (more) acts.append(more.hold);
   box.append(acts);
+  if (more) box.append(more.sheet);
 }
 
 // ---------- 퀴즈로 모으는 카드(quiz.js가 hg-quiz-cards에 적는다) ----------
@@ -446,9 +526,10 @@ function select(id, { scroll = true, from = null, via = false, back = false } = 
   state.id = id;
   state.ids[state.tab] = id;
   savePrefs();
+  markShelf(scroll);
+  if (phone()) return; // 폰: 무대가 없다(큰 카드는 부르는 쪽이 연다)
   renderPic(c);
   renderInfo(c);
-  markShelf(scroll);
   // 아래 줄에서 고르면 그 작은 그림 자리에서 큰 그림으로 커진다
   if (from) zoomFrom(from, $('cbpic').querySelector('.cbpic-main, .cbpic-lent'));
   const u = new URL(location.href);
@@ -492,6 +573,12 @@ function refreshColored() {
 /** 큰 카드를 닫은 뒤: 긁어서 컬러가 된 카드를 다시 그린다 */
 function afterCardBox() {
   refreshColored();
+  if (phone()) {
+    // 폰: 주소의 ?card=(바로 열기)는 한 번만
+    const u = new URL(location.href);
+    if (u.searchParams.has('card')) { u.searchParams.delete('card'); history.replaceState(null, '', u); }
+    return;
+  }
   const c = lookup(state.id);
   if (c) { renderPic(c); renderInfo(c); }
 }
@@ -536,11 +623,11 @@ async function main() {
   const alias = raw.alias || {};
 
   // 나라 지도 조각: 다 읽으면 카드 줄과 지금 카드를 다시 그린다(먼저 다른 카드부터 보이게 기다리지 않음)
-  loadNationMaps(versioned).then((ok) => {
+  const mapsReady = loadNationMaps(versioned).then((ok) => {
     if (!ok) return;
     renderShelf();
     const cur = lookup(state.id);
-    if (cur && cur.type === 'nation') renderPic(cur);
+    if (cur && cur.type === 'nation' && !phone()) renderPic(cur);
   });
   cardBox = createCardBox($('cardBox'), {
     lookup,
@@ -554,7 +641,7 @@ async function main() {
     // 닫을 때: 큰 카드 안에서 다른 카드로 건너갔으면 그 카드를 무대에 놓고, 무대 그림 자리로 줄어든다
     beforeClose: (cardEl, id) => {
       if (id && id !== state.id && lookup(id)) select(id);
-      return zoomTo(cardEl.querySelector('.hcard') || cardEl, stagePicEl());
+      return zoomTo(cardEl.querySelector('.hcard') || cardEl, backTarget());
     },
   });
   // 큰 카드가 닫히면(hidden) 모음 상태를 다시 읽는다
@@ -592,6 +679,15 @@ async function main() {
   else if (TABS[p.get('tab')] || OLD_TABS[p.get('tab')]) state.tab = TABS[p.get('tab')] ? p.get('tab') : OLD_TABS[p.get('tab')];
   renderTabs();
   refreshList(wantCard ? wantCard.id : state.ids[state.tab]);
+  // 폰: ?card=로 오면 그 카드의 큰 카드를 바로 연다
+  // (나라 카드는 지도 조각이 큰 카드의 그림이므로 지도를 다 읽은 뒤)
+  if (wantCard && phone()) mapsReady.finally(() => { if (!cardBox.isOpen) openBig(wantCard, backTarget(), list.map((x) => x.id)); });
+  // 돌리거나 폭이 바뀌어 폰 ↔ 넓은 화면: 넓어지면 무대를 다시 그린다, 줄 위치는 처음으로
+  phoneMq.addEventListener('change', () => {
+    const c = lookup(state.id);
+    if (!phone() && c) { renderPic(c); renderInfo(c); }
+    markShelf(true);
+  });
 }
 
 main();
