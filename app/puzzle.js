@@ -1,7 +1,9 @@
 // 퍼즐 그림책(quiz.html '놀이' 칸이 여는 전체 화면 층). 보상 길 1 (2026-12-15 사용자 결정).
 // - 컬러 카드 3장 = 퍼즐 조각 1개. 그림 하나는 조각 9개(컬러 카드 27장)면 열린다. 그림은 차례대로 열린다.
-// - 다 열린 그림은 직소 퍼즐로 맞춘다. 뒤 그림일수록 칸이 많다(3,3,4,4,5,5,6,…, 폰은 5×5까지).
-//   3×3은 네모 조각, 4×4부터는 볼록·오목 조각(이웃끼리 같은 선, 바깥은 곧은 선). 돌리기 없음.
+// - 다 열린 그림은 직소 퍼즐로 맞춘다. 뒤 그림일수록 단계 n이 크다(3,3,4,4,5,5,6,6,7,7,8,8,8…, 8에서 멈춤, 폰은 5까지).
+//   칸은 그림 모양을 따른다(2026-12-16): 가로세로비 ar = 너비/높이, 가로 = round(n·√ar), 세로 = round(n/√ar),
+//   각각 3 ~ n+2(폰은 6까지)로 자른다. 조각이 거의 정사각형이고 모두 n×n개쯤. 정사각형 그림은 n×n 그대로.
+//   단계 3은 네모 조각, 단계 4부터는 볼록·오목 조각(이웃끼리 같은 선, 바깥은 곧은 선). 돌리기 없음.
 // - 다 맞춘 그림은 그림책(명화 그림책 등, data/puzzles.json의 book)의 한 장이 된다. 장 = 그림 + '그림 읽기'(look·spot·made).
 // - 기록은 'hg.puzzle.v1'({ done: [퍼즐 id] })에만. 'hg.cards.v1'은 읽기만(부르는 쪽이 컬러 장 수를 넘겨준다).
 // - 글은 모두 textContent로만 넣는다. 아이콘은 이모지 대신 선 그림(lineicon.js).
@@ -14,6 +16,8 @@ export const STORE = 'hg.puzzle.v1';
 export const CARDS_PER_PIECE = 3;
 export const PIECES_PER_PICTURE = 9;
 export const PHONE_MAX_GRID = 5;
+export const MAX_GRID = 8;
+export const PHONE_MAX_SIDE = 6;
 // 잠긴 그림에서 조각이 드러나는 차례(가운데부터)
 export const REVEAL_ORDER = [4, 0, 8, 2, 6, 1, 7, 3, 5];
 
@@ -22,8 +26,16 @@ export const piecesFrom = (colored) => Math.floor(Math.max(0, colored) / CARDS_P
 export const cardsToNextPiece = (colored) => CARDS_PER_PIECE - (Math.max(0, colored) % CARDS_PER_PIECE);
 /** 그림 index에 드러난 조각 수(0~9) */
 export const revealedOf = (index, pieces) => Math.min(PIECES_PER_PICTURE, Math.max(0, pieces - PIECES_PER_PICTURE * index));
-/** 그림 index의 퍼즐 칸 수(n×n의 n). small = 폰 크기 화면 */
-export const gridSize = (index, small = false) => Math.min(small ? PHONE_MAX_GRID : Infinity, 3 + Math.floor(index / 2));
+/** 그림 index의 퍼즐 단계 n(조각 수 ≈ n×n). small = 폰 크기 화면 */
+export const gridSize = (index, small = false) => Math.min(small ? PHONE_MAX_GRID : MAX_GRID, 3 + Math.floor(index / 2));
+/** 단계 n을 그림 가로세로비 ar(너비/높이)에 맞춰 가로 cols × 세로 rows로. 조각이 거의 정사각형 */
+export function gridDims(index, ar, small = false) {
+  const n = gridSize(index, small);
+  const s = Math.sqrt(ar > 0 && Number.isFinite(ar) ? ar : 1);
+  const hi = small ? Math.min(PHONE_MAX_SIDE, n + 2) : n + 2;
+  const fit = (x) => Math.max(3, Math.min(hi, Math.round(x)));
+  return { cols: fit(n * s), rows: fit(n / s) };
+}
 export const snapped = (x, y, tx, ty, tol) => Math.hypot(x - tx, y - ty) <= tol;
 
 /** 같은 그림은 늘 같은 조각 모양이 되게: 글자 → 씨앗 → 0~1 난수(mulberry32) */
@@ -45,20 +57,20 @@ export function rng(seed) {
 
 /**
  * 조각 사이 선의 모양. v[r][c] = (r,c)와 (r,c+1) 사이, h[r][c] = (r,c)와 (r+1,c) 사이.
- * +1 = 앞 조각(왼쪽·위)이 볼록, -1 = 오목. 3×3 이하는 모두 곧은 선(0).
+ * +1 = 앞 조각(왼쪽·위)이 볼록, -1 = 오목. tabs가 거짓(단계 3)이면 모두 곧은 선(0).
  */
-export function makeEdges(n, rand = Math.random) {
-  const pick = () => (n < 4 ? 0 : rand() < 0.5 ? 1 : -1);
-  const v = Array.from({ length: n }, () => Array.from({ length: n - 1 }, pick));
-  const h = Array.from({ length: n - 1 }, () => Array.from({ length: n }, pick));
-  return { n, v, h };
+export function makeEdges(cols, rows, rand = Math.random, tabs = true) {
+  const pick = () => (!tabs ? 0 : rand() < 0.5 ? 1 : -1);
+  const v = Array.from({ length: rows }, () => Array.from({ length: cols - 1 }, pick));
+  const h = Array.from({ length: rows - 1 }, () => Array.from({ length: cols }, pick));
+  return { cols, rows, v, h };
 }
 /** 조각 (r,c)의 네 변: 0 곧음, 1 볼록, -1 오목 */
-export function pieceEdges({ n, v, h }, r, c) {
+export function pieceEdges({ cols, rows, v, h }, r, c) {
   return {
     top: r === 0 ? 0 : 0 - h[r - 1][c],
-    right: c === n - 1 ? 0 : v[r][c],
-    bottom: r === n - 1 ? 0 : h[r][c],
+    right: c === cols - 1 ? 0 : v[r][c],
+    bottom: r === rows - 1 ? 0 : h[r][c],
     left: c === 0 ? 0 : 0 - v[r][c - 1],
   };
 }
@@ -297,16 +309,21 @@ export function initPuzzle({ coloredCount, dataUrl, cards = () => [], onClose = 
         } else cell.classList.add('hid');
         mini.append(cell);
       }
-      loadImg(p.src).then((im) => { mini.style.aspectRatio = `${im.naturalWidth} / ${im.naturalHeight}`; }, () => {});
+      let playBtn = null; // 조각 수는 그림 비율을 알아야 셀 수 있다
+      loadImg(p.src).then((im) => {
+        mini.style.aspectRatio = `${im.naturalWidth} / ${im.naturalHeight}`;
+        const { cols, rows } = gridDims(i, im.naturalWidth / im.naturalHeight, small());
+        if (playBtn) setLabel(playBtn, 'puzzle', `퍼즐 맞추기 · ${cols * rows}조각`);
+      }, () => {});
       tile.append(mini, el('h3', 'pz-tile-title', rev > 0 ? p.title : '비밀 그림'));
-      const n = gridSize(i, small());
       if (done.has(p.id)) {
         tile.classList.add('done');
         const at = bookPages(data.puzzles, done, p.book).findIndex((x) => x.id === p.id);
         tile.append(ibtn('pz-tile-btn', 'book', '그림책에서 보기', () => showBook(p.book, at)), ibtn('pz-tile-btn', 'puzzle', '다시 맞추기', () => showPlay(i)));
       } else if (rev === PIECES_PER_PICTURE) {
         tile.classList.add('ready');
-        tile.append(ibtn('pz-tile-btn primary', 'puzzle', `퍼즐 맞추기 · ${n * n}조각`, () => showPlay(i)));
+        playBtn = ibtn('pz-tile-btn primary', 'puzzle', '퍼즐 맞추기', () => showPlay(i));
+        tile.append(playBtn);
       } else if (i === nowAt) {
         tile.append(el('p', 'pz-tile-n', `조각 ${rev} / 9`));
         tile.append(el('p', 'pz-tile-hint', `컬러 카드 ${cardsToNextPiece(colored)}장 더 모으면 조각 하나!`));
@@ -323,7 +340,6 @@ export function initPuzzle({ coloredCount, dataUrl, cards = () => [], onClose = 
   // ---- 퍼즐 맞추기 ----
   async function showPlay(i) {
     const p = data.puzzles[i];
-    const n = gridSize(i, small());
     setView('play', p.title);
     const replay = loadDone().has(p.id);
     const tools = el('div', 'pz-tools');
@@ -371,9 +387,10 @@ export function initPuzzle({ coloredCount, dataUrl, cards = () => [], onClose = 
     }
     if (layer.dataset.view !== 'play' || !area.isConnected) return; // 기다리는 동안 다른 화면으로 갔다
     board.style.backgroundImage = cssUrl(p.src);
-    const edges = makeEdges(n, rng(seedOf(p.id)));
+    const G = gridDims(i, img.naturalWidth / img.naturalHeight, small());
+    const edges = makeEdges(G.cols, G.rows, rng(seedOf(p.id)), gridSize(i, small()) > 3);
     const pieces = [];
-    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) pieces.push({ r, c, placed: false, x: 0, y: 0, el: null });
+    for (let r = 0; r < G.rows; r++) for (let c = 0; c < G.cols; c++) pieces.push({ r, c, placed: false, x: 0, y: 0, el: null });
     let L = null;
     let zTop = 10;
     let drag = null;
@@ -506,8 +523,8 @@ export function initPuzzle({ coloredCount, dataUrl, cards = () => [], onClose = 
       lid.style.setProperty('--big', String(Math.max(1, Math.min((W * 0.75) / lw, (H * 0.85) / lh))));
       Object.assign(lidShow.style, { right: '8px', top: `${tray.y + 8}px` });
       if (wide) { tray.y += lh + 22; tray.h -= lh + 22; } else tray.w -= lw + 22;
-      const cw = bw / n;
-      const ch = bh / n;
+      const cw = bw / G.cols;
+      const ch = bh / G.rows;
       const pad = Math.ceil(Math.min(cw, ch) * KNOB_PAD);
       L = { W, H, bx, by, bw, bh, cw, ch, pad };
       Object.assign(board.style, { left: `${bx}px`, top: `${by}px`, width: `${bw}px`, height: `${bh}px` });
