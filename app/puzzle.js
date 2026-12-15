@@ -2,7 +2,7 @@
 // - 컬러 카드 3장 = 퍼즐 조각 1개. 그림 하나는 조각 9개(컬러 카드 27장)면 열린다. 그림은 차례대로 열린다.
 // - 다 열린 그림은 직소 퍼즐로 맞춘다. 뒤 그림일수록 칸이 많다(3,3,4,4,5,5,6,…, 폰은 5×5까지).
 //   3×3은 네모 조각, 4×4부터는 볼록·오목 조각(이웃끼리 같은 선, 바깥은 곧은 선). 돌리기 없음.
-// - 다 맞춘 그림은 그림책(명화 그림책 등, data/puzzles.json의 book)의 한 장이 된다.
+// - 다 맞춘 그림은 그림책(명화 그림책 등, data/puzzles.json의 book)의 한 장이 된다. 장 = 그림 + '그림 읽기'(look·spot·made).
 // - 기록은 'hg.puzzle.v1'({ done: [퍼즐 id] })에만. 'hg.cards.v1'은 읽기만(부르는 쪽이 컬러 장 수를 넘겨준다).
 // - 글은 모두 textContent로만 넣는다. 아이콘은 이모지 대신 선 그림(lineicon.js).
 // - 다 맞춘 그림도 '다시 맞추기'로 또 할 수 있다(그림책 장은 그대로). 받침 구석에 완성 그림 미리보기(늘 공짜).
@@ -125,6 +125,14 @@ export function makeQuiz(card, pool, rand = Math.random, skip = null) {
 
 /** 그림책 한 권의 장: 다 맞춘 퍼즐을 데이터 순서대로 */
 export const bookPages = (puzzles, done, bookId) => puzzles.filter((p) => p.book === bookId && done.has(p.id));
+// 그림책 넘기기: 보는 자리 v = 0(표지), 1~n(그림 n장). 넓은 가로 화면은 v마다 두 쪽(왼쪽 그림, 오른쪽 그림 읽기)
+export const WIDE_BOOK = '(orientation: landscape) and (min-width: 761px)'; // puzzle.css 펼친 두 쪽 조건과 같게
+/** v에서 d만큼 넘긴 자리. 끝을 넘으면 null */
+export const stepView = (v, d, n) => (v + d < 0 || v + d > n ? null : v + d);
+/** 쪽 번호(표지는 없음). 넓은 화면 [왼쪽, 오른쪽], 좁은 화면 [한 쪽] */
+export const pageNums = (v, wide) => (v <= 0 ? [] : wide ? [2 * v - 1, 2 * v] : [v]);
+/** 손가락으로 민 거리 → 넘길 쪽(1 다음, -1 앞, 0 안 넘김). 가로로 충분히, 세로보다 많이 밀어야 */
+export const swipeDir = (dx, dy, min = 50) => (Math.abs(dx) >= min && Math.abs(dx) > Math.abs(dy) * 1.5 ? (dx < 0 ? 1 : -1) : 0);
 
 export function loadDone(store = globalThis.localStorage) {
   try {
@@ -271,7 +279,7 @@ export function initPuzzle({ coloredCount, dataUrl, cards = () => [], onClose = 
     const books = el('div', 'pz-books');
     for (const b of data.books) {
       const k = bookPages(data.puzzles, done, b.id).length;
-      books.append(ibtn('pz-bookbtn', 'book', `${b.title} · ${k}장`, () => showBook(b.id, 0)));
+      books.append(ibtn('pz-bookbtn', 'book', `${b.title} · ${k}장`, () => showBook(b.id)));
     }
     home.append(books);
     const grid = el('div', 'pz-grid');
@@ -595,73 +603,148 @@ export function initPuzzle({ coloredCount, dataUrl, cards = () => [], onClose = 
     cleanup = () => { window.removeEventListener('resize', onResize); clearTimeout(t); clearInterval(guideTimer); clearInterval(helpTimer); };
   }
 
-  // ---- 그림책: 다 맞춘 그림이 한 장씩 ----
-  function showBook(bookId, at = 0) {
+  // ---- 그림책: 표지 + 다 맞춘 그림이 한 장씩 ----
+  // 넓은 가로 화면은 펼친 두 쪽(왼쪽 그림, 오른쪽 그림 읽기)이고 오른쪽 쪽이 책처럼 넘어간다.
+  // 세로·좁은 화면은 한 쪽(그림 위, 글 아래)이 왼쪽 끝을 축으로 넘어간다. 움직임 줄이기 설정이면 흐려지며 바뀐다.
+  // at: 열 그림의 차례(bookPages 안 index). 없으면(-1) 표지부터.
+  function showBook(bookId, at = -1) {
     const book = data.books.find((b) => b.id === bookId) || data.books[0];
     setView('book', book.title, 'book');
     const pages = bookPages(data.puzzles, loadDone(), book.id);
+    const n = pages.length;
     const wrap = el('div', 'pz-book');
     if (data.books.length > 1) {
       const tabs = el('div', 'pz-booktabs');
       for (const b of data.books) {
-        const t = btn('pz-booktab', b.title, () => showBook(b.id, 0));
+        const t = btn('pz-booktab', b.title, () => showBook(b.id));
         t.setAttribute('aria-pressed', String(b.id === book.id));
         tabs.append(t);
       }
       wrap.append(tabs);
     }
     body.append(wrap);
-    if (!pages.length) {
+    if (!n) {
       wrap.append(el('p', 'pz-msg', '아직 그림책이 비어 있어요. 퍼즐을 다 맞추면 한 장씩 늘어나요.'));
       return;
     }
-    let k = Math.max(0, Math.min(pages.length - 1, at));
-    const page = el('article', 'pz-page');
+    const wideMQ = window.matchMedia(WIDE_BOOK);
+    const reduce = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let v = Math.max(0, Math.min(n, at + 1));
+    const sheet = el('div', 'pz-sheet');
     const nav = el('div', 'pz-pagenav');
-    const prev = ibtn('pz-flip', 'back', '', () => go(-1), '앞 장');
-    const next = ibtn('pz-flip', 'next', '', () => go(1), '다음 장');
+    const prev = ibtn('pz-flip', 'back', '', () => turn(-1), '앞 장');
+    const next = ibtn('pz-flip', 'next', '', () => turn(1), '다음 장');
     const num = el('span', 'pz-pagenum');
-    const again = ibtn('pz-tile-btn', 'puzzle', '다시 맞추기', () => showPlay(data.puzzles.indexOf(pages[k])));
+    const again = ibtn('pz-tile-btn', 'puzzle', '다시 맞추기', () => showPlay(data.puzzles.indexOf(pages[v - 1])));
     nav.append(prev, num, next, again);
-    wrap.append(page, nav);
+    wrap.append(sheet, nav);
 
-    function render(dir = 0) {
-      const p = pages[k];
-      const pic = el('div', 'pz-page-pic');
-      const im = new Image();
-      im.alt = p.title;
-      im.decoding = 'async';
-      im.src = p.src;
-      pic.append(im);
-      const text = el('div', 'pz-page-text scroll');
-      text.append(el('h3', 'pz-page-title', p.title));
-      for (const line of p.story || []) text.append(el('p', 'pz-page-line', line));
-      if (p.credit) text.append(el('p', 'pz-page-credit', `그림: ${p.credit}`));
-      page.replaceChildren(pic, text);
-      page.classList.remove('turn-l', 'turn-r');
-      if (dir) { void page.offsetWidth; page.classList.add(dir > 0 ? 'turn-r' : 'turn-l'); }
-      num.textContent = `${k + 1} / ${pages.length}`;
-      prev.disabled = k === 0;
-      next.disabled = k === pages.length - 1;
+    /** 자리 at의 펼친 면: { spread, l(그림 쪽), r(글 쪽) } */
+    function build(at) {
+      const spread = el('div', 'pz-spread');
+      const l = el('section', 'pz-pg pz-pg-l');
+      const r = el('section', 'pz-pg pz-pg-r');
+      if (at === 0) {
+        spread.classList.add('cover');
+        l.classList.add('end');
+        const c = el('div', 'pz-cover');
+        c.append(lineIcon('book', false, 'pz-cover-ico'), el('h3', 'pz-cover-title', book.title),
+          el('p', 'pz-cover-n', `그림 ${n}장`), el('p', 'pz-cover-hint', '옆으로 넘겨 보세요'));
+        r.append(c);
+      } else {
+        const p = pages[at - 1];
+        const pic = el('div', 'pz-pg-pic');
+        const im = new Image();
+        im.alt = p.title;
+        im.decoding = 'async';
+        im.draggable = false; // 그림을 끌면 밀기 대신 그림 끌기가 시작되지 않게
+        im.src = p.src;
+        pic.append(im);
+        l.append(pic);
+        const text = el('div', 'pz-pg-text scroll');
+        text.append(el('h3', 'pz-page-title', p.title));
+        if (p.made) text.append(el('p', 'pz-page-made', p.made));
+        for (const line of p.look || []) text.append(el('p', 'pz-page-line', line));
+        if (p.spot && p.spot.length) {
+          const ul = el('ul', 'pz-spot');
+          for (const s of p.spot) ul.append(el('li', null, s));
+          text.append(setLabel(el('h4', 'pz-spot-head'), 'sparkle', '찾아보세요'), ul);
+        }
+        if (p.credit) text.append(el('p', 'pz-page-credit', `그림: ${p.credit}`));
+        r.append(text);
+      }
+      const nums = pageNums(at, wideMQ.matches);
+      if (nums.length === 2) l.append(el('span', 'pz-pgno', String(nums[0])));
+      if (nums.length) r.append(el('span', 'pz-pgno', String(nums[nums.length - 1])));
+      spread.append(l, r);
+      return { spread, l, r };
     }
-    function go(d) {
-      const j = k + d;
-      if (j < 0 || j >= pages.length) return;
-      k = j;
-      render(d);
+    function update() {
+      num.textContent = v === 0 ? '표지' : `${v} / ${n}`;
+      prev.disabled = v === 0;
+      next.disabled = v === n;
+      again.hidden = v === 0;
+      if (pages[v]) new Image().src = pages[v].src; // 다음 그림 미리 받기
     }
+    const face = (node, back = false) => { const f = el('div', back ? 'pz-face back' : 'pz-face'); f.append(node); return f; };
+
+    let cur = build(v);
+    sheet.append(cur.spread);
+    update();
+    let flip = null; // 넘어가는 중: { anim, end }
+    function settle() { if (!flip) return; const f = flip; flip = null; f.anim.cancel(); f.end(); }
+    function turn(d) {
+      settle();
+      const to = stepView(v, d, n);
+      if (to == null) return;
+      const old = cur;
+      v = to;
+      const nu = build(v);
+      cur = nu;
+      update();
+      const leaf = el('div', 'pz-leaf');
+      leaf.setAttribute('aria-hidden', 'true');
+      let kf;
+      if (reduce()) {
+        sheet.replaceChildren(nu.spread);
+        leaf.classList.add('whole');
+        leaf.append(face(old.spread));
+        kf = [{ opacity: 1 }, { opacity: 0 }];
+      } else if (wideMQ.matches) {
+        // 앞으로: 오른쪽 쪽이 왼쪽으로 넘어가고, 뒷면에 새 왼쪽 쪽. 뒤로는 거꾸로
+        const under = el('div', 'pz-spread');
+        if (d > 0) { under.append(old.l, nu.r); leaf.classList.add('r'); leaf.append(face(old.r), face(nu.l, true)); }
+        else { under.append(nu.l, old.r); leaf.classList.add('l'); leaf.append(face(old.l), face(nu.r, true)); }
+        sheet.replaceChildren(under);
+        kf = [{ transform: 'rotateY(0deg)' }, { transform: `rotateY(${d > 0 ? -180 : 180}deg)` }];
+      } else {
+        // 한 쪽: 앞으로는 지금 쪽이 왼쪽 끝을 축으로 들려 넘어가고, 뒤로는 앞 쪽이 덮으며 돌아온다
+        leaf.classList.add('whole');
+        const gone = [{ transform: 'rotateY(0deg)', opacity: 1 }, { transform: 'rotateY(-100deg)', opacity: 0.2 }];
+        if (d > 0) { sheet.replaceChildren(nu.spread); leaf.append(face(old.spread)); kf = gone; }
+        else { sheet.replaceChildren(old.spread); leaf.append(face(nu.spread)); kf = gone.reverse(); }
+      }
+      sheet.append(leaf);
+      const end = () => { nu.spread.replaceChildren(nu.l, nu.r); sheet.replaceChildren(nu.spread); };
+      const anim = leaf.animate(kf, { duration: reduce() ? 220 : 450, easing: 'cubic-bezier(0.3, 0.6, 0.3, 1)' });
+      flip = { anim, end };
+      anim.onfinish = () => { if (flip && flip.anim === anim) { flip = null; end(); } };
+    }
+    // 쪽 수·배치가 바뀌면(돌리기) 움직임 없이 다시 그린다
+    const onMQ = () => { settle(); cur = build(v); sheet.replaceChildren(cur.spread); };
+    wideMQ.addEventListener('change', onMQ);
+    cleanup = () => { wideMQ.removeEventListener('change', onMQ); settle(); };
+
     let start = null;
-    page.addEventListener('pointerdown', (e) => { start = { x: e.clientX, y: e.clientY }; });
-    page.addEventListener('pointerup', (e) => {
+    sheet.addEventListener('pointerdown', (e) => { start = e.target.closest('button') ? null : { x: e.clientX, y: e.clientY }; });
+    sheet.addEventListener('pointerup', (e) => {
       if (!start) return;
-      const dx = e.clientX - start.x;
-      const dy = e.clientY - start.y;
+      const d = swipeDir(e.clientX - start.x, e.clientY - start.y);
       start = null;
-      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1);
+      if (d) turn(d);
     });
-    page.addEventListener('pointercancel', () => { start = null; });
-    onKey = (e) => { if (e.key === 'ArrowLeft') go(-1); else if (e.key === 'ArrowRight') go(1); };
-    render();
+    sheet.addEventListener('pointercancel', () => { start = null; });
+    onKey = (e) => { if (e.key === 'ArrowLeft') turn(-1); else if (e.key === 'ArrowRight') turn(1); };
   }
 
   refresh();

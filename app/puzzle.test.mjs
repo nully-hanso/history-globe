@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import {
   piecesFrom, cardsToNextPiece, revealedOf, gridSize, snapped, makeEdges, pieceEdges, piecePath,
   rng, seedOf, bookPages, loadDone, markDone, STORE, REVEAL_ORDER,
-  makeQuiz, helpDue, HELP_AFTER_MS, HELP_AFTER_MISSES,
+  makeQuiz, helpDue, HELP_AFTER_MS, HELP_AFTER_MISSES, stepView, pageNums, swipeDir,
 } from './puzzle.js';
 
 // 조각: 컬러 카드 3장마다 1개
@@ -97,7 +97,26 @@ assert.equal(loadDone(store).size, 0);
 const ps = [{ id: 'pz-a', book: 'art' }, { id: 'pz-b', book: 'art' }, { id: 'pz-c', book: 'map' }];
 assert.deepEqual(bookPages(ps, new Set(['pz-b', 'pz-a', 'pz-c']), 'art').map((p) => p.id), ['pz-a', 'pz-b']);
 
-// data/puzzles.json: 카드의 대표 옛 그림을 그대로(주소·밝힐 말), 책이 있고, 이야기 2~3줄
+// 그림책 넘기기: 0 = 표지, 1~n = 그림. 끝에서는 안 넘어감
+assert.equal(stepView(0, -1, 3), null);
+assert.equal(stepView(0, 1, 3), 1);
+assert.equal(stepView(3, 1, 3), null);
+assert.equal(stepView(2, -1, 3), 1);
+assert.equal(stepView(1, -1, 3), 0);
+// 쪽 번호: 표지는 없음, 펼친 두 쪽은 (2v-1, 2v), 한 쪽은 v
+assert.deepEqual(pageNums(0, true), []);
+assert.deepEqual(pageNums(0, false), []);
+assert.deepEqual(pageNums(1, true), [1, 2]);
+assert.deepEqual(pageNums(3, true), [5, 6]);
+assert.deepEqual(pageNums(3, false), [3]);
+// 밀기: 왼쪽으로 밀면 다음, 오른쪽이면 앞, 짧거나 세로면 그대로
+assert.equal(swipeDir(-80, 10), 1);
+assert.equal(swipeDir(80, -10), -1);
+assert.equal(swipeDir(-30, 0), 0);
+assert.equal(swipeDir(-80, 70), 0);
+assert.equal(swipeDir(0, 0), 0);
+
+// data/puzzles.json: 카드의 대표 옛 그림을 그대로(주소·밝힐 말), 책이 있고, 그림 읽기(look 3~5문장, spot 0~3개, made)
 const root = new URL('..', import.meta.url);
 const data = JSON.parse(readFileSync(new URL('data/puzzles.json', root), 'utf8'));
 const cards = new Map(JSON.parse(readFileSync(new URL('data/cards.json', root), 'utf8')).cards.map((c) => [c.id, c]));
@@ -115,7 +134,11 @@ for (const p of data.puzzles) {
   assert.ok(readFileSync(new URL(p.src, root)).length > 0);
   assert.ok(books.has(p.book), `${p.id}: 책 ${p.book}`);
   assert.ok(typeof p.title === 'string' && p.title);
-  assert.ok(Array.isArray(p.story) && p.story.length >= 2 && p.story.length <= 3, `${p.id}: 이야기 2~3줄`);
+  assert.ok(!('story' in p), `${p.id}: story는 look으로 바뀌었어요`);
+  assert.ok(Array.isArray(p.look) && p.look.length >= 3 && p.look.length <= 5, `${p.id}: 그림 읽기 3~5문장`);
+  assert.ok(Array.isArray(p.spot || []) && (p.spot || []).length <= 3, `${p.id}: 찾아보세요 3개까지`);
+  assert.ok(typeof p.made === 'string' && p.made, `${p.id}: made`);
+  for (const t of [...p.look, ...(p.spot || []), p.made]) assert.ok(typeof t === 'string' && t.trim() && t.length <= 120, `${p.id}: 짧은 글`);
 }
 
 // 공짜 밑그림: 3분 또는 헛놓기 8번, 이번 판에 한 번만
