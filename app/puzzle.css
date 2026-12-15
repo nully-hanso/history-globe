@@ -71,7 +71,14 @@
 .pz-tile-btn.primary { background: var(--hg-ju); color: var(--hg-on-ju); }
 
 /* 맞추기 */
-.pz-tools { flex: none; display: flex; align-items: center; gap: 12px; }
+.pz-tools { flex: none; display: flex; align-items: center; gap: 12px; min-height: 24px; }
+.pz-tip { font-size: 16px; font-weight: 700; color: var(--hg-ju); }
+/* 밑그림 단추: 판 바로 아래 가운데(left·top은 puzzle.js가) */
+.pz-guidebar {
+  position: absolute; z-index: 9000; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; white-space: nowrap;
+}
+.pz-guidebar[hidden] { display: none; }
+.pz-count { font-size: 18px; font-weight: 800; color: var(--hg-ju); font-variant-numeric: tabular-nums; }
 .pz-guide {
   min-height: 44px; padding: 0 16px; border: 0; border-radius: 22px; background: var(--hg-night-2); color: var(--hg-on-night-soft);
   font: 700 15px/1 var(--hg-f-ui); cursor: pointer; touch-action: manipulation;
@@ -87,7 +94,8 @@
   box-shadow: inset 0 0 0 2px var(--hg-paper-line); background-blend-mode: normal;
 }
 .pz-board::before { content: ""; position: absolute; inset: 0; background: var(--hg-paper-2); transition: opacity 0.3s; }
-.pz-board.guide::before { opacity: 0.55; }
+.pz-board.guide:not(.whole) { filter: grayscale(1); }
+.pz-board.guide::before { opacity: 0.6; }
 .pz-board.whole::before { opacity: 0; }
 .pz-piece {
   position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none;
@@ -100,6 +108,36 @@
 .pz-piece.placed .pz-hit { stroke: rgba(255, 255, 255, 0.18); pointer-events: none; }
 .pz-piece.snap .pz-hit { stroke: var(--hg-ju); stroke-width: 3; }
 .pz-board.whole ~ .pz-piece { opacity: 0; transition: opacity 0.4s; }
+/* 완성 그림 미리보기(상자 뚜껑): 받침 오른쪽 위. 누르고 있으면 --big 배로 */
+.pz-lid {
+  position: absolute; z-index: 8000; border-radius: 6px; background-size: 100% 100%; background-color: var(--hg-paper-2);
+  box-shadow: 0 0 0 2px var(--hg-paper), 0 4px 12px rgba(0, 0, 0, 0.45); transform-origin: top right; cursor: zoom-in;
+  touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+}
+.pz-lid.big { transform: scale(var(--big, 2)); z-index: 9800; cursor: zoom-out; }
+@media (prefers-reduced-motion: no-preference) { .pz-lid { transition: transform 0.18s var(--hg-ease); } }
+.pz-lid[hidden], .pz-lid-show[hidden] { display: none; }
+.pz-lid-x {
+  position: absolute; top: -12px; right: -12px; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%;
+  background: var(--hg-night-2); color: var(--hg-on-night); font: 800 15px/1 var(--hg-f-ui); cursor: pointer; touch-action: manipulation;
+}
+.pz-lid.big .pz-lid-x { display: none; }
+.pz-lid-show {
+  position: absolute; z-index: 8000; min-height: 44px; padding: 0 14px; border: 0; border-radius: 22px;
+  background: var(--hg-night-2); color: var(--hg-on-night-soft); font: 700 14px/1 var(--hg-f-ui); cursor: pointer; touch-action: manipulation;
+}
+/* 밑그림 문제 */
+.pz-quiz {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 9900;
+  display: flex; flex-direction: column; align-items: center; gap: 10px; width: min(520px, 92%); padding: 20px 22px; border-radius: var(--hg-r-l);
+  background: var(--hg-paper); color: var(--hg-ink); box-shadow: var(--hg-lift); text-align: center;
+}
+.pz-quiz-head { margin: 0; font-size: 15px; color: var(--hg-ink-soft); }
+.pz-quiz-q { margin: 0; font-size: 20px; font-weight: 700; line-height: 1.5; }
+.pz-quiz-acts { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.pz-quiz .pz-tile-btn { background: var(--hg-paper-2); color: var(--hg-ink); }
+.pz-quiz-msg { margin: 0; min-height: 1.3em; font-size: 16px; font-weight: 700; color: var(--hg-ju); }
+.pz-quiz-close { min-height: 44px; padding: 0 16px; border: 0; background: none; color: var(--hg-ink-soft); font: 700 15px/1 var(--hg-f-ui); text-decoration: underline; cursor: pointer; }
 .pz-win {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 9999;
   display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 22px 28px; border-radius: var(--hg-r-l);
@@ -133,7 +171,7 @@
 .pz-page-title { margin: 0 0 12px; font-size: 26px; font-weight: 800; line-height: 1.25; }
 .pz-page-line { margin: 0 0 10px; font-size: 19px; line-height: 1.55; }
 .pz-page-credit { margin: 16px 0 0; font-size: 13px; color: var(--hg-ink-faint); }
-.pz-pagenav { flex: none; display: flex; align-items: center; justify-content: center; gap: 18px; }
+.pz-pagenav { flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 18px; }
 .pz-flip {
   width: 64px; min-height: 48px; border: 0; border-radius: 24px; background: var(--hg-night-2); color: var(--hg-on-night);
   font-size: 20px; cursor: pointer; touch-action: manipulation;

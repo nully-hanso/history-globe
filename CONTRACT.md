@@ -98,6 +98,8 @@ feature.properties:
 - 도감(cards.html) 위 막대의 '🧩 퍼즐 그림책' 단추가 여는 전체 화면 층. 컬러 카드 3장 = 조각 1개, 그림 하나 = 조각 9개. 그림은 목록 순서대로 열리고, 칸 수는 순서대로 3,3,4,4,5,5,6,…(폰 600px 이하는 5×5까지).
 - `data/puzzles.json`(손으로 쓰는 파일): `{ "books": [{ "id", "title" }], "puzzles": [{ "id", "card", "src", "title", "book", "story": [2~3줄], "credit" }] }`. `src`·`credit`은 그 카드의 대표 이미지(`kind: artwork`, `no_alter` 아님) 값 그대로 — `app/puzzle.test.mjs`가 `data/cards.json`과 맞는지 본다. 이야기는 카드 `kid_text`에서만 가져온다. 책을 늘리려면 `books`에 더하고 퍼즐의 `book`을 그 id로.
 - 기록: localStorage `hg.puzzle.v1` = `{ "done": [퍼즐 id] }`(다 맞춘 그림). `hg.cards.v1`은 읽기만 한다(컬러 장 수).
+- 다 맞춘 그림은 목록 칸과 그림책 장의 '🧩 다시 맞추기'로 또 맞춘다(그림책 장은 그대로). 맞추는 동안 받침 오른쪽 위에 완성 그림 미리보기(늘 공짜, 누르고 있으면 커짐, ✕로 숨기고 '🖼️ 완성 그림'으로 다시). 조각은 그 구석을 비우고 놓인다.
+- 밑그림(판 위 흐린 흑백)은 판 바로 아래 단추. 그 그림 카드 `kid_text`의 가릴 말(`hidden[].text`) 하나를 빈칸으로 한 문제(정답 + 다른 카드의 가릴 말 2개)를 맞히면 15초 동안 보인다(`makeQuiz`). 틀리면 다른 문제(가릴 말이 하나면 고를 말만 다시 섞기). 한 판에서 3분이 지나거나 판 위에 8번 헛놓으면 한 번 공짜(`helpDue`). 카드 목록은 `initPuzzle({ cards })`로 cardbook.js가 넘긴다(cards.json을 다시 읽지 않음). 저장하는 것 없음.
 
 ---
 

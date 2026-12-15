@@ -5,6 +5,8 @@
 // - 다 맞춘 그림은 그림책(명화 그림책 등, data/puzzles.json의 book)의 한 장이 된다.
 // - 기록은 'hg.puzzle.v1'({ done: [퍼즐 id] })에만. 'hg.cards.v1'은 읽기만(cardbook.js가 컬러 장 수를 넘겨준다).
 // - 글은 모두 textContent로만 넣는다.
+// - 다 맞춘 그림도 '다시 맞추기'로 또 할 수 있다(그림책 장은 그대로). 받침 구석에 완성 그림 미리보기(늘 공짜).
+// - 밑그림(판 위 흐린 흑백)은 그 그림 카드의 빈칸 문제를 맞히면 15초. 3분이 지나거나 8번 헛놓으면 한 번 공짜.
 
 export const STORE = 'hg.puzzle.v1';
 export const CARDS_PER_PIECE = 3;
@@ -88,6 +90,37 @@ export function piecePath(e, w, h, pad) {
   return d + 'Z';
 }
 
+// ---- 밑그림 문제·도움 ----
+export const GUIDE_SECONDS = 15;
+export const HELP_AFTER_MS = 3 * 60 * 1000;
+export const HELP_AFTER_MISSES = 8;
+/** 공짜 밑그림을 내밀 때인가: 이번 판에서 아직 안 썼고, 3분이 지났거나 8번 헛놓았으면 */
+export const helpDue = ({ ms, misses, used }) => !used && (ms >= HELP_AFTER_MS || misses >= HELP_AFTER_MISSES);
+
+function shuffle(a, rand) {
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+/**
+ * 카드 kid_text의 가릴 말(hidden) 하나를 빈칸으로 한 문장 + 고를 말 3개(정답 + 다른 카드의 가릴 말 2개).
+ * pool: 다른 카드들의 가릴 말. skip: 방금 낸 정답(가릴 말이 2개 이상이면 다른 말을 낸다). 낼 수 없으면 null.
+ */
+export function makeQuiz(card, pool, rand = Math.random, skip = null) {
+  const text = (card && card.kid_text) || '';
+  const words = [...new Set(((card && card.hidden) || []).map((h) => h && h.text).filter((w) => w && text.includes(w)))];
+  if (!words.length) return null;
+  const from = words.length > 1 ? words.filter((w) => w !== skip) : words;
+  const answer = from[Math.floor(rand() * from.length)];
+  const sentence = text.split(/(?<=[.!?])\s+/).find((x) => x.includes(answer)) || text;
+  const near = (w) => words.includes(w) || sentence.includes(w) || w.includes(answer) || answer.includes(w);
+  const others = shuffle([...new Set(pool)].filter((w) => typeof w === 'string' && w && !near(w)), rand).slice(0, 2);
+  if (others.length < 2) return null;
+  return { answer, text: sentence.split(answer).join('＿＿＿'), choices: shuffle([answer, ...others], rand) };
+}
+
 /** 그림책 한 권의 장: 다 맞춘 퍼즐을 데이터 순서대로 */
 export const bookPages = (puzzles, done, bookId) => puzzles.filter((p) => p.book === bookId && done.has(p.id));
 
@@ -130,9 +163,10 @@ function loadImg(src) {
 
 /**
  * button: 도감 위 막대의 '퍼즐 그림책' 단추(안에 .pz-open-n 조각 수 자리), coloredCount: 컬러 카드 수를 돌려주는 함수,
- * dataUrl: data/puzzles.json 주소(?v=BUILD 붙인 것. config.js는 node 시험에서 못 읽어 여기서 받는다)
+ * dataUrl: data/puzzles.json 주소(?v=BUILD 붙인 것. config.js는 node 시험에서 못 읽어 여기서 받는다),
+ * cards: 보이는 카드 목록을 돌려주는 함수(밑그림 문제용. cardbook.js가 이미 읽은 것을 넘긴다)
  */
-export function initPuzzle({ button, coloredCount, dataUrl }) {
+export function initPuzzle({ button, coloredCount, dataUrl, cards = () => [] }) {
   const layer = el('div', 'pz');
   layer.hidden = true;
   layer.setAttribute('role', 'dialog');
@@ -237,7 +271,7 @@ export function initPuzzle({ button, coloredCount, dataUrl }) {
       if (done.has(p.id)) {
         tile.classList.add('done');
         const at = bookPages(data.puzzles, done, p.book).findIndex((x) => x.id === p.id);
-        tile.append(btn('pz-tile-btn', '📖 그림책에서 보기', () => showBook(p.book, at)));
+        tile.append(btn('pz-tile-btn', '📖 그림책에서 보기', () => showBook(p.book, at)), btn('pz-tile-btn', '🧩 다시 맞추기', () => showPlay(i)));
       } else if (rev === PIECES_PER_PICTURE) {
         tile.classList.add('ready');
         tile.append(btn('pz-tile-btn primary', `🧩 퍼즐 맞추기 · ${n * n}조각`, () => showPlay(i)));
@@ -259,21 +293,45 @@ export function initPuzzle({ button, coloredCount, dataUrl }) {
     const p = data.puzzles[i];
     const n = gridSize(i, small());
     setView('play', p.title);
+    const replay = loadDone().has(p.id);
     const tools = el('div', 'pz-tools');
-    const guide = btn('pz-guide', '밑그림 보기');
-    guide.setAttribute('aria-pressed', 'false');
     const status = el('span', 'pz-status');
-    status.setAttribute('aria-live', 'polite');
-    tools.append(guide, status);
+    const tip = el('span', 'pz-tip');
+    tools.append(status, tip);
+    tools.setAttribute('aria-live', 'polite');
     const area = el('div', 'pz-area');
     const board = el('div', 'pz-board');
-    area.append(board);
+    // 밑그림 단추: 판 바로 아래(layout()이 자리를 잡는다)
+    const bar = el('div', 'pz-guidebar');
+    const guide = btn('pz-guide', '밑그림 보기');
+    guide.setAttribute('aria-pressed', 'false');
+    const count = el('span', 'pz-count');
+    bar.append(guide, count);
+    // 완성 그림 미리보기(상자 뚜껑): 받침 구석. 누르고 있으면 커진다
+    const lid = el('div', 'pz-lid');
+    lid.setAttribute('role', 'img');
+    lid.setAttribute('aria-label', '완성 그림 미리보기. 누르고 있으면 커져요');
+    lid.style.backgroundImage = cssUrl(p.src);
+    const lidHide = btn('pz-lid-x', '✕', () => setLid(false));
+    lidHide.setAttribute('aria-label', '미리보기 숨기기');
+    lid.append(lidHide);
+    const lidShow = btn('pz-lid-show', '🖼️ 완성 그림', () => setLid(true));
+    lidShow.hidden = true;
+    area.append(board, bar, lid, lidShow);
     body.append(tools, area);
-    guide.addEventListener('click', () => {
-      const on = guide.getAttribute('aria-pressed') !== 'true';
-      guide.setAttribute('aria-pressed', String(on));
-      board.classList.toggle('guide', on);
+    function setLid(on) {
+      lid.hidden = !on;
+      lidShow.hidden = on;
+      (on ? lidHide : lidShow).focus();
+    }
+    const unbig = () => lid.classList.remove('big');
+    lid.addEventListener('pointerdown', (e) => {
+      if (e.target === lidHide) return;
+      e.preventDefault();
+      try { lid.setPointerCapture(e.pointerId); } catch { /* 괜찮다 */ }
+      lid.classList.add('big');
     });
+    for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) lid.addEventListener(t, unbig);
 
     let img;
     try { img = await loadImg(p.src); } catch {
@@ -291,6 +349,72 @@ export function initPuzzle({ button, coloredCount, dataUrl }) {
     const uid = seedOf(p.id + Date.now()).toString(36);
     const left = () => pieces.filter((pc) => !pc.placed).length;
     const say = () => { status.textContent = `${pieces.length - left()} / ${pieces.length} 조각`; };
+
+    // ---- 밑그림: 문제를 맞히면 15초. 오래 걸리면 한 번 공짜 ----
+    const started = Date.now();
+    let misses = 0;
+    let free = false; // 공짜 한 번을 내밀었고 아직 안 씀
+    let freeUsed = false;
+    let guideLeft = 0;
+    let guideTimer = 0;
+    let quizBox = null;
+    const label = () => { guide.textContent = free ? '🎁 밑그림 공짜로 보기' : '밑그림 보기'; };
+    function guideOff() {
+      clearInterval(guideTimer);
+      guideLeft = 0;
+      board.classList.remove('guide');
+      guide.setAttribute('aria-pressed', 'false');
+      count.textContent = '';
+      label();
+    }
+    function guideOn() {
+      board.classList.add('guide');
+      guide.setAttribute('aria-pressed', 'true');
+      guide.textContent = '밑그림 끄기';
+      guideLeft = GUIDE_SECONDS;
+      count.textContent = `${guideLeft}초`;
+      clearInterval(guideTimer);
+      guideTimer = setInterval(() => {
+        guideLeft -= 1;
+        if (guideLeft <= 0) guideOff(); else count.textContent = `${guideLeft}초`;
+      }, 1000);
+    }
+    function checkHelp() {
+      if (free || !left() || !helpDue({ ms: Date.now() - started, misses, used: freeUsed })) return;
+      free = true;
+      label();
+      tip.textContent = '조금 도와줄까요? 밑그림을 공짜로 한 번 볼 수 있어요';
+    }
+    const helpTimer = setInterval(checkHelp, 5000);
+    const card = cards().find((c) => c.id === p.card);
+    const pool = () => cards().filter((c) => c.id !== p.card).flatMap((c) => (c.hidden || []).map((h) => h && h.text));
+    function closeQuiz() { if (quizBox) { quizBox.remove(); quizBox = null; guide.focus(); } }
+    function askQuiz(prev = null, note = '') {
+      const q = makeQuiz(card, pool(), Math.random, prev);
+      if (!q) { closeQuiz(); guideOn(); return; } // 문제를 낼 수 없는 카드면 그냥 보여 준다
+      if (quizBox) quizBox.remove();
+      quizBox = el('div', 'pz-quiz');
+      quizBox.setAttribute('role', 'dialog');
+      quizBox.setAttribute('aria-label', '밑그림 문제');
+      quizBox.append(el('p', 'pz-quiz-head', `빈칸에 들어갈 말을 고르면 밑그림을 ${GUIDE_SECONDS}초 동안 볼 수 있어요`), el('p', 'pz-quiz-q', q.text));
+      const acts = el('div', 'pz-quiz-acts');
+      for (const w of q.choices) {
+        acts.append(btn('pz-tile-btn', w, () => {
+          if (w === q.answer) { closeQuiz(); guideOn(); } else askQuiz(q.answer, '아쉬워요! 다른 문제를 내 볼게요.');
+        }));
+      }
+      quizBox.append(acts);
+      const msg = el('p', 'pz-quiz-msg', note);
+      msg.setAttribute('aria-live', 'polite');
+      quizBox.append(msg, btn('pz-quiz-close', '그만둘래요', closeQuiz));
+      area.append(quizBox);
+      acts.firstChild.focus();
+    }
+    guide.addEventListener('click', () => {
+      if (guideLeft) { guideOff(); return; }
+      if (free) { free = false; freeUsed = true; tip.textContent = ''; guideOn(); return; }
+      askQuiz();
+    });
 
     function makePiece(pc, k) {
       const { cw, ch, pad, bw, bh } = L;
@@ -336,11 +460,21 @@ export function initPuzzle({ button, coloredCount, dataUrl }) {
       const tray = wide ? { x: reg.w, y: 0, w: W - reg.w, h: H } : { x: 0, y: reg.h, w: W, h: H - reg.h };
       const ar = img.naturalWidth / img.naturalHeight;
       const m = 14;
+      const BAR = 56; // 판 아래 밑그림 단추 줄
       let bw = reg.w - 2 * m;
       let bh = bw / ar;
-      if (bh > reg.h - 2 * m) { bh = reg.h - 2 * m; bw = bh * ar; }
+      if (bh > reg.h - 2 * m - BAR) { bh = reg.h - 2 * m - BAR; bw = bh * ar; }
       const bx = reg.x + (reg.w - bw) / 2;
-      const by = reg.y + (reg.h - bh) / 2;
+      const by = reg.y + (reg.h - BAR - bh) / 2;
+      Object.assign(bar.style, { left: `${reg.x + reg.w / 2}px`, top: `${by + bh + 6}px`, maxWidth: `${reg.w}px` });
+      // 미리보기: 받침 오른쪽 위 구석. 조각은 그 구석을 비우고 놓는다
+      let lw = Math.min(200, Math.max(72, W * 0.2));
+      let lh = lw / ar;
+      if (lh > 160) { lh = 160; lw = lh * ar; }
+      Object.assign(lid.style, { left: `${W - lw - 14}px`, top: `${tray.y + 14}px`, width: `${lw}px`, height: `${lh}px` });
+      lid.style.setProperty('--big', String(Math.max(1, Math.min((W * 0.75) / lw, (H * 0.85) / lh))));
+      Object.assign(lidShow.style, { right: '8px', top: `${tray.y + 8}px` });
+      if (wide) { tray.y += lh + 22; tray.h -= lh + 22; } else tray.w -= lw + 22;
       const cw = bw / n;
       const ch = bh / n;
       const pad = Math.ceil(Math.min(cw, ch) * KNOB_PAD);
@@ -381,9 +515,16 @@ export function initPuzzle({ button, coloredCount, dataUrl }) {
 
     function win() {
       markDone(p.id);
+      guideOff();
+      closeQuiz();
+      clearInterval(helpTimer);
+      tip.textContent = '';
+      bar.hidden = true;
+      lid.hidden = true;
+      lidShow.hidden = true;
       board.classList.add('guide', 'whole');
       const box = el('div', 'pz-win');
-      box.append(el('p', 'pz-win-big', '🎉 다 맞췄어요!'), el('p', 'pz-win-sub', '그림책에 새 그림이 한 장 들어갔어요.'));
+      box.append(el('p', 'pz-win-big', '🎉 다 맞췄어요!'), el('p', 'pz-win-sub', replay ? '또 다 맞췄어요! 그림책에 잘 있어요.' : '그림책에 새 그림이 한 장 들어갔어요.'));
       const acts = el('div', 'pz-win-acts');
       const at = bookPages(data.puzzles, loadDone(), p.book).findIndex((x) => x.id === p.id);
       acts.append(btn('pz-tile-btn primary', '📖 그림책 보기', () => showBook(p.book, at)), btn('pz-tile-btn', '퍼즐 목록', () => showHome()));
@@ -415,7 +556,10 @@ export function initPuzzle({ button, coloredCount, dataUrl }) {
       drag = null;
       pc.el.classList.remove('lift');
       const tol = Math.min(L.cw, L.ch) * 0.3;
-      if (snapped(pc.x, pc.y, L.bx + pc.c * L.cw, L.by + pc.r * L.ch, tol)) lock(pc);
+      if (snapped(pc.x, pc.y, L.bx + pc.c * L.cw, L.by + pc.r * L.ch, tol)) { lock(pc); return; }
+      const cx = pc.x + L.cw / 2;
+      const cy = pc.y + L.ch / 2;
+      if (cx > L.bx && cx < L.bx + L.bw && cy > L.by && cy < L.by + L.bh) { misses += 1; checkHelp(); } // 판 위에 놓았지만 안 맞음
     };
     area.addEventListener('pointerup', drop);
     area.addEventListener('pointercancel', drop);
@@ -425,7 +569,7 @@ export function initPuzzle({ button, coloredCount, dataUrl }) {
     let t = 0;
     const onResize = () => { clearTimeout(t); t = setTimeout(() => { if (!drag) layout(); }, 150); };
     window.addEventListener('resize', onResize);
-    cleanup = () => { window.removeEventListener('resize', onResize); clearTimeout(t); };
+    cleanup = () => { window.removeEventListener('resize', onResize); clearTimeout(t); clearInterval(guideTimer); clearInterval(helpTimer); };
   }
 
   // ---- 그림책: 다 맞춘 그림이 한 장씩 ----
@@ -456,7 +600,8 @@ export function initPuzzle({ button, coloredCount, dataUrl }) {
     const next = btn('pz-flip', '▶', () => go(1));
     next.setAttribute('aria-label', '다음 장');
     const num = el('span', 'pz-pagenum');
-    nav.append(prev, num, next);
+    const again = btn('pz-tile-btn', '🧩 다시 맞추기', () => showPlay(data.puzzles.indexOf(pages[k])));
+    nav.append(prev, num, next, again);
     wrap.append(page, nav);
 
     function render(dir = 0) {

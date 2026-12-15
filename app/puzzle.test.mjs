@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import {
   piecesFrom, cardsToNextPiece, revealedOf, gridSize, snapped, makeEdges, pieceEdges, piecePath,
   rng, seedOf, bookPages, loadDone, markDone, STORE, REVEAL_ORDER,
+  makeQuiz, helpDue, HELP_AFTER_MS, HELP_AFTER_MISSES,
 } from './puzzle.js';
 
 // 조각: 컬러 카드 3장마다 1개
@@ -115,5 +116,44 @@ for (const p of data.puzzles) {
   assert.ok(books.has(p.book), `${p.id}: 책 ${p.book}`);
   assert.ok(typeof p.title === 'string' && p.title);
   assert.ok(Array.isArray(p.story) && p.story.length >= 2 && p.story.length <= 3, `${p.id}: 이야기 2~3줄`);
+}
+
+// 공짜 밑그림: 3분 또는 헛놓기 8번, 이번 판에 한 번만
+assert.ok(!helpDue({ ms: HELP_AFTER_MS - 1, misses: HELP_AFTER_MISSES - 1, used: false }));
+assert.ok(helpDue({ ms: HELP_AFTER_MS, misses: 0, used: false }));
+assert.ok(helpDue({ ms: 0, misses: 8, used: false }));
+assert.ok(!helpDue({ ms: HELP_AFTER_MS * 2, misses: 20, used: true }));
+
+// 밑그림 문제: 가릴 말 하나를 빈칸으로, 정답 + 다른 카드의 가릴 말 2개(겹침 없이)
+{
+  const card = { kid_text: '고구려는 강한 나라예요. 광개토 대왕이 땅을 넓혔어요.', hidden: [{ text: '고구려' }, { text: '광개토 대왕' }] };
+  const pool = ['백제', '신라', '백제', '고구려', '대왕', '로마'];
+  for (let s = 1; s < 40; s++) {
+    const q = makeQuiz(card, pool, rng(s));
+    assert.ok(['고구려', '광개토 대왕'].includes(q.answer));
+    assert.equal(q.choices.length, 3);
+    assert.equal(new Set(q.choices).size, 3);
+    assert.ok(q.choices.includes(q.answer));
+    assert.ok(!q.choices.includes('대왕') || q.answer !== '광개토 대왕'); // 정답과 겹치는 말은 빼기
+    assert.ok(q.text.includes('＿＿＿') && !q.text.includes(q.answer));
+    assert.ok(!q.text.includes('. ')); // 한 문장만
+    // 틀리면 다른 말
+    assert.notEqual(makeQuiz(card, pool, rng(s + 99), q.answer).answer, q.answer);
+  }
+  // 가릴 말이 하나면 같은 말로 다시(고를 말만 섞기)
+  const one = { kid_text: '정선이 인왕산을 그렸어요.', hidden: [{ text: '정선' }] };
+  assert.equal(makeQuiz(one, pool, rng(3), '정선').answer, '정선');
+  // 낼 수 없으면 null
+  assert.equal(makeQuiz(one, ['백제'], rng(3)), null);
+  assert.equal(makeQuiz({ kid_text: '글', hidden: [] }, pool, rng(3)), null);
+  assert.equal(makeQuiz(undefined, pool, rng(3)), null);
+}
+// 실제 퍼즐 카드 모두 문제가 나온다
+{
+  const all = [...cards.values()].filter((c) => c.reviewed);
+  for (const p of data.puzzles) {
+    const pool = all.filter((c) => c.id !== p.card).flatMap((c) => (c.hidden || []).map((h) => h.text));
+    assert.ok(makeQuiz(cards.get(p.card), pool, rng(7)), `${p.id}: 밑그림 문제`);
+  }
 }
 console.log('puzzle.test: 통과');
