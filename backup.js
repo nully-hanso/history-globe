@@ -4,6 +4,7 @@
    쓰는 법: <script src="backup.js" data-app="chess" defer></script>  — 원본은 kids-hub/shared/backup.js */
 (function () {
   var DONE = "progress-backup-done";
+  var AUTO_PROMPT = false;   // 2026-12-15 엄마 아빠가 백업을 마쳐서 자동 안내는 껐어요. 저장 기능(window.progressBackup)은 그대로.
   var app = (document.currentScript && document.currentScript.dataset.app) || location.pathname.split("/")[1] || "app";
 
   function snapshot() {
@@ -39,6 +40,7 @@
   window.progressBackup = { snapshot: snapshot, save: save };
 
   function banner() {
+    if (!AUTO_PROMPT) return;
     var hasProgress = false;
     for (var i = 0; i < localStorage.length; i++) if (localStorage.key(i) !== DONE) { hasProgress = true; break; }
     if (!hasProgress || localStorage.getItem(DONE)) return;
