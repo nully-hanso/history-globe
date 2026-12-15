@@ -170,6 +170,10 @@ button {
    48px 높이 꿀색 알약, 집 그림 + '처음으로'. 폰(좁은 화면·낮은 가로)에서는 글자를 숨긴 48px 동그라미.
    자리: 각 화면 위 막대의 왼쪽 첫 칸(안전 영역 안쪽). */
 .top-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+/* 틈틈의 세계 문(kids-hub/shared/tt.js)이 위 막대 맨 앞 칸에: 그만큼(--tt-home-w) 비켜 선다. 문 자리 = 막대의 왼쪽 여백·위 여백 */
+:root { --tt-home-x: 18px; --tt-home-y: var(--top-gap); }
+.top-left, .qtop, .cbtop { padding-left: var(--tt-home-w, 0px); }
+@media (max-width: 600px), (max-height: 500px) and (max-width: 1000px) { :root { --tt-home-x: 8px; } }
 a.home-btn {
   box-sizing: border-box;
   display: inline-flex; align-items: center; justify-content: center; gap: 7px; flex: none;

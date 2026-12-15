@@ -9,6 +9,7 @@
 
 /* ---- 위 막대 ---- */
 .cbtop { display: flex; align-items: center; gap: 14px; flex: none; }
+.cbbody { --tt-home-x: 16px; } /* 틈틈의 세계 문: .cbapp 왼쪽 여백과 같은 자리 */
 .cbtabs { display: flex; gap: 8px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
 .cbtab {
   min-height: 48px; padding: 0 20px; border-radius: 24px; font-size: 18px; font-weight: 850;
