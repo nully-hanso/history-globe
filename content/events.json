@@ -594,7 +594,7 @@
     "sources": [
       "한국어 위키백과 「엘리샤 오티스」 https://ko.wikipedia.org/wiki/엘리샤_오티스"
     ],
-    "reviewed": false
+    "reviewed": true
   },
   {
     "id": "e-eiffel-tower-1889",
@@ -1494,7 +1494,7 @@
         "url": "https://kids.britannica.com/kids/article/Malala-Yousafzai/610609"
       }
     ],
-    "reviewed": true,
+    "reviewed": false,
     "review_note": "함께 받은 사람은 카일라시 사티아르티예요(브리태니커 키즈는 이름 없이 '또 다른 어린이 인권 운동가'로 적음). 열일곱 살은 1997년생으로 셈한 나이예요.",
     "more": []
   },
