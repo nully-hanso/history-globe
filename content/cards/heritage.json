@@ -1366,6 +1366,19 @@
       ],
       "category": "cultural",
       "why": "가장 무서운 무기가 처음 쓰인 곳에 남은 건물이에요. 핵무기 없는 세계 평화를 바라는 상징이 되었어요."
+    },
+    {
+      "card": "l-gyeongju-historic-areas",
+      "whc": 976,
+      "name_ko": "경주역사유적지구",
+      "year": 2000,
+      "criteria": [
+        "ii",
+        "iii"
+      ],
+      "category": "cultural",
+      "parts": 5,
+      "why": "천 년 동안 한 나라의 도읍이던 경주에 절과 탑, 궁궐 터, 무덤, 성이 한데 모여 있어 그 역사와 문화를 한눈에 보여 줘요."
     }
   ]
 }
