@@ -1,5 +1,6 @@
 // 앱 시작과 연결: 연도 막대 → 데이터 → 지구본·카드·패널.
 
+import './compact.js'; // 지구본 화면 단순하게: 있던 요소를 옮긴다. main.js 본문보다 먼저 돌아야 해서 맨 앞
 import { d3Geometry, itemBBox, itemArea, bboxContainsPoint, bboxIntersects } from './geo.js';
 import { makeGate } from './gate.js';
 import { BUILD, DEV, PATHS, START, CONTINENTS, START_CONTINENT, GLOBE, versioned, eventWindow } from './config.js';
