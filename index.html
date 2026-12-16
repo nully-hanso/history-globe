@@ -39,6 +39,9 @@
        polyfill 모드(기본): import map을 아는 브라우저에서는 아무것도 하지 않는다.
        시작 모듈을 'hg/main'(맨 이름)으로 불러서, 모르는 브라우저에서는 기본 로더가 바로 실패하고
        (예전 판 모듈을 섞어 실행하지 않음) 이 스크립트가 import map대로 다시 실행한다. -->
+  <!-- 틈틈의 세계 공통: 주아 글꼴 + 공통 값(글자 크기·간격·둥글기·손가락 64). 앱 CSS(tokens.css 등)보다 먼저 -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+  <link rel="stylesheet" href="/kids-hub/shared/tt.css">
   <script async src="https://cdn.jsdelivr.net/npm/es-module-shims@1.10.1/dist/es-module-shims.js"></script>
   <script>
     // 손으로 고치지 않는다: python3 -I tools/bump_build.py 가 version.json에서 퍼뜨린다(CI가 불일치를 막음). 모든 데이터 주소에 ?v=BUILD가 붙는다.

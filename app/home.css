@@ -37,7 +37,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: var(--tt-s1);
   padding: 0 0 clamp(18px, 4vh, 34px);
   text-align: center;
 }
@@ -45,7 +45,7 @@
   margin: 0;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--tt-s2);
   font-size: clamp(56px, 8.4vw, 92px);
   font-weight: 400;
   line-height: 1.1;
@@ -70,7 +70,7 @@
   max-width: 980px;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px;
+  gap: var(--tt-s4);
 }
 
 /* 카드 = 종이. 색으로 나누지 않고 그림과 이름으로 구분한다. 그림자 하나(--hg-lift), 눌림은 살짝 내려앉기만 */
@@ -80,9 +80,9 @@
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  gap: 4px;
+  gap: var(--tt-s1);
   min-height: 64px;
-  padding: 14px 12px 18px;
+  padding: var(--tt-s2) var(--tt-s2) var(--tt-s3);
   border-radius: var(--hg-r-l);
   border: 0;
   background: var(--hg-paper);
@@ -135,35 +135,35 @@
 @media (orientation: landscape) and (min-width: 640px) {
   .hgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .hart { height: clamp(100px, 31vh, 250px); }
-  .hcard { padding-top: 18px; }
+  .hcard { padding-top: var(--tt-s3); }
 }
 
 /* iPad 세로: 2×2를 크게 */
 @media (orientation: portrait) and (min-width: 601px) {
-  .hgrid { max-width: 640px; gap: 28px; }
+  .hgrid { max-width: 640px; gap: var(--tt-s4); }
   .hart { height: clamp(140px, 20vh, 230px); }
 }
 
 /* 폰(좁은 세로) */
 @media (max-width: 600px) {
   .happ { padding-left: calc(var(--safe-l) + 16px); padding-right: calc(var(--safe-r) + 16px); }
-  .htitle { font-size: clamp(32px, 9.4vw, 42px); gap: 6px; }
-  .hsub { font-size: 19px; }
-  .hgrid { gap: 18px 14px; }
-  .hcard { padding: 10px 8px 14px; }
+  .htitle { font-size: clamp(32px, 9.4vw, 42px); gap: var(--tt-s1); }
+  .hsub { font-size: var(--tt-t1); }
+  .hgrid { gap: var(--tt-s3) var(--tt-s2); }
+  .hcard { padding: var(--tt-s2) var(--tt-s1) var(--tt-s2); }
   .hart { height: clamp(100px, 18vh, 160px); }
-  .hname { font-size: 24px; }
+  .hname { font-size: var(--tt-t2); }
 }
 
 /* 낮은 화면(폰 가로): 위 여유는 지키되 제목과 그림을 줄인다 */
 @media (max-height: 500px) {
   .happ { padding-top: calc(var(--safe-t) + var(--top-gap) + 10px); padding-bottom: calc(var(--safe-b) + 16px); }
-  .htop { padding-bottom: 14px; gap: 2px; }
-  .htitle { font-size: 32px; }
-  .hsub { font-size: 17px; }
+  .htop { padding-bottom: var(--tt-s2); gap: 2px; }
+  .htitle { font-size: var(--tt-t3); }
+  .hsub { font-size: var(--tt-t1); }
   .hart { height: clamp(70px, 26vh, 110px); }
-  .hcard { padding: 10px 8px 12px; }
-  .hname { font-size: 21px; }
+  .hcard { padding: var(--tt-s2) var(--tt-s1) var(--tt-s2); }
+  .hname { font-size: var(--tt-t2); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -185,8 +185,8 @@
 /* ---------- 한국사 바로가기: 보조 단추(밤 2색) ---------- */
 .hkorea {
   margin: clamp(18px, 3vh, 28px) 0 auto;
-  display: inline-flex; align-items: center; gap: 8px;
-  min-height: var(--hg-tap); padding: 0 24px; border-radius: 999px;
+  display: inline-flex; align-items: center; gap: var(--tt-s1);
+  min-height: var(--hg-tap); padding: 0 var(--tt-s4); border-radius: var(--tt-r-pill);
   border: 1px solid var(--hg-night-line-strong);
   background: var(--hg-night-2);
   color: var(--hg-on-night); font-size: clamp(18px, 2vw, 20px); font-weight: 700; text-decoration: none;

@@ -22,6 +22,9 @@
   <link rel="icon" type="image/png" sizes="192x192" href="app/icons/icon-192.png">
 
   <!-- index.html과 같은 방식: BUILD가 바뀌면 모듈·CSS 주소가 모두 바뀐다. 번호는 tools/bump_build.py가 version.json에서 퍼뜨린다. -->
+  <!-- 틈틈의 세계 공통: 주아 글꼴 + 공통 값(글자 크기·간격·둥글기·손가락 64). 앱 CSS(tokens.css 등)보다 먼저 -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+  <link rel="stylesheet" href="/kids-hub/shared/tt.css">
   <script async src="https://cdn.jsdelivr.net/npm/es-module-shims@1.10.1/dist/es-module-shims.js"></script>
   <script>
     const BUILD = "2026.12.16-4";
