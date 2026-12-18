@@ -10,6 +10,7 @@
 .adform { display: grid; gap: 10px; max-width: 380px; }
 .adform label { display: grid; gap: 4px; font-size: .9rem; color: #cbd5e1; }
 .adform input { font: inherit; font-size: 1.05rem; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,.2); background: #0f1d44; color: #fff; }
+[hidden] { display: none !important; }
 .adrow { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .adbtn { appearance: none; font: inherit; font-weight: 700; padding: 10px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.08); color: #fff; cursor: pointer; text-decoration: none; display: inline-block; }
 .adbtn.primary { background: #f59e0b; border-color: #f59e0b; color: #1f1300; }

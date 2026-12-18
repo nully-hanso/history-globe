@@ -14,7 +14,7 @@
   <!-- index.html과 같은 방식: 번호는 tools/bump_build.py가 version.json에서 퍼뜨린다. -->
   <script async src="https://cdn.jsdelivr.net/npm/es-module-shims@1.10.1/dist/es-module-shims.js"></script>
   <script>
-    const BUILD = "2026.12.18-1";
+    const BUILD = "2026.12.18-2";
     window.HG_BUILD = BUILD;
     (function () {
       var v = '?v=' + encodeURIComponent(BUILD);
@@ -55,18 +55,18 @@
       </div>
     </section>
     <section class="adbox" id="signedOut" hidden>
-      <div class="adrow" role="tablist" aria-label="로그인 또는 새 아이디">
+      <div class="adrow" id="tabs" role="tablist" aria-label="로그인 또는 새 아이디">
         <button type="button" class="adbtn" id="tabIn" aria-pressed="true">로그인</button>
         <button type="button" class="adbtn" id="tabUp" aria-pressed="false">새 아이디 만들기</button>
       </div>
       <form class="adform" id="form" autocomplete="on" style="margin-top:14px">
-        <label>아이디 <small>(영어 소문자·숫자·밑줄 3~20자)</small>
+        <label id="uidLabel">아이디 <small id="uidHint">(영어 소문자·숫자·밑줄 3~20자)</small>
           <input id="uid" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required minlength="3" maxlength="20" pattern="[a-z0-9_]{3,20}">
         </label>
         <label>비밀번호 <small>(6자 넘게)</small>
           <input id="pw" name="password" type="password" autocomplete="current-password" required minlength="6">
         </label>
-        <p style="margin:0;color:#94a3b8;font-size:.85rem">이름·이메일·나이는 받지 않아요. 아이디와 비밀번호만 있어요.</p>
+        <p id="privacy" style="margin:0;color:#94a3b8;font-size:.85rem">이름·이메일·나이는 받지 않아요. 아이디와 비밀번호만 있어요.</p>
         <button type="submit" class="adbtn primary" id="submit">로그인</button>
         <p class="admsg" id="msg" role="status"></p>
       </form>

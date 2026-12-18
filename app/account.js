@@ -3,6 +3,8 @@
 //   비어 있으면 계정 기능은 꺼진다(enabled() = false). 비밀 키(service_role 등)는 절대 넣지 않는다.
 // - 아이디: 개인정보를 적게 받으려고 이메일 대신 아이디만 받는다. Supabase는 이메일 모양이 필요해서
 //   '아이디@idDomain'으로 바꿔 보낸다(그 주소로 메일은 가지 않는다. Supabase에서 이메일 확인을 꺼 둔다).
+// - idDomain이 비어 있으면 새 아이디 만들기는 꺼지고, 로그인은 이메일로 한다.
+//   틈틈의 세계와 같은 Supabase 프로젝트를 쓸 때가 이 경우다(가족 계정 이메일로 로그인, 2026-12-16).
 // - 관리자: Supabase의 admins 표에 있는 사람. 표에 넣는 일은 한소쌤이 Supabase 화면에서 직접 한다(supabase/README.md).
 // - 로그인 정보는 이 기기 localStorage 'historyGlobeAccount'에 둔다('hg'로 시작하지 않아 아이/어른 기록 나누기와 상관없다).
 
@@ -23,6 +25,19 @@ export function loadConfig() {
       idDomain: typeof c.idDomain === 'string' ? c.idDomain.trim().replace(/^@/, '') : '',
     }));
   return cfgP;
+}
+
+/** 새 아이디 만들기를 받나(아이디용 주소가 있을 때만) */
+export function signupOpen(cfg) {
+  return !!(cfg && cfg.idDomain);
+}
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+/** 로그인 칸에 적은 것 → Supabase에 보낼 이메일. '@'가 있으면 이메일 그대로, 없으면 아이디로 본다 */
+export function loginEmail(input, domain) {
+  const v = String(input || '').trim().toLowerCase();
+  if (v.includes('@')) return EMAIL_RE.test(v) ? v : null;
+  return idToEmail(v, domain);
 }
 
 /** 계정 기능이 켜져 있나(주소·공개 키가 있음) */
@@ -68,7 +83,7 @@ export function errorText(j, status) {
   const code = (j && (j.error_code || j.code || j.error)) || '';
   const msg = (j && (j.msg || j.message || j.error_description)) || '';
   if (code === 'user_already_exists' || /already registered/i.test(msg)) return '이미 있는 아이디예요. 다른 아이디를 써 주세요.';
-  if (code === 'invalid_credentials' || /invalid login/i.test(msg)) return '아이디나 비밀번호가 맞지 않아요.';
+  if (code === 'invalid_credentials' || /invalid login/i.test(msg)) return '아이디(이메일)나 비밀번호가 맞지 않아요.';
   if (code === 'weak_password' || /password/i.test(msg) && /least|short|weak/i.test(msg)) return '비밀번호를 더 길게 만들어 주세요(6자 넘게).';
   if (code === 'email_address_invalid') return '계정 설정의 아이디용 주소(idDomain)를 Supabase가 받지 않아요. supabase/README.md를 봐 주세요.';
   if (code === 'email_not_confirmed') return 'Supabase에서 이메일 확인을 꺼야 해요. supabase/README.md를 봐 주세요.';
@@ -126,8 +141,8 @@ export async function signUp(id, password) {
 export async function signIn(id, password) {
   const cfg = await loadConfig();
   if (!enabled(cfg)) return { ok: false, error: '계정 기능이 아직 연결되지 않았어요.' };
-  const email = idToEmail(id, cfg.idDomain);
-  if (!email) return { ok: false, error: '아이디는 영어 소문자·숫자·밑줄(_)로 3~20자예요.' };
+  const email = loginEmail(id, cfg.idDomain);
+  if (!email) return { ok: false, error: cfg.idDomain ? '아이디는 영어 소문자·숫자·밑줄(_)로 3~20자예요.' : '가족 계정 이메일을 적어 주세요.' };
   const r = await authPost(cfg, 'token?grant_type=password', { email, password });
   if (!r.ok) return { ok: false, error: errorText(r.json, r.status) };
   const s = fromAuth(r.json, id.trim().toLowerCase());

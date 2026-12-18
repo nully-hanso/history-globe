@@ -1,6 +1,6 @@
 {
-  "_about": "회원·관리자 기능 설정(supabase/README.md). 이 값들은 공개돼도 되는 값이에요(비밀 키를 넣지 마세요). 비어 있으면 계정 기능이 꺼지고, 확인 상태는 content/cards/review-state.json만 써요.",
-  "supabaseUrl": "",
-  "supabaseKey": "",
+  "_about": "회원·관리자 기능 설정(supabase/README.md). 이 값들은 공개돼도 되는 값이에요(비밀 키를 넣지 마세요). 틈틈의 세계와 같은 Supabase 프로젝트를 써요(주소·공개 키는 kids-hub/shared/cloud-config.js와 같음). idDomain이 비어 있으면 새 아이디 만들기는 꺼지고 가족 계정 이메일로 로그인해요.",
+  "supabaseUrl": "https://yoagradklsfqoomtykis.supabase.co",
+  "supabaseKey": "sb_publishable_dacKFXaxt1gMCJ_0TFRbAQ_OKO7dNBH",
   "idDomain": ""
 }
