@@ -3,7 +3,7 @@
 > 자동으로 만든 문서예요(`python3 -I tools/build_card_docs.py`). 손으로 고치지 마세요.
 > 상태는 `content/cards/review-state.json` 기준이에요. 앱에서 방금 체크한 것은 `tools/pull_checks.py`로 가져온 뒤에 여기 나와요.
 
-모든 종류 736장 · **미확인 699** · 확인함 0 · 숨김 37
+모든 종류 1036장 · **미확인 999** · 확인함 0 · 숨김 37
 
 [카드 목록으로](cards-list.md)
 
