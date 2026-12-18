@@ -1,0 +1,72 @@
+/* 지구본 화면 단순하게(2026-12-16 부모 결정 '지구본은 보는 곳, 단추는 필요할 때만'). 짝: app/compact.js
+   style.css 뒤에 읽혀 덮어쓴다. #app·#moreMenu 아이디로 한 단 세게 써서 style.css의 미디어 규칙을 이긴다.
+   위 막대는 원래대로: [문] 세계사 지구본 …… [지구본·연표·카드·퀴즈] [찾기] [⋯] (폰 세로는 아래 탭 막대) */
+
+/* ---- 1. ⋯ 메뉴: 처음으로 · 나라 이름 · 종류 다섯(#kindbar를 옮겨 옴) · 출처 · 판 번호. 줄마다 64 ----
+   길면 메뉴 안에서만 밀린다. 아래 끝 = 화면 아래(폰 세로는 아래 탭 막대 위) */
+.more-home { text-decoration: none; justify-content: flex-start; }
+.more-home .home-ico { width: 22px; height: 22px; }
+#moreMenu .more-menu {
+  width: min(280px, calc(100vw - 16px - var(--safe-l) - var(--safe-r)));
+  max-height: calc(100vh - var(--safe-t) - var(--top-gap) - 62px - var(--snav-h, var(--safe-b)));
+  max-height: calc(100dvh - var(--safe-t) - var(--top-gap) - 62px - var(--snav-h, var(--safe-b)));
+  overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y;
+}
+#moreMenu .more-item { min-height: var(--tt-tap); border-radius: var(--tt-r-cell); }
+#moreMenu .more-item + .more-item, #moreMenu .kindbar + .more-item { border-top: 1px solid var(--line); border-radius: 0; }
+#moreMenu .kindbar {
+  position: static; max-width: none; display: flex; flex-direction: column; flex-wrap: nowrap; gap: 0;
+  overflow: visible; touch-action: auto;
+}
+#moreMenu .kind-toggle { display: none; }
+#moreMenu .kindbar .kindbtn {
+  display: flex; align-items: center; width: 100%; min-height: var(--tt-tap); padding: 0 var(--tt-s2);
+  border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; color: var(--text);
+  font: 650 var(--tt-t1) var(--font); text-decoration: none; opacity: 1; text-align: left;
+}
+#moreMenu .kindbar .kindbtn:active { background: rgba(255, 216, 160, 0.12); }
+#moreMenu .kindbar .kindbtn::before { width: 12px; height: 12px; margin-right: 10px; }
+/* 켜짐·꺼짐 표시: 위의 '나라 이름' 줄(.more-state)과 같은 모양 */
+#moreMenu .kindbar .kindbtn::after {
+  content: "켜짐"; margin-left: auto; padding: 3px var(--tt-s2); border-radius: var(--tt-r-pill);
+  font-size: var(--tt-t1); color: #ffdcaa; background: rgba(255, 200, 120, 0.15);
+}
+#moreMenu .kindbar .kindbtn[aria-pressed="false"] { color: var(--text-faint); }
+#moreMenu .kindbar .kindbtn[aria-pressed="false"]::after { content: "꺼짐"; color: var(--text-faint); background: rgba(255, 255, 255, 0.06); }
+/* 연표 보기에는 지구본 종류 켜고 끄기가 없다 */
+body:has(#app.mode-list) #moreMenu .kindbar { display: none; }
+
+/* ---- 2. 그해 목록 → '목록 N ▾' 칩. 옆 창(#panel)은 원래대로 오른쪽 ---- */
+.list-chip {
+  display: none; position: absolute; left: 14px; top: 12px; z-index: 3; min-height: var(--tt-tap); padding: 0 var(--tt-s3);
+  border: 0; border-radius: var(--tt-r-pill); background: var(--hg-night-2); color: var(--hg-on-night);
+  font: 700 var(--tt-t2)/1 var(--hg-f-ui, inherit); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35); cursor: pointer; touch-action: manipulation;
+}
+.list-chip:active { background: var(--hg-night-3); }
+#app.list-folded:not(.mode-list) .list-chip { display: inline-flex; align-items: center; }
+#app.list-folded:not(.mode-list) #cards { display: none; }
+@media (orientation: landscape) and (min-height: 501px) {
+  .list-chip { top: 84px; }
+  #app:has(.readout .ro-era) .list-chip { top: 106px; }
+}
+/* ---- 3. 연도 막대: 눈금자 하나 + '넓게 보기' ---- */
+#app.compact .timeline { grid-template-columns: minmax(0, 1fr) auto; }
+#app.compact .timeline .nudge { display: none; }
+#app.compact .timeline .overview { grid-column: 1; grid-row: 1; }
+#app.compact:not(.mode-list) .timeline .detail { grid-column: 1; grid-row: 2; height: 64px; cursor: pointer; }
+#app.compact:not(.mode-list):not(.tl-wide) .timeline .overview { display: none; }
+#app.compact:not(.mode-list):not(.tl-wide) .timeline { grid-template-rows: auto; }
+#app.compact:not(.mode-list):not(.tl-wide) .timeline .detail { grid-row: 1; }
+#app.compact:not(.mode-list) .timeline .detail .knob { top: 0; left: -14px; width: 28px; height: 28px; }
+.tl-wide-btn {
+  grid-column: 2; grid-row: 1 / -1; align-self: end; min-height: var(--tt-tap); padding: 0 var(--tt-s2);
+  border: 0; border-radius: var(--tt-r-pill); background: var(--hg-night-2); color: var(--hg-on-night-soft);
+  font: 700 var(--tt-t1)/1 var(--hg-f-ui, inherit); white-space: nowrap; cursor: pointer; touch-action: manipulation;
+}
+.tl-wide-btn[aria-pressed="true"] { background: var(--hg-night-3); color: var(--hg-ju); }
+#app.compact.mode-list .tl-wide-btn { display: none; }
+#app.compact.mode-list .timeline .overview { grid-column: 1 / -1; }
+@media (max-width: 600px) { .tl-wide-btn { padding: 0 var(--tt-s1); font-size: 14px; } }
+
+/* 폰·좁은 화면에서 숨기던 .btn-label을 ⋯ 메뉴의 처음으로 줄에서는 다시 보이게 */
+.more-menu .more-home .btn-label { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; }
