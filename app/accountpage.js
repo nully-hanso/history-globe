@@ -1,5 +1,6 @@
 // 계정 화면(account.html): 로그인 / 새 아이디 만들기 / 로그아웃. 관리자면 '카드 확인하러 가기'.
-import { loadConfig, enabled, signupOpen, signIn, signUp, signOut, currentSession, cachedSession } from './account.js';
+// 틈틈의 세계와 같은 프로젝트(idDomain 비어 있음)면 로그인 칸 대신 상태만 보인다. 로그인·로그아웃은 틈틈의 세계에서 한다(2026-12-18).
+import { loadConfig, enabled, signupOpen, signIn, signUp, signOut, currentSession, cachedSession, hubStatus } from './account.js';
 
 const $ = (id) => document.getElementById(id);
 let mode = 'in';
@@ -23,22 +24,36 @@ function render(s) {
   $('adminLink').hidden = !s.admin;
 }
 
+function renderHub(s, h) {
+  $('hub').hidden = false;
+  const link = $('hubLink');
+  if (s) {
+    $('hubWho').textContent = `틈틈의 세계 가족 계정으로 로그인돼 있어요 (${s.email || s.id || '이메일 없음'})`;
+    $('hubRole').textContent = s.admin ? '관리자예요. 카드마다 확인 체크를 할 수 있어요.' : '관리자가 아니에요.';
+    link.hidden = !s.admin;
+    link.href = 'admin.html';
+    link.textContent = '카드 확인하러 가기';
+    return;
+  }
+  $('hubWho').textContent = h && h.expired ? '틈틈의 세계를 한 번 열어 주세요' : '틈틈의 세계에서 로그인해 주세요';
+  $('hubRole').textContent = h && h.expired ? '로그인이 오래돼서, 틈틈의 세계를 열면 다시 이어져요.' : '틈틈의 세계 가족 계정으로 로그인하면 여기서도 이어져요.';
+  link.hidden = false;
+  link.href = '../kids-hub/';
+  link.textContent = '틈틈의 세계 열기';
+}
+
 async function main() {
   const cfg = await loadConfig();
   if (!enabled(cfg)) { $('off').hidden = false; return; }
+  if (!signupOpen(cfg)) {
+    // 틈틈의 세계와 같은 프로젝트: 로그인 칸 없이 상태만(먼저 기억한 값으로 그리고, 관리자 여부를 다시 물어 고친다)
+    const h = await hubStatus();
+    renderHub(cachedSession(), h);
+    renderHub(await currentSession({ recheckAdmin: true }), h);
+    return;
+  }
   render(cachedSession());
   render(await currentSession({ recheckAdmin: true }));
-  if (!signupOpen(cfg)) {
-    // 틈틈의 세계와 같은 프로젝트: 새 아이디는 받지 않고 가족 계정 이메일로 로그인
-    $('tabs').hidden = true;
-    $('uidLabel').firstChild.textContent = '가족 계정 이메일 ';
-    $('uidHint').textContent = '';
-    $('uid').type = 'email';
-    $('uid').removeAttribute('pattern');
-    $('uid').removeAttribute('maxlength');
-    $('uid').autocomplete = 'username';
-    $('privacy').textContent = '틈틈의 세계와 같은 가족 계정으로 로그인해요. 새 아이디는 만들지 않아요.';
-  }
   $('tabIn').addEventListener('click', () => setMode('in'));
   $('tabUp').addEventListener('click', () => setMode('up'));
   $('form').addEventListener('submit', async (e) => {

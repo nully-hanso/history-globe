@@ -7,6 +7,10 @@
 //   틈틈의 세계와 같은 Supabase 프로젝트를 쓸 때가 이 경우다(가족 계정 이메일로 로그인, 2026-12-16).
 // - 관리자: Supabase의 admins 표에 있는 사람. 표에 넣는 일은 한소쌤이 Supabase 화면에서 직접 한다(supabase/README.md).
 // - 로그인 정보는 이 기기 localStorage 'historyGlobeAccount'에 둔다('hg'로 시작하지 않아 아이/어른 기록 나누기와 상관없다).
+// - 틈틈의 세계 로그인(2026-12-18): 같은 주소(nully-hanso.github.io)라 localStorage를 같이 쓴다. 틈틈의 세계(supabase-js v2)가
+//   'sb-<프로젝트>-auth-token'에 둔 로그인을 읽기만 해서 먼저 쓴다. 새로 받기(refresh)는 하지 않는다
+//   (받으면 refresh 토큰이 바뀌어 틈틈의 세계 쪽 로그인이 풀린다). 만료됐으면 틈틈의 세계를 한 번 열어 달라고 안내한다.
+//   관리자인지는 'historyGlobeHubAdmin' {uid, admin}에 따로 기억한다(틈틈의 세계 칸에는 절대 쓰지 않는다).
 
 import { versioned } from './config.js';
 
@@ -14,6 +18,7 @@ const KEY = 'historyGlobeAccount';
 export const ID_RE = /^[a-z0-9_]{3,20}$/;
 
 let cfgP = null;
+let cfgNow = null; // 읽은 설정(cachedSession이 기다리지 않고 쓴다)
 /** 설정 읽기(한 번). 못 읽으면 꺼진 설정 */
 export function loadConfig() {
   cfgP ||= fetch(versioned('app/account-config.json'))
@@ -23,7 +28,8 @@ export function loadConfig() {
       url: typeof c.supabaseUrl === 'string' ? c.supabaseUrl.trim().replace(/\/+$/, '') : '',
       key: typeof c.supabaseKey === 'string' ? c.supabaseKey.trim() : '',
       idDomain: typeof c.idDomain === 'string' ? c.idDomain.trim().replace(/^@/, '') : '',
-    }));
+    }))
+    .then((c) => (cfgNow = c));
   return cfgP;
 }
 
@@ -50,6 +56,46 @@ export function idToEmail(id, domain) {
   const v = String(id || '').trim().toLowerCase();
   if (!ID_RE.test(v) || !domain) return null;
   return `${v}@${domain}`;
+}
+
+/** supabase-js v2 기본 저장 칸 이름: 'sb-' + 주소 첫 마디 + '-auth-token' */
+export function hubKey(url) {
+  const m = /^https:\/\/([^./]+)\./.exec(String(url || ''));
+  return m ? `sb-${m[1]}-auth-token` : null;
+}
+
+/**
+ * 틈틈의 세계 로그인 글(JSON) → 이 앱의 로그인 모양 { hub, id, email, uid, access, exp, admin }.
+ * 만료(60초 안 남음 포함)면 { hub: true, expired: true, email }. 없거나 깨졌으면 null.
+ */
+export function parseHub(raw, now = Date.now()) {
+  let j;
+  try { j = JSON.parse(raw || 'null'); } catch (e) { return null; }
+  if (!j || typeof j.access_token !== 'string' || !j.access_token || !j.user || typeof j.user.id !== 'string') return null;
+  const email = typeof j.user.email === 'string' ? j.user.email : '';
+  const exp = Number(j.expires_at) * 1000;
+  if (!(exp > now + 60_000)) return { hub: true, expired: true, email };
+  return { hub: true, id: email, email, uid: j.user.id, access: j.access_token, exp, admin: false };
+}
+
+const HUB_ADMIN = 'historyGlobeHubAdmin';
+function readHub(cfg) {
+  const k = cfg && hubKey(cfg.url);
+  let raw = null;
+  try { raw = k && localStorage.getItem(k); } catch (e) { /* 저장소 없음 */ }
+  const h = parseHub(raw);
+  if (h && !h.expired) {
+    try {
+      const a = JSON.parse(localStorage.getItem(HUB_ADMIN) || 'null');
+      if (a && a.uid === h.uid) h.admin = !!a.admin;
+    } catch (e) { /* 기억 없음 */ }
+  }
+  return h;
+}
+/** 틈틈의 세계 로그인 상태(만료 포함, 네트워크 없이). 계정 화면 안내용 */
+export async function hubStatus() {
+  const cfg = await loadConfig();
+  return enabled(cfg) ? readHub(cfg) : null;
 }
 
 function readSession() {
@@ -167,6 +213,19 @@ export async function signOut() {
 export async function currentSession(o = {}) {
   const cfg = await loadConfig();
   if (!enabled(cfg)) return null;
+  const h = readHub(cfg);
+  if (h && !h.expired) {
+    let known = false;
+    try { known = (JSON.parse(localStorage.getItem(HUB_ADMIN) || 'null') || {}).uid === h.uid; } catch (e) { /* 없음 */ }
+    if (!known || o.recheckAdmin) {
+      const admin = await askAdmin(cfg, h);
+      const changed = admin !== h.admin;
+      h.admin = admin;
+      try { localStorage.setItem(HUB_ADMIN, JSON.stringify({ uid: h.uid, admin })); } catch (e) { /* 이번 화면에서만 */ }
+      if (changed) listeners.forEach((f) => { try { f(h); } catch (e) { /* 다른 화면 오류는 무시 */ } });
+    }
+    return h;
+  }
   let s = readSession();
   if (!s || !s.refresh) return null;
   if (Date.now() > s.exp - 60_000) {
@@ -187,5 +246,8 @@ export async function currentSession(o = {}) {
   return s;
 }
 
-/** 저장된 로그인(네트워크 없이, 화면 첫 그리기용) */
-export function cachedSession() { return readSession(); }
+/** 저장된 로그인(네트워크 없이, 화면 첫 그리기용). 틈틈의 세계 로그인이 살아 있으면 그것 */
+export function cachedSession() {
+  const h = readHub(cfgNow);
+  return h && !h.expired ? h : readSession();
+}

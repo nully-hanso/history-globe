@@ -1,15 +1,30 @@
 // 지구본 화면 단순하게(2026-12-16 부모 결정 '지구본은 보는 곳, 단추는 필요할 때만'). 짝: app/compact.css
 // 새 기능을 만들지 않고 있던 요소를 옮기기만 한다. 옮겨도 main.js·shell.js·eventbar.js가 붙인 핸들러는 그대로 따라간다.
 // main.js가 맨 먼저 import한다: main.js 본문보다 먼저 돌고, #kindbar·#cards 속은 나중에 main.js가 채운다.
+import { currentSession, cachedSession, onAccountChange } from './account.js';
+import { lineIcon } from './lineicon.js';
+
 const $ = (id) => document.getElementById(id);
 const app = $('app'), panel = $('panel'), cards = $('cards');
 app.classList.add('compact');
 
-// 1. ⋯ 메뉴: 처음으로 → 나라 이름 → 종류 다섯(#kindbar 통째로, '보이기' 단추는 CSS로 숨김) → 출처 → 판 번호
+// 1. ⋯ 메뉴: 처음으로 → 나라 이름 → 종류 다섯(#kindbar 통째로, '보이기' 단추는 CSS로 숨김) → 카드 확인(관리자만) → 출처 → 판 번호
 const home = document.querySelector('a.home-btn');
 home.className = 'more-item more-home';
 document.querySelector('.more-menu').prepend(home);
 $('moreLabels').after($('kindbar'));
+// 관리자에게만 '카드 확인'(2026-12-18). 로그인이 없으면 Supabase에 묻지 않고, 관리자 여부는 기억해 둔 값을 쓴다(account.js)
+const checkLink = document.createElement('a');
+checkLink.className = 'more-item more-home';
+checkLink.href = 'admin.html';
+checkLink.hidden = true;
+const checkLabel = document.createElement('span');
+checkLabel.textContent = '카드 확인';
+checkLink.append(lineIcon('check', false, 'home-ico'), checkLabel);
+$('moreSheet').before(checkLink);
+const showCheck = (s) => { checkLink.hidden = !(s && s.admin); };
+currentSession().then(showCheck).catch(() => {});
+onAccountChange(() => showCheck(cachedSession()));
 
 // 2. 그해 목록: 무언가를 고르면 '목록 N ▾' 칩 하나로 접고(옆 창은 오른쪽 그대로), 칩을 누르면 다시 편다.
 // 다시 펼 때는 고른 것이 든 무리만 열고 나머지 무리는 닫는다(eventbar.js의 무리 제목 접기를 그대로 눌러서. 접힌 상태 기억도 같이)
