@@ -35,9 +35,9 @@
         "caption": "단군",
         "license": "own",
         "face": [
-          0.508,
-          0.244,
-          0.16
+          0.794,
+          0.325,
+          0.278
         ],
         "use": [
           "gallery",
@@ -115,9 +115,9 @@
         "caption": "주몽",
         "license": "own",
         "face": [
-          0.502,
+          0.286,
           0.241,
-          0.125
+          0.192
         ],
         "use": [
           "gallery",
@@ -191,9 +191,9 @@
         "caption": "온조",
         "license": "own",
         "face": [
-          0.508,
-          0.332,
-          0.199
+          0.782,
+          0.233,
+          0.185
         ],
         "use": [
           "gallery",
@@ -272,9 +272,9 @@
         "caption": "박혁거세",
         "license": "own",
         "face": [
-          0.637,
-          0.362,
-          0.144
+          0.327,
+          0.261,
+          0.173
         ],
         "use": [
           "gallery",
@@ -352,9 +352,9 @@
         "caption": "근초고왕",
         "license": "own",
         "face": [
-          0.507,
-          0.227,
-          0.135
+          0.728,
+          0.348,
+          0.253
         ],
         "use": [
           "gallery",
@@ -432,9 +432,9 @@
         "caption": "김수로왕",
         "license": "own",
         "face": [
-          0.502,
-          0.336,
-          0.218
+          0.294,
+          0.268,
+          0.252
         ],
         "use": [
           "gallery",
@@ -507,9 +507,9 @@
         "caption": "장수왕",
         "license": "own",
         "face": [
-          0.506,
-          0.319,
-          0.209
+          0.774,
+          0.247,
+          0.198
         ],
         "use": [
           "gallery",
@@ -599,9 +599,9 @@
         "caption": "광개토 대왕",
         "license": "own",
         "face": [
-          0.58,
-          0.258,
-          0.109
+          0.331,
+          0.226,
+          0.135
         ],
         "use": [
           "gallery",
@@ -680,9 +680,9 @@
         "caption": "이사부",
         "license": "own",
         "face": [
-          0.51,
-          0.24,
-          0.112
+          0.769,
+          0.285,
+          0.272
         ],
         "use": [
           "gallery",
@@ -761,9 +761,9 @@
         "caption": "백결 선생",
         "license": "own",
         "face": [
-          0.503,
-          0.212,
-          0.138
+          0.282,
+          0.261,
+          0.26
         ],
         "use": [
           "gallery",
@@ -836,9 +836,9 @@
         "caption": "을지문덕",
         "license": "own",
         "face": [
-          0.502,
-          0.251,
-          0.137
+          0.778,
+          0.274,
+          0.158
         ],
         "use": [
           "gallery",
@@ -913,9 +913,9 @@
         "caption": "진흥왕",
         "license": "own",
         "face": [
-          0.506,
-          0.295,
-          0.166
+          0.343,
+          0.275,
+          0.15
         ],
         "use": [
           "gallery",
@@ -1001,9 +1001,9 @@
         "caption": "우륵",
         "license": "own",
         "face": [
-          0.511,
-          0.288,
-          0.187
+          0.806,
+          0.371,
+          0.245
         ],
         "use": [
           "gallery",
@@ -1077,9 +1077,9 @@
         "caption": "무령왕",
         "license": "own",
         "face": [
-          0.502,
-          0.28,
-          0.175
+          0.293,
+          0.241,
+          0.22
         ],
         "use": [
           "gallery",
@@ -1152,9 +1152,9 @@
         "caption": "선덕 여왕",
         "license": "own",
         "face": [
-          0.503,
-          0.301,
-          0.148
+          0.753,
+          0.224,
+          0.133
         ],
         "use": [
           "gallery",
@@ -1241,9 +1241,9 @@
         "caption": "태종 무열왕",
         "license": "own",
         "face": [
-          0.496,
-          0.316,
-          0.168
+          0.335,
+          0.264,
+          0.14
         ],
         "use": [
           "gallery",
@@ -1334,9 +1334,9 @@
         "caption": "의자왕",
         "license": "own",
         "face": [
-          0.503,
-          0.277,
-          0.173
+          0.816,
+          0.287,
+          0.285
         ],
         "use": [
           "gallery",
@@ -1432,9 +1432,9 @@
         "caption": "계백",
         "license": "own",
         "face": [
-          0.492,
-          0.268,
-          0.103
+          0.232,
+          0.259,
+          0.237
         ],
         "use": [
           "gallery",
@@ -1513,9 +1513,9 @@
         "caption": "관창",
         "license": "own",
         "face": [
-          0.496,
-          0.303,
-          0.131
+          0.81,
+          0.25,
+          0.12
         ],
         "use": [
           "gallery",
@@ -1598,9 +1598,9 @@
         "caption": "김유신",
         "license": "own",
         "face": [
-          0.513,
-          0.193,
-          0.092
+          0.345,
+          0.248,
+          0.177
         ],
         "use": [
           "gallery",
@@ -1688,9 +1688,9 @@
         "caption": "문무왕",
         "license": "own",
         "face": [
-          0.504,
-          0.282,
-          0.164
+          0.89,
+          0.4,
+          0.18
         ],
         "use": [
           "gallery",
@@ -1778,9 +1778,9 @@
         "caption": "원효",
         "license": "own",
         "face": [
-          0.504,
-          0.264,
-          0.239
+          0.263,
+          0.282,
+          0.233
         ],
         "use": [
           "gallery",
@@ -1859,9 +1859,9 @@
         "caption": "혜초",
         "license": "own",
         "face": [
-          0.52,
-          0.224,
-          0.109
+          0.75,
+          0.4,
+          0.1
         ],
         "use": [
           "gallery",
@@ -1948,9 +1948,9 @@
         "caption": "의상",
         "license": "own",
         "face": [
-          0.454,
-          0.235,
-          0.127
+          0.306,
+          0.17,
+          0.182
         ],
         "use": [
           "gallery",
@@ -2029,9 +2029,9 @@
         "caption": "설총",
         "license": "own",
         "face": [
-          0.492,
-          0.227,
-          0.157
+          0.775,
+          0.376,
+          0.263
         ],
         "use": [
           "gallery",
@@ -2105,9 +2105,9 @@
         "caption": "김대성",
         "license": "own",
         "face": [
-          0.512,
-          0.332,
-          0.227
+          0.307,
+          0.363,
+          0.213
         ],
         "use": [
           "gallery",
@@ -2180,9 +2180,9 @@
         "caption": "대조영",
         "license": "own",
         "face": [
-          0.51,
-          0.307,
-          0.141
+          0.791,
+          0.374,
+          0.172
         ],
         "use": [
           "gallery",
@@ -2264,9 +2264,9 @@
         "caption": "장보고",
         "license": "own",
         "face": [
-          0.506,
-          0.203,
-          0.133
+          0.325,
+          0.204,
+          0.197
         ],
         "use": [
           "gallery",
@@ -2340,9 +2340,9 @@
         "caption": "최치원",
         "license": "own",
         "face": [
-          0.504,
-          0.21,
-          0.136
+          0.828,
+          0.456,
+          0.255
         ],
         "use": [
           "gallery",
@@ -2435,9 +2435,9 @@
         "caption": "왕건",
         "license": "own",
         "face": [
-          0.507,
-          0.272,
-          0.184
+          0.293,
+          0.224,
+          0.203
         ],
         "use": [
           "gallery",
@@ -2515,9 +2515,9 @@
         "caption": "서희",
         "license": "own",
         "face": [
-          0.499,
-          0.256,
-          0.183
+          0.75,
+          0.23,
+          0.12
         ],
         "use": [
           "gallery",
@@ -2595,9 +2595,9 @@
         "caption": "강감찬",
         "license": "own",
         "face": [
-          0.504,
-          0.36,
-          0.202
+          0.37,
+          0.26,
+          0.283
         ],
         "use": [
           "gallery",
@@ -2693,9 +2693,9 @@
         "caption": "최충",
         "license": "own",
         "face": [
-          0.53,
-          0.353,
-          0.215
+          0.818,
+          0.292,
+          0.257
         ],
         "use": [
           "gallery",
@@ -2768,9 +2768,9 @@
         "caption": "윤관",
         "license": "own",
         "face": [
-          0.526,
-          0.245,
-          0.098
+          0.278,
+          0.273,
+          0.202
         ],
         "use": [
           "gallery",
@@ -2862,9 +2862,9 @@
         "caption": "정중부",
         "license": "own",
         "face": [
-          0.485,
-          0.25,
-          0.154
+          0.781,
+          0.239,
+          0.248
         ],
         "use": [
           "gallery",
@@ -2946,9 +2946,9 @@
         "caption": "김부식",
         "license": "own",
         "face": [
-          0.503,
-          0.265,
-          0.182
+          0.329,
+          0.22,
+          0.168
         ],
         "use": [
           "gallery",
@@ -3044,9 +3044,9 @@
         "caption": "이규보",
         "license": "own",
         "face": [
-          0.507,
-          0.318,
-          0.175
+          0.815,
+          0.474,
+          0.31
         ],
         "use": [
           "gallery",
@@ -3116,9 +3116,9 @@
         "caption": "강좌칠현",
         "license": "own",
         "face": [
-          0.658,
-          0.333,
-          0.1
+          0.481,
+          0.589,
+          0.082
         ],
         "use": [
           "gallery",
@@ -3228,9 +3228,9 @@
         "caption": "지눌",
         "license": "own",
         "face": [
-          0.501,
-          0.224,
-          0.165
+          0.792,
+          0.185,
+          0.202
         ],
         "use": [
           "gallery",
@@ -3325,9 +3325,9 @@
         "caption": "의천",
         "license": "own",
         "face": [
-          0.508,
-          0.26,
-          0.184
+          0.333,
+          0.168,
+          0.15
         ],
         "use": [
           "gallery",
@@ -3406,9 +3406,9 @@
         "caption": "김윤후",
         "license": "own",
         "face": [
-          0.505,
-          0.22,
-          0.176
+          0.74,
+          0.264,
+          0.227
         ],
         "use": [
           "gallery",
@@ -3487,9 +3487,9 @@
         "caption": "일연",
         "license": "own",
         "face": [
-          0.504,
-          0.231,
-          0.198
+          0.286,
+          0.3,
+          0.2
         ],
         "use": [
           "gallery",
@@ -20242,7 +20242,30 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/korea/people/p-gwanghaegun.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 그림"
+        },
+        "after": true,
+        "caption": "광해군",
+        "license": "own",
+        "face": [
+          0.268,
+          0.294,
+          0.235
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "n-joseon",
@@ -21494,7 +21517,30 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/korea/people/p-yejong.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 그림"
+        },
+        "after": true,
+        "caption": "예종",
+        "license": "own",
+        "face": [
+          0.78,
+          0.461,
+          0.237
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "n-joseon",
@@ -21560,7 +21606,30 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/korea/people/p-seongjong.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 그림"
+        },
+        "after": true,
+        "caption": "성종",
+        "license": "own",
+        "face": [
+          0.408,
+          0.226,
+          0.177
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "n-joseon",
@@ -21621,7 +21690,30 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/korea/people/p-yeonsangun.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 그림"
+        },
+        "after": true,
+        "caption": "연산군",
+        "license": "own",
+        "face": [
+          0.723,
+          0.27,
+          0.203
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "n-joseon",
@@ -21687,7 +21779,30 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/korea/people/p-jungjong.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 그림"
+        },
+        "after": true,
+        "caption": "중종",
+        "license": "own",
+        "face": [
+          0.276,
+          0.299,
+          0.175
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "n-joseon",
@@ -21744,7 +21859,30 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/korea/people/p-injong.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 그림"
+        },
+        "after": true,
+        "caption": "인종",
+        "license": "own",
+        "face": [
+          0.784,
+          0.33,
+          0.285
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "n-joseon",
@@ -21809,7 +21947,30 @@
         "to": "p-im-kkeokjeong"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/korea/people/p-myeongjong.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 그림"
+        },
+        "after": true,
+        "caption": "명종",
+        "license": "own",
+        "face": [
+          0.262,
+          0.33,
+          0.263
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "n-joseon",
@@ -21875,7 +22036,30 @@
         "to": "p-i-sunsin"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/korea/people/p-seonjo.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 그림"
+        },
+        "after": true,
+        "caption": "선조",
+        "license": "own",
+        "face": [
+          0.765,
+          0.254,
+          0.213
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "n-joseon",
@@ -21950,7 +22134,30 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/korea/people/p-injo.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 그림"
+        },
+        "after": true,
+        "caption": "인조",
+        "license": "own",
+        "face": [
+          0.264,
+          0.344,
+          0.298
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "n-joseon",
@@ -22025,7 +22232,30 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/korea/people/p-hyojong.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 그림"
+        },
+        "after": true,
+        "caption": "효종",
+        "license": "own",
+        "face": [
+          0.357,
+          0.185,
+          0.143
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "n-joseon",
@@ -22095,7 +22325,30 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/korea/people/p-hyeonjong.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 그림"
+        },
+        "after": true,
+        "caption": "현종",
+        "license": "own",
+        "face": [
+          0.776,
+          0.253,
+          0.235
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "n-joseon",
@@ -22156,7 +22409,30 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/korea/people/p-sukjong.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 그림"
+        },
+        "after": true,
+        "caption": "숙종",
+        "license": "own",
+        "face": [
+          0.27,
+          0.243,
+          0.177
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "n-joseon",
@@ -22222,7 +22498,30 @@
         "to": "p-yeongjo"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/korea/people/p-gyeongjong.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 그림"
+        },
+        "after": true,
+        "caption": "경종",
+        "license": "own",
+        "face": [
+          0.742,
+          0.368,
+          0.217
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "n-joseon",
@@ -22288,7 +22587,30 @@
         "to": "e-hongkyeongnae-1811"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/korea/people/p-sunjo.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 그림"
+        },
+        "after": true,
+        "caption": "순조",
+        "license": "own",
+        "face": [
+          0.306,
+          0.438,
+          0.218
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "n-joseon",
@@ -22357,7 +22679,30 @@
         "to": "p-gim-daegeon"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/korea/people/p-heonjong.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 그림"
+        },
+        "after": true,
+        "caption": "헌종",
+        "license": "own",
+        "face": [
+          0.498,
+          0.239,
+          0.182
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "n-joseon",
@@ -22491,7 +22836,30 @@
         "to": "e-hanil-1910"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/korea/people/p-sunjong.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 그림"
+        },
+        "after": true,
+        "caption": "순종",
+        "license": "own",
+        "face": [
+          0.733,
+          0.354,
+          0.237
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "n-korean-empire",
@@ -22566,7 +22934,30 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/korea/people/p-gim-sangheon.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 그림"
+        },
+        "after": true,
+        "caption": "김상헌",
+        "license": "own",
+        "face": [
+          0.29,
+          0.285,
+          0.203
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "e-byeongja-1636",
