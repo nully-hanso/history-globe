@@ -175,7 +175,7 @@ content/cards/heritage.json    세계유산 표시(카드 id → 등재 사실, 
 - `content/cards/review-state.json` = `{ "checked": { 카드 id: { "at": 시각 } }, "hide": { 카드 id: "뺀 까닭" } }`.
 - **숨김**: 화면에서 뺄 카드. `hide`에 적거나, 카드에 `hide:`로 시작하는 꼬리표(예: `hide:priority`, 카드 개선 6단계에서 뺀 인물)를 단다. 둘 중 하나면 숨긴다. 빌드가 `data/cards.json`과 옛 형식 파일의 `reviewed`를 `false`로 써서 화면에서 뺀다(`?dev=1`에서는 '숨김' 배지로 보임). 카드 원본의 `reviewed: false`로는 더 이상 숨겨지지 않는다.
 - **확인(checked)**: 한소쌤이 관리자 화면에서 체크한 카드. 화면은 `app/checks.js`가 이 파일 위에 Supabase `card_checks` 표를 덮어 읽는다. 확인 안 된 카드는 모두 **'미확인'** 표시(귤색)와 함께 보인다. 확인은 화면에 보이는지와 상관없다.
-- 체크는 관리자만 한다: `admin.html`(목록), 카드 크게 보기·카드 도감·지구본 옆 창의 '확인했어요' 단추. 계정은 `account.html`, 연결은 `supabase/README.md`.
+- 체크는 관리자만 한다: `admin.html`(목록), 카드 크게 보기·카드 도감·지구본 옆 창의 '확인했어요' 단추. 로그인은 틈틈의 세계에서 하고 지구본은 그 로그인을 읽기만 한다(`app/account.js`, 2026-12-18). 관리자에게만 지구본 ⋯ 메뉴에 '카드 확인'. 상태는 `account.html`, 연결은 `supabase/README.md`.
 - 저장소로 가져오기: `tools/pull_checks.py` → `tools/build_card_docs.py`(카드 목록 `content/review/cards-list.md`, 내용 `content/review/cards-content-*.md`). GitHub Actions '확인 체크 가져오기'가 둘을 함께 돌린다.
 - Claude 세션은 `checked`를 손으로 채우지 않는다(한소쌤이 직접 확인했다는 뜻이라서).
 
