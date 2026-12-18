@@ -222,6 +222,8 @@ def legacy_files(cards, by):
     for c in cards:
         if c["type"] != "nation" or not c.get("iso"):
             continue
+        if "quiz:hold" in (c.get("tags") or []):  # 퀴즈에 아직 넣지 않은 나라(app/quizcards.js와 같게)
+            continue
         cwh = c.get("where") or {}
         d = {"iso": c["iso"], "name_ko": c["name_ko"], "capital_ko": c.get("capital_ko"),
              "kid_text": c["kid_text"], "center": [cwh.get("lat"), cwh.get("lng")]}
