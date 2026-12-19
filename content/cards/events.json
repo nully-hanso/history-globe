@@ -182,8 +182,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-salsu-612/main.webp",
+        "src": "app/img/e-salsu-612/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "살수 대첩",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-salsu-612/main.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -3948,8 +3964,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-pyeongyang-371/main.webp",
+        "src": "app/img/e-pyeongyang-371/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "평양성 전투",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-pyeongyang-371/main.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -4070,8 +4102,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-usanguk-512/main.webp",
+        "src": "app/img/e-usanguk-512/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "우산국 복속",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-usanguk-512/main.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -4314,8 +4362,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-hwangsanbeol-660/main.webp",
+        "src": "app/img/e-hwangsanbeol-660/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "황산벌 싸움",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-hwangsanbeol-660/main.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -4595,8 +4659,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-seohui-talk-993/main.webp",
+        "src": "app/img/e-seohui-talk-993/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "서희의 담판",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-seohui-talk-993/main.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -4661,8 +4741,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-gwiju-1019/main.webp",
+        "src": "app/img/e-gwiju-1019/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "귀주 대첩",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-gwiju-1019/main.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -4855,8 +4951,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-mushin-1170/main.webp",
+        "src": "app/img/e-mushin-1170/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "무신 정변",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-mushin-1170/main.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -5141,8 +5253,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-hongsan-1376/main.webp",
+        "src": "app/img/e-hongsan-1376/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "홍산 대첩",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-hongsan-1376/main.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -5281,8 +5409,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-jinpo-1380/main.webp",
+        "src": "app/img/e-jinpo-1380/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "진포 대첩",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-jinpo-1380/main.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -5341,8 +5485,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-wihwado-1388/main.webp",
+        "src": "app/img/e-wihwado-1388/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "위화도 회군",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-wihwado-1388/main.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -5401,8 +5561,24 @@
     ],
     "images": [
       {
-        "src": "app/img/p-taejo/main.webp",
+        "src": "app/img/e-joseon-founding-1392/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "조선 건국",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/p-taejo/main.webp",
+        "main": false,
         "kind": "portrait",
         "made": {
           "year": null,
@@ -5485,8 +5661,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-first-princes-1398/main.webp",
+        "src": "app/img/e-first-princes-1398/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "제1차 왕자의 난",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-first-princes-1398/main.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -5541,8 +5733,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-daemado-1419/main.webp",
+        "src": "app/img/e-daemado-1419/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "대마도 정벌",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-daemado-1419/main.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -5663,8 +5871,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-gyeyu-1453/main.webp",
+        "src": "app/img/e-gyeyu-1453/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "계유정난",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-gyeyu-1453/main.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -6635,8 +6859,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-jeju-famine-1795/main.webp",
+        "src": "app/img/e-jeju-famine-1795/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "제주 흉년과 김만덕의 구호",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-jeju-famine-1795/main.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
