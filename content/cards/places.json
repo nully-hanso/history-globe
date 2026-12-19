@@ -28,8 +28,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/cheomseongdae.webp",
+        "src": "app/img/l-cheomseongdae/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "첨성대",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/cheomseongdae.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -102,8 +118,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/dabotap.webp",
+        "src": "app/img/l-dabotap/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "다보탑",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/dabotap.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -171,8 +203,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/stbasil.webp",
+        "src": "app/img/l-stbasil/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "성 바실리 대성당",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/stbasil.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -243,8 +291,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/notredame.webp",
+        "src": "app/img/l-notredame/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "노트르담 대성당",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/notredame.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -315,8 +379,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/giza-pyramid.webp",
+        "src": "app/img/l-giza-pyramid/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "기자의 대피라미드",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/giza-pyramid.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -389,8 +469,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/great-wall.webp",
+        "src": "app/img/l-great-wall/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "만리장성",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/great-wall.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -459,8 +555,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/terracotta-army.webp",
+        "src": "app/img/l-terracotta-army/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "진시황의 병마용",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/terracotta-army.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -533,8 +645,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/forbidden-city.webp",
+        "src": "app/img/l-forbidden-city/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "자금성",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/forbidden-city.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -609,8 +737,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/colosseum.webp",
+        "src": "app/img/l-colosseum/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "콜로세움",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/colosseum.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -683,8 +827,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/pisa-tower.webp",
+        "src": "app/img/l-pisa-tower/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "피사의 사탑",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/pisa-tower.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -751,8 +911,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/parthenon.webp",
+        "src": "app/img/l-parthenon/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "파르테논 신전",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/parthenon.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -817,8 +993,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/eiffel-tower.webp",
+        "src": "app/img/l-eiffel-tower/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "에펠탑",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/eiffel-tower.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -887,8 +1079,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/big-ben.webp",
+        "src": "app/img/l-big-ben/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "빅벤",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/big-ben.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -955,8 +1163,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/stonehenge.webp",
+        "src": "app/img/l-stonehenge/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "스톤헨지",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/stonehenge.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -1023,8 +1247,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/statue-of-liberty.webp",
+        "src": "app/img/l-statue-of-liberty/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "자유의 여신상",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/statue-of-liberty.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -1091,8 +1331,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/golden-gate.webp",
+        "src": "app/img/l-golden-gate/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "금문교",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/golden-gate.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -1159,8 +1415,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/empire-state.webp",
+        "src": "app/img/l-empire-state/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "엠파이어 스테이트 빌딩",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/empire-state.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -1223,8 +1495,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/taj-mahal.webp",
+        "src": "app/img/l-taj-mahal/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "타지마할",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/taj-mahal.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -1287,8 +1575,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/angkor-wat.webp",
+        "src": "app/img/l-angkor-wat/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "앙코르 와트",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/angkor-wat.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -1355,8 +1659,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/sydney-opera.webp",
+        "src": "app/img/l-sydney-opera/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "시드니 오페라 하우스",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/sydney-opera.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -1423,8 +1743,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/machu-picchu.webp",
+        "src": "app/img/l-machu-picchu/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "마추픽추",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/machu-picchu.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -1491,8 +1827,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/moai.webp",
+        "src": "app/img/l-moai/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "모아이 석상",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/moai.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -1559,8 +1911,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/sagrada-familia.webp",
+        "src": "app/img/l-sagrada-familia/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "사그라다 파밀리아",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/sagrada-familia.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -1627,8 +1995,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/brandenburg-gate.webp",
+        "src": "app/img/l-brandenburg-gate/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "브란덴부르크 문",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/brandenburg-gate.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -1695,8 +2079,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/christ-redeemer.webp",
+        "src": "app/img/l-christ-redeemer/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "구세주 그리스도상(리우데자네이루)",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/christ-redeemer.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -1759,8 +2159,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/panama-canal.webp",
+        "src": "app/img/l-panama-canal/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "파나마 운하",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/panama-canal.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -1844,8 +2260,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/bulguksa.webp",
+        "src": "app/img/l-bulguksa/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "불국사",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/bulguksa.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -1927,8 +2359,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/gyeongbokgung.webp",
+        "src": "app/img/l-gyeongbokgung/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "경복궁",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/gyeongbokgung.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -1999,8 +2447,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/hwaseong.webp",
+        "src": "app/img/l-hwaseong/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "수원 화성",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/hwaseong.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -2075,8 +2539,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/namsan-tower.webp",
+        "src": "app/img/l-namsan-tower/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "N서울타워",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/namsan-tower.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -2145,8 +2625,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/lotte-tower.webp",
+        "src": "app/img/l-lotte-tower/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "롯데월드타워",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/lotte-tower.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -2211,8 +2707,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/tokyo-skytree.webp",
+        "src": "app/img/l-tokyo-skytree/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "도쿄 스카이트리",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/tokyo-skytree.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -2283,8 +2795,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/petra.webp",
+        "src": "app/img/l-petra/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "페트라",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/petra.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -2347,8 +2875,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/burj-khalifa.webp",
+        "src": "app/img/l-burj-khalifa/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "부르즈 할리파",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/burj-khalifa.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -2415,8 +2959,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/petronas-towers.webp",
+        "src": "app/img/l-petronas-towers/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "페트로나스 트윈 타워",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/petronas-towers.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -2479,8 +3039,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/marina-bay-sands.webp",
+        "src": "app/img/l-marina-bay-sands/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "마리나 베이 샌즈",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/marina-bay-sands.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -2547,8 +3123,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/hagia-sophia.webp",
+        "src": "app/img/l-hagia-sophia/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "아야 소피아",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/hagia-sophia.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -2610,8 +3202,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/cappadocia.webp",
+        "src": "app/img/l-cappadocia/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "카파도키아",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/cappadocia.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -2674,8 +3282,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/persepolis.webp",
+        "src": "app/img/l-persepolis/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "페르세폴리스",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/persepolis.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -2738,8 +3362,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/ziggurat-of-ur.webp",
+        "src": "app/img/l-ziggurat-of-ur/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "우르의 지구라트",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/ziggurat-of-ur.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -2806,8 +3446,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/abu-simbel.webp",
+        "src": "app/img/l-abu-simbel/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "아부심벨 신전",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/abu-simbel.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -2873,8 +3529,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/kilimanjaro.webp",
+        "src": "app/img/l-kilimanjaro/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "킬리만자로산",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/kilimanjaro.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -2936,8 +3608,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/victoria-falls.webp",
+        "src": "app/img/l-victoria-falls/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "빅토리아 폭포",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/victoria-falls.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -2999,8 +3687,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/sahara.webp",
+        "src": "app/img/l-sahara/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "사하라 사막",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/sahara.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -3062,8 +3766,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/table-mountain.webp",
+        "src": "app/img/l-table-mountain/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "테이블 마운틴",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/table-mountain.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -3125,8 +3845,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/uluru.webp",
+        "src": "app/img/l-uluru/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "울루루",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/uluru.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -3192,8 +3928,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/great-barrier-reef.webp",
+        "src": "app/img/l-great-barrier-reef/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "그레이트 배리어 리프",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/great-barrier-reef.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -3255,8 +4007,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/milford-sound.webp",
+        "src": "app/img/l-milford-sound/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "밀퍼드 사운드",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/milford-sound.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -3318,8 +4086,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/grand-canyon.webp",
+        "src": "app/img/l-grand-canyon/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "그랜드 캐니언",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/grand-canyon.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -3385,8 +4169,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/niagara-falls.webp",
+        "src": "app/img/l-niagara-falls/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "나이아가라 폭포",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/niagara-falls.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -3448,8 +4248,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/iguazu-falls.webp",
+        "src": "app/img/l-iguazu-falls/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "이구아수 폭포",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/iguazu-falls.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -3507,8 +4323,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/everest.webp",
+        "src": "app/img/l-everest/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "에베레스트산",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/everest.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -3566,8 +4398,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/mount-fuji.webp",
+        "src": "app/img/l-mount-fuji/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "후지산",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/mount-fuji.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -3629,8 +4477,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/baekdusan.webp",
+        "src": "app/img/l-baekdusan/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "백두산",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/baekdusan.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -3692,8 +4556,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/ha-long-bay.webp",
+        "src": "app/img/l-ha-long-bay/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "하롱베이",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/ha-long-bay.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -3755,8 +4635,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/matterhorn.webp",
+        "src": "app/img/l-matterhorn/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "마터호른",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/matterhorn.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -3823,8 +4719,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/taipei-101.webp",
+        "src": "app/img/l-taipei-101/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "타이베이 101",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/taipei-101.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -3895,8 +4807,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/banaue-rice-terraces.webp",
+        "src": "app/img/l-banaue-rice-terraces/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "바나우에 계단식 논",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/banaue-rice-terraces.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -3971,8 +4899,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/hue-imperial-city.webp",
+        "src": "app/img/l-hue-imperial-city/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "후에 황성(응우옌 왕조 궁궐)",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/hue-imperial-city.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -4039,8 +4983,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/wat-arun.webp",
+        "src": "app/img/l-wat-arun/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "왓 아룬(새벽 사원)",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/wat-arun.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -4107,8 +5067,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/borobudur.webp",
+        "src": "app/img/l-borobudur/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "보로부두르 사원",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/borobudur.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -4175,8 +5151,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/bagan.webp",
+        "src": "app/img/l-bagan/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "바간의 탑들",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/bagan.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -4239,8 +5231,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/great-sphinx.webp",
+        "src": "app/img/l-great-sphinx/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "기자의 대스핑크스",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/great-sphinx.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -4307,8 +5315,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/chichen-itza.webp",
+        "src": "app/img/l-chichen-itza/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "치첸이트사(엘 카스티요 피라미드)",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/chichen-itza.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -4375,8 +5399,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/cn-tower.webp",
+        "src": "app/img/l-cn-tower/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "CN타워",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/cn-tower.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -4438,8 +5478,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/taroko-gorge.webp",
+        "src": "app/img/l-taroko-gorge/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "타이루거 협곡",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/taroko-gorge.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -4497,8 +5553,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/chocolate-hills.webp",
+        "src": "app/img/l-chocolate-hills/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "초콜릿 힐스",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/chocolate-hills.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -4560,8 +5632,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/gobi-desert.webp",
+        "src": "app/img/l-gobi-desert/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "고비 사막",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/gobi-desert.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -4619,8 +5707,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/zhangjiajie.webp",
+        "src": "app/img/l-zhangjiajie/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "장자제(무릉원)",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/zhangjiajie.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -4682,8 +5786,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/uyuni-salt-flat.webp",
+        "src": "app/img/l-uyuni-salt-flat/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "우유니 소금사막",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/uyuni-salt-flat.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -4745,8 +5865,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/angel-falls.webp",
+        "src": "app/img/l-angel-falls/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "앙헬 폭포",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/angel-falls.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -4812,8 +5948,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/galapagos.webp",
+        "src": "app/img/l-galapagos/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "갈라파고스 제도",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/galapagos.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
@@ -4871,8 +6023,24 @@
     ],
     "images": [
       {
-        "src": "app/landmarks/cand/perito-moreno.webp",
+        "src": "app/img/l-perito-moreno/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "페리토 모레노 빙하",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/landmarks/cand/perito-moreno.webp",
+        "main": false,
         "kind": "illustration",
         "made": {
           "year": 2026,
