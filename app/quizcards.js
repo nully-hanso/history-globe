@@ -29,6 +29,7 @@ function personImage(card) {
 export function countryFromCard(c) {
   if (!c || c.type !== 'nation' || typeof c.iso !== 'string' || !/^[A-Z]{2}$/.test(c.iso)) return null;
   if (!str(c.name_ko) || !str(c.capital_ko)) return null;
+  if (Array.isArray(c.tags) && c.tags.includes('quiz:hold')) return null; // 퀴즈에 아직 넣지 않은 나라(2026-12-18, CONTRACT.md tags)
   const w = c.where || {};
   return {
     iso: c.iso,
