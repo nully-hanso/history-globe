@@ -29,5 +29,7 @@ jobs:
         run: python3 -I tools/validate_data.py
       - name: 나라 지도 조각이 카드·지도와 맞는지
         run: python3 -I tools/build_nation_maps.py --check
+      - name: 세계 명소 스티커 작은 그림이 다 있는지
+        run: python3 -I tools/sticker_thumbs.py --check
       - name: 화면 테스트
         run: for t in app/*.test.mjs; do echo "== $t"; node "$t"; done

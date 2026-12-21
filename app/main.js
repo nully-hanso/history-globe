@@ -19,7 +19,7 @@ import { createCardPeek } from './cardpeek.js';
 import { silhouetteSvg } from './nopic.js';
 import { createCardBox } from './cardbox.js';
 import { makeLinker } from './cardlinks.js';
-import { cardSpan } from './cardsdata.js';
+import { cardSpan, placePins } from './cardsdata.js';
 import { checkWord, isAdminNow, onChecksChange } from './checkui.js';
 import { isChecked, setChecked } from './checks.js';
 
@@ -43,6 +43,11 @@ function splashReady() {
 splashStep();
 
 const $ = (id) => document.getElementById(id);
+
+// 세계 명소 지구본(?view=places, 첫 화면 '세계 명소' 카드): 장소 카드만 스티커·이름 핀으로. 연도 막대·나라 색·그해 목록 없음.
+// 핀을 누르면 큰 카드가 바로 열린다. 화면 바꾸기(지구본·연표)는 그 주소로 새로 연다(보이는 것이 통째로 달라서).
+const PLACES = new URLSearchParams(location.search).get('view') === 'places';
+if (PLACES) document.body.classList.add('places');
 
 let data = null;
 let globe = null;
@@ -134,6 +139,13 @@ function computeSparse(v) {
 function doUpdate() {
   updRaf = 0;
   if (!data) return false;
+  if (PLACES) {
+    // 해와 상관없는 핀만: 나라 조각은 읽지 않는다. 목록이 같으면 setEvents가 다시 넣지 않는다
+    globe.setEvents(placePins(data.events.concat(data.nature), (p) => p.reviewed === true || DEV));
+    setStatus('');
+    if (reliefDone) splashReady(); else featuresDone = true;
+    return true;
+  }
   const year = timeline.year;
   const dragging = timeline.dragging;
   const committing = commitPending && !dragging; // 다시 끌기 시작했으면 카드 등은 다음 손 뗄 때로 미룬다
@@ -909,6 +921,12 @@ async function showCardOnGlobe(card) {
   if (hasPt) flyToPoint(w.lat, w.lng, 1.4);
 }
 
+/** 세계 명소: 해를 옮기지 않고 그 자리로만 날아간다 */
+function placeOnGlobe(card) {
+  const w = card.where;
+  if (w && Number.isFinite(w.lat) && Number.isFinite(w.lng)) flyToPoint(w.lat, w.lng, 0.9);
+}
+
 /** 카드의 때로 연도 막대를 옮기고 연표에서 그 카드를 고른다(옆 창에 작은 카드) */
 function showCardInList(card) {
   setView('list');
@@ -949,20 +967,24 @@ function setupViewSwitch() {
     lookup: (id) => data.cardById(id),
     rels: () => data.cardRels,
     linksOf: (c) => linksOf(c), // data를 읽은 뒤 처음 부를 때 만든다
-    onGlobe: (c) => { cardBox.close(); showCardOnGlobe(c); },
-    onTimeline: (c) => { cardBox.close(); showCardInList(c); },
+    onGlobe: (c) => { cardBox.close(); if (PLACES) placeOnGlobe(c); else showCardOnGlobe(c); },
+    // 세계 명소에는 연표가 없다: 보통 화면의 '연표에서 보기' 주소로 새로 연다
+    onTimeline: (c) => { cardBox.close(); if (PLACES) location.href = `index.html?view=list&card=${encodeURIComponent(c.id)}`; else showCardInList(c); },
     onShow: (id) => chronicle.setSelected(id),
   });
   $('viewSwitch').addEventListener('click', (e) => {
     const b = e.target.closest('button[data-view]');
-    if (b) setView(b.dataset.view);
+    if (b && PLACES) location.href = `index.html?view=${b.dataset.view}`;
+    else if (b) setView(b.dataset.view);
   });
   let saved = 'globe';
   try { saved = localStorage.getItem(VIEW_KEY) || 'globe'; } catch (e) { /* 지구본으로 */ }
   // 첫 화면 카드: 지구본 ?view=globe, 연표 ?view=list. 주소에 없으면(바로 열기·새로 고침) 마지막에 본 보기
   const asked = new URLSearchParams(location.search).get('view');
   if (asked === 'list' || asked === 'globe') saved = asked;
+  if (PLACES) saved = 'globe';
   setView(saved, false);
+  if (PLACES) for (const b of $('viewSwitch').querySelectorAll('button')) b.setAttribute('aria-pressed', 'false');
 }
 
 /** 카드 한 장 크게 열기(연표에서 누를 때) */
@@ -1105,7 +1127,7 @@ function openClusterPop(ids, pt) {
   const bar = createEventBar(pop, {
     isKorea: (p) => isKoreaPoint(p.lat, p.lng),
     yearText: pinYearText,
-    onPick: (p) => selectEvent(p.id),
+    onPick: (p) => { if (PLACES) { closeClusterPop(); openCard(p.id); } else selectEvent(p.id); },
     groups: false,
   });
   bar.render(pins);
@@ -1269,18 +1291,18 @@ async function boot() {
   }
   try {
     globe = createGlobe($('globe'), {
-      onEventTap: (id) => selectEvent(id),
+      onEventTap: (id) => (PLACES ? openCard(id) : selectEvent(id)),
       onClusterTap: (ids, pt) => openClusterPop(ids, pt),
       // 탭한 자리의 나라를 직접 찾는다. 없으면(바다 등) 선택을 푼다
       onTap: (coords, screen) => {
-        if (offKinds.has('nation')) { clearSelection(); return; }
+        if (PLACES || offKinds.has('nation')) { clearSelection(); return; }
         const near = smallPolityNear(screen);
         if (near) { selectPolity(near.item, near.coords); return; }
         const hit = coords && polityAt(coords);
         if (hit) selectPolity(hit, coords);
         else clearSelection();
       },
-    });
+    }, PLACES ? { cluster: 52, pinBox: 52, labelsMax: 40 } : undefined); // 스티커(56px)끼리 많이 겹치면 묶는다
   } catch (e) {
     showFatal('이 기기에서 지구본을 그릴 수 없어요.');
     return;
@@ -1319,8 +1341,9 @@ async function boot() {
   syncRunning();
 
   // 바탕: 두 색 타일(밑바탕 그림을 먼저 읽어 본다. 없으면 바다색 구)
-  loadImage(versioned(PATHS.tiles.base)).then(async (img) => {
-    if (img) { globe.setTiles(PATHS.tiles, versioned); if (viewMode !== 'list') await globe.tilesSettled(); }
+  loadImage(versioned(PLACES ? PATHS.relief : PATHS.tiles.base)).then(async (img) => {
+    if (img && PLACES) globe.setTexture(img.src);
+    else if (img) { globe.setTiles(PATHS.tiles, versioned); if (viewMode !== 'list') await globe.tilesSettled(); }
     else globe.setTexture(null);
     reliefDone = true;
     splashStep();
@@ -1344,6 +1367,7 @@ async function boot() {
     if (raw && Array.isArray(raw.polities)) { setAnchorHints(raw.polities); requestLabels(); }
   }).catch(() => { /* 힌트 없이도 이름표는 그대로 */ });
   commit();
+  if (PLACES) return; // 보던 자리 기억·주소로 바로 가기는 보통 지구본 것
   addEventListener('pagehide', saveResume);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') saveResume(); });
   applyDeepLink().catch(() => { /* 주소 값이 틀려도 앱은 그대로 */ });
