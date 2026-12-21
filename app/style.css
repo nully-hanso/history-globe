@@ -1925,3 +1925,17 @@ a.home-btn:active { background: var(--hg-night-3); }
   .cardbox:has(.cardbox-trail:not([hidden])) { padding-top: var(--tt-s6); }
 }
 
+
+/* ---------- 세계 명소 지구본(?view=places, main.js PLACES): 장소 카드만. 연도·그해 목록·옆 창·종류 단추 없음 ---------- */
+body.places .timeline, body.places #cards, body.places .list-chip, body.places #panel, body.places .hint,
+body.places #kindbar, body.places #moreLabels, body.places #labelsBtn, body.places #searchBtn, body.places #yearReadout { display: none; }
+/* 스티커 핀: 점 대신 장난감 모형 그림(56px). 그림자 필터는 오래된 iPad에서 매 프레임 비싸서 쓰지 않는다 */
+.pin.has-sticker { width: 56px; height: 56px; }
+.pin.has-sticker .pin-dot { position: relative; width: 56px; height: 56px; background: none; border: 0; border-radius: 0; box-shadow: none; }
+.pin-sticker { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+/* 스티커 묶음: 머리 그림 그대로 + 오른쪽 위 숫자 */
+.pin.cluster.has-sticker .pin-dot { width: 56px; height: 56px; background: none; border: 0; }
+.pin.cluster.has-sticker .pin-count {
+  position: absolute; top: -4px; right: -6px; min-width: 26px; height: 26px; padding: 0 6px; border-radius: 13px;
+  display: grid; place-items: center; background: var(--hg-k-place); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}

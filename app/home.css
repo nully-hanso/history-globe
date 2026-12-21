@@ -128,12 +128,13 @@
   .hcard:nth-child(2) { animation-delay: 0.05s; }
   .hcard:nth-child(3) { animation-delay: 0.1s; }
   .hcard:nth-child(4) { animation-delay: 0.15s; }
+  .hcard:nth-child(5) { animation-delay: 0.2s; }
 }
 @keyframes hrise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
-/* 가로 화면(iPad 가로, 넓은 화면): 네 장을 한 줄로 */
+/* 가로 화면(iPad 가로, 넓은 화면): 다섯 장을 한 줄로 */
 @media (orientation: landscape) and (min-width: 640px) {
-  .hgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .hgrid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .hart { height: clamp(100px, 31vh, 250px); }
   .hcard { padding-top: var(--tt-s3); }
 }

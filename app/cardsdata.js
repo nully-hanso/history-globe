@@ -117,3 +117,21 @@ export function cardSpan(c, tags = {}) {
   }
   return null;
 }
+
+/** 카드의 스티커 그림 주소: images 중 use에 'sticker'가 든 첫 그림. 없으면 null(새 스티커 그림은 cards.json에만 넣으면 된다) */
+export function stickerSrc(c) {
+  const im = c && Array.isArray(c.images)
+    ? c.images.find((i) => i && typeof i.src === 'string' && i.src && Array.isArray(i.use) && i.use.includes('sticker'))
+    : null;
+  return im ? im.src : null;
+}
+
+/**
+ * 세계 명소 지구본(?view=places)에 놓을 핀: 장소·자연 핀 중 visible(p)인 것만, sticker(주소|null)를 붙여서.
+ * 스티커 있는 핀을 앞에 둔다: 묶음의 머리는 앞 순서 핀이라 묶음이 스티커 그림으로 보이게.
+ */
+export function placePins(pins, visible) {
+  const out = pins.filter((p) => (p.kind === 'place' || p.kind === 'nature') && visible(p))
+    .map((p) => ({ ...p, sticker: stickerSrc(p.card) }));
+  return out.filter((p) => p.sticker).concat(out.filter((p) => !p.sticker));
+}

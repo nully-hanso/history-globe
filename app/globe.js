@@ -84,7 +84,14 @@ function relationPaths(item) {
   return out;
 }
 
-export function createGlobe(container, handlers) {
+/**
+ * @param opts 세계 명소 지구본(?view=places)용: { cluster: 묶는 거리(px), pinBox: 핀 자리(px), labelsMax: 늘 보이는 핀 이름 수 }.
+ *   없으면 보통 지구본 값 그대로.
+ */
+export function createGlobe(container, handlers, opts = {}) {
+  const clusterPx = opts.cluster || PIN_CLUSTER;
+  const pinBox = opts.pinBox || PIN_BOX;
+  const labelsMax = opts.labelsMax || PIN_LABELS_MAX;
   const Globe = globalThis.Globe;
   if (!Globe) throw new Error('globe.gl을 불러오지 못했어요');
 
@@ -313,6 +320,21 @@ export function createGlobe(container, handlers) {
     el.setAttribute('aria-label', ev.name_ko);
     const dot = document.createElement('span');
     dot.className = 'pin-dot';
+    if (ev.sticker) {
+      // 세계 명소: 점 대신 장난감 모형 그림. 지구 뒤로 넘어가 숨은(display:none) 그림은 lazy라 받지 않는다
+      el.classList.add('has-sticker');
+      const img = document.createElement('img');
+      img.className = 'pin-sticker';
+      // 작은 그림(128px, tools/sticker_thumbs.py)을 먼저 쓴다: 원본 480px 수십 장은 오래된 iPad에 무겁다. 없으면 원본
+      const small = ev.sticker.replace('/landmarks/cand/', '/landmarks/sticker-128/');
+      img.src = small;
+      if (small !== ev.sticker) img.addEventListener('error', () => { img.src = ev.sticker; }, { once: true });
+      img.alt = '';
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.draggable = false;
+      dot.appendChild(img);
+    }
     const label = document.createElement('span');
     label.className = 'pin-label';
     label.textContent = ev.name_ko;
@@ -354,7 +376,7 @@ export function createGlobe(container, handlers) {
     // 이름을 보일지·어디에 둘지는 layoutLabels가 겹침을 보고 정한다
     pinList = events.map((ev) => {
       let pin = pins.get(ev.id);
-      if (!pin) { pin = { kind: 'pin', id: ev.id, name: ev.name_ko, lat: ev.lat, lng: ev.lng, alt: PIN_ALT, el: makePin(ev) }; pins.set(ev.id, pin); }
+      if (!pin) { pin = { kind: 'pin', id: ev.id, name: ev.name_ko, sticker: !!ev.sticker, lat: ev.lat, lng: ev.lng, alt: PIN_ALT, el: makePin(ev) }; pins.set(ev.id, pin); }
       pin.lat = ev.lat;
       pin.lng = ev.lng;
       return pin;
@@ -434,7 +456,7 @@ export function createGlobe(container, handlers) {
     // 가까운 핀은 묶음 핀 하나로: 머리(고른 핀이 있으면 그것, 없으면 첫 핀)를 묶음 가운데로 옮기고 숫자를 단다.
     // 나머지 핀은 숨긴다. 이름표는 혼자 선 핀과 고른 핀에만 붙인다(긴 연결선 없음).
     const heads = [];
-    for (const g0 of clusterPoints(shown, PIN_CLUSTER)) {
+    for (const g0 of clusterPoints(shown, clusterPx)) {
       const members = g0.map((i) => shown[i]);
       const head = members.find((o) => o.sel) || members[0];
       const cx = members.reduce((a, o) => a + o.x, 0) / members.length;
@@ -462,9 +484,10 @@ export function createGlobe(container, handlers) {
     const focus = { x: bounds.w / 2, y: bounds.h / 2 };
     const dist = (o) => Math.hypot(o.x - focus.x, o.y - focus.y);
     const order = heads.slice().sort((a, b) => (b.sel - a.sel) || (dist(a) - dist(b)));
-    let budget = PIN_LABELS_MAX;
+    let budget = labelsMax;
     const want = order.map((o) => {
       if (o.n > 1 && !o.sel) return null; // 묶음은 숫자만
+      if (o.pin.sticker && !o.sel) return null; // 스티커는 그림이 이름 대신
       if (!o.sel && budget <= 0) return null;
       const text = o.n > 1 ? `${o.pin.name} 외 ${o.n - 1}` : o.pin.name || '';
       o.pin.el.querySelector('.pin-label').textContent = text;
@@ -475,8 +498,8 @@ export function createGlobe(container, handlers) {
       if (!o.sel) budget--;
       return { x: o.x, y: o.y, w, h, force: o.sel };
     });
-    const spots = placePinLabels(want, heads, PIN_BOX, bounds);
-    const obstacles = heads.map((o) => ({ x: o.x, y: o.y, w: PIN_BOX, h: PIN_BOX }));
+    const spots = placePinLabels(want, heads, pinBox, bounds);
+    const obstacles = heads.map((o) => ({ x: o.x, y: o.y, w: pinBox, h: pinBox }));
     order.forEach((o, i) => {
       const at = spots[i];
       setPinLabel(o.pin, at, o.px, o.py);
@@ -528,9 +551,10 @@ export function createGlobe(container, handlers) {
     if (pinList.length) scheduleLayout(0); // 고른 핀을 묶음에서 꺼내고 이름 자리를 다시 고른다
   }
 
-  /** 바탕 그림이 없을 때: 바다색 구 + 위경도 선 (url은 늘 null로 부른다) */
-  function setTexture() {
-    g.globeImageUrl(null);
+  /** 바탕 그림 한 장(세계 명소: 장난감 지형 그림). url이 없으면 바다색 구 + 위경도 선 */
+  function setTexture(url) {
+    g.globeImageUrl(url || null);
+    if (url) return;
     const m = g.globeMaterial();
     if (m && m.color) m.color.set(GLOBE.fallbackColor);
     g.showGraticules(true);
