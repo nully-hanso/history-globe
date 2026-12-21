@@ -1008,9 +1008,11 @@ const KOREA_POV = { lat: 37.4, lng: 127.6, altitude: 0.8 };
 const KINDS = [['nation', '나라'], ['event', '사건'], ['place', '장소'], ['nature', '자연'], ['person', '인물']];
 // 2026-12-09 사용자: 지구본은 '나라'가 늘 켜진 채로 시작. 연표의 갈래 켜기(hg-off-types)와 기록을 나눈다
 // (연표에서 나라 줄을 끄면 지구본 나라도 꺼져 있던 것). '나라'는 기억하지 않고, 나머지 종류만 기억한다.
-const OFF_KEY = 'hg-globe-off';
+// 2026-12-21 사용자: 핀은 사건·장소만 켜진 채로 시작(아이는 종류 단추를 안 씀). 자연은 카드에서 만나기.
+// 키를 새로 바꿔 예전에 저장된 값 대신 모두 이 기본값에서 다시 시작한다.
+const OFF_KEY = 'hg-globe-off2', OFF_DEFAULT = ['nature'];
 const offKinds = (() => {
-  try { const v = JSON.parse(localStorage.getItem(OFF_KEY)); return new Set(Array.isArray(v) ? v.filter((k) => k !== 'nation') : []); } catch (e) { return new Set(); }
+  try { const v = JSON.parse(localStorage.getItem(OFF_KEY)); return new Set(Array.isArray(v) ? v.filter((k) => k !== 'nation') : OFF_DEFAULT); } catch (e) { return new Set(OFF_DEFAULT); }
 })();
 function setupKindBar() {
   const root = $('kindbar');
