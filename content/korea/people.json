@@ -1015,9 +1015,9 @@
   "reviewed": true,
   "pic": "app/korea/people/p-choe-chung.webp",
   "face": [
-   0.818,
-   0.292,
-   0.257
+   0.719,
+   0.366,
+   0.182
   ],
   "review_note": "대백과 「최충」: 984~1068(85세), 1005 문과 장원, 문하시중·율령서산을 정함, 은퇴 뒤 송악산 아래 학당(구재학당·문헌공도), 사학 12도의 하나이자 창시, 해동공자, 시호 문헌. 원래 글의 '사립 학교의 시작'은 대백과 표현(사학 12도 가운데 하나를 창시)에 맞춰 뺐어요. (2026-12-12 9살 기준 다시 쓰기 7묶음)"
  },
@@ -1469,9 +1469,9 @@
   "reviewed": true,
   "pic": "app/korea/people/p-jeong-mongju.webp",
   "face": [
-   0.726,
-   0.303,
-   0.145
+   0.313,
+   0.318,
+   0.19
   ]
  },
  {
@@ -1533,9 +1533,9 @@
   "reviewed": true,
   "pic": "app/korea/people/p-taejo.webp",
   "face": [
-   0.825,
-   0.476,
-   0.197
+   0.72,
+   0.28,
+   0.14
   ],
   "review_note": "대백과 「태조」: 1335 화령부(영흥) 출생, 활솜씨, 홍건적·나하추 격퇴, 1380 운봉 황산대첩, 1388 위화도 회군·최영 제거, 1392 즉위, 1393 국호 조선, 1394 한양 천도, 1398 왕자들 싸움에 실망해 방과에게 양위, 함흥 등지 머묾·함흥차사 유래, 1408 승하, 건원릉(구리). (2026-12-12 9살 기준 다시 쓰기 8묶음)"
  },
@@ -1730,9 +1730,9 @@
   "reviewed": true,
   "pic": "app/korea/people/p-hwang-hui.webp",
   "face": [
-   0.668,
-   0.325,
-   0.153
+   0.322,
+   0.397,
+   0.193
   ]
  },
  {
@@ -2057,9 +2057,9 @@
   "reviewed": true,
   "pic": "app/korea/people/p-sin-sukju.webp",
   "face": [
-   0.765,
-   0.374,
-   0.22
+   0.697,
+   0.362,
+   0.217
   ]
  },
  {
@@ -2691,9 +2691,9 @@
   "reviewed": true,
   "pic": "app/korea/people/p-bak-munsu.webp",
   "face": [
-   0.771,
-   0.353,
-   0.232
+   0.304,
+   0.369,
+   0.208
   ]
  },
  {
@@ -2883,9 +2883,9 @@
   "reviewed": true,
   "pic": "app/korea/people/p-bak-jiwon.webp",
   "face": [
-   0.769,
-   0.269,
-   0.182
+   0.7,
+   0.32,
+   0.15
   ]
  },
  {
@@ -2916,9 +2916,9 @@
   "reviewed": true,
   "pic": "app/korea/people/p-bak-jega.webp",
   "face": [
-   0.507,
-   0.33,
-   0.173
+   0.328,
+   0.402,
+   0.193
   ],
   "review_note": "대백과 「박제가」: 1750~1805(1815설 있음), 서얼, 박지원·이덕무·유득공과 교유, 청 4회(1778·1790·1801 등), 1778 『북학의』, 1779.3 규장각 검서관·13년 근무, 1801 종성 유배, 1805 풀린 뒤 병사. 우물 비유는 『북학의』 원문(한경 생글생글 홍영식 글의 번역) 기준, 뜻풀이 한 문장은 내가 덧붙임. (2026-12-12 9살 기준 다시 쓰기 11묶음)"
  },
@@ -2985,9 +2985,9 @@
   "reviewed": true,
   "pic": "app/korea/people/p-gim-jeonghui.webp",
   "face": [
-   0.315,
-   0.439,
-   0.197
+   0.722,
+   0.284,
+   0.198
   ]
  },
  {
@@ -3117,9 +3117,9 @@
   "reviewed": true,
   "pic": "app/korea/people/p-gim-daegeon.webp",
   "face": [
-   0.236,
-   0.294,
-   0.198
+   0.318,
+   0.353,
+   0.157
   ]
  },
  {
@@ -3580,9 +3580,9 @@
   "reviewed": true,
   "pic": "app/korea/people/p-heobeoteu.webp",
   "face": [
-   0.328,
-   0.182,
-   0.192
+   0.709,
+   0.31,
+   0.215
   ],
   "born": 1863,
   "died": 1949
@@ -4289,9 +4289,9 @@
   "reviewed": true,
   "pic": "app/korea/people/p-i-yuksa.webp",
   "face": [
-   0.799,
-   0.263,
-   0.288
+   0.328,
+   0.313,
+   0.235
   ]
  },
  {
@@ -4435,9 +4435,9 @@
   "review_note": "대백과 「김마리아」: 1892(사진 설명 1891) 장연~1944, 1910 정신여학교 졸업, 수피아여학교 교사, 1914 일본 유학, 2·8독립운동 가담, 독립선언서 반입·3·1운동 준비·3월 초 체포·고문, 애국부인회 재조직·회장, 군자금 활동 중 재체포·징역 3년, 심문 발언, 병보석 중 변장 상하이 망명, 임시의정원 의원, 미국 유학·근화회, 1935 귀국·원산 마르타윌슨신학교, 고문 후유증으로 1944 순국. 신사참배 거부는 항목에 없어 쓰지 않음. (2026-12-12 9살 기준 다시 쓰기 14묶음)",
   "pic": "app/korea/people/p-gim-maria.webp",
   "face": [
-   0.316,
-   0.238,
-   0.195
+   0.685,
+   0.265,
+   0.223
   ]
  },
  {
@@ -5187,9 +5187,9 @@
   "reviewed": true,
   "pic": "app/korea/people/p-gwanghaegun.webp",
   "face": [
-   0.268,
-   0.294,
-   0.235
+   0.337,
+   0.387,
+   0.2
   ],
   "born": 1575,
   "died": 1641
@@ -5275,9 +5275,9 @@
   "reviewed": true,
   "pic": "app/korea/people/p-yejong.webp",
   "face": [
-   0.78,
-   0.461,
-   0.237
+   0.684,
+   0.279,
+   0.182
   ],
   "born": 1450,
   "died": 1469
@@ -5303,9 +5303,9 @@
   "reviewed": true,
   "pic": "app/korea/people/p-seongjong.webp",
   "face": [
-   0.408,
-   0.226,
-   0.177
+   0.29,
+   0.35,
+   0.13
   ],
   "born": 1457,
   "died": 1494
@@ -5331,9 +5331,9 @@
   "reviewed": true,
   "pic": "app/korea/people/p-yeonsangun.webp",
   "face": [
-   0.723,
-   0.27,
-   0.203
+   0.722,
+   0.335,
+   0.177
   ],
   "born": 1476,
   "died": 1506
@@ -5359,9 +5359,9 @@
   "reviewed": true,
   "pic": "app/korea/people/p-jungjong.webp",
   "face": [
-   0.276,
-   0.299,
-   0.175
+   0.318,
+   0.42,
+   0.208
   ],
   "born": 1488,
   "died": 1544
@@ -5391,9 +5391,9 @@
   "reviewed": true,
   "pic": "app/korea/people/p-injong.webp",
   "face": [
-   0.784,
-   0.33,
-   0.285
+   0.72,
+   0.35,
+   0.12
   ],
   "born": 1515,
   "died": 1545
@@ -5419,9 +5419,9 @@
   "reviewed": true,
   "pic": "app/korea/people/p-myeongjong.webp",
   "face": [
-   0.262,
-   0.33,
-   0.263
+   0.263,
+   0.414,
+   0.18
   ],
   "born": 1534,
   "died": 1567
@@ -5449,9 +5449,9 @@
   "reviewed": true,
   "pic": "app/korea/people/p-seonjo.webp",
   "face": [
-   0.765,
-   0.254,
-   0.213
+   0.76,
+   0.373,
+   0.227
   ],
   "born": 1552,
   "died": 1608
@@ -5480,9 +5480,9 @@
   "reviewed": true,
   "pic": "app/korea/people/p-injo.webp",
   "face": [
-   0.264,
-   0.344,
-   0.298
+   0.335,
+   0.412,
+   0.133
   ],
   "born": 1595,
   "died": 1649
@@ -5510,9 +5510,9 @@
   "reviewed": true,
   "pic": "app/korea/people/p-hyojong.webp",
   "face": [
-   0.357,
-   0.185,
-   0.143
+   0.765,
+   0.26,
+   0.163
   ],
   "born": 1619,
   "died": 1659
@@ -5538,9 +5538,9 @@
   "reviewed": true,
   "pic": "app/korea/people/p-hyeonjong.webp",
   "face": [
-   0.776,
-   0.253,
-   0.235
+   0.329,
+   0.331,
+   0.182
   ],
   "born": 1641,
   "died": 1674
@@ -5568,9 +5568,9 @@
   "reviewed": true,
   "pic": "app/korea/people/p-sukjong.webp",
   "face": [
-   0.27,
-   0.243,
-   0.177
+   0.74,
+   0.22,
+   0.14
   ],
   "born": 1661,
   "died": 1720
@@ -5596,9 +5596,9 @@
   "reviewed": true,
   "pic": "app/korea/people/p-gyeongjong.webp",
   "face": [
-   0.742,
-   0.368,
-   0.217
+   0.23,
+   0.35,
+   0.12
   ],
   "born": 1688,
   "died": 1724
@@ -5630,9 +5630,9 @@
   "reviewed": true,
   "pic": "app/korea/people/p-sunjo.webp",
   "face": [
-   0.306,
-   0.438,
-   0.218
+   0.8,
+   0.42,
+   0.14
   ],
   "born": 1790,
   "died": 1834
@@ -5660,9 +5660,9 @@
   "reviewed": true,
   "pic": "app/korea/people/p-heonjong.webp",
   "face": [
-   0.498,
-   0.239,
-   0.182
+   0.226,
+   0.396,
+   0.262
   ],
   "born": 1827,
   "died": 1849
@@ -5719,9 +5719,9 @@
   "reviewed": true,
   "pic": "app/korea/people/p-sunjong.webp",
   "face": [
-   0.733,
-   0.354,
-   0.237
+   0.792,
+   0.226,
+   0.265
   ],
   "born": 1874,
   "died": 1926
@@ -5754,9 +5754,9 @@
   "reviewed": true,
   "pic": "app/korea/people/p-gim-sangheon.webp",
   "face": [
-   0.29,
-   0.285,
-   0.203
+   0.238,
+   0.43,
+   0.237
   ],
   "born": 1570,
   "died": 1652
