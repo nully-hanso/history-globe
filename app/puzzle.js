@@ -209,7 +209,8 @@ export function initPuzzle({ coloredCount, dataUrl, cards = () => [], onClose = 
   layer.setAttribute('aria-modal', 'true');
   layer.setAttribute('aria-label', '퍼즐 그림책');
   const head = el('header', 'pz-head');
-  const back = ibtn('pz-back', 'back', '퍼즐 목록', () => showHome());
+  const back = ibtn('pz-back', 'back', '', () => showHome());
+  back.append(el('span', 'btn-label', '퍼즐 목록')); // 폰: 글은 읽어 주기용으로만(style.css .btn-label), 제목 자리를 넓힌다
   back.hidden = true;
   const title = el('h2', 'pz-title');
   const chip = el('span', 'pz-chip');

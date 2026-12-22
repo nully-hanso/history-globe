@@ -224,7 +224,9 @@
 
 @media (max-width: 600px), (max-height: 500px) and (max-width: 1000px) {
   .pz { gap: var(--tt-s1); padding-left: calc(var(--safe-l) + 10px); padding-right: calc(var(--safe-r) + 10px); }
-  .pz-title { font-size: var(--tt-t1); }
+  .pz-back { min-width: 48px; min-height: 48px; padding: 0; }
+  .pz-back .pz-ico { margin: 0; }
+  .pz-title { font-size: var(--tt-t1); line-height: 1.2; white-space: normal; word-break: keep-all; } /* 긴 그림 이름은 두 줄로 */
   .pz-chip { display: none; }
   .pz-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--tt-s2); }
   .pz-tile { padding: var(--tt-s1); }
