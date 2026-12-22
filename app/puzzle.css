@@ -21,7 +21,10 @@
   .pz { padding-bottom: var(--tt-s2); }
   html.fit-screen .pz { bottom: auto; height: calc(var(--app-h) - var(--snav-h)); }
 }
-.pz-head { flex: none; display: flex; align-items: center; gap: var(--tt-s2); min-height: 48px; }
+.pz-head {
+  flex: none; display: flex; align-items: center; gap: var(--tt-s2);
+  padding-left: var(--tt-home-w, 0px); min-height: max(48px, var(--tt-home-w, 0px) - 12px); /* 틈틈의 세계 문(64 + 틈 12) 자리 */
+}
 .pz-title { margin: 0; flex: 1; min-width: 0; font-size: var(--tt-t2); font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pz-chip { flex: none; padding: calc(var(--tt-s1) + var(--tt-lift)) var(--tt-s2) var(--tt-s1); border-radius: var(--tt-r-board); background: var(--hg-night-2); color: var(--hg-on-night-soft); font-size: var(--tt-t1); font-weight: 700; white-space: nowrap; }
 .pz-back, .pz-close {
