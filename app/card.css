@@ -12,7 +12,7 @@
   width: var(--w);
   aspect-ratio: 5 / 7;
   perspective: 1600px;
-  font-family: var(--font, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif);
+  font-family: var(--tt-body, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif); /* 읽는 글(뒷면 이야기 등) = 프리텐다드 */
   color: var(--ink);
   -webkit-user-select: none;
   user-select: none;
@@ -53,7 +53,11 @@
 }
 .hcard-back { transform: rotateY(180deg); }
 
-.hcard button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; touch-action: manipulation; }
+/* 주아: 단추·이름·꼬리표·제목. 가린 말(.hcard-hide)은 글 속 단추라 글꼴을 이어받는다 */
+.hcard-type, .hcard-ph-letter, .hcard-after, .hcard-hint, .hcard-name, .hcard-meta, .hcard-thumb-ph, .hcard-bname,
+.hcard-sheet-t, .hcard-story-t, .hcard-story-sub, .hcard-whc-t, .hcard-whc-name, .hcard-whc-danger, .hcard-whc-crit li,
+.hcard-relhead, .hcard.no-alter.colored .hcard-stage::before { font-family: var(--tt-ko); }
+.hcard button { font: inherit; font-family: var(--tt-ko); color: inherit; border: 0; background: none; padding: 0; cursor: pointer; touch-action: manipulation; }
 
 /* 종류 꼬리표 */
 .hcard-type {
@@ -64,7 +68,7 @@
   color: #fff;
   background: var(--tc);
   border-radius: var(--tt-r-pill);
-  padding: 0.25em 0.9em;
+  padding: calc(0.25em + var(--tt-lift)) 0.9em 0.25em;
   margin-bottom: calc(var(--w) * 0.025);
 }
 
@@ -126,7 +130,7 @@
   color: var(--ink);
   background: rgba(247, 241, 230, 0.9);
   border-radius: var(--tt-r-pill);
-  padding: 0.3em 0.8em;
+  padding: calc(0.3em + var(--tt-lift)) 0.8em 0.3em;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
   pointer-events: none;
 }
@@ -140,7 +144,7 @@
   color: var(--ink);
   background: rgba(247, 241, 230, 0.92);
   border-radius: var(--tt-r-pill);
-  padding: 0.45em 1em;
+  padding: calc(0.45em + var(--tt-lift)) 1em 0.45em;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
   word-break: keep-all;
   width: max-content;
@@ -238,7 +242,8 @@
   margin: 0;
   border-radius: 0.3em;
 }
-.hcard-hide-word { position: relative; padding: 0 0.06em; font-weight: 800; color: transparent; transition: color 0.3s 0.15s; }
+.hcard .hcard-hide { font-family: inherit; }
+.hcard-hide-word { position: relative; padding: 0 0.06em; font-weight: 600; color: transparent; transition: color 0.3s 0.15s; }
 .hcard-hide-lid {
   position: absolute; inset: -0.08em -0.05em;
   border-radius: 0.3em;
@@ -280,7 +285,7 @@
   color: #fff !important;
   background: var(--tc) !important;
   border-radius: var(--tt-r-pill) !important;
-  padding: 0.7em 1.3em !important;
+  padding: calc(0.7em + var(--tt-lift)) 1.3em 0.7em !important;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
   animation: hcard-pop 0.6s ease-out;
 }
@@ -298,7 +303,7 @@
   font-weight: 800 !important;
   background: var(--tc-soft) !important;
   border-radius: calc(var(--w) * 0.02) !important;
-  padding: 0.55em 0.9em 0.55em 0.6em !important;
+  padding: calc(0.55em + var(--tt-lift)) 0.9em 0.55em 0.6em !important;
 }
 .hcard-door-ic {
   width: 1.3em; height: 1.5em;
@@ -315,7 +320,7 @@
   font-size: calc(var(--w) * 0.028) !important;
   font-weight: 700;
   color: var(--ink-dim) !important;
-  padding: 0.5em 0 !important;
+  padding: calc(0.5em + var(--tt-lift)) 0 0.5em !important;
   -webkit-touch-callout: none;
 }
 .hcard-hold-ring {
@@ -349,7 +354,7 @@
   font-weight: 700;
 }
 .hcard-link-n { font-weight: 500; color: var(--ink-dim); font-size: 0.85em; }
-.hcard-sheet-x { align-self: flex-end; font-size: calc(var(--w) * 0.028) !important; font-weight: 700 !important; padding: 0.4em 0.8em !important; }
+.hcard-sheet-x { align-self: flex-end; font-size: calc(var(--w) * 0.028) !important; font-weight: 700 !important; padding: calc(0.4em + var(--tt-lift)) 0.8em 0.4em !important; }
 
 @media (prefers-reduced-motion: reduce) {
   .hcard-flip, .hcard-hide-lid { transition-duration: 0.01s; }
@@ -401,7 +406,7 @@
   color: var(--tc) !important;
   background: var(--tc-soft) !important;
   border-radius: calc(var(--w) * 0.02) !important;
-  padding: 0.5em 0.9em 0.5em 0.7em !important;
+  padding: calc(0.5em + var(--tt-lift)) 0.9em 0.5em 0.7em !important;
 }
 .hcard-storybtn[hidden] { display: none; }
 .hcard-storybtn:active { transform: scale(0.96); }
@@ -426,7 +431,7 @@
 .hcard-story-x {
   font-size: calc(var(--w) * 0.032) !important; font-weight: 800 !important;
   background: var(--paper-2) !important; border-radius: calc(var(--w) * 0.02) !important;
-  padding: 0.45em 0.9em !important;
+  padding: calc(0.45em + var(--tt-lift)) 0.9em 0.45em !important;
 }
 .hcard-story-body {
   flex: 1 1 auto; min-height: 0;
@@ -466,7 +471,7 @@
 }
 .hcard-whc-crit li {
   background: #fff; border-radius: 1em;
-  padding: 0.2em 0.65em;
+  padding: calc(0.2em + var(--tt-lift)) 0.65em 0.2em;
   box-shadow: 0 0 0 calc(var(--w) * 0.004) #9db8d8 inset;
   font-weight: 700;
 }
@@ -490,7 +495,7 @@
   background: #fffaf0 !important;
   box-shadow: 0 0 0 1.5px rgba(42, 36, 25, 0.18) inset;
   border-radius: calc(var(--w) * 0.02) !important;
-  padding: 0.55em 0.9em 0.55em 0.7em !important;
+  padding: calc(0.55em + var(--tt-lift)) 0.9em 0.55em 0.7em !important;
 }
 .hcard-timeline:active { transform: scale(0.96); }
 .hcard-timeline-ic {
@@ -559,7 +564,7 @@
   color: #5a3d00;
   background: #f2c94c;
   border-radius: var(--tt-r-pill);
-  padding: 0.35em 0.9em;
+  padding: calc(0.35em + var(--tt-lift)) 0.9em 0.35em;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25), 0 0 0 2px #fff6c8 inset;
 }
 .hcard.just-found .hcard-stage::before { animation: hcard-stamp 0.7s cubic-bezier(0.3, 1.6, 0.5, 1); }

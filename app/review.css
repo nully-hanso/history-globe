@@ -12,7 +12,7 @@
   --accent: #ffd59a;
   --ok: #9fe0b4;
   --todo: #ffb4b4;
-  --font: "Apple SD Gothic Neo", "Noto Sans KR", system-ui, -apple-system, sans-serif;
+  --font: var(--tt-body, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, -apple-system, sans-serif); /* 프리텐다드(tt.css) */
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -32,6 +32,7 @@ body {
 [hidden] { display: none !important; }
 
 button, input, textarea { font: inherit; color: inherit; }
+button, .rv-btn { font-family: var(--tt-ko); }
 a { color: #9cc8ff; }
 
 /* 위쪽 막대 */
@@ -65,7 +66,7 @@ a { color: #9cc8ff; }
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  padding: 0 16px;
+  padding: var(--tt-lift) 16px 0;
   border-radius: 12px;
   border: 1px solid var(--line-strong);
   background: rgba(255, 255, 255, 0.05);
@@ -98,7 +99,7 @@ a { color: #9cc8ff; }
 .rv-seg { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 12px; overflow: hidden; }
 .rv-seg button {
   min-height: 42px;
-  padding: 0 14px;
+  padding: var(--tt-lift) 14px 0;
   border: 0;
   border-right: 1px solid var(--line);
   background: transparent;

@@ -57,6 +57,8 @@
   padding: 0 2px;
 }
 .hlogo { display: none; }
+/* 첫 화면 글은 모두 제목·이름표·단추: 주아 */
+.hsub, .hname, .hkorea { font-family: var(--tt-ko); }
 .hsub {
   margin: 0;
   font-size: clamp(19px, 2.2vw, 22px);
@@ -187,7 +189,7 @@
 .hkorea {
   margin: clamp(18px, 3vh, 28px) 0 auto;
   display: inline-flex; align-items: center; gap: var(--tt-s1);
-  min-height: var(--hg-tap); padding: 0 var(--tt-s4); border-radius: var(--tt-r-pill);
+  min-height: var(--hg-tap); padding: var(--tt-lift) var(--tt-s4) 0; border-radius: var(--tt-r-pill);
   border: 1px solid var(--hg-night-line-strong);
   background: var(--hg-night-2);
   color: var(--hg-on-night); font-size: clamp(18px, 2vw, 20px); font-weight: 700; text-decoration: none;
