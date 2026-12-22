@@ -35,7 +35,7 @@ export function yearWord(y) {
 }
 
 /**
- * 지도 한 장(캔버스). 크기는 놓인 자리를 따라가고, 자리가 바뀌면 다시 그린다.
+ * 지도 한 장(캔버스). 화면에 보일 때 그린다(나라 카드 줄이 수백 장이라). 크기는 놓인 자리를 따라가고, 자리가 바뀌면 다시 그린다.
  * @param id 나라 카드 id
  * @param o { caption: 아래 '○○년 무렵 땅' 표시, pad: 둘레 여유 배율 }
  */
@@ -52,31 +52,26 @@ export function nationMapEl(id, o = {}) {
     cap.className = 'nmap-cap';
     box.append(cap);
   }
+  let seen = false;
+  let last = '';
   const draw = () => {
     const m = nationMapOf(id);
-    if (!m || !tex) return;
+    const k = `${canvas.offsetWidth}x${canvas.offsetHeight}`;
+    if (!seen || !m || !tex || !canvas.offsetWidth || k === last) return;
+    last = k;
     if (cap) cap.textContent = `${yearWord(m.year)} 땅`;
     drawMap(canvas, m, o.pad || 1.7);
   };
-  if (maps && tex) requestAnimationFrame(draw);
-  else if (ready) ready.then(() => requestAnimationFrame(draw));
-  if ('ResizeObserver' in window) {
-    let last = '';
-    new ResizeObserver(() => {
-      const r = canvas.getBoundingClientRect();
-      const k = `${Math.round(r.width)}x${Math.round(r.height)}`;
-      if (k !== last && r.width > 0) { last = k; draw(); }
-    }).observe(canvas);
-  }
+  new IntersectionObserver((es) => { seen = es[es.length - 1].isIntersecting; draw(); }).observe(canvas);
+  if (ready) ready.then(draw);
+  if ('ResizeObserver' in window) new ResizeObserver(draw).observe(canvas);
   return box;
 }
 
 function drawMap(canvas, m, pad) {
-  const r = canvas.getBoundingClientRect();
-  if (!r.width || !r.height) return;
   const dpr = Math.min(2, window.devicePixelRatio || 1);
-  const W = Math.round(r.width * dpr);
-  const H = Math.round(r.height * dpr);
+  const W = Math.round(canvas.offsetWidth * dpr);
+  const H = Math.round(canvas.offsetHeight * dpr);
   canvas.width = W;
   canvas.height = H;
   const ctx = canvas.getContext('2d');

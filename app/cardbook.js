@@ -188,28 +188,46 @@ function thumbFor(c) {
   return el('span', 'cbthumb-ph', TYPE_KO[c.type] || '');
 }
 
+// 나라는 1,500장이 넘어 고른 대륙 하나만 줄에 만든다('내 모음'은 모은 것을 한눈에 보게 모두). 앞·다음 카드는 list 전체를 따라간다
+let shelfGroup = null;
+const oneGroup = () => state.tab === 'nation' && state.filter !== 'mine';
+const groupNow = (c) => groupOf(c, { tab: state.tab, filter: state.filter, tags });
+
 function renderShelf() {
   const nav = $('cbshelf');
   nav.replaceChildren();
   const jump = $('cbjump');
   jump.replaceChildren();
   jumpPinned = -1;
-  const go = { tab: state.tab, filter: state.filter, tags };
   let lastGroup = null;
   for (const c of list) {
     // 묶음(시대·대륙)이 바뀌는 곳에 이름표, 위 줄에는 그 묶음으로 건너가는 단추
-    const g = groupOf(c, go);
+    const g = groupNow(c);
+    const shown = !oneGroup() || g === shelfGroup;
     if (g !== lastGroup) {
       lastGroup = g;
       const sep = el('span', 'cbshelf-sep', g);
-      nav.append(sep);
+      if (shown) nav.append(sep);
       const j = el('button', 'cbjump-b', g);
       const ji = jump.children.length;
       j.type = 'button';
       // 바로 건너뛴다(수천 px를 부드럽게 미끄러지면 오래 걸린다)
-      j.addEventListener('click', () => { const [o, sc] = shelfAxis(); jumpPinned = ji; nav[sc] = sep[o] - nav[o] - 4; markJump(); });
+      j.addEventListener('click', () => {
+        const [o, sc] = shelfAxis();
+        if (oneGroup()) {
+          shelfGroup = g;
+          renderShelf();
+          nav[sc] = 0;
+          jump.children[ji].focus(); // 단추를 새로 만들었으므로
+          return;
+        }
+        jumpPinned = ji;
+        nav[sc] = sep[o] - nav[o] - 4;
+        markJump();
+      });
       jump.append(j);
     }
+    if (!shown) continue;
     const b = el('button', `cbthumb t-${c.type}`);
     b.type = 'button';
     b.dataset.id = c.id;
@@ -240,6 +258,7 @@ let jumpPinned = -1;
 const shelfAxis = () => (phone() ? ['offsetTop', 'scrollTop'] : ['offsetLeft', 'scrollLeft']);
 function markJump() {
   const nav = $('cbshelf');
+  if (oneGroup()) { for (const b of $('cbjump').children) b.setAttribute('aria-pressed', String(b.textContent === shelfGroup)); return; }
   if (jumpPinned >= 0) { [...$('cbjump').children].forEach((b, i) => b.setAttribute('aria-pressed', String(i === jumpPinned))); return; }
   const [o, sc] = shelfAxis();
   const at = nav[sc] + nav[o] + 8;
@@ -249,13 +268,13 @@ function markJump() {
   [...$('cbjump').children].forEach((b, i) => b.setAttribute('aria-pressed', String(i === k)));
 }
 
-function markShelf(scroll = false) {
+function markShelf(scroll = false, behavior = 'smooth') {
   if (scroll) jumpPinned = -1; // 다른 카드로 옮겨 가면 보이는 묶음을 다시 따른다
   for (const b of $('cbshelf').querySelectorAll('.cbthumb')) {
     const on = b.dataset.id === state.id;
     b.classList.toggle('on', on);
     b.setAttribute('aria-current', on ? 'true' : 'false');
-    if (on && scroll) b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+    if (on && scroll) b.scrollIntoView({ block: 'nearest', inline: 'center', behavior });
   }
 }
 
@@ -508,21 +527,24 @@ function select(id, { scroll = true, from = null, via = false, back = false } = 
   if (!c) return;
   if (via) { if (state.id && state.id !== id) trail.push(state.id); } else if (!back) trail.length = 0;
   const t = tabOf(c);
+  let redraw = false;
   if (t !== state.tab) {
     state.tab = t;
     state.filter = 'all';
     renderTabs();
     renderFilters();
     list = buildList(byId.values(), { tab: state.tab, filter: state.filter, colored, visible, tags });
-    renderShelf();
+    redraw = true;
     renderCount();
   } else if (!list.some((x) => x.id === id)) {
     // 거르개 밖의 카드로 가면 거르개를 푼다
     state.filter = 'all';
     renderFilters();
     list = buildList(byId.values(), { tab: state.tab, filter: state.filter, colored, visible, tags });
-    renderShelf();
+    redraw = true;
   }
+  const g = groupNow(c);
+  if (redraw || (oneGroup() && g !== shelfGroup)) { shelfGroup = g; renderShelf(); }
   state.id = id;
   state.ids[state.tab] = id;
   savePrefs();
@@ -556,11 +578,12 @@ function refreshList(wantId) {
   colored = new Set(coloredIds());
   list = buildList(byId.values(), { tab: state.tab, filter: state.filter, colored, visible, tags });
   renderFilters();
-  renderShelf();
   renderCount();
   const keep = wantId || state.id;
   // 처음 열 때는 그림이 있는 카드부터(그림을 크게 보는 화면이므로)
   const first = (keep && list.find((c) => c.id === keep)) || list.find((c) => mainImage(c) || borrowedImages(c, lookup, 1).length || (c.type === 'nation' && nationMapOf(c.id))) || list[0];
+  shelfGroup = first ? groupNow(first) : null;
+  renderShelf();
   if (first) select(first.id);
   else { $('cbpic').replaceChildren(); $('cbinfo').replaceChildren(); }
 }
@@ -625,7 +648,7 @@ async function main() {
   // 나라 지도 조각: 다 읽으면 카드 줄과 지금 카드를 다시 그린다(먼저 다른 카드부터 보이게 기다리지 않음)
   const mapsReady = loadNationMaps(versioned).then((ok) => {
     if (!ok) return;
-    renderShelf();
+    if (state.tab === 'nation') { renderShelf(); markShelf(true, 'auto'); } // 다시 만들면 고른 카드로 미끄러져 가던 것이 끊기므로 바로 놓는다
     const cur = lookup(state.id);
     if (cur && cur.type === 'nation' && !phone()) renderPic(cur);
   });
