@@ -60,7 +60,7 @@
 .qask, .qclue, .qa-sub, .qcv-text, .qera-note, .qnote, .qnote-lead, .qdaily-sub, .qdaily-due, .qretry, .qmode-desc, .qmore-sub,
 .qresult-sub, .qconfirm-sub, .qbook-empty, .qtray-empty { font-family: var(--tt-body); }
 /* 처음으로 버튼(style.css a.home-btn)이 지구본 화면과 같은 자리에 오게(korea.css .ktop과 같은 값) */
-.qtop { display: flex; align-items: center; gap: var(--tt-s2); margin: -4px 0 0 4px; min-height: calc(var(--tt-home-w, 12px) - 12px); } /* 폰: 줄이 문(64)보다 낮으면 문이 아래 그만하기 단추를 덮는다 */
+.qtop { display: flex; align-items: center; gap: var(--tt-s2); margin: -4px 0 0 4px; }
 @media (max-width: 600px), (max-height: 500px) and (max-width: 1000px) {
   .qtop { margin: -6px 0 0 -6px; }
 }

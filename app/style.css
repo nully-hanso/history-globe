@@ -181,7 +181,7 @@ h1, h2, h3, h4, a.home-btn, .brand, .readout, .build, .panel-kicker, .panel-badg
 .top-left { display: flex; align-items: center; gap: var(--tt-s2); min-width: 0; }
 /* 틈틈의 세계 문(kids-hub/shared/tt.js)이 위 막대 맨 앞 칸에: 그만큼(--tt-home-w) 비켜 선다. 문 자리 = 막대의 왼쪽 여백·위 여백 */
 :root { --tt-home-x: 18px; --tt-home-y: var(--top-gap); }
-.top-left, .qtop, .cbtop { padding-left: var(--tt-home-w, 0px); }
+.top-left, .qtop, .cbtop { padding-left: var(--tt-home-w, 0px); min-height: calc(var(--tt-home-w, 12px) - 12px); } /* 높이도 문(64)만큼: 폰은 줄이 48이라 문이 아랫줄 단추를 덮었다 */
 @media (max-width: 600px), (max-height: 500px) and (max-width: 1000px) { :root { --tt-home-x: 8px; } }
 a.home-btn {
   box-sizing: border-box;
@@ -1155,7 +1155,7 @@ a.home-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 /* ---------- 폰(좁은 세로 화면) ---------- */
 .app { grid-template-columns: minmax(0, 1fr); }
 @media (max-width: 600px) {
-  .app { grid-template-rows: 48px minmax(0, 1fr) auto; }
+  .app { grid-template-rows: minmax(48px, auto) minmax(0, 1fr) auto; }
 
   /* 대륙 버튼: 한 줄, 옆으로 밀어 보기 */
   .cards {
@@ -1204,7 +1204,7 @@ a.home-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
   .search-sheet { left: calc(8px + var(--safe-l)); right: calc(8px + var(--safe-r)); width: auto; }
 }
 @media (max-height: 500px) and (max-width: 1000px) {
-  .app { grid-template-rows: 48px minmax(0, 1fr) auto; }
+  .app { grid-template-rows: minmax(48px, auto) minmax(0, 1fr) auto; }
   .readout { text-align: center; padding-left: 0; padding-right: var(--tt-s6); } /* 가로 폰: 해를 가운데 쯤에 */
 }
 
