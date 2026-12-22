@@ -7,6 +7,7 @@
 나라 카드(qids)마다 그 나라가 있던 기간의 가운데 해에 지구본이 그리는 땅을 찾는다.
 - 우리나라 옛 나라: data/korea/korea_globe.geojson(지구본 한국사 영토)을 먼저 본다.
 - 그 밖: data/chunks/*.json(Cliopatria). 가운데 해에 없으면 기간 안에서 가장 넓은 때.
+- 지금도 있는 나라(국기가 있거나 때가 '~ 현재')는 지도의 마지막 해, 곧 지금 땅으로 그린다.
 땅 모양은 화면용으로 줄인다(더글러스-퍼커, 나라 크기에 맞춘 허용 오차, 소수 둘째 자리).
 글자는 넣지 않는다. 화면은 지구본 바탕 그림(data/relief_toy.webp) 위에 이 땅을 칠한다.
 """
@@ -39,6 +40,10 @@ def span(card, tags):
         if t.startswith("era:") and ok(e.get("from")) and ok(e.get("to")):
             return (e["from"], e["to"])
     return None
+
+
+def is_today(card):
+    return bool(card.get("iso")) or "현재" in ((card.get("when") or {}).get("text") or "")
 
 
 def polys(geom):
@@ -128,10 +133,12 @@ def build():
     for c in nations:
         want.update(c["qids"])
     clio = {}
+    seen = set()  # 같은 땅이 여러 조각 파일에 거듭 들어 있다. 겹쳐 담으면 화면(evenodd)에서 칠이 지워진다
     for ch in chunks:
         for f in load(os.path.join(DATA, ch["file"]))["features"]:
             p = f.get("properties") or {}
-            if p.get("qid") in want and p.get("type", "POLITY") == "POLITY":
+            if p.get("qid") in want and p.get("type", "POLITY") == "POLITY" and p["id"] not in seen:
+                seen.add(p["id"])
                 clio.setdefault(p["qid"], []).append((p["from"], p["to"], f["geometry"]))
     kor = {}
     for f in korea:
@@ -145,6 +152,8 @@ def build():
         mid = round((sp[0] + sp[1]) / 2) if sp else None
         if mid == 0:
             mid = 1
+        if is_today(c):
+            mid = manifest["maxYear"]
         pick = None
         for src in (kor, clio):
             cands = [x for q in c["qids"] for x in src.get(q, [])]
