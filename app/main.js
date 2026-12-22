@@ -268,7 +268,7 @@ function keepSelection(force = false) {
 function showIdle(animate = true) {
   panel.show({
     idle: true,
-    kicker: '세계사 지구본',
+    kicker: '곧곳의 역사',
     title: viewMode === 'list' ? '카드를 눌러 보세요' : offKinds.has('nation') ? '핀을 눌러 보세요' : '나라를 눌러 보세요',
     text: viewMode === 'list' ? '연표에서 사건·인물·나라·장소를 누르면 카드가 열려요.'
       : offKinds.has('nation') ? '지구본의 핀이나 왼쪽 목록을 누르면 이야기가 나와요. 위의 \'나라\' 단추로 나라를 다시 켤 수 있어요.'

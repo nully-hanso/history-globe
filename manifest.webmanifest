@@ -1,7 +1,7 @@
 {
-  "name": "세계사 지구본",
-  "short_name": "세계사 지구본",
-  "description": "아이와 함께 보는 3D 세계사 지구본",
+  "name": "곧곳의 역사",
+  "short_name": "곧곳의 역사",
+  "description": "아이와 함께 보는 곧곳의 역사: 3D 지구본",
   "lang": "ko",
   "start_url": "home.html",
   "scope": "./",
