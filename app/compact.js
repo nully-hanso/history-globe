@@ -8,10 +8,7 @@ const $ = (id) => document.getElementById(id);
 const app = $('app'), panel = $('panel'), cards = $('cards');
 app.classList.add('compact');
 
-// 1. ⋯ 메뉴: 처음으로 → 나라 이름 → 종류 다섯(#kindbar 통째로, '보이기' 단추는 CSS로 숨김) → 카드 확인(관리자만) → 출처 → 판 번호
-const home = document.querySelector('a.home-btn');
-home.className = 'more-item more-home';
-document.querySelector('.more-menu').prepend(home);
+// 1. ⋯ 메뉴: 나라 이름 → 종류 다섯(#kindbar 통째로, '보이기' 단추는 CSS로 숨김) → 카드 확인(관리자만) → 출처 → 판 번호
 $('moreLabels').after($('kindbar'));
 // 관리자에게만 '카드 확인'(2026-12-18). 로그인이 없으면 Supabase에 묻지 않고, 관리자 여부는 기억해 둔 값을 쓴다(account.js)
 const checkLink = document.createElement('a');
