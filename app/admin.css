@@ -1,9 +1,9 @@
 /* 계정(account.html)·관리자 확인(admin.html) 화면. 어른용이라 단순하게. */
-.adbody { margin: 0; min-height: 100dvh; background: #0b1430; color: #eef2ff; font-family: var(--hg-font, system-ui, sans-serif); -webkit-text-size-adjust: 100%; }
+.adbody { margin: 0; min-height: 100dvh; background: #0b1430; color: #eef2ff; font-family: var(--tt-body, system-ui, sans-serif); -webkit-text-size-adjust: 100%; }
 .adapp { max-width: 980px; margin: 0 auto; padding: calc(env(safe-area-inset-top) + 16px) 18px 60px; }
 .adtop { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
 .adtop h1 { font-size: 1.35rem; margin: 0; flex: 1; }
-.adtop a { color: #c7d2fe; text-decoration: none; font-weight: 700; padding: 8px 12px; border-radius: 10px; background: rgba(255,255,255,.07); }
+.adtop a { color: #c7d2fe; text-decoration: none; font-family: var(--tt-ko); padding: calc(8px + var(--tt-lift) / 2) 12px calc(8px - var(--tt-lift) / 2); border-radius: 10px; background: rgba(255,255,255,.07); }
 .adbox { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: 16px; padding: 18px; margin-bottom: 16px; }
 .adbox h2 { font-size: 1.05rem; margin: 0 0 12px; }
 .adbox p { line-height: 1.6; margin: 0 0 10px; color: #cbd5e1; }
@@ -12,7 +12,7 @@
 .adform input { font: inherit; font-size: 1.05rem; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,.2); background: #0f1d44; color: #fff; }
 [hidden] { display: none !important; }
 .adrow { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-.adbtn { appearance: none; font: inherit; font-weight: 700; padding: 10px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.08); color: #fff; cursor: pointer; text-decoration: none; display: inline-block; }
+.adbtn { appearance: none; font: inherit; font-family: var(--tt-ko); padding: calc(10px + var(--tt-lift) / 2) 16px calc(10px - var(--tt-lift) / 2); border-radius: 999px; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.08); color: #fff; cursor: pointer; text-decoration: none; display: inline-block; }
 .adbtn.primary { background: #f59e0b; border-color: #f59e0b; color: #1f1300; }
 .adbtn[aria-pressed="true"] { background: #c7d2fe; color: #0b1430; border-color: #c7d2fe; }
 .admsg { min-height: 1.4em; font-weight: 700; color: #fde68a; }

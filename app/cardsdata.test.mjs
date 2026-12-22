@@ -1,7 +1,7 @@
 // 실행: node app/cardsdata.test.mjs
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { readCards, cardToPin } from './cardsdata.js';
+import { readCards, cardToPin, stickerSrc, placePins } from './cardsdata.js';
 
 const raw = JSON.parse(readFileSync(new URL('../data/cards.json', import.meta.url)));
 const r = readCards(raw);
@@ -30,4 +30,14 @@ assert.ok(d && d.name_ko === '고조선' && typeof d.kid_text === 'string' && Ar
 assert.equal(cardToPin({ id: 'e-x', type: 'event', name_ko: 'x', when: { from: 0 }, where: { lat: 1, lng: 1 } }), null);
 assert.equal(cardToPin({ id: 'p-x', type: 'person', name_ko: 'x', when: { from: 1 }, where: { lat: 1, lng: 1 } }), null);
 assert.equal(readCards({ cards: [] }), null);
+// 세계 명소: 보이는 장소·자연만, 스티커 그림은 images[].use의 'sticker'로만 고르고 스티커 핀이 앞
+assert.equal(stickerSrc({ images: [{ src: 'a.webp', use: ['gallery'] }, { src: 'b.webp', use: ['gallery', 'sticker'] }] }), 'b.webp');
+assert.equal(stickerSrc({ images: [{ src: 'a.webp', use: ['gallery'] }] }), null);
+assert.equal(stickerSrc({}), null);
+const places = placePins(r.pins.concat(r.nature), (p) => p.reviewed === true);
+assert.ok(places.every((p) => (p.kind === 'place' || p.kind === 'nature') && p.reviewed === true));
+const firstPin = places.findIndex((p) => !p.sticker);
+assert.ok(firstPin > 0 && places.slice(firstPin).every((p) => !p.sticker), '스티커 핀이 앞');
+assert.equal(places.find((p) => p.id === 'l-cheomseongdae').sticker, 'app/landmarks/cand/cheomseongdae.webp');
+console.log(`cardsdata: 명소 ${places.length}(스티커 ${firstPin}) — 통과`);
 console.log(`cardsdata: 핀 ${r.pins.length}, 나라 설명 ${r.descriptions.size} — 통과`);

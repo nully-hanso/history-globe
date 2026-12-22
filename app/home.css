@@ -57,6 +57,8 @@
   padding: 0 2px;
 }
 .hlogo { display: none; }
+/* 첫 화면 글은 모두 제목·이름표·단추: 주아 */
+.hsub, .hname, .hkorea { font-family: var(--tt-ko); }
 .hsub {
   margin: 0;
   font-size: clamp(19px, 2.2vw, 22px);
@@ -128,12 +130,13 @@
   .hcard:nth-child(2) { animation-delay: 0.05s; }
   .hcard:nth-child(3) { animation-delay: 0.1s; }
   .hcard:nth-child(4) { animation-delay: 0.15s; }
+  .hcard:nth-child(5) { animation-delay: 0.2s; }
 }
 @keyframes hrise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
-/* 가로 화면(iPad 가로, 넓은 화면): 네 장을 한 줄로 */
+/* 가로 화면(iPad 가로, 넓은 화면): 다섯 장을 한 줄로 */
 @media (orientation: landscape) and (min-width: 640px) {
-  .hgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .hgrid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .hart { height: clamp(100px, 31vh, 250px); }
   .hcard { padding-top: var(--tt-s3); }
 }
@@ -186,7 +189,7 @@
 .hkorea {
   margin: clamp(18px, 3vh, 28px) 0 auto;
   display: inline-flex; align-items: center; gap: var(--tt-s1);
-  min-height: var(--hg-tap); padding: 0 var(--tt-s4); border-radius: var(--tt-r-pill);
+  min-height: var(--hg-tap); padding: var(--tt-lift) var(--tt-s4) 0; border-radius: var(--tt-r-pill);
   border: 1px solid var(--hg-night-line-strong);
   background: var(--hg-night-2);
   color: var(--hg-on-night); font-size: clamp(18px, 2vw, 20px); font-weight: 700; text-decoration: none;

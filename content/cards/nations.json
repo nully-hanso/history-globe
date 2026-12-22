@@ -26,7 +26,24 @@
         "to": "n-han"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-gojoseon/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "비파형 동검",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "n-han",
@@ -177,7 +194,24 @@
         "to": "p-jumong"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-goguryeo/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "삼족오 금동 장식",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -246,7 +280,24 @@
         "to": "n-japan"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-baekje/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "무령왕릉 진묘수(무덤 지킴이 돌짐승)",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -302,7 +353,24 @@
         "to": "l-cheomseongdae"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-silla/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "기마인물형 토기",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -354,7 +422,24 @@
         "to": "p-gimsuro"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-gaya/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "철 판갑옷",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -416,7 +501,24 @@
         "to": "p-dae-joyeong"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-balhae/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "연꽃무늬 수막새",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -493,7 +595,24 @@
         "to": "p-jang-bogo"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-unified-silla/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "주령구(14면 놀이 주사위)",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -556,7 +675,24 @@
         "to": "p-wang-geon"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-goryeo/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "청동 은입사 물가풍경무늬 정병",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -627,7 +763,24 @@
         "to": "p-i-sunsin"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-joseon/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "백자 달항아리",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -891,7 +1044,24 @@
         "to": "n-china"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-qin/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "반량전(네모 구멍 동전)",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -957,7 +1127,24 @@
         "to": "n-china"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-han/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "제비를 밟고 달리는 청동 말",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -1088,7 +1275,24 @@
         "to": "n-baekje"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-tang/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "당삼채 낙타",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -1145,7 +1349,24 @@
         "to": "n-goryeo"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-song/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "아이 모양 백자 베개",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -1202,7 +1423,24 @@
         "to": "n-goryeo"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-mongol-empire/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "파이자(통행 패)",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -1279,7 +1517,24 @@
         "to": "n-goryeo"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-yuan/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "청화 백자",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -1340,7 +1595,24 @@
         "to": "l-forbidden-city"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-ming/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "청화 귀뚜라미 통",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -1405,7 +1677,24 @@
         "to": "l-forbidden-city"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-qing/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "용무늬 옷(용포)",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -1468,7 +1757,24 @@
         "to": "n-japan"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-kamakura/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "가마쿠라 대불",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -1542,7 +1848,24 @@
         "to": "n-joseon"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-edo/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "다루마 인형",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -1594,7 +1917,24 @@
         "to": "n-egypt-old-kingdom"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-egypt-old-kingdom/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "서기 좌상",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -1661,7 +2001,24 @@
         "to": "l-persepolis"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-achaemenid/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "금 마차 모형(옥수스 보물)",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -1728,7 +2085,24 @@
         "to": "l-colosseum"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-roman-empire/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "독수리 깃발",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -1795,7 +2169,24 @@
         "to": "n-turkiye"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-byzantine/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "솔리두스 금화",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -1858,7 +2249,24 @@
         "to": "n-turkiye"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-ottoman/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "이즈니크 튤립 접시",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -1919,7 +2327,24 @@
         "to": "n-spanish-empire"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-inca/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "키푸(매듭 끈)",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -2122,7 +2547,24 @@
         "to": "n-han"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-xiongnu/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "청동 동물 허리띠 장식",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -2191,7 +2633,24 @@
         "to": "n-china"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-gokturk/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "부구트 비석(늑대 새김)",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -2336,7 +2795,24 @@
         "to": "p-gang-gamchan"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-liao/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "진국 공주의 금 가면",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -2408,7 +2884,24 @@
         "to": "n-qing"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-jin-jurchen/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "물고기 두 마리 청동 거울",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -2720,7 +3213,24 @@
         "to": "n-china"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-shang/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "갑골(글자를 새긴 점치는 뼈)",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -2783,7 +3293,24 @@
         "to": "n-india"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-maurya/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "다울리 바위 코끼리",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -2850,7 +3377,24 @@
         "to": "n-india"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-gupta/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "델리 쇠기둥",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -2927,7 +3471,24 @@
         "to": "l-taj-mahal"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-mughal/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "샤 자한의 옥 술잔",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -2984,7 +3545,24 @@
         "to": "l-angkor-wat"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-khmer/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "자야바르만 7세 두상",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -3130,7 +3708,24 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-sumer/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "우르의 황소 머리 하프",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -3197,7 +3792,24 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-neo-assyria/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "라마수(날개 달린 황소)",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -3262,7 +3874,24 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-babylonia/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "세계 지도 점토판",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -3334,7 +3963,24 @@
         "to": "l-abu-simbel"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-egypt-new-kingdom/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "스카라브(쇠똥구리 장식)",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -3397,7 +4043,24 @@
         "to": "n-egypt-new-kingdom"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-kush/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "타하르카 왕을 지키는 숫양 상",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -3464,7 +4127,24 @@
         "to": "n-india"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-aksum/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "악숨 돌기둥(오벨리스크)",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -3536,7 +4216,24 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-mali-empire/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "흙 기마상",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -3603,7 +4300,24 @@
         "to": "n-india"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-abbasid/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "아스트롤라베(별 재는 도구)",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -3717,7 +4431,24 @@
         "to": "n-iran"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-safavid/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "아르다빌 양탄자",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -3787,7 +4518,24 @@
         "to": "n-india"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-macedon/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "베르기나 별무늬 금 상자",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -3918,7 +4666,24 @@
         "to": "n-germany"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-francia/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "말 탄 카롤루스 청동상",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -3980,7 +4745,24 @@
         "to": "n-germany"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-holy-roman-empire/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "제국 왕관",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -4043,7 +4825,24 @@
         "to": "n-united-kingdom"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-kingdom-of-england/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "마그나 카르타",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -4167,7 +4966,24 @@
         "to": "l-notredame"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-kingdom-of-france/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "백합 무늬 방패",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -4229,7 +5045,24 @@
         "to": "n-philippines"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-spanish-empire/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "갈레온 배",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -4312,7 +5145,24 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-russian-empire/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "파베르제 달걀",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -4436,7 +5286,24 @@
         "to": "n-mexico"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-maya/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "카카오 마시던 그릇",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -4503,7 +5370,24 @@
         "to": "n-spanish-empire"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-aztec/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "태양의 돌",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -7526,7 +8410,24 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-kingdom-of-portugal/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "아줄레주 타일",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -7597,7 +8498,24 @@
         "to": "n-roman-empire"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-sasanian/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "왕의 사냥 은접시",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -7657,7 +8575,24 @@
         "to": "n-sasanian"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-parthian/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "상아 뿔잔",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -8290,7 +9225,24 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-kingdom-of-hungary/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "성 이슈트반 왕관",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -8530,7 +9482,24 @@
         "to": "p-buddha"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-kushan/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "간다라 불상",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -8590,7 +9559,24 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-scythia/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "황금 사슴",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -8901,7 +9887,24 @@
         "to": "n-byzantine"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-hunnic-empire/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "청동 솥",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -9272,7 +10275,24 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-fatimid/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "수정 물주전자",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -10063,7 +11083,24 @@
         "to": "n-roman-republic"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-carthage/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "유리 얼굴 구슬",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -10123,7 +11160,24 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-chola/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "춤추는 시바 청동상",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -11465,7 +12519,24 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-majapahit/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "흙 돼지 저금통",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -11825,7 +12896,24 @@
         "to": "p-ramses-2"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-hittites/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "황소 모양 그릇",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -12917,7 +14005,24 @@
         "to": "n-qin"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-zhou/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "청동 세발솥(정)",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -13228,7 +14333,24 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-samanid/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "글씨로만 꾸민 접시",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -13348,7 +14470,24 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-novgorod-republic/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "온핌의 자작나무 껍질 그림",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -14404,7 +15543,24 @@
         "to": "e-olympia-776"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-greek-poleis/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "판아테나이아 상 항아리",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "e-olympia-776",
@@ -15420,7 +16576,24 @@
         "to": "p-napoleon"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-republic-of-venice/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "카니발 가면",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "e-galileo-telescope-1609",
@@ -15695,7 +16868,24 @@
         "to": "n-qin"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-chu-state/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "호랑이 위에 선 새 북걸이",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "e-daodejing",
@@ -15772,7 +16962,24 @@
         "to": "n-ottoman"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-mamluk-sultanate/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "유리 모스크 등",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "e-mansa-musa-hajj-1324",
@@ -17118,7 +18325,24 @@
         "to": "n-egypt-old-kingdom"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-egypt-early-dynastic/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "나르메르 팔레트",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -17860,7 +19084,24 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-indus-valley/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "흙 장난감 소달구지",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "l-mohenjo-daro",
@@ -17926,7 +19167,24 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-egypt-middle-kingdom/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "파란 하마",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "l-thebes",
@@ -18014,7 +19272,24 @@
         "to": "l-babylon"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-akkadian-empire/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "아카드 왕 청동 두상",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "l-babylon",
@@ -18646,7 +19921,24 @@
         "to": "l-mont-saint-michel"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-duchy-of-normandy/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "바이외 태피스트리",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [
       {
         "to": "l-mont-saint-michel",
@@ -26785,7 +28077,24 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-vijayanagara/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "함피 돌수레",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -30304,7 +31613,24 @@
         "to": "n-duchy-of-normandy"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-vikings/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "바이킹 배(오세베르그 배)",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -31864,7 +33190,24 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-phoenicia/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "보라 물감을 얻은 뿔고둥",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -32786,7 +34129,24 @@
         "to": "n-roman-republic"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-etruria/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "아레초의 키메라",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -33877,7 +35237,24 @@
         "to": "p-homer"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-mycenaean-greece/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "황금 가면",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -33997,7 +35374,24 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-classic-veracruz/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "웃는 얼굴 토우",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -34597,7 +35991,24 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-ashanti-empire/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "동물 모양 금 저울추",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -38160,7 +39571,24 @@
         "to": "n-achaemenid"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-lydia/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "호박금 동전",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -38580,7 +40008,24 @@
         "to": "n-chu-state"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-yue-state/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "월왕 구천의 검",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -42453,7 +43898,24 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-neo-babylonian/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "이슈타르 문의 용 벽돌",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -42573,7 +44035,24 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-dutch-republic/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "블라우의 지구본",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -44204,7 +45683,24 @@
         "to": "n-tsardom-of-russia"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-swedish-empire/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "바사호",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -47455,7 +48951,24 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-olmec/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "거대 돌 두상",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -55492,7 +57005,24 @@
         "to": "n-vikings"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-east-anglia/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "서튼 후 투구",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -56152,7 +57682,24 @@
         "to": "n-aztec"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-toltec/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "툴라의 전사 돌기둥",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -59125,7 +60672,24 @@
         "to": "n-nanyue"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-au-lac/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "동썬 청동북",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -61356,7 +62920,24 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-kingdom-of-hawaii/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "깃털 망토",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -63827,7 +65408,24 @@
         "to": null
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-minoan-civilization/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "돌고래 벽화",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [
@@ -68354,7 +69952,24 @@
         "to": "n-ming"
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "app/img/n-ryukyu-kingdom/artifact.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)과 전성기 땅 지도"
+        },
+        "after": true,
+        "caption": "시사(지붕 위 사자)",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
     "links": [],
     "tags": [],
     "sources": [

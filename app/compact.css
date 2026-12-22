@@ -20,7 +20,7 @@
 }
 #moreMenu .kind-toggle { display: none; }
 #moreMenu .kindbar .kindbtn {
-  display: flex; align-items: center; width: 100%; min-height: var(--tt-tap); padding: 0 var(--tt-s2);
+  display: flex; align-items: center; width: 100%; min-height: var(--tt-tap); padding: var(--tt-lift) var(--tt-s2) 0;
   border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; color: var(--text);
   font: 650 var(--tt-t1) var(--font); text-decoration: none; opacity: 1; text-align: left;
 }
@@ -28,7 +28,7 @@
 #moreMenu .kindbar .kindbtn::before { width: 12px; height: 12px; margin-right: 10px; }
 /* 켜짐·꺼짐 표시: 위의 '나라 이름' 줄(.more-state)과 같은 모양 */
 #moreMenu .kindbar .kindbtn::after {
-  content: "켜짐"; margin-left: auto; padding: 3px var(--tt-s2); border-radius: var(--tt-r-pill);
+  content: "켜짐"; margin-left: auto; padding: calc(3px + var(--tt-lift)) var(--tt-s2) 3px; border-radius: var(--tt-r-pill);
   font-size: var(--tt-t1); color: #ffdcaa; background: rgba(255, 200, 120, 0.15);
 }
 #moreMenu .kindbar .kindbtn[aria-pressed="false"] { color: var(--text-faint); }
@@ -38,7 +38,7 @@ body:has(#app.mode-list) #moreMenu .kindbar { display: none; }
 
 /* ---- 2. 그해 목록 → '목록 N ▾' 칩. 옆 창(#panel)은 원래대로 오른쪽 ---- */
 .list-chip {
-  display: none; position: absolute; left: 14px; top: 12px; z-index: 3; min-height: var(--tt-tap); padding: 0 var(--tt-s3);
+  display: none; position: absolute; left: 14px; top: 12px; z-index: 3; min-height: var(--tt-tap); padding: var(--tt-lift) var(--tt-s3) 0;
   border: 0; border-radius: var(--tt-r-pill); background: var(--hg-night-2); color: var(--hg-on-night);
   font: 700 var(--tt-t2)/1 var(--hg-f-ui, inherit); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35); cursor: pointer; touch-action: manipulation;
 }
@@ -59,14 +59,14 @@ body:has(#app.mode-list) #moreMenu .kindbar { display: none; }
 #app.compact:not(.mode-list):not(.tl-wide) .timeline .detail { grid-row: 1; }
 #app.compact:not(.mode-list) .timeline .detail .knob { top: 0; left: -14px; width: 28px; height: 28px; }
 .tl-wide-btn {
-  grid-column: 2; grid-row: 1 / -1; align-self: end; min-height: var(--tt-tap); padding: 0 var(--tt-s2);
+  grid-column: 2; grid-row: 1 / -1; align-self: end; min-height: var(--tt-tap); padding: var(--tt-lift) var(--tt-s2) 0;
   border: 0; border-radius: var(--tt-r-pill); background: var(--hg-night-2); color: var(--hg-on-night-soft);
   font: 700 var(--tt-t1)/1 var(--hg-f-ui, inherit); white-space: nowrap; cursor: pointer; touch-action: manipulation;
 }
 .tl-wide-btn[aria-pressed="true"] { background: var(--hg-night-3); color: var(--hg-ju); }
 #app.compact.mode-list .tl-wide-btn { display: none; }
 #app.compact.mode-list .timeline .overview { grid-column: 1 / -1; }
-@media (max-width: 600px) { .tl-wide-btn { padding: 0 var(--tt-s1); font-size: 14px; } }
+@media (max-width: 600px) { .tl-wide-btn { padding: var(--tt-lift) var(--tt-s1) 0; font-size: 14px; } }
 
 /* 폰·좁은 화면에서 숨기던 .btn-label을 ⋯ 메뉴의 처음으로 줄에서는 다시 보이게 */
 .more-menu .more-home .btn-label { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; }
