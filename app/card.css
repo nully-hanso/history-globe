@@ -642,3 +642,15 @@
 
 /* 큰 카드가 열린 동안 틈틈의 세계 문을 숨긴다(app/cardbox.js가 body.card-open). 크게 보기는 맨 위 층(dialog)이라 저절로 덮는다 */
 body.card-open .tt-home { display: none; }
+
+/* 여럿이 나온 사진: 자르지 않고 다 보이고, 이름은 사진 바로 아래 한 줄. 읽기만 하는 글이라 바탕 없이 */
+.pic-who { --who-h: 30px; position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); height: var(--who-h); pointer-events: none; white-space: nowrap; text-align: center; color: var(--ink, var(--hg-ink)); font: 400 var(--tt-t1)/var(--who-h) var(--tt-ko); }
+.pic-who span { position: absolute; top: var(--tt-lift); transform: translateX(-50%); }
+.pic-who .me { font-size: var(--tt-t2); color: var(--hg-k-person-ink); }
+.hbig .pic-who .me { color: #ffc65c; }
+.hbig-text .pic-who { position: relative; left: auto; transform: none; margin: 0 auto; color: var(--hg-on-night); }
+.hbig-text { text-wrap: balance; }
+.hcard.has-who .hcard-zoom { top: 0; right: 0; } /* 오른쪽 사람의 머리에 닿지 않게 구석으로 */
+.hcard.has-who .hcard-view { bottom: 30px; }
+.hcard.has-who .hcard-img { object-fit: contain; object-position: 50% 100%; }
+.hcard.has-who .hcard-hint { bottom: calc(30px + 3%); }

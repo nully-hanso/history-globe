@@ -261,6 +261,8 @@ export function createCard(card, opts = {}) {
     sc.drop();
     view.replaceChildren();
     const im = images[i];
+    stage.querySelector('.pic-who')?.remove();
+    root.classList.toggle('has-who', !!(im && im.who));
     if (!im || !im.src) {
       // 그림이 없거나(빈 자리) 데모용 자리표시
       const ph = el('div', 'hcard-ph');
@@ -279,6 +281,7 @@ export function createCard(card, opts = {}) {
       if (im.face && fit === 'cover' && !im.no_alter) img.style.objectPosition = `${im.face[0] * 100}% ${Math.min(100, im.face[1] * 100 + 10)}%`;
       view.append(img);
       if (i === mainIdx && !noAlter) setupScratch(img);
+      if (im.who) { const who = whoLine(im, card.id, secretWho(card, st)); stage.append(who); fitWho(who, img, view); }
     }
     fillCredit(credit, im, opts.lookup, (id) => opts.onOpenCard && opts.onOpenCard(id, '이 나라 유물'), { short: true });
     for (const [k, b] of [...thumbs.children].entries()) b.classList.toggle('on', k === i);
@@ -311,7 +314,7 @@ export function createCard(card, opts = {}) {
   }
 
   // 긁기(동전·덮개·긁은 정도)는 app/scratch.js
-  const sc = createScratch(stage, view, { place: { fit }, can: canScratch, onProgress: paintPlaceholder, onDone: finishColor });
+  const sc = createScratch(stage, view, { place: images[mainIdx]?.who ? { fit: 'contain', ay: 1 } : { fit }, can: canScratch, onProgress: paintPlaceholder, onDone: finishColor });
 
   // 앞면 그림을 그냥 누르면(긁을 때가 아니면) 크게 본다. 그림이 없는 카드는 뒤집는다
   stage.addEventListener('click', () => {
@@ -329,12 +332,13 @@ export function createCard(card, opts = {}) {
     const list = images.map((im, i) => ({ im, i })).filter((x) => x.im.src);
     // 그림이 카드 칸에 놓인 모양(잘린 자리). 여닫을 때 그 자리에서 커지고 줄어든다
     const placeOf = (m) => {
+      if (m.who) return { fit: 'contain', ay: 1, foot: stage.clientHeight - view.clientHeight };
       if (m.no_alter) return { fit: 'contain', pad: 0.03 };
       const face = m.face && fit === 'cover';
       return { fit, pad: fit === 'contain' ? 0.04 : 0, ax: face ? m.face[0] : 0.5, ay: face ? Math.min(1, m.face[1] + 0.1) : 0.5 };
     };
     showBig({
-      items: list.map(({ im: m }) => ({ src: base + m.src, alt: m.caption || card.name_ko, text: creditOf(m), gray: !st.colored && !m.no_alter, place: placeOf(m) })),
+      items: list.map(({ im: m }) => ({ src: base + m.src, alt: m.caption || card.name_ko, text: creditOf(m), gray: !st.colored && !m.no_alter, place: placeOf(m), who: m.who && whoLine(m, card.id, secretWho(card, st)) })),
       at: list.findIndex((x) => x.i === shown),
       stage,
       onTurn: (k) => showImage(list[k].i), // 넘겨 본 그림이 카드에도 남아, 닫으면 그 자리로 돌아간다
@@ -387,6 +391,7 @@ export function createCard(card, opts = {}) {
     onOpen(_, fresh) {
       renderDots();
       updateHint();
+      stage.querySelector('.pic-who')?.dispatchEvent(new Event('found'));
       // 다 찾았으면 잠깐 뒤 앞면으로(no_alter는 onFound에서 이미 모았다)
       if (fresh && hidden.every((__, i) => st.opened.has(i)) && (noAlter || !st.colored)) {
         setTimeout(() => { allDone.hidden = false; }, 500);
@@ -594,6 +599,30 @@ export function deckSpot(d, full, front, peek) {
   return { x: side * (out * t + front.w * 0.5 * Math.sin(Math.PI * t)), scale, dim: t };
 }
 
+/** 여럿이 나온 사진 아래의 이름: im.who = 왼쪽부터 [{ id, name, x }] (x는 사진 폭에서의 자리 0~1). secret(w)이면 아직 '?' */
+export function whoLine(im, me, secret) {
+  const box = el('div', 'pic-who');
+  for (const w of im.who) {
+    const t = el('span', w.id === me ? 'me' : '');
+    t.style.left = `${w.x * 100}%`;
+    box.append(t);
+  }
+  const fill = () => im.who.forEach((w, i) => { box.children[i].textContent = secret(w) ? '?' : w.name; });
+  fill();
+  box.addEventListener('found', fill);
+  return box;
+}
+
+/** 이름 줄을 사진이 그려진 폭에 맞춘다(사진은 view 안에 자르지 않고 아래에 붙는다) */
+export function fitWho(box, img, view) {
+  const lay = () => { if (img.naturalWidth) box.style.width = `${fitRect(img.naturalWidth, img.naturalHeight, view.clientWidth, view.clientHeight, { fit: 'contain' }).w}px`; };
+  img.addEventListener('load', lay);
+  new ResizeObserver(lay).observe(view);
+}
+
+/** 아직 못 찾은 숨은 말의 답인가(이 카드의 이름은 늘 보인다) */
+export const secretWho = (card, st) => (w) => !st.colored && w.id !== card.id && (card.hidden || []).some((h, i) => h.to === w.id && !st.opened.has(i));
+
 /** 그림 크게 보기: 카드의 그림이 그 자리에서 커지며 잘린 곳이 드러난다. 누르거나 X·Esc로 닫으면 카드로 돌아간다.
  *  여러 장이면 뒤 그림들이 양옆으로 조금씩 겹쳐 보이고, 옆으로 밀거나 뒤 그림을 누르면 앞으로 나온다 */
 function showBig({ items, at, stage, onTurn }) {
@@ -614,8 +643,9 @@ function showBig({ items, at, stage, onTurn }) {
     img.src = it.src;
     pic.append(img);
     const text = el('p', 'hbig-text', it.text);
+    if (it.who) text.prepend(it.who);
     deck.append(pic, text);
-    return { pic, img, text, w: 1, h: 1, y: 0 };
+    return { pic, img, text, who: it.who, w: 1, h: 1, y: 0 };
   });
   box.append(deck, x);
   document.body.append(box);
@@ -639,6 +669,7 @@ function showBig({ items, at, stage, onTurn }) {
       p.y = (H - th) / 2;
       p.pic.style.width = `${p.w}px`;
       p.pic.style.height = `${p.h}px`;
+      if (p.who) p.who.style.width = `${p.w}px`;
     }
     draw();
   }
@@ -715,7 +746,7 @@ function showBig({ items, at, stage, onTurn }) {
     const s = stage.getBoundingClientRect();
     const b = img.getBoundingClientRect();
     if (!b.width || !s.width) return null;
-    const f = fitRect(img.naturalWidth, img.naturalHeight, s.width, s.height, how);
+    const f = fitRect(img.naturalWidth, img.naturalHeight, s.width, s.height - (how.foot || 0), how);
     const k = f.w / b.width;
     const cut = (v) => `${Math.max(0, v / k)}px`;
     return {
@@ -920,7 +951,7 @@ export function metaLine(card) {
   const w = card.when && card.when.text;
   const at = card.where && card.where.text;
   switch (card.type) {
-    case 'person': return [card.role, w].filter(Boolean).join(' · ');
+    case 'person': return [...new Set([card.role, w].filter(Boolean))].join(' · '); // 심청처럼 역할과 때가 같으면 한 번만
     case 'relic':
     case 'event': return [w, at].filter(Boolean).join(' · ');
     case 'nation': return [card.period || w, card.capital_ko && `수도 ${card.capital_ko}`].filter(Boolean).join(' · ');
