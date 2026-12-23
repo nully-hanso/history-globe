@@ -138,7 +138,7 @@ for (let k = 0; k < 30; k++) for (const x of pickRounds(B('sejong-time'), lookup
 // 이야기 화면의 해: 사람은 산 때, 산 때를 모르면 카드 자료부터 빈칸, 사건·나라는 시작 무렵
 {
   assert.equal(storyYear(by.get('p-jang-yeongsil')), '');
-  for (const c of by.values()) assert.notEqual(c.when && c.when.text, '생몰년 미상', `${c.id} 생몰년 미상이 남음`);
+  for (const c of by.values()) assert.ok(!['생몰년 미상', '생몰년을 알 수 없어요'].includes(c.when && c.when.text), `${c.id} 모른다는 말이 남음`);
   assert.equal(storyYear(by.get('p-sin-sukju')), '1417~1475');
   assert.equal(storyYear(by.get('e-imjin-1592')), '1592년');
   assert.equal(storyYear({ type: 'person', when: { text: '고려 후기' } }), '고려 후기');

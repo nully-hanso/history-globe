@@ -251,7 +251,7 @@
   "id": "p-isabu",
   "name_ko": "이사부",
   "hanja": "異斯夫",
-  "life": "생몰년을 알 수 없어요",
+  "life": null,
   "era": "samguk",
   "role": "장군",
   "songs": [
@@ -282,7 +282,7 @@
   "id": "p-baekgyeol",
   "name_ko": "백결 선생",
   "hanja": "百結先生",
-  "life": "생몰년을 알 수 없어요",
+  "life": null,
   "era": "samguk",
   "role": "예술가",
   "songs": [
@@ -310,7 +310,7 @@
   "id": "p-eulji-mundeok",
   "name_ko": "을지문덕",
   "hanja": "乙支文德",
-  "life": "생몰년을 알 수 없어요",
+  "life": null,
   "era": "samguk",
   "role": "장군",
   "songs": [
@@ -371,7 +371,7 @@
   "id": "p-ureuk",
   "name_ko": "우륵",
   "hanja": "于勒",
-  "life": "생몰년을 알 수 없어요",
+  "life": null,
   "era": "samguk",
   "role": "예술가",
   "songs": [
@@ -5158,7 +5158,6 @@
   "id": "p-wang-sanak",
   "name_ko": "왕산악",
   "hanja": "王山岳",
-  "life": "생몰년을 알 수 없어요",
   "era": "samguk",
   "role": "음악가",
   "songs": [],
