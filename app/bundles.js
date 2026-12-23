@@ -273,51 +273,76 @@ function renderTheme(main, b) {
   main.append(grid);
 }
 
-// ---------- 같은 때: 우리나라 카드 + 세계지도 위 제자리의 같은 때 카드 ----------
-// 지도는 지구본 바탕 그림(정거원통)을 놓인 칸 크기에 맞춰 잘라 쓴다. 카드는 제자리에서 출발해 겹치면 서로 밀어내고, 제자리 점과 줄로 잇는다.
+// ---------- 같은 때: 우리나라 카드 + 작은 세계지도(점만) + 지역별로 묶은 같은 때 카드 ----------
+// 카드가 주인공: 카드는 지도 밖에 크게, 지도에는 제자리 점만. 카드를 누르면 그 점에 불이 켜지고 다른 점은 흐려진다.
+// 지도는 지구본 바탕 그림(정거원통)에서 모든 자리를 담는 칸만 잘라 쓴다(점은 % 자리라 크기가 바뀌어도 그대로).
+const REGIONS = ['유럽', '아프리카·서아시아', '아시아', '아메리카'];
+const regionOfPlace = (w) => (w.lng < -30 ? '아메리카' : w.lng >= 60 ? '아시아' : w.lat >= 35 ? '유럽' : '아프리카·서아시아');
+// 사람은 산 때(태어난 해만 쓰면 사건 해처럼 읽힘), 나라는 세운 해 없이 이름만(그때 있던 나라), 나머지는 시작 무렵
+const sameSub = (c) => (c.type === 'person' ? c.when.text.replace(/\(.*?\)/g, '').trim() : c.type === 'nation' ? null : yearOf(c));
 function renderSame(main, b) {
   const wrap = el('div', 'bd-same');
   const home = el('div', 'bd-samehome');
-  const stage = el('div', 'bd-samemap');
-  const inner = el('div', 'bd-sameinner');
-  const world = sv('svg', { class: 'bd-world', preserveAspectRatio: 'none', 'aria-hidden': 'true' });
-  world.append(sv('image', { href: versioned('data/relief_toy.webp'), x: -180, y: -90, width: 360, height: 180, preserveAspectRatio: 'none' }));
-  const lines = sv('svg', { class: 'bd-samelines', 'aria-hidden': 'true' });
-  inner.append(world, lines);
-  stage.append(inner);
+  const side = el('div', 'bd-sameside scroll');
+  const map = el('div', 'bd-samemap');
   const say = el('div', 'bd-say');
-  wrap.append(home, stage, say);
+  wrap.append(home, side, say);
   main.append(wrap);
-  enableDragScroll(stage);
 
   const ko = lookup(b.home[0]).where; // 우리나라 자리(첫 카드)
-  const here = el('span', 'bd-samehere');
-  inner.append(here);
+  const pts = [ko, ...b.world.map((id) => lookup(id).where)];
+  let x0 = Math.min(...pts.map((w) => w.lng)) - 8, x1 = Math.max(...pts.map((w) => w.lng)) + 8;
+  let y0 = Math.min(...pts.map((w) => w.lat)) - 7, y1 = Math.max(...pts.map((w) => w.lat)) + 7;
+  if (y1 - y0 < 40) { const d = (40 - (y1 - y0)) / 2; y0 -= d; y1 += d; }
+  map.style.setProperty('--asp', String((x1 - x0) / (y1 - y0)));
+  const world = sv('svg', { class: 'bd-world', viewBox: `${x0} ${-y1} ${x1 - x0} ${y1 - y0}`, preserveAspectRatio: 'none', 'aria-hidden': 'true' });
+  world.append(sv('image', { href: versioned('data/relief_toy.webp'), x: -180, y: -90, width: 360, height: 180, preserveAspectRatio: 'none' }));
+  map.append(world);
+  const dotAt = (w, cls) => {
+    const d = el('span', cls);
+    d.style.left = `${((w.lng - x0) / (x1 - x0)) * 100}%`;
+    d.style.top = `${((y1 - w.lat) / (y1 - y0)) * 100}%`;
+    map.append(d);
+    return d;
+  };
+  const here = dotAt(ko, 'bd-samehere');
+  side.append(map);
+
   const all = [];
   for (const id of b.home) {
-    const n = cardBtn(id, 'mini', yearOf(lookup(id)));
+    const n = cardBtn(id, 'same', sameSub(lookup(id)));
     home.append(n);
-    all.push({ id, n, w: ko, home: true });
+    all.push({ id, n, dot: here, home: true });
   }
+  const groups = new Map();
   for (const id of b.world) {
-    const n = cardBtn(id, 'mini', lookup(id).type === 'nation' ? null : yearOf(lookup(id))); // 나라는 세운 해 대신 이름만(그때 있던 나라)
-    const dot = el('span', 'bd-samedot');
-    const line = sv('line', { class: 'bd-sameline' });
-    lines.append(line);
-    inner.append(dot, n);
-    all.push({ id, n, w: lookup(id).where, dot, line });
+    const w = lookup(id).where;
+    const r = regionOfPlace(w);
+    if (!groups.has(r)) groups.set(r, []);
+    groups.get(r).push({ id, n: cardBtn(id, 'same', sameSub(lookup(id))), dot: dotAt(w, 'bd-samedot') });
   }
+  const regions = el('div', 'bd-regions');
+  for (const r of REGIONS) {
+    if (!groups.has(r)) continue;
+    const g = el('section', 'bd-region');
+    const row = el('div', 'bd-regionrow');
+    for (const t of groups.get(r)) { row.append(t.n); all.push(t); }
+    g.append(el('h2', 'bd-regionname', r), row);
+    regions.append(g);
+  }
+  side.append(regions);
+
   let cur = null;
   function pick(id) {
     if (id === cur) return open(id);
     cur = id;
     const it = all.find((t) => t.id === id);
-    for (const t of all) { t.n.classList.toggle('on', t === it); if (t.dot) t.dot.classList.toggle('on', t === it); t.line?.classList.toggle('on', t === it); }
-    here.classList.toggle('on', it.home);
+    map.classList.add('picking');
+    for (const t of all) { t.n.classList.toggle('on', t === it); t.dot.classList.toggle('on', t.dot === it.dot); }
     const c = lookup(id);
     const words = el('div', 'bd-words');
     const p = el('p');
-    p.append(el('b', null, c.name_ko), ` ${c.when.text}`);
+    p.append(el('b', null, c.name_ko), c.when.text);
     words.append(p);
     if (b.met[id]) words.append(el('p', 'bd-met', b.met[id]));
     else if (!it.home) { const k = lookup(b.home[0]).name_ko; words.append(el('p', null, `${k}${josa(k, '과', '와')} 같은 때예요`)); }
@@ -328,55 +353,6 @@ function renderSame(main, b) {
   }
   for (const t of all) t.n.addEventListener('click', () => pick(t.id));
   say.append(el('p', 'bd-sayhint', `${b.name}, 세계 곳곳에서는 어떤 일이 있었을까요? 카드를 눌러 보세요`));
-
-  redraw = () => {
-    const W = stage.clientWidth, H = stage.clientHeight;
-    if (!W || !H) return;
-    // 모든 자리를 담는 경도·위도 칸(+여유) → 놓인 칸 모양에 맞게 넓힌다. 폰처럼 좁으면 옆으로 밀어 보게 더 넓게
-    const pts = all.map((t) => t.w);
-    let x0 = Math.min(...pts.map((w) => w.lng)) - 14, x1 = Math.max(...pts.map((w) => w.lng)) + 14;
-    let y0 = Math.min(...pts.map((w) => w.lat)) - 10, y1 = Math.max(...pts.map((w) => w.lat)) + 12;
-    if (y1 - y0 < 50) { const d = (50 - (y1 - y0)) / 2; y0 -= d; y1 += d; } // 카드가 위아래로 비킬 자리
-    // 위도는 두 배까지만 늘인다(남극까지 늘어나 카드가 한쪽에 몰리지 않게). iPad는 옆으로 밀지 않고 한눈에,
-    // 폰은 높이를 420px 아래로 줄이지 않고 옆으로 밀어 보기(처음엔 우리나라가 보이게)
-    const asp = (x1 - x0) / (y1 - y0);
-    const wide = W >= 700;
-    const ih = Math.round(Math.min(H, wide ? (W / asp) * 2 : Math.max((W / asp) * 2, 420)));
-    const iw = Math.round(wide ? W : Math.max(W, (ih * asp) / 2));
-    if ((x1 - x0) / (y1 - y0) < iw / ih) { const d = ((y1 - y0) * iw / ih - (x1 - x0)) / 2; x0 -= d; x1 += d; }
-    else { const d = ((x1 - x0) * ih / iw - (y1 - y0)) / 2; y0 = Math.max(-85, y0 - d); y1 = Math.min(85, y1 + d); }
-    inner.style.width = `${iw}px`; inner.style.height = `${ih}px`;
-    world.setAttribute('viewBox', `${x0} ${-y1} ${x1 - x0} ${y1 - y0}`);
-    lines.setAttribute('viewBox', `0 0 ${iw} ${ih}`);
-    const at = (w) => [((w.lng - x0) / (x1 - x0)) * iw, ((y1 - w.lat) / (y1 - y0)) * ih];
-    const [kx, ky] = at(ko);
-    here.style.transform = `translate(${kx}px, ${ky}px)`;
-    if (iw > W && !stage.dataset.seen) { stage.dataset.seen = '1'; stage.scrollLeft = kx - W + 80; }
-    // 카드는 점 바로 위에서 출발 → 겹치는 둘을 덜 겹친 쪽으로 반씩 밀어내기를 되풀이(우리나라 점도 가리지 않게 한 장으로 셈)
-    const box = all.filter((t) => !t.home).map((t) => { const [x, y] = at(t.w); return { t, px: x, py: y, w: t.n.offsetWidth, h: t.n.offsetHeight, x: x - t.n.offsetWidth / 2, y: y - t.n.offsetHeight - 10 }; });
-    const fixed = { x: kx - 14, y: ky - 14, w: 28, h: 28, still: true };
-    const gap = 12;
-    for (let k = 0; k < 300; k++) {
-      let moved = false;
-      for (const a of box) for (const o of [...box, fixed]) {
-        if (a === o) continue;
-        const dx = Math.min(a.x + a.w, o.x + o.w) - Math.max(a.x, o.x) + gap, dy = Math.min(a.y + a.h, o.y + o.h) - Math.max(a.y, o.y) + gap;
-        if (dx <= 0 || dy <= 0) continue;
-        moved = true;
-        const s = o.still ? 1 : 0.5;
-        if (dx < dy) { const m = (a.x + a.w / 2 < o.x + o.w / 2 ? -dx : dx) * s; a.x += m; if (!o.still) o.x -= m; }
-        else { const m = (a.y + a.h / 2 < o.y + o.h / 2 ? -dy : dy) * s; a.y += m; if (!o.still) o.y -= m; }
-      }
-      for (const a of box) { a.x = Math.min(Math.max(a.x, 4), iw - a.w - 4); a.y = Math.min(Math.max(a.y, 4), ih - a.h - 4); }
-      if (!moved) break;
-    }
-    for (const a of box) {
-      a.t.n.style.transform = `translate(${a.x}px, ${a.y}px)`;
-      a.t.dot.style.transform = `translate(${a.px}px, ${a.py}px)`;
-      const cx = Math.min(Math.max(a.px, a.x + 10), a.x + a.w - 10), cy = Math.min(Math.max(a.py, a.y + 10), a.y + a.h - 10);
-      for (const [k, v] of Object.entries({ x1: a.px, y1: a.py, x2: cx, y2: cy })) a.t.line.setAttribute(k, v);
-    }
-  };
 }
 
 const VIEWS = { flow: renderFlow, line: renderLine, people: renderPeople, theme: renderTheme, same: renderSame };

@@ -147,7 +147,7 @@
 .cbthumb-flag { width: 70px !important; height: auto !important; max-height: 64px; object-fit: contain; border-radius: 4px; }
 .cbthumb-ph { font-size: var(--tt-t1); font-weight: 900; color: rgba(107, 90, 62, 0.4); }
 .cbthumb-name { width: 100%; font-size: var(--tt-t1); font-weight: 800; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.cbthumb-year { width: 100%; font-size: var(--tt-t1); color: #8a7a60; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cbthumb-year { width: 100%; font-size: 13px; letter-spacing: -.02em; color: #8a7a60; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cbthumb.colored::after {
   content: "★"; position: absolute; margin: -4px 0 0 64px; font-size: var(--tt-t1); color: #ffb347;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);

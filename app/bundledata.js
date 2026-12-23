@@ -77,7 +77,7 @@ export const BUNDLES = [
     world: ['n-kingdom-of-england', 'n-kingdom-of-france', 'n-holy-roman-empire', 'l-notredame', 'n-byzantine', 'n-mongol-empire', 'n-song', 'l-angkor-wat'],
     met: {
       'n-mongol-empire': '몽골은 고려에 여러 번 쳐들어왔고, 고려 사람들은 도읍을 강화도로 옮겨 오랫동안 맞서 싸웠어요',
-      'n-song': '송나라 사람들도 고려청자의 빛깔을 칭찬했어요',
+      'n-song': '송나라는 고려와도 배를 타고 오가며 책과 물건을 주고받았어요',
     },
   },
   {

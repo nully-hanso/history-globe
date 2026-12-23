@@ -16,7 +16,7 @@ import { makeLinker } from './cardlinks.js';
 import { silhouetteSvg } from './nopic.js';
 import { loadNationMaps, nationMapOf, nationMapEl } from './nationmap.js';
 import { createCardSearch } from './cardsearch.js';
-import { bundleOf, bundleUrl } from './bundledata.js';
+import { bundleOf, bundleUrl, startText } from './bundledata.js';
 import { TABS, FILTERS, OLD_TABS, tabOf, buildList, countOf, mainImage, borrowedImages, groupOf } from './cardbooklist.js';
 
 const TYPE_KO = { event: '사건', person: '인물', nation: '나라', place: '장소', relic: '유물' };
@@ -237,7 +237,7 @@ function renderShelf() {
     pic.append(thumbFor(c));
     b.append(pic, el('span', 'cbthumb-name', c.name_ko));
     const y = c.when && c.when.text;
-    if (y) b.append(el('span', 'cbthumb-year', String(y).split('~')[0].trim()));
+    if (y) b.append(el('span', 'cbthumb-year', startText(y))); // '기원전 9~5세기'가 '기원전 9'로 잘리지 않게
     b.addEventListener('click', () => {
       if (!phone()) { select(c.id, { from: pic }); return; }
       select(c.id, { scroll: false });
