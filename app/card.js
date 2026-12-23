@@ -951,7 +951,7 @@ export function metaLine(card) {
   const w = card.when && card.when.text;
   const at = card.where && card.where.text;
   switch (card.type) {
-    case 'person': return [...new Set([card.role, w].filter(Boolean))].join(' · '); // 심청처럼 역할과 때가 같으면 한 번만
+    case 'person': return /속 인물$/.test(w || '') ? w : [...new Set([card.role, w].filter(Boolean))].join(' · '); // 이야기 속 인물(심청, 이수일과 심순애)은 때 칸 하나만
     case 'relic':
     case 'event': return [w, at].filter(Boolean).join(' · ');
     case 'nation': return [card.period || w, card.capital_ko && `수도 ${card.capital_ko}`].filter(Boolean).join(' · ');
