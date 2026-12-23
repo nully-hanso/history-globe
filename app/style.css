@@ -1796,6 +1796,7 @@ a.home-btn:active { background: var(--hg-night-3); }
 .t-person { --tc: var(--hg-k-person); }
 .t-nation { --tc: var(--hg-k-nation); }
 .t-place { --tc: var(--hg-k-place); }
+.t-relic { --tc: var(--hg-k-relic); }
 .t-nature { --tc: var(--hg-k-nature); }
 .chr-top { background: var(--hg-night-0); }
 .chr-filter { border: 1px solid transparent; background: var(--hg-night-2); color: var(--hg-on-night-soft); }
@@ -1824,6 +1825,7 @@ a.home-btn:active { background: var(--hg-night-3); }
 .peek.t-event { --tc: var(--hg-k-event-ink); }
 .peek.t-place { --tc: var(--hg-k-place-ink); }
 .peek.t-nation { --tc: var(--hg-k-nation-ink); }
+.peek.t-relic { --tc: var(--hg-k-relic-ink); }
 .chr-knob { background: #fff; border-color: var(--hg-ju); }
 
 /* ---------- iPad 가로: 지금 해를 왼쪽 그해 목록 맨 위로(디자인 체계, 2026-12-09 한소쌤) ----------

@@ -10,9 +10,10 @@
 
 import { storedLinks } from './cardlinks.js';
 import { createScratch } from './scratch.js';
+import { bundleOf } from './bundledata.js';
 
 const STORE = 'hg.cards.v1';
-const TYPE_KO = { event: '사건', person: '인물', nation: '나라', place: '장소' };
+const TYPE_KO = { event: '사건', person: '인물', nation: '나라', place: '장소', relic: '유물' };
 const KIND_KO = {
   photo: '사진', portrait: '초상화', artwork: '옛 그림', relic: '유물', map: '지도', illustration: '그림',
 };
@@ -280,7 +281,7 @@ export function createCard(card, opts = {}) {
       if (i === mainIdx && !noAlter) setupScratch(img);
     }
     badge.hidden = !(im && im.after);
-    credit.textContent = creditOf(im);
+    fillCredit(credit, im, opts.lookup, (id) => opts.onOpenCard && opts.onOpenCard(id, '이 나라 유물'));
     for (const [k, b] of [...thumbs.children].entries()) b.classList.toggle('on', k === i);
     updateHint();
   }
@@ -423,7 +424,7 @@ export function createCard(card, opts = {}) {
   // 묶음은 opts.linksOf(card)가 주면 그것(저장된 관계 + 때·곳 계산, app/cardlinks.js), 없으면 저장된 관계만.
   // 아직 안 연 가린 말의 답이 되는 카드(그 말로 이어지는 카드, 이름이 그 말과 겹치는 카드)는 열 때까지 숨긴다.
   const related = el('div', 'hcard-related');
-  const TO_KO = { event: '사건', person: '인물', nation: '나라', place: '장소' };
+  const TO_KO = { event: '사건', person: '인물', nation: '나라', place: '장소', relic: '유물' };
   function relatedGroups() {
     if (opts.linksOf) return opts.linksOf(card) || [];
     const items = storedLinks(card, rels).map((r) => {
@@ -492,13 +493,14 @@ export function createCard(card, opts = {}) {
   if (whc) bbody.append(whc.box);
   if (storyBtn) bbody.append(storyBtn);
   bbody.append(allDone, doors, related);
-  // 2026-12-12 결정: 같은 때 다른 곳 칩 대신, 연표를 이 카드의 해에 맞춰 연다
-  if (opts.onTimeline && card.when && Number.isFinite(card.when.from)) {
+  // 2026-12-23 연표를 카드 모음집으로 바꿈: 이 카드가 든 묶음이 있으면 그 묶음을 연다(없으면 단추 없음)
+  const bundle = opts.onTimeline && bundleOf(card.id);
+  if (bundle) {
     const tl = el('button', 'hcard-timeline');
     tl.type = 'button';
-    tl.innerHTML = '<span class="hcard-timeline-ic" aria-hidden="true"></span>';
-    tl.append(el('span', null, '연표에서 이 때 보기'));
-    tl.setAttribute('aria-label', `연표에서 ${card.when.text || '이 때'} 보기`);
+    tl.innerHTML = '<svg class="hcard-timeline-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="9.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="10.5" width="7" height="9.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 7.5c4 0 7.5-.5 7.5 3M6.5 13.5c0 3.5 3.5 3 7.5 3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
+    tl.append(el('span', null, '모음집에서 보기'));
+    tl.setAttribute('aria-label', `카드 모음집 '${bundle.name}'에서 보기`);
     tl.addEventListener('click', () => opts.onTimeline(card));
     bbody.append(tl);
   }
@@ -532,6 +534,17 @@ export function createCard(card, opts = {}) {
 /** 이미지 아래 한 줄: 설명 · 지은이(소장처). 큰 카드와 카드 도감 무대가 같이 쓴다 */
 export function creditOf(im) {
   return im ? [im.caption, im.credit || im.holder].filter(Boolean).join(' · ') : '';
+}
+
+/** 그림 설명 줄을 채운다. 그림 속 유물에 카드가 있으면(images[].card) 이름이 그 카드로 가는 단추가 된다 */
+export function fillCredit(box, im, lookup, onOpen) {
+  box.replaceChildren(creditOf(im));
+  if (!im || !im.card || !lookup || !lookup(im.card)) return;
+  const b = el('button', 'relic-link', im.caption);
+  b.type = 'button';
+  b.setAttribute('aria-label', `${im.caption} 유물 카드 보기`);
+  b.addEventListener('click', () => onOpen(im.card));
+  box.replaceChildren(b);
 }
 
 /** '어른과 함께 더 보기': 길게 누르면(어른 확인) 바깥 링크 판이 열린다. 링크가 없으면 null. 큰 카드 뒷면·카드 도감 이야기 */
@@ -679,6 +692,7 @@ export function metaLine(card) {
   const at = card.where && card.where.text;
   switch (card.type) {
     case 'person': return [card.role, w].filter(Boolean).join(' · ');
+    case 'relic':
     case 'event': return [w, at].filter(Boolean).join(' · ');
     case 'nation': return [card.period || w, card.capital_ko && `수도 ${card.capital_ko}`].filter(Boolean).join(' · ');
     case 'place': return [card.place_text, w || card.fact].filter(Boolean).join(' · ');

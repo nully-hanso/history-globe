@@ -9,7 +9,7 @@ import { loadChecks, isChecked, onChecksChange, isLive } from './checks.js';
 import { checkChip, checkButton } from './checkui.js';
 
 const $ = (id) => document.getElementById(id);
-const TYPE_KO = { person: '인물', event: '사건', nation: '나라', place: '장소' };
+const TYPE_KO = { person: '인물', event: '사건', nation: '나라', place: '장소', relic: '유물' };
 const PAGE = 40;
 const F = { status: 'todo', type: 'all', q: '' };
 let cards = [];
@@ -156,7 +156,7 @@ async function main() {
   byId = new Map(cards.map((c) => [c.id, c]));
   await loadChecks();
   chips('status', [['todo', '미확인'], ['done', '확인함'], ['all', '전체']], 'status');
-  chips('types', [['all', '모든 종류'], ['person', '인물'], ['event', '사건'], ['nation', '나라'], ['place', '장소']], 'type');
+  chips('types', [['all', '모든 종류'], ['person', '인물'], ['event', '사건'], ['nation', '나라'], ['place', '장소'], ['relic', '유물']], 'type');
   $('q').addEventListener('input', () => { F.q = $('q').value.trim(); renderList(); });
   $('more').addEventListener('click', renderMore);
   // 체크하면 목록에서 바로 빼지 않는다(방금 누른 카드가 사라지면 헷갈림). 테두리 색과 숫자만 바꾼다.

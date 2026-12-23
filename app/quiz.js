@@ -18,6 +18,7 @@ import { loadNationMaps, nationMapOf, nationMapEl } from './nationmap.js';
 import { createCardBox } from './cardbox.js';
 import { makeLinker } from './cardlinks.js';
 import { RELS, josa, coloredIds } from './card.js';
+import { bundleOf, bundleUrl } from './bundledata.js';
 import { lineIcon, svgEl } from './lineicon.js';
 import { initPuzzle } from './puzzle.js';
 import { initStickers, stickerNode, stickerBook, confetti } from './stickers.js';
@@ -642,7 +643,7 @@ function ensureCardBox() {
     // 그림 없는 카드의 빈 자리: 인물은 실루엣, 나라는 시대 지도 조각(카드 모아보기와 같게)
     placeholder: (c) => (c.type === 'person' ? silhouetteSvg() : c.type === 'nation' && nationMapOf(c.id) ? nationMapEl(c.id, { caption: true }) : null),
     onGlobe: (c) => { location.href = `index.html?view=globe&card=${encodeURIComponent(c.id)}`; },
-    onTimeline: (c) => { location.href = `index.html?view=list&card=${encodeURIComponent(c.id)}`; },
+    onTimeline: (c) => { location.href = bundleUrl(bundleOf(c.id), c.id); },
     onShow: () => {},
     // 나라 카드: 아래에 '옛날에는 어땠을까?' 시대 지도(퀴즈에만 있던 것)
     extra: (c) => {

@@ -13,6 +13,7 @@ import { createPanel, normalizeSources } from './panel.js';
 import { checkVersion, preventPageGestures, setupAttribution, setupMoreMenu, showFatal, enableDragScroll } from './shell.js';
 import { pickLabels, labelAnchor, setAnchorHints } from './labels.js';
 import { createSearch } from './search.js';
+import { bundleOf, bundleUrl } from './bundledata.js';
 import { pickRelated, regionOf } from './related.js';
 import { createChronicle, filterOf } from './chronicle.js';
 import { createCardPeek } from './cardpeek.js';
@@ -968,8 +969,8 @@ function setupViewSwitch() {
     rels: () => data.cardRels,
     linksOf: (c) => linksOf(c), // data를 읽은 뒤 처음 부를 때 만든다
     onGlobe: (c) => { cardBox.close(); if (PLACES) placeOnGlobe(c); else showCardOnGlobe(c); },
-    // 세계 명소에는 연표가 없다: 보통 화면의 '연표에서 보기' 주소로 새로 연다
-    onTimeline: (c) => { cardBox.close(); if (PLACES) location.href = `index.html?view=list&card=${encodeURIComponent(c.id)}`; else showCardInList(c); },
+    // 연표 대신 카드 모음집(2026-12-23): 그 카드가 든 묶음을 그 카드 자리에서 연다
+    onTimeline: (c) => { location.href = bundleUrl(bundleOf(c.id), c.id); },
     onShow: (id) => chronicle.setSelected(id),
   });
   $('viewSwitch').addEventListener('click', (e) => {
@@ -977,13 +978,9 @@ function setupViewSwitch() {
     if (b && PLACES) location.href = `index.html?view=${b.dataset.view}`;
     else if (b) setView(b.dataset.view);
   });
-  let saved = 'globe';
-  try { saved = localStorage.getItem(VIEW_KEY) || 'globe'; } catch (e) { /* 지구본으로 */ }
-  // 첫 화면 카드: 지구본 ?view=globe, 연표 ?view=list. 주소에 없으면(바로 열기·새로 고침) 마지막에 본 보기
-  const asked = new URLSearchParams(location.search).get('view');
-  if (asked === 'list' || asked === 'globe') saved = asked;
-  if (PLACES) saved = 'globe';
-  setView(saved, false);
+  // 연표는 카드 모음집으로 옮겼다(2026-12-23, ?view=list는 index.html 머리에서 모음집으로 보냄): 늘 지구본으로.
+  // 연표 코드(setView('list'), chronicle.js)는 남겨 둔다
+  setView('globe', false);
   if (PLACES) for (const b of $('viewSwitch').querySelectorAll('button')) b.setAttribute('aria-pressed', 'false');
 }
 

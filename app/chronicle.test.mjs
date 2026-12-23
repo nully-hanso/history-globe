@@ -15,7 +15,7 @@ function checkLanes(lanes, width) {
     assert.deepEqual(order, [...order].sort((a, b) => a - b), `${l.region} 줄 순서`);
     for (const b of l.bands) {
       for (const it of b.items) {
-        const t = it.card.type === 'place' ? 'event' : it.card.type;
+        const t = ['place', 'relic'].includes(it.card.type) ? 'event' : it.card.type;
         assert.equal(t, b.band, `${it.card.id}가 ${b.band} 줄에`);
         assert.ok(it.row < b.rows);
         assert.ok(it.l >= 0 && it.r <= width + 0.01, `${it.card.id} 화면 밖`);

@@ -5,7 +5,7 @@
 
 출력:
   content/review/cards-list.md                 모든 카드 한 줄씩(상태·종류·이름·때·id). 미확인이 먼저.
-  content/review/cards-content-{people,events,nations,places}.md   카드 글 전체(상태 표시와 함께)
+  content/review/cards-content-{people,events,nations,places,relics}.md   카드 글 전체(상태 표시와 함께)
 상태: 확인함 = content/cards/review-state.json checked, 숨김 = hide 또는 hide: 꼬리표, 나머지 = 미확인.
 Supabase에서 방금 체크한 것은 tools/pull_checks.py로 가져온 뒤에 문서에 나온다.
 """
@@ -17,7 +17,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from cards_lib import ROOT, hide_reason, load_cards, load_review_state  # noqa: E402
 
 OUT = os.path.join(ROOT, "content", "review")
-TYPES = [("person", "people", "인물"), ("event", "events", "사건"), ("nation", "nations", "나라"), ("place", "places", "장소")]
+TYPES = [("person", "people", "인물"), ("event", "events", "사건"), ("nation", "nations", "나라"), ("place", "places", "장소"), ("relic", "relics", "유물")]
 ORDER = {"미확인": 0, "숨김": 1, "확인함": 2}
 
 

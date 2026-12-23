@@ -6418,8 +6418,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-myeongnyang-1597/main.webp",
+        "src": "app/img/e-myeongnyang-1597/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "울돌목에서 맞선 조선 수군",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-myeongnyang-1597/main.webp",
+        "main": false,
         "kind": "photo",
         "made": {
           "year": 2004,

@@ -21,10 +21,10 @@ export const LANES = [
   ['europe', '유럽'], ['africa', '아프리카'], ['americas', '아메리카'], ['oceania', '오세아니아'],
 ];
 const EYE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>';
-const TYPE_KO = { event: '사건', person: '인물', nation: '나라', place: '장소' };
+const TYPE_KO = { event: '사건', person: '인물', nation: '나라', place: '장소', relic: '유물' };
 // 지역 안의 줄: 위에서부터 나라 → 인물 → 사건(장소도 점이라 사건 줄에)
 export const BANDS = [['nation', '나라'], ['person', '인물'], ['event', '사건']];
-const bandOf = (t) => (t === 'place' ? 'event' : t);
+const bandOf = (t) => (t === 'place' || t === 'relic' ? 'event' : t);
 const ROW_H = 36; // 한 칸 높이(px)
 const BAND_GAP = 6; // 종류 줄 사이
 const GAP = 6; // 같은 칸에서 카드 사이 최소 간격(px)

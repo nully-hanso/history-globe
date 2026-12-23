@@ -6,7 +6,7 @@
 
 import { hideChips, metaLine, loadCardState, mainImage } from './card.js';
 
-const TYPE_KO = { event: '사건', person: '인물', nation: '나라', place: '장소' };
+const TYPE_KO = { event: '사건', person: '인물', nation: '나라', place: '장소', relic: '유물' };
 
 function el(tag, cls, text) {
   const n = document.createElement(tag);

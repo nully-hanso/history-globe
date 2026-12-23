@@ -8,7 +8,7 @@
 
 import { DEV, versioned } from './config.js';
 import { checkVersion, preventPageGestures, showFatal, enableDragScroll } from './shell.js';
-import { hideChips, metaLine, coloredIds, loadCardState, saveCardState, spoilsAnswer, creditOf, makeMore, RELS } from './card.js';
+import { hideChips, metaLine, coloredIds, loadCardState, saveCardState, spoilsAnswer, creditOf, fillCredit, makeMore, RELS } from './card.js';
 import { createScratch } from './scratch.js';
 import { createCardBox } from './cardbox.js';
 import { checkChip, checkButton } from './checkui.js';
@@ -16,9 +16,10 @@ import { makeLinker } from './cardlinks.js';
 import { silhouetteSvg } from './nopic.js';
 import { loadNationMaps, nationMapOf, nationMapEl } from './nationmap.js';
 import { createCardSearch } from './cardsearch.js';
+import { bundleOf, bundleUrl, startText } from './bundledata.js';
 import { TABS, FILTERS, OLD_TABS, tabOf, buildList, countOf, mainImage, borrowedImages, groupOf } from './cardbooklist.js';
 
-const TYPE_KO = { event: '사건', person: '인물', nation: '나라', place: '장소' };
+const TYPE_KO = { event: '사건', person: '인물', nation: '나라', place: '장소', relic: '유물' };
 const PREF = 'hg.cardbook.v1';
 const $ = (id) => document.getElementById(id);
 
@@ -236,7 +237,7 @@ function renderShelf() {
     pic.append(thumbFor(c));
     b.append(pic, el('span', 'cbthumb-name', c.name_ko));
     const y = c.when && c.when.text;
-    if (y) b.append(el('span', 'cbthumb-year', String(y).split('~')[0].trim()));
+    if (y) b.append(el('span', 'cbthumb-year', startText(y))); // '기원전 9~5세기'가 '기원전 9'로 잘리지 않게
     b.addEventListener('click', () => {
       if (!phone()) { select(c.id, { from: pic }); return; }
       select(c.id, { scroll: false });
@@ -398,7 +399,11 @@ function renderPic(c) {
     foot.append(row);
   }
   const credit = creditOf(im);
-  if (credit) foot.append(el('span', 'cbpic-credit', credit));
+  if (credit) {
+    const line = el('span', 'cbpic-credit');
+    fillCredit(line, im, lookup, (id) => select(id, { via: true }));
+    foot.append(line);
+  }
   box.append(foot);
 
   if (scratchArea) {
@@ -489,7 +494,8 @@ function renderInfo(c) {
   if (w && Number.isFinite(w.lat) && Number.isFinite(w.lng)) {
     acts.append(linkBtn('지구본에서 보기', `index.html?view=globe&card=${encodeURIComponent(c.id)}`));
   }
-  acts.append(linkBtn('연표에서 보기', `index.html?view=list&card=${encodeURIComponent(c.id)}`));
+  const bundle = bundleOf(c.id);
+  if (bundle) acts.append(linkBtn('모음집에서 보기', bundleUrl(bundle, c.id)));
   // 퀴즈로 모으는 카드(퀴즈 안 '카드 모음'을 여기로 합침): 모았으면 표시, 아직이면 그 퀴즈로 가는 단추
   const q = quizInfo(c);
   if (q && q.got) box.append(el('p', 'cbquiz-got', '🎯 퀴즈로 모은 카드예요'));
@@ -657,7 +663,7 @@ async function main() {
     rels: () => rels,
     linksOf: (c) => linksOf(c),
     onGlobe: (c) => { location.href = `index.html?view=globe&card=${encodeURIComponent(c.id)}`; },
-    onTimeline: (c) => { location.href = `index.html?view=list&card=${encodeURIComponent(c.id)}`; },
+    onTimeline: (c) => { location.href = bundleUrl(bundleOf(c.id), c.id); },
     onShow: () => {},
     // 큰 카드의 빈 자리 그림: 나라는 지도 조각(긁으면 색이 돌아온다)
     placeholder: (c) => (c.type === 'person' ? silhouetteSvg() : c.type === 'nation' && nationMapOf(c.id) ? nationMapEl(c.id, { caption: true }) : null),

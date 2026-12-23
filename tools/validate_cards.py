@@ -30,6 +30,7 @@ EXTRA = {
     "person": ["hanja", "role", "members"],
     "nation": ["qids", "iso", "capital_ko", "period", "influence_note", "lineage"],
     "place": ["kind", "fact", "note", "place_text", "iso", "aliases"],
+    "relic": [],
 }
 
 
@@ -60,7 +61,7 @@ def validate(cards):
     for c in cards:
         cid, t = c.get("id", "?"), c.get("type")
         if t not in PREFIX:
-            E.append(f"{cid}: type '{t}'는 event·person·nation·place 중 하나여야 해요")
+            E.append(f"{cid}: type '{t}'는 event·person·nation·place·relic 중 하나여야 해요")
             continue
         if not ID_RE.match(cid) or not cid.startswith(PREFIX[t]):
             E.append(f"{cid}: id 형식(접두사 {PREFIX[t]} + 영문 소문자·숫자·하이픈)이 아니에요")
@@ -137,6 +138,8 @@ def validate(cards):
             src = im.get("src") or ""
             if not src or src.startswith("http") or not os.path.isfile(os.path.join(ROOT, src)):
                 E.append(f"{cid}: 이미지 {src}가 저장소에 없어요")
+            if im.get("card") and (resolve(im["card"]) or {}).get("type") != "relic":
+                E.append(f"{cid}: 이미지 {src}의 card {im['card']}가 유물 카드가 아니에요")
             if im.get("kind") not in IMAGE_KINDS:
                 E.append(f"{cid}: 이미지 kind '{im.get('kind')}'는 목록 밖")
             if im.get("license") not in LICENSES:

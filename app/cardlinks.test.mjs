@@ -56,3 +56,11 @@ const reviewed = cards.filter((c) => c.reviewed === true);
 const none = reviewed.filter((c) => ids(cardLinks(c, cards, { rels: raw.rels })).length === 0);
 assert.ok(none.length / reviewed.length < 0.05, `이어진 카드가 없는 카드 ${none.length}장`);
 console.log('cardlinks ok');
+
+// 나라의 유물은 임금이 많아도 '이어진 카드' 맨 앞에(2026-12-23)
+{
+  const raw = JSON.parse((await import('node:fs')).readFileSync(new URL('../data/cards.json', import.meta.url), 'utf8'));
+  const js = raw.cards.find((c) => c.id === 'n-joseon');
+  const [g] = cardLinks(js, raw.cards, { rels: raw.rels });
+  if (g.items[0].id !== 'l-relic-moon-jar') throw new Error('조선 카드의 첫 이어진 카드가 달항아리가 아니에요');
+}

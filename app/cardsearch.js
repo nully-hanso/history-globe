@@ -6,7 +6,7 @@ import { versioned, PATHS } from './config.js';
 import { buildIndex, searchIndex } from './match.js';
 
 const LIMIT = 12;
-const TYPE_KO = { event: '사건', person: '인물', nation: '나라', place: '장소' };
+const TYPE_KO = { event: '사건', person: '인물', nation: '나라', place: '장소', relic: '유물' };
 const TAG_CLS = { event: 'event', place: 'event', nation: '', person: 'person' };
 
 /** 카드 → 찾기 항목. altByQid: QID → [다른 이름(한국어), 영어 이름] */

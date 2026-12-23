@@ -1,5 +1,5 @@
 // 카드 모아보기(cards.html)의 목록 계산. 화면(DOM) 없이 시험할 수 있게 따로 둔다.
-// - 네 묶음(사용자 요청 2026-12-08): 인물 / 사건 / 장소 / 나라.
+// - 다섯 묶음: 인물 / 사건 / 장소 / 나라(사용자 요청 2026-12-08) / 유물(2026-12-23).
 // - 거르개: 인물·사건 = 시대순·한국·세계·내 모음, 장소 = 대륙·건축·자연·세계유산·내 모음, 나라 = 대륙·한국·세계·내 모음.
 // - 그림이 없는 사건·나라 카드는 이어진 카드의 그림(인물 얼굴, 장소 그림)을 빌려 큰 그림 자리에 쓴다.
 
@@ -10,6 +10,7 @@ export const TABS = {
   event: { label: '사건', types: ['event'] },
   place: { label: '장소', types: ['place'] },
   nation: { label: '나라', types: ['nation'] },
+  relic: { label: '유물', types: ['relic'] },
 };
 /** 장소·나라는 대륙 순서로 줄 세우고 대륙 이름표를 단다 */
 export const BY_REGION = new Set(['place', 'nation']);
@@ -39,6 +40,7 @@ export const FILTERS = {
     { id: 'world', label: '세계' },
     { id: 'mine', label: '내 모음' },
   ],
+  relic: TIME_FILTERS.filter((f) => f.id === 'all' || f.id === 'mine'), // 아직 우리나라 것뿐이라 한국·세계는 나누지 않는다
 };
 
 // 장소·나라는 대륙(지역) 순서로 줄 세운다. 우리나라가 먼저.
