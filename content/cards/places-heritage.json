@@ -1207,10 +1207,10 @@
         "kind": "illustration",
         "made": {
           "year": 2026,
-          "text": "Higgsfield로 만든 클레이 그림(나노바나나 3)"
+          "text": "Flow로 만든 클레이 그림(나노바나나 3)"
         },
         "after": true,
-        "caption": "동쪽 벽의 청룡(강서대묘)",
+        "caption": "사신도: 북 현무, 동 청룡, 남 주작, 서 백호(강서대묘)",
         "license": "own",
         "face": null,
         "use": [
@@ -1223,10 +1223,10 @@
         "kind": "illustration",
         "made": {
           "year": 2026,
-          "text": "Higgsfield로 만든 클레이 그림(나노바나나 3)"
+          "text": "Flow로 만든 클레이 그림(나노바나나 3)"
         },
         "after": true,
-        "caption": "서쪽 벽의 백호(강서대묘)",
+        "caption": "춤추는 사람들(무용총 무용도)",
         "license": "own",
         "face": null,
         "use": [
@@ -1239,55 +1239,7 @@
         "kind": "illustration",
         "made": {
           "year": 2026,
-          "text": "Higgsfield로 만든 클레이 그림(나노바나나 3)"
-        },
-        "after": true,
-        "caption": "남쪽 벽의 주작(강서대묘)",
-        "license": "own",
-        "face": null,
-        "use": [
-          "gallery"
-        ]
-      },
-      {
-        "src": "app/img/l-goguryeo-tombs/5.webp",
-        "main": false,
-        "kind": "illustration",
-        "made": {
-          "year": 2026,
-          "text": "Higgsfield로 만든 클레이 그림(나노바나나 3)"
-        },
-        "after": true,
-        "caption": "북쪽 벽의 현무(강서대묘)",
-        "license": "own",
-        "face": null,
-        "use": [
-          "gallery"
-        ]
-      },
-      {
-        "src": "app/img/l-goguryeo-tombs/6.webp",
-        "main": false,
-        "kind": "illustration",
-        "made": {
-          "year": 2026,
-          "text": "Higgsfield로 만든 클레이 그림(나노바나나 3)"
-        },
-        "after": true,
-        "caption": "춤추는 사람들(무용총)",
-        "license": "own",
-        "face": null,
-        "use": [
-          "gallery"
-        ]
-      },
-      {
-        "src": "app/img/l-goguryeo-tombs/7.webp",
-        "main": false,
-        "kind": "illustration",
-        "made": {
-          "year": 2026,
-          "text": "Higgsfield로 만든 클레이 그림(나노바나나 3)"
+          "text": "Flow로 만든 클레이 그림(나노바나나 3)"
         },
         "after": true,
         "caption": "말 타고 사냥하는 사람들(무용총 수렵도)",
