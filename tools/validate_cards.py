@@ -123,6 +123,8 @@ def validate(cards):
             if any(a < i + len(h["text"]) and i < b for a, b in spans):
                 E.append(f"{cid}: 가릴 말 '{h['text']}'가 다른 가릴 말과 겹쳐요")
             spans.append((i, i + len(h["text"])))
+            if t == "person" and h.get("to") not in (None, cid) and h["text"] in (c.get("name_ko") or ""):
+                E.append(f"{cid}: 가릴 말 '{h['text']}'가 자기 이름의 일부예요(다른 카드로 잘못 이어져요)")
             if h.get("to") is not None and not resolve(h["to"]):
                 E.append(f"{cid}: 가릴 말 '{h['text']}'의 to {h['to']}가 없는 카드예요")
         if len(hid) > 3:
