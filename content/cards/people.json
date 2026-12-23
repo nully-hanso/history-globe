@@ -12022,7 +12022,7 @@
         "kind": "photo",
         "made": {
           "year": null,
-          "text": "1941"
+          "text": "1941년 사진"
         },
         "after": false,
         "caption": "이육사",
@@ -12032,7 +12032,7 @@
           "url": "https://commons.wikimedia.org/wiki/File:Yiyuksa_264.jpg"
         },
         "license": "CC BY 3.0",
-        "credit": "이육사문학관 소장",
+        "credit": "이육사문학관(264.or.kr) · CC BY 3.0",
         "face": null,
         "use": [
           "gallery"
