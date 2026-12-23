@@ -35,7 +35,7 @@
   align-content: space-evenly; justify-items: center;
 }
 .bd-bundle { display: flex; flex-direction: column; align-items: center; }
-.bd-fan { --cw: clamp(96px, 11.5vw, 146px); position: relative; display: block; width: calc(var(--cw) * 2.3); height: calc(var(--cw) * 1.52); }
+.bd-fan { --cw: clamp(96px, 11.5vw, 146px); position: relative; display: block; width: calc(var(--cw) * 2.3); height: calc(var(--cw) * 1.64); } /* 기운 옆 장 모서리가 이름에 닿지 않게 */
 .bd-fan .bd-pic { position: absolute; left: calc(50% - var(--cw) / 2); top: 6%; width: var(--cw); transform-origin: 50% 130%; transition: transform .35s var(--hg-ease); }
 .bd-fan .bd-pic:nth-child(1) { transform: rotate(-17deg); }
 .bd-fan .bd-pic:nth-child(2) { transform: rotate(17deg); }
@@ -124,6 +124,7 @@
 
 @media (max-width: 1000px) {
   .bd-shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bd-shelf > :last-child:nth-child(odd) { grid-column: 1 / -1; }
   .bd-fan { --cw: clamp(74px, 17vw, 150px); }
   .bd-grid.many { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); }
   .bd-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
@@ -133,7 +134,9 @@
   .bd-flow { grid-template: minmax(150px, 34%) minmax(0, 1fr) auto / minmax(0, 1fr); }
   .bd-map { grid-area: 1 / 1; }
   .bd-track { --cw: min(320px, 28vh, 52vw); }
-  .bd-board { --tall: 1; width: 100%; min-width: 0; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: repeat(9, minmax(112px, 1fr)); }
+  .bd-board { --tall: 1; width: 100%; min-width: 0; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: repeat(9, minmax(112px, 1fr)); row-gap: 22px; } /* 실이 아래 줄로 내려갈 틈 */
+  .bdtop h1, #bdback { white-space: nowrap; }
+  .bdnote { display: none; }
   .bd-card.mini { grid-column: var(--s); grid-row: var(--t); width: 100%; }
   .bd-people { display: flex; flex-direction: column; overflow-y: auto; gap: var(--tt-s3); }
   .bd-people .hub { --cw: min(240px, 44vw); flex: none; }
@@ -141,17 +144,20 @@
   .bd-mateside { flex-basis: 260px; }
 }
 @media (max-width: 600px) and (orientation: portrait) {
+  .bdapp { bottom: var(--snav-h); padding-bottom: var(--tt-s2); } /* 아래 탭 막대 위까지만 */
+  html.fit-screen .bdapp { bottom: auto; height: calc(var(--app-h) - var(--snav-h)); }
   .bdtop { flex-wrap: wrap; }
   .bdtop h1 { font-size: var(--tt-t2); }
   .bdnote, .bdtop .home-btn + .home-btn { display: none; }
   .bd-grid, .bd-grid.many { grid-template-columns: repeat(3, minmax(0, 1fr)); --cw: 27vw; align-content: start; }
   .bd-why { width: 120px; font-size: var(--tt-t1); }
   .bd-step { min-width: 48px; font-size: 14px; }
+  .bd-board { row-gap: 6px; }
   .mini .bd-name { font-size: 15px; }
   .mini .bd-year { font-size: 11.5px; white-space: normal; }
   .bd-title { font-size: var(--tt-t1); }
-  .bd-say { flex-direction: column; align-items: stretch; }
-  .bd-words p { font-size: 16px; }
+  .bd-say { flex-direction: column; align-items: stretch; gap: var(--tt-s2); min-height: 0; padding-top: var(--tt-s1); }
+  .bd-words p { font-size: 15px; line-height: 1.4; }
   .bd-mateside { flex-basis: 190px; }
 }
 @media (prefers-reduced-motion: reduce) { .bd-here, .bd-track .bd-card, .bd-fan .bd-pic { transition: none; } }

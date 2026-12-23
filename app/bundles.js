@@ -144,7 +144,7 @@ function renderFlow(main, b) {
 /** 두 요소를 잇는 부드러운 실. 가로로 놓였으면 옆에서 옆, 아니면 아래에서 위 */
 function threadPath(a, z, box, tall) {
   const o = box.getBoundingClientRect();
-  const p = a.getBoundingClientRect();
+  const p = (tall ? a.parentElement : a).getBoundingClientRect(); // 세로: 이름·연도 글자 아래에서 출발
   const q = z.getBoundingClientRect();
   const [x1, y1, x2, y2] = tall
     ? [p.left + p.width / 2 - o.left, p.bottom - o.top, q.left + q.width / 2 - o.left, q.top - o.top]
@@ -190,6 +190,21 @@ function renderLine(main, b) {
     go2.type = 'button';
     go2.addEventListener('click', () => open(id));
     say.replaceChildren(words, go2);
+    requestAnimationFrame(() => showKin(id, on));
+  }
+  // 세로(폰·iPad 세로)에서는 고른 카드와 그 아래로 이어진 카드가 설명 칸에 가리지 않게 굴린다
+  function showKin(id, on) {
+    if (getComputedStyle(board).getPropertyValue('--tall').trim() !== '1') return;
+    const s = scroll.getBoundingClientRect();
+    const me = node.get(id).getBoundingClientRect();
+    let bottom = me.bottom;
+    for (const t of on) {
+      const r = node.get(t.p === id ? t.q : t.p).getBoundingClientRect();
+      if (r.top >= me.top) bottom = Math.max(bottom, r.bottom);
+    }
+    const up = me.top - 8 - s.top;
+    const d = up < 0 ? up : Math.min(Math.max(bottom + 8 - s.bottom, 0), up);
+    if (d) scroll.scrollBy({ top: d, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }
   redraw = () => {
     const tall = getComputedStyle(board).getPropertyValue('--tall').trim() === '1';
@@ -230,11 +245,17 @@ function renderPeople(main, b) {
     svg.setAttribute('height', board.offsetHeight);
     const o = board.getBoundingClientRect();
     const h = hub.firstChild.getBoundingClientRect();
+    const tall = matchMedia('(orientation: portrait)').matches;
+    const hb = hub.getBoundingClientRect().bottom - o.top;
     for (const { p, path } of lines) {
       const q = p.firstChild.getBoundingClientRect();
       const x1 = h.left + h.width / 2 - o.left, y1 = h.top + h.height / 2 - o.top;
       const x2 = q.left + q.width / 2 - o.left, y2 = q.top + q.height / 2 - o.top;
-      path.setAttribute('d', `M${x1} ${y1}Q${(x1 + x2) / 2} ${Math.max(y1, y2) + 14} ${x2} ${y2}`);
+      const xl = q.left - 12 - o.left;
+      // 세로: 가운데 사람 이름 아래에서 내려와 왼쪽 카드 줄 옆을 따라 내려간다(글 위를 지나지 않게)
+      path.setAttribute('d', tall
+        ? `M${x1} ${hb}C${x1} ${hb + 24} ${xl} ${hb + 8} ${xl} ${hb + 40}L${xl} ${y2}L${xl + 12} ${y2}`
+        : `M${x1} ${y1}Q${(x1 + x2) / 2} ${Math.max(y1, y2) + 14} ${x2} ${y2}`);
     }
   };
 }

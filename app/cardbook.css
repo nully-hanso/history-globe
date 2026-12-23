@@ -308,6 +308,7 @@
 .cbpic-foot .cbpic-hint { position: static; transform: none; }
 .cbpic-hint[hidden] { display: none; }
 .cbpic-thumbs { display: flex; gap: var(--tt-s1); pointer-events: auto; }
+.cbpic-foot .relic-link { pointer-events: auto; } /* 아래 칸은 긁기에 길을 내주지만 유물 이름 단추는 눌려야 함 */
 .cbpic-thumb {
   width: 44px; height: 44px; padding: 0; border: 0; border-radius: var(--hg-r-s); overflow: hidden;
   background: var(--hg-paper); box-shadow: 0 0 0 1px var(--hg-paper-line); cursor: pointer;
