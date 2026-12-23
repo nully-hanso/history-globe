@@ -21,8 +21,6 @@ import { silhouetteSvg } from './nopic.js';
 import { createCardBox } from './cardbox.js';
 import { makeLinker } from './cardlinks.js';
 import { cardSpan, placePins } from './cardsdata.js';
-import { checkWord, isAdminNow, onChecksChange } from './checkui.js';
-import { isChecked, setChecked } from './checks.js';
 
 // index.html의 감시 타이머에게 "모듈이 제대로 실행됨"을 알린다(못 받으면 12초 뒤 오류 안내)
 window.__hgBooted = true;
@@ -417,46 +415,13 @@ function peekFor(id) {
   return peekCache.node;
 }
 
-/**
- * 옆 창 배지(2026-12-12 확인 상태): 숨긴 카드(?dev=1에서만 보임)는 '숨김', 관리자가 확인하지 않은 카드는 '미확인'.
- * 카드 원본의 reviewed는 화면용 '보여도 됨'이다(빌드가 review-state.json hide로 정한다).
- */
-let badgeId = null; // 옆 창 배지가 가리키는 카드(확인 상태를 다 읽으면 다시 칠한다)
-function badgeFor(o, id) {
-  badgeId = null;
-  if (!o) return '';
-  if (o.reviewed !== true) return '숨김';
-  badgeId = id || null;
-  return id ? checkWord(id) : '';
-}
-onChecksChange(() => {
-  const b = document.querySelector('.panel-badge');
-  if (!b || !badgeId) return;
-  b.textContent = checkWord(badgeId);
-  b.hidden = !b.textContent;
-});
+/** 옆 창 배지: 숨긴 카드(?dev=1에서만 보임)는 '숨김'. 확인 상태('미확인')는 2026-12-23 부모 말씀으로 앱 화면에서 뺐다 */
+function badgeFor(o) { return o && o.reviewed !== true ? '숨김' : ''; }
 
-/** 패널 단추: 카드로 보기(관리자면 '확인했어요') */
+/** 패널 단추: 큰 카드로 보기 */
 function cardActions(id) {
   const c = data.cardById(id);
-  if (!c) return null;
-  const out = [{ label: '큰 카드로 보기', primary: true, onClick: () => openCard(c.id) }];
-  if (isAdminNow()) {
-    out.push({
-      label: isChecked(c.id) ? '✓ 확인함 (누르면 취소)' : '확인했어요',
-      onClick: async (e) => {
-        const b = e.currentTarget;
-        b.disabled = true;
-        b.textContent = '저장 중…';
-        const r = await setChecked(c.id, !isChecked(c.id));
-        b.disabled = false;
-        b.textContent = r.ok ? (isChecked(c.id) ? '✓ 확인함 (누르면 취소)' : '확인했어요') : r.error;
-        const badge = document.querySelector('.panel-badge');
-        if (badge && r.ok && badgeId === c.id) { badge.textContent = checkWord(c.id); badge.hidden = !badge.textContent; }
-      },
-    });
-  }
-  return out;
+  return c ? [{ label: '큰 카드로 보기', primary: true, onClick: () => openCard(c.id) }] : null;
 }
 
 /** 핀·사건 버튼의 해 글자 */
@@ -1118,12 +1083,17 @@ function openClusterPop(ids, pt) {
   const pins = ids.map((id) => data.eventById(id)).filter(Boolean);
   if (!pins.length) return;
   const pop = document.createElement('div');
-  pop.className = 'cluster-pop';
+  pop.className = 'cluster-pop scroll';
   pop.setAttribute('role', 'dialog');
   pop.setAttribute('aria-label', `이 자리 ${pins.length}개`);
+  // 목록을 연 그 터치의 click이 손가락 밑에 새로 뜬 항목에 떨어지면 카드가 열려 버린다(터치 뒤 mouse·click이 뒤따름).
+  // 목록 안에서 새로 손가락·마우스를 댄 뒤의 click만 받는다. 키보드 누름(detail 0)은 그대로
+  let touched = false;
+  pop.addEventListener('pointerdown', () => { touched = true; }, true);
+  pop.addEventListener('click', (e) => { if (!touched && e.detail > 0) { e.stopPropagation(); e.preventDefault(); } }, true);
   const bar = createEventBar(pop, {
     isKorea: (p) => isKoreaPoint(p.lat, p.lng),
-    yearText: pinYearText,
+    yearText: (p) => pinYearText(p).replace(/\s*\([^)]*\)\s*$/, ''), // 한 줄 목록: 끝의 괄호 풀이는 뺀다(카드 글은 그대로)
     onPick: (p) => { if (PLACES) { closeClusterPop(); openCard(p.id); } else selectEvent(p.id); },
     groups: false,
   });
@@ -1140,10 +1110,13 @@ function openClusterPop(ids, pt) {
   });
   pop.appendChild(zoom);
   document.body.appendChild(pop);
-  // 누른 자리 옆에, 화면 밖으로 나가지 않게
+  // 누른 자리 옆에, 화면 밖으로 나가지 않게. 위는 머리줄(틈틈의 세계 문 포함) 아래까지만
+  const head = document.querySelector('header.top');
+  const minY = (head ? head.getBoundingClientRect().bottom : 0) + 8;
+  pop.style.maxHeight = `${Math.max(160, Math.min(window.innerHeight * 0.6, window.innerHeight - minY - 8))}px`;
   const r = pop.getBoundingClientRect();
   const x = Math.min(window.innerWidth - r.width - 8, Math.max(8, pt.x - r.width / 2));
-  const y = pt.y + 24 + r.height < window.innerHeight ? pt.y + 24 : Math.max(8, pt.y - 24 - r.height);
+  const y = pt.y + 24 + r.height < window.innerHeight ? pt.y + 24 : Math.max(minY, pt.y - 24 - r.height);
   pop.style.left = `${x}px`;
   pop.style.top = `${y}px`;
   clusterPop = pop;

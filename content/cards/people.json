@@ -2784,17 +2784,17 @@
         "kind": "artwork",
         "made": {
           "year": null,
-          "text": "후대에 그린 그림(윤관의 9성 개척)"
+          "text": "17세기 그림(윤관·오연총의 9성 개척)"
         },
         "after": true,
         "caption": "척경입비도",
-        "holder": "미상",
+        "holder": null,
         "source": {
           "title": "위키미디어 커먼스 File:척경입비도.jpg",
           "url": "https://commons.wikimedia.org/wiki/File:척경입비도.jpg"
         },
         "license": "public-domain",
-        "credit": "위키미디어 커먼스",
+        "credit": "작가 모름",
         "face": null,
         "use": [
           "gallery"
@@ -3297,17 +3297,17 @@
         "kind": "portrait",
         "made": {
           "year": null,
-          "text": "후대에 그린 영정"
+          "text": "고려 때 그린 영정을 1805년 도일 스님이 조금 고침"
         },
         "after": true,
         "caption": "의천",
-        "holder": "미상",
+        "holder": "순천 선암사",
         "source": {
           "title": "위키미디어 커먼스 File:Uicheon.jpg",
           "url": "https://commons.wikimedia.org/wiki/File:Uicheon.jpg"
         },
         "license": "public-domain",
-        "credit": "위키미디어 커먼스",
+        "credit": "순천 선암사 소장",
         "face": null,
         "use": [
           "gallery"
@@ -3818,7 +3818,7 @@
           "url": "https://commons.wikimedia.org/wiki/File:최영_초상.jpg"
         },
         "license": "공공누리 제1유형",
-        "credit": "국가유산청 소장",
+        "credit": "국가유산청 · 공공누리 제1유형",
         "face": null,
         "use": [
           "gallery"
@@ -4647,17 +4647,17 @@
         "kind": "portrait",
         "made": {
           "year": null,
-          "text": "조선 후기 초상"
+          "text": "그린 때 모름"
         },
         "after": true,
         "caption": "황희",
-        "holder": "미상",
+        "holder": null,
         "source": {
           "title": "위키미디어 커먼스 File:Hwang_Hui.jpg",
           "url": "https://commons.wikimedia.org/wiki/File:Hwang_Hui.jpg"
         },
         "license": "public-domain",
-        "credit": "위키미디어 커먼스(공유마당 출처)",
+        "credit": "작가 모름",
         "face": null,
         "use": [
           "gallery"
@@ -5037,13 +5037,13 @@
         },
         "after": false,
         "caption": "몽유도원도(부분)",
-        "holder": "미상",
+        "holder": "일본 덴리대학 중앙도서관",
         "source": {
           "title": "위키미디어 커먼스 File:Ahn_Gyeon-Mongyu_dowondo.jpg",
           "url": "https://commons.wikimedia.org/wiki/File:Ahn_Gyeon-Mongyu_dowondo.jpg"
         },
         "license": "public-domain",
-        "credit": "위키미디어 커먼스",
+        "credit": "일본 덴리대학 중앙도서관 소장",
         "face": null,
         "use": [
           "gallery"
@@ -5759,13 +5759,13 @@
         },
         "after": false,
         "caption": "석봉 천자문",
-        "holder": "미상",
+        "holder": null,
         "source": {
           "title": "위키미디어 커먼스 File:Han_Ho-Cheonjamun.jpg",
           "url": "https://commons.wikimedia.org/wiki/File:Han_Ho-Cheonjamun.jpg"
         },
         "license": "public-domain",
-        "credit": "위키미디어 커먼스",
+        "credit": "한호(한석봉) 글씨",
         "face": null,
         "use": [
           "gallery"
@@ -7492,13 +7492,13 @@
         },
         "after": false,
         "caption": "인왕제색도",
-        "holder": "미상",
+        "holder": "국립중앙박물관",
         "source": {
           "title": "위키미디어 커먼스 File:Inwangjesaekdo.jpg",
           "url": "https://commons.wikimedia.org/wiki/File:Inwangjesaekdo.jpg"
         },
         "license": "public-domain",
-        "credit": "위키미디어 커먼스",
+        "credit": "국립중앙박물관 소장",
         "face": null,
         "use": [
           "gallery"
@@ -7514,13 +7514,13 @@
         },
         "after": false,
         "caption": "금강전도",
-        "holder": "미상",
+        "holder": "호암미술관",
         "source": {
           "title": "위키미디어 커먼스 File:Korean_painting-Geumgang_jeondo-01.jpg",
           "url": "https://commons.wikimedia.org/wiki/File:Korean_painting-Geumgang_jeondo-01.jpg"
         },
         "license": "public-domain",
-        "credit": "위키미디어 커먼스",
+        "credit": "호암미술관 소장",
         "face": null,
         "use": [
           "gallery"
@@ -7697,17 +7697,17 @@
         "kind": "artwork",
         "made": {
           "year": null,
-          "text": "조선 후기 풍속화(신윤복)"
+          "text": "조선 후기 신윤복 풍속화"
         },
         "after": false,
         "caption": "월하정인",
-        "holder": "미상",
+        "holder": null,
         "source": {
           "title": "위키미디어 커먼스 File:Hyewon-Wolha.jeongin-3.jpg",
           "url": "https://commons.wikimedia.org/wiki/File:Hyewon-Wolha.jeongin-3.jpg"
         },
         "license": "public-domain",
-        "credit": "위키미디어 커먼스",
+        "credit": "신윤복 그림",
         "face": null,
         "use": [
           "gallery"
@@ -7764,17 +7764,17 @@
         "kind": "portrait",
         "made": {
           "year": null,
-          "text": "후대에 그린 초상"
+          "text": "후대에 박주수가 그린 초상"
         },
         "after": true,
         "caption": "박지원",
-        "holder": "미상",
+        "holder": null,
         "source": {
           "title": "위키미디어 커먼스 File:Park_Jiwon.JPG",
           "url": "https://commons.wikimedia.org/wiki/File:Park_Jiwon.JPG"
         },
         "license": "public-domain",
-        "credit": "위키미디어 커먼스",
+        "credit": "박주수 그림",
         "face": null,
         "use": [
           "gallery"
@@ -7867,17 +7867,17 @@
         "kind": "portrait",
         "made": {
           "year": null,
-          "text": "1790 나빙"
+          "text": "1790년 나빙(羅聘) 그림"
         },
         "after": false,
         "caption": "박제가",
-        "holder": "원본 소재 미확인",
+        "holder": null,
         "source": {
           "title": "위키미디어 커먼스 File:Park_Chega.jpg",
           "url": "https://commons.wikimedia.org/wiki/File:Park_Chega.jpg"
         },
         "license": "public-domain",
-        "credit": "원본 소재 미확인 소장",
+        "credit": "나빙(羅聘) 그림",
         "face": null,
         "use": [
           "gallery"
@@ -8174,17 +8174,17 @@
         "kind": "map",
         "made": {
           "year": null,
-          "text": "1861년 지도(김정호)"
+          "text": "1861년 김정호 지도"
         },
         "after": false,
         "caption": "대동여지도",
-        "holder": "미상",
+        "holder": "서울대학교 규장각한국학연구원",
         "source": {
           "title": "위키미디어 커먼스 File:Daedongyeojido-full.jpg",
           "url": "https://commons.wikimedia.org/wiki/File:Daedongyeojido-full.jpg"
         },
         "license": "public-domain",
-        "credit": "위키미디어 커먼스",
+        "credit": "서울대학교 규장각한국학연구원 소장",
         "face": null,
         "use": [
           "gallery"
@@ -8761,7 +8761,7 @@
         "kind": "photo",
         "made": {
           "year": null,
-          "text": "1884 촬영(퍼시벌 로웰)"
+          "text": "1884년 촬영(퍼시벌 로웰)"
         },
         "after": false,
         "caption": "고종",
@@ -9276,17 +9276,17 @@
         "kind": "photo",
         "made": {
           "year": null,
-          "text": "1939 이전"
+          "text": "1939년 이전 사진"
         },
         "after": false,
         "caption": "유길준",
-        "holder": "미상",
+        "holder": null,
         "source": {
           "title": "위키미디어 커먼스 File:Yu_Kil-chun.jpg",
           "url": "https://commons.wikimedia.org/wiki/File:Yu_Kil-chun.jpg"
         },
         "license": "public-domain",
-        "credit": "위키미디어 커먼스",
+        "credit": "작가 모름",
         "face": null,
         "use": [
           "gallery"
@@ -9579,17 +9579,17 @@
         "kind": "photo",
         "made": {
           "year": null,
-          "text": "1938 이전"
+          "text": "1938년 이전 사진"
         },
         "after": false,
         "caption": "지석영",
-        "holder": "미상",
+        "holder": null,
         "source": {
           "title": "위키미디어 커먼스 File:지석영.jpeg",
           "url": "https://commons.wikimedia.org/wiki/File:지석영.jpeg"
         },
         "license": "public-domain",
-        "credit": "위키미디어 커먼스",
+        "credit": "작가 모름",
         "face": null,
         "use": [
           "gallery"
@@ -9779,17 +9779,17 @@
         "kind": "photo",
         "made": {
           "year": null,
-          "text": "1907"
+          "text": "1907년 사진"
         },
         "after": false,
         "caption": "헐버트",
-        "holder": "미상(언론 게재본)",
+        "holder": null,
         "source": {
           "title": "위키미디어 커먼스 File:Homer_Bezaleel_Hulbert.jpg",
           "url": "https://commons.wikimedia.org/wiki/File:Homer_Bezaleel_Hulbert.jpg"
         },
         "license": "public-domain",
-        "credit": "미상(언론 게재본) 소장",
+        "credit": "작가 모름",
         "face": null,
         "use": [
           "gallery"
@@ -9893,17 +9893,17 @@
         "kind": "photo",
         "made": {
           "year": null,
-          "text": "1907 무렵 헤이그 특사 단체 사진"
+          "text": "1907년 무렵 헤이그 특사 단체 사진"
         },
         "after": false,
         "caption": "헤이그 특사 세 분(이준·이상설·이위종)",
-        "holder": "미상(블로그 재게재본)",
+        "holder": null,
         "source": {
           "title": "위키미디어 커먼스 File:Hague_Secret_Emissary_Affair.jpg",
           "url": "https://commons.wikimedia.org/wiki/File:Hague_Secret_Emissary_Affair.jpg"
         },
         "license": "public-domain",
-        "credit": "미상(블로그 재게재본) 소장",
+        "credit": "작가 모름",
         "face": null,
         "use": [
           "gallery"
@@ -10004,17 +10004,17 @@
         "kind": "photo",
         "made": {
           "year": null,
-          "text": "1907 무렵 헤이그 특사 단체 사진"
+          "text": "1907년 무렵 헤이그 특사 단체 사진"
         },
         "after": false,
         "caption": "헤이그 특사 세 분(이준·이상설·이위종)",
-        "holder": "미상",
+        "holder": null,
         "source": {
           "title": "위키미디어 커먼스 File:Hague_Secret_Emissary_Affair.jpg",
           "url": "https://commons.wikimedia.org/wiki/File:Hague_Secret_Emissary_Affair.jpg"
         },
         "license": "public-domain",
-        "credit": "위키미디어 커먼스",
+        "credit": "작가 모름",
         "face": null,
         "use": [
           "gallery"
@@ -10111,17 +10111,17 @@
         "kind": "photo",
         "made": {
           "year": null,
-          "text": "1910 이전"
+          "text": "1910년 이전 사진"
         },
         "after": false,
         "caption": "안중근",
-        "holder": "미상",
+        "holder": null,
         "source": {
           "title": "위키미디어 커먼스 File:An_Jung-geun.JPG",
           "url": "https://commons.wikimedia.org/wiki/File:An_Jung-geun.JPG"
         },
         "license": "public-domain",
-        "credit": "위키미디어 커먼스",
+        "credit": "작가 모름",
         "face": null,
         "use": [
           "gallery"
@@ -10298,17 +10298,17 @@
         "kind": "photo",
         "made": {
           "year": null,
-          "text": "1907 무렵 헤이그 특사 단체 사진"
+          "text": "1907년 무렵 헤이그 특사 단체 사진"
         },
         "after": false,
         "caption": "헤이그 특사 세 분(이준·이상설·이위종)",
-        "holder": "미상",
+        "holder": null,
         "source": {
           "title": "위키미디어 커먼스 File:Hague_Secret_Emissary_Affair.jpg",
           "url": "https://commons.wikimedia.org/wiki/File:Hague_Secret_Emissary_Affair.jpg"
         },
         "license": "public-domain",
-        "credit": "위키미디어 커먼스",
+        "credit": "작가 모름",
         "face": null,
         "use": [
           "gallery"
@@ -10467,17 +10467,17 @@
         "kind": "photo",
         "made": {
           "year": null,
-          "text": "미상"
+          "text": "미확인"
         },
         "after": false,
         "caption": "손병희",
-        "holder": "미상(블로그 게재본)",
+        "holder": null,
         "source": {
           "title": "위키미디어 커먼스 File:SonByeongHui.jpg",
           "url": "https://commons.wikimedia.org/wiki/File:SonByeongHui.jpg"
         },
         "license": "public-domain",
-        "credit": "미상(블로그 게재본) 소장",
+        "credit": "작가 모름",
         "face": null,
         "use": [
           "gallery"
@@ -10673,17 +10673,17 @@
         "kind": "photo",
         "made": {
           "year": null,
-          "text": "1910년대 추정"
+          "text": "1910년대 로스앤젤레스 사진"
         },
         "after": false,
         "caption": "안창호",
-        "holder": "미상",
+        "holder": null,
         "source": {
           "title": "위키미디어 커먼스 File:Ahn_Changho.jpg",
           "url": "https://commons.wikimedia.org/wiki/File:Ahn_Changho.jpg"
         },
         "license": "public-domain",
-        "credit": "위키미디어 커먼스",
+        "credit": "작가 모름",
         "face": null,
         "use": [
           "gallery"
@@ -10785,17 +10785,17 @@
         "kind": "photo",
         "made": {
           "year": null,
-          "text": "1938 이전"
+          "text": "1938년 이전 사진"
         },
         "after": false,
         "caption": "방정환",
-        "holder": "미상(언론 게재본)",
+        "holder": null,
         "source": {
           "title": "위키미디어 커먼스 File:방정환.JPG",
           "url": "https://commons.wikimedia.org/wiki/File:방정환.JPG"
         },
         "license": "public-domain",
-        "credit": "미상(언론 게재본) 소장",
+        "credit": "작가 모름",
         "face": null,
         "use": [
           "gallery"
@@ -10879,17 +10879,17 @@
         "kind": "photo",
         "made": {
           "year": null,
-          "text": "1937"
+          "text": "1937년 사진"
         },
         "after": false,
         "caption": "한용운",
-        "holder": "미상",
+        "holder": null,
         "source": {
           "title": "위키미디어 커먼스 File:1937_한용운.jpg",
           "url": "https://commons.wikimedia.org/wiki/File:1937_한용운.jpg"
         },
         "license": "public-domain",
-        "credit": "위키미디어 커먼스",
+        "credit": "작가 모름",
         "face": null,
         "use": [
           "gallery"
@@ -10976,17 +10976,17 @@
         "kind": "photo",
         "made": {
           "year": null,
-          "text": "1938 이전"
+          "text": "1938년 이전 사진"
         },
         "after": false,
         "caption": "박은식",
-        "holder": "미상",
+        "holder": null,
         "source": {
           "title": "위키미디어 커먼스 File:박은식.JPG",
           "url": "https://commons.wikimedia.org/wiki/File:박은식.JPG"
         },
         "license": "public-domain",
-        "credit": "위키미디어 커먼스",
+        "credit": "작가 모름",
         "face": null,
         "use": [
           "gallery"
@@ -11181,17 +11181,17 @@
         "kind": "photo",
         "made": {
           "year": null,
-          "text": "1920년대"
+          "text": "1920년대 사진"
         },
         "after": false,
         "caption": "이회영",
-        "holder": "미상(카페 게재본)",
+        "holder": null,
         "source": {
           "title": "위키미디어 커먼스 File:Lee_Hoe-yeong.jpg",
           "url": "https://commons.wikimedia.org/wiki/File:Lee_Hoe-yeong.jpg"
         },
         "license": "public-domain",
-        "credit": "미상(카페 게재본) 소장",
+        "credit": "작가 모름",
         "face": null,
         "use": [
           "gallery"
@@ -11594,17 +11594,17 @@
         "kind": "photo",
         "made": {
           "year": null,
-          "text": "1949"
+          "text": "1949년 사진"
         },
         "after": false,
         "caption": "김구",
-        "holder": "미상(언론 게재본)",
+        "holder": null,
         "source": {
           "title": "위키미디어 커먼스 File:Kim_Gu_in_1949.jpg",
           "url": "https://commons.wikimedia.org/wiki/File:Kim_Gu_in_1949.jpg"
         },
         "license": "public-domain",
-        "credit": "미상(언론 게재본) 소장",
+        "credit": "작가 모름",
         "face": null,
         "use": [
           "gallery"
@@ -11925,17 +11925,17 @@
         "kind": "photo",
         "made": {
           "year": null,
-          "text": "1938 이전"
+          "text": "1938년 이전 사진"
         },
         "after": false,
         "caption": "나석주",
-        "holder": "미상",
+        "holder": null,
         "source": {
           "title": "위키미디어 커먼스 File:나석주.jpg",
           "url": "https://commons.wikimedia.org/wiki/File:나석주.jpg"
         },
         "license": "public-domain",
-        "credit": "위키미디어 커먼스",
+        "credit": "작가 모름",
         "face": null,
         "use": [
           "gallery"
@@ -12110,17 +12110,17 @@
         "kind": "photo",
         "made": {
           "year": null,
-          "text": "1942"
+          "text": "1942년 여름 사진"
         },
         "after": false,
         "caption": "윤동주",
-        "holder": "미상(언론 게재본)",
+        "holder": null,
         "source": {
           "title": "위키미디어 커먼스 File:Yoon_Dong-ju.jpg",
           "url": "https://commons.wikimedia.org/wiki/File:Yoon_Dong-ju.jpg"
         },
         "license": "public-domain",
-        "credit": "미상(언론 게재본) 소장",
+        "credit": "작가 모름",
         "face": null,
         "use": [
           "gallery"
@@ -12341,17 +12341,17 @@
         "kind": "photo",
         "made": {
           "year": null,
-          "text": "1938 이전"
+          "text": "1938년 이전 사진"
         },
         "after": false,
         "caption": "남자현",
-        "holder": "미상",
+        "holder": null,
         "source": {
           "title": "위키미디어 커먼스 File:남자현.jpg",
           "url": "https://commons.wikimedia.org/wiki/File:남자현.jpg"
         },
         "license": "public-domain",
-        "credit": "위키미디어 커먼스",
+        "credit": "작가 모름",
         "face": null,
         "use": [
           "gallery"
@@ -12433,17 +12433,17 @@
         "kind": "photo",
         "made": {
           "year": null,
-          "text": "1944 이전"
+          "text": "1944년 이전 사진"
         },
         "after": false,
         "caption": "김마리아",
-        "holder": "미상",
+        "holder": null,
         "source": {
           "title": "위키미디어 커먼스 File:Maria-Kim-1.jpg",
           "url": "https://commons.wikimedia.org/wiki/File:Maria-Kim-1.jpg"
         },
         "license": "public-domain",
-        "credit": "위키미디어 커먼스",
+        "credit": "작가 모름",
         "face": null,
         "use": [
           "gallery"
@@ -12694,17 +12694,17 @@
         "kind": "photo",
         "made": {
           "year": null,
-          "text": "1928"
+          "text": "1928년 사진"
         },
         "after": false,
         "caption": "권기옥",
-        "holder": "미상(블로그 게재본)",
+        "holder": null,
         "source": {
           "title": "위키미디어 커먼스 File:Kwon_Ki-ok1928.jpg",
           "url": "https://commons.wikimedia.org/wiki/File:Kwon_Ki-ok1928.jpg"
         },
         "license": "public-domain",
-        "credit": "미상(블로그 게재본) 소장",
+        "credit": "작가 모름",
         "face": null,
         "use": [
           "gallery"
@@ -12787,17 +12787,17 @@
         "kind": "photo",
         "made": {
           "year": null,
-          "text": "일제강점기"
+          "text": "일제강점기 사진"
         },
         "after": false,
         "caption": "나혜석",
-        "holder": "미상",
+        "holder": null,
         "source": {
           "title": "위키미디어 커먼스 File:나혜석-Na_Hye-seok.jpg",
           "url": "https://commons.wikimedia.org/wiki/File:나혜석-Na_Hye-seok.jpg"
         },
         "license": "public-domain",
-        "credit": "위키미디어 커먼스",
+        "credit": "작가 모름",
         "face": null,
         "use": [
           "gallery"
@@ -12956,17 +12956,17 @@
         "kind": "photo",
         "made": {
           "year": null,
-          "text": "1938 이전"
+          "text": "1938년 이전 사진"
         },
         "after": false,
         "caption": "나운규",
-        "holder": "미상",
+        "holder": null,
         "source": {
           "title": "위키미디어 커먼스 File:Na_Woon-gyu.jpg",
           "url": "https://commons.wikimedia.org/wiki/File:Na_Woon-gyu.jpg"
         },
         "license": "public-domain",
-        "credit": "위키미디어 커먼스",
+        "credit": "작가 모름",
         "face": null,
         "use": [
           "gallery"
@@ -13154,17 +13154,17 @@
         "kind": "photo",
         "made": {
           "year": null,
-          "text": "1938 이전"
+          "text": "1938년 이전 사진"
         },
         "after": false,
         "caption": "이상룡",
-        "holder": "미상(언론 게재본)",
+        "holder": null,
         "source": {
           "title": "위키미디어 커먼스 File:이상룡.jpg",
           "url": "https://commons.wikimedia.org/wiki/File:이상룡.jpg"
         },
         "license": "public-domain",
-        "credit": "미상(언론 게재본) 소장",
+        "credit": "작가 모름",
         "face": null,
         "use": [
           "gallery"
@@ -13253,17 +13253,17 @@
         "kind": "photo",
         "made": {
           "year": null,
-          "text": "1938 이전"
+          "text": "1938년 이전 사진"
         },
         "after": false,
         "caption": "최용신",
-        "holder": "미상(언론 게재본)",
+        "holder": null,
         "source": {
           "title": "위키미디어 커먼스 File:최용신.JPG",
           "url": "https://commons.wikimedia.org/wiki/File:최용신.JPG"
         },
         "license": "public-domain",
-        "credit": "미상(언론 게재본) 소장",
+        "credit": "작가 모름",
         "face": null,
         "use": [
           "gallery"
@@ -13534,17 +13534,17 @@
         "kind": "photo",
         "made": {
           "year": null,
-          "text": "1940년대"
+          "text": "1940년 무렵 일본에서 찍은 사진"
         },
         "after": false,
         "caption": "우장춘",
-        "holder": "미상",
+        "holder": null,
         "source": {
           "title": "위키미디어 커먼스 File:Woo_Jang-chun_as_an_adult_man_in_his_40s,_taken_when_he_was_in_Japan.jpg",
           "url": "https://commons.wikimedia.org/wiki/File:Woo_Jang-chun_as_an_adult_man_in_his_40s,_taken_when_he_was_in_Japan.jpg"
         },
         "license": "public-domain",
-        "credit": "위키미디어 커먼스",
+        "credit": "작가 모름",
         "face": null,
         "use": [
           "gallery"

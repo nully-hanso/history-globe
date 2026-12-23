@@ -1358,12 +1358,14 @@ a.home-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 
 /* 묶음 핀 목록(누르면 그 자리에서 펼침) */
 .cluster-pop {
-  position: fixed; z-index: 40; min-width: 200px; max-width: 280px; max-height: 60vh; overflow-y: auto;
+  position: fixed; z-index: 40; min-width: 200px; max-width: min(420px, calc(100vw - 16px)); max-height: 60vh; overflow-y: auto;
   padding: var(--tt-s1); border-radius: var(--tt-r-cell); background: rgba(12, 24, 52, 0.97); border: 1px solid var(--line);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45); display: flex; flex-direction: column; gap: var(--tt-s1);
 }
 .cluster-pop[hidden] { display: none; }
-.cluster-pop .evbtn { width: 100%; }
+.cluster-pop .evbtn { width: 100%; flex-direction: row; align-items: baseline; gap: var(--tt-s2); } /* 한 줄: 이름 왼쪽, 때 오른쪽 */
+.cluster-pop .evbtn-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; }
+.cluster-pop .evbtn-sub { flex: none; max-width: 55%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cluster-pop .cluster-zoom { min-height: 40px; padding: var(--tt-lift) 0 0; border-radius: var(--tt-r-cell); border: 1px dashed var(--line); background: none; color: var(--text-dim); font-size: var(--tt-t1); font-weight: 700; }
 
 /* ---- 옆 창 작은 카드 (app/cardpeek.js). 가린 말 모양은 card.css의 .hcard-hide와 같게 ---- */

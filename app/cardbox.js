@@ -8,7 +8,6 @@
 // - open(card, { nav: [id…] })이면 카드를 옆으로 밀어 그 목록의 앞·다음 카드로 간다(카드 도감 폰 화면만 쓴다).
 
 import { createCard } from './card.js';
-import { checkChip, checkButton } from './checkui.js';
 
 function el(tag, cls, text) {
   const e = document.createElement(tag);
@@ -33,9 +32,8 @@ export function createCardBox(root, h) {
   // 차례로 보기(퀴즈 끝 '나온 카드 다시 보기'): open(card, { queue: [id…] })이면 '다음 카드'가 생긴다
   const nextBtn = el('button', 'cardbox-btn primary cardbox-next', '다음 카드 ›');
   for (const b of [backBtn, globeBtn, nextBtn, closeBtn]) b.type = 'button';
-  // 확인 상태(2026-12-12): 카드 왼쪽 위 '미확인' 표시 + 관리자 '확인했어요' 단추(관리자가 아니면 숨김)
-  let checkBtn = el('span');
-  bar.append(backBtn, globeBtn, nextBtn, checkBtn, closeBtn);
+  // 2026-12-23 부모: '확인했어요' 단추와 '미확인' 표시는 앱 화면에서 뺐다(확인은 관리자 화면에서만)
+  bar.append(backBtn, globeBtn, nextBtn, closeBtn);
   // 지나온 길: 처음 연 카드부터 지금 카드까지. 둘 이상일 때만 보인다
   const trail = el('nav', 'cardbox-trail');
   trail.setAttribute('aria-label', '지나온 카드');
@@ -72,10 +70,7 @@ export function createCardBox(root, h) {
       c.flip(true);
       requestAnimationFrame(() => requestAnimationFrame(() => c.el.classList.remove('no-anim')));
     }
-    slot.replaceChildren(c.el, checkChip(card.id, { float: true }));
-    const nb = checkButton(card.id, 'cardbox-btn');
-    checkBtn.replaceWith(nb);
-    checkBtn = nb;
+    slot.replaceChildren(c.el);
     renderTrail();
     // 카드 아래 덧붙임(퀴즈의 '옛날에는 어땠을까?' 시대 지도 등). h.extra(card)가 요소를 주면
     const more = h.extra && h.extra(card);
@@ -109,6 +104,7 @@ export function createCardBox(root, h) {
     nav = Array.isArray(o.nav) ? o.nav : [];
     npos = nav.indexOf(card.id);
     root.hidden = false;
+    document.body.classList.add('card-open'); // 큰 카드가 열린 동안 틈틈의 세계 문(.tt-home)을 숨긴다(card.css)
     show(card);
     closeBtn.focus({ preventScroll: true });
   }
@@ -118,6 +114,7 @@ export function createCardBox(root, h) {
   let closeToken = 0;
   function finish() {
     root.hidden = true;
+    document.body.classList.remove('card-open');
     root.classList.remove('closing');
     slot.replaceChildren();
     trail.replaceChildren();

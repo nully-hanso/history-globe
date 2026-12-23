@@ -11,7 +11,6 @@ import { checkVersion, preventPageGestures, showFatal, enableDragScroll } from '
 import { hideChips, metaLine, coloredIds, loadCardState, saveCardState, spoilsAnswer, creditOf, fillCredit, makeMore, RELS } from './card.js';
 import { createScratch } from './scratch.js';
 import { createCardBox } from './cardbox.js';
-import { checkChip, checkButton } from './checkui.js';
 import { makeLinker } from './cardlinks.js';
 import { silhouetteSvg } from './nopic.js';
 import { loadNationMaps, nationMapOf, nationMapEl } from './nationmap.js';
@@ -319,7 +318,7 @@ function renderPic(c) {
     const main = el('div', 'cbpic-main');
     main.setAttribute('role', 'img');
     main.setAttribute('aria-label', c.name_ko);
-    if (idx !== mainIdx) main.classList.add('alt'); // 다른 그림은 큰 카드처럼 컬러 그대로
+    if (im.no_alter) main.classList.add('keep'); // no_alter 그림은 바꾸지 않는다. 그 밖의 그림은 모으기 전엔 흑백(큰 카드와 같이)
     const img = new Image();
     img.alt = '';
     img.decoding = 'async';
@@ -328,7 +327,6 @@ function renderPic(c) {
     img.className = c.type === 'place' ? 'fit-contain' : 'fit-cover';
     main.append(img);
     box.append(main);
-    if (im.after) box.append(el('span', 'cbpic-after', '나중에 그린 그림'));
     if (canScratch) scratchArea = [main, main, img];
   } else if (c.type === 'nation' && nationMapOf(c.id)) {
     // 나라: 그 시대 지도 조각을 큰 그림으로, 국기가 있으면 왼쪽 위에. 긁으면 지도에 색이 돌아온다(--ph-color)
@@ -387,6 +385,7 @@ function renderPic(c) {
       b.setAttribute('aria-label', g.caption || `그림 ${i + 1}`);
       b.setAttribute('aria-pressed', String(i === idx));
       if (i === mainIdx) b.classList.add('main');
+      if (g.no_alter) b.classList.add('keep');
       const t = new Image();
       t.alt = '';
       t.decoding = 'async';
@@ -448,9 +447,7 @@ function renderInfo(c) {
   }
   head.append(el('span', 'cbinfo-type', TYPE_KO[c.type] || ''));
   if (c.type === 'nation' && c.iso) head.append(flagImg(c, 'cbinfo-flag'));
-  head.append(checkChip(c.id)); // 확인 상태(2026-12-12): '미확인' / '확인함'
   box.append(head, el('h2', 'cbinfo-name', c.name_ko));
-  box.append(checkButton(c.id, 'cbinfo-check')); // 관리자만 보임
   const meta = metaLine(c);
   if (meta) box.append(el('p', 'cbinfo-meta', meta));
   // 2026-12-15 사용자: '카드 열기'(큰 카드)는 뺐다. 숨은 말을 다 찾으면 무대 그림을 바로 긁는다
