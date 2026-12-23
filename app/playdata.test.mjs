@@ -83,14 +83,21 @@ for (const b of BUNDLES.filter((x) => playOf(x) === 'pick')) {
   assert.ok(hub === null || hub === 'korea' || by.get(hub)?.reviewed, `${b.id}: 물음 그림 ${hub}`);
 }
 // 좁은 판(CROWD장 이상): 이름이 두 줄을 넘는 카드는 맞는 카드가 모자랄 때만 쓰고, 오답에는 안 씀
-const short = (c) => c.name_ko.length <= 6; // 시험용: 화면은 실제 글자 폭을 잰다
+const short = (c, lines) => (lines === 2 ? c.name_ko.length <= 6 : true); // 시험용: 화면은 .pl-hole 폭으로 잰다
 for (let k = 0; k < 30; k++) {
   const x = pickRounds(B('goryeo-time'), lookup, everything, BUNDLES, r, short).rounds;
   assert.ok(x[0].cards.length < CROWD);
   const big = x[1];
   assert.equal(big.cards.length, 8);
-  assert.ok(big.wrong.every((id) => short(by.get(id))), big.wrong.join());
-  const okRight = pickRight(B('goryeo-time')).filter((id) => short(by.get(id))).length;
-  assert.equal(big.right.filter((id) => short(by.get(id))).length, Math.min(5, okRight));
+  assert.ok(big.wrong.every((id) => short(by.get(id), 2)), big.wrong.join());
+  const okRight = pickRight(B('goryeo-time')).filter((id) => short(by.get(id), 2)).length;
+  assert.equal(big.right.filter((id) => short(by.get(id), 2)).length, Math.min(5, okRight));
+}
+// 차례 판: 세 줄에 들지 않는 카드는 다른 카드로 바꿀 수 있으면 뺀다(판 크기는 그대로)
+const lng = 'e-provisional-government-1919';
+for (let k = 0; k < 30; k++) {
+  const x = orderRounds(B('independence'), lookup, r, (c, lines) => !(c.id === lng && lines === 3));
+  assert.deepEqual(x.map((y) => y.length), [3, 4, 6]);
+  assert.ok(!x[0].includes(lng) && !x[1].includes(lng), '바꿀 수 있는 판에 긴 이름');
 }
 console.log('playdata ok');

@@ -67,20 +67,21 @@ export function orderClashes(cards) {
   return out;
 }
 /** 서로 겹치지 않는 카드를 n장(모자라면 있는 만큼) 골라 차례대로 */
-function pickApart(cards, n, r) {
+function pickApart(cards, n, r, fits = () => true) {
   const got = [];
-  for (const c of shuffle(cards, r)) {
+  const mixed = shuffle(cards, r);
+  for (const c of [...mixed.filter((c) => fits(c)), ...mixed.filter((c) => !fits(c))]) { // 이름이 칸에 드는 카드 먼저
     if (got.length >= n) break;
     if (!got.some((g) => meets(span(g), span(c)))) got.push(c);
   }
   return got.sort((a, b) => span(a)[0] - span(b)[0]);
 }
 /** 판들: 3장 → 4장 → 놓을 수 있는 만큼 모두(겹치는 짝은 하나씩). 크기가 같아지는 판은 뺀다. 각 판 = 맞는 차례의 카드 id */
-export function orderRounds(b, lookup, r = Math.random) {
+export function orderRounds(b, lookup, r = Math.random, fits = () => true) {
   const cards = orderCards(b, lookup);
   const most = pickApart(cards, Infinity, () => 0).length;
   const sizes = [...new Set([3, 4, most].map((n) => Math.min(n, most)))].filter((n) => n >= 2);
-  return sizes.map((n) => pickApart(cards, n, r).map((c) => c.id));
+  return sizes.map((n) => pickApart(cards, n, r, (c) => fits(c, lineCap(n))).map((c) => c.id));
 }
 
 // ---------- 골라 담기 ----------
@@ -115,11 +116,13 @@ export function pickWrongPool(b, lookup, colored, all) {
   return from.filter((c) => (b.kind !== 'people' || c.type === 'person') && far(c)).map((c) => c.id);
 }
 
-export const CROWD = 7; // 카드가 이만큼 이상인 판은 폰에서 칸이 좁아, 이름이 두 줄 안에 드는 카드만(세 줄이면 아래 그림과 겹침)
+export const CROWD = 7; // 카드가 이만큼 이상인 판은 폰에서 칸이 좁아 이름 두 줄까지, 그보다 적으면 세 줄까지(넘으면 아래 그림과 겹침)
+export const lineCap = (n) => (n >= CROWD ? 2 : 3);
 
 /** 판들. 사람 묶음은 한 판(맞는 것 모두 + 오답 3), 나머지는 맞는 것 3 + 오답 2, 맞는 것 5 + 오답 3.
  *  오답이 MIN_WRONG보다 적으면 { locked: true, need }: 'n장 더 모으면 열려요'. 각 판 = { right, wrong, cards(섞음) }
- *  fits(card): 화면이 재어 주는 '이름이 두 줄 안에 드나'. CROWD장 이상인 판에서 맞지 않는 카드는 뒤로 미뤄 덜 쓴다 */
+ *  fits(card, lines): 화면이 .pl-hole 폭으로 재어 주는 '이름이 lines줄 안에 드나'. 맞는 카드는 드는 것 먼저, 오답은 드는 것만(모자라면 MIN_WRONG까지 채움).
+ *  차례로 놓기(orderRounds)도 같은 fits로 드는 카드를 먼저 고르고, 그래도 넘치면 화면이 '…'로 줄인다(온전한 이름은 aria-label) */
 export function pickRounds(b, lookup, colored, all, r = Math.random, fits = () => true) {
   const right = pickRight(b);
   const pool = pickWrongPool(b, lookup, colored, all);
@@ -127,10 +130,11 @@ export function pickRounds(b, lookup, colored, all, r = Math.random, fits = () =
   const plan = b.kind === 'people' ? [[right.length, 3]] : [[3, 2], [5, 3]];
   const rounds = plan.map(([nr, nw]) => {
     // 좁은 판: 맞는 이름 먼저. 오답은 두 줄에 드는 것만(모자라도 MIN_WRONG까지는 채움)
-    const tight = nr + nw >= CROWD;
-    const first = (ids) => (tight ? [...ids.filter((id) => fits(lookup(id))), ...ids.filter((id) => !fits(lookup(id)))] : ids);
+    const cap = lineCap(Math.min(nr, right.length) + Math.min(nw, pool.length));
+    const ok = (id) => fits(lookup(id), cap);
+    const first = (ids) => [...ids.filter(ok), ...ids.filter((id) => !ok(id))];
     const rr = first(shuffle(right, r)).slice(0, Math.min(nr, right.length));
-    const okw = tight ? pool.filter((id) => fits(lookup(id))) : pool;
+    const okw = pool.filter(ok);
     const ww = first(shuffle(okw.length >= MIN_WRONG ? okw : pool, r)).slice(0, Math.min(nw, pool.length));
     return { right: rr, wrong: ww, cards: shuffle([...rr, ...ww], r) };
   });
