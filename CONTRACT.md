@@ -113,7 +113,7 @@ feature.properties:
 - 첫 화면 '세계 명소' 카드가 여는 지구본. 장소 카드(`type: place`, built·nature)만 보인다: 연도 막대·그해 목록·옆 창·나라 색과 경계·종류 단추·찾기·'나라 이름'이 없다(main.js `PLACES`, `body.places` CSS). 나라 조각은 읽지 않는다. 바탕은 `PATHS.relief`(data/relief_toy.webp) 한 장(`globe.setTexture(url)`), 바다 타일은 쓰지 않는다.
 - 핀 목록 = `placePins(data.events + data.nature, 보임)`(app/cardsdata.js, 시험 cardsdata.test.mjs). 보임 = `reviewed === true`(?dev=1이면 모두). 스티커 그림은 `stickerSrc(card)` = `images[]` 중 `use`에 `"sticker"`가 든 첫 그림 — 있으면 56px 그림 핀(`.pin.has-sticker`), 없으면 보통 장소 핀 + 이름. 코드 없이 cards.json에 스티커 그림만 더하면 바뀐다. 스티커 핀이 목록 앞(묶음 머리가 그림이 되게).
 - 묶음은 보통 지구본의 핀 묶음 그대로(`createGlobe(el, handlers, { cluster: 52, pinBox: 52, labelsMax: 40 })`): 화면에서 52px보다 가까우면 숫자 달린 머리 하나, 확대하면 풀린다. 묶음을 누르면 '○○ 등 N개' 목록 + '가까이 보기'. 스티커는 이름표를 달지 않는다(그림이 이름 대신).
-- 핀·목록을 누르면 큰 카드(`cardBox.open`)가 바로 열린다(읽기 → 숨은 말 → 긁기 → 모으기, 기록은 `hg.cards.v1` 그대로). 큰 카드의 '지구본에서 보기'는 그 자리로 날아가기만, '연표에서 보기'는 `index.html?view=list&card=` 로 새로 연다. 위 막대의 지구본·연표 단추도 그 주소로 새로 연다.
+- 핀·목록을 누르면 큰 카드(`cardBox.open`)가 바로 열린다(읽기 → 숨은 말 → 긁기 → 모으기, 기록은 `hg.cards.v1` 그대로). 큰 카드의 '지구본에서 보기'는 그 자리로 날아가기만, '모음집에서 보기'는 그 카드가 든 묶음을 `bundles.html?b=&card=` 로 그 카드 자리에서 연다(든 묶음이 없으면 단추 없음). 2026-12-23 연표를 카드 모음집으로 바꿈: 위 막대·첫 화면의 '연표'는 '모음집', 옛 주소 `index.html?view=list[&card=]`는 모음집으로 보낸다(연표 코드는 남겨 둠).
 - 기억하지 않는다: `hg-view`·`hg-resume-v1`·`hg-globe-off2`에 쓰지 않고, 종류 끄기(`hg-globe-off2`)도 따르지 않는다(자연 장소도 보임). 보통 지구본은 그대로.
 - 스티커는 작은 그림 `app/landmarks/sticker-128/<같은 이름>.webp`(긴 쪽 128px)를 먼저 쓰고, 없으면 원본(`app/landmarks/cand/`, 480px)으로 대신한다(globe.js). 새 스티커를 넣으면 `python3 -I tools/sticker_thumbs.py`를 한 번 돌린다(CI가 `--check`로 빠진 것을 잡는다).
 ---

@@ -78,6 +78,13 @@ export function cardsOf(b) {
   return [b.hub, ...b.mates.flatMap(([p, , made]) => (made ? [p, made] : [p]))];
 }
 
+/** 그 카드가 든 첫 묶음(없으면 null). 큰 카드의 '모음집에서 보기'가 쓴다 */
+export function bundleOf(id) {
+  return BUNDLES.find((b) => cardsOf(b).includes(id)) || null;
+}
+/** 묶음을 그 카드가 보이는 자리에서 여는 주소 */
+export const bundleUrl = (b, id) => `bundles.html?b=${b.id}&card=${encodeURIComponent(id)}`;
+
 /** 카드 시기 글에서 시작 무렵만 짧게. 괄호를 먼저 빼고, '기원전 9~5세기'처럼 단위가 뒤에만 있으면 붙인다 */
 export function startText(text) {
   const t = String(text || '').replace(/\(.*?\)/g, '').trim();

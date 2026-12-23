@@ -1,7 +1,7 @@
 // node app/bundledata.test.mjs
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { BUNDLES, KINDS, KOREA, cardsOf, onKorea, startText } from './bundledata.js';
+import { BUNDLES, KINDS, KOREA, bundleOf, bundleUrl, cardsOf, onKorea, startText } from './bundledata.js';
 
 const raw = JSON.parse(readFileSync(new URL('../data/cards.json', import.meta.url), 'utf8'));
 const by = new Map(raw.cards.map((c) => [c.id, c]));
@@ -27,4 +27,9 @@ assert.equal(startText('기원전 9~5세기 무렵'), '기원전 9세기');
 assert.equal(startText('발해 때(698년 ~ 926년)'), '발해 때');
 assert.equal(startText('1592년 ~ 1598년'), '1592년');
 assert.equal(startText('기원전 2333년'), '기원전 2333년');
+assert.equal(bundleOf('p-sejong').id, 'sejong'); // 앞에 놓인 묶음이 먼저
+assert.equal(bundleOf('l-relic-juryeonggu').id, 'korea-relics');
+assert.equal(bundleOf('p-jang-yeongsil').id, 'sejong');
+assert.equal(bundleOf('n-nope'), null);
+assert.equal(bundleUrl(bundleOf('e-noryang-1598'), 'e-noryang-1598'), 'bundles.html?b=imjin&card=e-noryang-1598');
 console.log('bundledata ok');

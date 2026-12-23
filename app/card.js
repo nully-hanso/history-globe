@@ -10,6 +10,7 @@
 
 import { storedLinks } from './cardlinks.js';
 import { createScratch } from './scratch.js';
+import { bundleOf } from './bundledata.js';
 
 const STORE = 'hg.cards.v1';
 const TYPE_KO = { event: '사건', person: '인물', nation: '나라', place: '장소', relic: '유물' };
@@ -492,13 +493,14 @@ export function createCard(card, opts = {}) {
   if (whc) bbody.append(whc.box);
   if (storyBtn) bbody.append(storyBtn);
   bbody.append(allDone, doors, related);
-  // 2026-12-12 결정: 같은 때 다른 곳 칩 대신, 연표를 이 카드의 해에 맞춰 연다
-  if (opts.onTimeline && card.when && Number.isFinite(card.when.from)) {
+  // 2026-12-23 연표를 카드 모음집으로 바꿈: 이 카드가 든 묶음이 있으면 그 묶음을 연다(없으면 단추 없음)
+  const bundle = opts.onTimeline && bundleOf(card.id);
+  if (bundle) {
     const tl = el('button', 'hcard-timeline');
     tl.type = 'button';
-    tl.innerHTML = '<span class="hcard-timeline-ic" aria-hidden="true"></span>';
-    tl.append(el('span', null, '연표에서 이 때 보기'));
-    tl.setAttribute('aria-label', `연표에서 ${card.when.text || '이 때'} 보기`);
+    tl.innerHTML = '<svg class="hcard-timeline-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="9.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="10.5" width="7" height="9.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 7.5c4 0 7.5-.5 7.5 3M6.5 13.5c0 3.5 3.5 3 7.5 3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
+    tl.append(el('span', null, '모음집에서 보기'));
+    tl.setAttribute('aria-label', `카드 모음집 '${bundle.name}'에서 보기`);
     tl.addEventListener('click', () => opts.onTimeline(card));
     bbody.append(tl);
   }

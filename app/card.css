@@ -500,9 +500,6 @@
 .hcard-timeline:active { transform: scale(0.96); }
 .hcard-timeline-ic {
   width: 1.2em; height: 1.2em; flex: none;
-  border-bottom: 0.18em solid currentColor;
-  background: radial-gradient(circle at 30% 70%, currentColor 0.16em, transparent 0.18em),
-              radial-gradient(circle at 70% 70%, currentColor 0.16em, transparent 0.18em);
   opacity: 0.75;
 }
 /* 이어진 카드: 묶음(이어진 카드 / 그때 그곳)마다 한 줄 제목 + 칩.

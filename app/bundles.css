@@ -96,6 +96,7 @@
 .mini .bd-year { font-size: 14px; white-space: nowrap; }
 .mini.on .bd-pic { border-color: var(--hg-ju); box-shadow: 0 0 0 5px var(--hg-ju-wash); }
 .mini.on .bd-name { color: var(--hg-ju); }
+.bd-card.here .bd-pic { border-color: var(--hg-ju); box-shadow: 0 0 0 5px var(--hg-ju-wash); } /* ?card=로 열었을 때 그 카드 */
 .bd-say { flex: none; display: flex; align-items: center; justify-content: space-between; gap: var(--tt-s3); min-height: 104px; border-top: 2px solid var(--hg-night-line-strong); padding-top: var(--tt-s2); }
 .bd-words p { margin: 0; font-size: 19px; line-height: 1.5; word-break: keep-all; }
 .bd-words b { font-weight: 400; color: var(--hg-ju); margin-right: .7em; }

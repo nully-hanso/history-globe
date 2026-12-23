@@ -12,7 +12,7 @@ import { makeLinker } from './cardlinks.js';
 import { mainImage } from './cardbooklist.js';
 import { silhouetteSvg } from './nopic.js';
 import { loadNationMaps, nationMapOf, nationMapEl } from './nationmap.js';
-import { BUNDLES, KINDS, KOREA, cardsOf, onKorea, startText } from './bundledata.js';
+import { BUNDLES, KINDS, KOREA, bundleOf, cardsOf, onKorea, startText } from './bundledata.js';
 
 const $ = (id) => document.getElementById(id);
 const SVG = 'http://www.w3.org/2000/svg';
@@ -277,7 +277,9 @@ const VIEWS = { flow: renderFlow, line: renderLine, people: renderPeople, theme:
 
 function render() {
   colored = new Set(coloredIds());
-  now = BUNDLES.find((b) => b.id === new URLSearchParams(location.search).get('b')) || null;
+  const q = new URLSearchParams(location.search);
+  const card = q.get('card'); // 큰 카드의 '모음집에서 보기'·옛 연표 주소: 그 카드가 보이는 자리에서
+  now = BUNDLES.find((b) => b.id === q.get('b')) || (card && bundleOf(card)) || null;
   redraw = () => {};
   const main = $('bdmain');
   main.replaceChildren();
@@ -288,6 +290,13 @@ function render() {
   $('bdgot').textContent = now ? `모은 카드 ${gotOf(now)} / ${cardsOf(now).length}` : '';
   if (now) VIEWS[now.kind](main, now); else renderHome(main);
   redraw();
+  const n = card && now && main.querySelector(`.bd-card[data-id="${CSS.escape(card)}"]`);
+  // 계보는 그 카드를 고르고(누르기와 같음), 흐름은 그 카드로 넘기고, 나머지는 그 카드로 굴려 표시
+  if (n) requestAnimationFrame(() => {
+    if (now.kind === 'line') return n.click();
+    if (now.kind !== 'flow') n.classList.add('here');
+    n.scrollIntoView({ block: now.kind === 'flow' ? 'nearest' : 'center', inline: 'center' });
+  });
 }
 function go(id) {
   history.pushState(null, '', id ? `?b=${id}` : location.pathname);

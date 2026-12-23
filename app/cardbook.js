@@ -16,6 +16,7 @@ import { makeLinker } from './cardlinks.js';
 import { silhouetteSvg } from './nopic.js';
 import { loadNationMaps, nationMapOf, nationMapEl } from './nationmap.js';
 import { createCardSearch } from './cardsearch.js';
+import { bundleOf, bundleUrl } from './bundledata.js';
 import { TABS, FILTERS, OLD_TABS, tabOf, buildList, countOf, mainImage, borrowedImages, groupOf } from './cardbooklist.js';
 
 const TYPE_KO = { event: '사건', person: '인물', nation: '나라', place: '장소', relic: '유물' };
@@ -493,7 +494,8 @@ function renderInfo(c) {
   if (w && Number.isFinite(w.lat) && Number.isFinite(w.lng)) {
     acts.append(linkBtn('지구본에서 보기', `index.html?view=globe&card=${encodeURIComponent(c.id)}`));
   }
-  acts.append(linkBtn('연표에서 보기', `index.html?view=list&card=${encodeURIComponent(c.id)}`));
+  const bundle = bundleOf(c.id);
+  if (bundle) acts.append(linkBtn('모음집에서 보기', bundleUrl(bundle, c.id)));
   // 퀴즈로 모으는 카드(퀴즈 안 '카드 모음'을 여기로 합침): 모았으면 표시, 아직이면 그 퀴즈로 가는 단추
   const q = quizInfo(c);
   if (q && q.got) box.append(el('p', 'cbquiz-got', '🎯 퀴즈로 모은 카드예요'));
@@ -661,7 +663,7 @@ async function main() {
     rels: () => rels,
     linksOf: (c) => linksOf(c),
     onGlobe: (c) => { location.href = `index.html?view=globe&card=${encodeURIComponent(c.id)}`; },
-    onTimeline: (c) => { location.href = `index.html?view=list&card=${encodeURIComponent(c.id)}`; },
+    onTimeline: (c) => { location.href = bundleUrl(bundleOf(c.id), c.id); },
     onShow: () => {},
     // 큰 카드의 빈 자리 그림: 나라는 지도 조각(긁으면 색이 돌아온다)
     placeholder: (c) => (c.type === 'person' ? silhouetteSvg() : c.type === 'nation' && nationMapOf(c.id) ? nationMapEl(c.id, { caption: true }) : null),
