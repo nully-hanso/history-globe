@@ -24,8 +24,8 @@ export const BUNDLES = [
     id: 'korea-line', kind: 'line', name: '고조선에서 대한민국까지', sub: '우리나라의 계보', face: ['n-goguryeo', 'n-gojoseon', 'n-joseon'],
     // 세로 칸 = 시간, 같은 칸 = 같은 무렵 함께 있던 나라. [카드, 줄(1~5)]
     cols: [
-      [['n-gojoseon', 3]],
-      [['n-buyeo', 1], ['n-goguryeo', 2], ['n-baekje', 3], ['n-gaya', 4], ['n-silla', 5]],
+      [['n-buyeo', 1], ['n-gojoseon', 3]],
+      [['n-goguryeo', 2], ['n-baekje', 3], ['n-gaya', 4], ['n-silla', 5]],
       [['n-balhae', 1], ['n-unified-silla', 5]],
       [['n-taebong', 2], ['n-hubaekje', 3]],
       [['n-goryeo', 3]], [['n-joseon', 3]], [['n-korean-empire', 3]], [['n-japanese-occupation', 3]], [['n-korea', 3]],
@@ -76,4 +76,11 @@ export function cardsOf(b) {
   if (b.cards) return b.cards;
   if (b.cols) return b.cols.flat().map(([id]) => id);
   return [b.hub, ...b.mates.flatMap(([p, , made]) => (made ? [p, made] : [p]))];
+}
+
+/** 카드 시기 글에서 시작 무렵만 짧게. 괄호를 먼저 빼고, '기원전 9~5세기'처럼 단위가 뒤에만 있으면 붙인다 */
+export function startText(text) {
+  const t = String(text || '').replace(/\(.*?\)/g, '').trim();
+  const m = t.match(/^(.*?\d+)\s*~\s*[\d,]+\s*(세기|년)/);
+  return m ? m[1] + m[2] : t.split('~')[0].trim();
 }

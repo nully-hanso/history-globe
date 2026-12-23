@@ -3,7 +3,7 @@
 > 자동으로 만든 문서예요(`python3 -I tools/build_card_docs.py`). 손으로 고치지 마세요.
 > 상태는 `content/cards/review-state.json` 기준이에요. 앱에서 방금 체크한 것은 `tools/pull_checks.py`로 가져온 뒤에 여기 나와요.
 
-전체 2124장 · **미확인 2087** · 확인함 0 · 숨김 37
+전체 2133장 · **미확인 2096** · 확인함 0 · 숨김 37
 
 ## 인물 295장 ([내용 문서](cards-content-people.md))
 
@@ -2148,3 +2148,17 @@
 | 숨김 | 샤르트르 대성당 | 1145~1220년 무렵 | `l-chartres-cathedral` |
 | 숨김 | 테오티와칸 | 기원전 100년 무렵~550년 무렵 | `l-teotihuacan` |
 | 숨김 | 랄리벨라 암굴 교회 | 12세기 말~13세기 초 | `l-lalibela` |
+
+## 유물 9장 ([내용 문서](cards-content-relics.md))
+
+| 상태 | 이름 | 때 | id |
+|---|---|---|---|
+| **미확인** | 비파형 동검 | 기원전 9~5세기 무렵 | `l-relic-bipa-dagger` |
+| **미확인** | 삼족오 금동 장식 | 6세기 무렵 | `l-relic-samjoko-ornament` |
+| **미확인** | 무령왕릉 진묘수 | 6세기 초 | `l-relic-muryeong-guardian` |
+| **미확인** | 기마인물형 토기 | 6세기 초 무렵 | `l-relic-horse-rider-vessel` |
+| **미확인** | 철 판갑옷 | 4세기 무렵 | `l-relic-gaya-armor` |
+| **미확인** | 연꽃무늬 수막새 | 발해 때(698년 ~ 926년) | `l-relic-balhae-roof-tile` |
+| **미확인** | 주령구 | 통일신라 때 | `l-relic-juryeonggu` |
+| **미확인** | 물가풍경무늬 정병 | 11세기 무렵 | `l-relic-goryeo-kundika` |
+| **미확인** | 백자 달항아리 | 17세기 후반~18세기 전반 | `l-relic-moon-jar` |

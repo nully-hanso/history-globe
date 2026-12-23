@@ -12,7 +12,7 @@ import { makeLinker } from './cardlinks.js';
 import { mainImage } from './cardbooklist.js';
 import { silhouetteSvg } from './nopic.js';
 import { loadNationMaps, nationMapOf, nationMapEl } from './nationmap.js';
-import { BUNDLES, KINDS, KOREA, cardsOf, onKorea } from './bundledata.js';
+import { BUNDLES, KINDS, KOREA, cardsOf, onKorea, startText } from './bundledata.js';
 
 const $ = (id) => document.getElementById(id);
 const SVG = 'http://www.w3.org/2000/svg';
@@ -35,8 +35,8 @@ function sv(tag, attrs) {
   for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
   return n;
 }
+const yearOf = (c) => startText(c.when && c.when.text);
 const lookup = (id) => { const c = byId.get(id); return c && c.reviewed ? c : null; };
-const yearOf = (c) => String((c.when && c.when.text) || '').split('~')[0].replace(/\(.*?\)/g, '').trim();
 
 /** 카드 그림(없으면 나라 땅 지도 · 국기 · 사람 그림자) */
 function pic(c) {
@@ -134,7 +134,10 @@ function renderFlow(main, b) {
   track.addEventListener('scroll', mark, { passive: true });
   enableDragScroll(track);
   redraw = () => { if (cur > 0) track.scrollLeft = centerX(cards[cur]); };
+  here.style.transition = 'none'; // 처음 자리에는 날아오지 않고 바로 놓기
   mark();
+  here.getBoundingClientRect();
+  here.style.transition = '';
 }
 
 // ---------- 실 ----------
