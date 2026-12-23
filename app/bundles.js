@@ -40,13 +40,15 @@ const yearOf = (c) => startText(c.when && c.when.text);
 const sameSub = (c) => (c.type === 'person' ? c.when.text.replace(/\(.*?\)/g, '').trim() : c.type === 'nation' ? null : yearOf(c));
 const lookup = (id) => { const c = byId.get(id); return c && c.reviewed ? c : null; };
 
-/** 카드 그림(없으면 나라 땅 지도 · 국기 · 사람 그림자) */
-function pic(c) {
+/** 카드 그림(없으면 나라 땅 지도 · 국기 · 사람 그림자). small이면 작은 그림(tools/bundle_thumbs.py, 폭 300px) */
+function pic(c, small) {
   const box = el('span', 'bd-pic');
   const im = mainImage(c);
   if (im) {
     const i = new Image();
-    i.alt = ''; i.decoding = 'async'; i.draggable = false; i.src = im.src;
+    i.alt = ''; i.decoding = 'async'; i.draggable = false; i.loading = 'lazy';
+    if (small) i.addEventListener('error', () => { i.src = im.src; }, { once: true }); // 작은 그림이 없으면 원본
+    i.src = small ? `app/thumbs/${c.id}.webp` : im.src;
     box.append(i);
   } else if (nationMapOf(c.id)) box.append(nationMapEl(c.id, { pad: 1.3 }));
   else if (c.iso) {
@@ -63,7 +65,7 @@ function cardBtn(id, cls, sub) {
   b.type = 'button';
   b.dataset.id = id;
   b.classList.toggle('colored', colored.has(id));
-  b.append(pic(c), el('span', 'bd-name', c.name_ko));
+  b.append(pic(c, !/\b(big|few)\b/.test(cls)), el('span', 'bd-name', c.name_ko)); // 크게 보이는 카드만 원본
   if (sub) b.append(el('span', 'bd-year', sub));
   return b;
 }
@@ -91,7 +93,7 @@ function bundleBtn(b) {
     a.type = 'button';
     const fan = el('span', 'bd-fan');
     for (const id of b.face) {
-      const p = pic(lookup(id));
+      const p = pic(lookup(id), true);
       p.classList.toggle('colored', colored.has(id));
       fan.append(p);
     }
@@ -286,7 +288,7 @@ function renderTheme(main, b) {
   if (b.cards.length > 12) grid.classList.add('many');
   else if (b.cards.length <= 8) { grid.classList.add('few'); grid.style.setProperty('--cols', Math.ceil(b.cards.length / 2)); } // 6장은 3+3, 8장은 4+4(한 장만 남는 줄이 없게)
   b.cards.forEach((id, i) => {
-    const n = cardBtn(id, 'cell', b.numbered ? null : sameSub(lookup(id)) || yearOf(lookup(id)));
+    const n = cardBtn(id, b.cards.length <= 8 ? 'cell few' : 'cell', b.numbered ? null : sameSub(lookup(id)) || yearOf(lookup(id)));
     if (b.numbered) n.querySelector('.bd-name').prepend(el('i', 'bd-num', String(i + 1)));
     n.addEventListener('click', () => open(id));
     grid.append(n);
