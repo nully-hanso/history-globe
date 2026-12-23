@@ -69,7 +69,7 @@ insert into public.admins (user_id)
 **Allow new users to sign up**을 꺼도 돼요. 그러면 '새 아이디 만들기'를 눌러도 만들어지지 않아요.
 
 ## 확인 체크가 저장소로 들어오는 길
-- 체크하면 바로 Supabase에 저장되고, 앱은 열 때마다 Supabase에서 읽어 '미확인'/'확인함'을 그려요.
+- 체크하면 바로 Supabase에 저장되고, 관리자 화면(admin.html)은 열 때마다 Supabase에서 읽어 확인 여부를 보여 줘요(앱 카드에는 '미확인'/'확인함' 표시가 없어요).
 - 저장소에도 남기려면 GitHub **Actions → 확인 체크 가져오기 → Run workflow**를 누르세요.
   `content/cards/review-state.json`과 카드 목록·내용 문서(`content/review/cards-*.md`)를 새로 만들어 main에 올려요.
   (Claude에게 "확인 체크 가져와 줘"라고 해도 같은 일을 해요: `python3 -I tools/pull_checks.py` → `python3 -I tools/build_card_docs.py`)

@@ -54,9 +54,6 @@ export function loadChecks() {
 /** 확인된 카드인가(불러오기 전에는 false = 미확인) */
 export function isChecked(id) { return !!(id && S.map.has(id)); }
 
-/** 확인된 카드 수 */
-export function checkedCount() { return S.map.size; }
-
 /** Supabase에서 읽어 왔나(관리자 체크가 저장되는 곳에 닿았나) */
 export function isLive() { return S.live; }
 

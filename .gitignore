@@ -9,5 +9,5 @@ spec-history-globe.md
 WORKPLAN.md
 DECISIONS-overnight.md
 
-# 검토 서버(tools/review_server.py)가 남기는 예전 내용 백업
+# 예전 검토 서버가 남긴 내용 백업(서버는 2026-12-23에 뺌)
 content/.backup/

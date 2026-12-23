@@ -15,7 +15,6 @@ import { pickLabels, labelAnchor, setAnchorHints } from './labels.js';
 import { createSearch } from './search.js';
 import { bundleOf, bundleUrl } from './bundledata.js';
 import { pickRelated, regionOf } from './related.js';
-import { createChronicle, filterOf } from './chronicle.js';
 import { createCardPeek } from './cardpeek.js';
 import { silhouetteSvg } from './nopic.js';
 import { createCardBox } from './cardbox.js';
@@ -69,9 +68,6 @@ let statusAction = null;
 statusBtn.addEventListener('click', () => { if (statusAction) statusAction(); });
 /** @param action 있으면 '다시 불러오기' 버튼을 보이고 누르면 부른다 */
 function setStatus(text, action = null) {
-  // 연표 보기에서는 지구본의 '지도를 불러오는 중'·'기록이 적어요'를 띄우지 않는다(연표와 상관없는 말).
-  // 처음 읽기 실패(다시 불러오기 단추)는 그대로 보인다
-  if (viewMode === 'list' && !action && data) text = '';
   statusText.textContent = text || '';
   statusAction = action;
   statusBtn.hidden = !action;
@@ -195,7 +191,6 @@ function doUpdate() {
   if (committing) {
     commitPending = false;
     refreshRelated(); // 손을 뗀 해 기준으로 '같은 때 다른 곳' 다시 고르기
-    renderList();
     data.preloadNeighbor(year);
     announceYear(year);
     if (labelsStale) requestLabels(); // 끄는 동안 미뤄 둔 이름표를 한 번에
@@ -245,7 +240,6 @@ function keepSelection(force = false) {
   }
   if (next) {
     selection.item = next;
-    syncListSelection();
     globe.setSelected(next.id);
     showPolity(next, selection.coords, false);
     requestLabels();
@@ -268,21 +262,19 @@ function showIdle(animate = true) {
   panel.show({
     idle: true,
     kicker: '곧곳의 역사',
-    title: viewMode === 'list' ? '카드를 눌러 보세요' : offKinds.has('nation') ? '핀을 눌러 보세요' : '나라를 눌러 보세요',
-    text: viewMode === 'list' ? '연표에서 사건·인물·나라·장소를 누르면 카드가 열려요.'
-      : offKinds.has('nation') ? '지구본의 핀이나 왼쪽 목록을 누르면 이야기가 나와요. 위의 \'나라\' 단추로 나라를 다시 켤 수 있어요.'
-        : '지구본에서 색칠된 나라를 누르면 이야기가 나와요.',
-    note: viewMode === 'list' ? '연표를 옆으로 밀면 옛날·지금으로, 두 손가락으로 벌리면 더 긴 시간이 보여요. 노란 선은 끌어서 옮겨요.' : '아래 막대를 끌면 옛날로, 지금으로 갈 수 있어요.',
+    title: offKinds.has('nation') ? '핀을 눌러 보세요' : '나라를 눌러 보세요',
+    text: offKinds.has('nation') ? '지구본의 핀이나 왼쪽 목록을 누르면 이야기가 나와요. 위의 \'나라\' 단추로 나라를 다시 켤 수 있어요.'
+      : '지구본에서 색칠된 나라를 누르면 이야기가 나와요.',
+    note: '아래 막대를 끌면 옛날로, 지금으로 갈 수 있어요.',
   }, animate);
   panel.setRelated([]);
   showHint();
 }
 
-// ---- 안내 말풍선: 아무것도 안 고른 때의 안내 창 대신. 화면을 처음 만지면 사라진다(보기마다 세션에 한 번) ----
+// ---- 안내 말풍선: 아무것도 안 고른 때의 안내 창 대신. 화면을 처음 만지면 사라진다(세션에 한 번) ----
 let hintEl = null;
 function showHint() {
-  const mode = viewMode === 'list' ? 'list' : 'globe';
-  const key = `hg-hint-${mode}`;
+  const key = 'hg-hint-globe';
   try { if (sessionStorage.getItem(key)) { if (hintEl) hintEl.classList.add('gone'); return; } } catch (e) { /* 그냥 보인다 */ }
   if (!hintEl) {
     hintEl = document.createElement('div');
@@ -293,13 +285,12 @@ function showHint() {
       if (!hintEl || hintEl.classList.contains('gone')) return;
       if (e && e.target.closest && e.target.closest('.top, .timeline')) return; // 위 막대·연도 막대 누름은 세지 않는다
       hintEl.classList.add('gone');
-      try { sessionStorage.setItem(`hg-hint-${hintEl.dataset.mode}`, '1'); } catch (err) { /* 이번만 */ }
+      try { sessionStorage.setItem('hg-hint-globe', '1'); } catch (err) { /* 이번만 */ }
     };
     $('stage').addEventListener('pointerdown', dismiss, true);
   }
-  const title = mode === 'list' ? '카드를 눌러 보세요' : offKinds.has('nation') ? '핀을 눌러 보세요' : '나라나 핀을 눌러 보세요';
-  const note = mode === 'list' ? '옆으로 밀면 옛날·지금, 두 손가락으로 벌리면 더 긴 시간' : '아래 막대를 끌면 옛날로, 지금으로';
-  hintEl.dataset.mode = mode;
+  const title = offKinds.has('nation') ? '핀을 눌러 보세요' : '나라나 핀을 눌러 보세요';
+  const note = '아래 막대를 끌면 옛날로, 지금으로';
   hintEl.replaceChildren();
   const b = document.createElement('b'); b.textContent = title;
   const sm = document.createElement('small'); sm.textContent = note;
@@ -499,7 +490,6 @@ function resetHighlights() {
 function selectPolity(item, coords) {
   resetHighlights();
   selection = { kind: 'polity', item, coords };
-  syncListSelection();
   globe.setSelected(item.id);
   showPolity(item, coords);
   requestLabels();
@@ -511,7 +501,6 @@ function selectEvent(id) {
   showKind(ev.kind); // 찾기·주소·되살리기로 꺼진 종류의 핀을 골라도 바로 풀리지 않게
   resetHighlights();
   selection = { kind: 'event', id: ev.id }; // 옛 id로 왔어도 카드 id로
-  syncListSelection();
   globe.setSelectedEvent(ev.id);
   eventBar.setSelected(ev.id);
   closeClusterPop();
@@ -521,7 +510,6 @@ function selectEvent(id) {
 function clearSelection(animate = true) {
   resetHighlights();
   selection = null;
-  syncListSelection();
   showIdle(animate);
 }
 
@@ -757,20 +745,14 @@ async function applyDeepLink() {
     const c = data.cardById(cardId);
     if (!c) return;
     // 카드 모아보기의 '지구본에서 보기'(?view=globe&card=): 큰 카드 없이 그 나라·핀을 고른 채 그 자리로(2026-12-09 사용자)
-    // '연표에서 보기'(?view=list&card=): 그 때로 옮겨 연표에서 고르고 옆 창에 작은 카드
-    const go = p.get('view');
-    if (go === 'globe') { await showCardOnGlobe(c); return; }
-    if (go === 'list') { showCardInList(c); return; }
+    // (옛 '연표에서 보기' ?view=list&card=는 index.html 머리에서 모음집으로 보낸다)
+    if (p.get('view') === 'globe') { await showCardOnGlobe(c); return; }
     openCard(c.id);
     if (data.eventById(c.id)) await goToResult({ kind: 'event', id: c.id });
     return;
   }
-  // ?f=korea|person|song: 연표 거르개(한국사 화면에서 옮겨 온 '인물'·'노래 속 인물')
-  const f = p.get('f');
-  if (f && filterOf(f)[0] === f) chronicle.setFilter(f);
   // ?korea=1 (첫 화면 '한국사', 옛 korea.html 주소): 한반도로 가까이. ?era=goryeo면 그 시대 가운데 해로
   if (p.get('korea') === '1' || p.has('era')) {
-    if (!f) chronicle.setFilter('korea');
     const era = data.cardTags && data.cardTags[`era:${p.get('era')}`];
     const yq = numParam(p, 'year');
     const y = yq != null && Number.isInteger(yq) && isValidYear(yq) ? yq
@@ -815,57 +797,10 @@ async function applyDeepLink() {
   selectPolity(same, { lat: alat, lng: alng });
 }
 
-// ---- 연표 보기 (지구본 ↔ 연표, 연도 막대·고른 것은 같이 쓴다) ----
-const VIEW_KEY = 'hg-view';
-let viewMode = 'globe';
-let chronicle = null;
 let cardBox = null;
-
-/** 지금 고른 것의 카드 id(사건·장소 핀은 그 id, 나라는 설명의 카드 id) */
-function selectedCardId() {
-  if (selection && (selection.kind === 'event' || selection.kind === 'card')) return selection.id;
-  if (selection && selection.kind === 'polity' && selection.item) {
-    const d = data && data.descFor(selection.item.qid);
-    return d && d.id ? d.id : null;
-  }
-  return null;
-}
-
-function syncListSelection() {
-  if (chronicle) chronicle.setSelected(selectedCardId());
-}
-
-/** 연표 다시 그리기: 연표를 켤 때와 막대에서 손을 뗄 때만 */
-/** 연표를 끄는 동안(창이 바뀔 때) 한 프레임에 한 번 다시 그린다 */
-let listRaf = 0;
-function requestListRender() {
-  if (viewMode !== 'list' || listRaf) return;
-  listRaf = requestAnimationFrame(() => { listRaf = 0; renderList(); });
-}
-
-function renderList() {
-  if (viewMode !== 'list' || !chronicle || !data) return;
-  chronicle.render([...data.cards.values()], timeline.window, timeline.year, data.cardTags);
-  syncListSelection();
-}
-
-function setView(mode, save = true) {
-  viewMode = mode === 'list' ? 'list' : 'globe';
-  $('app').classList.toggle('mode-list', viewMode === 'list');
-  $('listview').hidden = viewMode !== 'list';
-  for (const b of $('viewSwitch').querySelectorAll('button')) {
-    b.setAttribute('aria-pressed', b.dataset.view === viewMode ? 'true' : 'false');
-  }
-  if (save) { try { localStorage.setItem(VIEW_KEY, viewMode); } catch (e) { /* 이번만 */ } }
-  if (!selection && panel) showIdle(false);
-  if (globe) { syncRunning(); if (viewMode === 'globe') { layout(); requestUpdate(); } }
-  if (timeline) timeline.resize(); // 지구본 보기는 막대 두 줄, 연표는 한 줄: 캔버스 크기가 바뀐다
-  renderList();
-}
 
 /** 카드의 때·곳으로 지구본에서 보기: 핀이면 핀을, 나라면 그 영토를, 인물이면 그 자리로 */
 async function showCardOnGlobe(card) {
-  setView('globe');
   const pin = data.eventById(card.id);
   if (pin) { goToResult({ kind: 'event', id: pin.id }); return; }
   const span = cardSpan(card, data.cardTags);
@@ -893,42 +828,19 @@ function placeOnGlobe(card) {
   if (w && Number.isFinite(w.lat) && Number.isFinite(w.lng)) flyToPoint(w.lat, w.lng, 0.9);
 }
 
-/** 카드의 때로 연도 막대를 옮기고 연표에서 그 카드를 고른다(옆 창에 작은 카드) */
-function showCardInList(card) {
-  setView('list');
-  const span = cardSpan(card, data.cardTags);
-  if (span) {
-    const w = timeline.window;
-    if (span[1] < w.from || span[0] > w.to) timeline.jumpTo(card.type === 'nation' ? midYear(span[0], span[1]) : span[0]);
-  }
-  showCardInPanel(card);
-  renderList();
-}
-
 function midYear(a, b) {
   const y = Math.round((a + b) / 2);
   return y === 0 ? 1 : y;
 }
 
 let linker = null;
-/** 이어진 카드(큰 카드·연표가 같이 쓴다). data는 boot에서 늦게 읽히므로 처음 부를 때 만든다 */
+/** 이어진 카드(큰 카드가 쓴다). data는 boot에서 늦게 읽히므로 처음 부를 때 만든다 */
 function linksOf(c) {
   if (!data) return [];
   linker ||= makeLinker(() => data.cards.values(), { rels: data.cardRels, visible: (x) => x.reviewed === true || DEV });
   return linker(c);
 }
 function setupViewSwitch() {
-  chronicle = createChronicle($('listview'), {
-    setWindow: (from, to) => timeline.setWindow(from, to),
-    moveYear: (y) => timeline.moveYear(y),
-    hold: (on) => timeline.hold(on),
-    visible: (c) => c.reviewed === true || DEV,
-    onCard: (c) => showCardInPanel(c), // 가운데 팝업 대신 옆 창에(사용자 요청)
-    linksOf: (c) => linksOf(c), // 누르면 이어진 카드만 밝게(큰 카드의 '이어진 카드'와 같은 계산)
-    onClear: () => clearSelection(),
-    // 나라 카드: 지구본에 땅이 그려지는 때(한국사 영토 → Cliopatria 기간). 없으면 null(막대 전체 진하게)
-    mapSpan: (c) => (data && Array.isArray(c.qids) && c.qids.length ? data.spanFor({ qid: c.qids[0] }) : null),
-  });
   cardBox = createCardBox($('cardBox'), {
     lookup: (id) => data.cardById(id),
     rels: () => data.cardRels,
@@ -936,26 +848,23 @@ function setupViewSwitch() {
     onGlobe: (c) => { cardBox.close(); if (PLACES) placeOnGlobe(c); else showCardOnGlobe(c); },
     // 연표 대신 카드 모음집(2026-12-23): 그 카드가 든 묶음을 그 카드 자리에서 연다
     onTimeline: (c) => { location.href = bundleUrl(bundleOf(c.id), c.id); },
-    onShow: (id) => chronicle.setSelected(id),
   });
+  // 지구본 단추: 세계 명소(?view=places)에서만 보통 지구본으로 옮긴다.
+  // 연표는 카드 모음집으로 옮겼다(2026-12-23, ?view=list는 index.html 머리에서 모음집으로 보냄)
   $('viewSwitch').addEventListener('click', (e) => {
     const b = e.target.closest('button[data-view]');
     if (b && PLACES) location.href = `index.html?view=${b.dataset.view}`;
-    else if (b) setView(b.dataset.view);
   });
-  // 연표는 카드 모음집으로 옮겼다(2026-12-23, ?view=list는 index.html 머리에서 모음집으로 보냄): 늘 지구본으로.
-  // 연표 코드(setView('list'), chronicle.js)는 남겨 둔다
-  setView('globe', false);
+  if (!selection && panel) showIdle(false);
+  layout(); requestUpdate(); timeline.resize();
   if (PLACES) for (const b of $('viewSwitch').querySelectorAll('button')) b.setAttribute('aria-pressed', 'false');
 }
 
-/** 카드 한 장 크게 열기(연표에서 누를 때) */
-/** 연표에서 고른 카드: 옆 창에 작은 카드로. '지구본에서 보기'로 그 때·곳에 간다 */
+/** 카드를 옆 창에 작은 카드로(되살리기). '지구본에서 보기'로 그 때·곳에 간다 */
 function showCardInPanel(c) {
   const shown = c.reviewed === true || DEV;
   resetHighlights();
   selection = { kind: 'card', id: c.id };
-  syncListSelection();
   const actions = cardActions(c.id) || [];
   const w = c.where;
   if (w && Number.isFinite(w.lat) && Number.isFinite(w.lng)) {
@@ -979,10 +888,10 @@ function openCard(id) {
   if (c) cardBox.open(c);
 }
 
-/** 화면이 안 보이거나 목록 보기일 때는 지구본 그리기를 멈춘다(배터리) */
+/** 화면이 안 보일 때는 지구본 그리기를 멈춘다(배터리) */
 function syncRunning() {
   if (!globe) return;
-  if (document.hidden || viewMode === 'list') globe.pause();
+  if (document.hidden) globe.pause();
   else globe.resume();
 }
 
@@ -1231,9 +1140,9 @@ async function boot() {
   }, START, {
     onYear: (y) => {
       if (timeline && timeline.dragging) jumpSeq++; // 아이가 막대를 끌면 기다리던 찾기 이동은 멈춘다
-      setReadout(y); requestUpdate(); if (chronicle && viewMode === 'list') chronicle.setYear(y);
+      setReadout(y); requestUpdate();
     },
-    onWindow: () => { requestUpdate(); requestListRender(); },
+    onWindow: () => { requestUpdate(); },
     onCommit: commit,
     bandHalf: (span) => eventWindow(span), // 핀이 보이는 범위(사건 핀과 같은 계산)
   });
@@ -1313,7 +1222,7 @@ async function boot() {
   // 바탕: 두 색 타일(밑바탕 그림을 먼저 읽어 본다. 없으면 바다색 구)
   loadImage(versioned(PLACES ? PATHS.relief : PATHS.tiles.base)).then(async (img) => {
     if (img && PLACES) globe.setTexture(img.src);
-    else if (img) { globe.setTiles(PATHS.tiles, versioned); if (viewMode !== 'list') await globe.tilesSettled(); }
+    else if (img) { globe.setTiles(PATHS.tiles, versioned); await globe.tilesSettled(); }
     else globe.setTexture(null);
     reliefDone = true;
     splashStep();

@@ -13,6 +13,8 @@ import { mainImage } from './cardbooklist.js';
 import { silhouetteSvg } from './nopic.js';
 import { loadNationMaps, nationMapOf, nationMapEl } from './nationmap.js';
 import { BUNDLES, KINDS, KOREA, NEAR, bundleOf, cardsOf, flowFrame, startText } from './bundledata.js';
+import { ASK, isOpen, orderRounds, parsePlay, pickRounds, playOf } from './playdata.js';
+import { art, stamp, startPlay } from './play.js';
 
 const $ = (id) => document.getElementById(id);
 const SVG = 'http://www.w3.org/2000/svg';
@@ -74,7 +76,7 @@ const gotOf = (b) => cardsOf(b).filter((id) => colored.has(id)).length;
 // ---------- 묶음 고르기 ----------
 // 처음엔 모든 묶음이 종류 구분 없이 이어진다. 종류 단추를 누르면 그 종류만, 다시 누르면 모두.
 // 묶음을 보고 돌아와도 고른 종류와 보던 자리는 그대로
-const KIND_BTN = { flow: '사건', line: '나라', people: '사람', same: '같은 때', theme: '테마' }; // 폰에서 한 줄에 들어가는 짧은 이름
+const KIND_BTN = { flow: '사건', line: '나라', people: '사람', same: '같은 시기', theme: '테마' }; // 폰에서 한 줄에 들어가는 짧은 이름
 let kindOn = null;
 let homeTop = 0;
 function renderHome(main) {
@@ -112,6 +114,7 @@ function bundleBtn(b) {
       p.classList.toggle('colored', colored.has(id));
       fan.append(p);
     }
+    if (playOf(b) && stamped(b.id)) fan.append(stamp(playOf(b))); // 놀이를 끝낸 묶음
     a.append(fan, el('span', 'bd-title', b.name)); // 몇 장 모았는지는 묶음 안에서
     a.addEventListener('click', () => go(b.id));
     return a;
@@ -388,7 +391,7 @@ function renderSame(main, b) {
     p.append(el('b', null, c.name_ko), c.when.text);
     words.append(p);
     if (b.met[id]) words.append(el('p', 'bd-met', b.met[id]));
-    else if (!it.home) { const k = b.who || lookup(b.home[0]).name_ko; words.append(el('p', null, `${k}${josa(k, '과', '와')} 같은 때예요`)); }
+    else if (!it.home) { const k = b.who || lookup(b.home[0]).name_ko; words.append(el('p', null, `${k}${josa(k, '과', '와')} 같은 시기예요`)); }
     const go2 = el('button', 'tt-btn tt-go', `${c.name_ko} 카드`);
     go2.type = 'button';
     go2.addEventListener('click', () => open(id));
@@ -397,6 +400,62 @@ function renderSame(main, b) {
   }
   for (const t of all) t.n.addEventListener('click', () => pick(t.id));
   pick(b.home[0]); // 계보처럼 첫 카드를 고른 채로 연다(안내글 대신)
+}
+
+// ---------- 묶음 놀이 ----------
+// 'hg'로 시작해 사람마다 나뉜다. { 묶음 id: [끝낸 날 'YYYY-MM-DD', …] } — 다시 하기(1·3·7·16일)가 이 날들을 쓴다
+const PLAY_KEY = 'hg.play.v1';
+const plays = () => { try { return JSON.parse(localStorage.getItem(PLAY_KEY)) || {}; } catch (e) { return {}; } };
+const stamped = (id) => !!plays()[id];
+const practice = parsePlay(location.search); // ?play=<묶음>: 부모 연습. 다 모으지 않아도 열리고, 아무것도 저장하지 않는다
+const allIds = () => new Set(byId.keys());
+function storyOf(b, rounds) { // 이야기 한 바퀴: 카드와 까닭(이미 묶음에 있는 말만)
+  if (b.kind === 'flow') return b.cards.map((id, i) => [id, i ? b.why[i - 1] : '']);
+  if (b.kind === 'people') return b.mates.map(([id, word]) => [id, word]);
+  return rounds.at(-1).right.map((id) => [id, (b.met && b.met[id]) || '']);
+}
+function paintPlay() {
+  $('bdplay')?.remove();
+  const kind = playOf(now);
+  if (!kind) return;
+  const pr = !!(practice && practice.id === now.id);
+  const need = cardsOf(now), miss = pr ? [] : need.filter((id) => !colored.has(id));
+  const lock = kind === 'pick' && !miss.length && pickRounds(now, lookup, pr ? allIds() : colored, BUNDLES).need; // 오답이 모자라면 더 모을 장수
+  const open2 = isOpen(now, colored, pr) && !lock;
+  const p = { kind, pr };
+  const word = kind === 'order' ? '차례로 놓기' : '골라 담기';
+  const n = el('button', 'bd-play');
+  n.id = 'bdplay'; n.type = 'button';
+  n.classList.toggle('locked', !open2);
+  n.append(art(p.kind, 'pl-art'), el('span', 't', word));
+  if (!open2) {
+    const pips = el('span', 'bd-pips');
+    pips.style.setProperty('--c', need.length > 7 ? Math.ceil(need.length / 2) : need.length);
+    pips.append(...need.map((id) => el('i', colored.has(id) ? 'got' : '')));
+    n.append(pips);
+    n.setAttribute('aria-label', `${word}, 카드 ${miss.length || lock}장 더 모으면 열려요`);
+  }
+  n.addEventListener('click', () => {
+    if (open2) return playNow(now, p);
+    const cs = [...document.querySelectorAll('#bdmain .bd-card')].filter((c) => miss.includes(c.dataset.id)); // 아직 안 모은 카드가 반짝
+    if (cs[0]) cs[0].scrollIntoView({ block: 'nearest', inline: 'center', behavior: calm.matches ? 'auto' : 'smooth' });
+    for (const c of cs) { c.classList.remove('want'); void c.offsetWidth; c.classList.add('want'); }
+  });
+  $('bdkinds').after(n);
+}
+function playNow(b, p) {
+  const [ask, hub] = ASK[b.id] || [];
+  const make = (fits) => (p.kind === 'order' ? orderRounds(b, lookup, Math.random, fits) : pickRounds(b, lookup, p.pr ? allIds() : colored, BUNDLES, Math.random, fits).rounds);
+  startPlay({ kind: p.kind, ask, hub, make }, {
+    name: b.name, lookup, pic, yearOf: (c) => (c.type === 'person' ? sameSub(c) : yearOf(c)), story: (rounds) => storyOf(b, rounds),
+    fan: () => { const f = bundleBtn(b).querySelector('.bd-fan'); f.querySelector('.pl-stamp')?.remove(); return f; },
+    onDone: () => {
+      if (p.pr) return;
+      const day = new Date().toLocaleDateString('sv'); // 'YYYY-MM-DD'(이 기기 날짜)
+      try { localStorage.setItem(PLAY_KEY, JSON.stringify({ ...plays(), [b.id]: [...[].concat(plays()[b.id] || []), day] })); } catch (e) { /* 저장 못 하면 도장만 안 남는다 */ }
+    },
+    onClose: () => {},
+  });
 }
 
 const VIEWS = { flow: renderFlow, line: renderLine, people: renderPeople, theme: renderTheme, same: renderSame };
@@ -408,7 +467,7 @@ function render() {
   colored = new Set(coloredIds());
   const q = new URLSearchParams(location.search);
   const card = q.get('card'); // 큰 카드의 '모음집에서 보기'·옛 연표 주소: 그 카드가 보이는 자리에서
-  now = BUNDLES.find((b) => b.id === q.get('b')) || (card && bundleOf(card)) || null;
+  now = BUNDLES.find((b) => b.id === (q.get('b') || q.get('play'))) || (card && bundleOf(card)) || null;
   redraw = () => {};
   const main = $('bdmain');
   main.replaceChildren();
@@ -419,6 +478,7 @@ function render() {
   $('bdname').textContent = now ? now.name : '카드 모음집';
   $('bdnote').textContent = now ? now.sub : '';
   showGot();
+  paintPlay();
   if (now) VIEWS[now.kind](main, now); else renderHome(main);
   redraw();
   const n = card && now && main.querySelector(`.bd-card[data-id="${CSS.escape(card)}"]`);
@@ -461,11 +521,13 @@ async function start() {
     colored = new Set(coloredIds());
     for (const n of document.querySelectorAll('.bd-card')) n.classList.toggle('colored', colored.has(n.dataset.id));
     showGot();
+    paintPlay();
   }).observe($('cardBox'), { attributes: true, attributeFilter: ['hidden'] });
   $('bdback').addEventListener('click', () => go(null));
   window.addEventListener('popstate', render);
   new ResizeObserver(() => redraw()).observe($('bdmain'));
   if (document.fonts) document.fonts.ready.then(() => redraw());
   render();
+  if (practice && now && now.id === practice.id) $('bdplay')?.click(); // 연습 주소는 놀이로 바로
 }
 start();

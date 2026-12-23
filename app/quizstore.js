@@ -26,3 +26,11 @@ export function normalizeStore(raw, now) {
   s.v = STORE_V;
   return s;
 }
+
+/** 남은 스티커 후보(pending)를 꺼낸다: 아직 있는 첫 카드를 돌려주고 pending은 비운다.
+ *  새 판에서 또 스티커를 벌 때 덮어쓰기 전에 불러, 앞판 스티커를 잃지 않게 한다. */
+export function takePending(s, exists) {
+  const ref = (s.pending || []).find((r) => r && exists(r)) || null;
+  s.pending = null;
+  return ref;
+}

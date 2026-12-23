@@ -2,7 +2,8 @@
 // 기록을 읽고 다듬고 다시 저장해도 스티커·스티커판·모은 카드·오답노트·기억 주기가 하나도 사라지지 않아야 한다.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { normalizeStore, STORE_V } from './quizstore.js';
+import { readFileSync } from 'node:fs';
+import { normalizeStore, STORE_V, takePending } from './quizstore.js';
 import { review } from './srs.js';
 
 const T0 = new Date(2026, 11, 9, 10, 0).getTime();
@@ -56,4 +57,18 @@ test('옛 오답노트만 있으면 기억 주기로 옮기되 오답노트도 �
   const s = normalizeStore({ wrong: [{ kind: 'flag', id: 'FR', wrongCount: 3, rightStreak: 1 }] }, T0);
   assert.equal(s.wrong.length, 1);
   assert.deepEqual(s.srs['flag:FR'], { b: 1, due: T0, n: 4, w: 3 });
+});
+
+test('못 고른 스티커는 다음 판 스티커에 덮여 사라지지 않는다', () => {
+  const s = normalizeStore({ pending: [{ kind: 'country', id: 'GONE' }, { kind: 'country', id: 'FR' }] }, T0);
+  const ref = takePending(s, (r) => r.id !== 'GONE');
+  assert.deepEqual(ref, { kind: 'country', id: 'FR' });
+  assert.equal(s.pending, null);
+  assert.equal(takePending(s, () => true), null);
+  // quiz.js 결과 화면은 pending을 새 후보로 덮어쓰기 전에 남은 후보를 먼저 준다
+  const src = readFileSync(new URL('./quiz.js', import.meta.url), 'utf8');
+  const give = src.indexOf('if (left) givePick(left)');
+  const take = src.indexOf('takePending(store, refExists)');
+  const over = src.indexOf('store.pending = refs');
+  assert.ok(take > 0 && give > take && over > give, 'quiz.js: takePending → givePick → store.pending = refs 순서');
 });

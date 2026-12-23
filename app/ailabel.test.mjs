@@ -19,6 +19,8 @@ for (const im of ims) {
   else assert.ok(!full.includes('AI 생성 이미지'), im.src);
   if (/^(CC BY|공공누리)/.test(im.license || '') && im.credit) assert.ok(short.includes(im.credit), `${im.src}: 카드에서 찍은 이·이용 조건이 빠짐`);
   assert.ok(short.length <= full.length, im.src);
+  // 이름·조건을 밝혀야 쓰는 그림은 출처 글에 그 조건(CC BY …·공공누리 …)을 적는다
+  if (/^(CC BY|공공누리)/.test(im.license || '')) assert.ok((im.credit || '').includes(im.license), `${im.src}: 출처에 ${im.license}가 없음`);
 }
 // 예시
 const turtle = { caption: '이순신 장군의 거북선 그림', made: { text: '1795년 『이충무공전서』 목판화' }, holder: '영국 박물관', credit: '위키미디어 커먼스', license: 'public-domain', kind: 'artwork', after: true };

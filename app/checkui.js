@@ -90,12 +90,5 @@ export function checkButton(id, cls = '') {
   return b;
 }
 
-/** 지금 '미확인' 표시 글(옆 창 배지처럼 글자만 필요할 때). 불러오기 전에는 '미확인' */
-export function checkWord(id) {
-  start();
-  return isChecked(id) ? '' : '미확인';
-}
-
 /** 상태가 바뀌면 부른다(글자 배지를 다시 그려야 하는 화면용) */
 export { onChecksChange };
-export function isAdminNow() { start(); return isAdmin(); }

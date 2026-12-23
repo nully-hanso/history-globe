@@ -9,7 +9,7 @@
 | 화면 | `index.html`, `app/`(js, css), `manifest.webmanifest`, `dev-fixtures/`, `.claude/launch.json` |
 | 내용 | `content/descriptions.json`, `content/events.json`, `content/eras.json`, `content/landmarks.json`, `content/README.md` |
 | 한국사 | `data/korea/` (korea.geojson, SOURCES.md, 작업 메모) |
-| 카드 데이터 | `content/cards/`, `data/cards.json`, `tools/{cards_lib,migrate_cards,build_cards,validate_cards}.py`, 이 문서의 '카드' 절. 옮긴 뒤에는 아래 '옮기는 동안'의 옛 형식 파일도 빌드가 쓴다 |
+| 카드 데이터 | `content/cards/`, `data/cards.json`, `tools/{cards_lib,build_cards,validate_cards}.py`, 이 문서의 '카드' 절. 옮긴 뒤에는 아래 '옮기는 동안'의 옛 형식 파일도 빌드가 쓴다 |
 
 ## 공통 규칙
 - 연도는 정수. 기원전은 음수, 기원후는 양수, **0년은 없다**. 범위는 양 끝 포함 (`from ≤ y ≤ to`).
@@ -82,7 +82,7 @@ feature.properties:
 - `kind`: `"built"`(지은 것: year·yearText·era) 또는 `"nature"`(자연: year·yearText·era는 null, 대신 `fact`).
 - `region`: config.js CONTINENTS id. 남·동남아시아는 `east-asia`, 튀르키예·이란·이라크는 `middle-east`, 이집트는 `africa`.
 - `year`는 정렬·'몇 년 전' 계산용. 정확한 해가 없으면 대표값을 쓰고 `yearBasis`에 밝힌다. `iso`는 여러 나라에 걸치면 하나만, 없으면 `null`.
-- `reviewed: false`면 부모 검토 전. 검토는 review.html(랜드마크 칸)에서 한다.
+- `reviewed: false`면 부모 검토 전. 확인은 관리자 화면(`admin.html`)에서 한다(아래 '확인 상태').
 
 ## content/eras.json (확대 막대 위 한국사 시대 띠)
 ```json
@@ -181,12 +181,12 @@ content/cards/heritage.json    세계유산 표시(카드 id → 등재 사실, 
 
 - `content/cards/review-state.json` = `{ "checked": { 카드 id: { "at": 시각 } }, "hide": { 카드 id: "뺀 까닭" } }`.
 - **숨김**: 화면에서 뺄 카드. `hide`에 적거나, 카드에 `hide:`로 시작하는 꼬리표(예: `hide:priority`, 카드 개선 6단계에서 뺀 인물)를 단다. 둘 중 하나면 숨긴다. 빌드가 `data/cards.json`과 옛 형식 파일의 `reviewed`를 `false`로 써서 화면에서 뺀다(`?dev=1`에서는 '숨김' 배지로 보임). 카드 원본의 `reviewed: false`로는 더 이상 숨겨지지 않는다.
-- **확인(checked)**: 한소쌤이 관리자 화면에서 체크한 카드. 화면은 `app/checks.js`가 이 파일 위에 Supabase `card_checks` 표를 덮어 읽는다. 확인 안 된 카드는 모두 **'미확인'** 표시(귤색)와 함께 보인다. 확인은 화면에 보이는지와 상관없다.
-- 체크는 관리자만 한다: `admin.html`(목록), 카드 크게 보기·카드 도감·지구본 옆 창의 '확인했어요' 단추. 로그인은 틈틈의 세계에서 하고 지구본은 그 로그인을 읽기만 한다(`app/account.js`, 2026-12-18). 관리자에게만 지구본 ⋯ 메뉴에 '카드 확인'. 상태는 `account.html`, 연결은 `supabase/README.md`.
+- **확인(checked)**: 한소쌤이 관리자 화면에서 체크한 카드. 관리자 화면은 `app/checks.js`가 이 파일 위에 Supabase `card_checks` 표를 덮어 읽는다. 확인은 화면에 보이는지와 상관없다. 앱 카드(큰 카드·도감·지구본 옆 창)에는 2026-12-23부터 '미확인'/'확인함' 표시가 없고, `?dev=1`의 '숨김' 배지만 남는다.
+- 체크는 관리자만 `admin.html`(목록)에서 한다(카드 크게 보기·도감·지구본 옆 창의 '확인했어요' 단추는 2026-12-23에 뺌). 로그인은 틈틈의 세계에서 하고 지구본은 그 로그인을 읽기만 한다(`app/account.js`, 2026-12-18). 관리자에게만 지구본 ⋯ 메뉴에 '카드 확인'. 상태는 `account.html`, 연결은 `supabase/README.md`.
 - 저장소로 가져오기: `tools/pull_checks.py` → `tools/build_card_docs.py`(카드 목록 `content/review/cards-list.md`, 내용 `content/review/cards-content-*.md`). GitHub Actions '확인 체크 가져오기'가 둘을 함께 돌린다.
 - Claude 세션은 `checked`를 손으로 채우지 않는다(한소쌤이 직접 확인했다는 뜻이라서).
 
-**2026-12-12 결정(이어진 카드 줄이기)**: 같은 때라는 이유만으로 잇는 계산 칩은 카드에 보이지 않는다(같은 지역 '같은 때 살았어요'·'살았을 때 일어났어요'·'같은 시대예요', 다른 지역 '같은 때 다른 곳' 모두). 남는 계산 칩은 '그때 있던 나라'·'지금은 이 나라'·장소의 '가까이'·나라의 '이 땅에서'·옛 나라의 '같은 때 있던 나라'. 같은 때 다른 곳은 카드의 **'연표에서 이 때 보기'** 단추가 연표를 그 해로 연다. 삼국 통일처럼 흐름이 있는 사이, 중국·일본 등 이웃 나라와 분명히 이어진 사건(살수 대첩–수나라, 병자호란–청나라 등)은 `links`에 손으로 적는다. 손 링크마다 **잇는 까닭이 두 카드 가운데 한쪽 `kid_text`나 `story`에 보여야** 한다.
+**2026-12-12 결정(이어진 카드 줄이기)**: 같은 때라는 이유만으로 잇는 계산 칩은 카드에 보이지 않는다(같은 지역 '같은 때 살았어요'·'살았을 때 일어났어요'·'같은 시대예요', 다른 지역 '같은 때 다른 곳' 모두). 남는 계산 칩은 '그때 있던 나라'·'지금은 이 나라'·장소의 '가까이'·나라의 '이 땅에서'·옛 나라의 '같은 시기에 있던 나라'. 같은 때 다른 곳은 카드의 **'연표에서 이 때 보기'** 단추가 연표를 그 해로 연다. 삼국 통일처럼 흐름이 있는 사이, 중국·일본 등 이웃 나라와 분명히 이어진 사건(살수 대첩–수나라, 병자호란–청나라 등)은 `links`에 손으로 적는다. 손 링크마다 **잇는 까닭이 두 카드 가운데 한쪽 `kid_text`나 `story`에 보여야** 한다.
 
 ## 글 기준 (2026-12-12, 9살)
 보는 사람을 6살에서 **9살**로 바꿨다(2026-12-12 사용자 결정). 쉬운 말로 바꾸다 사실이 흐려지면 안 된다는 것이 바꾼 까닭이다. `content/korea/GUIDE.md`·`content/review/GUIDE.md`·`content/README.md`는 이 절을 따른다.

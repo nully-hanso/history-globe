@@ -154,12 +154,13 @@
   function done(it) { it.f = 1; recompute(); }
 
   /** 같은 사이트 파일: 받은 바이트 비율까지 센다. 실패해도 '끝남'으로 친다(진행을 막지 않게) */
-  function warm(url, weight, then) {
+  function warm(url, weight, then, sri) {
     var it = track(weight);
     var cross = /^https?:/.test(url);
     var called = false;
     var cb = then && function (j) { if (called) return; called = true; then(j); };
-    var opts = cross ? { mode: 'no-cors', credentials: 'omit' } : {};
+    // 바깥 스크립트는 index.html의 <script integrity crossorigin="anonymous">와 같은 요청이어야 두 번 받지 않는다
+    var opts = cross ? { mode: 'cors', credentials: 'omit', integrity: sri || '' } : {};
     try { opts.priority = 'low'; } catch (e) { /* 모르면 그만 */ }
     fetch(url, opts).then(function (res) {
       if (cross || !res.ok || !res.body || !res.body.getReader) {
@@ -203,12 +204,11 @@
     warm(ver('data/relief_toy.webp'), 340);
     warm(ver('data/names.json'), 40);
     warm(ver('data/spans.json'), 32);
-    warm(ver('content/descriptions.json'), 100);
-    warm(ver('content/events.json'), 58);
+    warm(ver('data/cards.json'), 920); // data.js와 같은 주소(?v=BUILD 포함)라야 지구본 화면이 캐시에서 읽는다. gzip 약 920KB
     warm(ver('content/eras.json'), 2);
-    warm('https://cdn.jsdelivr.net/npm/globe.gl@2.46.2/dist/globe.gl.min.js', 500);
-    warm('https://cdn.jsdelivr.net/npm/d3-array@3.2.4/dist/d3-array.min.js', 15);
-    warm('https://cdn.jsdelivr.net/npm/d3-geo@3.1.1/dist/d3-geo.min.js', 25);
+    warm('https://cdn.jsdelivr.net/npm/globe.gl@2.46.2/dist/globe.gl.min.js', 500, null, 'sha384-1uolMBZ25k3zJcNwCLEv49+L+m2dZudqAzsoSAJfQTzDCSBxJzrMuZ2dkp/5JKiT');
+    warm('https://cdn.jsdelivr.net/npm/d3-array@3.2.4/dist/d3-array.min.js', 15, null, 'sha384-VpKMdU+TlpggHFip46tJ/xkFUs8NFBwLqUMo3+3uiu411lU6eUQYsHVU+JFpA5ja');
+    warm('https://cdn.jsdelivr.net/npm/d3-geo@3.1.1/dist/d3-geo.min.js', 25, null, 'sha384-VNiKRUXp0MmglFfqDwkfuk+Y78C3WTJShdKSaFwOacLR3UmamxHIJLBTD3BadIXD');
     // 데이터 목록 → 처음 해(config.js START.year = 645)의 조각. 조각은 크니 무게를 따로 잡아 둔다
     var chunk = track(1100);
     warm(ver('data/manifest.json'), 16, function (m) {
