@@ -166,9 +166,9 @@ export function pickRounds(b, lookup, colored, all, r = Math.random, fits = () =
   return { locked: false, rounds };
 }
 
-/** 이야기 화면의 해 한 줄. 사람은 산 때, 산 때를 모르면('생몰년 미상'처럼 숫자가 없으면) 비운다(2026-12-23 부모). 나머지는 시작 무렵 */
+/** 이야기 화면의 해 한 줄. 사람은 카드에 적힌 산 때(모르면 카드 자료가 빈칸), 나머지는 시작 무렵 */
 export function storyYear(c) {
   const t = (c.when && c.when.text) || '';
   if (c.type !== 'person') return startText(t);
-  return /\d/.test(t) ? t.replace(/\(.*?\)/g, '').trim() : '';
+  return t.replace(/\(.*?\)/g, '').trim();
 }
