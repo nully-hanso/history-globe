@@ -75,7 +75,7 @@ export const BUNDLES = [
   },
   // 같은 때: span = 그 시기(모든 카드의 때가 겹쳐야 함, bundledata.test). met = 실제로 만난 것만, 두 카드 글에 있는 말로
   {
-    id: 'goryeo-time', kind: 'same', name: '고려가 있던 때', sub: '918년 ~ 1392년', span: [918, 1392], face: ['n-holy-roman-empire', 'n-goryeo', 'l-notredame'],
+    id: 'goryeo-time', kind: 'same', name: '고려가 있던 시기', sub: '918년 ~ 1392년', span: [918, 1392], face: ['n-holy-roman-empire', 'n-goryeo', 'l-notredame'],
     home: ['n-goryeo', 'e-goryeo-celadon', 'e-tripitaka-koreana-1251', 'e-jikji-1377'],
     world: ['n-kingdom-of-england', 'n-kingdom-of-france', 'n-holy-roman-empire', 'l-notredame', 'n-byzantine', 'n-mongol-empire', 'n-song', 'l-angkor-wat'],
     met: {
@@ -84,13 +84,13 @@ export const BUNDLES = [
     },
   },
   {
-    id: 'sejong-time', kind: 'same', name: '세종이 살던 때', sub: '1397년 ~ 1450년', span: [1397, 1450], face: ['p-gutenberg', 'p-sejong', 'l-machu-picchu'],
+    id: 'sejong-time', kind: 'same', name: '세종이 살던 시기', sub: '1397년 ~ 1450년', span: [1397, 1450], face: ['p-gutenberg', 'p-sejong', 'l-machu-picchu'],
     home: ['p-sejong', 'e-jagyeongnu-1434', 'e-hunminjeongeum-1446'],
     world: ['n-kingdom-of-france', 'p-gutenberg', 'n-byzantine', 'n-ottoman', 'n-ming', 'n-aztec', 'n-inca', 'l-machu-picchu'],
     met: {},
   },
   {
-    id: 'jeongjo-time', kind: 'same', name: '정조가 살던 때', sub: '1752년 ~ 1800년', span: [1752, 1800], face: ['e-magic-flute-1791', 'p-jeongjo', 'e-french-revolution-1789'],
+    id: 'jeongjo-time', kind: 'same', name: '정조가 살던 시기', sub: '1752년 ~ 1800년', span: [1752, 1800], face: ['e-magic-flute-1791', 'p-jeongjo', 'e-french-revolution-1789'],
     home: ['p-jeongjo', 'l-hwaseong', 'p-gim-hongdo', 'p-jeong-yakyong'],
     world: ['p-james-watt', 'p-edward-jenner', 'e-french-revolution-1789', 'l-brandenburg-gate', 'e-magic-flute-1791', 'e-us-independence-1776', 'n-qing'],
     met: {},
@@ -140,7 +140,7 @@ export const BUNDLES = [
     ],
   },
   {
-    id: 'samguk-time', kind: 'same', name: '삼국이 있던 때', sub: '기원전 57년 ~ 668년', span: [-57, 668], who: '삼국', face: ['n-roman-empire', 'n-goguryeo', 'l-hagia-sophia'],
+    id: 'samguk-time', kind: 'same', name: '삼국이 있던 시기', sub: '기원전 57년 ~ 668년', span: [-57, 668], who: '삼국', face: ['n-roman-empire', 'n-goguryeo', 'l-hagia-sophia'],
     home: ['n-goguryeo', 'n-baekje', 'n-silla', 'e-silla-gold-crown'],
     world: ['n-roman-empire', 'p-constantine-1', 'l-hagia-sophia', 'n-gupta', 'n-han', 'n-sui', 'n-tang', 'n-asuka-japan'],
     met: {

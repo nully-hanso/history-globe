@@ -20,10 +20,10 @@ export const playOf = (b) => (b && PLAY_OF[b.id]) || null;
 export const ASK = {
   sejong: ['세종과 함께 일한 사람', 'p-sejong'],
   jeongjo: ['정조와 함께 일한 사람', 'p-jeongjo'],
-  'samguk-time': ['삼국이 있던 때', 'n-goguryeo'],
-  'goryeo-time': ['고려가 있던 때', 'n-goryeo'],
-  'sejong-time': ['세종이 살던 때', 'p-sejong'],
-  'jeongjo-time': ['정조가 살던 때', 'p-jeongjo'],
+  'samguk-time': ['삼국이 있던 시기', 'n-goguryeo'],
+  'goryeo-time': ['고려가 있던 시기', 'n-goryeo'],
+  'sejong-time': ['세종이 살던 시기', 'p-sejong'],
+  'jeongjo-time': ['정조가 살던 시기', 'p-jeongjo'],
   painters: ['그림을 그린 사람', null],
   musicians: ['음악을 만든 사람', null],
 };

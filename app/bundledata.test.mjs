@@ -53,6 +53,7 @@ assert.equal(bundleUrl(bundleOf('e-noryang-1598'), 'e-noryang-1598'), 'bundles.h
 console.log('bundledata ok');
 // 화면 말(2026-12-23 부모): '같은 때' → '같은 시기'
 assert.equal(KINDS.same, '같은 시기');
+for (const b of BUNDLES.filter((x) => x.kind === 'same')) assert.ok(!/때$/.test(b.name), `${b.name}: 묶음 이름도 '시기'로`);
 {
   const read = (f) => readFileSync(new URL(f, import.meta.url), 'utf8');
   assert.ok(read('../index.html').includes('같은 시기 다른 곳에서는'));
