@@ -69,7 +69,7 @@ const gotOf = (b) => cardsOf(b).filter((id) => colored.has(id)).length;
 
 // ---------- 묶음 고르기 ----------
 function renderHome(main) {
-  const list = el('div', 'bd-shelf');
+  const list = el('div', 'bd-shelf scroll');
   for (const b of BUNDLES) {
     const a = el('button', 'bd-bundle');
     a.type = 'button';
@@ -156,7 +156,7 @@ function threadPath(a, z, box, tall) {
 // ---------- 나라의 계보 ----------
 function renderLine(main, b) {
   const wrap = el('div', 'bd-line');
-  const scroll = el('div', 'bd-linescroll');
+  const scroll = el('div', 'bd-linescroll scroll');
   const board = el('div', 'bd-board');
   const svg = sv('svg', { class: 'bd-threads', 'aria-hidden': 'true' });
   board.append(svg);
@@ -175,6 +175,7 @@ function renderLine(main, b) {
   wrap.append(scroll, say);
   main.append(wrap);
   enableDragScroll(scroll);
+  scroll.style.touchAction = 'pan-y'; // 가로는 끌어서(enableDragScroll), 세로는 손가락으로(폰은 세로로 넘친다)
 
   function pick(id) {
     const on = ties.filter((t) => t.p === id || t.q === id);
@@ -217,7 +218,7 @@ function renderLine(main, b) {
 
 // ---------- 함께한 사람들 ----------
 function renderPeople(main, b) {
-  const board = el('div', 'bd-people');
+  const board = el('div', 'bd-people scroll');
   const svg = sv('svg', { class: 'bd-threads', 'aria-hidden': 'true' });
   const hub = cardBtn(b.hub, 'big hub', lookup(b.hub).when.text);
   hub.addEventListener('click', () => open(b.hub));
