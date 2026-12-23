@@ -95,7 +95,9 @@ export function cardLinks(card, all, o = {}) {
 
   // 1) 저장된 관계
   const rel = [];
-  for (const s of storedLinks(card, o.rels || FALLBACK_RELS)) {
+  // 나라의 유물은 맨 앞에(임금이 많은 나라는 8장 안에 못 들어 길이 끊긴다)
+  const isRelic = (s) => card.type === 'nation' && (byId.get(s.id) || {}).type === 'relic';
+  for (const s of storedLinks(card, o.rels || FALLBACK_RELS).sort((a, b) => isRelic(b) - isRelic(a))) {
     const c = byId.get(s.id);
     if (ok(c) && rel.length < MAX.rel) rel.push(item(c, s.word));
   }
@@ -120,7 +122,7 @@ export function cardLinks(card, all, o = {}) {
 
   if (card.type === 'place') {
     // 장소: 가까운 곳(100km 안)의 사건·인물·장소. 때와 상관없이 '가까이'만 말한다
-    const near = list.filter((c) => c.type !== 'nation' && ok(c) && distKm(card, c) <= 100)
+    const near = list.filter((c) => c.type !== 'nation' && c.type !== 'relic' && ok(c) && distKm(card, c) <= 100)
       .sort((a, b) => distKm(card, a) - distKm(card, b));
     const word = { event: '가까이에서 일어났어요', person: '가까이에서 활동했어요', place: '가까이 있어요' };
     for (const c of near.slice(0, MAX.near)) here.push(item(c, word[c.type]));

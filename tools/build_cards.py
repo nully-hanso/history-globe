@@ -4,7 +4,7 @@
     python3 -I tools/build_cards.py            # 검사 → data/cards.json + 옛 형식 파일
     python3 -I tools/build_cards.py --check    # 쓰지 않고, 옛 형식 파일이 지금 것과 같은지만 본다
 
-입력: content/cards/{events,people,nations,places,tags}.json, content/cards/review-state.json(숨김), content/cards/_legacy/*.json,
+입력: content/cards/{events,people,nations,places,relics,tags}.json, content/cards/review-state.json(숨김), content/cards/_legacy/*.json,
       content/korea/eras.json(시대 태그 이름·색), data/chunks/2020_2024.json·data/korea/korea.geojson(지금 나라 땅)
 출력: data/cards.json
       옛 형식(옮기는 동안): content/events.json, content/korea/events.json, content/korea/people.json,
@@ -324,8 +324,8 @@ def main():
     except (OSError, ValueError):
         pass
     save(out_path, bundle, indent=None)
-    n = {t: sum(1 for c in cards if c["type"] == t) for t in ("event", "person", "nation", "place")}
-    print(f"data/cards.json: 사건 {n['event']}, 인물 {n['person']}, 나라 {n['nation']}, 장소 {n['place']}, "
+    n = {t: sum(1 for c in cards if c["type"] == t) for t in ("event", "person", "nation", "place", "relic")}
+    print(f"data/cards.json: 사건 {n['event']}, 인물 {n['person']}, 나라 {n['nation']}, 장소 {n['place']}, 유물 {n['relic']}, "
           f"링크 {sum(len(c.get('links') or []) for c in cards)}")
     print("내용이 바뀐 옛 형식 파일:", changed or "없음")
 

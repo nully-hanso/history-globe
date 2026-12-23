@@ -10,14 +10,15 @@ TOOLS = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(TOOLS)
 CARDS = os.path.join(ROOT, "content", "cards")
 LEGACY = os.path.join(CARDS, "_legacy")
-KINDS = {"event": "events", "person": "people", "nation": "nations", "place": "places"}
+KINDS = {"event": "events", "person": "people", "nation": "nations", "place": "places", "relic": "relics"}
 # 한 종류를 여러 파일로 나눠 둘 때 덧붙는 파일(2026-12-12: 유네스코 세계유산으로 새로 넣은 장소)
 EXTRA_FILES = {"place": ["places-heritage"]}
 # 세계유산 표시(카드 id → 등재 사실). CONTRACT.md '세계유산' 절
 HERITAGE = os.path.join(CARDS, "heritage.json")
 WHC_CRITERIA = ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x"]
 WHC_CATEGORIES = {"cultural", "natural", "mixed"}
-PREFIX = {"event": "e-", "person": "p-", "nation": "n-", "place": "l-"}
+PREFIX = {"event": "e-", "person": "p-", "nation": "n-", "place": "l-",
+          "relic": "l-relic-"}  # 확인 표(Supabase)의 id 규칙이 e·l·n·p만 받아서 l- 아래에 둔다
 REGIONS = ["korea", "east-asia", "south-asia", "middle-east", "europe", "africa", "americas", "oceania"]
 
 # rel: (적는 쪽 종류들, 가리키는 쪽 종류들, 화면 말, 반대쪽 화면 말)
@@ -38,10 +39,11 @@ RELS = {
     "kept": ({"person"}, {"event", "place"}, "지켰어요", "지킨 사람"),
     "honored_in": ({"person"}, {"event", "place"}, "기려졌어요", "기린 사람"),
     "from": ({"person"}, {"nation"}, "이 나라 사람이에요", "이 나라 사람"),
+    "relic_of": ({"relic"}, {"nation"}, "이 나라 유물이에요", "이 나라 유물"),
     # 2026-12-09 추가: 사건이 끝나기 전에 세상을 떠난 인물을 빼지 않고 잇기
     "paved": ({"person"}, {"event"}, "바탕을 놓았어요", "바탕을 놓은 사람"),
     "began": ({"person"}, {"event"}, "처음에 이끌었어요", "처음에 이끈 사람"),
-    "related": ({"person", "event", "place", "nation"}, {"person", "event", "place", "nation"},
+    "related": ({"person", "event", "place", "nation", "relic"}, {"person", "event", "place", "nation", "relic"},
                 "이어져 있어요", "이어져 있어요"),
 }
 # 인물이 살아 있을 때 일어난 일이어야 하는 관계

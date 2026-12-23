@@ -237,6 +237,7 @@
 .cbinfo.t-event { --tc: var(--hg-k-event-ink); }
 .cbinfo.t-person { --tc: var(--hg-k-person-ink); }
 .cbinfo.t-nation { --tc: var(--hg-k-nation-ink); }
+.cbinfo.t-relic { --tc: var(--hg-k-relic-ink); }
 .cbinfo.t-place { --tc: var(--hg-k-place-ink); }
 .cbrel { border: 1px solid var(--hg-paper-line); background: transparent; color: var(--hg-ink); }
 .cbrel:active { background: var(--hg-paper-2); }

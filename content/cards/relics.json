@@ -1,0 +1,681 @@
+[
+  {
+    "id": "l-relic-bipa-dagger",
+    "type": "relic",
+    "name_ko": "비파형 동검",
+    "when": {
+      "from": -900,
+      "to": -401,
+      "text": "기원전 9~5세기 무렵",
+      "basis": "대백과 「청동기」가 비파형동검 시기를 서기전 9~5세기로 나눠요"
+    },
+    "where": {
+      "lat": 36.27,
+      "lng": 126.88,
+      "region": "korea",
+      "text": "충청남도 부여 송국리(나온 곳 가운데 하나, 대략)"
+    },
+    "kid_text": "청동으로 만든 칼이에요. 아래쪽이 둥글게 부푼 모양이 옛 악기 비파를 닮아서 비파형 동검이라고 불러요. 중국 요령 지방과 한반도에서 많이 나왔는데, 고조선이 있던 곳을 짐작하게 해 주는 유물이에요.",
+    "hidden": [
+      {
+        "text": "비파",
+        "to": null
+      },
+      {
+        "text": "고조선",
+        "to": "n-gojoseon"
+      }
+    ],
+    "images": [
+      {
+        "src": "app/img/l-relic-bipa-dagger/clay.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "비파형 동검",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
+    "links": [
+      {
+        "to": "n-gojoseon",
+        "rel": "relic_of",
+        "note": "고조선 사람들이 살던 곳을 짐작하게 해 주는 칼이에요"
+      },
+      {
+        "to": "l-dolmen-sites",
+        "rel": "related",
+        "note": "비파형 동검은 고인돌에서도 나왔어요"
+      }
+    ],
+    "tags": [
+      "era:gojoseon"
+    ],
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 「비파형 동검」",
+        "url": "https://encykorea.aks.ac.kr/Article/E0025256"
+      },
+      {
+        "title": "한국민족문화대백과사전 「청동기」",
+        "url": "https://encykorea.aks.ac.kr/Article/E0056356"
+      },
+      {
+        "title": "한국민족문화대백과사전 「고조선」",
+        "url": "https://encykorea.aks.ac.kr/Article/E0003937"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": "비파형 동검이 모두 고조선 것이라고는 할 수 없어요(요서 쪽은 산융·동호로 보는 의견도 있음). 그래서 '짐작하게 해 주는'이라고 썼어요. 좌표는 송국리 대략.",
+    "story": "칼의 몸과 손잡이를 따로 만들어 끼웠어요. 한 덩어리로 만든 중국식 칼과 다른 점이에요.\n싸울 때 쓴 무기였는지, 제사나 의식에 쓴 물건이었는지는 아직 분명하지 않아요.\n한반도에서는 40자루쯤 나왔고, 돌널무덤과 고인돌에서 발견되었어요."
+  },
+  {
+    "id": "l-relic-samjoko-ornament",
+    "type": "relic",
+    "name_ko": "삼족오 금동 장식",
+    "when": {
+      "from": 501,
+      "to": 600,
+      "text": "6세기 무렵",
+      "basis": "나온 무덤(진파리 1호분)을 대백과가 6세기 말쯤으로 봐요. 장식 자체의 해는 따로 적혀 있지 않아요"
+    },
+    "where": {
+      "lat": 38.9,
+      "lng": 125.93,
+      "region": "korea",
+      "text": "평양 진파리 1호 무덤(나온 곳, 대략)"
+    },
+    "kid_text": "고구려 무덤에서 나온 금빛 장식이에요. 가운데 동그라미 안에 발이 셋 달린 까마귀, 삼족오가 있어요. 고구려 사람들은 해를 그릴 때 그 안에 삼족오를 그려 넣었어요.",
+    "hidden": [
+      {
+        "text": "고구려",
+        "to": "n-goguryeo"
+      },
+      {
+        "text": "삼족오",
+        "to": null
+      }
+    ],
+    "images": [
+      {
+        "src": "app/img/l-relic-samjoko-ornament/clay.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "삼족오 금동 장식",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
+    "links": [
+      {
+        "to": "n-goguryeo",
+        "rel": "relic_of",
+        "note": "고구려 무덤에서 나온 장식이에요"
+      },
+      {
+        "to": "l-goguryeo-tombs",
+        "rel": "related",
+        "note": "이 장식이 나온 진파리 1호 무덤은 고구려 고분군 가운데 하나예요"
+      }
+    ],
+    "tags": [
+      "era:samguk"
+    ],
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 「중화 진파리 1호분」",
+        "url": "https://encykorea.aks.ac.kr/Article/E0053969"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": "클레이 그림은 둥근 모양으로 단순하게 만든 것이라 실제 장식(관 모양, 용 세 마리)과 달라요. 좌표는 진파리 고분군 대략.",
+    "story": "청동에 금을 입히고, 무늬만 남기고 나머지를 뚫어 냈어요. 삼족오 둘레에는 용 세 마리와 불꽃무늬가 있어요.\n1941년 평양의 진파리 1호 무덤에서 나왔어요. 이런 귀한 장식이 있어서 무덤 주인은 신분이 높은 사람이었을 것으로 여겨요.\n같은 무덤의 천장에도 해 속의 삼족오가 그려져 있어요."
+  },
+  {
+    "id": "l-relic-muryeong-guardian",
+    "type": "relic",
+    "name_ko": "무령왕릉 진묘수",
+    "when": {
+      "from": 501,
+      "to": 530,
+      "text": "6세기 초",
+      "basis": "대백과 사진 설명 '백제, 6세기 초'"
+    },
+    "where": {
+      "lat": 36.461,
+      "lng": 127.113,
+      "region": "korea",
+      "text": "충청남도 공주 무령왕릉(나온 곳)"
+    },
+    "kid_text": "무덤을 지키라고 놓아둔 상상의 돌짐승이에요. 백제 무령왕의 무덤으로 들어가는 길 한가운데에 서 있었어요. 머리에는 쇠로 만든 뿔이 있고, 몸 양쪽에는 불꽃 같은 날개가 새겨져 있어요.",
+    "hidden": [
+      {
+        "text": "백제",
+        "to": "n-baekje"
+      },
+      {
+        "text": "무령왕",
+        "to": "p-muryeong"
+      },
+      {
+        "text": "뿔",
+        "to": null
+      }
+    ],
+    "images": [
+      {
+        "src": "app/img/l-relic-muryeong-guardian/clay.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "무령왕릉 진묘수",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
+    "links": [
+      {
+        "to": "n-baekje",
+        "rel": "relic_of",
+        "note": "백제 무령왕의 무덤을 지키던 돌짐승이에요"
+      },
+      {
+        "to": "p-muryeong",
+        "rel": "related",
+        "note": "무령왕의 무덤을 지키던 돌짐승이에요"
+      },
+      {
+        "to": "l-baekje-historic-areas",
+        "rel": "related",
+        "note": "백제의 도읍이던 공주에서 나온 유물이에요"
+      }
+    ],
+    "tags": [
+      "era:samguk"
+    ],
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 「무령왕릉 석수」",
+        "url": "https://encykorea.aks.ac.kr/Article/E0028448"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": "국보 이름은 '무령왕릉 석수'예요. 클레이 그림은 뿔을 사슴뿔처럼 만들었어요.",
+    "story": "높이 31.5cm, 길이 48.5cm로 강아지만 해요. 주둥이를 붉게 칠했고 온몸에도 색을 칠했던 것 같은데, 지금은 흔적만 남았어요. 뒷발 하나는 떨어져 나갔어요.\n이렇게 무덤을 지키는 짐승을 '진묘수'라고 해요. 우리나라에서는 처음 나온 것이에요.\n1974년 국보가 되었고, 지금은 국립공주박물관에 있어요."
+  },
+  {
+    "id": "l-relic-horse-rider-vessel",
+    "type": "relic",
+    "name_ko": "기마인물형 토기",
+    "when": {
+      "from": 501,
+      "to": 550,
+      "text": "6세기 초 무렵",
+      "basis": "나온 무덤 금령총을 대백과 정보란과 국립중앙박물관이 6세기 초로 봐요(대백과 본문에는 5세기 후반 추정도 함께 있음)"
+    },
+    "where": {
+      "lat": 35.838,
+      "lng": 129.212,
+      "region": "korea",
+      "text": "경주 금령총(나온 곳)"
+    },
+    "kid_text": "말을 탄 사람 모양의 신라 토기예요. 말 엉덩이 위의 잔에 물을 부으면 속이 빈 말의 배를 지나, 가슴에 달린 긴 부리로 흘러나와요. 1924년 경주의 무덤 금령총에서 나왔어요.",
+    "hidden": [
+      {
+        "text": "신라",
+        "to": "n-silla"
+      },
+      {
+        "text": "경주",
+        "to": "l-gyeongju-historic-areas"
+      },
+      {
+        "text": "잔",
+        "to": null
+      }
+    ],
+    "images": [
+      {
+        "src": "app/img/l-relic-horse-rider-vessel/clay.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "기마인물형 토기",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
+    "links": [
+      {
+        "to": "n-silla",
+        "rel": "relic_of",
+        "note": "신라 사람들이 무덤에 넣은 토기예요"
+      },
+      {
+        "to": "l-gyeongju-historic-areas",
+        "rel": "related",
+        "note": "경주의 옛 무덤에서 나온 토기예요"
+      }
+    ],
+    "tags": [
+      "era:samguk"
+    ],
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 「도기 기마인물형 명기」",
+        "url": "https://encykorea.aks.ac.kr/Article/E0015845"
+      },
+      {
+        "title": "한국민족문화대백과사전 「금령총」",
+        "url": "https://encykorea.aks.ac.kr/Article/E0007738"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": "국보 이름은 '도기 기마인물형 명기'. 그림의 투구는 실제(세모난 모자)와 달라요.",
+    "story": "토기는 두 점이 한 쌍이에요. 하나는 화려하게 꾸민 주인이고, 하나는 봇짐을 메고 방울 같은 것을 든 하인이에요. 하인은 길을 안내하는 것처럼 보여요.\n세상을 떠난 사람의 영혼을 다음 세상으로 데려다주기를 바라며 무덤에 넣은 것으로 여겨요.\n1962년 국보가 되었고, 지금은 국립중앙박물관에 있어요."
+  },
+  {
+    "id": "l-relic-gaya-armor",
+    "type": "relic",
+    "name_ko": "철 판갑옷",
+    "when": {
+      "from": 301,
+      "to": 400,
+      "text": "4세기 무렵",
+      "basis": "대백과 「판갑」: 세로 철판 갑옷은 4세기 초에 나타나 4세기에 주로 쓰였어요"
+    },
+    "where": {
+      "lat": 35.23,
+      "lng": 128.88,
+      "region": "korea",
+      "text": "낙동강 하류 김해·부산(많이 나온 곳)"
+    },
+    "kid_text": "쇠로 만든 가야의 갑옷이에요. 세로로 긴 철판을 못으로 이어 붙여 윗몸을 지켰어요. 이런 갑옷은 김해와 부산, 경주와 울산에서만 나와서 가야와 신라의 독특한 갑옷으로 여겨요.",
+    "hidden": [
+      {
+        "text": "가야",
+        "to": "n-gaya"
+      },
+      {
+        "text": "못",
+        "to": null
+      }
+    ],
+    "images": [
+      {
+        "src": "app/img/l-relic-gaya-armor/clay.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "철 판갑옷",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
+    "links": [
+      {
+        "to": "n-gaya",
+        "rel": "relic_of",
+        "note": "가야 사람들이 쇠로 만든 갑옷이에요"
+      },
+      {
+        "to": "n-silla",
+        "rel": "related",
+        "note": "신라 땅이던 경주와 울산에서도 같은 갑옷이 나왔어요"
+      }
+    ],
+    "tags": [
+      "era:samguk"
+    ],
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 「판갑」",
+        "url": "https://encykorea.aks.ac.kr/Article/E0069884"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": "특정한 한 점이 아니라 '종장판갑'이라는 종류를 설명한 카드예요. 좌표는 김해.",
+    "story": "철판이 단단하게 붙어 있어 튼튼했지만 몸을 움직이기는 조금 불편했어요. 그래서 말을 타고 싸우는 일이 많아지자, 작은 쇳조각을 엮어 잘 움직이는 갑옷으로 점점 바뀌었어요.\n부산 복천동의 한 무덤에서 나온 것만은 못 대신 가죽끈으로 엮었어요."
+  },
+  {
+    "id": "l-relic-balhae-roof-tile",
+    "type": "relic",
+    "name_ko": "연꽃무늬 수막새",
+    "when": {
+      "from": 698,
+      "to": 926,
+      "text": "발해 때(698년 ~ 926년)",
+      "basis": "박물관 소장품에 '발해'로만 적혀 있어 나라가 있던 때로 잡았어요"
+    },
+    "where": {
+      "lat": 44.07,
+      "lng": 129.15,
+      "region": "east-asia",
+      "text": "발해의 수도 상경 둘레(대략, 이 기와가 나온 곳은 적혀 있지 않아요)"
+    },
+    "kid_text": "발해 건물의 지붕 끝을 꾸미던 둥근 기와예요. 가운데 씨앗을 두고 하트 모양 꽃잎 여섯 장을 둘렀어요. 만든 방법과 무늬가 고구려 기와와 닮아서, 두 나라가 이어져 있었음을 보여 줘요.",
+    "hidden": [
+      {
+        "text": "발해",
+        "to": "n-balhae"
+      },
+      {
+        "text": "하트",
+        "to": null
+      },
+      {
+        "text": "고구려",
+        "to": "n-goguryeo"
+      }
+    ],
+    "images": [
+      {
+        "src": "app/img/l-relic-balhae-roof-tile/clay.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "연꽃무늬 수막새",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
+    "links": [
+      {
+        "to": "n-balhae",
+        "rel": "relic_of",
+        "note": "발해 건물 지붕에 얹던 기와예요"
+      },
+      {
+        "to": "n-goguryeo",
+        "rel": "related",
+        "note": "만든 방법과 무늬가 고구려 기와와 닮았어요"
+      }
+    ],
+    "tags": [
+      "era:nambuk"
+    ],
+    "sources": [
+      {
+        "title": "국립중앙박물관 소장품 「연꽃무늬 수막새」(증1859)",
+        "url": "https://www.museum.go.kr/site/main/relic/search/view?relicId=3051"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": "나온 곳을 몰라 좌표는 발해 나라 카드의 수도 자리를 썼어요.",
+    "story": "수막새는 기와지붕의 처마 끝, 둥근 기와 줄이 끝나는 곳을 막는 기와예요.\n국립중앙박물관에 있는 발해 수막새는 지름이 16.9cm예요."
+  },
+  {
+    "id": "l-relic-juryeonggu",
+    "type": "relic",
+    "name_ko": "주령구",
+    "when": {
+      "from": 676,
+      "to": 935,
+      "text": "통일신라 때",
+      "basis": "월지에서 나온 통일신라 놀이 도구. 만든 해는 적혀 있지 않아 나라가 있던 때로 잡았어요"
+    },
+    "where": {
+      "lat": 35.834,
+      "lng": 129.226,
+      "region": "korea",
+      "text": "경주 동궁과 월지(나온 곳)"
+    },
+    "kid_text": "면이 열네 개인 신라의 나무 주사위예요. 면마다 '혼자 노래 부르기', '소리 없이 춤추기' 같은 글이 새겨져 있어요. 왕과 귀족들이 잔치에서 굴리며 놀았어요. 경주의 연못 월지에서 나왔어요.",
+    "hidden": [
+      {
+        "text": "신라",
+        "to": "n-unified-silla"
+      },
+      {
+        "text": "주사위",
+        "to": null
+      },
+      {
+        "text": "월지",
+        "to": null
+      }
+    ],
+    "images": [
+      {
+        "src": "app/img/l-relic-juryeonggu/clay.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "주령구",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
+    "links": [
+      {
+        "to": "n-unified-silla",
+        "rel": "relic_of",
+        "note": "통일신라의 왕과 귀족이 잔치에서 놀던 주사위예요"
+      },
+      {
+        "to": "l-gyeongju-historic-areas",
+        "rel": "related",
+        "note": "경주의 궁궐 연못 월지에서 나왔어요"
+      }
+    ],
+    "tags": [
+      "era:nambuk"
+    ],
+    "sources": [
+      {
+        "title": "우리역사넷 「동궁과 월지 출토 14면체 주사위」",
+        "url": "https://contents.history.go.kr/mobile/hm/view.do?levelId=hm_036_0050"
+      },
+      {
+        "title": "우리역사넷 「신라의 생활을 알려주는 동궁과 월지」",
+        "url": "https://contents.history.go.kr/mobile/eh/view.do?levelId=eh_r0090_0010&code=eh_age_10"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": "술자리 놀이 도구라 아이 글에는 '잔치'로 썼어요. 진짜는 보존 처리 중에 불타 없어졌다고 알려져 있으나 연 자료에서 직접 확인하지 못해 글에 넣지 않았어요. 그림에는 같은 글귀가 두 번 나와요.",
+    "story": "네모난 면이 여섯 개, 육각형 면이 여덟 개예요. 참나무로 만들었고 면마다 한자가 새겨져 있어요.\n월지는 674년 문무왕 때 만든 궁궐 연못이에요. 1975년부터 연못 바닥을 조사해 배와 가위, 기와 같은 물건을 아주 많이 찾았어요.\n벌칙만 주는 도구가 아니라, 벌을 덜어 주거나 상황을 뒤집어 주는 도구이기도 했다고 해요."
+  },
+  {
+    "id": "l-relic-goryeo-kundika",
+    "type": "relic",
+    "name_ko": "물가풍경무늬 정병",
+    "when": {
+      "from": 1001,
+      "to": 1100,
+      "text": "11세기 무렵",
+      "basis": "대백과 '11세기경의 작품으로 추정'"
+    },
+    "where": {
+      "lat": 37.97,
+      "lng": 126.55,
+      "region": "korea",
+      "text": "고려의 수도 개경(지금의 개성, 만든 곳은 몰라요)"
+    },
+    "kid_text": "맑은 물을 담던 고려의 청동 병이에요. 병 겉을 파고 가는 은실을 박아 그림을 그렸어요. 버드나무가 늘어진 물가에 오리가 헤엄치고, 뱃사공이 조각배를 저어요.",
+    "hidden": [
+      {
+        "text": "고려",
+        "to": "n-goryeo"
+      },
+      {
+        "text": "은실",
+        "to": null
+      },
+      {
+        "text": "버드나무",
+        "to": null
+      }
+    ],
+    "images": [
+      {
+        "src": "app/img/l-relic-goryeo-kundika/clay.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "물가풍경무늬 정병",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
+    "links": [
+      {
+        "to": "n-goryeo",
+        "rel": "relic_of",
+        "note": "고려 사람들의 은실 솜씨를 보여 주는 병이에요"
+      },
+      {
+        "to": "e-goryeo-celadon",
+        "rel": "related",
+        "note": "비슷한 때에 무늬를 박아 넣는 솜씨가 청자에서도 발달했어요"
+      }
+    ],
+    "tags": [
+      "era:goryeo"
+    ],
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 「청동 은입사 포류수금문 정병」",
+        "url": "https://encykorea.aks.ac.kr/Article/E0056369"
+      },
+      {
+        "title": "한국민족문화대백과사전 「정병」",
+        "url": "https://encykorea.aks.ac.kr/Article/E0050251"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": "국보 이름은 '청동 은입사 포류수금문 정병'. 만든 곳을 몰라 좌표는 고려의 수도예요.",
+    "story": "정병은 가장 깨끗한 물을 담는 병이에요. 절에서 부처님께 물을 올릴 때 썼어요. 높이는 37.5cm예요.\n금속 겉에 은실을 박아 무늬를 만드는 솜씨를 '은입사'라고 해요. 비슷한 때에 도자기에 무늬를 박아 넣은 상감청자도 발달했어요.\n1962년 국보가 되었고, 지금은 국립중앙박물관에 있어요."
+  },
+  {
+    "id": "l-relic-moon-jar",
+    "type": "relic",
+    "name_ko": "백자 달항아리",
+    "when": {
+      "from": 1670,
+      "to": 1750,
+      "text": "17세기 후반~18세기 전반",
+      "basis": "대백과 '17세기 후반부터 18세기 전반'. 숫자는 그 안에서 어림"
+    },
+    "where": {
+      "lat": 37.41,
+      "lng": 127.26,
+      "region": "korea",
+      "text": "경기도 광주(만든 곳, 대략)"
+    },
+    "kid_text": "보름달처럼 둥글고 하얀 조선의 항아리예요. 너무 커서 한 번에 빚기 어려워 위와 아래를 따로 만들어 붙였어요. 그래서 자세히 보면 조금 기울거나 이은 자리가 보이는데, 그 모습이 자연스러워 더 사랑받아요.",
+    "hidden": [
+      {
+        "text": "조선",
+        "to": "n-joseon"
+      },
+      {
+        "text": "위와 아래",
+        "to": null
+      }
+    ],
+    "images": [
+      {
+        "src": "app/img/l-relic-moon-jar/clay.webp",
+        "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "백자 달항아리",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      }
+    ],
+    "links": [
+      {
+        "to": "n-joseon",
+        "rel": "relic_of",
+        "note": "조선 사람들이 빚은 하얀 항아리예요"
+      }
+    ],
+    "tags": [
+      "era:joseon2"
+    ],
+    "sources": [
+      {
+        "title": "한국민족문화대백과사전 「백자 달항아리(2007-2)」",
+        "url": "https://encykorea.aks.ac.kr/Article/E0069103"
+      }
+    ],
+    "more": [],
+    "reviewed": false,
+    "review_note": "좌표는 경기도 광주 대략.",
+    "story": "높이가 40cm를 넘는 커다란 항아리예요. 경기도 광주에 있던 나라의 가마에서 만든 것으로 여겨요.\n국립고궁박물관에 있는 달항아리는 2007년에 국보가 되었어요. 이 항아리도 몸통 가운데가 살짝 어긋나 있어요."
+  }
+]

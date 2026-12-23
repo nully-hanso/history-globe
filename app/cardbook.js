@@ -8,7 +8,7 @@
 
 import { DEV, versioned } from './config.js';
 import { checkVersion, preventPageGestures, showFatal, enableDragScroll } from './shell.js';
-import { hideChips, metaLine, coloredIds, loadCardState, saveCardState, spoilsAnswer, creditOf, makeMore, RELS } from './card.js';
+import { hideChips, metaLine, coloredIds, loadCardState, saveCardState, spoilsAnswer, creditOf, fillCredit, makeMore, RELS } from './card.js';
 import { createScratch } from './scratch.js';
 import { createCardBox } from './cardbox.js';
 import { checkChip, checkButton } from './checkui.js';
@@ -18,7 +18,7 @@ import { loadNationMaps, nationMapOf, nationMapEl } from './nationmap.js';
 import { createCardSearch } from './cardsearch.js';
 import { TABS, FILTERS, OLD_TABS, tabOf, buildList, countOf, mainImage, borrowedImages, groupOf } from './cardbooklist.js';
 
-const TYPE_KO = { event: '사건', person: '인물', nation: '나라', place: '장소' };
+const TYPE_KO = { event: '사건', person: '인물', nation: '나라', place: '장소', relic: '유물' };
 const PREF = 'hg.cardbook.v1';
 const $ = (id) => document.getElementById(id);
 
@@ -398,7 +398,11 @@ function renderPic(c) {
     foot.append(row);
   }
   const credit = creditOf(im);
-  if (credit) foot.append(el('span', 'cbpic-credit', credit));
+  if (credit) {
+    const line = el('span', 'cbpic-credit');
+    fillCredit(line, im, lookup, (id) => select(id, { via: true }));
+    foot.append(line);
+  }
   box.append(foot);
 
   if (scratchArea) {
