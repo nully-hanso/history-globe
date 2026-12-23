@@ -20,7 +20,7 @@ for (const b of BUNDLES) {
   if (b.kind === 'flow') assert.equal(playOf(b), 'order', b.id);
   if (b.kind === 'people' || b.kind === 'same') assert.equal(playOf(b), 'pick', b.id);
 }
-for (const id of ['korea-line', 'joseon-kings', 'to-space', 'letters-books', 'nature']) assert.equal(playOf(B(id)), null, id);
+for (const id of ['korea-line', 'joseon-kings', 'korea-relics', 'to-space', 'letters-books', 'nature']) assert.equal(playOf(B(id)), null, id);
 
 // 다 모으면 열림, 연습 주소
 const imjin = B('imjin');
@@ -63,7 +63,6 @@ for (const b of BUNDLES.filter((x) => playOf(x) === 'pick')) {
   for (const id of pool) assert.ok(!cardsOf(b).includes(id), `${b.id}: ${id}`);
   if (b.kind === 'same') for (const id of pool) { const s = sp(id); assert.ok(s[1] < b.span[0] - GAP || s[0] > b.span[1] + GAP, `${b.id}: ${id}`); }
 }
-assert.ok(pickWrongPool(B('korea-relics'), lookup, everything, BUNDLES).every((id) => by.get(id).type === 'place' && by.get(id).iso !== 'KR'));
 assert.ok(pickWrongPool(B('painters'), lookup, everything, BUNDLES).every((id) => cardsOf(B('musicians')).includes(id)));
 // 오답은 모은 카드에서만, 2장보다 적으면 잠김
 assert.deepEqual(pickRounds(sejong, lookup, new Set(cardsOf(sejong)), BUNDLES), { locked: true, need: 2 });
@@ -80,23 +79,23 @@ for (const x of g.rounds) assert.equal(new Set(x.cards).size, x.cards.length);
 for (const b of BUNDLES.filter((x) => playOf(x) === 'pick')) {
   assert.ok(ASK[b.id]?.[0], `${b.id}: 물음이 없음`);
   const hub = ASK[b.id][1];
-  assert.ok(hub === null || hub === 'korea' || by.get(hub)?.reviewed, `${b.id}: 물음 그림 ${hub}`);
+  assert.ok(hub === null || by.get(hub)?.reviewed, `${b.id}: 물음 그림 ${hub}`);
 }
 // 좁은 판(CROWD장 이상): 이름이 두 줄을 넘는 카드는 맞는 카드가 모자랄 때만 쓰고, 오답에는 안 씀
-const short = (c, lines) => (lines === 2 ? c.name_ko.length <= 6 : true); // 시험용: 화면은 .pl-hole 폭으로 잰다
+const short = (c, m) => (m >= CROWD ? c.name_ko.length <= 6 : true); // 시험용: 화면은 .pl-hole 폭으로 잰다
 for (let k = 0; k < 30; k++) {
   const x = pickRounds(B('goryeo-time'), lookup, everything, BUNDLES, r, short).rounds;
   assert.ok(x[0].cards.length < CROWD);
   const big = x[1];
   assert.equal(big.cards.length, 8);
-  assert.ok(big.wrong.every((id) => short(by.get(id), 2)), big.wrong.join());
-  const okRight = pickRight(B('goryeo-time')).filter((id) => short(by.get(id), 2)).length;
-  assert.equal(big.right.filter((id) => short(by.get(id), 2)).length, Math.min(5, okRight));
+  assert.ok(big.wrong.every((id) => short(by.get(id), 8)), big.wrong.join());
+  const okRight = pickRight(B('goryeo-time')).filter((id) => short(by.get(id), 8)).length;
+  assert.equal(big.right.filter((id) => short(by.get(id), 8)).length, Math.min(5, okRight));
 }
 // 차례 판: 세 줄에 들지 않는 카드는 다른 카드로 바꿀 수 있으면 뺀다(판 크기는 그대로)
 const lng = 'e-provisional-government-1919';
 for (let k = 0; k < 30; k++) {
-  const x = orderRounds(B('independence'), lookup, r, (c, lines) => !(c.id === lng && lines === 3));
+  const x = orderRounds(B('independence'), lookup, r, (c, m) => !(c.id === lng && m < CROWD));
   assert.deepEqual(x.map((y) => y.length), [3, 4, 6]);
   assert.ok(!x[0].includes(lng) && !x[1].includes(lng), '바꿀 수 있는 판에 긴 이름');
 }
