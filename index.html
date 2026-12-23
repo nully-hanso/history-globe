@@ -57,7 +57,7 @@
     (function () {
       var v = '?v=' + encodeURIComponent(BUILD);
       // 앱 모듈도 BUILD마다 새 주소로. 새 모듈 파일을 만들면 여기에 꼭 더한다.
-      var mods = ['bundledata', 'main', 'compact', 'lineicon', 'config', 'years', 'data', 'globe', 'timeline', 'panel', 'shell', 'colors', 'relations', 'geo', 'gate', 'labels', 'match', 'search', 'related', 'eventbar', 'cardsdata', 'chronicle', 'cardbox', 'card', 'scratch', 'cardpeek', 'nopic', 'cardlinks', 'account'];
+      var mods = ['bundledata', 'main', 'compact', 'lineicon', 'config', 'years', 'data', 'globe', 'timeline', 'panel', 'shell', 'colors', 'relations', 'geo', 'gate', 'labels', 'match', 'search', 'related', 'eventbar', 'cardsdata', 'cardbox', 'card', 'scratch', 'cardpeek', 'nopic', 'cardlinks', 'account'];
       var map = { imports: {
         'hg/main': './app/main.js' + v
       } };
@@ -149,8 +149,6 @@
       <div class="globe" id="globe"></div>
       <nav class="cards scroll-x" id="cards" aria-label="그해 사건"></nav>
       <div class="kindbar" id="kindbar" role="group" aria-label="보이는 종류 켜고 끄기"></div>
-      <!-- 목록 보기: 지구본 대신 그해의 나라·사건을 지역별로 -->
-      <div class="listview chronicle scroll" id="listview" hidden></div>
       <aside class="panel scroll" id="panel">
         <div class="panel-head">
           <span class="panel-kicker"></span>
