@@ -1121,6 +1121,11 @@ function openClusterPop(ids, pt) {
   pop.className = 'cluster-pop scroll';
   pop.setAttribute('role', 'dialog');
   pop.setAttribute('aria-label', `이 자리 ${pins.length}개`);
+  // 목록을 연 그 터치의 click이 손가락 밑에 새로 뜬 항목에 떨어지면 카드가 열려 버린다(터치 뒤 mouse·click이 뒤따름).
+  // 목록 안에서 새로 손가락·마우스를 댄 뒤의 click만 받는다. 키보드 누름(detail 0)은 그대로
+  let touched = false;
+  pop.addEventListener('pointerdown', () => { touched = true; }, true);
+  pop.addEventListener('click', (e) => { if (!touched && e.detail > 0) { e.stopPropagation(); e.preventDefault(); } }, true);
   const bar = createEventBar(pop, {
     isKorea: (p) => isKoreaPoint(p.lat, p.lng),
     yearText: (p) => pinYearText(p).replace(/\s*\([^)]*\)\s*$/, ''), // 한 줄 목록: 끝의 괄호 풀이는 뺀다(카드 글은 그대로)
