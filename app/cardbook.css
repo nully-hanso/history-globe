@@ -344,3 +344,9 @@
 }
 /* 큰 카드 안에서 옆으로 밀어 넘기기: 가로 손짓은 페이지가 가져가지 않게 */
 #cardBox .hcard { touch-action: pan-y; }
+
+/* 여럿이 나온 사진(card.css .pic-who): 아래 칸이 사진·이름을 가리지 않게 안내와 작은 그림을 한 줄로 두고 그만큼 비운다 */
+.cbpic.has-who .cbpic-main { bottom: 120px; }
+.cbpic.has-who .pic-who { bottom: 90px; }
+.cbpic.has-who .cbpic-foot { flex-flow: row wrap; justify-content: center; }
+.cbpic.has-who .cbpic-credit { flex-basis: 100%; background: none; }
