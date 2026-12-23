@@ -12,7 +12,7 @@ import { makeLinker } from './cardlinks.js';
 import { mainImage } from './cardbooklist.js';
 import { silhouetteSvg } from './nopic.js';
 import { loadNationMaps, nationMapOf, nationMapEl } from './nationmap.js';
-import { BUNDLES, KINDS, KOREA, bundleOf, cardsOf, flowFrame, startText } from './bundledata.js';
+import { BUNDLES, KINDS, KOREA, NEAR, bundleOf, cardsOf, flowFrame, startText } from './bundledata.js';
 
 const $ = (id) => document.getElementById(id);
 const SVG = 'http://www.w3.org/2000/svg';
@@ -107,11 +107,13 @@ function renderFlow(main, b) {
   const wrap = el('div', 'bd-flow');
   const map = sv('svg', { class: 'bd-map', viewBox: `0 0 ${KOREA.w} ${KOREA.h}`, 'aria-hidden': 'true' });
   const frame = flowFrame(b.cards.map((id) => lookup(id).where));
-  if (frame.wide) { // 하얼빈·상하이처럼 한반도 밖: 지구본 바탕 그림을 깔고 한반도 테두리를 겹친다
+  // 지도는 한 가지 그림체: 남색 땅. 하얼빈·상하이처럼 한반도 밖이 있으면 이웃 땅을 한 겹 어둡게 더 그린다
+  const at = frame.korea ? { transform: frame.korea } : {};
+  if (frame.wide) {
     map.classList.add('wide');
-    map.append(sv('image', { href: versioned('data/relief_toy.webp'), ...frame.image, preserveAspectRatio: 'none', class: 'bd-relief' }));
-    map.append(sv('path', { d: KOREA.d, class: 'bd-land', transform: frame.korea }));
-  } else map.append(sv('path', { d: KOREA.d, class: 'bd-land' }));
+    map.append(sv('path', { d: NEAR, class: 'bd-near line', ...at }), sv('path', { d: NEAR, class: 'bd-near', ...at }));
+  }
+  map.append(sv('path', { d: KOREA.d, class: 'bd-land', ...at }));
   const pts = b.cards.map((id) => frame.at(lookup(id).where));
   const trail = sv('polyline', { class: 'bd-trail', points: '' });
   const pins = pts.map(([x, y]) => sv('circle', { cx: x, cy: y, r: 11, class: 'bd-pin' }));
@@ -124,7 +126,6 @@ function renderFlow(main, b) {
   const cards = b.cards.map((id, i) => {
     const n = cardBtn(id, 'big', null);
     n.addEventListener('click', () => (i === cur ? open(id) : center(i)));
-    if (i) track.append(el('p', 'bd-why', b.why[i - 1]));
     track.append(n);
     const s = el('button', 'bd-step', yearOf(lookup(id)));
     s.type = 'button';
@@ -135,7 +136,10 @@ function renderFlow(main, b) {
   });
   const rail = el('div', 'bd-rail');
   rail.append(...steps);
-  wrap.append(map, track, rail);
+  rail.style.setProperty('--n', steps.length);
+  const cap = el('div', 'bd-cap'); // 지금 카드의 이름·해·앞 카드에서 이어진 까닭을 한 자리에
+  cap.setAttribute('aria-live', 'polite');
+  wrap.append(map, track, cap, rail);
   main.append(wrap);
 
   let cur = -1;
@@ -148,6 +152,8 @@ function renderFlow(main, b) {
     cur = i;
     cards.forEach((n, k) => n.classList.toggle('on', k === i));
     steps.forEach((n, k) => { n.classList.toggle('on', k === i); n.classList.toggle('past', k < i); });
+    const c = lookup(b.cards[i]);
+    cap.replaceChildren(el('p', 'bd-capname', c.name_ko), el('p', 'bd-capyear', yearOf(c)), el('p', 'bd-why', i ? b.why[i - 1] : ''));
     pins.forEach((n, k) => n.classList.toggle('past', k <= i));
     trail.setAttribute('points', pts.slice(0, i + 1).map((p) => p.join(',')).join(' '));
     here.style.transform = `translate(${pts[i][0]}px, ${pts[i][1]}px)`;
@@ -219,12 +225,12 @@ function renderLine(main, b) {
     if (getComputedStyle(board).getPropertyValue('--tall').trim() !== '1') return;
     const s = scroll.getBoundingClientRect();
     const me = node.get(id).getBoundingClientRect();
-    let bottom = me.bottom;
+    let bottom = me.bottom, top = me.top;
     for (const t of on) {
       const r = node.get(t.p === id ? t.q : t.p).getBoundingClientRect();
-      if (r.top >= me.top) bottom = Math.max(bottom, r.bottom);
+      if (r.top >= me.top) bottom = Math.max(bottom, r.bottom); else top = Math.min(top, r.top); // 위로 이어진 카드도 가리지 않게
     }
-    const up = me.top - 8 - s.top;
+    const up = top - 8 - s.top;
     const d = up < 0 ? up : Math.min(Math.max(bottom + 8 - s.bottom, 0), up);
     if (d) scroll.scrollBy({ top: d, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }
@@ -288,7 +294,8 @@ function renderTheme(main, b) {
   if (b.cards.length > 12) grid.classList.add('many');
   else if (b.cards.length <= 8) { grid.classList.add('few'); grid.style.setProperty('--cols', Math.ceil(b.cards.length / 2)); } // 6장은 3+3, 8장은 4+4(한 장만 남는 줄이 없게)
   b.cards.forEach((id, i) => {
-    const n = cardBtn(id, b.cards.length <= 8 ? 'cell few' : 'cell', b.numbered ? null : sameSub(lookup(id)) || yearOf(lookup(id)));
+    const n = cardBtn(id, b.cards.length <= 12 ? 'cell few' : 'cell', // 열두 장까지(아홉 장 3+3+3 포함)는 크게 놓여 원본
+      b.numbered ? null : sameSub(lookup(id)) || yearOf(lookup(id)));
     if (b.numbered) n.querySelector('.bd-name').prepend(el('i', 'bd-num', String(i + 1)));
     n.addEventListener('click', () => open(id));
     grid.append(n);
@@ -302,7 +309,7 @@ function renderTheme(main, b) {
 const REGIONS = ['유럽', '아프리카·서아시아', '아시아', '아메리카'];
 const regionOfPlace = (w) => (w.lng < -30 ? '아메리카' : w.lng >= 60 ? '아시아' : w.lat >= 35 ? '유럽' : '아프리카·서아시아');
 function renderSame(main, b) {
-  const wrap = el('div', 'bd-same');
+  const wrap = el('div', 'bd-same scroll');
   const home = el('div', 'bd-samehome');
   const side = el('div', 'bd-sameside scroll');
   const map = el('div', 'bd-samemap');
@@ -331,7 +338,7 @@ function renderSame(main, b) {
 
   const all = [];
   for (const id of b.home) {
-    const n = cardBtn(id, 'same', sameSub(lookup(id)));
+    const n = cardBtn(id, 'same', null);
     home.append(n);
     all.push({ id, n, dot: here, home: true });
   }
@@ -340,9 +347,9 @@ function renderSame(main, b) {
     const w = lookup(id).where;
     const r = regionOfPlace(w);
     if (!groups.has(r)) groups.set(r, []);
-    groups.get(r).push({ id, n: cardBtn(id, 'same', sameSub(lookup(id))), dot: dotAt(w, 'bd-samedot') });
+    groups.get(r).push({ id, n: cardBtn(id, 'same', null), dot: dotAt(w, 'bd-samedot') });
   }
-  const regions = el('div', 'bd-regions');
+  const regions = el('div', 'bd-regions scroll');
   for (const r of REGIONS) {
     if (!groups.has(r)) continue;
     const g = el('section', 'bd-region');
@@ -371,13 +378,17 @@ function renderSame(main, b) {
     go2.type = 'button';
     go2.addEventListener('click', () => open(id));
     say.replaceChildren(words, go2);
+    requestAnimationFrame(() => it.n.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' })); // 폰: 고른 카드가 아래 글 칸에 가리지 않게
   }
   for (const t of all) t.n.addEventListener('click', () => pick(t.id));
-  say.append(el('p', 'bd-sayhint', `${b.name}, 세계 곳곳에서는 어떤 일이 있었을까요? 카드를 눌러 보세요`));
+  pick(b.home[0]); // 계보처럼 첫 카드를 고른 채로 연다(안내글 대신)
 }
 
 const VIEWS = { flow: renderFlow, line: renderLine, people: renderPeople, theme: renderTheme, same: renderSame };
 
+function showGot() { // 폰은 '모은 카드'를 접고 숫자만
+  $('bdgot').replaceChildren(...(now ? [el('span', null, '모은 카드 '), `${gotOf(now)} / ${cardsOf(now).length}`] : []));
+}
 function render() {
   colored = new Set(coloredIds());
   const q = new URLSearchParams(location.search);
@@ -390,13 +401,13 @@ function render() {
   $('bdhome').hidden = !!now;
   $('bdname').textContent = now ? now.name : '카드 모음집';
   $('bdnote').textContent = now ? now.sub : '';
-  $('bdgot').textContent = now ? `모은 카드 ${gotOf(now)} / ${cardsOf(now).length}` : '';
+  showGot();
   if (now) VIEWS[now.kind](main, now); else renderHome(main);
   redraw();
   const n = card && now && main.querySelector(`.bd-card[data-id="${CSS.escape(card)}"]`);
   // 계보는 그 카드를 고르고(누르기와 같음), 흐름은 그 카드로 넘기고, 나머지는 그 카드로 굴려 표시
   if (n) requestAnimationFrame(() => {
-    if (now.kind === 'line' || now.kind === 'same') return n.click();
+    if (now.kind === 'line' || now.kind === 'same') return n.classList.contains('on') || n.click(); // 같은 때는 고른 카드를 또 누르면 큰 카드가 열린다
     if (now.kind !== 'flow') n.classList.add('here');
     n.scrollIntoView({ block: now.kind === 'flow' ? 'nearest' : 'center', inline: 'center' });
   });
@@ -432,7 +443,7 @@ async function start() {
     if (!$('cardBox').hidden) return;
     colored = new Set(coloredIds());
     for (const n of document.querySelectorAll('.bd-card')) n.classList.toggle('colored', colored.has(n.dataset.id));
-    if (now) $('bdgot').textContent = `모은 카드 ${gotOf(now)} / ${cardsOf(now).length}`;
+    showGot();
   }).observe($('cardBox'), { attributes: true, attributeFilter: ['hidden'] });
   $('bdback').addEventListener('click', () => go(null));
   window.addEventListener('popstate', render);
