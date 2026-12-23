@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { BUNDLES, cardsOf } from './bundledata.js';
-import { PLAY_OF, playOf, isOpen, parsePlay, orderCards, orderClashes, orderRounds, pickRight, pickWrongPool, pickRounds, GAP, ASK, CROWD } from './playdata.js';
+import { PLAY_OF, playOf, isOpen, parsePlay, orderCards, orderClashes, orderRounds, pickRight, pickWrongPool, pickRounds, GAP, ASK, CROWD, storyYear } from './playdata.js';
 
 const raw = JSON.parse(readFileSync(new URL('../data/cards.json', import.meta.url), 'utf8'));
 const by = new Map(raw.cards.map((c) => [c.id, c]));
@@ -134,5 +134,13 @@ for (let k = 0; k < 30; k++) for (const x of pickRounds(B('sejong-time'), lookup
   assert.ok(!pool('sejong').includes('당 태종'));
   assert.ok(!pool('jeongjo-time').includes('조선 건국'));
   assert.ok(!pool('samguk-time').some((n) => /삼국사기|후백제|후삼국/.test(n)));
+}
+// 이야기 화면의 해: 사람은 산 때, 산 때를 모르면 빈칸(카드 자료는 그대로), 사건·나라는 시작 무렵
+{
+  assert.equal(storyYear(by.get('p-jang-yeongsil')), '');
+  assert.equal(by.get('p-jang-yeongsil').when.text, '생몰년 미상');
+  assert.equal(storyYear(by.get('p-sin-sukju')), '1417~1475');
+  assert.equal(storyYear(by.get('e-imjin-1592')), '1592년');
+  assert.equal(storyYear({ type: 'person', when: { text: '고려 후기' } }), '');
 }
 console.log('playdata ok');

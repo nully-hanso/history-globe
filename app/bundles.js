@@ -13,7 +13,7 @@ import { mainImage } from './cardbooklist.js';
 import { silhouetteSvg } from './nopic.js';
 import { loadNationMaps, nationMapOf, nationMapEl } from './nationmap.js';
 import { BUNDLES, KINDS, KOREA, NEAR, bundleOf, cardsOf, flowFrame, startText } from './bundledata.js';
-import { ASK, isOpen, orderRounds, parsePlay, pickRounds, playOf } from './playdata.js';
+import { ASK, isOpen, orderRounds, parsePlay, pickRounds, playOf, storyYear } from './playdata.js';
 import { art, stamp, startPlay } from './play.js';
 
 const $ = (id) => document.getElementById(id);
@@ -447,7 +447,7 @@ function playNow(b, p) {
   const [ask, hub] = ASK[b.id] || [];
   const make = (fits) => (p.kind === 'order' ? orderRounds(b, lookup, Math.random, fits) : pickRounds(b, lookup, p.pr ? allIds() : colored, BUNDLES, Math.random, fits).rounds);
   startPlay({ kind: p.kind, ask, hub, make }, {
-    name: b.name, lookup, pic, yearOf: (c) => (c.type === 'person' ? sameSub(c) : yearOf(c)), story: (rounds) => storyOf(b, rounds),
+    name: b.name, lookup, pic, yearOf: storyYear, story: (rounds) => storyOf(b, rounds),
     fan: () => { const f = bundleBtn(b).querySelector('.bd-fan'); f.querySelector('.pl-stamp')?.remove(); return f; },
     onDone: () => {
       if (p.pr) return;
