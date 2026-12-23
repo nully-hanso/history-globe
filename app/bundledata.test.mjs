@@ -18,6 +18,17 @@ for (const b of BUNDLES) {
       assert.ok(x > 0 && x < KOREA.w && y > 0 && y < KOREA.h, `${id}가 지도 밖`);
     }
   }
+  if (b.kind === 'same') {
+    // 같은 때 묶음: 모든 카드의 때가 그 시기와 겹치고, 세계지도에 놓을 자리가 있어야 한다
+    const [s, e] = b.span;
+    for (const id of ids) {
+      const w = by.get(id).when;
+      assert.ok(Number.isFinite(w?.from), `${b.id}: ${id}에 때가 없어요`);
+      assert.ok(w.from <= e && (w.to ?? w.from) >= s, `${b.id}: ${id}(${w.from}~${w.to})가 ${s}~${e}와 안 겹쳐요`);
+      assert.ok(Number.isFinite(by.get(id).where?.lat) && Number.isFinite(by.get(id).where?.lng), `${b.id}: ${id}에 자리가 없어요`);
+    }
+    for (const id of Object.keys(b.met)) assert.ok(b.world.includes(id), `${b.id}: met의 ${id}가 세계 카드에 없어요`);
+  }
   if (b.ties) for (const [p, q] of b.ties) {
     assert.ok(ids.indexOf(p) >= 0 && ids.indexOf(p) < ids.indexOf(q), `${p} → ${q}`);
   }
