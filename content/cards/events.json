@@ -107,7 +107,7 @@
         "kind": "photo",
         "made": {
           "year": 2023,
-          "text": "2023 촬영"
+          "text": "2023년 촬영"
         },
         "after": true,
         "caption": "중국 지안에 서 있는 광개토대왕릉비",
@@ -418,7 +418,7 @@
         "kind": "photo",
         "made": {
           "year": 2022,
-          "text": "2022 촬영"
+          "text": "2022년 촬영"
         },
         "after": true,
         "caption": "해인사 장경판전에 꽂힌 팔만대장경판",
@@ -440,7 +440,7 @@
         "kind": "photo",
         "made": {
           "year": 2006,
-          "text": "2006 촬영"
+          "text": "2006년 촬영"
         },
         "after": true,
         "caption": "글자를 거꾸로 새긴 나무 경판",
@@ -939,7 +939,7 @@
         "kind": "photo",
         "made": {
           "year": 1969,
-          "text": "1969 촬영"
+          "text": "1969년 촬영"
         },
         "after": false,
         "caption": "달 위를 걷는 우주비행사 올드린",
@@ -1093,7 +1093,7 @@
         "kind": "photo",
         "made": {
           "year": 2022,
-          "text": "2022 촬영"
+          "text": "2022년 촬영"
         },
         "after": true,
         "caption": "별을 보던 돌탑, 경주 첨성대",
@@ -1173,7 +1173,7 @@
         "kind": "photo",
         "made": {
           "year": 2016,
-          "text": "2016 촬영"
+          "text": "2016년 촬영"
         },
         "after": true,
         "caption": "장보고가 청해진을 세운 섬, 장도",
@@ -1238,7 +1238,7 @@
         "kind": "relic",
         "made": {
           "year": 1837,
-          "text": "1837년 만든 측우기 (2022 촬영)"
+          "text": "1837년 만든 측우기 (2022년 촬영)"
         },
         "after": true,
         "caption": "빗물을 받아 비의 양을 재던 측우기",
@@ -1376,7 +1376,7 @@
         "kind": "photo",
         "made": {
           "year": 1899,
-          "text": "1899 촬영"
+          "text": "1899년 촬영"
         },
         "after": false,
         "caption": "우리나라 첫 기차, 경인선 기관차",
@@ -1398,7 +1398,7 @@
         "kind": "photo",
         "made": {
           "year": 1899,
-          "text": "1899 촬영"
+          "text": "1899년 촬영"
         },
         "after": false,
         "caption": "'서울-제물포'라고 쓴 경인선 기관차",
@@ -1533,7 +1533,7 @@
         "kind": "relic",
         "made": {
           "year": -1754,
-          "text": "기원전 1754년 무렵 만든 비석 (2011 촬영)"
+          "text": "기원전 1754년 무렵 만든 비석 (2011년 촬영)"
         },
         "after": false,
         "caption": "법을 새긴 함무라비 왕의 돌기둥",
@@ -1680,7 +1680,7 @@
         "kind": "artwork",
         "made": {
           "year": -100,
-          "text": "기원전 100년 무렵 모자이크(2018 촬영)"
+          "text": "기원전 100년 무렵 모자이크(2018년 촬영)"
         },
         "after": true,
         "caption": "도시를 세운 알렉산드로스 대왕",
@@ -1992,7 +1992,7 @@
         "kind": "relic",
         "made": {
           "year": 2022,
-          "text": "1609~1610 망원경(2022 촬영)"
+          "text": "1609~1610 망원경(2022년 촬영)"
         },
         "after": false,
         "caption": "갈릴레이가 직접 만든 망원경 두 개",
@@ -2077,7 +2077,7 @@
         "kind": "photo",
         "made": {
           "year": 2014,
-          "text": "2014 촬영(1785년 기관)"
+          "text": "2014년 촬영(1785년 기관)"
         },
         "after": true,
         "caption": "지금도 남아 있는 와트의 증기 기관",
@@ -2336,7 +2336,7 @@
         "kind": "photo",
         "made": {
           "year": 2005,
-          "text": "2005 촬영(1990년 컴퓨터)"
+          "text": "2005년 촬영(1990년 컴퓨터)"
         },
         "after": true,
         "caption": "세계 첫 웹 서버였던 컴퓨터",
@@ -2406,7 +2406,7 @@
         "kind": "photo",
         "made": {
           "year": 2023,
-          "text": "2023 촬영"
+          "text": "2023년 촬영"
         },
         "after": true,
         "caption": "대구의 국채 보상 운동 기념관",
@@ -2570,7 +2570,7 @@
         "kind": "photo",
         "made": {
           "year": 1919,
-          "text": "1919 촬영"
+          "text": "1919년 촬영"
         },
         "after": false,
         "caption": "1919년 상하이, 임시정부 국무원 사람들",
@@ -2592,7 +2592,7 @@
         "kind": "photo",
         "made": {
           "year": 1920,
-          "text": "1920 촬영"
+          "text": "1920년 촬영"
         },
         "after": false,
         "caption": "태극기 앞에서 새해를 맞은 임시정부",
@@ -2744,7 +2744,7 @@
         "kind": "photo",
         "made": {
           "year": 1926,
-          "text": "1926 촬영"
+          "text": "1926년 촬영"
         },
         "after": false,
         "caption": "순종 임금의 장례 행렬을 보는 사람들",
@@ -2922,7 +2922,7 @@
         "kind": "photo",
         "made": {
           "year": 1932,
-          "text": "1932 촬영"
+          "text": "1932년 촬영"
         },
         "after": false,
         "caption": "태극기 앞에서 다짐하는 윤봉길",
@@ -2995,7 +2995,7 @@
         "kind": "photo",
         "made": {
           "year": 1940,
-          "text": "1940 촬영"
+          "text": "1940년 촬영"
         },
         "after": false,
         "caption": "충칭에서 한국광복군이 처음 생긴 날",
@@ -3056,7 +3056,7 @@
         "kind": "photo",
         "made": {
           "year": 1945,
-          "text": "1945 촬영"
+          "text": "1945년 촬영"
         },
         "after": false,
         "caption": "해방을 기뻐하며 거리에 나온 서울 사람들",
@@ -3237,7 +3237,7 @@
         "kind": "photo",
         "made": {
           "year": 1946,
-          "text": "1946 촬영"
+          "text": "1946년 촬영"
         },
         "after": false,
         "caption": "덕수궁에 모인 미국과 소련 군인들",
@@ -3660,7 +3660,7 @@
         "kind": "photo",
         "made": {
           "year": 2016,
-          "text": "2016 촬영"
+          "text": "2016년 촬영"
         },
         "after": true,
         "caption": "강화도에 남은 커다란 고인돌",
@@ -3726,7 +3726,7 @@
         "kind": "photo",
         "made": {
           "year": 2015,
-          "text": "2015 촬영"
+          "text": "2015년 촬영"
         },
         "after": true,
         "caption": "박혁거세가 태어났다는 경주 나정 숲",
@@ -3880,7 +3880,7 @@
         "kind": "photo",
         "made": {
           "year": 2015,
-          "text": "2015 촬영"
+          "text": "2015년 촬영"
         },
         "after": true,
         "caption": "서울에 남은 백제의 흙 성벽, 풍납토성",
@@ -3902,7 +3902,7 @@
         "kind": "photo",
         "made": {
           "year": 2016,
-          "text": "2016 촬영(박물관 전시)"
+          "text": "2016년 촬영(박물관 전시)"
         },
         "after": true,
         "caption": "흙을 날라 성을 쌓는 백제 사람들(박물관)",
@@ -3964,7 +3964,7 @@
         "kind": "photo",
         "made": {
           "year": 2008,
-          "text": "2008 촬영"
+          "text": "2008년 촬영"
         },
         "after": true,
         "caption": "금관가야를 세운 수로왕의 무덤",
@@ -4340,7 +4340,7 @@
         "kind": "photo",
         "made": {
           "year": 2017,
-          "text": "2017 촬영"
+          "text": "2017년 촬영"
         },
         "after": true,
         "caption": "산등성이에 줄지은 대가야 왕들의 무덤",
@@ -4362,7 +4362,7 @@
         "kind": "relic",
         "made": {
           "year": 2006,
-          "text": "5~6세기 금관(2006 촬영)"
+          "text": "5~6세기 금관(2006년 촬영)"
         },
         "after": false,
         "caption": "가야의 반짝이는 금관",
@@ -4532,7 +4532,7 @@
         "kind": "photo",
         "made": {
           "year": 2022,
-          "text": "2022 촬영"
+          "text": "2022년 촬영"
         },
         "after": true,
         "caption": "백제 수도 부여에 남은 정림사지 오층석탑",
@@ -4613,7 +4613,7 @@
         "kind": "relic",
         "made": {
           "year": 834,
-          "text": "834년(발해 함화 4년) 만든 불비상 (2006 촬영)"
+          "text": "834년(발해 함화 4년) 만든 불비상 (2006년 촬영)"
         },
         "after": true,
         "caption": "발해 사람들이 만든 부처님 돌비석",
@@ -4905,7 +4905,7 @@
         "kind": "photo",
         "made": {
           "year": 2015,
-          "text": "2015 촬영"
+          "text": "2015년 촬영"
         },
         "after": true,
         "caption": "의천이 공부하러 간 중국 천태산 국청사 탑",
@@ -5271,7 +5271,7 @@
         "kind": "photo",
         "made": {
           "year": 2014,
-          "text": "2014 촬영"
+          "text": "2014년 촬영"
         },
         "after": true,
         "caption": "하얀 솜이 터져 나온 목화",
@@ -5449,7 +5449,7 @@
         "kind": "relic",
         "made": {
           "year": 2015,
-          "text": "2015 촬영(조선 시대 쌍포)"
+          "text": "2015년 촬영(조선 시대 쌍포)"
         },
         "after": true,
         "caption": "조선 시대 청동 쌍포",
@@ -5907,7 +5907,7 @@
         "kind": "relic",
         "made": {
           "year": 2016,
-          "text": "복원 자격루 (2016 촬영)"
+          "text": "복원 자격루 (2016년 촬영)"
         },
         "after": true,
         "caption": "인형이 저절로 시각을 알려 주는 자격루",
@@ -6119,7 +6119,7 @@
         "kind": "photo",
         "made": {
           "year": 2012,
-          "text": "2012 촬영"
+          "text": "2012년 촬영"
         },
         "after": true,
         "caption": "강물에 둘러싸인 영월 청령포",
@@ -6141,7 +6141,7 @@
         "kind": "photo",
         "made": {
           "year": 2012,
-          "text": "2012 촬영"
+          "text": "2012년 촬영"
         },
         "after": true,
         "caption": "단종이 머물던 집(다시 지은 것)",
@@ -6203,7 +6203,7 @@
         "kind": "photo",
         "made": {
           "year": 2022,
-          "text": "2022 촬영"
+          "text": "2022년 촬영"
         },
         "after": true,
         "caption": "김시민 장군이 지킨 진주성",
@@ -6269,7 +6269,7 @@
         "kind": "photo",
         "made": {
           "year": 2020,
-          "text": "2020 촬영"
+          "text": "2020년 촬영"
         },
         "after": true,
         "caption": "700명 의병이 함께 잠든 금산 칠백의총",
@@ -6419,7 +6419,7 @@
         "kind": "photo",
         "made": {
           "year": 2016,
-          "text": "2016 촬영"
+          "text": "2016년 촬영"
         },
         "after": true,
         "caption": "행주산성 꼭대기의 행주대첩비",
@@ -6441,7 +6441,7 @@
         "kind": "relic",
         "made": {
           "year": 2016,
-          "text": "1602년 비석(2016 촬영)"
+          "text": "1602년 비석(2016년 촬영)"
         },
         "after": true,
         "caption": "승리를 기억하려 세운 옛 비석",
@@ -6519,7 +6519,7 @@
         "kind": "photo",
         "made": {
           "year": 2004,
-          "text": "2004 촬영"
+          "text": "2004년 촬영"
         },
         "after": true,
         "caption": "물살이 빠른 좁은 바다, 울돌목",
@@ -6541,7 +6541,7 @@
         "kind": "photo",
         "made": {
           "year": 2017,
-          "text": "2017 촬영"
+          "text": "2017년 촬영"
         },
         "after": true,
         "caption": "울돌목의 소용돌이치는 물살",
@@ -6607,7 +6607,7 @@
         "kind": "relic",
         "made": {
           "year": 1613,
-          "text": "1613년 처음 찍은 책 (2015 촬영)"
+          "text": "1613년 처음 찍은 책 (2015년 촬영)"
         },
         "after": false,
         "caption": "허준이 지은 의학책 『동의보감』",
@@ -6775,7 +6775,7 @@
         "kind": "photo",
         "made": {
           "year": 1981,
-          "text": "1981 촬영"
+          "text": "1981년 촬영"
         },
         "after": true,
         "caption": "바다 위에 우뚝 선 독도",
@@ -7167,7 +7167,7 @@
         "kind": "relic",
         "made": {
           "year": 1907,
-          "text": "1907년 판본(2021 촬영)"
+          "text": "1907년 판본(2021년 촬영)"
         },
         "after": true,
         "caption": "동학의 가르침을 담은 책 『동경대전』",
@@ -7292,7 +7292,7 @@
         "kind": "photo",
         "made": {
           "year": 2018,
-          "text": "2018 촬영"
+          "text": "2018년 촬영"
         },
         "after": true,
         "caption": "갑신정변이 시작된 서울 우정총국 건물",
@@ -7634,7 +7634,7 @@
         "kind": "photo",
         "made": {
           "year": 2019,
-          "text": "2019 촬영"
+          "text": "2019년 촬영"
         },
         "after": true,
         "caption": "을사늑약이 맺어진 덕수궁 중명전",
@@ -7816,7 +7816,7 @@
         "kind": "photo",
         "made": {
           "year": 1912,
-          "text": "1911~1912 촬영"
+          "text": "1911~1912년 촬영"
         },
         "after": true,
         "caption": "105인 사건으로 끌려가는 사람들",
@@ -7966,7 +7966,7 @@
         "kind": "portrait",
         "made": {
           "year": 1910,
-          "text": "1909~1910 촬영"
+          "text": "1909~1910년 촬영"
         },
         "after": false,
         "caption": "안중근 의사",
@@ -8530,7 +8530,7 @@
         "kind": "photo",
         "made": {
           "year": 1926,
-          "text": "1926 촬영"
+          "text": "1926년 촬영"
         },
         "after": false,
         "caption": "「아리랑」을 만든 배우와 촬영 팀",
@@ -8596,7 +8596,7 @@
         "kind": "photo",
         "made": {
           "year": 1931,
-          "text": "1931 촬영"
+          "text": "1931년 촬영"
         },
         "after": false,
         "caption": "의거를 앞두고 태극기 앞에 선 이봉창",
@@ -8662,7 +8662,7 @@
         "kind": "photo",
         "made": {
           "year": 1936,
-          "text": "1936 촬영"
+          "text": "1936년 촬영"
         },
         "after": false,
         "caption": "월계관을 쓰고 시상대에 선 손기정",
@@ -8684,7 +8684,7 @@
         "kind": "photo",
         "made": {
           "year": 1936,
-          "text": "1936 촬영"
+          "text": "1936년 촬영"
         },
         "after": false,
         "caption": "베를린 올림픽 마라톤을 달리는 손기정",
@@ -8900,7 +8900,7 @@
         "kind": "photo",
         "made": {
           "year": 1950,
-          "text": "1950 촬영"
+          "text": "1950년 촬영"
         },
         "after": false,
         "caption": "인천 바닷가에 올라온 큰 배들",
@@ -8962,7 +8962,7 @@
         "kind": "photo",
         "made": {
           "year": 2022,
-          "text": "2022 촬영"
+          "text": "2022년 촬영"
         },
         "after": true,
         "caption": "오늘날 부산의 고신대 복음병원",
@@ -9179,7 +9179,7 @@
         "kind": "photo",
         "made": {
           "year": 1930,
-          "text": "1930 촬영"
+          "text": "1930년 촬영"
         },
         "after": false,
         "caption": "지팡이를 짚고 걷는 간디와 사람들",
