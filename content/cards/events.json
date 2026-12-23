@@ -7026,28 +7026,20 @@
     ],
     "images": [
       {
-        "src": "app/img/p-gim-daegeon/main.webp",
+        "src": "app/img/e-byeongo-1846/clay.webp",
         "main": true,
-        "kind": "artwork",
+        "kind": "illustration",
         "made": {
-          "year": 2020,
-          "text": "당진시·한국콘텐츠진흥원 김대건 신부 캐릭터(2020)"
+          "year": 2026,
+          "text": "Higgsfield로 만든 클레이 그림(나노바나나 3)"
         },
         "after": true,
-        "caption": "성 김대건 안드레아 신부(2020년 캐릭터)",
-        "holder": "당진시",
-        "source": {
-          "title": "당진시 김대건 신부 캐릭터 메뉴얼북(성인 기본형)",
-          "url": "https://www.dangjin.go.kr/kor/sub04_01_08_02.do"
-        },
-        "license": "공공누리 제4유형",
-        "credit": "당진시 · 한국콘텐츠진흥원 「김대건 신부 캐릭터」(2020), 공공누리 제4유형",
+        "caption": "감옥에서 편지를 쓰는 김대건",
+        "license": "own",
         "face": null,
         "use": [
           "gallery"
-        ],
-        "no_alter": true,
-        "borrowed_from": "p-gim-daegeon"
+        ]
       }
     ],
     "links": [],
