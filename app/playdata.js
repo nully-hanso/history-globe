@@ -3,7 +3,7 @@
 // - 골라 담기(pick): 사람·같은 때·유물·화가·음악가 묶음. 섞인 카드에서 맞는 것을 담는다
 // 화면(app/play.js)이 쓰는 자료와 판 만들기. 순수 함수: 시험 node app/playdata.test.mjs
 // 카드는 lookup(id) → 카드, 모은 카드는 Set(id). 무작위는 r()(0~1)로 받는다.
-import { cardsOf } from './bundledata.js';
+import { cardsOf, startText } from './bundledata.js';
 
 /** 묶음 id → 놀이. 여기 없는 묶음(나라의 계보, 조선의 임금, 우리나라의 유물, 하늘을 날아 우주로, 글자와 책, 놀라운 자연)은 아직 놀이 없음 */
 export const PLAY_OF = {
@@ -164,4 +164,11 @@ export function pickRounds(b, lookup, colored, all, r = Math.random, fits = () =
     return { right: rr, wrong: ww, cards: shuffle([...rr, ...ww], r) };
   });
   return { locked: false, rounds };
+}
+
+/** 이야기 화면의 해 한 줄. 사람은 산 때, 산 때를 모르면('생몰년 미상'처럼 숫자가 없으면) 비운다(2026-12-23 부모). 나머지는 시작 무렵 */
+export function storyYear(c) {
+  const t = (c.when && c.when.text) || '';
+  if (c.type !== 'person') return startText(t);
+  return /\d/.test(t) ? t.replace(/\(.*?\)/g, '').trim() : '';
 }

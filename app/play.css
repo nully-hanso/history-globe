@@ -80,6 +80,7 @@
 .pl-words p { margin: 0; word-break: keep-all; }
 .pl-bigname { font-size: var(--tt-t4); line-height: 1.2; }
 .pl-bigyear { font-size: var(--tt-t2); color: var(--hg-ju); margin-top: var(--tt-s1) !important; }
+.pl-bigyear:empty::before { content: '\a0'; } /* 해를 모르는 사람: 줄 높이는 남겨 넘길 때 글이 흔들리지 않게 */
 .pl-why { font: 400 var(--tt-t2)/1.5 var(--tt-body); margin-top: var(--tt-s3) !important; text-wrap: balance; }
 .pl-mini { display: flex; justify-content: center; align-items: end; gap: var(--tt-s1); height: 84px; }
 .pl-mini .bd-pic { --cw: 48px; width: 48px; border-radius: 8px; opacity: .35; transition: transform .3s var(--hg-ease), opacity .3s; transform-origin: 50% 100%; }

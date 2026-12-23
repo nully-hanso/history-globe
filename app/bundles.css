@@ -213,11 +213,13 @@
   .bd-grid, .bd-grid.many { grid-template-columns: repeat(3, minmax(0, 1fr)); --cw: 27vw; align-content: start; }
   .bd-grid:not(.many, .few) { --cw: 27vw; }
   .bd-grid.few { grid-template-columns: repeat(2, minmax(0, 1fr)); --cw: 40vw; align-content: start; row-gap: var(--tt-s4); } /* 여덟 장까지는 두 줄로 크게: 사람의 산 때가 한 줄에 들어간다 */
-  .bd-flow { grid-template-rows: minmax(120px, 26%) minmax(0, 1fr) auto auto; }
-  .bd-track { --cw: min(54vw, 25vh); }
+  .bd-flow { container-type: size; grid-template-rows: minmax(84px, 1fr) auto auto auto; } /* 카드와 글이 먼저, 지도는 남은 높이 */
+  .bd-map.wide { width: auto; max-width: 100%; aspect-ratio: 2.6; justify-self: center; } /* 2.6 = 이웃 땅을 그린 폭. 더 넓으면 땅이 잘린 세로 선이 보인다 */
+  .bd-track { --cw: min(54vw, calc((100cqh - 280px) * .75)); } /* 280 = 지도 84 + 이름·글 세 줄·점·사이 */
   .bdgot span { display: none; } /* 머리줄을 한 줄로: 숫자만 */
   .bd-capname { font-size: var(--tt-t2); }
-  .bd-capyear { display: block; }
+  .bd-capname, .bd-capyear { display: inline-block; } /* 연도는 이름 옆에 */
+  .bd-cap .bd-capyear { margin-left: var(--tt-s1); }
   .bd-why { font-size: var(--tt-t1); min-height: 4.5em; }
   .bd-rail { margin: 0; }
   .bd-rail::before { left: calc(50% / var(--n)); right: calc(50% / var(--n)); }
