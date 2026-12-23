@@ -1,7 +1,7 @@
 // node app/bundledata.test.mjs
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { BUNDLES, KINDS, KOREA, bundleOf, bundleUrl, cardsOf, onKorea, startText } from './bundledata.js';
+import { BUNDLES, KINDS, KOREA, bundleOf, bundleUrl, cardsOf, flowFrame, startText } from './bundledata.js';
 
 const raw = JSON.parse(readFileSync(new URL('../data/cards.json', import.meta.url), 'utf8'));
 const by = new Map(raw.cards.map((c) => [c.id, c]));
@@ -13,8 +13,9 @@ for (const b of BUNDLES) {
   if (b.kind === 'flow') {
     assert.equal(b.why.length, ids.length - 1, `${b.id}: 까닭 수`);
     ids.reduce((a, id) => { const y = by.get(id).when.from; assert.ok(y >= a, `${b.id}: ${id} 차례`); return y; }, -Infinity);
+    const frame = flowFrame(ids.map((id) => by.get(id).where));
     for (const id of ids) {
-      const [x, y] = onKorea(by.get(id).where.lat, by.get(id).where.lng);
+      const [x, y] = frame.at(by.get(id).where);
       assert.ok(x > 0 && x < KOREA.w && y > 0 && y < KOREA.h, `${id}가 지도 밖`);
     }
   }
@@ -34,6 +35,12 @@ for (const b of BUNDLES) {
   }
 }
 assert.equal(cardsOf(BUNDLES.find((b) => b.id === 'joseon-kings')).length, 27);
+// 흐름 지도: 한반도 안이면 한반도 지도, 하얼빈·상하이·안시성처럼 밖이 있으면 넓은 지도
+assert.equal(flowFrame([{ lat: 37.5, lng: 127 }, { lat: 35.1, lng: 129 }]).wide, false);
+assert.equal(flowFrame([{ lat: 45.76, lng: 126.65 }, { lat: 31.22, lng: 121.47 }]).wide, true);
+const wf = flowFrame([{ lat: 45.76, lng: 126.65 }, { lat: 31.22, lng: 121.47 }]);
+assert.ok(Math.abs(wf.at({ lat: 37.5, lng: 127 })[0] - (wf.k / 100) * (127 - 124) * 79 - Number(wf.korea.match(/translate\(([-\d.]+)/)[1])) < 0.01); // 한반도 테두리와 점이 같은 자리
+for (const id of ['independence', 'samguk-unification']) assert.ok(BUNDLES.find((b) => b.id === id)); 
 assert.equal(startText('기원전 9~5세기 무렵'), '기원전 9세기');
 assert.equal(startText('발해 때(698년 ~ 926년)'), '발해 때');
 assert.equal(startText('1592년 ~ 1598년'), '1592년');

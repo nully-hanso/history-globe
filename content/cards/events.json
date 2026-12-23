@@ -271,8 +271,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-samguk-unification-676/main.webp",
+        "src": "app/img/e-samguk-unification-676/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "당나라 군대가 물러가고 기뻐하는 신라 사람들",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-samguk-unification-676/main.webp",
+        "main": false,
         "kind": "photo",
         "made": {
           "year": 2008,
@@ -381,8 +397,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-tripitaka-koreana-1251/main.webp",
+        "src": "app/img/e-tripitaka-koreana-1251/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "나무판에 글자를 새기는 고려 사람들",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-tripitaka-koreana-1251/main.webp",
+        "main": false,
         "kind": "photo",
         "made": {
           "year": 2022,
@@ -2283,8 +2315,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-www-1991/main.webp",
+        "src": "app/img/e-www-1991/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "CERN에서 월드 와이드 웹을 만드는 팀 버너스리",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-www-1991/main.webp",
+        "main": false,
         "kind": "photo",
         "made": {
           "year": 2005,
@@ -4463,8 +4511,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-baekje-fall-660/main.webp",
+        "src": "app/img/e-baekje-fall-660/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "사비성을 떠나는 의자왕과 백제 사람들",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-baekje-fall-660/main.webp",
+        "main": false,
         "kind": "photo",
         "made": {
           "year": 2022,
@@ -5044,8 +5108,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-cheoinseong-1232/main.webp",
+        "src": "app/img/e-cheoinseong-1232/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "처인성에서 몽골군을 물리친 김윤후와 백성들",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-cheoinseong-1232/main.webp",
+        "main": false,
         "kind": "photo",
         "made": {
           "year": null,
@@ -7533,8 +7613,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-eulsa-1905/main.webp",
+        "src": "app/img/e-eulsa-1905/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1)"
+        },
+        "after": true,
+        "caption": "중명전 앞에서 조약을 받아들이지 않는 고종",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-eulsa-1905/main.webp",
+        "main": false,
         "kind": "photo",
         "made": {
           "year": 2019,
