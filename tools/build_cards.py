@@ -191,7 +191,7 @@ def legacy_files(cards, by):
         cw = c.get("when") or {}
         era = tag_vals(c, "era:")
         pp[c["id"]] = {
-            "id": c["id"], "name_ko": c["name_ko"], "hanja": c.get("hanja"), "life": cw.get("text"),
+            "id": c["id"], "name_ko": c["name_ko"], "hanja": c.get("hanja"), "life": cw.get("text") or None,
             "era": era[0] if era else None, "role": c.get("role"), "songs": tag_vals(c, "song:"),
             "kid_text": c["kid_text"],
             "events": [alias_of.get(ln["to"], ln["to"]) for ln in c.get("links") or []

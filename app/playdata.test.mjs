@@ -135,12 +135,12 @@ for (let k = 0; k < 30; k++) for (const x of pickRounds(B('sejong-time'), lookup
   assert.ok(!pool('jeongjo-time').includes('조선 건국'));
   assert.ok(!pool('samguk-time').some((n) => /삼국사기|후백제|후삼국/.test(n)));
 }
-// 이야기 화면의 해: 사람은 산 때, 산 때를 모르면 빈칸(카드 자료는 그대로), 사건·나라는 시작 무렵
+// 이야기 화면의 해: 사람은 산 때, 산 때를 모르면 카드 자료부터 빈칸, 사건·나라는 시작 무렵
 {
   assert.equal(storyYear(by.get('p-jang-yeongsil')), '');
-  assert.equal(by.get('p-jang-yeongsil').when.text, '생몰년 미상');
+  for (const c of by.values()) assert.notEqual(c.when && c.when.text, '생몰년 미상', `${c.id} 생몰년 미상이 남음`);
   assert.equal(storyYear(by.get('p-sin-sukju')), '1417~1475');
   assert.equal(storyYear(by.get('e-imjin-1592')), '1592년');
-  assert.equal(storyYear({ type: 'person', when: { text: '고려 후기' } }), '');
+  assert.equal(storyYear({ type: 'person', when: { text: '고려 후기' } }), '고려 후기');
 }
 console.log('playdata ok');

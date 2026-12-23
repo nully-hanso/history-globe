@@ -1769,7 +1769,7 @@
   "id": "p-jang-yeongsil",
   "name_ko": "장영실",
   "hanja": "蔣英實",
-  "life": "생몰년 미상",
+  "life": null,
   "era": "joseon1",
   "role": "과학자·발명가",
   "songs": [
@@ -1834,7 +1834,7 @@
   "id": "p-an-gyeon",
   "name_ko": "안견",
   "hanja": "安堅",
-  "life": "생몰년 미상",
+  "life": null,
   "era": "joseon1",
   "role": "예술가",
   "songs": [],
@@ -2313,7 +2313,7 @@
   "id": "p-hwang-jini",
   "name_ko": "황진이",
   "hanja": "黃眞伊",
-  "life": "생몰년 미상",
+  "life": null,
   "era": "joseon1",
   "role": "예술가",
   "songs": [
@@ -2608,7 +2608,7 @@
   "id": "p-an-yongbok",
   "name_ko": "안용복",
   "hanja": "安龍福",
-  "life": "생몰년 미상",
+  "life": null,
   "era": "joseon2",
   "role": "탐험가·외교관",
   "songs": [
@@ -2834,7 +2834,7 @@
   "id": "p-sin-yunbok",
   "name_ko": "신윤복",
   "hanja": "申潤福",
-  "life": "생몰년 미상",
+  "life": null,
   "era": "joseon2",
   "role": "예술가",
   "songs": [
