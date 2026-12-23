@@ -1,0 +1,118 @@
+// 모음집 놀이(2026-12-23 부모 승인): 다 모은 묶음마다 놀이 하나.
+// - 차례로 놓기(order): 사건 묶음. 그림·이름만 보고 일어난 차례대로 놓는다
+// - 골라 담기(pick): 사람·같은 때·유물·화가·음악가 묶음. 섞인 카드에서 맞는 것을 담는다
+// 화면 없는 부분만(겹치는 카드 거르기, 오답 고르기, 판 만들기). 순수 함수: 시험 node app/play.test.mjs
+// 카드는 lookup(id) → 카드, 모은 카드는 Set(id). 무작위는 r()(0~1)로 받는다.
+import { cardsOf } from './bundledata.js';
+
+/** 묶음 id → 놀이. 여기 없는 묶음(나라의 계보, 조선의 임금, 하늘을 날아 우주로, 글자와 책, 놀라운 자연)은 아직 놀이 없음 */
+export const PLAY_OF = {
+  imjin: 'order', 'samguk-unification': 'order', 'goryeo-defenders': 'order', independence: 'order',
+  sejong: 'pick', jeongjo: 'pick',
+  'samguk-time': 'pick', 'goryeo-time': 'pick', 'sejong-time': 'pick', 'jeongjo-time': 'pick',
+  'korea-relics': 'pick', painters: 'pick', musicians: 'pick',
+};
+export const playOf = (b) => (b && PLAY_OF[b.id]) || null;
+
+/** 다 모으면 열린다(판 1도 먼저 열지 않음). 연습(practice)이면 늘 열림 */
+export const isOpen = (b, colored, practice = false) => practice || cardsOf(b).every((id) => colored.has(id));
+
+/** 주소 ?play=<묶음 id>: 부모가 모으지 않아도 해 보는 연습. 화면은 이때 기록(srs·도장)을 남기지 않는다 */
+export function parsePlay(search) {
+  const id = new URLSearchParams(search).get('play');
+  return id && PLAY_OF[id] ? { id, practice: true } : null;
+}
+
+const span = (c) => {
+  const w = c && c.when;
+  if (!w || w.from == null) return null;
+  return [w.from, w.to == null ? w.from : w.to];
+};
+const meets = (a, b) => a[0] <= b[1] && b[0] <= a[1]; // 같은 해나 겹치는 기간
+function shuffle(list, r) {
+  const a = list.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(r() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// ---------- 차례로 놓기 ----------
+/** 놓을 수 있는 카드: 때가 있고, 사람 카드가 아니고, 다른 카드를 통째로 품는 카드(임진왜란 1592~1598)가 아닌 것 */
+export function orderCards(b, lookup) {
+  const all = cardsOf(b).map(lookup).filter((c) => c && c.type !== 'person' && span(c));
+  return all.filter((c) => {
+    const s = span(c);
+    return !all.some((o) => o !== c && s[0] <= span(o)[0] && span(o)[1] <= s[1] && s[1] > s[0]);
+  });
+}
+/** 한 판에 같이 내면 답이 둘이 되는 짝(같은 해·겹치는 기간) */
+export function orderClashes(cards) {
+  const out = [];
+  cards.forEach((a, i) => cards.slice(i + 1).forEach((b) => { if (meets(span(a), span(b))) out.push([a.id, b.id]); }));
+  return out;
+}
+/** 서로 겹치지 않는 카드를 n장(모자라면 있는 만큼) 골라 차례대로 */
+function pickApart(cards, n, r) {
+  const got = [];
+  for (const c of shuffle(cards, r)) {
+    if (got.length >= n) break;
+    if (!got.some((g) => meets(span(g), span(c)))) got.push(c);
+  }
+  return got.sort((a, b) => span(a)[0] - span(b)[0]);
+}
+/** 판들: 3장 → 4장 → 놓을 수 있는 만큼 모두(겹치는 짝은 하나씩). 크기가 같아지는 판은 뺀다. 각 판 = 맞는 차례의 카드 id */
+export function orderRounds(b, lookup, r = Math.random) {
+  const cards = orderCards(b, lookup);
+  const most = pickApart(cards, Infinity, () => 0).length;
+  const sizes = [...new Set([3, 4, most].map((n) => Math.min(n, most)))].filter((n) => n >= 2);
+  return sizes.map((n) => pickApart(cards, n, r).map((c) => c.id));
+}
+
+// ---------- 골라 담기 ----------
+export const GAP = 100; // 오답은 맞는 카드들의 때와 100년 넘게 떨어져야(6살에게 몇십 년 차이는 '같은 옛날')
+export const MIN_WRONG = 2;
+
+/** 맞는 카드 */
+export function pickRight(b) {
+  if (b.kind === 'people') return b.mates.map(([p]) => p);
+  if (b.kind === 'same') return [...b.home, ...b.world];
+  return b.cards.slice();
+}
+/** 맞는 카드들의 때. 사람 묶음은 가운데 임금과 함께한 사람이 산 때 전부, 같은 때 묶음은 묶음의 때 */
+function periodOf(b, lookup) {
+  if (b.span) return b.span;
+  const ss = [b.hub, ...pickRight(b)].map((id) => span(lookup(id))).filter(Boolean);
+  return [Math.min(...ss.map((s) => s[0])), Math.max(...ss.map((s) => s[1]))];
+}
+const PAIR = { painters: 'musicians', musicians: 'painters' }; // 화가↔음악가는 때가 아니라 하는 일로 가른다
+
+/** 오답이 될 수 있는 카드(모은 카드에서만: 판의 카드가 모두 컬러여서 색으로 답이 보이지 않게) */
+export function pickWrongPool(b, lookup, colored, all) {
+  const mine = cardsOf(b);
+  const from = [...colored].filter((id) => !mine.includes(id)).map(lookup).filter(Boolean);
+  if (PAIR[b.id]) {
+    const other = cardsOf(all.find((x) => x.id === PAIR[b.id]));
+    return from.filter((c) => other.includes(c.id)).map((c) => c.id);
+  }
+  if (b.id === 'korea-relics') return from.filter((c) => c.type === 'place' && c.kind === 'built' && c.iso && c.iso !== 'KR').map((c) => c.id);
+  const [lo, hi] = periodOf(b, lookup);
+  const far = (c) => { const s = span(c); return s && (s[1] < lo - GAP || s[0] > hi + GAP); };
+  return from.filter((c) => (b.kind !== 'people' || c.type === 'person') && far(c)).map((c) => c.id);
+}
+
+/** 판들. 사람 묶음은 한 판(맞는 것 모두 + 오답 3), 나머지는 맞는 것 3 + 오답 2, 맞는 것 5 + 오답 3.
+ *  오답이 MIN_WRONG보다 적으면 { locked: true, need }: 'n장 더 모으면 열려요'. 각 판 = { right, wrong, cards(섞음) } */
+export function pickRounds(b, lookup, colored, all, r = Math.random) {
+  const right = pickRight(b);
+  const pool = pickWrongPool(b, lookup, colored, all);
+  if (pool.length < MIN_WRONG) return { locked: true, need: MIN_WRONG - pool.length };
+  const plan = b.kind === 'people' ? [[right.length, 3]] : [[3, 2], [5, 3]];
+  const rounds = plan.map(([nr, nw]) => {
+    const rr = shuffle(right, r).slice(0, Math.min(nr, right.length));
+    const ww = shuffle(pool, r).slice(0, Math.min(nw, pool.length));
+    return { right: rr, wrong: ww, cards: shuffle([...rr, ...ww], r) };
+  });
+  return { locked: false, rounds };
+}

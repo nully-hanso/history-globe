@@ -1,0 +1,79 @@
+// node app/play.test.mjs
+// 모음집 놀이의 화면 없는 부분(app/play.js): 겹치는 카드 거르기, 오답 고르기, 판 만들기
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { BUNDLES, cardsOf } from './bundledata.js';
+import { PLAY_OF, playOf, isOpen, parsePlay, orderCards, orderClashes, orderRounds, pickRight, pickWrongPool, pickRounds, GAP } from './play.js';
+
+const raw = JSON.parse(readFileSync(new URL('../data/cards.json', import.meta.url), 'utf8'));
+const by = new Map(raw.cards.map((c) => [c.id, c]));
+const lookup = (id) => by.get(id);
+const B = (id) => BUNDLES.find((b) => b.id === id);
+const everything = new Set(by.keys()); // 다 모은 아이(연습 모드와 같다)
+let seed = 7;
+const r = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const sp = (id) => { const w = by.get(id).when; return [w.from, w.to ?? w.from]; };
+
+// 묶음마다 놀이 하나. 사건 → 차례, 사람·같은 때·유물·화가·음악가 → 골라 담기. 나머지는 없음
+for (const id of Object.keys(PLAY_OF)) assert.ok(B(id), `${id} 묶음이 없음`);
+for (const b of BUNDLES) {
+  if (b.kind === 'flow') assert.equal(playOf(b), 'order', b.id);
+  if (b.kind === 'people' || b.kind === 'same') assert.equal(playOf(b), 'pick', b.id);
+}
+for (const id of ['korea-line', 'joseon-kings', 'to-space', 'letters-books', 'nature']) assert.equal(playOf(B(id)), null, id);
+
+// 다 모으면 열림, 연습 주소
+const imjin = B('imjin');
+assert.equal(isOpen(imjin, new Set()), false);
+assert.equal(isOpen(imjin, new Set(cardsOf(imjin).slice(1))), false);
+assert.equal(isOpen(imjin, new Set(cardsOf(imjin))), true);
+assert.equal(isOpen(imjin, new Set(), true), true);
+assert.deepEqual(parsePlay('?play=sejong'), { id: 'sejong', practice: true });
+assert.equal(parsePlay('?play=nature'), null);
+assert.equal(parsePlay(''), null);
+
+// ----- 차례로 놓기 -----
+assert.ok(!orderCards(imjin, lookup).some((c) => c.id === 'e-imjin-1592'), "'임진왜란'은 다른 카드를 품어 빠진다");
+assert.deepEqual(orderClashes(orderCards(imjin, lookup)), [['e-hansando-1592', 'e-jinju-1592']]);
+const SIZES = { imjin: [3, 4], 'samguk-unification': [3, 4], 'goryeo-defenders': [3, 4, 5], independence: [3, 4, 6] };
+for (const [id, sizes] of Object.entries(SIZES)) {
+  for (let k = 0; k < 50; k++) {
+    const rounds = orderRounds(B(id), lookup, r);
+    assert.deepEqual(rounds.map((x) => x.length), sizes, id);
+    for (const ids of rounds) {
+      for (let i = 1; i < ids.length; i++) assert.ok(sp(ids[i - 1])[1] < sp(ids[i])[0], `${id}: ${ids[i - 1]}·${ids[i]} 차례가 하나로 안 정해짐`);
+      assert.ok(ids.every((x) => by.get(x).type !== 'person'), id);
+    }
+  }
+}
+
+// ----- 골라 담기 -----
+const sejong = B('sejong');
+assert.deepEqual(pickRight(sejong), ['p-jang-yeongsil', 'p-sin-sukju', 'p-i-cheon', 'p-bak-yeon']);
+const sp1 = pickWrongPool(sejong, lookup, everything, BUNDLES);
+for (const bad of ['p-hwang-hui', 'p-maeng-sasaeng', 'p-gim-siseup', 'p-sejo', 'p-i-sunsin', 'p-sejong']) assert.ok(!sp1.includes(bad), `세종 묶음 오답에 ${bad}`);
+assert.ok(sp1.includes('p-jeong-yakyong'));
+const jp = pickWrongPool(B('jeongjo'), lookup, everything, BUNDLES);
+for (const bad of ['p-an-junggeun', 'p-bak-jiwon', 'p-sin-yunbok', 'p-jang-yeongsil']) assert.ok(!jp.includes(bad), `정조 묶음 오답에 ${bad}`);
+assert.ok(jp.includes('p-i-sunsin'));
+// 모든 골라 담기 묶음: 오답은 맞는 카드가 아니고, 때로 가르는 묶음은 GAP년 넘게 떨어진다
+for (const b of BUNDLES.filter((x) => playOf(x) === 'pick')) {
+  const pool = pickWrongPool(b, lookup, everything, BUNDLES);
+  assert.ok(pool.length >= 2, `${b.id}: 오답 후보 ${pool.length}`);
+  for (const id of pool) assert.ok(!cardsOf(b).includes(id), `${b.id}: ${id}`);
+  if (b.kind === 'same') for (const id of pool) { const s = sp(id); assert.ok(s[1] < b.span[0] - GAP || s[0] > b.span[1] + GAP, `${b.id}: ${id}`); }
+}
+assert.ok(pickWrongPool(B('korea-relics'), lookup, everything, BUNDLES).every((id) => by.get(id).type === 'place' && by.get(id).iso !== 'KR'));
+assert.ok(pickWrongPool(B('painters'), lookup, everything, BUNDLES).every((id) => cardsOf(B('musicians')).includes(id)));
+// 오답은 모은 카드에서만, 2장보다 적으면 잠김
+assert.deepEqual(pickRounds(sejong, lookup, new Set(cardsOf(sejong)), BUNDLES), { locked: true, need: 2 });
+assert.deepEqual(pickRounds(sejong, lookup, new Set([...cardsOf(sejong), 'p-jeong-yakyong']), BUNDLES), { locked: true, need: 1 });
+const two = pickRounds(sejong, lookup, new Set([...cardsOf(sejong), 'p-jeong-yakyong', 'p-gim-hongdo']), BUNDLES, r);
+assert.equal(two.locked, false);
+assert.equal(two.rounds.length, 1, '사람 묶음은 한 판');
+assert.deepEqual([...two.rounds[0].right].sort(), [...pickRight(sejong)].sort());
+assert.deepEqual([...two.rounds[0].wrong].sort(), ['p-gim-hongdo', 'p-jeong-yakyong']);
+const g = pickRounds(B('goryeo-time'), lookup, everything, BUNDLES, r);
+assert.deepEqual(g.rounds.map((x) => [x.right.length, x.wrong.length]), [[3, 2], [5, 3]]);
+for (const x of g.rounds) assert.equal(new Set(x.cards).size, x.cards.length);
+console.log('play ok');
