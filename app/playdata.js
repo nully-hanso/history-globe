@@ -1,7 +1,7 @@
 // 모음집 놀이(2026-12-23 부모 승인): 다 모은 묶음마다 놀이 하나.
 // - 차례로 놓기(order): 사건 묶음. 그림·이름만 보고 일어난 차례대로 놓는다
 // - 골라 담기(pick): 사람·같은 때·유물·화가·음악가 묶음. 섞인 카드에서 맞는 것을 담는다
-// 화면 없는 부분만(겹치는 카드 거르기, 오답 고르기, 판 만들기). 순수 함수: 시험 node app/play.test.mjs
+// 화면(app/play.js)이 쓰는 자료와 판 만들기. 순수 함수: 시험 node app/playdata.test.mjs
 // 카드는 lookup(id) → 카드, 모은 카드는 Set(id). 무작위는 r()(0~1)로 받는다.
 import { cardsOf } from './bundledata.js';
 
@@ -13,6 +13,19 @@ export const PLAY_OF = {
   'korea-relics': 'pick', painters: 'pick', musicians: 'pick',
 };
 export const playOf = (b) => (b && PLAY_OF[b.id]) || null;
+
+/** 골라 담기의 물음 한 줄과 물음 그림(카드 id, 'korea' = 우리나라 땅 모양, null = Flow 그림이 올 때까지 글만) */
+export const ASK = {
+  sejong: ['세종과 함께 일한 사람', 'p-sejong'],
+  jeongjo: ['정조와 함께 일한 사람', 'p-jeongjo'],
+  'samguk-time': ['삼국이 있던 때', 'n-goguryeo'],
+  'goryeo-time': ['고려가 있던 때', 'n-goryeo'],
+  'sejong-time': ['세종이 살던 때', 'p-sejong'],
+  'jeongjo-time': ['정조가 살던 때', 'p-jeongjo'],
+  'korea-relics': ['우리나라 유물', 'korea'],
+  painters: ['그림을 그린 사람', null],
+  musicians: ['음악을 만든 사람', null],
+};
 
 /** 다 모으면 열린다(판 1도 먼저 열지 않음). 연습(practice)이면 늘 열림 */
 export const isOpen = (b, colored, practice = false) => practice || cardsOf(b).every((id) => colored.has(id));
@@ -102,16 +115,23 @@ export function pickWrongPool(b, lookup, colored, all) {
   return from.filter((c) => (b.kind !== 'people' || c.type === 'person') && far(c)).map((c) => c.id);
 }
 
+export const CROWD = 7; // 카드가 이만큼 이상인 판은 폰에서 칸이 좁아, 이름이 두 줄 안에 드는 카드만(세 줄이면 아래 그림과 겹침)
+
 /** 판들. 사람 묶음은 한 판(맞는 것 모두 + 오답 3), 나머지는 맞는 것 3 + 오답 2, 맞는 것 5 + 오답 3.
- *  오답이 MIN_WRONG보다 적으면 { locked: true, need }: 'n장 더 모으면 열려요'. 각 판 = { right, wrong, cards(섞음) } */
-export function pickRounds(b, lookup, colored, all, r = Math.random) {
+ *  오답이 MIN_WRONG보다 적으면 { locked: true, need }: 'n장 더 모으면 열려요'. 각 판 = { right, wrong, cards(섞음) }
+ *  fits(card): 화면이 재어 주는 '이름이 두 줄 안에 드나'. CROWD장 이상인 판에서 맞지 않는 카드는 뒤로 미뤄 덜 쓴다 */
+export function pickRounds(b, lookup, colored, all, r = Math.random, fits = () => true) {
   const right = pickRight(b);
   const pool = pickWrongPool(b, lookup, colored, all);
   if (pool.length < MIN_WRONG) return { locked: true, need: MIN_WRONG - pool.length };
   const plan = b.kind === 'people' ? [[right.length, 3]] : [[3, 2], [5, 3]];
   const rounds = plan.map(([nr, nw]) => {
-    const rr = shuffle(right, r).slice(0, Math.min(nr, right.length));
-    const ww = shuffle(pool, r).slice(0, Math.min(nw, pool.length));
+    // 좁은 판: 맞는 이름 먼저. 오답은 두 줄에 드는 것만(모자라도 MIN_WRONG까지는 채움)
+    const tight = nr + nw >= CROWD;
+    const first = (ids) => (tight ? [...ids.filter((id) => fits(lookup(id))), ...ids.filter((id) => !fits(lookup(id)))] : ids);
+    const rr = first(shuffle(right, r)).slice(0, Math.min(nr, right.length));
+    const okw = tight ? pool.filter((id) => fits(lookup(id))) : pool;
+    const ww = first(shuffle(okw.length >= MIN_WRONG ? okw : pool, r)).slice(0, Math.min(nw, pool.length));
     return { right: rr, wrong: ww, cards: shuffle([...rr, ...ww], r) };
   });
   return { locked: false, rounds };

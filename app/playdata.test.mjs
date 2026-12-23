@@ -1,9 +1,9 @@
-// node app/play.test.mjs
-// 모음집 놀이의 화면 없는 부분(app/play.js): 겹치는 카드 거르기, 오답 고르기, 판 만들기
+// node app/playdata.test.mjs
+// 모음집 놀이의 화면 없는 부분(app/playdata.js): 겹치는 카드 거르기, 오답 고르기, 판 만들기
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { BUNDLES, cardsOf } from './bundledata.js';
-import { PLAY_OF, playOf, isOpen, parsePlay, orderCards, orderClashes, orderRounds, pickRight, pickWrongPool, pickRounds, GAP } from './play.js';
+import { PLAY_OF, playOf, isOpen, parsePlay, orderCards, orderClashes, orderRounds, pickRight, pickWrongPool, pickRounds, GAP, ASK, CROWD } from './playdata.js';
 
 const raw = JSON.parse(readFileSync(new URL('../data/cards.json', import.meta.url), 'utf8'));
 const by = new Map(raw.cards.map((c) => [c.id, c]));
@@ -76,4 +76,21 @@ assert.deepEqual([...two.rounds[0].wrong].sort(), ['p-gim-hongdo', 'p-jeong-yaky
 const g = pickRounds(B('goryeo-time'), lookup, everything, BUNDLES, r);
 assert.deepEqual(g.rounds.map((x) => [x.right.length, x.wrong.length]), [[3, 2], [5, 3]]);
 for (const x of g.rounds) assert.equal(new Set(x.cards).size, x.cards.length);
-console.log('play ok');
+// 물음: 골라 담기 묶음마다 한 줄, 그림은 있는 카드
+for (const b of BUNDLES.filter((x) => playOf(x) === 'pick')) {
+  assert.ok(ASK[b.id]?.[0], `${b.id}: 물음이 없음`);
+  const hub = ASK[b.id][1];
+  assert.ok(hub === null || hub === 'korea' || by.get(hub)?.reviewed, `${b.id}: 물음 그림 ${hub}`);
+}
+// 좁은 판(CROWD장 이상): 이름이 두 줄을 넘는 카드는 맞는 카드가 모자랄 때만 쓰고, 오답에는 안 씀
+const short = (c) => c.name_ko.length <= 6; // 시험용: 화면은 실제 글자 폭을 잰다
+for (let k = 0; k < 30; k++) {
+  const x = pickRounds(B('goryeo-time'), lookup, everything, BUNDLES, r, short).rounds;
+  assert.ok(x[0].cards.length < CROWD);
+  const big = x[1];
+  assert.equal(big.cards.length, 8);
+  assert.ok(big.wrong.every((id) => short(by.get(id))), big.wrong.join());
+  const okRight = pickRight(B('goryeo-time')).filter((id) => short(by.get(id))).length;
+  assert.equal(big.right.filter((id) => short(by.get(id))).length, Math.min(5, okRight));
+}
+console.log('playdata ok');
