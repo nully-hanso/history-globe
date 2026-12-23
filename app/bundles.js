@@ -12,7 +12,7 @@ import { makeLinker } from './cardlinks.js';
 import { mainImage } from './cardbooklist.js';
 import { silhouetteSvg } from './nopic.js';
 import { loadNationMaps, nationMapOf, nationMapEl } from './nationmap.js';
-import { BUNDLES, KINDS, KOREA, bundleOf, cardsOf, onKorea, startText } from './bundledata.js';
+import { BUNDLES, KINDS, KOREA, bundleOf, cardsOf, flowFrame, startText } from './bundledata.js';
 
 const $ = (id) => document.getElementById(id);
 const SVG = 'http://www.w3.org/2000/svg';
@@ -36,6 +36,8 @@ function sv(tag, attrs) {
   return n;
 }
 const yearOf = (c) => startText(c.when && c.when.text);
+// 사람은 산 때(태어난 해만 쓰면 사건 해처럼 읽힘), 나라는 세운 해 없이 이름만(그때 있던 나라), 나머지는 시작 무렵
+const sameSub = (c) => (c.type === 'person' ? c.when.text.replace(/\(.*?\)/g, '').trim() : c.type === 'nation' ? null : yearOf(c));
 const lookup = (id) => { const c = byId.get(id); return c && c.reviewed ? c : null; };
 
 /** 카드 그림(없으면 나라 땅 지도 · 국기 · 사람 그림자) */
@@ -68,9 +70,22 @@ function cardBtn(id, cls, sub) {
 const gotOf = (b) => cardsOf(b).filter((id) => colored.has(id)).length;
 
 // ---------- 묶음 고르기 ----------
+// 종류별 줄. 묶음이 하나·둘뿐인 종류(계보·함께한 사람들)는 한 줄에 나란히 놓아 썰렁하지 않게
 function renderHome(main) {
-  const list = el('div', 'bd-shelf');
-  for (const b of BUNDLES) {
+  const list = el('div', 'bd-shelf scroll');
+  for (const kind of Object.keys(KINDS)) {
+    const mine = BUNDLES.filter((b) => b.kind === kind);
+    if (!mine.length) continue;
+    const group = el('section', `bd-group${mine.length < 3 ? ' few' : ''}`);
+    const row = el('div', 'bd-row');
+    group.append(el('h2', 'bd-groupname', KINDS[kind]), row);
+    list.append(group);
+    enableDragScroll(row);
+    for (const b of mine) row.append(bundleBtn(b));
+  }
+  main.append(list);
+}
+function bundleBtn(b) {
     const a = el('button', 'bd-bundle');
     a.type = 'button';
     const fan = el('span', 'bd-fan');
@@ -79,19 +94,22 @@ function renderHome(main) {
       p.classList.toggle('colored', colored.has(id));
       fan.append(p);
     }
-    a.append(fan, el('span', 'bd-kind', KINDS[b.kind]), el('span', 'bd-title', b.name), el('span', 'bd-sub', `${gotOf(b)} / ${cardsOf(b).length}`));
+    a.append(fan, el('span', 'bd-title', b.name), el('span', 'bd-sub', `${gotOf(b)} / ${cardsOf(b).length}`));
     a.addEventListener('click', () => go(b.id));
-    list.append(a);
-  }
-  main.append(list);
+    return a;
 }
 
 // ---------- 사건의 흐름: 지도 + 카드 줄 + 해 ----------
 function renderFlow(main, b) {
   const wrap = el('div', 'bd-flow');
   const map = sv('svg', { class: 'bd-map', viewBox: `0 0 ${KOREA.w} ${KOREA.h}`, 'aria-hidden': 'true' });
-  map.append(sv('path', { d: KOREA.d, class: 'bd-land' }));
-  const pts = b.cards.map((id) => { const w = lookup(id).where; return onKorea(w.lat, w.lng); });
+  const frame = flowFrame(b.cards.map((id) => lookup(id).where));
+  if (frame.wide) { // 하얼빈·상하이처럼 한반도 밖: 지구본 바탕 그림을 깔고 한반도 테두리를 겹친다
+    map.classList.add('wide');
+    map.append(sv('image', { href: versioned('data/relief_toy.webp'), ...frame.image, preserveAspectRatio: 'none', class: 'bd-relief' }));
+    map.append(sv('path', { d: KOREA.d, class: 'bd-land', transform: frame.korea }));
+  } else map.append(sv('path', { d: KOREA.d, class: 'bd-land' }));
+  const pts = b.cards.map((id) => frame.at(lookup(id).where));
   const trail = sv('polyline', { class: 'bd-trail', points: '' });
   const pins = pts.map(([x, y]) => sv('circle', { cx: x, cy: y, r: 11, class: 'bd-pin' }));
   const here = sv('g', { class: 'bd-here' });
@@ -264,8 +282,9 @@ function renderPeople(main, b) {
 function renderTheme(main, b) {
   const grid = el('div', 'bd-grid scroll');
   if (b.cards.length > 12) grid.classList.add('many');
+  else if (b.cards.length <= 8) { grid.classList.add('few'); grid.style.setProperty('--cols', Math.ceil(b.cards.length / 2)); } // 6장은 3+3, 8장은 4+4(한 장만 남는 줄이 없게)
   b.cards.forEach((id, i) => {
-    const n = cardBtn(id, 'cell', b.numbered ? null : yearOf(lookup(id)));
+    const n = cardBtn(id, 'cell', b.numbered ? null : sameSub(lookup(id)) || yearOf(lookup(id)));
     if (b.numbered) n.querySelector('.bd-name').prepend(el('i', 'bd-num', String(i + 1)));
     n.addEventListener('click', () => open(id));
     grid.append(n);
@@ -278,8 +297,6 @@ function renderTheme(main, b) {
 // 지도는 지구본 바탕 그림(정거원통)에서 모든 자리를 담는 칸만 잘라 쓴다(점은 % 자리라 크기가 바뀌어도 그대로).
 const REGIONS = ['유럽', '아프리카·서아시아', '아시아', '아메리카'];
 const regionOfPlace = (w) => (w.lng < -30 ? '아메리카' : w.lng >= 60 ? '아시아' : w.lat >= 35 ? '유럽' : '아프리카·서아시아');
-// 사람은 산 때(태어난 해만 쓰면 사건 해처럼 읽힘), 나라는 세운 해 없이 이름만(그때 있던 나라), 나머지는 시작 무렵
-const sameSub = (c) => (c.type === 'person' ? c.when.text.replace(/\(.*?\)/g, '').trim() : c.type === 'nation' ? null : yearOf(c));
 function renderSame(main, b) {
   const wrap = el('div', 'bd-same');
   const home = el('div', 'bd-samehome');
@@ -345,7 +362,7 @@ function renderSame(main, b) {
     p.append(el('b', null, c.name_ko), c.when.text);
     words.append(p);
     if (b.met[id]) words.append(el('p', 'bd-met', b.met[id]));
-    else if (!it.home) { const k = lookup(b.home[0]).name_ko; words.append(el('p', null, `${k}${josa(k, '과', '와')} 같은 때예요`)); }
+    else if (!it.home) { const k = b.who || lookup(b.home[0]).name_ko; words.append(el('p', null, `${k}${josa(k, '과', '와')} 같은 때예요`)); }
     const go2 = el('button', 'tt-btn tt-go', `${c.name_ko} 카드`);
     go2.type = 'button';
     go2.addEventListener('click', () => open(id));

@@ -30,19 +30,20 @@
 .bd-year { font-size: 15px; color: var(--hg-on-night-soft); line-height: 1.1; text-align: center; }
 
 /* ---- 묶음 고르기 ---- */
-.bd-shelf {
-  height: 100%; overflow-y: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--tt-s3) var(--tt-s4);
-  align-content: space-evenly; justify-items: center;
-}
+.bd-shelf { height: 100%; overflow-y: auto; scrollbar-width: none; padding-top: var(--tt-s2); display: flex; flex-wrap: wrap; align-content: flex-start; gap: var(--tt-s3) var(--tt-s6); }
+.bd-group { flex: 1 1 100%; min-width: 0; }
+.bd-group.few { flex: 0 1 auto; } /* 계보·함께한 사람들은 한 줄에 나란히 */
+.bd-groupname { margin: 0 0 var(--tt-s1); font-size: var(--tt-t1); font-weight: 400; color: var(--hg-on-night-soft); }
+.bd-row { display: flex; gap: var(--tt-s3); overflow-x: auto; scrollbar-width: none; }
+.bd-row .bd-bundle { flex: none; }
 .bd-bundle { display: flex; flex-direction: column; align-items: center; }
-.bd-fan { --cw: clamp(96px, 11.5vw, 146px); position: relative; display: block; width: calc(var(--cw) * 2.3); height: calc(var(--cw) * 1.64); } /* 기운 옆 장 모서리가 이름에 닿지 않게 */
+.bd-fan { --cw: clamp(76px, 12vh, 120px); position: relative; display: block; width: calc(var(--cw) * 2.3); height: calc(var(--cw) * 1.64); } /* 기운 옆 장 모서리가 이름에 닿지 않게 */
 .bd-fan .bd-pic { position: absolute; left: calc(50% - var(--cw) / 2); top: 6%; width: var(--cw); transform-origin: 50% 130%; transition: transform .35s var(--hg-ease); }
 .bd-fan .bd-pic:nth-child(1) { transform: rotate(-17deg); }
 .bd-fan .bd-pic:nth-child(2) { transform: rotate(17deg); }
 .bd-fan .bd-pic:nth-child(3) { transform: translateY(-3%); }
 .bd-bundle:active .bd-pic:nth-child(1) { transform: rotate(-22deg); }
 .bd-bundle:active .bd-pic:nth-child(2) { transform: rotate(22deg); }
-.bd-kind { font-size: var(--tt-t1); color: var(--hg-on-night-soft); }
 .bd-title { font-size: var(--tt-t2); line-height: 1.25; word-break: keep-all; }
 .bd-sub { font: 500 16px/1.3 var(--hg-f-num); color: var(--hg-on-night-soft); }
 
@@ -53,6 +54,8 @@
 .bd-trail { fill: none; stroke: var(--hg-ju); stroke-width: 5; stroke-dasharray: 2 13; stroke-linecap: round; opacity: .8; }
 .bd-pin { fill: var(--hg-on-night-faint); }
 .bd-pin.past { fill: var(--hg-paper); }
+.bd-map.wide { overflow: hidden; border-radius: 12px; }
+.bd-map.wide .bd-land { fill: none; stroke: var(--hg-night-0); stroke-width: 2.5; opacity: .5; } /* 넓은 지도: 바탕 그림 위에 한반도 테두리만 */
 .bd-here { transition: transform .5s var(--hg-ease); }
 .bd-halo { fill: var(--hg-ju); opacity: .28; }
 .bd-dot { fill: var(--hg-ju); stroke: var(--hg-night-0); stroke-width: 5; }
@@ -141,16 +144,14 @@
 .made .bd-pic { width: var(--cw); aspect-ratio: 1; }
 
 /* ---- 테마 ---- */
-.bd-grid { height: 100%; overflow-y: auto; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--tt-s2); justify-items: center; align-content: space-evenly; --cw: min(150px, 24vh); }
+.bd-grid { height: 100%; overflow-y: auto; display: grid; grid-template-columns: repeat(var(--cols, 5), minmax(0, 1fr)); gap: var(--tt-s2); justify-items: center; align-content: space-evenly; --cw: min(150px, 24vh); }
 .bd-grid.many { grid-template-columns: repeat(9, minmax(0, 1fr)); --cw: min(106px, 19vh); }
+.bd-grid.few { --cw: min(190px, 28vh); } /* 여덟 장까지는 크게 */
 .bd-num { font: 500 .85em/1 var(--hg-f-num); color: var(--hg-ju); margin-right: .35em; }
 
 @media (max-width: 1000px) {
-  .bd-shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .bd-shelf > :last-child:nth-child(odd) { grid-column: 1 / -1; }
-  .bd-fan { --cw: clamp(74px, 17vw, 150px); }
   .bd-grid.many { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); }
-  .bd-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .bd-grid { grid-template-columns: repeat(var(--cols, auto-fill), minmax(150px, 1fr)); }
 }
 /* 세로(iPad 세로·폰): 지도는 위, 계보는 위에서 아래로, 사람들은 가운데 사람 아래로 */
 @media (orientation: portrait) {
@@ -168,6 +169,7 @@
   .bd-same { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; }
   .bd-samehome { grid-template-columns: repeat(4, auto); justify-content: center; padding: 0 0 var(--tt-s2); border-right: 0; border-bottom: 2px solid var(--hg-night-line-strong); }
   .bd-samehome .bd-card { --cw: clamp(76px, 10vh, 120px); }
+  .bd-grid.few { --cw: min(170px, 19vw); }
 }
 @media (max-width: 600px) and (orientation: portrait) {
   .bdapp { bottom: var(--snav-h); padding-bottom: var(--tt-s2); } /* 아래 탭 막대 위까지만 */
@@ -175,7 +177,7 @@
   .bdtop { flex-wrap: wrap; }
   .bdtop h1 { font-size: var(--tt-t2); }
   .bdnote, .bdtop .home-btn + .home-btn { display: none; }
-  .bd-grid, .bd-grid.many { grid-template-columns: repeat(3, minmax(0, 1fr)); --cw: 27vw; align-content: start; }
+  .bd-grid, .bd-grid.many, .bd-grid.few { grid-template-columns: repeat(3, minmax(0, 1fr)); --cw: 27vw; align-content: start; }
   .bd-why { width: 120px; font-size: var(--tt-t1); }
   .bd-step { min-width: 48px; font-size: 14px; }
   .bd-board { row-gap: 6px; }
@@ -185,6 +187,8 @@
   .bd-say { flex-direction: column; align-items: stretch; gap: var(--tt-s2); min-height: 0; padding-top: var(--tt-s1); }
   .bd-words p { font-size: 15px; line-height: 1.4; }
   .bd-mateside { flex-basis: 190px; }
+  .bd-group.few { flex-basis: 100%; }
+  .bd-fan { --cw: 21vw; }
   .bd-samehome { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--tt-s1); } /* 넷이 한눈에(잘리지 않게) */
   .bd-samehome .bd-card { --cw: min(19vw, 80px); width: 100%; }
   .bd-samehome .bd-name { font-size: 13px; }
