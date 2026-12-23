@@ -447,7 +447,7 @@ function playNow(b, p) {
   const [ask, hub] = ASK[b.id] || [];
   const make = (fits) => (p.kind === 'order' ? orderRounds(b, lookup, Math.random, fits) : pickRounds(b, lookup, p.pr ? allIds() : colored, BUNDLES, Math.random, fits).rounds);
   startPlay({ kind: p.kind, ask, hub, make }, {
-    name: b.name, lookup, pic, yearOf, story: (rounds) => storyOf(b, rounds),
+    name: b.name, lookup, pic, yearOf: (c) => (c.type === 'person' ? sameSub(c) : yearOf(c)), story: (rounds) => storyOf(b, rounds),
     fan: () => { const f = bundleBtn(b).querySelector('.bd-fan'); f.querySelector('.pl-stamp')?.remove(); return f; },
     onDone: () => {
       if (p.pr) return;

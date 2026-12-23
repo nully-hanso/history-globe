@@ -126,6 +126,11 @@
   .pl-big > .bd-pic { --cw: min(420px, 44cqh, 70cqw); }
   .pl-words { min-height: 190px; }
 }
+/* iPad 세로: 잠긴 단추는 남은 카드 칸을 글 아래에 둔다. 옆에 두면 탭이 둘째 줄로 밀린다 */
+@media (min-width: 601px) and (orientation: portrait) {
+  .bd-play.locked { display: grid; grid-template-columns: auto auto; align-content: center; gap: 6px var(--tt-s2); }
+  .bd-play.locked .pl-art { grid-row: 1 / 3; }
+}
 /* 폰 세로 */
 @media (max-width: 600px) and (orientation: portrait) {
   .pl { gap: var(--tt-s1); padding-bottom: max(var(--safe-b), 12px); }
