@@ -12,6 +12,11 @@
 .bdtop .snav { margin-left: auto; }
 .bdgot:not(:empty) + .snav { margin-left: var(--tt-s2); }
 #bdmain { flex: 1; min-height: 0; position: relative; }
+/* 틈틈의 세계 문(kids-hub/shared/tt.js, 떠 있는 64px): 첫 화면은 머리줄이 문만큼 비켜 서고(style.css의 .cbtop과 같은 방법), 묶음 안에서는 문을 숨기고 그 자리에 뒤로 단추 */
+.bdbody { --tt-home-x: 16px; } /* .bdapp 왼쪽 여백과 같은 자리 */
+.bdtop { padding-left: var(--tt-home-w, 0px); min-height: calc(var(--tt-home-w, 12px) - 12px); }
+.bd-in .bdtop { padding-left: 0; }
+.bd-in .tt-home { display: none; }
 #bdback { margin-left: calc(-1 * var(--tt-s2)); } /* 테두리가 없으니 화살표가 화면 왼쪽 줄에 맞게 */
 .bd-flow, .bd-line, .bd-same, .bd-people, .bd-grid { box-sizing: border-box; padding-top: var(--tt-s2); }
 
@@ -225,11 +230,11 @@
   .bd-groupname { font-size: var(--tt-t2); }
   .bd-same { display: block; margin: 0 calc(-1 * var(--tt-s1)); padding: var(--tt-s2) var(--tt-s1) 0; overflow-x: hidden; overflow-y: auto; scrollbar-width: none; } /* 한 번에 굴리고, 고른 카드 글만 아래에 붙는다 */
   .bd-samehome { display: flex; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; margin: 0 calc(-1 * var(--tt-s1)) var(--tt-s3); padding: var(--tt-s1); }
-  .bd-samehome .bd-card { --cw: 27vw; flex: none; }
+  .bd-samehome .bd-card { --cw: 25vw; flex: none; } /* 넷째 카드가 3분의 1쯤 보이게(더 있다는 표시) */
   .bd-sameside { overflow: visible; }
   .bd-same .bd-say { position: sticky; bottom: 0; z-index: 3; margin-top: var(--tt-s3); background: var(--hg-night-0); }
-  .bd-card.same { scroll-margin: 144px 0 190px; } /* 위에 붙는 지도 · 아래에 붙는 글 칸 */
+  .bd-card.same { scroll-margin: var(--tt-s2) 0 190px; } /* 아래에 붙는 글 칸 */
   .bd-region .bd-card { --cw: 25vw; }
-  .bd-samemap { --mh: 120px; }
+  .bd-samemap { --mh: 120px; position: relative; } /* 폰은 붙지 않고 카드와 같이 밀린다(붙으면 밀 때 카드가 지도 밑으로 들어갔다) */
 }
 @media (prefers-reduced-motion: reduce) { .bd-here, .bd-track .bd-card, .bd-fan .bd-pic { transition: none; } }

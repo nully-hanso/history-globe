@@ -399,6 +399,7 @@ function render() {
   main.replaceChildren();
   $('bdback').hidden = !now;
   $('bdhome').hidden = !!now;
+  document.body.classList.toggle('bd-in', !!now); // 묶음 안: 틈틈의 세계 문을 숨기고 그 자리에 뒤로(bundles.css)
   $('bdname').textContent = now ? now.name : '카드 모음집';
   $('bdnote').textContent = now ? now.sub : '';
   showGot();
