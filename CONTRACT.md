@@ -82,7 +82,7 @@ feature.properties:
 - `kind`: `"built"`(지은 것: year·yearText·era) 또는 `"nature"`(자연: year·yearText·era는 null, 대신 `fact`).
 - `region`: config.js CONTINENTS id. 남·동남아시아는 `east-asia`, 튀르키예·이란·이라크는 `middle-east`, 이집트는 `africa`.
 - `year`는 정렬·'몇 년 전' 계산용. 정확한 해가 없으면 대표값을 쓰고 `yearBasis`에 밝힌다. `iso`는 여러 나라에 걸치면 하나만, 없으면 `null`.
-- `reviewed: false`면 부모 검토 전. 검토는 review.html(랜드마크 칸)에서 한다.
+- `reviewed: false`면 부모 검토 전. 확인은 관리자 화면(`admin.html`)에서 한다(아래 '확인 상태').
 
 ## content/eras.json (확대 막대 위 한국사 시대 띠)
 ```json
