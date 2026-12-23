@@ -3,20 +3,14 @@
 // 누르면 귤색 테두리 자리(다음 자리)로 가고, 끌면 원하는 자리로 간다. 놓은 카드를 누르면 되돌아온다.
 import { KOREA } from './bundledata.js';
 import { lineCap } from './playdata.js';
+import { versioned } from './config.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
 const icon = (id) => { const s = document.createElementNS(NS, 'svg'); s.setAttribute('class', 'tt-icon'); s.setAttribute('aria-hidden', 'true'); s.innerHTML = `<use href="/kids-hub/shared/icons.svg#i-${id}"/>`; return s; };
-/** 놀이 그림(놀이 단추와 도장이 같이 씀). Flow 그림이 올 때까지 자리만 비워 둔다(임시 그림은 배포본에 넣지 않음) */
-const ART = { order: '', pick: '' };
-export function art(kind, cls) {
-  const s = document.createElementNS(NS, 'svg');
-  s.setAttribute('viewBox', '0 0 64 64'); s.setAttribute('class', cls); s.setAttribute('aria-hidden', 'true');
-  s.innerHTML = ART[kind];
-  return s;
-}
-export function stamp(kind) { const n = el('span', 'pl-stamp'); n.append(art(kind, 'pl-art')); return n; }
+export function art(kind, cls) { const n = el('img', cls); n.src = versioned(`app/img/play/stamp-${kind}.webp`); n.alt = ''; n.draggable = false; return n; }
+export const stamp = (kind) => art(kind, 'pl-stamp');
 const shuffle = (a) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 
 /** play: { kind, ask, hub, make(fits) → 판들 }. 차례 판 = 바른 차례의 id, 골라 담기 판 = { right, cards }
@@ -142,6 +136,7 @@ export function startPlay(play, h) {
     if (!order && play.hub) {
       const hub = el('div', 'pl-hub');
       if (play.hub === 'korea') hub.innerHTML = `<svg viewBox="0 0 ${KOREA.w} ${KOREA.h}" aria-hidden="true"><path d="${KOREA.d}"/></svg>`;
+      else if (play.hub.endsWith('.webp')) { const p = el('span', 'bd-pic colored'), i = el('img'); i.src = versioned(play.hub); i.alt = ''; p.append(i); hub.append(p); }
       else { const p = h.pic(h.lookup(play.hub), false); p.classList.add('colored'); hub.append(p); }
       place.append(hub);
     }

@@ -1,7 +1,7 @@
 // node app/playdata.test.mjs
 // 모음집 놀이의 화면 없는 부분(app/playdata.js): 겹치는 카드 거르기, 오답 고르기, 판 만들기
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { BUNDLES, cardsOf } from './bundledata.js';
 import { PLAY_OF, playOf, isOpen, parsePlay, orderCards, orderClashes, orderRounds, pickRight, pickWrongPool, pickRounds, GAP, ASK, CROWD } from './playdata.js';
 
@@ -79,7 +79,7 @@ for (const x of g.rounds) assert.equal(new Set(x.cards).size, x.cards.length);
 for (const b of BUNDLES.filter((x) => playOf(x) === 'pick')) {
   assert.ok(ASK[b.id]?.[0], `${b.id}: 물음이 없음`);
   const hub = ASK[b.id][1];
-  assert.ok(hub === null || by.get(hub)?.reviewed, `${b.id}: 물음 그림 ${hub}`);
+  assert.ok(hub === null || by.get(hub)?.reviewed || (/^app\/img\/play\/[a-z-]+\.webp$/.test(hub) && existsSync(new URL(`../${hub}`, import.meta.url))), `${b.id}: 물음 그림 ${hub}`);
 }
 // 좁은 판(CROWD장 이상): 판의 이름이 모두 칸에 들 때만 8장, 아니면 장수를 줄인다
 const short = (c, m) => (m >= CROWD ? c.name_ko.length <= 6 : true); // 시험용: 화면은 .pl-hole 폭으로 잰다
@@ -115,6 +115,9 @@ for (let k = 0; k < 30; k++) for (const x of pickRounds(B('sejong-time'), lookup
   assert.deepEqual(g.map((x) => [x.right.length, x.wrong.length]), [[3, 2], [4, 2]]);
   const s7 = pickRounds(sejong, lookup, everything, BUNDLES, r, (c, m) => m <= 6).rounds;
   assert.deepEqual(s7.map((x) => [x.right.length, x.wrong.length]), [[4, 2]], '사람 묶음은 오답을 줄여 6장');
+  // 6장 판에도 안 드는 맞는 이름(작은 폰의 '안토니오 비발디')이 많으면 4장 판까지 줄여 든 이름만 낸다
+  const wide = (c, m) => m <= 4 || c.name_ko.length <= 3;
+  for (let k = 0; k < 30; k++) for (const x of pickRounds(B('musicians'), lookup, everything, BUNDLES, r, wide).rounds) assert.ok(x.cards.every((id) => wide(by.get(id), x.cards.length)), x.cards.map((id) => by.get(id).name_ko).join());
 }
 // 차례 판: 바꿀 수 없는 긴 이름이 끼는 '모두' 판은 한 장 줄이고, 같은 크기가 된 판은 하나만(고려를 지킨 사람들 3·4·5 → 3·4)
 {

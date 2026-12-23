@@ -16,7 +16,7 @@ export const PLAY_OF = {
 // 같은 그림체의 다른 나라 유물 카드가 생기면 'korea-relics': 'pick'과 오답 규칙을 되살린다.
 export const playOf = (b) => (b && PLAY_OF[b.id]) || null;
 
-/** 골라 담기의 물음 한 줄과 물음 그림(카드 id, null = Flow 그림이 올 때까지 글만) */
+/** 골라 담기의 물음 한 줄과 물음 그림(카드 id, 또는 app/img/play의 Flow 그림 주소) */
 export const ASK = {
   sejong: ['세종과 함께 일한 사람', 'p-sejong'],
   jeongjo: ['정조와 함께 일한 사람', 'p-jeongjo'],
@@ -24,8 +24,8 @@ export const ASK = {
   'goryeo-time': ['고려가 있던 시기', 'n-goryeo'],
   'sejong-time': ['세종이 살던 시기', 'p-sejong'],
   'jeongjo-time': ['정조가 살던 시기', 'p-jeongjo'],
-  painters: ['그림을 그린 사람', null],
-  musicians: ['음악을 만든 사람', null],
+  painters: ['그림을 그린 사람', 'app/img/play/ask-painters.webp'],
+  musicians: ['음악을 만든 사람', 'app/img/play/ask-musicians.webp'],
 };
 
 /** 다 모으면 열린다(판 1도 먼저 열지 않음). 연습(practice)이면 늘 열림 */
@@ -146,7 +146,7 @@ export function pickRounds(b, lookup, colored, all, r = Math.random, fits = () =
   const pool = pickWrongPool(b, lookup, colored, all);
   if (pool.length < MIN_WRONG) return { locked: true, need: MIN_WRONG - pool.length };
   // 판마다 [맞는 것, 오답] 크기 후보를 큰 것부터. 이름이 칸에 다 들어가는 첫 크기를 쓴다(짧은 화면에서는 장수를 줄여 칸을 넓힌다)
-  const plan = b.kind === 'people' ? [[[right.length, 3], [right.length, 2]]] : [[[3, 2]], [[5, 3], [5, 2], [4, 2]]];
+  const plan = b.kind === 'people' ? [[[right.length, 3], [right.length, 2]]] : [[[3, 2], [2, 2]], [[5, 3], [5, 2], [4, 2], [3, 2], [2, 2]]];
   const sizeOf = ([nr, nw]) => [Math.min(nr, right.length), Math.min(nw, pool.length)];
   const roomy = (opt) => { const [nr, nw] = sizeOf(opt), m = nr + nw; return right.filter((id) => fits(lookup(id), m)).length >= nr && pool.filter((id) => fits(lookup(id), m)).length >= nw; };
   const rounds = plan.map((opts) => {

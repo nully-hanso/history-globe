@@ -86,10 +86,8 @@
 .pl-mini .past { opacity: .8; }
 .pl-mini .on { opacity: 1; transform: scale(1.25); margin: 0 6px; border-color: var(--hg-ju); }
 
-/* 도장(임시 그림) */
-.pl-stamp { position: absolute; display: grid; place-items: center; border-radius: 50%; color: var(--hg-paper); background: var(--hg-seal); box-shadow: inset 0 0 0 .22em var(--hg-seal), inset 0 0 0 .36em var(--hg-paper); font-size: calc(var(--cw) * .1); width: 6em; height: 6em; transform: rotate(-12deg); }
-.pl-stamp .pl-art { width: 66%; height: 66%; }
-.pl-art { fill: none; stroke: currentColor; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+/* 도장 */
+.pl-stamp { position: absolute; width: calc(var(--cw) * .6); aspect-ratio: 1; transform: rotate(-12deg); filter: drop-shadow(0 2px 4px #0006); }
 .bd-fan .pl-stamp { right: 2%; bottom: 2%; }
 .ended .pl-board { place-items: center; grid-template-rows: 1fr; }
 .pl-fan { --cw: min(230px, 34cqw); }
@@ -100,7 +98,8 @@
 .bd-play { margin-left: auto; display: flex; align-items: center; gap: var(--tt-s2); min-height: var(--tt-tap); padding: 0 var(--tt-s3); border: 0; border-radius: var(--tt-r-pill); background: var(--hg-ju); color: var(--hg-on-ju); font: 400 var(--tt-t2)/1 var(--tt-ko); cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
 .bd-play + .bdgot, .bd-play ~ .bdgot { display: none; }
 .bd-play + .snav, .bd-play ~ .snav { margin-left: 0; }
-.bd-play .pl-art { width: 36px; height: 36px; }
+.bd-play .pl-art { width: 48px; height: 48px; margin-left: -8px; }
+.bd-play.locked .pl-art { filter: grayscale(1); opacity: .55; }
 .bd-play .t { padding-top: var(--tt-lift); }
 .bd-play.locked { background: var(--hg-night-2); color: var(--hg-on-night-soft); }
 .bd-play:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
@@ -180,7 +179,8 @@
   .pl-fan { --cw: 128px; }
   .bd-play { flex-direction: column; justify-content: center; gap: 4px; width: 64px; padding: 0; border-radius: var(--tt-r-cell); }
   .bd-play .t { display: none; }
-  .bd-play.locked .pl-art { width: 28px; height: 28px; }
+  .bd-play .pl-art { width: 54px; height: 54px; margin: 0; }
+  .bd-play.locked .pl-art { width: 34px; height: 34px; }
   .bd-pips { grid-template-columns: repeat(var(--c), 6px); gap: 2px; } .bd-pips i { width: 6px; height: 8px; border-radius: 1.5px; }
 }
 @media (prefers-reduced-motion: reduce) { .pl *, .bd-card.want .bd-pic { animation: none !important; transition: none !important; } }
