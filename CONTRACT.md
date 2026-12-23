@@ -264,7 +264,7 @@ content/cards/heritage.json    세계유산 표시(카드 id → 등재 사실, 
 | `src` | 저장소 안 경로(webp). 밖 주소를 바로 걸지 않는다(사라지거나 막힌다). |
 | `main` | 카드 앞면·긁기에 쓰는 대표 이미지. `gallery` 용도 이미지가 있으면 그중 **정확히 1장** `true`. 갤러리 이미지가 없으면(색칠공부 그림만 있으면) 카드는 그림 없이 보인다. |
 | `kind` | `photo`(사진) · `portrait`(초상화·영정) · `artwork`(그 밖의 옛 그림·조각) · `relic`(유물·유적 사진) · `map`(지도) · `illustration`(우리가 만든 그림). |
-| `made`, `after` | 이미지를 만든 때. `after: true` = 그 사람·일보다 **나중에 만든 것**(상상해서 그린 영정, 후대 그림). 화면은 이 값으로 표시를 붙이지 않는다. 대신 그림 아래 출처 한 줄(`app/card.js` creditOf)에 `caption · made.text · credit`(credit이 "위키미디어 커먼스"뿐이면 `holder 소장`)을 쓴다. `kind: illustration`이고 `made.text`에 만든 도구(Flow·Higgsfield·나노바나나·생성·AI)가 적힌 것은 `caption · AI 생성 이미지`. 사람이 손으로 그린 illustration은 `made.text`에 도구 이름을 쓰지 않는다. 카드 앞면은 짧게(credit 빼고, CC BY 계열만 credit을 남김), 크게 보기·카드 도감은 전체. |
+| `made`, `after` | 이미지를 만든 때. `after: true` = 그 사람·일보다 **나중에 만든 것**(상상해서 그린 영정, 후대 그림). 화면은 이 값으로 표시를 붙이지 않는다. 대신 그림 아래 출처 한 줄(`app/card.js` creditOf)에 `caption · made.text · credit`(credit이 "위키미디어 커먼스"뿐이면 `holder 소장`)을 쓴다. `kind: illustration`이고 `made.text`에 만든 도구(Flow·Higgsfield·나노바나나·생성·AI)가 적힌 것은 `caption · AI 생성 이미지`. 사람이 손으로 그린 illustration은 `made.text`에 도구 이름을 쓰지 않는다. 카드 앞면은 짧게(credit 빼고, CC BY 계열·공공누리는 credit을 남김), 크게 보기·카드 도감은 전체. |
 | `card` | (선택) 그림 속 유물의 카드 id(`l-relic-…`). 있으면 그림 아래 이름이 그 카드로 가는 단추가 된다. |
 | `caption`, `holder` | 아이에게 보일 이름, 소장처(박물관 등). |
 | `source`, `license`, `credit` | 가져온 곳, 이용 조건(`public-domain`, `CC BY 4.0`, `CC BY-SA 4.0`, `공공누리 제1유형`~`제4유형`, `Attribution only`(커먼스 {{Attribution only license}}: 작가 표기만 하면 변형·상업 이용 가능, CC BY와 같은 수준), `own` 등 `tools/cards_lib.py`의 목록 안에서. 공공누리 제2·4유형과 NC는 상업적 이용 금지), 화면에 밝힐 말. 이용 조건을 확인하지 못한 이미지는 넣지 않는다. |

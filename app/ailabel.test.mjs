@@ -15,7 +15,7 @@ for (const im of ims) {
   assert.ok(!/나중에 그린/.test(full), im.src);
   if (isAi(im)) assert.ok(full.endsWith('AI 생성 이미지'), im.src);
   else assert.ok(!full.includes('AI 생성 이미지'), im.src);
-  if (/^CC BY/.test(im.license || '') && im.credit) assert.ok(short.includes(im.credit), `${im.src}: 카드에서 찍은 이·이용 조건이 빠짐`);
+  if (/^(CC BY|공공누리)/.test(im.license || '') && im.credit) assert.ok(short.includes(im.credit), `${im.src}: 카드에서 찍은 이·이용 조건이 빠짐`);
   assert.ok(short.length <= full.length, im.src);
 }
 // 예시
@@ -26,5 +26,6 @@ const photo = { caption: '울돌목', made: { text: '2017년 촬영' }, credit: 
 assert.equal(creditOf(photo, { short: true }), '울돌목 · 2017년 촬영 · Jangg8962 · CC BY-SA 4.0');
 assert.equal(creditOf({ caption: '세종', kind: 'illustration', made: { text: '한소쌤이 연필로 그린 그림' }, after: true }), '세종 · 한소쌤이 연필로 그린 그림');
 assert.equal(creditOf({ caption: '최영', kind: 'portrait', made: { text: '미확인' }, holder: '국가유산청', credit: '국가유산청 소장' }), '최영 · 국가유산청 소장');
+assert.equal(creditOf({ caption: '나정 숲', kind: 'photo', made: { text: '2015년 촬영' }, credit: '국가유산청 · 공공누리 제1유형', license: '공공누리 제1유형' }, { short: true }), '나정 숲 · 2015년 촬영 · 국가유산청 · 공공누리 제1유형');
 assert.equal(creditOf(null), '');
 console.log('credit ok', ill.length);

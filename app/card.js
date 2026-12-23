@@ -564,7 +564,7 @@ export const AI_MADE = /Flow|Higgsfield|나노바나나|생성|\bAI\b/i;
 export const isAi = (im) => !!im && im.kind === 'illustration' && AI_MADE.test((im.made && im.made.text) || '');
 
 /** 그림 출처 한 줄: 설명 · 만든 때와 만든 이(made.text) · 출처(찍은 이·이용 조건 또는 소장처). AI 그림은 설명 · AI 생성 이미지.
- *  short(카드 앞면, 두 줄까지): 출처는 빼되, 이름을 밝혀야 쓰는 그림(CC BY 계열)은 찍은 이·이용 조건을 남긴다. 전체는 크게 보기·카드 도감에 */
+ *  short(카드 앞면, 두 줄까지): 출처는 빼되, 출처를 밝혀야 쓰는 그림(CC BY 계열·공공누리)은 남긴다. 전체는 크게 보기·카드 도감에 */
 export function creditOf(im, { short = false } = {}) {
   if (!im) return '';
   if (isAi(im)) return [im.caption, 'AI 생성 이미지'].filter(Boolean).join(' · ');
@@ -573,7 +573,7 @@ export function creditOf(im, { short = false } = {}) {
   if (/^위키미디어 커먼스/.test(where) && holder) where = holder; // 올린 곳보다 소장처
   let made = (im.made && im.made.text) || '';
   if (made === '미확인' || (where && where.includes(made))) made = '';
-  const mustName = /^(CC BY|Attribution)/.test(im.license || '');
+  const mustName = /^(CC BY|Attribution|공공누리)/.test(im.license || ''); // 출처를 밝혀야 쓰는 그림. CC0·public-domain만 뺄 수 있다
   return [im.caption, made, short && !mustName ? '' : where].filter(Boolean).join(' · ');
 }
 
