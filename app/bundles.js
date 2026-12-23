@@ -76,7 +76,7 @@ const gotOf = (b) => cardsOf(b).filter((id) => colored.has(id)).length;
 // ---------- 묶음 고르기 ----------
 // 처음엔 모든 묶음이 종류 구분 없이 이어진다. 종류 단추를 누르면 그 종류만, 다시 누르면 모두.
 // 묶음을 보고 돌아와도 고른 종류와 보던 자리는 그대로
-const KIND_BTN = { flow: '사건', line: '나라', people: '사람', same: '같은 때', theme: '테마' }; // 폰에서 한 줄에 들어가는 짧은 이름
+const KIND_BTN = { flow: '사건', line: '나라', people: '사람', same: '같은 시기', theme: '테마' }; // 폰에서 한 줄에 들어가는 짧은 이름
 let kindOn = null;
 let homeTop = 0;
 function renderHome(main) {
@@ -391,7 +391,7 @@ function renderSame(main, b) {
     p.append(el('b', null, c.name_ko), c.when.text);
     words.append(p);
     if (b.met[id]) words.append(el('p', 'bd-met', b.met[id]));
-    else if (!it.home) { const k = b.who || lookup(b.home[0]).name_ko; words.append(el('p', null, `${k}${josa(k, '과', '와')} 같은 때예요`)); }
+    else if (!it.home) { const k = b.who || lookup(b.home[0]).name_ko; words.append(el('p', null, `${k}${josa(k, '과', '와')} 같은 시기예요`)); }
     const go2 = el('button', 'tt-btn tt-go', `${c.name_ko} 카드`);
     go2.type = 'button';
     go2.addEventListener('click', () => open(id));

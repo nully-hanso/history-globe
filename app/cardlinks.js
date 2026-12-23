@@ -150,7 +150,7 @@ export function cardLinks(card, all, o = {}) {
       const same = (c) => ok(c) && regionOf(c) === region && ownSpan(c) && overlap(ownSpan(c), span) >= 0;
       const ns = list.filter((c) => c.type === 'nation' && same(c) && distKm(card, c) <= 1500)
         .sort((a, b) => distKm(card, a) - distKm(card, b));
-      for (const c of ns.slice(0, MAX.nation)) here.push(item(c, '같은 때 있던 나라'));
+      for (const c of ns.slice(0, MAX.nation)) here.push(item(c, '같은 시기에 있던 나라'));
     }
   }
   if (here.length) groups.push({ key: 'here', title: HERE_TITLE[card.type] || '그때 그곳', items: here });

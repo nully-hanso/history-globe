@@ -51,3 +51,11 @@ assert.equal(bundleOf('p-jang-yeongsil').id, 'sejong');
 assert.equal(bundleOf('n-nope'), null);
 assert.equal(bundleUrl(bundleOf('e-noryang-1598'), 'e-noryang-1598'), 'bundles.html?b=imjin&card=e-noryang-1598');
 console.log('bundledata ok');
+// 화면 말(2026-12-23 부모): '같은 때' → '같은 시기'
+assert.equal(KINDS.same, '같은 시기');
+{
+  const read = (f) => readFileSync(new URL(f, import.meta.url), 'utf8');
+  assert.ok(read('../index.html').includes('같은 시기 다른 곳에서는'));
+  assert.ok(read('./bundles.js').includes("same: '같은 시기'") && read('./bundles.js').includes('같은 시기예요'));
+  assert.ok(read('./cardlinks.js').includes("'같은 시기에 있던 나라'"));
+}
