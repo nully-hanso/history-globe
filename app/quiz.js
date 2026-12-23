@@ -22,7 +22,7 @@ import { bundleOf, bundleUrl } from './bundledata.js';
 import { lineIcon, svgEl } from './lineicon.js';
 import { initPuzzle } from './puzzle.js';
 import { initStickers, stickerNode, stickerBook, confetti } from './stickers.js';
-import { normalizeStore } from './quizstore.js';
+import { normalizeStore, takePending } from './quizstore.js';
 import { knownItems, review, planRound, dueCount, dueText, srsKey } from './srs.js';
 
 const $ = (id) => document.getElementById(id);
@@ -1000,6 +1000,9 @@ function play(mode, n, seed, isDaily = false) {
       const uniq = [];
       for (const c of rightCards) if (!uniq.some((u) => u.kind === c.kind && u.id === c.id)) uniq.push(c);
       if (uniq.length) {
+        // 앞판에서 못 고른 스티커가 남아 있으면 덮어쓰기 전에 첫 후보를 준다
+        const left = takePending(store, refExists);
+        if (left) givePick(left);
         const owned = (c) => store.picks.some((p) => p.kind === c.kind && p.id === c.id);
         const fresh = uniq.filter((c) => !owned(c));
         const refs = (fresh.length ? fresh : uniq).slice(0, 10).map((c) => ({ kind: c.kind, id: c.id }));
