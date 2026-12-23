@@ -3,7 +3,9 @@
 // '나중에 그린 그림' 같은 뭉뚱그린 말은 쓰지 않고, 이름을 밝혀야 쓰는 그림(CC BY 계열)은 카드 앞면에서도 찍은 이·이용 조건을 남긴다.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { creditOf, isAi } from './card.js';
+import { creditOf as rawCredit, isAi } from './card.js';
+// 'AI 생성 이미지'·이용 조건 안의 빈칸은 줄 끝에서 갈라지지 않게 \u00a0. 비교는 보통 빈칸으로
+const creditOf = (...a) => rawCredit(...a).replace(/\u00a0/g, ' ');
 
 const d = JSON.parse(readFileSync(new URL('../data/cards.json', import.meta.url), 'utf8'));
 const ims = (Array.isArray(d) ? d : d.cards).flatMap((c) => c.images || []).filter((im) => im.src);
@@ -27,5 +29,7 @@ assert.equal(creditOf(photo, { short: true }), '울돌목 · 2017년 촬영 · J
 assert.equal(creditOf({ caption: '세종', kind: 'illustration', made: { text: '한소쌤이 연필로 그린 그림' }, after: true }), '세종 · 한소쌤이 연필로 그린 그림');
 assert.equal(creditOf({ caption: '최영', kind: 'portrait', made: { text: '미확인' }, holder: '국가유산청', credit: '국가유산청 소장' }), '최영 · 국가유산청 소장');
 assert.equal(creditOf({ caption: '나정 숲', kind: 'photo', made: { text: '2015년 촬영' }, credit: '국가유산청 · 공공누리 제1유형', license: '공공누리 제1유형' }, { short: true }), '나정 숲 · 2015년 촬영 · 국가유산청 · 공공누리 제1유형');
+assert.ok(rawCredit({ caption: 'x', kind: 'illustration', made: { text: 'Flow로 만든 그림' } }).endsWith('AI\u00a0생성\u00a0이미지'));
+assert.ok(rawCredit({ caption: 'x', kind: 'photo', credit: 'a · CC BY 3.0', license: 'CC BY 3.0' }).endsWith('CC\u00a0BY\u00a03.0'));
 assert.equal(creditOf(null), '');
 console.log('credit ok', ill.length);

@@ -21,8 +21,6 @@ import { silhouetteSvg } from './nopic.js';
 import { createCardBox } from './cardbox.js';
 import { makeLinker } from './cardlinks.js';
 import { cardSpan, placePins } from './cardsdata.js';
-import { checkWord, isAdminNow, onChecksChange } from './checkui.js';
-import { isChecked, setChecked } from './checks.js';
 
 // index.html의 감시 타이머에게 "모듈이 제대로 실행됨"을 알린다(못 받으면 12초 뒤 오류 안내)
 window.__hgBooted = true;
@@ -417,46 +415,13 @@ function peekFor(id) {
   return peekCache.node;
 }
 
-/**
- * 옆 창 배지(2026-12-12 확인 상태): 숨긴 카드(?dev=1에서만 보임)는 '숨김', 관리자가 확인하지 않은 카드는 '미확인'.
- * 카드 원본의 reviewed는 화면용 '보여도 됨'이다(빌드가 review-state.json hide로 정한다).
- */
-let badgeId = null; // 옆 창 배지가 가리키는 카드(확인 상태를 다 읽으면 다시 칠한다)
-function badgeFor(o, id) {
-  badgeId = null;
-  if (!o) return '';
-  if (o.reviewed !== true) return '숨김';
-  badgeId = id || null;
-  return id ? checkWord(id) : '';
-}
-onChecksChange(() => {
-  const b = document.querySelector('.panel-badge');
-  if (!b || !badgeId) return;
-  b.textContent = checkWord(badgeId);
-  b.hidden = !b.textContent;
-});
+/** 옆 창 배지: 숨긴 카드(?dev=1에서만 보임)는 '숨김'. 확인 상태('미확인')는 2026-12-23 부모 말씀으로 앱 화면에서 뺐다 */
+function badgeFor(o) { return o && o.reviewed !== true ? '숨김' : ''; }
 
-/** 패널 단추: 카드로 보기(관리자면 '확인했어요') */
+/** 패널 단추: 큰 카드로 보기 */
 function cardActions(id) {
   const c = data.cardById(id);
-  if (!c) return null;
-  const out = [{ label: '큰 카드로 보기', primary: true, onClick: () => openCard(c.id) }];
-  if (isAdminNow()) {
-    out.push({
-      label: isChecked(c.id) ? '✓ 확인함 (누르면 취소)' : '확인했어요',
-      onClick: async (e) => {
-        const b = e.currentTarget;
-        b.disabled = true;
-        b.textContent = '저장 중…';
-        const r = await setChecked(c.id, !isChecked(c.id));
-        b.disabled = false;
-        b.textContent = r.ok ? (isChecked(c.id) ? '✓ 확인함 (누르면 취소)' : '확인했어요') : r.error;
-        const badge = document.querySelector('.panel-badge');
-        if (badge && r.ok && badgeId === c.id) { badge.textContent = checkWord(c.id); badge.hidden = !badge.textContent; }
-      },
-    });
-  }
-  return out;
+  return c ? [{ label: '큰 카드로 보기', primary: true, onClick: () => openCard(c.id) }] : null;
 }
 
 /** 핀·사건 버튼의 해 글자 */

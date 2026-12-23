@@ -27,4 +27,9 @@ assert.ok(n >= 4, `확인한 화면 ${n}개`);
 // 모음집: 묶음 안에서는 문을 숨기고 그 자리에 뒤로 단추
 assert.match(css, /\.bd-in \.tt-home\s*\{[^}]*display:\s*none/);
 assert.match(read('app/bundles.js'), /classList\.toggle\('bd-in', !!now\)/);
+// 큰 카드가 열린 동안 문을 숨긴다(네 화면이 함께 쓰는 cardbox.js·card.css)
+assert.match(read('app/card.css'), /body\.card-open \.tt-home\s*\{[^}]*display:\s*none/);
+const box = read('app/cardbox.js');
+assert.match(box, /classList\.add\('card-open'\)/);
+assert.match(box, /classList\.remove\('card-open'\)/);
 console.log('door ok', n);

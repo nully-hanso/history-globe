@@ -169,7 +169,7 @@
 .hcard-coin[hidden] { display: none; }
 
 .hcard-credit {
-  min-height: 1.3em;
+  min-height: 2.6em; /* 두 줄 자리를 늘 잡아 그림을 바꿔도 그림 높이가 그대로 */
   margin-top: 0.4em;
   font-size: calc(var(--w) * 0.022);
   color: var(--ink-dim);
@@ -639,3 +639,6 @@
   text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px;
 }
 .relic-link::after { content: ' ›'; }
+
+/* 큰 카드가 열린 동안 틈틈의 세계 문을 숨긴다(app/cardbox.js가 body.card-open). 크게 보기는 맨 위 층(dialog)이라 저절로 덮는다 */
+body.card-open .tt-home { display: none; }

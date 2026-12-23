@@ -567,12 +567,13 @@ export const isAi = (im) => !!im && im.kind === 'illustration' && AI_MADE.test((
  *  short(카드 앞면, 두 줄까지): 출처는 빼되, 출처를 밝혀야 쓰는 그림(CC BY 계열·공공누리)은 남긴다. 전체는 크게 보기·카드 도감에 */
 export function creditOf(im, { short = false } = {}) {
   if (!im) return '';
-  if (isAi(im)) return [im.caption, 'AI 생성 이미지'].filter(Boolean).join(' · ');
+  if (isAi(im)) return [im.caption, 'AI\u00a0생성\u00a0이미지'].filter(Boolean).join(' · ');
   const holder = im.holder && im.holder !== '미상' ? `${im.holder} 소장` : '';
   let where = im.credit || holder;
   if (/^위키미디어 커먼스/.test(where) && holder) where = holder; // 올린 곳보다 소장처
   let made = (im.made && im.made.text) || '';
   if (made === '미확인' || (where && where.includes(made))) made = '';
+  if (im.license) where = where.replace(im.license, im.license.replace(/ /g, '\u00a0')); // 'CC BY 3.0'이 줄 끝에서 갈라지지 않게
   const mustName = /^(CC BY|Attribution|공공누리)/.test(im.license || ''); // 출처를 밝혀야 쓰는 그림. CC0·public-domain만 뺄 수 있다
   return [im.caption, made, short && !mustName ? '' : where].filter(Boolean).join(' · ');
 }
@@ -687,9 +688,10 @@ function showBig({ items, at, stage, onTurn }) {
   let drag = null;
   let moved = false;
   box.addEventListener('pointerdown', (e) => {
-    if (drag || e.target.closest('.hbig-x')) return;
+    if (drag) return;
+    moved = false; // X인지 보기 전에 지운다: 민 뒤 X 첫 누름이 '민 것'으로 먹히지 않게
+    if (e.target.closest('.hbig-x')) return;
     cancelAnimationFrame(raf);
-    moved = false;
     drag = { id: e.pointerId, x: e.clientX, pos, t: performance.now() };
   });
   box.addEventListener('pointermove', (e) => {
