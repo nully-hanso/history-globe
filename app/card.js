@@ -55,12 +55,6 @@ export { loadState as loadCardState, saveState as saveCardState };
 export function coloredIds() {
   return Object.entries(loadAll()).filter(([, s]) => s.colored).map(([id]) => id);
 }
-/** 시험·데모용 */
-export function resetCardState(id) {
-  const all = loadAll();
-  if (id) delete all[id]; else for (const k of Object.keys(all)) delete all[k];
-  localStorage.setItem(STORE, JSON.stringify(all));
-}
 
 // ---------- 작은 도우미 ----------
 function el(tag, cls, text) {
@@ -186,7 +180,7 @@ export function hideChips(textEl, card, st, cls, on = {}) {
  * @param {object} card  CONTRACT 형식 카드
  * @param {object} opts
  *   base: 이미지 경로 앞에 붙일 말(데모 페이지가 app/ 안에 있을 때 '../')
- *   lookup(id): 다른 카드 찾기(문·이어진 카드의 이름). card.data.js의 index.get
+ *   lookup(id): 다른 카드 찾기(문·이어진 카드의 이름)
  *   names: { id: name_ko } lookup이 없을 때 쓰는 이름표
  *   rels: rel 화면 말 표(없으면 RELS)
  *   placeholder(card): 그림 없을 때 넣을 요소(실루엣·아이콘). 없으면 종류 글자.

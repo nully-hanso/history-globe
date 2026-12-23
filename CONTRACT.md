@@ -9,7 +9,7 @@
 | 화면 | `index.html`, `app/`(js, css), `manifest.webmanifest`, `dev-fixtures/`, `.claude/launch.json` |
 | 내용 | `content/descriptions.json`, `content/events.json`, `content/eras.json`, `content/landmarks.json`, `content/README.md` |
 | 한국사 | `data/korea/` (korea.geojson, SOURCES.md, 작업 메모) |
-| 카드 데이터 | `content/cards/`, `data/cards.json`, `tools/{cards_lib,migrate_cards,build_cards,validate_cards}.py`, 이 문서의 '카드' 절. 옮긴 뒤에는 아래 '옮기는 동안'의 옛 형식 파일도 빌드가 쓴다 |
+| 카드 데이터 | `content/cards/`, `data/cards.json`, `tools/{cards_lib,build_cards,validate_cards}.py`, 이 문서의 '카드' 절. 옮긴 뒤에는 아래 '옮기는 동안'의 옛 형식 파일도 빌드가 쓴다 |
 
 ## 공통 규칙
 - 연도는 정수. 기원전은 음수, 기원후는 양수, **0년은 없다**. 범위는 양 끝 포함 (`from ≤ y ≤ to`).

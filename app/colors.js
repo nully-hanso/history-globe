@@ -43,12 +43,6 @@ export function rgba(c, a, muted = false) {
     : `rgba(${c.r}, ${c.g}, ${c.b}, ${a})`;
 }
 
-/** 테두리용: 같은 색을 조금 밝게 */
-export function strokeOf(c, a) {
-  const lift = (v) => Math.round(v + (255 - v) * 0.45);
-  return `rgba(${lift(c.r)}, ${lift(c.g)}, ${lift(c.b)}, ${a})`;
-}
-
 export function colorKey(item) {
   return item.qid || item.id;
 }

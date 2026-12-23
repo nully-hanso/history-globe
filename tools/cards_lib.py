@@ -1,4 +1,4 @@
-"""카드 도구 공용 함수 (migrate_cards / build_cards / validate_cards).
+"""카드 도구 공용 함수 (build_cards / validate_cards 등).
 
 CONTRACT.md '카드' 절이 형식의 기준이다.
 """
