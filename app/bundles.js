@@ -420,7 +420,7 @@ function paintPlay() {
   if (!kind) return;
   const pr = !!(practice && practice.id === now.id);
   const need = cardsOf(now), miss = pr ? [] : need.filter((id) => !colored.has(id));
-  const lock = kind === 'pick' && !miss.length && pickRounds(now, lookup, pr ? allIds() : colored, BUNDLES).locked;
+  const lock = kind === 'pick' && !miss.length && pickRounds(now, lookup, pr ? allIds() : colored, BUNDLES).need; // 오답이 모자라면 더 모을 장수
   const open2 = isOpen(now, colored, pr) && !lock;
   const p = { kind, pr };
   const word = kind === 'order' ? '차례로 놓기' : '골라 담기';
@@ -433,7 +433,7 @@ function paintPlay() {
     pips.style.setProperty('--c', need.length > 7 ? Math.ceil(need.length / 2) : need.length);
     pips.append(...need.map((id) => el('i', colored.has(id) ? 'got' : '')));
     n.append(pips);
-    n.setAttribute('aria-label', `${word}, 카드 ${miss.length || lock.need}장 더 모으면 열려요`);
+    n.setAttribute('aria-label', `${word}, 카드 ${miss.length || lock}장 더 모으면 열려요`);
   }
   n.addEventListener('click', () => {
     if (open2) return playNow(now, p);
