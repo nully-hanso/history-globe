@@ -227,7 +227,7 @@ export function createCard(card, opts = {}) {
   const stage = el('div', 'hcard-stage');
   const view = el('div', 'hcard-view');
   stage.append(view);
-  const badge = el('div', 'hcard-after', '나중에 그린 그림');
+  const badge = el('div', 'hcard-after');
   const credit = el('div', 'hcard-credit');
   const hint = el('div', 'hcard-hint');
   stage.append(badge, hint);
@@ -280,7 +280,8 @@ export function createCard(card, opts = {}) {
       view.append(img);
       if (i === mainIdx && !noAlter) setupScratch(img);
     }
-    badge.hidden = !(im && im.after);
+    badge.textContent = afterLabel(im);
+    badge.hidden = !badge.textContent;
     fillCredit(credit, im, opts.lookup, (id) => opts.onOpenCard && opts.onOpenCard(id, '이 나라 유물'));
     for (const [k, b] of [...thumbs.children].entries()) b.classList.toggle('on', k === i);
     updateHint();
@@ -529,6 +530,14 @@ export function createCard(card, opts = {}) {
     flip: setFlipped,
     get state() { return { opened: [...st.opened], colored: st.colored }; },
   };
+}
+
+/** 그림 위 표시: AI로 만든 그림(우리가 만든 illustration이고 made.text에 만든 도구가 적힘)은 'AI 생성 이미지',
+ *  그 밖에 나중에 만든 옛 그림·초상·사진 등(after)은 '나중에 그린 그림', 아니면 ''. 큰 카드와 카드 도감 무대가 같이 쓴다 */
+export const AI_MADE = /Flow|Higgsfield|나노바나나|생성|\bAI\b/i;
+export function afterLabel(im) {
+  if (!im || !im.after) return '';
+  return im.kind === 'illustration' && AI_MADE.test((im.made && im.made.text) || '') ? 'AI 생성 이미지' : '나중에 그린 그림';
 }
 
 /** 이미지 아래 한 줄: 설명 · 지은이(소장처). 큰 카드와 카드 도감 무대가 같이 쓴다 */

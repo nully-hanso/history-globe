@@ -8,7 +8,7 @@
 
 import { DEV, versioned } from './config.js';
 import { checkVersion, preventPageGestures, showFatal, enableDragScroll } from './shell.js';
-import { hideChips, metaLine, coloredIds, loadCardState, saveCardState, spoilsAnswer, creditOf, fillCredit, makeMore, RELS } from './card.js';
+import { hideChips, metaLine, coloredIds, loadCardState, saveCardState, spoilsAnswer, creditOf, afterLabel, fillCredit, makeMore, RELS } from './card.js';
 import { createScratch } from './scratch.js';
 import { createCardBox } from './cardbox.js';
 import { checkChip, checkButton } from './checkui.js';
@@ -328,7 +328,7 @@ function renderPic(c) {
     img.className = c.type === 'place' ? 'fit-contain' : 'fit-cover';
     main.append(img);
     box.append(main);
-    if (im.after) box.append(el('span', 'cbpic-after', '나중에 그린 그림'));
+    if (afterLabel(im)) box.append(el('span', 'cbpic-after', afterLabel(im)));
     if (canScratch) scratchArea = [main, main, img];
   } else if (c.type === 'nation' && nationMapOf(c.id)) {
     // 나라: 그 시대 지도 조각을 큰 그림으로, 국기가 있으면 왼쪽 위에. 긁으면 지도에 색이 돌아온다(--ph-color)

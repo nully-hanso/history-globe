@@ -1118,12 +1118,12 @@ function openClusterPop(ids, pt) {
   const pins = ids.map((id) => data.eventById(id)).filter(Boolean);
   if (!pins.length) return;
   const pop = document.createElement('div');
-  pop.className = 'cluster-pop';
+  pop.className = 'cluster-pop scroll';
   pop.setAttribute('role', 'dialog');
   pop.setAttribute('aria-label', `이 자리 ${pins.length}개`);
   const bar = createEventBar(pop, {
     isKorea: (p) => isKoreaPoint(p.lat, p.lng),
-    yearText: pinYearText,
+    yearText: (p) => pinYearText(p).replace(/\s*\([^)]*\)\s*$/, ''), // 한 줄 목록: 끝의 괄호 풀이는 뺀다(카드 글은 그대로)
     onPick: (p) => { if (PLACES) { closeClusterPop(); openCard(p.id); } else selectEvent(p.id); },
     groups: false,
   });
@@ -1140,10 +1140,13 @@ function openClusterPop(ids, pt) {
   });
   pop.appendChild(zoom);
   document.body.appendChild(pop);
-  // 누른 자리 옆에, 화면 밖으로 나가지 않게
+  // 누른 자리 옆에, 화면 밖으로 나가지 않게. 위는 머리줄(틈틈의 세계 문 포함) 아래까지만
+  const head = document.querySelector('header.top');
+  const minY = (head ? head.getBoundingClientRect().bottom : 0) + 8;
+  pop.style.maxHeight = `${Math.max(160, Math.min(window.innerHeight * 0.6, window.innerHeight - minY - 8))}px`;
   const r = pop.getBoundingClientRect();
   const x = Math.min(window.innerWidth - r.width - 8, Math.max(8, pt.x - r.width / 2));
-  const y = pt.y + 24 + r.height < window.innerHeight ? pt.y + 24 : Math.max(8, pt.y - 24 - r.height);
+  const y = pt.y + 24 + r.height < window.innerHeight ? pt.y + 24 : Math.max(minY, pt.y - 24 - r.height);
   pop.style.left = `${x}px`;
   pop.style.top = `${y}px`;
   clusterPop = pop;

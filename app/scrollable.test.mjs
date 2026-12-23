@@ -5,7 +5,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const read = (f) => readFileSync(new URL(f, import.meta.url), 'utf8');
-for (const [css, js] of [['bundles.css', 'bundles.js']]) {
+// [CSS, 그 칸을 만드는 파일들]. 만드는 꼴: el('div', '…'), x.className = '…', class="…"
+for (const [css, files] of [['bundles.css', ['bundles.js']], ['style.css', ['main.js', 'panel.js', 'eventbar.js', '../index.html', '../cards.html']]]) {
   const src = read(css).replace(/\/\*[\s\S]*?\*\//g, '');
   const vertical = new Set();
   for (const [, sel, body] of src.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
@@ -17,11 +18,16 @@ for (const [css, js] of [['bundles.css', 'bundles.js']]) {
     }
   }
   assert.ok(vertical.size >= 3, `${css}: 세로로 넘치는 칸을 못 찾음`);
-  const code = read(js);
-  for (const cls of vertical) {
-    const made = [...code.matchAll(new RegExp(`el\\('\\w+', \`?'?([^'\`)]*\\b${cls}\\b[^'\`)]*)`, 'g'))].map((m) => m[1]);
-    if (!made.length) continue; // 그 JS가 만들지 않는 칸
-    for (const c of made) assert.ok(/(^|\s)scroll(\s|$)/.test(c), `${js}: '${c}'에 scroll 클래스가 없어 폰에서 세로로 안 밀려요`);
+  for (const js of files) {
+    const code = read(js);
+    for (const cls of vertical) {
+      const made = [
+        ...code.matchAll(new RegExp(`el\\('\\w+', \`?'?([^'\`)]*\\b${cls}\\b[^'\`)]*)`, 'g')),
+        ...code.matchAll(new RegExp(`className = '([^']*\\b${cls}\\b[^']*)'`, 'g')),
+        ...code.matchAll(new RegExp(`class="([^"]*\\b${cls}\\b[^"]*)"`, 'g')),
+      ].map((m) => m[1]).filter((c) => c.split(/\s+/).includes(cls)); // panel-peek 같은 다른 이름은 빼고
+      for (const c of made) assert.ok(/(^|\s)scroll(-x)?(\s|$)/.test(c), `${js}: '${c}'에 scroll 클래스가 없어 폰에서 세로로 안 밀려요`);
+    }
   }
 }
 console.log('scrollable ok');
