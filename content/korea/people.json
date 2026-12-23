@@ -2497,9 +2497,9 @@
   "reviewed": true,
   "pic": "app/korea/people/p-gwon-yul.webp",
   "face": [
-   0.342,
-   0.142,
-   0.207
+   0.838,
+   0.239,
+   0.212
   ]
  },
  {
@@ -5845,8 +5845,8 @@
   "reviewed": true,
   "pic": "app/korea/people/p-gim-sangheon.webp",
   "face": [
-   0.238,
-   0.43,
+   0.24,
+   0.432,
    0.237
   ],
   "born": 1570,
@@ -5876,9 +5876,9 @@
   "reviewed": true,
   "pic": "app/korea/people/p-choe-myeonggil.webp",
   "face": [
-   0.502,
-   0.491,
-   0.282
+   0.8,
+   0.31,
+   0.24
   ],
   "born": 1586,
   "died": 1647
