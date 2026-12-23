@@ -49,6 +49,7 @@
 .pl-name { font-size: var(--tt-t1); line-height: 1.2; text-align: center; word-break: keep-all; overflow-wrap: anywhere; }
 /* 줄 한도(7장 이상 두 줄, 그 밑은 세 줄). 판 만들기가 드는 이름을 먼저 고르고, 그래도 넘치면 '…' */
 .pl-board .pl-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--lines, 3); overflow: hidden; }
+.pl-word { position: absolute; left: 0; top: 0; visibility: hidden; pointer-events: none; white-space: nowrap; }
 .pl-ruler { display: block; position: absolute; left: 0; top: 0; visibility: hidden; pointer-events: none; }
 .pl-year { display: none; font-size: var(--tt-t1); line-height: 1.2; color: var(--hg-ju); }
 .won .pl-year, .peek .pl-year { display: block; animation: pl-rise .5s var(--hg-ease) backwards; }

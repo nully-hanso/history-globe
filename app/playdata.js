@@ -82,7 +82,14 @@ export function orderRounds(b, lookup, r = Math.random, fits = () => true) {
   const cards = orderCards(b, lookup);
   const most = pickApart(cards, Infinity, () => 0).length;
   const sizes = [...new Set([3, 4, most].map((n) => Math.min(n, most)))].filter((n) => n >= 2);
-  return sizes.map((n) => pickApart(cards, n, r, (c) => fits(c, n)).map((c) => c.id));
+  // 꼭 써야 해서 이름이 칸에 안 드는 카드가 끼면 그 판을 한 장씩 줄인다(짧은 화면에서 '팔만대장경'이 끊기지 않게). 크기가 같아진 판은 하나만
+  const rounds = [];
+  for (let n of sizes) {
+    let got = pickApart(cards, n, r, (c) => fits(c, n));
+    while (n > 3 && !got.every((c) => fits(c, n))) { n -= 1; got = pickApart(cards, n, r, (c) => fits(c, n)); }
+    if (!rounds.some((x) => x.length === got.length)) rounds.push(got.map((c) => c.id));
+  }
+  return rounds;
 }
 
 // ---------- 골라 담기 ----------
@@ -129,19 +136,22 @@ export function pickRounds(b, lookup, colored, all, r = Math.random, fits = () =
   const right = pickRight(b);
   const pool = pickWrongPool(b, lookup, colored, all);
   if (pool.length < MIN_WRONG) return { locked: true, need: MIN_WRONG - pool.length };
-  const plan = b.kind === 'people' ? [[right.length, 3]] : [[3, 2], [5, 3]];
-  const rounds = plan.map(([nr, nw]) => {
-    // 좁은 판: 맞는 이름 먼저. 오답은 두 줄에 드는 것만(모자라도 MIN_WRONG까지는 채움)
-    const m = Math.min(nr, right.length) + Math.min(nw, pool.length);
+  // 판마다 [맞는 것, 오답] 크기 후보를 큰 것부터. 이름이 칸에 다 들어가는 첫 크기를 쓴다(짧은 화면에서는 장수를 줄여 칸을 넓힌다)
+  const plan = b.kind === 'people' ? [[[right.length, 3], [right.length, 2]]] : [[[3, 2]], [[5, 3], [5, 2], [4, 2]]];
+  const sizeOf = ([nr, nw]) => [Math.min(nr, right.length), Math.min(nw, pool.length)];
+  const roomy = (opt) => { const [nr, nw] = sizeOf(opt), m = nr + nw; return right.filter((id) => fits(lookup(id), m)).length >= nr && pool.filter((id) => fits(lookup(id), m)).length >= nw; };
+  const rounds = plan.map((opts) => {
+    const [nr, nw] = sizeOf(opts.find(roomy) || opts.at(-1)); // 다 안 되면 가장 작은 판(넘치는 이름은 화면이 '…')
+    const m = nr + nw;
     const ok = (id) => fits(lookup(id), m);
     const first = (ids) => [...ids.filter(ok), ...ids.filter((id) => !ok(id))];
     // 판의 카드는 맞는 카드에 가장 많은 그림 갈래를 먼저: 옛 사진 오답이나 흰 바탕 유물 정답이 끼면 그림만 보고 고른다
     const looks = right.map((id) => lookOf(lookup(id)));
     const main = looks.sort((x, y) => looks.filter((v) => v === y).length - looks.filter((v) => v === x).length)[0];
     const alike = (ids) => [...ids.filter((id) => lookOf(lookup(id)) === main), ...ids.filter((id) => lookOf(lookup(id)) !== main)];
-    const rr = first(alike(shuffle(right, r))).slice(0, Math.min(nr, right.length));
+    const rr = first(alike(shuffle(right, r))).slice(0, nr);
     const okw = pool.filter(ok);
-    const ww = alike(first(shuffle(okw.length >= MIN_WRONG ? okw : pool, r))).slice(0, Math.min(nw, pool.length));
+    const ww = alike(first(shuffle(okw.length >= MIN_WRONG ? okw : pool, r))).slice(0, nw);
     return { right: rr, wrong: ww, cards: shuffle([...rr, ...ww], r) };
   });
   return { locked: false, rounds };

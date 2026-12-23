@@ -258,14 +258,20 @@ export function startPlay(play, h) {
     }
     return widths[m];
   }
+  const word = el('span', 'pl-name pl-word');
+  root.append(word);
   function fits(c, m) {
-    ruler.style.width = `${holeW(m)}px`;
+    const w = holeW(m);
+    if (w < 56) return false; // 짧은 화면의 7·8장 판은 카드가 48px까지 작아진다. 아이 손가락에 너무 작아 장수를 줄인다
+    // 낱말 하나가 칸보다 넓으면 가운데서 끊긴다('셰익스피/어'). 소수점 차이로도 끊기니 1px 여유를 둔다
+    for (const t of c.name_ko.split(' ')) { word.textContent = t; if (word.getBoundingClientRect().width > w - 1) return false; }
+    ruler.style.width = `${w}px`;
     ruler.textContent = c.name_ko;
     return Math.round(ruler.getBoundingClientRect().height / parseFloat(getComputedStyle(ruler).lineHeight)) <= lineCap(m);
   }
   const begin = () => {
     play.rounds = play.make(fits);
-    ruler.remove();
+    ruler.remove(); word.remove();
     if (play.rounds.length > 1) dots.append(...play.rounds.map(() => el('i')));
     deal();
   };

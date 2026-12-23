@@ -81,16 +81,15 @@ for (const b of BUNDLES.filter((x) => playOf(x) === 'pick')) {
   const hub = ASK[b.id][1];
   assert.ok(hub === null || by.get(hub)?.reviewed, `${b.id}: 물음 그림 ${hub}`);
 }
-// 좁은 판(CROWD장 이상): 이름이 두 줄을 넘는 카드는 맞는 카드가 모자랄 때만 쓰고, 오답에는 안 씀
+// 좁은 판(CROWD장 이상): 판의 이름이 모두 칸에 들 때만 8장, 아니면 장수를 줄인다
 const short = (c, m) => (m >= CROWD ? c.name_ko.length <= 6 : true); // 시험용: 화면은 .pl-hole 폭으로 잰다
 for (let k = 0; k < 30; k++) {
   const x = pickRounds(B('goryeo-time'), lookup, everything, BUNDLES, r, short).rounds;
   assert.ok(x[0].cards.length < CROWD);
   const big = x[1];
-  assert.equal(big.cards.length, 8);
-  assert.ok(big.wrong.every((id) => short(by.get(id), 8)), big.wrong.join());
+  assert.ok(big.cards.every((id) => short(by.get(id), big.cards.length)), big.cards.join());
   const okRight = pickRight(B('goryeo-time')).filter((id) => short(by.get(id), 8)).length;
-  assert.equal(big.right.filter((id) => short(by.get(id), 8)).length, Math.min(5, okRight));
+  assert.equal(big.cards.length, okRight >= 5 ? 8 : 6);
 }
 // 차례 판: 세 줄에 들지 않는 카드는 다른 카드로 바꿀 수 있으면 뺀다(판 크기는 그대로)
 const lng = 'e-provisional-government-1919';
@@ -109,4 +108,17 @@ for (let k = 0; k < 30; k++) {
 }
 // 세종이 살던 때: 맞는 카드도 찰흙 그림을 먼저(흰 바탕 유물이 정답으로 튀지 않게)
 for (let k = 0; k < 30; k++) for (const x of pickRounds(B('sejong-time'), lookup, everything, BUNDLES, r).rounds) assert.ok(x.right.every((id) => by.get(id).images?.[0]?.kind === 'illustration'), x.right.join());
+// 짧은 화면: 8장 판에서 맞는 이름이 모자라면 장수를 줄인다(5+3 → 5+2 → 4+2)
+{
+  const tight = (c, m) => m <= 6 || c.name_ko.length <= 3; // 8·7장 판에는 세 글자 이름만 든다고 치면
+  const g = pickRounds(B('goryeo-time'), lookup, everything, BUNDLES, r, tight).rounds;
+  assert.deepEqual(g.map((x) => [x.right.length, x.wrong.length]), [[3, 2], [4, 2]]);
+  const s7 = pickRounds(sejong, lookup, everything, BUNDLES, r, (c, m) => m <= 6).rounds;
+  assert.deepEqual(s7.map((x) => [x.right.length, x.wrong.length]), [[4, 2]], '사람 묶음은 오답을 줄여 6장');
+}
+// 차례 판: 바꿀 수 없는 긴 이름이 끼는 '모두' 판은 한 장 줄이고, 같은 크기가 된 판은 하나만(고려를 지킨 사람들 3·4·5 → 3·4)
+{
+  const x = orderRounds(B('goryeo-defenders'), lookup, r, (c, m) => !(c.id === 'e-tripitaka-koreana-1251' && m >= 5));
+  assert.deepEqual(x.map((y) => y.length), [3, 4]);
+}
 console.log('playdata ok');
