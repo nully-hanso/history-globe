@@ -227,10 +227,9 @@ export function createCard(card, opts = {}) {
   const stage = el('div', 'hcard-stage');
   const view = el('div', 'hcard-view');
   stage.append(view);
-  const badge = el('div', 'hcard-after');
   const credit = el('div', 'hcard-credit');
   const hint = el('div', 'hcard-hint');
-  stage.append(badge, hint);
+  stage.append(hint);
 
   const title = el('div', 'hcard-title');
   title.append(el('h2', 'hcard-name', card.name_ko));
@@ -280,9 +279,7 @@ export function createCard(card, opts = {}) {
       view.append(img);
       if (i === mainIdx && !noAlter) setupScratch(img);
     }
-    badge.textContent = afterLabel(im);
-    badge.hidden = !badge.textContent;
-    fillCredit(credit, im, opts.lookup, (id) => opts.onOpenCard && opts.onOpenCard(id, '이 나라 유물'));
+    fillCredit(credit, im, opts.lookup, (id) => opts.onOpenCard && opts.onOpenCard(id, '이 나라 유물'), { short: true });
     for (const [k, b] of [...thumbs.children].entries()) b.classList.toggle('on', k === i);
     updateHint();
   }
@@ -532,28 +529,34 @@ export function createCard(card, opts = {}) {
   };
 }
 
-/** 그림 위 표시: AI로 만든 그림(우리가 만든 illustration이고 made.text에 만든 도구가 적힘)은 'AI 생성 이미지',
- *  그 밖에 나중에 만든 옛 그림·초상·사진 등(after)은 '나중에 그린 그림', 아니면 ''. 큰 카드와 카드 도감 무대가 같이 쓴다 */
+/** AI로 만든 그림: 우리가 만든 illustration이고 made.text에 만든 도구가 적힘. 사람이 손으로 그린 illustration은 도구 이름을 쓰지 않는다 */
 export const AI_MADE = /Flow|Higgsfield|나노바나나|생성|\bAI\b/i;
-export function afterLabel(im) {
-  if (!im || !im.after) return '';
-  return im.kind === 'illustration' && AI_MADE.test((im.made && im.made.text) || '') ? 'AI 생성 이미지' : '나중에 그린 그림';
+export const isAi = (im) => !!im && im.kind === 'illustration' && AI_MADE.test((im.made && im.made.text) || '');
+
+/** 그림 출처 한 줄: 설명 · 만든 때와 만든 이(made.text) · 출처(찍은 이·이용 조건 또는 소장처). AI 그림은 설명 · AI 생성 이미지.
+ *  short(카드 앞면, 두 줄까지): 출처는 빼되, 이름을 밝혀야 쓰는 그림(CC BY 계열)은 찍은 이·이용 조건을 남긴다. 전체는 크게 보기·카드 도감에 */
+export function creditOf(im, { short = false } = {}) {
+  if (!im) return '';
+  if (isAi(im)) return [im.caption, 'AI 생성 이미지'].filter(Boolean).join(' · ');
+  const holder = im.holder && im.holder !== '미상' ? `${im.holder} 소장` : '';
+  let where = im.credit || holder;
+  if (/^위키미디어 커먼스/.test(where) && holder) where = holder; // 올린 곳보다 소장처
+  let made = (im.made && im.made.text) || '';
+  if (made === '미확인' || (where && where.includes(made))) made = '';
+  const mustName = /^(CC BY|Attribution)/.test(im.license || '');
+  return [im.caption, made, short && !mustName ? '' : where].filter(Boolean).join(' · ');
 }
 
-/** 이미지 아래 한 줄: 설명 · 지은이(소장처). 큰 카드와 카드 도감 무대가 같이 쓴다 */
-export function creditOf(im) {
-  return im ? [im.caption, im.credit || im.holder].filter(Boolean).join(' · ') : '';
-}
-
-/** 그림 설명 줄을 채운다. 그림 속 유물에 카드가 있으면(images[].card) 이름이 그 카드로 가는 단추가 된다 */
-export function fillCredit(box, im, lookup, onOpen) {
-  box.replaceChildren(creditOf(im));
+/** 그림 설명 줄을 채운다. 그림 속 유물에 카드가 있으면(images[].card) 설명이 그 카드로 가는 단추가 된다 */
+export function fillCredit(box, im, lookup, onOpen, opts) {
+  const text = creditOf(im, opts);
+  box.replaceChildren(text);
   if (!im || !im.card || !lookup || !lookup(im.card)) return;
   const b = el('button', 'relic-link', im.caption);
   b.type = 'button';
   b.setAttribute('aria-label', `${im.caption} 유물 카드 보기`);
   b.addEventListener('click', () => onOpen(im.card));
-  box.replaceChildren(b);
+  box.replaceChildren(b, text.slice(im.caption.length));
 }
 
 /** '어른과 함께 더 보기': 길게 누르면(어른 확인) 바깥 링크 판이 열린다. 링크가 없으면 null. 큰 카드 뒷면·카드 도감 이야기 */
