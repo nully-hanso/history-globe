@@ -116,6 +116,11 @@
   .pl-board { grid-template-rows: 38fr 60fr; }
   .pl-place { --g: 14px; }
   .won .pl-place { transform: translateY(28cqh); }
+  /* 카드가 한 줄(3·4장)이면 자리와 카드를 가운데로 모은다 */
+  .pl-board:is([data-m="3"], [data-m="4"]) { grid-template-rows: 1fr 1fr; }
+  .pl-board:is([data-m="3"], [data-m="4"]) .pl-place { align-items: end; }
+  .pl-board:is([data-m="3"], [data-m="4"]) .pl-tray { align-content: start; --half: 260px; }
+  .won .pl-board:is([data-m="3"], [data-m="4"]) .pl-place { transform: translateY(17cqh); }
   .pick .pl-place { flex-direction: column; gap: var(--tt-s2); --k: var(--n); --w: min(150px, calc((38cqh - 210px) * .75), calc((100cqw - 36px - (var(--k) - 1) * var(--g)) / var(--k))); }
   .pick .pl-hub { --w: 96px; padding: 0; }
   .pl-big { flex-direction: column; gap: var(--tt-s3); text-align: center; }
@@ -129,10 +134,14 @@
   .pl-head { flex-wrap: wrap; gap: 4px var(--tt-s2); }
   .pl-ask { width: 100%; }
   .pl-dots i { width: 10px; height: 10px; }
-  .pl-foot { flex-direction: column; min-height: 68px; }
+  .pl-foot { flex-direction: column; min-height: 68px; margin-top: 8px; }
   .pl-say { font-size: var(--tt-t1); min-height: 1.2em; }
   .pl-board { --nh: 46px; grid-template: minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1fr); gap: var(--tt-s2); }
   /* 왼쪽: 자리가 위에서 아래로. 그림 옆에 이름 */
+  .pl-board:is([data-m="3"], [data-m="4"]) { grid-template-rows: minmax(0, 1fr); }
+  .pl-board:is([data-m="3"], [data-m="4"]) .pl-place { align-items: stretch; }
+  .pl-board:is([data-m="3"], [data-m="4"]) .pl-tray { align-content: center; --half: calc((100cqh - (var(--r) - 1) * var(--g)) / var(--r) - var(--nh)); }
+  .won .pl-board:is([data-m="3"], [data-m="4"]) .pl-place { transform: none; align-items: center; }
   .pl-place { --g: 12px; --hub: 0px; --w: min(104px, calc(((100cqh - var(--hub) - (var(--n) - 1) * var(--g)) / var(--n)) * .75)); flex-direction: column; justify-content: center; align-items: stretch; }
   .pick .pl-place { --hub: 104px; --g: 8px; --w: min(66px, calc(((100cqh - var(--hub) - 24px - (var(--n) - 1) * var(--g)) / var(--n)) * .75)); gap: var(--tt-s1); }
   .pl-slots { flex-direction: column; }
