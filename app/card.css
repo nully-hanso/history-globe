@@ -195,22 +195,67 @@
   transition: transform 0.15s, box-shadow 0.15s;
 }
 .hcard-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.hcard-thumb.main:not(.on) img { filter: grayscale(1); }
-.hcard.colored .hcard-thumb.main img { filter: none; }
+/* 안 모은 카드는 작은 그림·다른 그림도 모두 흑백(no_alter만 컬러). 고른 것은 테두리로 구별해 필터는 img에만 */
+.hcard:not(.colored) .hcard-thumb img, .hcard:not(.colored) .hcard-img.later { filter: grayscale(1); }
 .hcard-thumb.on { box-shadow: 0 0 0 3px var(--tc); transform: translateY(-2px); }
 .hcard-thumb-ph { display: grid; place-items: center; height: 100%; font-size: calc(var(--w) * 0.022); color: var(--ink-dim); }
 
-/* 뒤집기 단추(앞·뒤 같은 자리) */
-.hcard-flipbtn {
-  position: absolute;
-  right: calc(var(--w) * 0.05); bottom: calc(var(--w) * 0.05);
-  width: calc(var(--w) * 0.12); height: calc(var(--w) * 0.12);
-  border-radius: 50%;
-  background: var(--tc) !important;
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
-  display: grid; place-items: center;
+/* 아래 줄: 왼쪽 글·작은 그림, 오른쪽 뒤집기 */
+.hcard-low { display: flex; align-items: flex-end; gap: var(--tt-s2); margin-top: calc(var(--w) * 0.015); }
+.hcard-low > :first-child { flex: 1; min-width: 0; }
+.hcard-low .hcard-meta { align-self: flex-start; word-break: keep-all; }
+.hcard-low .hcard-thumbs { margin: 0; padding: 0; }
+.hcard-low .hcard-thumb { flex: 0 1 64px; width: auto; height: auto; aspect-ratio: 1; }
+
+/* 뒤집기 단추(앞·뒤 같은 자리). 그림을 누르면 크게 보게 되어, 뒤집기는 글자까지 써서 알린다 */
+.hcard .hcard-flipbtn {
+  flex: none;
+  height: min(64px, calc(var(--w) * 0.2)); padding: 0 var(--tt-s3);
+  border-radius: var(--tt-r-pill);
+  background: var(--tc);
+  color: #fff;
+  font-size: var(--tt-t2);
+  display: flex; align-items: center; gap: var(--tt-s1);
 }
-.hcard-flipbtn svg { width: 50%; height: 50%; fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.hcard-flipbtn span { padding-top: var(--tt-lift); }
+.hcard-flipbtn svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.hcard.peek-back .hcard-flip { animation: hcard-peek 1s 0.7s ease-in-out; }
+@keyframes hcard-peek { 40% { transform: rotateY(28deg); } }
+
+/* 크게 볼 수 있다는 표시(그림 오른쪽 위). '찾았어요'가 그 자리에 뜨는 카드는 아래로 */
+.hcard .hcard-zoom {
+  position: absolute; right: 3%; top: 3%;
+  width: 40px; height: 40px; border-radius: 50%;
+  display: grid; place-items: center;
+  color: var(--ink); background: rgba(247, 241, 230, 0.9);
+}
+.hcard .hcard-zoom[hidden] { display: none; }
+.hcard.no-alter.colored .hcard-zoom { top: auto; bottom: 3%; }
+.hcard-zoom svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ===== 그림 크게 보기 ===== */
+.hbig {
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0; overflow: hidden;
+  display: flex; flex-direction: column;
+  color: var(--hg-on-night); background: transparent;
+  -webkit-user-select: none; user-select: none;
+}
+.hbig::backdrop { background: none; }
+.hbig::before { content: ""; position: absolute; inset: 0; background: var(--hg-night-0); opacity: 0; transition: opacity 0.24s; }
+.hbig.on::before { opacity: 1; }
+.hbig { touch-action: none; }
+.hbig-deck { position: absolute; inset: 0 0 env(safe-area-inset-bottom); overflow: hidden; }
+.hbig-pic { position: absolute; left: 50%; top: 0; border-radius: var(--tt-r-cell); --dim: 0; filter: brightness(calc(1 - 0.4 * var(--dim))) blur(calc(1.5px * var(--dim))); }
+.hbig-pic.gray { filter: grayscale(1) sepia(0.12) brightness(calc(1 - 0.4 * var(--dim))) blur(calc(1.5px * var(--dim))); }
+.hbig-pic img { display: block; width: 100%; height: 100%; border-radius: inherit; transform-origin: 0 0; }
+.hbig-pic[aria-hidden="true"] { opacity: 0; transition: opacity 0.24s; } /* 뒤 그림은 앞 그림이 커진 뒤에 나타난다 */
+.hbig.on .hbig-pic[aria-hidden="true"] { opacity: 1; }
+.hbig-text { position: absolute; left: 0; right: 0; margin: 0; padding: var(--tt-s2) var(--tt-s3) var(--tt-s3); text-align: center; font: 400 var(--tt-t1)/1.5 var(--tt-body); color: var(--hg-on-night-soft); word-break: keep-all; pointer-events: none; }
+.hbig-text:empty { padding: 0; }
+.hbig-x { position: absolute; z-index: 200; right: var(--tt-s1); top: max(var(--tt-s1), env(safe-area-inset-top)); color: var(--hg-on-night); opacity: 0; transition: opacity 0.24s; }
+.hbig.on .hbig-x { opacity: 1; }
+.hbig:not(.on) .hbig-text { visibility: hidden; }
 
 /* ===== 뒷면 ===== */
 .hcard-bhead { display: flex; align-items: center; gap: 0.6em; }
@@ -314,7 +359,7 @@
 .hcard-door-ic::after { content: ""; position: absolute; right: 22%; top: 52%; width: 0.22em; height: 0.22em; border-radius: 50%; background: #fff; }
 
 .hcard-foot { display: flex; align-items: center; min-height: calc(var(--w) * 0.12); margin-top: calc(var(--w) * 0.04); }
-.hcard-foot .hcard-flipbtn { position: absolute; }
+.hcard-foot .hcard-flipbtn { margin-left: auto; }
 .hcard-hold {
   display: flex; align-items: center; gap: 0.5em;
   font-size: calc(var(--w) * 0.028) !important;
@@ -358,7 +403,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .hcard-flip, .hcard-hide-lid { transition-duration: 0.01s; }
-  .hcard-hide, .hcard-hint.go { animation: none !important; }
+  .hcard-hide, .hcard-hint.go, .hcard.peek-back .hcard-flip { animation: none !important; }
 }
 
 /* ===== 종류별 차이 ===== */

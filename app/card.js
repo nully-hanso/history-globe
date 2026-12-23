@@ -9,7 +9,7 @@
 //   '더 자세히 보기'(more) 바깥 링크는 길게 눌러야(어른 확인) 열린다.
 
 import { storedLinks } from './cardlinks.js';
-import { createScratch } from './scratch.js';
+import { createScratch, fitRect } from './scratch.js';
 import { bundleOf } from './bundledata.js';
 
 const STORE = 'hg.cards.v1';
@@ -229,7 +229,11 @@ export function createCard(card, opts = {}) {
   stage.append(view);
   const credit = el('div', 'hcard-credit');
   const hint = el('div', 'hcard-hint');
-  stage.append(hint);
+  const zoom = el('button', 'hcard-zoom'); // 표시 겸 키보드용 단추. 손가락은 그림 어디를 눌러도 된다
+  zoom.type = 'button';
+  zoom.setAttribute('aria-label', '그림 크게 보기');
+  zoom.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg>';
+  stage.append(zoom, hint);
 
   const title = el('div', 'hcard-title');
   title.append(el('h2', 'hcard-name', card.name_ko));
@@ -248,9 +252,12 @@ export function createCard(card, opts = {}) {
   const flipBtn = el('button', 'hcard-flipbtn');
   flipBtn.type = 'button';
   flipBtn.setAttribute('aria-label', '카드 뒤집기');
-  flipBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6M20 4v5h-5M20 12a8 8 0 0 1-13.7 5.6M4 20v-5h5"/></svg>';
+  flipBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6M20 4v5h-5M20 12a8 8 0 0 1-13.7 5.6M4 20v-5h5"/></svg><span>뒤집기</span>';
 
-  front.append(tag, stage, credit, title, meta, thumbs, flipBtn);
+  // 아래 줄: 왼쪽은 작은 그림들(없으면 때·곳), 오른쪽은 뒤집기. 글과 단추가 겹치지 않는다
+  const low = el('div', 'hcard-low');
+  if (images.length > 1) { front.append(tag, stage, credit, title, meta, low); low.append(thumbs, flipBtn); }
+  else { front.append(tag, stage, credit, title, low); low.append(meta, flipBtn); }
 
   // ----- 대표 이미지 + 긁기 -----
   let shown = mainIdx;
@@ -271,7 +278,7 @@ export function createCard(card, opts = {}) {
     } else {
       const img = new Image();
       // no_alter: 자르지도 바꾸지도 않는다(비율 그대로, 남는 자리는 여백)
-      img.className = im.no_alter ? 'hcard-img whole' : 'hcard-img';
+      img.className = im.no_alter ? 'hcard-img whole' : i === mainIdx ? 'hcard-img' : 'hcard-img later'; // later: 대표가 아닌 그림, 모으기 전엔 흑백(card.css)
       img.alt = im.caption || card.name_ko;
       img.src = base + im.src;
       img.draggable = false;
@@ -312,13 +319,33 @@ export function createCard(card, opts = {}) {
   // 긁기(동전·덮개·긁은 정도)는 app/scratch.js
   const sc = createScratch(stage, view, { place: { fit }, can: canScratch, onProgress: paintPlaceholder, onDone: finishColor });
 
-  // 앞면 그림을 그냥 누르면(긁을 때가 아니면) 뒤집는다
+  // 앞면 그림을 그냥 누르면(긁을 때가 아니면) 크게 본다. 그림이 없는 카드는 뒤집는다
   stage.addEventListener('click', () => {
     if (sc.moved) return;
-    if (!canScratch()) setFlipped(true);
+    if (!canScratch()) {
+      if (images[shown] && images[shown].src) openBig();
+      else setFlipped(true);
+    }
     else { hint.classList.remove('go'); void hint.offsetWidth; hint.classList.add('go'); } // 긁을 때: 안내를 한 번 더 흔든다
   });
   flipBtn.addEventListener('click', () => setFlipped(true));
+  for (const t of [title, meta]) t.addEventListener('click', () => setFlipped(true));
+
+  function openBig() {
+    const list = images.map((im, i) => ({ im, i })).filter((x) => x.im.src);
+    // 그림이 카드 칸에 놓인 모양(잘린 자리). 여닫을 때 그 자리에서 커지고 줄어든다
+    const placeOf = (m) => {
+      if (m.no_alter) return { fit: 'contain', pad: 0.03 };
+      const face = m.face && fit === 'cover';
+      return { fit, pad: fit === 'contain' ? 0.04 : 0, ax: face ? m.face[0] : 0.5, ay: face ? Math.min(1, m.face[1] + 0.1) : 0.5 };
+    };
+    showBig({
+      items: list.map(({ im: m }) => ({ src: base + m.src, alt: m.caption || card.name_ko, text: creditOf(m), gray: !st.colored && !m.no_alter, place: placeOf(m) })),
+      at: list.findIndex((x) => x.i === shown),
+      stage,
+      onTurn: (k) => showImage(list[k].i), // 넘겨 본 그림이 카드에도 남아, 닫으면 그 자리로 돌아간다
+    });
+  }
 
   // 미리보기(갤러리): 2장 이상일 때만
   if (images.length > 1) {
@@ -341,6 +368,7 @@ export function createCard(card, opts = {}) {
   } else thumbs.hidden = true;
 
   function updateHint() {
+    zoom.hidden = canScratch() || !(images[shown] && images[shown].src);
     const left = hidden.length - st.opened.size;
     hint.className = 'hcard-hint';
     if (st.colored || shown !== mainIdx) { hint.textContent = ''; return; }
@@ -513,6 +541,7 @@ export function createCard(card, opts = {}) {
 
   function setFlipped(on) {
     if (!on && story) story.close();
+    root.classList.remove('peek-back');
     root.classList.toggle('flipped', on);
     if (!on) updateHint();
   }
@@ -521,6 +550,7 @@ export function createCard(card, opts = {}) {
   showImage(mainIdx);
   if (noAlter && !st.colored && hidden.every((_, i) => st.opened.has(i))) finishColor();
   if (!images.length) paintPlaceholder(st.colored ? 1 : 0);
+  if (longHint) root.classList.add('peek-back'); // 처음 몇 장은 열릴 때 살짝 돌아 뒷면이 있음을 보인다
 
   return {
     el: root,
@@ -545,6 +575,197 @@ export function creditOf(im, { short = false } = {}) {
   if (made === '미확인' || (where && where.includes(made))) made = '';
   const mustName = /^(CC BY|Attribution)/.test(im.license || '');
   return [im.caption, made, short && !mustName ? '' : where].filter(Boolean).join(' · ');
+}
+
+/** 크게 볼 크기. 화면에 다 들어오게, 원본보다 크게는 늘리지 않는다(다만 카드 안에서 보던 것보다 작아지지는 않게).
+ *  X(오른쪽 위 bar px)와 겹치지 않는 두 칸(양옆을 비운 칸, 위아래를 비운 칸) 가운데 더 크게 나오는 쪽 */
+export function bigSize(nw, nh, W, H, card, { edge = 16, bar = 84 } = {}) {
+  const room = Math.max(
+    Math.min((W - 2 * bar) / nw, (H - 2 * edge) / nh),
+    Math.min((W - 2 * edge) / nw, (H - 2 * bar) / nh),
+  );
+  const k = Math.min(room, Math.max(1, Math.min(card.w / nw, card.h / nh)));
+  return { w: Math.round(nw * k), h: Math.round(nh * k) };
+}
+
+/** 겹쳐 놓은 그림 한 장의 자리. d = 앞 그림에서 몇 장 떨어졌나(밀고 있을 때는 소수, 오른쪽이 +).
+ *  뒤 그림은 앞 그림 뒤에 숨고 바깥 끝만 peek만큼 보인다. 넘기는 가운데에는 옆으로 비켜 서로 가리지 않고 앞뒤가 바뀐다 */
+export function deckSpot(d, full, front, peek) {
+  const t = Math.min(1, Math.abs(d));
+  const side = Math.sign(d);
+  const k = Math.min(1, (front.w * 0.94) / full.w, (front.h * 0.9) / full.h);
+  const scale = 1 + (k - 1) * t;
+  const out = front.w / 2 + peek * (1 + 0.5 * (Math.abs(d) - t)) - (full.w * k) / 2;
+  return { x: side * (out * t + front.w * 0.5 * Math.sin(Math.PI * t)), scale, dim: t };
+}
+
+/** 그림 크게 보기: 카드의 그림이 그 자리에서 커지며 잘린 곳이 드러난다. 누르거나 X·Esc로 닫으면 카드로 돌아간다.
+ *  여러 장이면 뒤 그림들이 양옆으로 조금씩 겹쳐 보이고, 옆으로 밀거나 뒤 그림을 누르면 앞으로 나온다 */
+function showBig({ items, at, stage, onTurn }) {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const box = el('dialog', 'hbig');
+  box.setAttribute('aria-label', '그림 크게 보기');
+  const deck = el('div', 'hbig-deck');
+  const x = el('button', 'tt-btn tt-round tt-bare hbig-x');
+  x.type = 'button';
+  x.setAttribute('aria-label', '카드로 돌아가기');
+  x.innerHTML = '<svg class="tt-icon" aria-hidden="true"><use href="/kids-hub/shared/icons.svg#i-close"/></svg>';
+  const pages = items.map((it) => {
+    const pic = el('div', `hbig-pic${it.gray ? ' gray' : ''}`);
+    const img = new Image();
+    img.alt = it.alt;
+    img.draggable = false;
+    img.onload = size;
+    img.src = it.src;
+    pic.append(img);
+    const text = el('p', 'hbig-text', it.text);
+    deck.append(pic, text);
+    return { pic, img, text, w: 1, h: 1, y: 0 };
+  });
+  box.append(deck, x);
+  document.body.append(box);
+  box.showModal();
+  const openedAt = performance.now(); // 아이가 빠르게 두 번 누르면 둘째 누르기가 바로 닫지 않게: 열린 뒤 0.5초 안의 누르기는 받지 않는다(두 번 누르기는 0.44초 간격까지 나옴)
+
+  const last = items.length - 1;
+  let cur = at;  // 앞에 있는 그림
+  let pos = at;  // 지금 자리(미는 동안 소수)
+  let peek = 0;
+  let raf = 0;
+  function size() {
+    const W = deck.clientWidth;
+    const H = deck.clientHeight;
+    peek = last ? Math.min(44, W * 0.075) : 0; // 폰은 화면 끝까지 약 29px, iPad는 44px
+    const card = { w: stage.offsetWidth, h: stage.offsetHeight };
+    for (const p of pages) {
+      if (!p.img.naturalWidth) continue;
+      const th = p.text.offsetHeight;
+      Object.assign(p, bigSize(p.img.naturalWidth, p.img.naturalHeight, W, H - th, card, { edge: Math.max(16, peek) }));
+      p.y = (H - th) / 2;
+      p.pic.style.width = `${p.w}px`;
+      p.pic.style.height = `${p.h}px`;
+    }
+    draw();
+  }
+  function draw() {
+    const lo = pages[Math.max(0, Math.min(last, Math.floor(pos)))];
+    const hi = pages[Math.max(0, Math.min(last, Math.ceil(pos)))];
+    const f = pos - Math.floor(pos);
+    const mix = (key) => lo[key] + (hi[key] - lo[key]) * f;
+    const front = { w: mix('w'), h: mix('h') };
+    const y = mix('y');
+    pages.forEach((p, i) => {
+      const d = i - pos;
+      const s = deckSpot(d, p, front, peek);
+      p.pic.style.transform = `translate(calc(-50% + ${s.x}px), calc(-50% + ${y}px)) scale(${s.scale})`;
+      p.pic.style.zIndex = String(100 - Math.round(Math.abs(d) * 10));
+      p.pic.style.setProperty('--dim', s.dim);
+      p.text.style.top = `${p.y + p.h / 2}px`;
+      p.text.style.opacity = String(Math.max(0, 1 - 3 * s.dim));
+      p.pic.setAttribute('aria-hidden', String(i !== cur));
+      p.text.setAttribute('aria-hidden', String(i !== cur));
+    });
+  }
+  function turn(k) {
+    cur = Math.max(0, Math.min(last, k));
+    cancelAnimationFrame(raf);
+    const from = pos;
+    const t0 = performance.now();
+    const step = (now) => {
+      const t = still ? 1 : Math.min(1, Math.max(0, now - t0) / 320);
+      pos = from + (cur - from) * (1 - (1 - t) ** 3);
+      draw();
+      if (t < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+  }
+  const ro = new ResizeObserver(size);
+  ro.observe(deck);
+  size();
+
+  // 밀기: 손가락을 따라 넘어가고, 놓으면 가까운 그림으로. 처음·마지막에서 더 밀면 조금 따라오다 돌아간다
+  let drag = null;
+  let moved = false;
+  box.addEventListener('pointerdown', (e) => {
+    if (drag || e.target.closest('.hbig-x')) return;
+    cancelAnimationFrame(raf);
+    moved = false;
+    drag = { id: e.pointerId, x: e.clientX, pos, t: performance.now() };
+  });
+  box.addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x;
+    if (!moved && Math.abs(dx) < 8) return;
+    if (!moved) box.setPointerCapture(e.pointerId);
+    moved = true;
+    if (!last) return;
+    let p = drag.pos - dx / (deck.clientWidth * 0.6);
+    if (p < 0) p *= 0.15; else if (p > last) p = last + (p - last) * 0.15;
+    pos = Math.max(drag.pos - 1, Math.min(drag.pos + 1, p));
+    draw();
+  });
+  const drop = (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x;
+    const quick = Math.abs(dx) > 30 && performance.now() - drag.t < 300;
+    drag = null;
+    turn(quick && e.type === 'pointerup' ? cur - Math.sign(dx) : Math.round(pos));
+  };
+  box.addEventListener('pointerup', drop);
+  box.addEventListener('pointercancel', drop);
+
+  /** 카드 안 그림 자리에서 본 모양(잘린 만큼 clip) */
+  function fromCard(img, how) {
+    const s = stage.getBoundingClientRect();
+    const b = img.getBoundingClientRect();
+    if (!b.width || !s.width) return null;
+    const f = fitRect(img.naturalWidth, img.naturalHeight, s.width, s.height, how);
+    const k = f.w / b.width;
+    const cut = (v) => `${Math.max(0, v / k)}px`;
+    return {
+      transform: `translate(${s.left + f.x - b.left}px, ${s.top + f.y - b.top}px) scale(${k})`,
+      clipPath: `inset(${cut(-f.y)} ${cut(f.x + f.w - s.width)} ${cut(f.y + f.h - s.height)} ${cut(-f.x)} round ${14 / k}px)`,
+    };
+  }
+  const flat = { transform: 'none', clipPath: 'inset(0 round 14px)' };
+  const move = { duration: still ? 1 : 340, easing: 'cubic-bezier(.16, 1, .3, 1)' };
+  const first = pages[at].img;
+  const go = () => {
+    const f = fromCard(first, items[at].place);
+    if (f) first.animate([f, flat], move);
+    box.classList.add('on');
+  };
+  if (first.complete) go(); else first.addEventListener('load', go, { once: true });
+
+  let closing = false;
+  function close() {
+    if (closing) return;
+    closing = true;
+    cancelAnimationFrame(raf);
+    pos = cur;
+    draw();
+    if (cur !== at) onTurn(cur);
+    box.classList.remove('on');
+    const { img } = pages[cur];
+    const f = fromCard(img, items[cur].place);
+    const a = f ? img.animate([flat, f], { ...move, duration: still ? 1 : 240, fill: 'forwards' })
+      : box.animate([{ opacity: 1 }, { opacity: 0 }], { duration: still ? 1 : 200, fill: 'forwards' });
+    const end = () => { ro.disconnect(); document.removeEventListener('keydown', onKey, true); box.remove(); };
+    a.finished.then(end, end);
+  }
+  // Esc는 카드 상자를 닫기 전에 크게 보기부터 닫는다
+  const onKey = (e) => {
+    if (e.key === 'Escape') { e.stopImmediatePropagation(); e.preventDefault(); close(); }
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); turn(cur + (e.key === 'ArrowRight' ? 1 : -1)); }
+  };
+  document.addEventListener('keydown', onKey, true);
+  box.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
+  box.addEventListener('click', (e) => {
+    if (performance.now() - openedAt < 500) return;
+    if (moved) { moved = false; return; } // 민 것은 누른 것이 아니다
+    const k = pages.findIndex((p) => p.pic.contains(e.target));
+    if (k >= 0 && k !== cur) turn(k); else close();
+  });
 }
 
 /** 그림 설명 줄을 채운다. 그림 속 유물에 카드가 있으면(images[].card) 설명이 그 카드로 가는 단추가 된다 */
