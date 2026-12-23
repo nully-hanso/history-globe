@@ -72,21 +72,36 @@ function cardBtn(id, cls, sub) {
 const gotOf = (b) => cardsOf(b).filter((id) => colored.has(id)).length;
 
 // ---------- 묶음 고르기 ----------
-// 종류별 줄. 묶음이 하나·둘뿐인 종류(계보·함께한 사람들)는 한 줄에 나란히 놓아 썰렁하지 않게
+// 처음엔 모든 묶음이 종류 구분 없이 이어진다. 종류 단추를 누르면 그 종류만, 다시 누르면 모두.
+// 묶음을 보고 돌아와도 고른 종류와 보던 자리는 그대로
+const KIND_BTN = { flow: '사건', line: '나라', people: '사람', same: '같은 때', theme: '테마' }; // 폰에서 한 줄에 들어가는 짧은 이름
+let kindOn = null;
+let homeTop = 0;
 function renderHome(main) {
   const list = el('div', 'bd-shelf scroll');
-  for (const kind of Object.keys(KINDS)) {
-    const mine = BUNDLES.filter((b) => b.kind === kind);
-    if (!mine.length) continue;
-    const group = el('section', `bd-group${mine.length < 3 ? ' few' : ''}`);
-    const row = el('div', 'bd-row');
-    group.append(el('h2', 'bd-groupname', KINDS[kind]), row);
-    list.append(group);
-    enableDragScroll(row);
-    row.style.touchAction = 'pan-y'; // 줄은 가로로 끌고, 세로는 손가락으로 첫 화면을 민다
-    for (const b of mine) row.append(bundleBtn(b));
-  }
+  const items = BUNDLES.map((b) => {
+    const n = bundleBtn(b);
+    list.append(n);
+    return n;
+  });
+  // 묶음이 하나뿐인 종류는 고르면 화면이 비어 단추를 내지 않는다(그 묶음은 모두 볼 때 보임). 묶음이 늘면 저절로 나온다
+  const kinds = Object.keys(KIND_BTN).filter((k) => BUNDLES.filter((b) => b.kind === k).length > 1);
+  const btns = kinds.map((kind) => {
+    const n = el('button', 'bd-kind', KIND_BTN[kind]);
+    n.type = 'button';
+    n.setAttribute('aria-label', KINDS[kind]);
+    n.addEventListener('click', () => { kindOn = kindOn === kind ? null : kind; list.scrollTop = 0; paint(); });
+    return n;
+  });
+  const paint = () => {
+    btns.forEach((n, i) => n.setAttribute('aria-pressed', String(kinds[i] === kindOn)));
+    items.forEach((n, i) => { n.hidden = !!kindOn && BUNDLES[i].kind !== kindOn; });
+  };
+  paint();
+  $('bdkinds').replaceChildren(...btns);
   main.append(list);
+  list.scrollTop = homeTop;
+  list.addEventListener('scroll', () => { homeTop = list.scrollTop; }, { passive: true });
 }
 function bundleBtn(b) {
     const a = el('button', 'bd-bundle');
@@ -97,7 +112,7 @@ function bundleBtn(b) {
       p.classList.toggle('colored', colored.has(id));
       fan.append(p);
     }
-    a.append(fan, el('span', 'bd-title', b.name), el('span', 'bd-sub', `${gotOf(b)} / ${cardsOf(b).length}`));
+    a.append(fan, el('span', 'bd-title', b.name)); // 몇 장 모았는지는 묶음 안에서
     a.addEventListener('click', () => go(b.id));
     return a;
 }
@@ -399,6 +414,7 @@ function render() {
   main.replaceChildren();
   $('bdback').hidden = !now;
   $('bdhome').hidden = !!now;
+  $('bdkinds').hidden = !!now;
   document.body.classList.toggle('bd-in', !!now); // 묶음 안: 틈틈의 세계 문을 숨기고 그 자리에 뒤로(bundles.css)
   $('bdname').textContent = now ? now.name : '카드 모음집';
   $('bdnote').textContent = now ? now.sub : '';

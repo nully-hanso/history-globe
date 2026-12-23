@@ -37,13 +37,14 @@
 .bd-year { font-size: var(--tt-t1); color: var(--hg-on-night-soft); line-height: 1.1; text-align: center; word-break: keep-all; }
 
 /* ---- 묶음 고르기 ---- */
-.bd-shelf { height: 100%; overflow-y: auto; scrollbar-width: none; padding-top: var(--tt-s2); display: flex; flex-wrap: wrap; align-content: flex-start; gap: var(--tt-s5) var(--tt-s4); }
-.bd-group { flex: 1 1 100%; min-width: 0; }
-.bd-group.few { flex: 0 1 auto; } /* 계보·함께한 사람들은 한 줄에 나란히 */
-.bd-groupname { margin: 0 0 var(--tt-s2); font-size: var(--tt-t3); font-weight: 400; color: var(--hg-on-night); text-align: left; }
-.bd-row { display: flex; gap: var(--tt-s4); overflow-x: auto; scrollbar-width: none; }
-.bd-row .bd-bundle { flex: none; }
-.bd-bundle { --cw: clamp(96px, 11.5vw, 146px); display: flex; flex-direction: column; align-items: center; width: calc(var(--cw) * 2.3); }
+/* 종류 단추: 가로 iPad는 머리줄 안, 세로와 폰은 머리줄 아래 한 줄 */
+.bd-kinds { display: flex; gap: var(--tt-s1); margin-left: var(--tt-s2); }
+.bdgot:empty { display: none; }
+.bd-kind { min-width: 64px; height: var(--tt-tap); padding: var(--tt-lift) var(--tt-s2) 0; border: 0; border-radius: var(--tt-r-cell); background: var(--hg-night-2); color: var(--hg-on-night); font: 400 var(--tt-t1)/1 var(--tt-ko); white-space: nowrap; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.bd-kind[aria-pressed="true"] { background: var(--hg-paper); color: var(--hg-night-0); }
+.bd-kind:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.bd-shelf { box-sizing: border-box; height: 100%; overflow: hidden auto; scrollbar-width: none; padding: var(--tt-s3) 0; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); --cols: 4; align-content: start; gap: var(--tt-s4) var(--tt-s2); }
+.bd-bundle { --cw: min(136px, calc((100vw - 32px) / var(--cols) / 2.6)); display: flex; flex-direction: column; align-items: center; }
 .bd-fan { position: relative; display: block; width: calc(var(--cw) * 2.3); height: calc(var(--cw) * 1.64); } /* 기운 옆 장 모서리가 이름에 닿지 않게 */
 .bd-fan .bd-pic { border-radius: var(--tt-r-cell); box-shadow: none; position: absolute; left: calc(50% - var(--cw) / 2); top: 6%; width: var(--cw); transform-origin: 50% 130%; transition: transform .35s var(--hg-ease); }
 .bd-fan .bd-pic:nth-child(1) { transform: rotate(-17deg); }
@@ -52,7 +53,6 @@
 .bd-bundle:active .bd-pic:nth-child(1) { transform: rotate(-22deg); }
 .bd-bundle:active .bd-pic:nth-child(2) { transform: rotate(22deg); }
 .bd-title { font-size: var(--tt-t2); line-height: 1.25; word-break: keep-all; text-align: center; }
-.bd-sub { font: 500 var(--tt-t1)/1.3 var(--hg-f-num); color: var(--hg-on-night-soft); }
 
 /* ---- 사건의 흐름 ---- */
 .bd-flow { height: 100%; display: grid; grid-template: minmax(0, 1fr) auto auto / minmax(220px, 27%) minmax(0, 1fr); gap: var(--tt-s2) var(--tt-s3); }
@@ -167,7 +167,6 @@
 @media (max-width: 1000px) {
   .bd-grid.many { grid-template-columns: repeat(auto-fill, minmax(106px, 1fr)); }
   .bd-grid { grid-template-columns: repeat(var(--cols, auto-fill), minmax(150px, 1fr)); }
-  .bd-bundle { --cw: clamp(74px, 17vw, 150px); }
 }
 /* 가로: 왼쪽 = 지도와 그 아래 우리나라 카드 넷, 오른쪽 = 세계 카드를 크게 */
 @media (orientation: landscape) {
@@ -182,6 +181,11 @@
 /* 세로(iPad 세로·폰): 지도는 위, 계보는 위에서 아래로, 사람들은 가운데 사람 아래로 */
 @media (orientation: portrait) {
   .bd-flow { grid-template: minmax(150px, 34%) minmax(0, 1fr) auto auto / minmax(0, 1fr); }
+  .bdtop { flex-wrap: wrap; }
+  .bdbody:not(.bd-in) .bdtop h1 { line-height: var(--tt-tap); } /* 첫 줄 높이를 문(64)에 맞춰 종류 단추가 문 밑으로 들어가지 않게 */
+  .bd-kinds { order: 1; flex: 1 0 100%; margin: 0 0 0 calc(-1 * var(--tt-home-w, 0px)); }
+  .bd-kind { flex: 1; padding-inline: 0; }
+  .bd-shelf { --cols: 3; }
   .bd-map { grid-area: 1 / 1; }
   .bd-track { --cw: min(340px, 28vh, 56vw); }
   .bd-board { --tall: 1; width: 100%; min-width: 0; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: repeat(9, minmax(112px, 1fr)); row-gap: var(--tt-s4); } /* 실이 아래 줄로 내려갈 틈 */
@@ -204,6 +208,7 @@
   html.fit-screen .bdapp { bottom: auto; height: calc(var(--app-h) - var(--snav-h)); }
   .bdtop { flex-wrap: wrap; }
   .bdtop h1 { font-size: var(--tt-t2); }
+  .bd-shelf { --cols: 2; }
   .bdnote, .bdtop .home-btn + .home-btn { display: none; }
   .bd-grid, .bd-grid.many { grid-template-columns: repeat(3, minmax(0, 1fr)); --cw: 27vw; align-content: start; }
   .bd-grid:not(.many, .few) { --cw: 27vw; }
@@ -223,11 +228,6 @@
   .bd-say { flex-direction: column; align-items: stretch; gap: var(--tt-s2); min-height: 0; padding-top: var(--tt-s1); }
   .bd-words p + p { margin-top: var(--tt-s1); }
   .bd-line .bd-words b { display: none; } /* 까닭 글에 나라 이름이 이미 있다 */
-  .bd-group.few { flex-basis: 100%; }
-  .bd-shelf { row-gap: var(--tt-s4); }
-  .bd-row { gap: var(--tt-s2); }
-  .bd-bundle { --cw: 21vw; } /* 두 개 다음 세 번째가 오른쪽 끝에 조금 보이게(더 있다는 표시) */
-  .bd-groupname { font-size: var(--tt-t2); }
   .bd-same { display: block; margin: 0 calc(-1 * var(--tt-s1)); padding: var(--tt-s2) var(--tt-s1) 0; overflow-x: hidden; overflow-y: auto; scrollbar-width: none; } /* 한 번에 굴리고, 고른 카드 글만 아래에 붙는다 */
   .bd-samehome { display: flex; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; margin: 0 calc(-1 * var(--tt-s1)) var(--tt-s3); padding: var(--tt-s1); }
   .bd-samehome .bd-card { --cw: 25vw; flex: none; } /* 넷째 카드가 3분의 1쯤 보이게(더 있다는 표시) */
