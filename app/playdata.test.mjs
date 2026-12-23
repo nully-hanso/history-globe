@@ -99,4 +99,14 @@ for (let k = 0; k < 30; k++) {
   assert.deepEqual(x.map((y) => y.length), [3, 4, 6]);
   assert.ok(!x[0].includes(lng) && !x[1].includes(lng), '바꿀 수 있는 판에 긴 이름');
 }
+// 물음 그림의 카드는 답에 없다
+assert.ok(!pickRight(B('goryeo-time')).includes('n-goryeo'));
+assert.ok(!pickRight(B('sejong-time')).includes('p-sejong'));
+// 오답은 맞는 카드들의 주된 그림 갈래(세종 묶음은 찰흙 그림)를 먼저: 다 모은 아이에게 옛 사진 오답이 나오지 않는다
+for (let k = 0; k < 30; k++) {
+  const w = pickRounds(sejong, lookup, everything, BUNDLES, r).rounds[0].wrong;
+  assert.ok(w.every((id) => by.get(id).images?.[0]?.kind === 'illustration'), w.join());
+}
+// 세종이 살던 때: 맞는 카드도 찰흙 그림을 먼저(흰 바탕 유물이 정답으로 튀지 않게)
+for (let k = 0; k < 30; k++) for (const x of pickRounds(B('sejong-time'), lookup, everything, BUNDLES, r).rounds) assert.ok(x.right.every((id) => by.get(id).images?.[0]?.kind === 'illustration'), x.right.join());
 console.log('playdata ok');

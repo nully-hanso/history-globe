@@ -92,9 +92,11 @@ export const MIN_WRONG = 2;
 /** 맞는 카드 */
 export function pickRight(b) {
   if (b.kind === 'people') return b.mates.map(([p]) => p);
-  if (b.kind === 'same') return [...b.home, ...b.world];
-  return b.cards.slice();
+  const hub = ASK[b.id] && ASK[b.id][1]; // 물음 그림의 카드는 답으로 내지 않는다(고려가 있던 때에 고려 카드)
+  return (b.kind === 'same' ? [...b.home, ...b.world] : b.cards).filter((id) => id !== hub);
 }
+/** 그림 갈래(찰흙 그림·사진·초상화…). 오답이 맞는 카드들과 그림 갈래가 달라 보이면 그림만 보고 답을 안다 */
+const lookOf = (c) => (c && c.images && c.images[0] && c.images[0].kind) || 'none';
 /** 맞는 카드들의 때. 사람 묶음은 가운데 임금과 함께한 사람이 산 때 전부, 같은 때 묶음은 묶음의 때 */
 function periodOf(b, lookup) {
   if (b.span) return b.span;
@@ -133,9 +135,13 @@ export function pickRounds(b, lookup, colored, all, r = Math.random, fits = () =
     const m = Math.min(nr, right.length) + Math.min(nw, pool.length);
     const ok = (id) => fits(lookup(id), m);
     const first = (ids) => [...ids.filter(ok), ...ids.filter((id) => !ok(id))];
-    const rr = first(shuffle(right, r)).slice(0, Math.min(nr, right.length));
+    // 판의 카드는 맞는 카드에 가장 많은 그림 갈래를 먼저: 옛 사진 오답이나 흰 바탕 유물 정답이 끼면 그림만 보고 고른다
+    const looks = right.map((id) => lookOf(lookup(id)));
+    const main = looks.sort((x, y) => looks.filter((v) => v === y).length - looks.filter((v) => v === x).length)[0];
+    const alike = (ids) => [...ids.filter((id) => lookOf(lookup(id)) === main), ...ids.filter((id) => lookOf(lookup(id)) !== main)];
+    const rr = first(alike(shuffle(right, r))).slice(0, Math.min(nr, right.length));
     const okw = pool.filter(ok);
-    const ww = first(shuffle(okw.length >= MIN_WRONG ? okw : pool, r)).slice(0, Math.min(nw, pool.length));
+    const ww = alike(first(shuffle(okw.length >= MIN_WRONG ? okw : pool, r))).slice(0, Math.min(nw, pool.length));
     return { right: rr, wrong: ww, cards: shuffle([...rr, ...ww], r) };
   });
   return { locked: false, rounds };
