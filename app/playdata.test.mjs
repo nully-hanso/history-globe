@@ -121,4 +121,15 @@ for (let k = 0; k < 30; k++) for (const x of pickRounds(B('sejong-time'), lookup
   const x = orderRounds(B('goryeo-defenders'), lookup, r, (c, m) => !(c.id === 'e-tripitaka-koreana-1251' && m >= 5));
   assert.deepEqual(x.map((y) => y.length), [3, 4]);
 }
+// 이름만으로 맞아 보이는 오답은 뺀다: 고려 판의 조선 임금(고려에도 같은 이름), 세종 판의 당 태종, 정조 판의 조선 건국, 삼국 판의 삼국사기
+{
+  const pool = (id) => pickWrongPool(B(id), lookup, everything, BUNDLES).map((x) => by.get(x).name_ko);
+  const g = pool('goryeo-time');
+  for (const n of ['인종', '명종', '현종', '숙종', '경종', '헌종', '고종', '순종']) assert.ok(!g.includes(n), `고려 판 오답에 ${n}`);
+  assert.ok(g.includes('효종'), '고려에 없던 이름은 그대로');
+  assert.ok(!pool('sejong-time').some((n) => /태종|조선/.test(n)));
+  assert.ok(!pool('sejong').includes('당 태종'));
+  assert.ok(!pool('jeongjo-time').includes('조선 건국'));
+  assert.ok(!pool('samguk-time').some((n) => /삼국사기|후백제|후삼국/.test(n)));
+}
 console.log('playdata ok');

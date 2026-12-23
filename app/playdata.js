@@ -111,6 +111,14 @@ function periodOf(b, lookup) {
   return [Math.min(...ss.map((s) => s[0])), Math.max(...ss.map((s) => s[1]))];
 }
 const PAIR = { painters: 'musicians', musicians: 'painters' }; // 화가↔음악가는 때가 아니라 하는 일로 가른다
+/** 이름만 보면 맞는 것 같아 맞게 골라도 틀렸다고 나오는 오답(2026-12-23). 고려 판의 조선 임금 '경종'은 고려에도 있던 이름 */
+const LOOKALIKE = {
+  'goryeo-time': /^(태조|혜종|정종|광종|경종|성종|목종|현종|덕종|문종|순종|선종|헌종|숙종|예종|인종|의종|명종|신종|희종|강종|고종|원종)$/,
+  'sejong-time': /태종|조선/, // 당 태종(세종의 아버지가 태종), 고조선
+  sejong: /태종/,
+  'jeongjo-time': /조선/, // 조선 건국, 고조선
+  'samguk-time': /삼국|고구려|백제|신라|가야/, // 삼국사기, 후백제, 후삼국 통일
+};
 
 /** 오답이 될 수 있는 카드(모은 카드에서만: 판의 카드가 모두 컬러여서 색으로 답이 보이지 않게) */
 export function pickWrongPool(b, lookup, colored, all) {
@@ -122,7 +130,8 @@ export function pickWrongPool(b, lookup, colored, all) {
   }
   const [lo, hi] = periodOf(b, lookup);
   const far = (c) => { const s = span(c); return s && (s[1] < lo - GAP || s[0] > hi + GAP); };
-  return from.filter((c) => (b.kind !== 'people' || c.type === 'person') && far(c)).map((c) => c.id);
+  const like = LOOKALIKE[b.id];
+  return from.filter((c) => (b.kind !== 'people' || c.type === 'person') && far(c) && !(like && like.test(c.name_ko))).map((c) => c.id);
 }
 
 export const CROWD = 7; // 카드가 이만큼 이상인 판은 폰에서 칸이 좁아 이름 두 줄까지, 그보다 적으면 세 줄까지(넘으면 아래 그림과 겹침)
