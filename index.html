@@ -49,7 +49,7 @@
   <!-- 틈틈의 세계 공통: 주아 글꼴 + 공통 값(글자 크기·간격·둥글기·손가락 64). 앱 CSS(tokens.css 등)보다 먼저 -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
   <link rel="stylesheet" href="/kids-hub/shared/tt.css">
-  <script async src="https://cdn.jsdelivr.net/npm/es-module-shims@1.10.1/dist/es-module-shims.js"></script>
+  <script async src="https://cdn.jsdelivr.net/npm/es-module-shims@1.10.1/dist/es-module-shims.js" integrity="sha384-xhgMSVRE7i3c32OwKoP6/e88KcHqiYIksr2z03kKTodwpWuJtVezXgezsdp4MwTx" crossorigin="anonymous"></script>
   <script>
     // 손으로 고치지 않는다: python3 -I tools/bump_build.py 가 version.json에서 퍼뜨린다(CI가 불일치를 막음). 모든 데이터 주소에 ?v=BUILD가 붙는다.
     const BUILD = "2026.12.23-20";
@@ -109,9 +109,9 @@
     })();
   </script>
   <!-- 라이브러리: 버전 고정 -->
-  <script src="https://cdn.jsdelivr.net/npm/globe.gl@2.46.2/dist/globe.gl.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/d3-array@3.2.4/dist/d3-array.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/d3-geo@3.1.1/dist/d3-geo.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/globe.gl@2.46.2/dist/globe.gl.min.js" integrity="sha384-1uolMBZ25k3zJcNwCLEv49+L+m2dZudqAzsoSAJfQTzDCSBxJzrMuZ2dkp/5JKiT" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3-array@3.2.4/dist/d3-array.min.js" integrity="sha384-VpKMdU+TlpggHFip46tJ/xkFUs8NFBwLqUMo3+3uiu411lU6eUQYsHVU+JFpA5ja" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3-geo@3.1.1/dist/d3-geo.min.js" integrity="sha384-VNiKRUXp0MmglFfqDwkfuk+Y78C3WTJShdKSaFwOacLR3UmamxHIJLBTD3BadIXD" crossorigin="anonymous" defer></script>
 </head>
 <body>
   <div id="app" class="app">
