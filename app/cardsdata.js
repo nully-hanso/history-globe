@@ -6,6 +6,15 @@
 // 순수 함수만 둔다(시험: node app/cardsdata.test.mjs).
 
 const QID_RE = /^Q\d+$/;
+// 본토가 따로 나뉜 제국: 그 기간의 조각은 제국 QID로 읽는다(같은 색·이름·카드). [원래 QID, 제국 QID, 부터, 까지]
+// keep in sync with tools/build_nation_maps.py SAME_AS (나라 카드 땅 지도)
+export const SAME_AS = [['Q29', 'Q80702', 1492, 1898]]; // 스페인 왕국 → 스페인 제국(2026-12-24 사용자): Cliopatria는 본토를 따로 둔다
+
+/** 조각 [from, to]가 합칠 기간에 걸치면 제국 QID, 아니면 그대로 */
+export function sameAsQid(qid, from, to) {
+  for (const [q, to2, a, b] of SAME_AS) if (q === qid && from <= b && to >= a) return to2;
+  return qid;
+}
 const ID_RE = /^[elnp]-[a-z0-9-]+$/;
 
 function finite(n) { return typeof n === 'number' && Number.isFinite(n); }
