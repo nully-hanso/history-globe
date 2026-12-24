@@ -28,6 +28,13 @@
   --hg-paper: #F8F1E3;
   --hg-paper-2: #EFE5D0;
   --hg-paper-line: #DFD2B8;
+  /* 잠긴 그림(아직 색을 찾지 않은 카드 그림): 모든 화면이 이 값 하나만 쓴다. 긁기 캔버스는 app/scratch.js LOCKED_CONTRAST에 같은 값
+     (2026-12-24 사용자·디자인 세션: 대비 낮춘 회색, 검정 → 95·흰색 → 198. 원래 흑백인 사진도 모은 뒤와 구별된다) */
+  --hg-locked-k: 0.35; /* 대비 */
+  --hg-locked-b: 1.15; /* 밝기 */
+  --hg-locked: grayscale(1) contrast(var(--hg-locked-k)) brightness(var(--hg-locked-b));
+  /* 긁은 만큼(--ph-color 0→1) 잠긴 모습에서 원본으로 */
+  --hg-unlocking: grayscale(calc(1 - var(--ph-color, 0))) contrast(calc(var(--hg-locked-k) + (1 - var(--hg-locked-k)) * var(--ph-color, 0))) brightness(calc(var(--hg-locked-b) - (var(--hg-locked-b) - 1) * var(--ph-color, 0)));
   --hg-ink: #2A2419;
   --hg-ink-soft: #675C4A;
   --hg-ink-faint: #8C8069;
