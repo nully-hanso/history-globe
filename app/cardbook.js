@@ -142,7 +142,7 @@ function renderTabs() {
 }
 function renderCount() {
   const { got, total } = countOf(byId.values(), { tab: state.tab, colored, visible, tags });
-  $('cbcount').textContent = `모은 카드 ${got} / ${total}`;
+  $('cbcount').textContent = $('cbpickcount').textContent = `모은 카드 ${got} / ${total}`;
 }
 
 // ---------- 거르개 ----------
@@ -257,6 +257,13 @@ let jumpPinned = -1;
 /** 카드 줄이 미는 쪽: 폰은 위아래(여러 줄), 아니면 옆으로 */
 const shelfAxis = () => (phone() ? ['offsetTop', 'scrollTop'] : ['offsetLeft', 'scrollLeft']);
 function markJump() {
+  litJump();
+  // 고르기 단추에는 지금 보이는 묶음 이름. 거르개를 켰으면 그 이름도
+  const on = $('cbjump').querySelector('[aria-pressed="true"]');
+  const f = state.filter === 'all' ? '' : FILTERS[state.tab].find((x) => x.id === state.filter)?.label;
+  $('cbpickname').textContent = [f, on && !$('cbjump').hidden ? on.textContent : ''].filter(Boolean).join(' · ') || FILTERS[state.tab][0].label;
+}
+function litJump() {
   const nav = $('cbshelf');
   if (oneGroup()) { for (const b of $('cbjump').children) b.setAttribute('aria-pressed', String(b.textContent === shelfGroup)); return; }
   if (jumpPinned >= 0) { [...$('cbjump').children].forEach((b, i) => b.setAttribute('aria-pressed', String(i === jumpPinned))); return; }
@@ -312,6 +319,7 @@ function renderPic(c) {
   const isColored = st.colored; // 모은 카드: 저장된 색만(no_alter도 숨은 말을 다 찾아야)
   box.classList.toggle('colored', isColored || noAlter); // no_alter 그림은 늘 원본 그대로
   const canScratch = !isColored && !noAlter && allFound && idx === mainIdx;
+  let doneAt = Infinity; // 이 자리에서 색을 찾은 때
   let scratchArea = null; // [누르는 곳, 덮개가 덮는 곳, 덮을 그림|null]
 
   if (im) {
@@ -326,17 +334,31 @@ function renderPic(c) {
     img.src = im.src;
     img.className = cutOut(im) ? 'fit-contain' : 'fit-cover';
     main.append(img);
-    box.append(main);
+    const fig = el('div', 'cbpic-fig');
+    fig.append(main);
+    box.append(fig);
+    // 그림 자리를 그림 비율에 맞춘다(여백 상자 없이). 넓은 그림이면 그림 칸도 넓게(대표 그림 기준: 넘겨도 칸이 안 움직인다)
+    const fit = () => {
+      if (!img.naturalWidth) return;
+      const ar = img.naturalWidth / img.naturalHeight;
+      main.style.setProperty('--ar', ar.toFixed(4));
+      if (idx !== mainIdx) return;
+      $('cbstage').style.setProperty('--ar', ar.toFixed(4)); // 가로: 그림 칸 폭(대표 그림 기준이라 다른 그림을 봐도 칸이 안 움직인다)
+      $('cbstage').classList.toggle('wide', ar > 1.05); // 가로: 그림 칸을 넓게
+      $('cbstage').classList.toggle('long', ar > 1.6); // 세로: 그림이 한 줄을 다 쓴다
+    };
+    if (img.complete) fit(); else img.addEventListener('load', fit, { once: true });
+    img.addEventListener('error', () => { if (idx === mainIdx) $('cbstage').classList.remove('wide', 'long'); }, { once: true }); // 앞 카드의 칸 폭이 남지 않게
     if (im.who) {
       box.classList.add('has-who');
       const who = whoLine(im, c.id, secretWho(c, st));
-      box.append(who);
+      fig.append(who);
       fitWho(who, img, main);
     }
     if (canScratch) scratchArea = [main, main, img];
-    else main.addEventListener('click', () => showBig({ // 긁을 때가 아니면 그림을 눌러 크게(폰의 큰 카드와 같이)
+    main.addEventListener('click', () => (!canScratch || performance.now() - doneAt > 600) && showBig({ // 긁을 때가 아니면 그림을 눌러 크게. 색을 막 찾은 손짓의 끝은 빼고
       items: images.map((g) => ({
-        src: g.src, alt: g.caption || c.name_ko, text: creditOf(g), gray: !st.colored && !g.no_alter,
+        src: g.src, alt: g.caption || c.name_ko, text: creditOf(g), gray: !loadCardState(c.id).colored && !g.no_alter,
         place: { fit: 'contain', ay: 1, pad: cutOut(g) ? 0.06 : 0 }, who: g.who && whoLine(g, c.id, secretWho(c, st)),
       })),
       at: idx, stage: main, onTurn: (i) => { picShown = { id: c.id, i }; renderPic(c); },
@@ -345,12 +367,16 @@ function renderPic(c) {
     // 나라: 그 시대 지도 조각을 큰 그림으로, 국기가 있으면 왼쪽 위에. 긁으면 지도에 색이 돌아온다(--ph-color)
     const main = el('div', 'cbpic-main cbpic-map');
     main.append(nationMapEl(c.id, { caption: true }));
-    box.append(main);
-    if (c.iso) box.append(flagImg(c, 'cbpic-flag-corner'));
+    const fig = el('div', 'cbpic-fig');
+    fig.append(main);
+    box.append(fig);
+    $('cbstage').classList.add('wide', 'long');
+    if (c.iso) fig.append(flagImg(c, 'cbpic-flag-corner'));
     if (canScratch) scratchArea = [main, main, null];
   } else {
     // 그림이 없는 카드: 국기 + 이어진 카드의 그림을 빌려 온다(나라는 빌리지 않는다)
     const lent = c.type === 'nation' ? [] : borrowedImages(c, lookup, 3);
+    $('cbstage').classList.add('wide', 'long');
     const wrap = el('div', 'cbpic-lent');
     if (c.type === 'nation' && c.iso) wrap.append(flagImg(c, 'cbpic-flag'));
     if (lent.length) {
@@ -416,17 +442,19 @@ function renderPic(c) {
     fillCredit(line, im, lookup, (id) => select(id, { via: true }));
     foot.append(line);
   }
-  box.append(foot);
+  (box.querySelector('.cbpic-fig') || box).append(foot);
 
   if (scratchArea) {
     const [area, view, img] = scratchArea;
     box.classList.add('scratch');
     const sc = createScratch(area, view, {
+      can: () => performance.now() - doneAt < 600, // 색을 찾은 뒤에는 밀기·크게 보기에 길을 내준다. 막 찾은 뒤 잠깐은 아직 긁는 손짓으로(다음 카드로 넘어가지 않게)
       place: cutOut(im) ? { fit: 'contain', pad: 0.06 } : { fit: 'contain', ay: 1 }, // cardbook.css .cbpic-main img와 같은 자리
       onProgress: (t) => box.style.setProperty('--ph-color', t.toFixed(2)),
       onDone() {
         const s2 = loadCardState(c.id);
         if (s2.colored) return;
+        doneAt = performance.now();
         s2.colored = true;
         saveCardState(c.id, s2);
         sc.clear();
@@ -438,6 +466,11 @@ function renderPic(c) {
       },
     });
     sc.cover(img);
+    // 긁을 수 있다는 표시: 글 대신 그림 귀퉁이에서 기다리는 동전. 만지면 손가락 아래 동전으로 바뀐다
+    const wait = el('span', 'cbpic-coin');
+    wait.setAttribute('aria-hidden', 'true');
+    view.append(wait);
+    area.addEventListener('pointerdown', () => wait.remove(), { once: true });
     stageScratch = sc;
   }
 }
@@ -448,6 +481,7 @@ function renderInfo(c) {
   const box = $('cbinfo');
   box.replaceChildren();
   box.className = `cbinfo scroll peek t-${c.type}`;
+  const body = el('div', 'cbinfo-body');
   const head = el('div', 'cbinfo-head');
   // 링크로 건너왔으면 앞 카드로 돌아가는 단추(큰 카드의 '◀ 이름'과 같은 말)
   const prev = trail.length ? lookup(trail[trail.length - 1]) : null;
@@ -460,9 +494,10 @@ function renderInfo(c) {
   }
   head.append(el('span', 'cbinfo-type', TYPE_KO[c.type] || ''));
   if (c.type === 'nation' && c.iso) head.append(flagImg(c, 'cbinfo-flag'));
-  box.append(head, el('h2', 'cbinfo-name', c.name_ko));
+  box.append(body);
+  body.append(head, el('h2', 'cbinfo-name', c.name_ko));
   const meta = metaLine(c);
-  if (meta) box.append(el('p', 'cbinfo-meta', meta));
+  if (meta) body.append(el('p', 'cbinfo-meta', meta));
   // 2026-12-15 사용자: '카드 열기'(큰 카드)는 뺐다. 숨은 말을 다 찾으면 무대 그림을 바로 긁는다
 
   // 가린 말: 작은 카드(cardpeek)와 같은 방식·같은 기록
@@ -473,7 +508,7 @@ function renderInfo(c) {
     onOpen() { refreshColored(); renderPic(c); renderRels(); }, // 모은 수(no_alter는 다 찾으면 모음), 남은 말 수, 답이 되는 이어진 카드
     onDoor: (id) => { if (lookup(id)) select(id, { via: true }); },
   });
-  box.append(text);
+  body.append(text);
 
   // 이어진 카드: 누르면 그 카드로(묶음이 다르면 묶음도 바뀐다)
   // 저장된 관계 + 때·곳으로 계산한 연결(app/cardlinks.js). 가린 말의 답이 되는 카드는 그 말을 열 때까지 숨긴다
@@ -502,14 +537,14 @@ function renderInfo(c) {
   const acts = el('div', 'cbacts');
   const w = c.where;
   if (w && Number.isFinite(w.lat) && Number.isFinite(w.lng)) {
-    acts.append(linkBtn('지구본에서 보기', `index.html?view=globe&card=${encodeURIComponent(c.id)}`));
+    acts.append(linkBtn('지구본에서 보기', `index.html?view=globe&card=${encodeURIComponent(c.id)}`, 'index'));
   }
   const bundle = bundleOf(c.id);
-  if (bundle) acts.append(linkBtn('모음집에서 보기', bundleUrl(bundle, c.id)));
+  if (bundle) acts.append(linkBtn('모음집에서 보기', bundleUrl(bundle, c.id), 'bundles'));
   // 퀴즈로 모으는 카드(퀴즈 안 '카드 모음'을 여기로 합침): 모았으면 표시, 아직이면 그 퀴즈로 가는 단추
   const q = quizInfo(c);
-  if (q && q.got) box.append(el('p', 'cbquiz-got', '🎯 퀴즈로 모은 카드예요'));
-  else if (q) acts.append(linkBtn(`🎯 ${QUIZ_KO[q.mode]} 퀴즈로 모으기`, `quiz.html?play=${q.mode}`));
+  if (q && q.got) body.append(el('p', 'cbquiz-got', '퀴즈로 모은 카드예요'));
+  else if (q) acts.append(linkBtn(`${QUIZ_KO[q.mode]} 퀴즈로 모으기`, `quiz.html?play=${q.mode}`, 'quiz'));
   // 어른과 함께 더 보기(큰 카드 뒷면과 같은 길게 누르기)
   const more = makeMore(c);
   if (more) acts.append(more.hold);
@@ -529,8 +564,11 @@ function quizInfo(c) {
   return { mode, got: !!(rec && Array.isArray(rec.got) && rec.got.includes(c.id)) };
 }
 
-function linkBtn(label, href) {
+/** icon = 위 막대에서 같은 화면으로 가는 단추의 그림을 그대로 쓴다 */
+function linkBtn(label, href, icon) {
   const a = el('a', 'cardbox-btn', label);
+  const ico = document.querySelector(`.snav a[href^="${icon}"] svg`);
+  if (ico) a.prepend(ico.cloneNode(true)); // 폰에서는 CSS가 숨긴다(폰 화면은 그대로)
   a.href = href;
   return a;
 }
@@ -703,6 +741,16 @@ async function main() {
     onPick: (id) => select(id),
   });
   setupSwipe();
+  // 고르기 판(iPad): 단추로 열고, 묶음을 고르거나 밖을 누르면 닫힌다
+  const openPick = (on) => {
+    if (!on && $('cbbar').contains(document.activeElement)) $('cbpick').focus(); // 닫히는 판 안에 초점이 갇히지 않게
+    $('cbbar').classList.toggle('open', on);
+    $('cbpick').setAttribute('aria-expanded', String(on));
+  };
+  $('cbpick').addEventListener('click', () => openPick(!$('cbbar').classList.contains('open')));
+  $('cbjump').addEventListener('click', (e) => { if (e.target.closest('button')) openPick(false); });
+  document.addEventListener('pointerdown', (e) => { if (!e.target.closest('#cbbar, #cbpick')) openPick(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') openPick(false); });
   enableDragScroll($('cbshelf'));
   let jumpRaf = 0;
   $('cbshelf').addEventListener('pointerdown', () => { jumpPinned = -1; });

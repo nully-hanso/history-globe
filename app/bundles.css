@@ -31,7 +31,7 @@
 .bd-pic .bd-flag { object-fit: contain; padding: 12%; box-sizing: border-box; }
 .bd-pic .nmap, .bd-pic .nmap-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .bd-pic > svg { width: 100%; height: 100%; }
-.bd-card:not(.colored) .bd-pic > *, .bd-fan .bd-pic:not(.colored) > * { filter: grayscale(1) contrast(1.05); }
+.bd-card:not(.colored) .bd-pic > *, .bd-fan .bd-pic:not(.colored) > * { filter: var(--hg-locked); }
 .bd-card { display: flex; flex-direction: column; align-items: center; gap: 6px; width: var(--cw); }
 .bd-name { font-size: var(--tt-t1); line-height: 1.15; text-align: center; word-break: keep-all; }
 .bd-year { font-size: var(--tt-t1); color: var(--hg-on-night-soft); line-height: 1.1; text-align: center; word-break: keep-all; }
