@@ -190,6 +190,18 @@ export function hideChips(textEl, card, st, cls, on = {}) {
  *   카드에 story가 있으면 본문 아래 '이어진 이야기' 단추 → 뒷면 위에 덮는 판(안에서만 밀어 봄)
  *   onCollect(id): 처음 컬러가 되었을 때
  */
+/** 투명 바탕 모형 그림(app/landmarks/…)인가. 자르지 않고 가운데에 둔다. 그 밖의 그림은 칸을 꽉 채운다 */
+export const cutOut = (im) => !!(im && im.src && im.src.includes('landmarks/'));
+
+/** 카드 앞면 칸에서 그림의 자리(fitRect 옵션). 화면·긁기 덮개·크게 보기가 같이 쓴다. face = 가운데보다 위나 아래를 보여 줄 때의 기준점 */
+export function placeOf(im) {
+  if (im && im.who) return { fit: 'contain', ay: 1 };
+  if (im && im.no_alter) return { fit: 'contain', pad: 0.03 };
+  if (cutOut(im)) return { fit: 'contain', pad: 0.04 };
+  const f = im && im.face;
+  return { fit: 'cover', ax: f ? f[0] : 0.5, ay: f ? Math.min(1, f[1] + 0.1) : 0.5 };
+}
+
 export function createCard(card, opts = {}) {
   const longHint = takeLongHint(); // 카드 앞 긴 안내는 처음 몇 장만(아래 takeLongHint)
   const base = opts.base || '';
@@ -199,7 +211,6 @@ export function createCard(card, opts = {}) {
     const c = opts.lookup && opts.lookup(id);
     return (c && c.name_ko) || names[id] || null;
   };
-  const fit = card.type === 'place' ? 'contain' : 'cover'; // 장소 모형 그림은 투명 바탕이라 자르지 않는다
   const st = loadState(card.id);
   const hidden = card.hidden || [];
   const images = (card.images || []).filter((im) => im.main || (im.use || []).includes('gallery'));
@@ -208,7 +219,7 @@ export function createCard(card, opts = {}) {
   // 이때 완료 표현은 '찾았어요' 별 표시(모음에는 똑같이 들어간다).
   const noAlter = !!(images[mainIdx] && images[mainIdx].no_alter);
 
-  const root = el('div', `hcard t-${card.type} fit-${fit}${noAlter ? ' no-alter' : ''}`);
+  const root = el('div', `hcard t-${card.type}${noAlter ? ' no-alter' : ''}`);
   root.dataset.id = card.id;
   const flip = el('div', 'hcard-flip');
   const front = el('section', 'hcard-face hcard-front');
@@ -263,6 +274,7 @@ export function createCard(card, opts = {}) {
     const im = images[i];
     stage.querySelector('.pic-who')?.remove();
     root.classList.toggle('has-who', !!(im && im.who));
+    root.classList.toggle('fit-contain', cutOut(im));
     if (!im || !im.src) {
       // 그림이 없거나(빈 자리) 데모용 자리표시
       const ph = el('div', 'hcard-ph');
@@ -278,7 +290,8 @@ export function createCard(card, opts = {}) {
       img.alt = im.caption || card.name_ko;
       img.src = base + im.src;
       img.draggable = false;
-      if (im.face && fit === 'cover' && !im.no_alter) img.style.objectPosition = `${im.face[0] * 100}% ${Math.min(100, im.face[1] * 100 + 10)}%`;
+      const at = placeOf(im);
+      if (at.fit === 'cover') img.style.objectPosition = `${at.ax * 100}% ${at.ay * 100}%`;
       view.append(img);
       if (i === mainIdx && !noAlter) setupScratch(img);
       if (im.who) { const who = whoLine(im, card.id, secretWho(card, st)); stage.append(who); fitWho(who, img, view); }
@@ -314,7 +327,7 @@ export function createCard(card, opts = {}) {
   }
 
   // 긁기(동전·덮개·긁은 정도)는 app/scratch.js
-  const sc = createScratch(stage, view, { place: images[mainIdx]?.who ? { fit: 'contain', ay: 1 } : { fit }, can: canScratch, onProgress: paintPlaceholder, onDone: finishColor });
+  const sc = createScratch(stage, view, { place: placeOf(images[mainIdx]), can: canScratch, onProgress: paintPlaceholder, onDone: finishColor });
 
   // 앞면 그림을 그냥 누르면(긁을 때가 아니면) 크게 본다. 그림이 없는 카드는 뒤집는다
   stage.addEventListener('click', () => {
@@ -331,14 +344,9 @@ export function createCard(card, opts = {}) {
   function openBig() {
     const list = images.map((im, i) => ({ im, i })).filter((x) => x.im.src);
     // 그림이 카드 칸에 놓인 모양(잘린 자리). 여닫을 때 그 자리에서 커지고 줄어든다
-    const placeOf = (m) => {
-      if (m.who) return { fit: 'contain', ay: 1, foot: stage.clientHeight - view.clientHeight };
-      if (m.no_alter) return { fit: 'contain', pad: 0.03 };
-      const face = m.face && fit === 'cover';
-      return { fit, pad: fit === 'contain' ? 0.04 : 0, ax: face ? m.face[0] : 0.5, ay: face ? Math.min(1, m.face[1] + 0.1) : 0.5 };
-    };
+    const spot = (m) => ({ ...placeOf(m), foot: m.who ? stage.clientHeight - view.clientHeight : 0 });
     showBig({
-      items: list.map(({ im: m }) => ({ src: base + m.src, alt: m.caption || card.name_ko, text: creditOf(m), gray: !st.colored && !m.no_alter, place: placeOf(m), who: m.who && whoLine(m, card.id, secretWho(card, st)) })),
+      items: list.map(({ im: m }) => ({ src: base + m.src, alt: m.caption || card.name_ko, text: creditOf(m), gray: !st.colored && !m.no_alter, place: spot(m), who: m.who && whoLine(m, card.id, secretWho(card, st)) })),
       at: list.findIndex((x) => x.i === shown),
       stage,
       onTurn: (k) => showImage(list[k].i), // 넘겨 본 그림이 카드에도 남아, 닫으면 그 자리로 돌아간다
@@ -577,27 +585,17 @@ export function creditOf(im, { short = false } = {}) {
   return [im.caption, made, short && !mustName ? '' : where].filter(Boolean).join(' · ');
 }
 
-/** 크게 볼 크기. 화면에 다 들어오게, 원본보다 크게는 늘리지 않는다(다만 카드 안에서 보던 것보다 작아지지는 않게).
- *  X(오른쪽 위 bar px)와 겹치지 않는 두 칸(양옆을 비운 칸, 위아래를 비운 칸) 가운데 더 크게 나오는 쪽 */
-export function bigSize(nw, nh, W, H, card, { edge = 16, bar = 84 } = {}) {
-  const room = Math.max(
-    Math.min((W - 2 * bar) / nw, (H - 2 * edge) / nh),
-    Math.min((W - 2 * edge) / nw, (H - 2 * bar) / nh),
-  );
-  const k = Math.min(room, Math.max(1, Math.min(card.w / nw, card.h / nh)));
+/** 크게 볼 크기: W×H 안에 다 들어오는 가장 큰 크기. 작은 그림은 원본의 1.6배까지만(더 키우면 흐리다. 다만 카드 안에서 보던 것보다 작아지지는 않게) */
+export function bigSize(nw, nh, W, H, card) {
+  const k = Math.min(W / nw, H / nh, Math.max(1.6, Math.min(card.w / nw, card.h / nh)));
   return { w: Math.round(nw * k), h: Math.round(nh * k) };
 }
 
-/** 겹쳐 놓은 그림 한 장의 자리. d = 앞 그림에서 몇 장 떨어졌나(밀고 있을 때는 소수, 오른쪽이 +).
- *  뒤 그림은 앞 그림 뒤에 숨고 바깥 끝만 peek만큼 보인다. 넘기는 가운데에는 옆으로 비켜 서로 가리지 않고 앞뒤가 바뀐다 */
-export function deckSpot(d, full, front, peek) {
-  const t = Math.min(1, Math.abs(d));
-  const side = Math.sign(d);
-  const k = Math.min(1, (front.w * 0.94) / full.w, (front.h * 0.9) / full.h);
-  const scale = 1 + (k - 1) * t;
-  const out = front.w / 2 + peek * (1 + 0.5 * (Math.abs(d) - t)) - (full.w * k) / 2;
-  return { x: side * (out * t + front.w * 0.5 * Math.sin(Math.PI * t)), scale, dim: t };
-}
+/** 두 손가락으로 얼마까지 커지나: 원본의 2배 크기까지. 적어도 2배, 많아도 4배 */
+export const zoomMax = (nw, w) => Math.max(2, Math.min(4, (2 * nw) / w));
+
+/** 커진 그림의 가운데 자리(한 축). 칸(0~room)보다 크면 빈 곳이 생기지 않게 막고, 작으면 제자리(home) */
+export const holdIn = (c, size, room, home) => (size > room ? Math.max(room - size / 2, Math.min(size / 2, c)) : Math.max(size / 2, Math.min(room - size / 2, home)));
 
 /** 여럿이 나온 사진 아래의 이름: im.who = 왼쪽부터 [{ id, name, x }] (x는 사진 폭에서의 자리 0~1). secret(w)이면 아직 '?' */
 export function whoLine(im, me, secret) {
@@ -623,12 +621,13 @@ export function fitWho(box, img, view) {
 /** 아직 못 찾은 숨은 말의 답인가(이 카드의 이름은 늘 보인다) */
 export const secretWho = (card, st) => (w) => !st.colored && w.id !== card.id && (card.hidden || []).some((h, i) => h.to === w.id && !st.opened.has(i));
 
-/** 그림 크게 보기: 카드의 그림이 그 자리에서 커지며 잘린 곳이 드러난다. 누르거나 X·Esc로 닫으면 카드로 돌아간다.
- *  여러 장이면 뒤 그림들이 양옆으로 조금씩 겹쳐 보이고, 옆으로 밀거나 뒤 그림을 누르면 앞으로 나온다 */
-function showBig({ items, at, stage, onTurn }) {
+/** 그림 크게 보기: 카드의 그림이 그 자리에서 커져 화면을 채운다. 누르거나 X·Esc로 닫으면 카드로 돌아간다(커진 그림은 눌러도 닫히지 않는다).
+ *  옆으로 밀면 다음 그림. 두 손가락으로 벌리면 커지고, 커진 동안에는 한 손가락으로 움직인다(넘기기는 쉰다) */
+export function showBig({ items, at, stage, onTurn }) {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const box = el('dialog', 'hbig');
   box.setAttribute('aria-label', '그림 크게 보기');
+  box.tabIndex = -1;
   const deck = el('div', 'hbig-deck');
   const x = el('button', 'tt-btn tt-round tt-bare hbig-x');
   x.type = 'button';
@@ -643,100 +642,169 @@ function showBig({ items, at, stage, onTurn }) {
     img.src = it.src;
     pic.append(img);
     const text = el('p', 'hbig-text', it.text);
-    if (it.who) text.prepend(it.who);
     deck.append(pic, text);
-    return { pic, img, text, who: it.who, w: 1, h: 1, y: 0 };
+    if (it.who) deck.append(it.who);
+    return { pic, img, text, who: it.who, w: 0, h: 0, y: 0 };
   });
-  box.append(deck, x);
+  const last = items.length - 1;
+  const dots = el('div', 'hbig-dots');
+  if (last) for (const _ of items) dots.append(el('i'));
+  box.append(deck, dots, x);
   document.body.append(box);
   box.showModal();
+  box.focus({ focusVisible: false }); // X가 아니라 상자에 초점: 손가락으로 쓸 때 X에 테두리가 생기지 않게
   const openedAt = performance.now(); // 아이가 빠르게 두 번 누르면 둘째 누르기가 바로 닫지 않게: 열린 뒤 0.5초 안의 누르기는 받지 않는다(두 번 누르기는 0.44초 간격까지 나옴)
 
-  const last = items.length - 1;
   let cur = at;  // 앞에 있는 그림
   let pos = at;  // 지금 자리(미는 동안 소수)
-  let peek = 0;
+  let z = 1;     // 지금 그림이 커진 정도
+  let c = { x: 0, y: 0 }; // 커진 그림의 가운데 자리
   let raf = 0;
+  let W = 0;
+  let H = 0;
+  let foot = 0;  // 화면 맨 아래 안전 자리
   function size() {
-    const W = deck.clientWidth;
-    const H = deck.clientHeight;
-    peek = last ? Math.min(44, W * 0.075) : 0; // 폰은 화면 끝까지 약 29px, iPad는 44px
+    W = deck.clientWidth;
+    H = deck.clientHeight;
+    const pad = getComputedStyle(deck);
+    const top = parseFloat(pad.paddingTop);
+    foot = parseFloat(pad.paddingBottom);
     const card = { w: stage.offsetWidth, h: stage.offsetHeight };
     for (const p of pages) {
       if (!p.img.naturalWidth) continue;
-      const th = p.text.offsetHeight;
-      Object.assign(p, bigSize(p.img.naturalWidth, p.img.naturalHeight, W, H - th, card, { edge: Math.max(16, peek) }));
-      p.y = (H - th) / 2;
-      p.pic.style.width = `${p.w}px`;
-      p.pic.style.height = `${p.h}px`;
-      if (p.who) p.who.style.width = `${p.w}px`;
+      const nameH = p.who ? p.who.offsetHeight : 0;
+      const room = H - top - foot - dots.offsetHeight - p.text.offsetHeight - nameH;
+      Object.assign(p, bigSize(p.img.naturalWidth, p.img.naturalHeight, W, room, card));
+      p.y = top + room / 2;
+      p.pic.style.borderRadius = p.w >= W - 1 ? '0' : '';
+      p.text.style.bottom = `${foot + dots.offsetHeight}px`;
     }
+    zoomTo(z, c);
+  }
+  const max = () => zoomMax(pages[cur].img.naturalWidth, pages[cur].w);
+  function zoomTo(k, at2) {
+    const p = pages[cur];
+    if (!p.w) return;
+    z = k;
+    // 이름 줄이 있으면 그 위까지만 그림 자리
+    const room = p.who && z > 1 ? H - foot - p.who.offsetHeight : H;
+    c = { x: holdIn(at2.x, p.w * z, W, W / 2), y: holdIn(at2.y, p.h * z, room, p.y) };
     draw();
   }
   function draw() {
-    const lo = pages[Math.max(0, Math.min(last, Math.floor(pos)))];
-    const hi = pages[Math.max(0, Math.min(last, Math.ceil(pos)))];
-    const f = pos - Math.floor(pos);
-    const mix = (key) => lo[key] + (hi[key] - lo[key]) * f;
-    const front = { w: mix('w'), h: mix('h') };
-    const y = mix('y');
+    box.classList.toggle('zoomed', z > 1);
     pages.forEach((p, i) => {
-      const d = i - pos;
-      const s = deckSpot(d, p, front, peek);
-      p.pic.style.transform = `translate(calc(-50% + ${s.x}px), calc(-50% + ${y}px)) scale(${s.scale})`;
-      p.pic.style.zIndex = String(100 - Math.round(Math.abs(d) * 10));
-      p.pic.style.setProperty('--dim', s.dim);
-      p.text.style.top = `${p.y + p.h / 2}px`;
-      p.text.style.opacity = String(Math.max(0, 1 - 3 * s.dim));
+      const k = i === cur ? z : 1;
+      const cx = i === cur && z !== 1 ? c.x : W / 2 + (i - pos) * (W + 24);
+      const cy = i === cur && z !== 1 ? c.y : p.y;
+      // scale은 작게 그려 둔 그림을 늘려 흐려질 수 있다. 크기를 바꿔 원본에서 다시 그리게 한다
+      p.pic.style.width = `${p.w * k}px`;
+      p.pic.style.height = `${p.h * k}px`;
+      p.pic.style.transform = `translate(${cx - (p.w * k) / 2}px, ${cy - (p.h * k) / 2}px)`;
+      p.text.style.opacity = String(Math.max(0, 1 - 3 * Math.abs(i - pos)));
+      if (p.who) {
+        // 이름은 사진 바로 아래에서 사람을 따라 옆으로 움직이고, 사진이 화면보다 커지면 화면 아래에 머문다
+        const top = Math.min(cy + (p.h * k) / 2, H - foot - p.who.offsetHeight);
+        p.who.style.width = `${p.w * k}px`;
+        p.who.style.transform = `translate(${cx - (p.w * k) / 2}px, ${top}px)`;
+      }
       p.pic.setAttribute('aria-hidden', String(i !== cur));
       p.text.setAttribute('aria-hidden', String(i !== cur));
+      if (dots.children[i]) dots.children[i].classList.toggle('on', i === cur);
     });
   }
-  function turn(k) {
-    cur = Math.max(0, Math.min(last, k));
+  /** t 0→1 동안 f(부드러운 t)를 부른다 */
+  function run(ms, f) {
     cancelAnimationFrame(raf);
-    const from = pos;
     const t0 = performance.now();
     const step = (now) => {
-      const t = still ? 1 : Math.min(1, Math.max(0, now - t0) / 320);
-      pos = from + (cur - from) * (1 - (1 - t) ** 3);
-      draw();
+      const t = still ? 1 : Math.min(1, Math.max(0, now - t0) / ms);
+      f(1 - (1 - t) ** 3);
       if (t < 1) raf = requestAnimationFrame(step);
     };
     raf = requestAnimationFrame(step);
   }
+  function turn(k) {
+    cur = Math.max(0, Math.min(last, k));
+    const from = pos;
+    run(320, (t) => { pos = from + (cur - from) * t; draw(); });
+  }
+  function glide(k, to) {
+    const z0 = z;
+    const c0 = z0 === 1 ? { x: W / 2, y: pages[cur].y } : c;
+    run(240, (t) => zoomTo(t === 1 ? k : z0 + (k - z0) * t, { x: c0.x + (to.x - c0.x) * t, y: c0.y + (to.y - c0.y) * t }));
+  }
+  /** 화면의 점 m이 그 자리에 머물게 k배로 키울 때의 가운데 */
+  const around = (m, k, z0, c0) => ({ x: m.x - ((m.x - c0.x) * k) / z0, y: m.y - ((m.y - c0.y) * k) / z0 });
+  const center = () => (z === 1 ? { x: W / 2, y: pages[cur].y } : c);
   const ro = new ResizeObserver(size);
   ro.observe(deck);
   size();
 
-  // 밀기: 손가락을 따라 넘어가고, 놓으면 가까운 그림으로. 처음·마지막에서 더 밀면 조금 따라오다 돌아간다
-  let drag = null;
+  // 손가락 하나: 처음 크기에서는 넘기기, 커졌으면 움직이기. 둘: 키우고 줄이기
+  const fingers = new Map();
+  let drag = null;  // { x, y, pos, c, t }
+  let pinch = null; // { d, m, z, c }
   let moved = false;
+  const grab = (p) => { drag = { x: p.x, y: p.y, pos, c: center(), t: performance.now() }; };
   box.addEventListener('pointerdown', (e) => {
-    if (drag) return;
-    moved = false; // X인지 보기 전에 지운다: 민 뒤 X 첫 누름이 '민 것'으로 먹히지 않게
-    if (e.target.closest('.hbig-x')) return;
+    if (fingers.size === 0) moved = false; // X인지 보기 전에 지운다: 민 뒤 X 첫 누름이 '민 것'으로 먹히지 않게
+    if (e.target.closest('.hbig-x') || fingers.size === 2) return;
     cancelAnimationFrame(raf);
-    drag = { id: e.pointerId, x: e.clientX, pos, t: performance.now() };
+    fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (fingers.size === 1) { grab(fingers.get(e.pointerId)); return; }
+    // 둘째 손가락: 넘기던 중이면 가까운 그림에 세우고 확대로
+    const [a, b] = [...fingers.values()];
+    pos = cur;
+    drag = null;
+    moved = true;
+    for (const id of fingers.keys()) box.setPointerCapture(id);
+    pinch = { d: Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)), m: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, z, c: center() };
+    draw();
   });
   box.addEventListener('pointermove', (e) => {
-    if (!drag || e.pointerId !== drag.id) return;
-    const dx = e.clientX - drag.x;
-    if (!moved && Math.abs(dx) < 8) return;
+    const f = fingers.get(e.pointerId);
+    if (!f) return;
+    f.x = e.clientX;
+    f.y = e.clientY;
+    if (pinch) {
+      const [a, b] = [...fingers.values()];
+      const m = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+      const k = Math.max(0.85, Math.min(max() * 1.1, (pinch.z * Math.hypot(a.x - b.x, a.y - b.y)) / pinch.d)); // 끝에서 조금 더 갔다가 놓으면 돌아온다
+      const to = around(pinch.m, k, pinch.z, pinch.c);
+      zoomTo(k, { x: to.x + m.x - pinch.m.x, y: to.y + m.y - pinch.m.y });
+      return;
+    }
+    if (!drag) return;
+    const dx = f.x - drag.x;
+    const dy = f.y - drag.y;
+    if (!moved && Math.hypot(dx, z !== 1 ? dy : 0) < 8) return;
     if (!moved) box.setPointerCapture(e.pointerId);
     moved = true;
+    if (z !== 1) { zoomTo(z, { x: drag.c.x + dx, y: drag.c.y + dy }); return; }
     if (!last) return;
-    let p = drag.pos - dx / (deck.clientWidth * 0.6);
+    // 넘기기: 손가락을 따라 넘어가고, 놓으면 가까운 그림으로. 처음·마지막에서 더 밀면 조금 따라오다 돌아간다
+    let p = drag.pos - dx / (W + 24);
     if (p < 0) p *= 0.15; else if (p > last) p = last + (p - last) * 0.15;
-    pos = Math.max(drag.pos - 1, Math.min(drag.pos + 1, p));
+    pos = p;
     draw();
   });
   const drop = (e) => {
-    if (!drag || e.pointerId !== drag.id) return;
+    if (!fingers.delete(e.pointerId)) return;
+    if (pinch) {
+      pinch = null;
+      if (z < 1.05) glide(1, { x: W / 2, y: pages[cur].y });
+      else if (z > max()) glide(max(), around({ x: W / 2, y: H / 2 }, max(), z, c));
+      const [f] = fingers.values(); // 남은 손가락으로 이어서 움직인다
+      if (f && z >= 1.05) grab(f);
+      return;
+    }
+    if (!drag) return;
     const dx = e.clientX - drag.x;
     const quick = Math.abs(dx) > 30 && performance.now() - drag.t < 300;
     drag = null;
-    turn(quick && e.type === 'pointerup' ? cur - Math.sign(dx) : Math.round(pos));
+    if (z !== 1 && z < 1.05) glide(1, { x: W / 2, y: pages[cur].y }); // 제자리로 돌아오던 중에 손을 댔으면 마저 돌아간다
+    if (z === 1) turn(quick && e.type === 'pointerup' ? cur - Math.sign(dx) : Math.abs(pos - cur) > 0.15 ? cur + Math.sign(pos - cur) : cur);
   };
   box.addEventListener('pointerup', drop);
   box.addEventListener('pointercancel', drop);
@@ -754,10 +822,11 @@ function showBig({ items, at, stage, onTurn }) {
       clipPath: `inset(${cut(-f.y)} ${cut(f.x + f.w - s.width)} ${cut(f.y + f.h - s.height)} ${cut(-f.x)} round ${14 / k}px)`,
     };
   }
-  const flat = { transform: 'none', clipPath: 'inset(0 round 14px)' };
+  const flat = { transform: 'none', clipPath: 'inset(0 round 0px)' };
   const move = { duration: still ? 1 : 340, easing: 'cubic-bezier(.16, 1, .3, 1)' };
   const first = pages[at].img;
   const go = () => {
+    size();
     const f = fromCard(first, items[at].place);
     if (f) first.animate([f, flat], move);
     box.classList.add('on');
@@ -769,13 +838,16 @@ function showBig({ items, at, stage, onTurn }) {
     if (closing) return;
     closing = true;
     cancelAnimationFrame(raf);
+    const { img } = pages[cur];
+    const was = img.getBoundingClientRect(); // 커진 채로 닫아도 보던 자리에서 줄어든다
     pos = cur;
+    z = 1;
     draw();
     if (cur !== at) onTurn(cur);
     box.classList.remove('on');
-    const { img } = pages[cur];
+    const b = img.getBoundingClientRect();
     const f = fromCard(img, items[cur].place);
-    const a = f ? img.animate([flat, f], { ...move, duration: still ? 1 : 240, fill: 'forwards' })
+    const a = f ? img.animate([{ ...flat, transform: `translate(${was.left - b.left}px, ${was.top - b.top}px) scale(${was.width / b.width})` }, f], { ...move, duration: still ? 1 : 240, fill: 'forwards' })
       : box.animate([{ opacity: 1 }, { opacity: 0 }], { duration: still ? 1 : 200, fill: 'forwards' });
     const end = () => { ro.disconnect(); document.removeEventListener('keydown', onKey, true); box.remove(); };
     a.finished.then(end, end);
@@ -783,15 +855,16 @@ function showBig({ items, at, stage, onTurn }) {
   // Esc는 카드 상자를 닫기 전에 크게 보기부터 닫는다
   const onKey = (e) => {
     if (e.key === 'Escape') { e.stopImmediatePropagation(); e.preventDefault(); close(); }
-    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); turn(cur + (e.key === 'ArrowRight' ? 1 : -1)); }
+    if (z === 1 && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { e.preventDefault(); turn(cur + (e.key === 'ArrowRight' ? 1 : -1)); }
   };
   document.addEventListener('keydown', onKey, true);
   box.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
+  // 커진 그림은 눌러도 닫지 않는다: 움직이려고 댄 손가락에 닫히지 않게
   box.addEventListener('click', (e) => {
+    if (e.target.closest('.hbig-x')) { close(); return; }
     if (performance.now() - openedAt < 500) return;
     if (moved) { moved = false; return; } // 민 것은 누른 것이 아니다
-    const k = pages.findIndex((p) => p.pic.contains(e.target));
-    if (k >= 0 && k !== cur) turn(k); else close();
+    if (z < 1.05 || !pages[cur].pic.contains(e.target)) close();
   });
 }
 
@@ -951,7 +1024,7 @@ export function metaLine(card) {
   const w = card.when && card.when.text;
   const at = card.where && card.where.text;
   switch (card.type) {
-    case 'person': return [...new Set([card.role, w].filter(Boolean))].join(' · '); // 심청처럼 역할과 때가 같으면 한 번만
+    case 'person': return /속 인물$/.test(w || '') ? w : [...new Set([card.role, w].filter(Boolean))].join(' · '); // 이야기 속 인물(심청, 이수일과 심순애)은 때 칸 하나만
     case 'relic':
     case 'event': return [w, at].filter(Boolean).join(' · ');
     case 'nation': return [card.period || w, card.capital_ko && `수도 ${card.capital_ko}`].filter(Boolean).join(' · ');
