@@ -1,7 +1,7 @@
 // 실행: node app/cardsdata.test.mjs
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { readCards, cardToPin, stickerSrc, placePins } from './cardsdata.js';
+import { readCards, cardToPin, stickerSrc, placePins, sameAsQid } from './cardsdata.js';
 
 const raw = JSON.parse(readFileSync(new URL('../data/cards.json', import.meta.url)));
 const r = readCards(raw);
@@ -41,3 +41,9 @@ assert.ok(firstPin > 0 && places.slice(firstPin).every((p) => !p.sticker), '스�
 assert.equal(places.find((p) => p.id === 'l-cheomseongdae').sticker, 'app/landmarks/cand/cheomseongdae.webp');
 console.log(`cardsdata: 명소 ${places.length}(스티커 ${firstPin}) — 통과`);
 console.log(`cardsdata: 핀 ${r.pins.length}, 나라 설명 ${r.descriptions.size} — 통과`);
+
+// 스페인 본토(Q29)는 스페인 제국 기간에만 제국으로 읽는다
+assert.equal(sameAsQid('Q29', 1691, 1695), 'Q80702');
+assert.equal(sameAsQid('Q29', 1840, 1872), 'Q80702');
+assert.equal(sameAsQid('Q29', 1976, 2024), 'Q29', '지금의 스페인은 그대로');
+assert.equal(sameAsQid('Q1044536', 1890, 1894), 'Q1044536', '왕정복고는 자기 카드');
