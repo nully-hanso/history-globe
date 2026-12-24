@@ -321,85 +321,116 @@ function renderTheme(main, b) {
   main.append(grid);
 }
 
-// ---------- 같은 때: 우리나라 카드 + 작은 세계지도(점만) + 지역별로 묶은 같은 때 카드 ----------
-// 카드가 주인공: 카드는 지도 밖에 크게, 지도에는 제자리 점만. 카드를 누르면 그 점에 불이 켜지고 다른 점은 흐려진다.
-// 지도는 지구본 바탕 그림(정거원통)에서 모든 자리를 담는 칸만 잘라 쓴다(점은 % 자리라 크기가 바뀌어도 그대로).
-const REGIONS = ['유럽', '아프리카·서아시아', '아시아', '아메리카'];
-const regionOfPlace = (w) => (w.lng < -30 ? '아메리카' : w.lng >= 60 ? '아시아' : w.lat >= 35 ? '유럽' : '아프리카·서아시아');
+/** 땅만 남긴 세계지도 한 장: 지구본 바탕 그림에서 바다(푸른 점)를 비우고 땅을 한 색으로. 한 번 만들어 같이 쓴다 */
+let landUrl;
+const landMap = () => (landUrl ??= (async () => {
+  const im = new Image();
+  im.src = versioned('data/relief_toy.webp');
+  await im.decode();
+  const c = document.createElement('canvas');
+  c.width = 2048; c.height = 1024;
+  const x = c.getContext('2d', { willReadFrequently: true });
+  x.drawImage(im, 0, 0, c.width, c.height);
+  x.clearRect(0, 850, c.width, 174); // 남극은 뺀다(밑동이 줄처럼 잘려 보인다)
+  const d = x.getImageData(0, 0, c.width, c.height);
+  const n = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--hg-night-2').trim().slice(1), 16);
+  for (let i = 0; i < d.data.length; i += 4) {
+    d.data[i + 3] = d.data[i + 3] && Math.max(0, Math.min(255, (d.data[i] - 110) * 3)); // 땅은 붉은 값이 230 안팎, 바다는 60 아래
+    d.data[i] = n >> 16; d.data[i + 1] = (n >> 8) & 255; d.data[i + 2] = n & 255;
+  }
+  x.putImageData(d, 0, 0);
+  return c.toDataURL('image/webp', 0.9); // webp를 못 만드는 브라우저(Safari)는 png로 준다
+})().catch(() => { landUrl = null; return null; })); // 못 읽으면 땅 없이(밤하늘만). 다음에 열 때 다시
+/** 세계지도 무대. all = 카드마다 { id, home, w(자리), p(화면 자리), dot }. place(box)는 점들이 box 안에 들어가는 가장 큰 배율로 놓는다 */
+function worldStage(b) {
+  const stage = el('div', 'bd-around');
+  const map = el('div', 'bd-samemap');
+  const world = sv('svg', { class: 'bd-world', preserveAspectRatio: 'none', 'aria-hidden': 'true' });
+  const tiles = [-540, -180, 180].map((x) => sv('image', { x, y: -90, width: 360.2, height: 180, preserveAspectRatio: 'none' })); // 태평양 너머도 이어지게
+  landMap().then((u) => { if (u) for (const t of tiles) t.setAttribute('href', u); });
+  world.append(...tiles);
+  map.append(world);
+  stage.append(map);
+  const ko = lookup(b.home[0]).where; // 우리나라 자리(첫 카드)
+  const dots = new Map(); // 같은 곳이면 점 하나를 같이 쓴다
+  const all = [...b.home, ...b.world].map((id, i) => {
+    const home = i < b.home.length;
+    const w = home ? ko : lookup(id).where;
+    const key = `${Math.round(w.lng)},${Math.round(w.lat)}`;
+    if (!dots.has(key)) { const d = el('span', 'bd-samedot'); dots.set(key, d); stage.append(d); }
+    return { id, home, w, dot: dots.get(key) };
+  });
+  const lngs = all.map((t) => t.w.lng), lats = all.map((t) => t.w.lat);
+  const [x0, x1, y0, y1] = [Math.min(...lngs), Math.max(...lngs), Math.min(...lats), Math.max(...lats)];
+  function place(box, k = Math.min(box.w / (x1 - x0), box.h / (y1 - y0))) {
+    const W = stage.clientWidth, H = stage.clientHeight;
+    const cx = box.x + box.w / 2 - k * (x0 + x1) / 2, cy = box.y + box.h / 2 + k * (y0 + y1) / 2;
+    world.setAttribute('viewBox', `${-cx / k} ${-cy / k} ${W / k} ${H / k}`);
+    for (const t of all) { t.p = [cx + k * t.w.lng, cy - k * t.w.lat]; t.dot.style.transform = `translate(${t.p[0]}px, ${t.p[1]}px)`; }
+  }
+  return { stage, all, place };
+}
+/** 고른 카드의 이름·때·이어진 말 */
+function sameWords(b, t) {
+  const c = lookup(t.id);
+  const words = el('div', 'bd-words');
+  const p = el('p');
+  p.append(el('b', null, c.name_ko), c.when.text);
+  words.append(p);
+  if (b.met[t.id]) words.append(el('p', 'bd-met', b.met[t.id]));
+  else if (!t.home) { const k = b.who || lookup(b.home[0]).name_ko; words.append(el('p', null, `${k}${josa(k, '과', '와')} 같은 시기예요`)); }
+  return words;
+}
+// ---------- 같은 때: 지도에 고른 카드 한 장, 아래에 모든 카드 ----------
+// 고른 카드가 지도 위 제자리로 올라간다(실이 없어도 어디 일인지 보인다). 아래 줄은 서쪽에서 동쪽 순서라 지도와 좌우가 같다.
 function renderSame(main, b) {
   const wrap = el('div', 'bd-same scroll');
-  const home = el('div', 'bd-samehome');
-  const side = el('div', 'bd-sameside scroll');
-  const map = el('div', 'bd-samemap');
+  const { stage, all, place } = worldStage(b);
+  const row = el('div', 'bd-samerow scroll-x');
   const say = el('div', 'bd-say');
-  wrap.append(home, side, say);
+  say.setAttribute('aria-live', 'polite');
+  wrap.append(stage, say, row);
   main.append(wrap);
-
-  const ko = lookup(b.home[0]).where; // 우리나라 자리(첫 카드)
-  const pts = [ko, ...b.world.map((id) => lookup(id).where)];
-  let x0 = Math.min(...pts.map((w) => w.lng)) - 8, x1 = Math.max(...pts.map((w) => w.lng)) + 8;
-  let y0 = Math.min(...pts.map((w) => w.lat)) - 7, y1 = Math.max(...pts.map((w) => w.lat)) + 7;
-  if (y1 - y0 < 40) { const d = (40 - (y1 - y0)) / 2; y0 -= d; y1 += d; }
-  map.style.setProperty('--asp', String((x1 - x0) / (y1 - y0)));
-  const world = sv('svg', { class: 'bd-world', viewBox: `${x0} ${-y1} ${x1 - x0} ${y1 - y0}`, preserveAspectRatio: 'none', 'aria-hidden': 'true' });
-  world.append(sv('image', { href: versioned('data/relief_toy.webp'), x: -180, y: -90, width: 360, height: 180, preserveAspectRatio: 'none' }));
-  map.append(world);
-  const dotAt = (w, cls) => {
-    const d = el('span', cls);
-    d.style.left = `${((w.lng - x0) / (x1 - x0)) * 100}%`;
-    d.style.top = `${((y1 - w.lat) / (y1 - y0)) * 100}%`;
-    map.append(d);
-    return d;
+  const sorted = [...all].sort((a, z) => a.w.lng - z.w.lng);
+  for (const t of sorted) {
+    t.n = cardBtn(t.id, 'same', null);
+    t.n.addEventListener('click', () => (t === cur ? open(t.id) : mark(t, true)));
+    row.append(t.n);
+  }
+  row.style.setProperty('--n', all.length);
+  enableDragScroll(row);
+  row.style.touchAction = 'pan-y'; // 옆은 끌어서(enableDragScroll), 세로는 손가락으로(누인 폰은 화면이 세로로 민다). renderPeople과 같이
+  let cur = null, hero = null;
+  const phone = window.matchMedia('(max-width: 600px) and (orientation: portrait)');
+  function put() { // 고른 카드: 점 오른쪽에. 좁은 폰은 점 아래에
+    const W = stage.clientWidth, H = stage.clientHeight, w = hero.offsetWidth, h = hero.offsetHeight, [x, y] = cur.p;
+    hero.style.left = `${Math.max(12, Math.min(W - w - 12, phone.matches ? x - w / 2 : x + 20))}px`;
+    hero.style.top = `${Math.max(0, Math.min(H - h, phone.matches ? y + 16 : y - h / 2))}px`;
+  }
+  function mark(t, move) {
+    cur = t;
+    for (const o of all) {
+      o.n.classList.toggle('on', o === t);
+      o.dot.classList.toggle('on', o.dot === t.dot);
+      // 이름이 화면에 없으니 화면 읽기용 이름과 상태
+      o.n.setAttribute('aria-label', `${lookup(o.id).name_ko}, ${o === t ? '지도에 보여요. 다시 누르면 카드가 열려요' : '누르면 지도에 보여요'}`);
+    }
+    if (hero) hero.remove();
+    hero = cardBtn(t.id, 'big hero', null);
+    hero.setAttribute('aria-label', `${lookup(t.id).name_ko} 카드 열기`);
+    hero.addEventListener('click', () => open(t.id));
+    stage.append(hero);
+    say.replaceChildren(sameWords(b, t));
+    redraw();
+    row.scrollTo({ left: t.n.offsetLeft + t.n.offsetWidth / 2 - row.clientWidth / 2, behavior: move && !calm.matches ? 'smooth' : 'auto' });
+  }
+  redraw = () => {
+    if (!cur) return;
+    const W = stage.clientWidth, H = stage.clientHeight, w = hero.offsetWidth, h = hero.offsetHeight, m = 28;
+    place(phone.matches ? { x: m, y: m, w: W - 2 * m, h: H - h - m - 24 } : { x: 56, y: m, w: W - 56 - w - 48, h: H - 2 * m }); // 고른 카드가 앉을 자리를 남긴다
+    put();
   };
-  const here = dotAt(ko, 'bd-samehere');
-  side.append(map);
-
-  const all = [];
-  for (const id of b.home) {
-    const n = cardBtn(id, 'same', null);
-    home.append(n);
-    all.push({ id, n, dot: here, home: true });
-  }
-  const groups = new Map();
-  for (const id of b.world) {
-    const w = lookup(id).where;
-    const r = regionOfPlace(w);
-    if (!groups.has(r)) groups.set(r, []);
-    groups.get(r).push({ id, n: cardBtn(id, 'same', null), dot: dotAt(w, 'bd-samedot') });
-  }
-  const regions = el('div', 'bd-regions scroll');
-  for (const r of REGIONS) {
-    if (!groups.has(r)) continue;
-    const g = el('section', 'bd-region');
-    const row = el('div', 'bd-regionrow');
-    for (const t of groups.get(r)) { row.append(t.n); all.push(t); }
-    g.append(el('h2', 'bd-regionname', r), row);
-    regions.append(g);
-  }
-  side.append(regions);
-
-  let cur = null;
-  function pick(id) {
-    if (id === cur) return open(id);
-    cur = id;
-    const it = all.find((t) => t.id === id);
-    map.classList.add('picking');
-    for (const t of all) { t.n.classList.toggle('on', t === it); t.dot.classList.toggle('on', t.dot === it.dot); }
-    const c = lookup(id);
-    const words = el('div', 'bd-words');
-    const p = el('p');
-    p.append(el('b', null, c.name_ko), c.when.text);
-    words.append(p);
-    if (b.met[id]) words.append(el('p', 'bd-met', b.met[id]));
-    else if (!it.home) { const k = b.who || lookup(b.home[0]).name_ko; words.append(el('p', null, `${k}${josa(k, '과', '와')} 같은 시기예요`)); }
-    const go2 = el('button', 'tt-btn tt-go', `${c.name_ko} 카드`);
-    go2.type = 'button';
-    go2.addEventListener('click', () => open(id));
-    say.replaceChildren(words, go2);
-    requestAnimationFrame(() => it.n.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' })); // 폰: 고른 카드가 아래 글 칸에 가리지 않게
-  }
-  for (const t of all) t.n.addEventListener('click', () => pick(t.id));
-  pick(b.home[0]); // 계보처럼 첫 카드를 고른 채로 연다(안내글 대신)
+  mark(all[0]); // 우리나라 첫 카드를 고른 채로 연다
 }
 
 // ---------- 묶음 놀이 ----------
@@ -438,7 +469,7 @@ function paintPlay() {
   }
   n.addEventListener('click', () => {
     if (open2) return playNow(now, p);
-    const cs = [...document.querySelectorAll('#bdmain .bd-card')].filter((c) => miss.includes(c.dataset.id)); // 아직 안 모은 카드가 반짝
+    const cs = [...document.querySelectorAll('#bdmain .bd-card:not(.hero)')].filter((c) => miss.includes(c.dataset.id)); // 아직 안 모은 카드가 반짝
     if (cs[0]) cs[0].scrollIntoView({ block: 'nearest', inline: 'center', behavior: calm.matches ? 'auto' : 'smooth' });
     for (const c of cs) { c.classList.remove('want'); void c.offsetWidth; c.classList.add('want'); }
   });
@@ -482,7 +513,7 @@ function render() {
   paintPlay();
   if (now) VIEWS[now.kind](main, now); else renderHome(main);
   redraw();
-  const n = card && now && main.querySelector(`.bd-card[data-id="${CSS.escape(card)}"]`);
+  const n = card && now && main.querySelector(`.bd-card:not(.hero)[data-id="${CSS.escape(card)}"]`);
   // 계보는 그 카드를 고르고(누르기와 같음), 흐름은 그 카드로 넘기고, 나머지는 그 카드로 굴려 표시
   if (n) requestAnimationFrame(() => {
     if (now.kind === 'line' || now.kind === 'same') return n.classList.contains('on') || n.click(); // 같은 때는 고른 카드를 또 누르면 큰 카드가 열린다
