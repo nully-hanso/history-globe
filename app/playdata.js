@@ -5,12 +5,12 @@
 // 카드는 lookup(id) → 카드, 모은 카드는 Set(id). 무작위는 r()(0~1)로 받는다.
 import { cardsOf, startText } from './bundledata.js';
 
-/** 묶음 id → 놀이. 여기 없는 묶음(나라의 계보, 조선의 임금, 우리나라의 유물, 하늘을 날아 우주로, 글자와 책, 놀라운 자연)은 아직 놀이 없음 */
+/** 묶음 id → 놀이. 나라를 세운 사람들·우리나라의 장군은 사람 카드라 차례로 놓기가 안 돼 골라 담기. 여기 없는 묶음(나라의 계보, 조선의 임금, 우리나라의 유물, 하늘을 날아 우주로, 글자와 책, 놀라운 자연)은 아직 놀이 없음 */
 export const PLAY_OF = {
   imjin: 'order', 'samguk-unification': 'order', 'goryeo-defenders': 'order', independence: 'order',
   sejong: 'pick', jeongjo: 'pick',
   'samguk-time': 'pick', 'goryeo-time': 'pick', 'sejong-time': 'pick', 'jeongjo-time': 'pick',
-  painters: 'pick', musicians: 'pick',
+  painters: 'pick', musicians: 'pick', founders: 'pick', generals: 'pick',
 };
 // 우리나라의 유물은 뺌(부모, 2026-12-23): 우리 유물은 흰 배경, 다른 나라 문화유산은 풍경 그림이라 배경만 보고 답이 보인다.
 // 같은 그림체의 다른 나라 유물 카드가 생기면 'korea-relics': 'pick'과 오답 규칙을 되살린다.
@@ -26,6 +26,8 @@ export const ASK = {
   'jeongjo-time': ['정조가 살던 시기', 'p-jeongjo'],
   painters: ['그림을 그린 사람', 'app/img/play/ask-painters.webp'],
   musicians: ['음악을 만든 사람', 'app/img/play/ask-musicians.webp'],
+  founders: ['나라를 세운 사람', 'p-dangun'],
+  generals: ['우리나라의 장군', 'p-eulji-mundeok'],
 };
 
 /** 다 모으면 열린다(판 1도 먼저 열지 않음). 연습(practice)이면 늘 열림 */
@@ -111,6 +113,12 @@ function periodOf(b, lookup) {
   return [Math.min(...ss.map((s) => s[0])), Math.max(...ss.map((s) => s[1]))];
 }
 const PAIR = { painters: 'musicians', musicians: 'painters' }; // 화가↔음악가는 때가 아니라 하는 일로 가른다
+/** 때가 아니라 하는 일로 가르는 오답(사람 카드만). 나라를 세운 사람 ↔ 나라를 이어받은 임금, 장군 ↔ 칼을 들지 않은 사람(스님·의병은 싸운 사람도 있어 뺌) */
+const WRONG_OF = {
+  founders: (c) => c.role === '임금' && !['p-taejong', 'p-jeongjong', 'p-gojong'].includes(c.id), // 태조의 아들들은 조선을 세울 때 함께했고, 고종은 대한제국을 세움
+  generals: (c) => ['학자', '예술가', '화가', '작가', '시인', '음악가', '작곡가', '과학자', '과학자·발명가', '발명가'].includes(c.role)
+    && !['p-choe-museon', 'p-gim-busik', 'p-i-cheon'].includes(c.id), // 화약으로 왜구와 싸운 최무선, 군사를 이끈 김부식, 무과에 붙어 여진을 막은 이천
+};
 /** 이름만 보면 맞는 것 같아 맞게 골라도 틀렸다고 나오는 오답(2026-12-23). 고려 판의 조선 임금 '경종'은 고려에도 있던 이름 */
 const LOOKALIKE = {
   'goryeo-time': /^(태조|혜종|정종|광종|경종|성종|목종|현종|덕종|문종|순종|선종|헌종|숙종|예종|인종|의종|명종|신종|희종|강종|고종|원종)$/,
@@ -128,6 +136,7 @@ export function pickWrongPool(b, lookup, colored, all) {
     const other = cardsOf(all.find((x) => x.id === PAIR[b.id]));
     return from.filter((c) => other.includes(c.id)).map((c) => c.id);
   }
+  if (WRONG_OF[b.id]) return from.filter((c) => c.type === 'person' && WRONG_OF[b.id](c)).map((c) => c.id);
   const [lo, hi] = periodOf(b, lookup);
   const far = (c) => { const s = span(c); return s && (s[1] < lo - GAP || s[0] > hi + GAP); };
   const like = LOOKALIKE[b.id];
