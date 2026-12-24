@@ -68,6 +68,18 @@ export const BUNDLES = [
       'p-yeonsangun', 'p-jungjong', 'p-injong', 'p-myeongjong', 'p-seonjo', 'p-gwanghaegun', 'p-injo', 'p-hyojong', 'p-hyeonjong',
       'p-sukjong', 'p-gyeongjong', 'p-yeongjo', 'p-jeongjo', 'p-sunjo', 'p-heonjong', 'p-cheoljong', 'p-gojong', 'p-sunjong'],
   },
+  // 나라를 세운 사람들: 나라를 세운 해의 차례(『삼국사기』 신라 기원전 57년, 고구려 기원전 37년, 백제 기원전 18년, 금관가야 42년). 견훤·궁예는 인물 카드가 없음
+  {
+    id: 'founders', kind: 'theme', name: '나라를 세운 사람들', sub: '고조선의 단군부터 조선의 태조까지', face: ['p-jumong', 'p-dangun', 'p-wang-geon'],
+    cards: ['p-dangun', 'p-bak-hyeokgeose', 'p-jumong', 'p-onjo', 'p-gimsuro', 'p-dae-joyeong', 'p-wang-geon', 'p-taejo'],
+  },
+  // 우리나라의 장군: 시대 차례(같은 때는 태어난 해, 카드 아래 해가 차례로 읽히게). 관창(어린 화랑)·정중부(난을 일으킴)는 뺌.
+  // 이사부·이종무는 바다 건너 나아갔고 계백·김유신은 서로 싸웠으니 '나라를 지킨'이 아닌 '우리나라의'
+  {
+    id: 'generals', kind: 'theme', name: '우리나라의 장군', sub: '신라의 이사부부터 독립군의 김좌진까지', face: ['p-gang-gamchan', 'p-i-sunsin', 'p-gim-yusin'],
+    cards: ['p-isabu', 'p-eulji-mundeok', 'p-gyebaek', 'p-gim-yusin', 'p-yang-gyu', 'p-gang-gamchan', 'p-yun-gwan', 'p-choe-yeong',
+      'p-i-jongmu', 'p-gwon-yul', 'p-i-sunsin', 'p-gim-simin', 'p-hong-beomdo', 'p-ji-cheongcheon', 'p-gim-jwajin'],
+  },
   {
     id: 'korea-relics', kind: 'theme', name: '우리나라의 유물', sub: '나라마다 하나씩, 아홉 가지', face: ['l-relic-horse-rider-vessel', 'l-relic-muryeong-guardian', 'l-relic-moon-jar'],
     cards: ['l-relic-bipa-dagger', 'l-relic-samjoko-ornament', 'l-relic-muryeong-guardian', 'l-relic-horse-rider-vessel', 'l-relic-gaya-armor',
