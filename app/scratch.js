@@ -37,7 +37,16 @@ export function fitRect(nw, nh, w, h, { fit = 'cover', ax = 0.5, ay = 0.5, pad =
   return { x: p + (cw - dw) * ax, y: p + (ch - dh) * ay, w: dw, h: dh };
 }
 
-/** 이미지 한 장을 흑백 캔버스로(긁기 덮개). 같은 출처 그림만. */
+/** 잠긴 그림의 대비·밝기: app/tokens.css --hg-locked-k, --hg-locked-b와 같은 값(시험이 맞춰 본다) */
+export const LOCKED_CONTRAST = 0.35;
+export const LOCKED_BRIGHT = 1.15;
+/** CSS filter: grayscale(1) contrast(k) brightness(b)와 같은 셈(BT.709 밝기 → 가운데를 두고 k배 → b배). 0~255 */
+export function lockedValue(r, g, b, k = LOCKED_CONTRAST, br = LOCKED_BRIGHT) {
+  const y = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  return Math.min(255, Math.max(0, ((y - 127.5) * k + 127.5) * br));
+}
+
+/** 이미지 한 장을 잠긴 모습(--hg-locked)의 캔버스로(긁기 덮개). 같은 출처 그림만. */
 function grayCanvas(img, w, h, place) {
   const c = document.createElement('canvas');
   c.width = w; c.height = h;
@@ -47,11 +56,9 @@ function grayCanvas(img, w, h, place) {
   const d = ctx.getImageData(0, 0, w, h);
   const p = d.data;
   for (let k = 0; k < p.length; k += 4) {
-    // 살짝 바랜 종이 느낌의 흑백(완전 회색보다 따뜻하게)
+    // 다른 화면의 잠긴 그림(CSS --hg-locked)과 같은 모습: 긁으면 그 모습에서 원본으로 넘어간다
     if (p[k + 3] === 0) continue; // 투명한 곳(장소 그림 바탕)은 그대로
-    const y = 0.299 * p[k] + 0.587 * p[k + 1] + 0.114 * p[k + 2];
-    const v = 28 + y * 0.84;
-    p[k] = v + 6; p[k + 1] = v + 3; p[k + 2] = v - 4;
+    p[k] = p[k + 1] = p[k + 2] = lockedValue(p[k], p[k + 1], p[k + 2]);
   }
   ctx.putImageData(d, 0, 0);
   return c;

@@ -196,7 +196,7 @@
 }
 .hcard-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 /* 안 모은 카드는 작은 그림·다른 그림도 모두 흑백(no_alter만 컬러). 고른 것은 테두리로 구별해 필터는 img에만 */
-.hcard:not(.colored) .hcard-thumb img, .hcard:not(.colored) .hcard-img.later { filter: grayscale(1); }
+.hcard:not(.colored) .hcard-thumb img, .hcard:not(.colored) .hcard-img.later { filter: var(--hg-locked); }
 .hcard-thumb.on { box-shadow: 0 0 0 3px var(--tc); transform: translateY(-2px); }
 .hcard-thumb-ph { display: grid; place-items: center; height: 100%; font-size: calc(var(--w) * 0.022); color: var(--ink-dim); }
 
@@ -248,7 +248,7 @@
 .hbig-deck { position: absolute; inset: 0; padding: env(safe-area-inset-top) 0 max(var(--tt-s1), env(safe-area-inset-bottom)); overflow: hidden; }
 .hbig:focus { outline: none; }
 .hbig-pic { position: absolute; left: 0; top: 0; border-radius: var(--tt-r-cell); }
-.hbig-pic.gray { filter: grayscale(1) sepia(0.12); }
+.hbig-pic.gray { filter: var(--hg-locked); }
 .hbig-pic img { display: block; width: 100%; height: 100%; border-radius: inherit; transform-origin: 0 0; }
 .hbig-pic[aria-hidden="true"] { opacity: 0; } /* 옆 그림은 앞 그림이 커진 뒤에 */
 .hbig.on .hbig-pic[aria-hidden="true"] { opacity: 1; transition: opacity 0s 0.34s; }

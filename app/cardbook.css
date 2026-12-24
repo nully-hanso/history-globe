@@ -42,7 +42,7 @@
 /* 아직 색을 찾지 않은 그림은 흑백: 대표도 다른 그림도(no_alter인 그림 .keep만 원본 그대로) */
 .cbpic:not(.colored):not(.scratch) .cbpic-main:not(.keep) img,
 .cbpic-face:not(.colored) img,
-.cbthumb:not(.colored) .cbthumb-pic img { filter: grayscale(1) contrast(1.05); }
+.cbthumb:not(.colored) .cbthumb-pic img { filter: var(--hg-locked); }
 .cbpic.colored .cbpic-main img { animation: cb-pop 0.5s ease-out; }
 @keyframes cb-pop { from { transform: scale(0.97); } to { transform: none; } }
 
@@ -192,9 +192,9 @@
 }
 .cbpic-map .nmap { position: absolute; inset: 0; }
 .cbpic-map .nmap-cap { bottom: 56px; }
-.cbthumb:not(.colored) .cbthumb-pic .nmap-canvas { filter: grayscale(1) contrast(1.05); }
+.cbthumb:not(.colored) .cbthumb-pic .nmap-canvas { filter: var(--hg-locked); }
 /* 무대의 나라 지도: 긁은 만큼 색(scratch.js onProgress → --ph-color) */
-.cbpic:not(.colored) .cbpic-map .nmap-canvas { filter: grayscale(calc(1 - var(--ph-color, 0))) contrast(1.05); }
+.cbpic:not(.colored) .cbpic-map .nmap-canvas { filter: var(--hg-unlocking); }
 .cbpic-flag-corner {
   position: absolute; left: 14px; top: 14px; height: 64px; border-radius: var(--tt-r-cell); z-index: 1;
   box-shadow: 0 3px 12px rgba(0, 0, 0, 0.3); border: 2px solid #fff; pointer-events: none;
@@ -202,7 +202,7 @@
 .cbthumb-pic .nmap { width: 100%; height: 100%; }
 /* 큰 카드의 빈 자리: 긁은 만큼 색(card.css의 --ph-color) */
 .hcard-ph > .nmap { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hcard-ph > .nmap .nmap-canvas { filter: grayscale(calc(1 - var(--ph-color))); }
+.hcard-ph > .nmap .nmap-canvas { filter: var(--hg-unlocking); }
 .hcard.colored .hcard-ph > .nmap .nmap-canvas { filter: none; }
 .hcard-ph > .nmap .nmap-cap { bottom: auto; top: 10px; }
 .cbquiz-got { margin: 12px 0 0; font-size: var(--tt-t1); font-weight: 700; color: #ffd8a0; }
@@ -299,7 +299,7 @@
 /* ---- 무대 그림 긁기(2026-12-15, app/scratch.js): 숨은 말을 다 찾으면 그림 위에서 바로 ---- */
 .cbpic.scratch, .cbpic.scratch .cbpic-main { touch-action: none; }
 /* 그림 없는 카드: 그림 칸 전체를 긁고, 긁은 만큼 색이 돌아온다 */
-.cbpic.scratch:not(.colored) .cbpic-lent { filter: grayscale(calc(1 - var(--ph-color, 0))); }
+.cbpic.scratch:not(.colored) .cbpic-lent { filter: var(--hg-unlocking); }
 .cbpic .hcard-coin { --w: 420px; z-index: 2; }
 /* 그림 아래: 안내 · 다른 그림 고르기 · 이미지 출처 */
 .cbpic-foot {
@@ -316,7 +316,7 @@
 }
 .cbpic-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .cbpic-thumb[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--hg-ju); }
-.cbpic:not(.colored) .cbpic-thumb:not(.keep) img { filter: grayscale(1); } /* 고른 것은 테두리로 구별 */
+.cbpic:not(.colored) .cbpic-thumb:not(.keep) img { filter: var(--hg-locked); } /* 고른 것은 테두리로 구별 */
 .cbpic-credit {
   max-width: 100%; padding: 2px var(--tt-s1); border-radius: var(--hg-r-s); text-align: center;
   font-size: 12px; line-height: 1.3; color: var(--hg-ink-soft); background: rgba(251, 246, 234, 0.86);
@@ -351,3 +351,119 @@
 .cbpic.has-who .pic-who { bottom: 90px; }
 .cbpic.has-who .cbpic-foot { flex-flow: row wrap; justify-content: center; }
 .cbpic.has-who .cbpic-credit { flex-basis: 100%; background: none; }
+
+/* ======================================================================
+   iPad 카드 도감(2026-12-24): 상자를 걷고 그림 · 이야기 · 이어진 카드 셋으로만 나눈다
+   폰(세로·가로)은 위 규칙 그대로
+   ====================================================================== */
+.cbpic-fig, .cbinfo-body, .cbrow { display: contents; }
+.cbpick, .cbpickcount, .cbpic-coin, .cbacts .cardbox-btn > svg { display: none; }
+@media (min-width: 700px) and (min-height: 600px) {
+  /* 위 막대: 갈래는 글자만, 고른 갈래와 지금 화면만 바탕 */
+  .cbcount { display: none; }
+  .cbtop a.home-btn, .cbtop .search-btn { width: var(--tt-tap); min-width: var(--tt-tap); height: var(--tt-tap); padding: 0; justify-content: center; border: 0; background: none; }
+  .cbtop a.home-btn svg, .cbtop .search-btn svg { width: 30px; height: 30px; }
+  .cbtop :is(.home-btn, .search-btn) .btn-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .cbtabs { gap: 0; }
+  .cbtab { min-height: var(--tt-tap); min-width: var(--tt-tap); padding: var(--tt-lift) var(--tt-s2) 0; background: none; border-radius: var(--tt-r-pill); }
+  .cbtop .snav { margin-left: auto; background: none; }
+
+  /* 종이 한 장 위에 세 칸 */
+  .cbstage {
+    grid-template: "pic body rels" minmax(0, 1fr) "pic acts acts" auto / minmax(0, 1.12fr) minmax(0, 1.12fr) minmax(0, 0.76fr);
+    column-gap: var(--tt-s4); padding: var(--tt-s3) var(--tt-s4) var(--tt-s2) var(--tt-s3); box-shadow: none;
+  }
+  .cbstage.wide { grid-template-columns: minmax(0, 1.36fr) minmax(0, 1.16fr) minmax(0, 0.7fr); }
+  .cbnav { display: none; }
+
+  /* 그림: 가리는 것 없이. 아래 한 줄에 다른 그림과 출처 */
+  .cbpic, .cbpic.t-place { grid-area: pic; display: grid; place-items: stretch; background: none; overflow: visible; }
+  .cbpic-fig { display: grid; justify-items: start; align-content: start; container-type: size; position: relative; min-height: 0; --who: 0px; --foot: 44px; }
+  .cbpic-fig:has(.cbpic-thumbs) { --foot: 68px; }
+  .cbpic.has-who .cbpic-fig { --who: 36px; }
+  .cbpic-main, .cbpic.has-who .cbpic-main {
+    position: relative; inset: auto; width: min(100cqw, (100cqh - var(--who) - var(--foot)) * var(--ar, 0.75)); aspect-ratio: var(--ar, 0.75);
+    border-radius: var(--tt-r-cell); overflow: hidden;
+  }
+  .cbpic-main.cbpic-map { width: 100cqw; height: calc(100cqh - 4px); aspect-ratio: auto; }
+  .cbpic-map .nmap-cap { top: auto; bottom: var(--tt-s1); right: var(--tt-s1); background: none; color: var(--hg-ink-soft); }
+  .cbpic-flag-corner { left: var(--tt-s2); top: var(--tt-s2); height: 48px; border: 0; box-shadow: none; }
+  .cbpic.has-who .pic-who { position: relative; inset: auto; left: auto; bottom: auto; transform: none; }
+  .cbpic-foot, .cbpic.has-who .cbpic-foot { position: static; flex-flow: row nowrap; align-items: center; justify-content: flex-start; width: 100%; gap: var(--tt-s2); padding: var(--tt-s2) 0 0; }
+  .cbpic-hint { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .cbpic-thumbs { flex: none; }
+  .cbpic-thumb { width: 56px; height: 56px; border-radius: var(--tt-r-cell); box-shadow: none; opacity: 0.5; }
+  .cbpic-thumb[aria-pressed="true"] { opacity: 1; box-shadow: none; }
+  .cbpic-credit, .cbpic.has-who .cbpic-credit { flex: 0 1 auto; background: none; padding: 0; border-radius: 0; font-size: 13px; text-align: left; display: block; overflow: visible; }
+  .cbpic-thumbs + .cbpic-credit { flex: 1; text-align: left; }
+  .cbpic-coin {
+    display: block; position: absolute; right: var(--tt-s3); bottom: var(--tt-s3); width: 64px; height: 64px; border-radius: 50%; z-index: 2; pointer-events: none;
+    background: radial-gradient(circle at 35% 30%, #fff6c8 0 12%, transparent 13%), radial-gradient(circle, #f2c94c 0 58%, #d9a521 59% 66%, #f2c94c 67% 100%);
+    box-shadow: 0 0 0 2px #b8861a inset;
+  }
+
+  /* 이야기 · 이어진 카드 · 갈 곳: .cbinfo는 풀어서 세 칸에 나눠 앉힌다 */
+  .cbinfo { display: contents; }
+  .cbinfo-body { grid-area: body; display: block; min-height: 0; overflow-y: auto; scrollbar-width: none; padding-bottom: var(--tt-s4); touch-action: pan-y; } /* .cbinfo(.peek)가 풀려 그 pan-y가 빠지므로: 옆으로 밀면 앞·다음 카드 */
+  .cbinfo-type { padding: var(--tt-lift) 0 0; background: none; }
+  .cbinfo-text { font-size: var(--tt-t2); line-height: 1.6; word-break: keep-all; }
+  .cbinfo-back { min-height: var(--tt-tap); max-width: 100%; padding: var(--tt-lift) var(--tt-s2) 0 0; background: none; }
+  .cbinfo-body, .cbrels { -webkit-mask: linear-gradient(#000 calc(100% - 24px), transparent); mask: linear-gradient(#000 calc(100% - 24px), transparent); }
+  .cbrels { grid-area: rels; display: grid; align-content: start; gap: 0; margin: 0; min-height: 0; overflow-y: auto; scrollbar-width: none; padding-bottom: var(--tt-s4); touch-action: pan-y; }
+  .cbrels[hidden] { display: none; }
+  .cbrel { min-height: var(--tt-tap); padding: var(--tt-s1) 0; border: 0; border-radius: 0; }
+  .cbrel-n { font-size: var(--tt-t1); }
+  .cbrel-w { font-size: 15px; opacity: 1; color: var(--hg-ink-soft); font-weight: 400; margin-top: 3px; }
+  .cbacts { grid-area: acts; margin: 0; gap: 0 var(--tt-s4); align-items: center; min-height: var(--tt-tap); }
+  .cbacts .cardbox-btn, .cbacts .hcard-hold { min-height: var(--tt-tap); padding: var(--tt-lift) 0 0 !important; gap: var(--tt-s1); background: none; font-size: var(--tt-t1) !important; font-weight: 700; color: var(--hg-ink-soft) !important; }
+  .cbacts .cardbox-btn > svg { display: block; flex: none; width: 28px; height: 28px; margin-top: calc(var(--tt-lift) * -1); }
+  .cbinfo .hcard-sheet { position: absolute; left: auto; right: var(--tt-s4); bottom: var(--tt-s3); width: min(540px, 60%); max-height: 90%; overflow-y: auto; margin: 0; box-shadow: none; background: var(--hg-paper-2); }
+  .cbinfo .hcard-sheet-x { min-width: var(--tt-tap); min-height: var(--tt-tap); border: 0; background: none; color: var(--hg-ink); font-size: var(--tt-t1) !important; }
+
+  /* 카드 줄: 그림만. 종이 상자·해는 없이(해는 이야기 칸에 있다) */
+  .cbrow { display: flex; align-items: flex-start; gap: var(--tt-s2); flex: none; min-width: 0; }
+  .cbshelf { flex: 1; min-width: 0; height: 116px; padding: 4px; gap: var(--tt-s2); }
+  .cbthumb, .cbthumb.t-event, .cbthumb.t-nation { width: 84px; padding: 0; gap: var(--tt-s1); border: 0; border-radius: 0; background: none; color: var(--hg-on-night-soft); }
+  .cbthumb-pic { width: 72px; height: 80px; border-radius: var(--tt-r-cell); background: none; }
+  .cbthumb.t-nation .cbthumb-pic, .cbthumb.t-relic .cbthumb-pic { background: var(--hg-paper-2); }
+  .cbshelf-sep:first-child { display: none; } /* 고르기 단추가 이미 같은 말 */
+  .cbthumb-name { font-size: 15px; font-weight: 400; }
+  .cbthumb-year, .cbthumb.colored::after { display: none; }
+  .cbthumb.on .cbthumb-pic { box-shadow: 0 0 0 4px var(--hg-ju); }
+  .cbthumb.on .cbthumb-name { color: var(--hg-on-night); }
+
+  /* 고르기: 거르개와 시대·대륙을 단추 하나에 */
+  .cbpick { display: flex; flex-direction: column; align-items: center; justify-content: center; flex: none; width: 88px; height: 88px; padding: 0; border: 0; border-radius: var(--tt-r-cell); background: none; color: var(--hg-on-night); font: 700 var(--tt-t1)/1.15 var(--tt-ko); word-break: keep-all; }
+  .cbpick svg { width: 26px; height: 26px; transition: transform 0.18s; }
+  .cbpick[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .cbbar { display: none; }
+  .cbbar.open {
+    display: grid; gap: var(--tt-s2); position: absolute; z-index: 5; left: calc(var(--safe-l) + 16px); bottom: calc(var(--safe-b) + 12px + 126px); max-width: min(720px, calc(100% - 32px));
+    padding: var(--tt-s3); border-radius: var(--tt-r-board); background: var(--hg-night-1);
+  }
+  .cbpickcount { display: block; margin: 0; font: 400 var(--tt-t1)/1.2 var(--tt-ko); color: var(--hg-on-night-soft); }
+  .cbjump { flex-wrap: wrap; padding: 0; border: 0; }
+  .cbfilter, .cbjump-b { min-height: var(--tt-tap); min-width: var(--tt-tap); padding: var(--tt-lift) var(--tt-s3) 0; border-radius: var(--tt-r-pill); background: none; color: var(--hg-on-night-soft); }
+  .cbfilter[aria-pressed="true"] { background: var(--hg-on-night); color: var(--hg-night-0); }
+}
+/* 가로에서 세로 그림: 칸을 그림 폭에 맞춰 이야기와의 사이도 s4. 262 = 위 막대 + 종이 여백 + 카드 줄 (디자인 세션 2026-12-24) */
+@media (min-width: 700px) and (min-height: 600px) and (orientation: landscape) {
+  .cbstage:not(.wide) { --foot: 44px; grid-template-columns: minmax(240px, min(36%, (100dvh - 262px - var(--safe-t) - var(--safe-b) - var(--foot)) * var(--ar, 0.75))) minmax(0, 1.12fr) minmax(0, 0.76fr); }
+  .cbstage:not(.wide):has(.cbpic-thumbs) { --foot: 68px; }
+  .cbstage:not(.wide):has(.cbpic-thumb:nth-child(3)), .cbpic-fig:has(.cbpic-thumb:nth-child(3)) { --foot: 104px; } /* 그림이 셋부터는 출처를 아래 줄로 */
+  .cbpic-fig:has(.cbpic-thumb:nth-child(3)) .cbpic-foot { flex-wrap: wrap; row-gap: 2px; }
+  .cbpic-fig:has(.cbpic-thumb:nth-child(3)) .cbpic-credit { flex: 1 0 100%; line-height: 1.25; }
+}
+/* 세로: 위에 그림과 이야기, 아래에 이어진 카드 */
+@media (min-width: 700px) and (min-height: 600px) and (orientation: portrait) {
+  .cbstage, .cbstage.wide { grid-template: "pic body" minmax(0, 1fr) "rels rels" fit-content(280px) "acts acts" auto / minmax(0, 1.25fr) minmax(0, 1fr); row-gap: var(--tt-s2); }
+  .cbstage.long { grid-template: "pic pic" minmax(0, 1.25fr) "body rels" minmax(0, 1.35fr) "acts acts" auto / minmax(0, 1.5fr) minmax(0, 1fr); }
+  .cbstage:not(.long) .cbrels { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--tt-s3); }
+}
+@media (min-width: 700px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+  .cbpic-coin { animation: cb-coin 1.6s ease-in-out infinite; }
+}
+@keyframes cb-coin { 50% { transform: translate(-14px, -8px) rotate(-12deg); } }
+/* iPad 미니: 가로는 낮아서 본문을 한 단 작게, 세로는 좁아서 갈래 사이를 좁게 */
+@media (min-width: 700px) and (min-height: 600px) and (max-height: 780px) { .cbinfo-text { font-size: var(--tt-t1); } }
+@media (min-width: 700px) and (min-height: 600px) and (max-width: 780px) { .cbtop { gap: var(--tt-s1); } .cbtab { min-width: 52px; padding-inline: var(--tt-s1); } }
