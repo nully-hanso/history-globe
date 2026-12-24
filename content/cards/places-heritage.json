@@ -1806,7 +1806,10 @@
         "after": true,
         "caption": "바빌론",
         "license": "own",
-        "face": null,
+        "face": [
+          0.5,
+          0
+        ],
         "use": [
           "gallery"
         ]
@@ -1889,7 +1892,10 @@
         "after": true,
         "caption": "폼페이",
         "license": "own",
-        "face": null,
+        "face": [
+          0.5,
+          0
+        ],
         "use": [
           "gallery"
         ]
@@ -2874,7 +2880,10 @@
         "after": true,
         "caption": "쾰른 대성당",
         "license": "own",
-        "face": null,
+        "face": [
+          0.5,
+          0
+        ],
         "use": [
           "gallery"
         ]

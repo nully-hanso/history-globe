@@ -245,17 +245,24 @@
 .hbig::before { content: ""; position: absolute; inset: 0; background: var(--hg-night-0); opacity: 0; transition: opacity 0.24s; }
 .hbig.on::before { opacity: 1; }
 .hbig { touch-action: none; }
-.hbig-deck { position: absolute; inset: 0 0 env(safe-area-inset-bottom); overflow: hidden; }
-.hbig-pic { position: absolute; left: 50%; top: 0; border-radius: var(--tt-r-cell); --dim: 0; filter: brightness(calc(1 - 0.4 * var(--dim))) blur(calc(1.5px * var(--dim))); }
-.hbig-pic.gray { filter: grayscale(1) sepia(0.12) brightness(calc(1 - 0.4 * var(--dim))) blur(calc(1.5px * var(--dim))); }
+.hbig-deck { position: absolute; inset: 0; padding: env(safe-area-inset-top) 0 max(var(--tt-s1), env(safe-area-inset-bottom)); overflow: hidden; }
+.hbig:focus { outline: none; }
+.hbig-pic { position: absolute; left: 0; top: 0; border-radius: var(--tt-r-cell); }
+.hbig-pic.gray { filter: grayscale(1) sepia(0.12); }
 .hbig-pic img { display: block; width: 100%; height: 100%; border-radius: inherit; transform-origin: 0 0; }
-.hbig-pic[aria-hidden="true"] { opacity: 0; transition: opacity 0.24s; } /* 뒤 그림은 앞 그림이 커진 뒤에 나타난다 */
-.hbig.on .hbig-pic[aria-hidden="true"] { opacity: 1; }
-.hbig-text { position: absolute; left: 0; right: 0; margin: 0; padding: var(--tt-s2) var(--tt-s3) var(--tt-s3); text-align: center; font: 400 var(--tt-t1)/1.5 var(--tt-body); color: var(--hg-on-night-soft); word-break: keep-all; pointer-events: none; }
+.hbig-pic[aria-hidden="true"] { opacity: 0; } /* 옆 그림은 앞 그림이 커진 뒤에 */
+.hbig.on .hbig-pic[aria-hidden="true"] { opacity: 1; transition: opacity 0s 0.34s; }
+/* 그림에 자리를 주려고 설명은 맨 아래 작게 */
+.hbig-text { position: absolute; left: 0; right: 0; margin: 0; padding: var(--tt-s1) var(--tt-s2); text-align: center; font: 400 14px/1.4 var(--tt-body); color: var(--hg-on-night-soft); word-break: keep-all; text-wrap: balance; pointer-events: none; }
 .hbig-text:empty { padding: 0; }
-.hbig-x { position: absolute; z-index: 200; right: var(--tt-s1); top: max(var(--tt-s1), env(safe-area-inset-top)); color: var(--hg-on-night); opacity: 0; transition: opacity 0.24s; }
+.hbig-dots { position: absolute; left: 0; right: 0; bottom: max(var(--tt-s1), env(safe-area-inset-bottom)); display: flex; justify-content: center; align-items: center; gap: var(--tt-s1); height: 20px; pointer-events: none; }
+.hbig-dots:empty { display: none; }
+.hbig-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--hg-on-night); opacity: 0.35; }
+.hbig-dots .on { opacity: 1; }
+.hbig-x { position: absolute; z-index: 2; right: var(--tt-s1); top: max(var(--tt-s1), env(safe-area-inset-top)); color: #fff; opacity: 0; transition: opacity 0.24s; }
+.hbig .hbig-x { background: rgba(10, 16, 44, 0.6); } /* 그림 위에 놓여도 보이게 */
 .hbig.on .hbig-x { opacity: 1; }
-.hbig:not(.on) .hbig-text { visibility: hidden; }
+.hbig:not(.on) :is(.hbig-text, .hbig-dots, .pic-who), .hbig.zoomed :is(.hbig-text, .hbig-dots) { visibility: hidden; }
 
 /* ===== 뒷면 ===== */
 .hcard-bhead { display: flex; align-items: center; gap: 0.6em; }
@@ -407,7 +414,7 @@
 }
 
 /* ===== 종류별 차이 ===== */
-/* 장소: 모형 그림이 투명 바탕이라 자르지 않고 가운데에 */
+/* 투명 바탕 모형 그림: 자르지 않고 가운데에 */
 .hcard.fit-contain .hcard-img { object-fit: contain; padding: 4%; }
 .hcard.fit-contain .hcard-stage {
   background: radial-gradient(70% 60% at 50% 60%, #fffaf0, var(--paper-2));
@@ -648,8 +655,8 @@ body.card-open .tt-home { display: none; }
 .pic-who span { position: absolute; top: var(--tt-lift); transform: translateX(-50%); }
 .pic-who .me { font-size: var(--tt-t2); color: var(--hg-k-person-ink); }
 .hbig .pic-who .me { color: #ffc65c; }
-.hbig-text .pic-who { position: relative; left: auto; transform: none; margin: 0 auto; color: var(--hg-on-night); }
-.hbig-text { text-wrap: balance; }
+.hbig .pic-who { left: 0; top: 0; bottom: auto; --who-h: 36px; color: var(--hg-on-night); }
+.hbig.zoomed .pic-who::before { content: ""; position: absolute; z-index: -1; inset: 0 -100vw -60px; background: var(--hg-night-0); } /* 커진 사진이 이름 뒤로 비치지 않게 */
 .hcard.has-who .hcard-zoom { top: 0; right: 0; } /* 오른쪽 사람의 머리에 닿지 않게 구석으로 */
 .hcard.has-who .hcard-view { bottom: 30px; }
 .hcard.has-who .hcard-img { object-fit: contain; object-position: 50% 100%; }

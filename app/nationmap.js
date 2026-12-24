@@ -68,52 +68,133 @@ export function nationMapEl(id, o = {}) {
   return box;
 }
 
-function drawMap(canvas, m, pad) {
-  const dpr = Math.min(2, window.devicePixelRatio || 1);
-  const W = Math.round(canvas.offsetWidth * dpr);
-  const H = Math.round(canvas.offsetHeight * dpr);
-  canvas.width = W;
-  canvas.height = H;
-  const ctx = canvas.getContext('2d');
-  const [w, s, e, n] = m.bbox;
-  const cx = (w + e) / 2;
-  const cy = (s + n) / 2;
-  const spanX = Math.max(e - w, 7) * pad;
-  const spanY = Math.max(n - s, 5) * pad;
-  const k = Math.min(W / spanX, H / spanY); // 화면 점 / 1도
-  const lng0 = cx - W / 2 / k;
-  let top = cy + H / 2 / k;
-  // 극 너머로 나가지 않게
-  if (top > 90) top = 90;
-  if (top - H / k < -90) top = Math.min(90, -90 + H / k);
+const RAD = Math.PI / 180;
 
-  // 바탕: 텍스처(경도 -180~180)를 필요한 만큼 옆으로 이어 붙인다
+/** 지구본에서 (lng0, lat0)을 정면으로 본 자리(정사영, 지구 반지름 1). z ≤ 0이면 지구 뒤쪽 */
+export function front(lng, lat, lng0, lat0) {
+  const d = (lng - lng0) * RAD;
+  const a = lat * RAD;
+  const b = lat0 * RAD;
+  return {
+    x: Math.cos(a) * Math.sin(d),
+    y: Math.sin(a) * Math.cos(b) - Math.cos(a) * Math.sin(b) * Math.cos(d),
+    z: Math.sin(a) * Math.sin(b) + Math.cos(a) * Math.cos(b) * Math.cos(d),
+  };
+}
+
+/** front의 반대: 화면 자리(지구 반지름 1) → [lng - lng0, lat]. 지구 밖이면 null */
+export function unfront(x, y, lat0) {
+  const q = 1 - x * x - y * y;
+  if (q < 0) return null;
+  const z = Math.sqrt(q);
+  const b = lat0 * RAD;
+  return [
+    Math.atan2(x, z * Math.cos(b) - y * Math.sin(b)) / RAD,
+    Math.asin(Math.max(-1, Math.min(1, y * Math.cos(b) + z * Math.sin(b)))) / RAD,
+  ];
+}
+
+const FAR = Math.cos(75 * RAD); // 가운데에서 75도 넘게 떨어진 땅이 있으면(바다 건너 식민지) 정면 하나로 다 보이지 않는다
+
+/** 나라 땅을 놓는 법: { globe 정면인가, at(lng, lat) → [x, y], back(x, y) → [lng, lat]|null, w, h, cx, cy } (자리는 지구 반지름 1, y는 위쪽이 +) */
+export function placeNation(m) {
+  const [w, s, e, n] = m.bbox;
+  const lng0 = (w + e) / 2;
+  const lat0 = (s + n) / 2;
+  const globe = m.rings.every((g) => g.every(([x, y]) => front(x, y, lng0, lat0).z > FAR));
+  const c = Math.cos(lat0 * RAD);
+  const at = globe
+    ? (x, y) => { const p = front(x, y, lng0, lat0); return [p.x, p.y]; }
+    : (x, y) => [(x - lng0) * RAD * c, (y - lat0) * RAD]; // 평평한 지도: 가운데 위도에 맞춰 가로만 줄인다
+  const back = globe
+    ? (x, y) => { const p = unfront(x, y, lat0); return p && [p[0] + lng0, p[1]]; }
+    : (x, y) => { const lat = y / RAD + lat0; return Math.abs(lat) > 90 ? null : [x / RAD / c + lng0, lat]; };
+  let x0 = Infinity; let x1 = -Infinity; let y0 = Infinity; let y1 = -Infinity;
+  for (const g of m.rings) {
+    for (const p of g) {
+      const [x, y] = at(p[0], p[1]);
+      x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+    }
+  }
+  return { globe, at, back, w: x1 - x0, h: y1 - y0, cx: (x0 + x1) / 2, cy: (y0 + y1) / 2 };
+}
+
+/** 바탕 그림을 놓는 법(p)대로 펴서 W×H 캔버스로. 텍스처는 필요한 만큼만 떼어 쓴다 */
+function reliefOf(p, k, W, H) {
+  const lls = new Float32Array(W * H * 2);
+  let a0 = Infinity; let a1 = -Infinity; let b0 = Infinity; let b1 = -Infinity;
+  for (let j = 0, i = 0; j < H; j++) {
+    for (let q = 0; q < W; q++, i += 2) {
+      const g = p.back((q + 0.5 - W / 2) / k + p.cx, (H / 2 - j - 0.5) / k + p.cy);
+      if (!g) { lls[i] = NaN; continue; }
+      lls[i] = g[0]; lls[i + 1] = g[1];
+      if (g[0] < a0) a0 = g[0]; if (g[0] > a1) a1 = g[0];
+      if (g[1] < b0) b0 = g[1]; if (g[1] > b1) b1 = g[1];
+    }
+  }
   const tw = tex.naturalWidth;
   const th = tex.naturalHeight;
-  ctx.fillStyle = '#9fd3f0';
-  ctx.fillRect(0, 0, W, H);
-  for (const off of [-360, 0, 360]) {
-    const a = Math.max(-180 + off, lng0);
-    const b = Math.min(180 + off, lng0 + W / k);
+  a0 -= 0.2; a1 += 0.2; b0 = Math.max(-90, b0 - 0.2); b1 = Math.min(90, b1 + 0.2);
+  // 떼어 낼 조각의 크기: 텍스처보다도, 나올 그림의 2배보다도 크지 않게(작은 지도에서 자글거리지 않게 줄여 뗀다)
+  const sw = Math.max(2, Math.round(Math.min(((a1 - a0) / 360) * tw, W * 2)));
+  const sh = Math.max(2, Math.round(Math.min(((b1 - b0) / 180) * th, H * 2)));
+  const src = document.createElement('canvas');
+  src.width = sw; src.height = sh;
+  const sc = src.getContext('2d', { willReadFrequently: true });
+  for (let off = Math.floor((a0 + 180) / 360) * 360; off - 180 < a1; off += 360) {
+    const a = Math.max(a0, off - 180);
+    const b = Math.min(a1, off + 180);
     if (b <= a) continue;
-    const lat1 = Math.min(90, top);
-    const lat2 = Math.max(-90, top - H / k);
-    const sx = ((a - off + 180) / 360) * tw;
-    const sw = ((b - a) / 360) * tw;
-    const sy = ((90 - lat1) / 180) * th;
-    const sh = ((lat1 - lat2) / 180) * th;
-    ctx.drawImage(tex, sx, sy, sw, sh, (a - lng0) * k, (top - lat1) * k, (b - a) * k, (lat1 - lat2) * k);
+    sc.drawImage(tex, ((a - off + 180) / 360) * tw, ((90 - b1) / 180) * th, ((b - a) / 360) * tw, ((b1 - b0) / 180) * th, ((a - a0) / (a1 - a0)) * sw, 0, ((b - a) / (a1 - a0)) * sw, sh);
   }
+  const s = sc.getImageData(0, 0, sw, sh).data;
+  const out = document.createElement('canvas');
+  out.width = W; out.height = H;
+  const oc = out.getContext('2d');
+  const d = oc.createImageData(W, H);
+  const o = d.data;
+  for (let i = 0, t = 0; i < lls.length; i += 2, t += 4) {
+    if (Number.isNaN(lls[i])) continue; // 지구 밖
+    const u = Math.max(0, Math.min(sw - 1.001, ((lls[i] - a0) / (a1 - a0)) * sw - 0.5));
+    const v = Math.max(0, Math.min(sh - 1.001, ((b1 - lls[i + 1]) / (b1 - b0)) * sh - 0.5));
+    const x = u | 0; const y = v | 0; const fx = u - x; const fy = v - y;
+    const z = (y * sw + x) * 4;
+    for (let c = 0; c < 3; c++) {
+      o[t + c] = (s[z + c] * (1 - fx) + s[z + 4 + c] * fx) * (1 - fy) + (s[z + sw * 4 + c] * (1 - fx) + s[z + sw * 4 + 4 + c] * fx) * fy;
+    }
+    o[t + 3] = 255;
+  }
+  oc.putImageData(d, 0, 0);
+  return out;
+}
+
+function drawMap(canvas, m, pad) {
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const cw = canvas.offsetWidth;
+  const ch = canvas.offsetHeight;
+  canvas.width = Math.round(cw * dpr);
+  canvas.height = Math.round(ch * dpr);
+  const ctx = canvas.getContext('2d');
+  ctx.scale(dpr, dpr);
+  const p = placeNation(m);
+  const k = Math.min(cw / (Math.max(p.w, 7 * RAD) * pad), ch / (Math.max(p.h, 5 * RAD) * pad)); // 화면 px / 지구 반지름
+
+  ctx.fillStyle = p.globe ? '#9fd3f0' : '#2883d3'; // 지구 밖은 하늘색, 평평한 세계 지도의 위아래는 바다색
+  ctx.fillRect(0, 0, cw, ch);
+  ctx.drawImage(reliefOf(p, k, cw, ch), 0, 0, cw, ch); // 바탕은 부드러운 그림이라 1배로도 충분하다
   // 바깥은 살짝 흐리게(나라 땅이 먼저 보이게)
   ctx.fillStyle = 'rgba(255, 252, 244, 0.28)';
-  ctx.fillRect(0, 0, W, H);
+  ctx.fillRect(0, 0, cw, ch);
 
+  const px = (x, y) => { const q = p.at(x, y); return [cw / 2 + (q[0] - p.cx) * k, ch / 2 - (q[1] - p.cy) * k]; };
   ctx.beginPath();
   for (const ring of m.rings) {
     ring.forEach(([x, y], i) => {
-      const px = (x - lng0) * k;
-      const py = (top - y) * k;
-      if (i) ctx.lineTo(px, py); else ctx.moveTo(px, py);
+      if (!i) { ctx.moveTo(...px(x, y)); return; }
+      // 긴 직선 국경은 지구를 따라 휘게 3도마다 끊는다
+      const [ax, ay] = ring[i - 1];
+      const n = Math.ceil(Math.max(Math.abs(x - ax), Math.abs(y - ay)) / 3) || 1;
+      for (let j = 1; j <= n; j++) ctx.lineTo(...px(ax + ((x - ax) * j) / n, ay + ((y - ay) * j) / n));
     });
     ctx.closePath();
   }
@@ -121,9 +202,9 @@ function drawMap(canvas, m, pad) {
   ctx.fill('evenodd');
   ctx.lineJoin = 'round';
   ctx.strokeStyle = 'rgba(255, 255, 255, 0.95)';
-  ctx.lineWidth = 3 * dpr;
+  ctx.lineWidth = 3;
   ctx.stroke();
   ctx.strokeStyle = '#5b2aa6';
-  ctx.lineWidth = 1.3 * dpr;
+  ctx.lineWidth = 1.3;
   ctx.stroke();
 }

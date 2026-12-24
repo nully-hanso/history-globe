@@ -20,6 +20,8 @@ sys.dont_write_bytecode = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
 OUT = os.path.join(DATA, "nation_maps.json")
+# 바다 건너 땅을 빼고 본토만 크게 보일 나라: 카드 id → (서, 남, 동, 북). 땅 조각의 가운데가 이 안에 있는 것만 남긴다
+MAINLAND = {"n-france": (-6, 41, 10, 52)}  # 프랑스 본토와 코르시카(2026-12-24 사용자 결정)
 
 
 def load(p):
@@ -175,6 +177,9 @@ def build():
         area = sum(geom_area(g) for g in geoms)
         size = math.sqrt(max(area, 1e-6))
         rings = simplify(geoms, tol=max(0.03, size * 0.01), min_area=area * 0.002)
+        box = MAINLAND.get(c["id"])
+        if box:
+            rings = [r for r in rings if box[0] <= sum(x for x, _ in r) / len(r) <= box[2] and box[1] <= sum(y for _, y in r) / len(r) <= box[3]]
         if not rings:
             continue
         out[c["id"]] = {"year": year, "bbox": bbox(rings), "rings": rings}

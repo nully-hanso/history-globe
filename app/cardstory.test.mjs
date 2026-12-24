@@ -2,7 +2,7 @@
 // 이어진 이야기(story, 2026-12-12): 문단 나누기와, 아직 안 연 가린 말이 나오면 단추를 감추는지
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { storyParts, storySpoils } from './card.js';
+import { storyParts, storySpoils, metaLine } from './card.js';
 
 assert.deepEqual(storyParts('첫 문단이에요.\n\n 둘째 문단이에요. \n'), ['첫 문단이에요.', '둘째 문단이에요.']);
 assert.deepEqual(storyParts(''), []);
@@ -22,4 +22,9 @@ for (const c of cards) {
   assert.equal(typeof c.story, 'string', c.id);
   assert.ok(c.story.trim() && c.story.length <= 600, c.id);
 }
+// 앞면 메타: 이야기 속 인물은 때 칸 하나만(2026-12-24)
+const P = (role, w) => metaLine({ type: 'person', role, when: { text: w } });
+assert.equal(P('이야기 속 인물', '소설 속 인물'), '소설 속 인물');
+assert.equal(P('이야기 속 인물', '이야기 속 인물'), '이야기 속 인물');
+assert.equal(P('왕', '1850~1900'), '왕 · 1850~1900');
 console.log('cardstory ok');

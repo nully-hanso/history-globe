@@ -4,7 +4,7 @@
 // - 열린 말 중 다른 카드로 이어지는 말(문)은 한 번 더 누르면 그 카드로.
 // - 글은 모두 textContent로만 넣는다.
 
-import { hideChips, metaLine, loadCardState, mainImage } from './card.js';
+import { hideChips, metaLine, loadCardState, mainImage, cutOut } from './card.js';
 
 const TYPE_KO = { event: '사건', person: '인물', nation: '나라', place: '장소', relic: '유물' };
 
@@ -36,7 +36,7 @@ export function createCardPeek(card, h = {}) {
     img.alt = '';
     img.decoding = 'async';
     img.src = im.src;
-    img.className = card.type === 'place' ? 'fit-contain' : 'fit-cover';
+    img.className = cutOut(im) ? 'fit-contain' : 'fit-cover';
     img.onerror = () => { img.remove(); pic.classList.add('no-img'); pic.prepend(placeholder()); };
     pic.append(img);
   } else {

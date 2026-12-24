@@ -1003,7 +1003,10 @@
         "after": true,
         "caption": "에펠탑",
         "license": "own",
-        "face": null,
+        "face": [
+          0.5,
+          0
+        ],
         "use": [
           "gallery"
         ]
@@ -1425,7 +1428,10 @@
         "after": true,
         "caption": "엠파이어 스테이트 빌딩",
         "license": "own",
-        "face": null,
+        "face": [
+          0.5,
+          0
+        ],
         "use": [
           "gallery"
         ]
@@ -2089,7 +2095,10 @@
         "after": true,
         "caption": "구세주 그리스도상(리우데자네이루)",
         "license": "own",
-        "face": null,
+        "face": [
+          0.5,
+          0
+        ],
         "use": [
           "gallery"
         ]
@@ -2635,7 +2644,10 @@
         "after": true,
         "caption": "롯데월드타워",
         "license": "own",
-        "face": null,
+        "face": [
+          0.5,
+          0
+        ],
         "use": [
           "gallery"
         ]
@@ -2717,7 +2729,10 @@
         "after": true,
         "caption": "도쿄 스카이트리",
         "license": "own",
-        "face": null,
+        "face": [
+          0.5,
+          0
+        ],
         "use": [
           "gallery"
         ]
@@ -2885,7 +2900,10 @@
         "after": true,
         "caption": "부르즈 할리파",
         "license": "own",
-        "face": null,
+        "face": [
+          0.5,
+          0
+        ],
         "use": [
           "gallery"
         ]
@@ -2969,7 +2987,10 @@
         "after": true,
         "caption": "페트로나스 트윈 타워",
         "license": "own",
-        "face": null,
+        "face": [
+          0.5,
+          0
+        ],
         "use": [
           "gallery"
         ]
@@ -4645,7 +4666,10 @@
         "after": true,
         "caption": "마터호른",
         "license": "own",
-        "face": null,
+        "face": [
+          0.5,
+          0
+        ],
         "use": [
           "gallery"
         ]
@@ -4729,7 +4753,10 @@
         "after": true,
         "caption": "타이베이 101",
         "license": "own",
-        "face": null,
+        "face": [
+          0.5,
+          0
+        ],
         "use": [
           "gallery"
         ]
@@ -5409,7 +5436,10 @@
         "after": true,
         "caption": "CN타워",
         "license": "own",
-        "face": null,
+        "face": [
+          0.5,
+          0
+        ],
         "use": [
           "gallery"
         ]
