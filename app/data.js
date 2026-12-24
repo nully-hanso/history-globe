@@ -10,7 +10,7 @@ import { versioned, PATHS, FORCE_FIXTURES, DEV, ALLOW_FIXTURE_FALLBACK } from '.
 import { isValidYear, yearDiff } from './years.js';
 import { parseRelation, relationLine } from './relations.js';
 import { d3Geometry, itemArea, itemBBox, bboxContainsPoint } from './geo.js';
-import { readCards } from './cardsdata.js';
+import { readCards, sameAsQid } from './cardsdata.js';
 
 const MAX_CACHED_CHUNKS = 8;
 const QID_RE = /^Q\d+$/;
@@ -49,7 +49,7 @@ function makeItem(f, isKorea) {
   if (!id || !isValidYear(from) || !isValidYear(to) || from > to) return null;
   return {
     id: isKorea ? `korea:${id}` : id,
-    qid: typeof p.qid === 'string' && QID_RE.test(p.qid) ? p.qid : null,
+    qid: typeof p.qid === 'string' && QID_RE.test(p.qid) ? sameAsQid(p.qid, from, to) : null,
     name: typeof p.name === 'string' ? p.name : '',
     nameKo: typeof p.name_ko === 'string' ? p.name_ko : null,
     type: !isKorea && p.type === 'RELATION' ? 'RELATION' : 'POLITY',

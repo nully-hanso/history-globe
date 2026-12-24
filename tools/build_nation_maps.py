@@ -21,6 +21,17 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
 OUT = os.path.join(DATA, "nation_maps.json")
 # 바다 건너 땅을 빼고 본토만 크게 보일 나라: 카드 id → (서, 남, 동, 북). 땅 조각의 가운데가 이 안에 있는 것만 남긴다
+# 본토가 따로 나뉜 제국: 그 기간의 조각은 제국 QID로 읽는다. keep in sync with app/cardsdata.js SAME_AS
+SAME_AS = [("Q29", "Q80702", 1492, 1898)]  # 스페인 왕국 → 스페인 제국(2026-12-24 사용자)
+
+
+def same_as(qid, a, b):
+    for q, to, x, y in SAME_AS:
+        if q == qid and a <= y and b >= x:
+            return to
+    return qid
+
+
 MAINLAND = {"n-france": (-6, 41, 10, 52)}  # 프랑스 본토와 코르시카(2026-12-24 사용자 결정)
 
 
@@ -139,9 +150,10 @@ def build():
     for ch in chunks:
         for f in load(os.path.join(DATA, ch["file"]))["features"]:
             p = f.get("properties") or {}
-            if p.get("qid") in want and p.get("type", "POLITY") == "POLITY" and p["id"] not in seen:
+            q = same_as(p.get("qid"), p.get("from"), p.get("to"))
+            if q in want and p.get("type", "POLITY") == "POLITY" and p["id"] not in seen:
                 seen.add(p["id"])
-                clio.setdefault(p["qid"], []).append((p["from"], p["to"], f["geometry"]))
+                clio.setdefault(q, []).append((p["from"], p["to"], f["geometry"]))
     kor = {}
     for f in korea:
         p = f.get("properties") or {}
