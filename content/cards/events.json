@@ -8270,7 +8270,7 @@
         "kind": "photo",
         "made": {
           "year": null,
-          "text": "1921"
+          "text": "1921년"
         },
         "after": false,
         "caption": "봉오동 전투를 이끈 홍범도(1921)",
@@ -8396,7 +8396,7 @@
         "kind": "photo",
         "made": {
           "year": null,
-          "text": "1926"
+          "text": "1926년"
         },
         "after": false,
         "caption": "유한양행을 세운 사람과 아내",
@@ -8407,7 +8407,10 @@
         },
         "license": "public-domain",
         "credit": "본인 저서 소장",
-        "face": null,
+        "face": [
+          0.5,
+          0
+        ],
         "use": [
           "gallery"
         ],

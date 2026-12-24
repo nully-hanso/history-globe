@@ -8,7 +8,7 @@
 
 import { DEV, versioned } from './config.js';
 import { checkVersion, preventPageGestures, showFatal, enableDragScroll } from './shell.js';
-import { hideChips, metaLine, coloredIds, loadCardState, saveCardState, spoilsAnswer, creditOf, fillCredit, makeMore, RELS, whoLine, fitWho, secretWho } from './card.js';
+import { hideChips, metaLine, coloredIds, loadCardState, saveCardState, spoilsAnswer, creditOf, fillCredit, makeMore, RELS, whoLine, fitWho, secretWho, showBig, cutOut } from './card.js';
 import { createScratch } from './scratch.js';
 import { createCardBox } from './cardbox.js';
 import { makeLinker } from './cardlinks.js';
@@ -167,7 +167,7 @@ function thumbFor(c) {
     img.decoding = 'async';
     img.loading = 'lazy';
     img.src = im.src;
-    img.className = c.type === 'place' ? 'fit-contain' : 'fit-cover';
+    img.className = cutOut(im) ? 'fit-contain' : 'fit-cover';
     return img;
   }
   // 나라: 그 시대 지도 조각(사용자 결정: 나라 카드는 지도 + 국기)
@@ -324,7 +324,7 @@ function renderPic(c) {
     img.decoding = 'async';
     img.draggable = false;
     img.src = im.src;
-    img.className = c.type === 'place' ? 'fit-contain' : 'fit-cover';
+    img.className = cutOut(im) ? 'fit-contain' : 'fit-cover';
     main.append(img);
     box.append(main);
     if (im.who) {
@@ -334,6 +334,13 @@ function renderPic(c) {
       fitWho(who, img, main);
     }
     if (canScratch) scratchArea = [main, main, img];
+    else main.addEventListener('click', () => showBig({ // 긁을 때가 아니면 그림을 눌러 크게(폰의 큰 카드와 같이)
+      items: images.map((g) => ({
+        src: g.src, alt: g.caption || c.name_ko, text: creditOf(g), gray: !st.colored && !g.no_alter,
+        place: { fit: 'contain', ay: 1, pad: cutOut(g) ? 0.06 : 0 }, who: g.who && whoLine(g, c.id, secretWho(c, st)),
+      })),
+      at: idx, stage: main, onTurn: (i) => { picShown = { id: c.id, i }; renderPic(c); },
+    }));
   } else if (c.type === 'nation' && nationMapOf(c.id)) {
     // 나라: 그 시대 지도 조각을 큰 그림으로, 국기가 있으면 왼쪽 위에. 긁으면 지도에 색이 돌아온다(--ph-color)
     const main = el('div', 'cbpic-main cbpic-map');
@@ -357,7 +364,7 @@ function renderPic(c) {
         img.alt = '';
         img.decoding = 'async';
         img.src = l.image.src;
-        img.className = l.card.type === 'place' ? 'fit-contain' : 'fit-cover';
+        img.className = cutOut(l.image) ? 'fit-contain' : 'fit-cover';
         b.append(img, el('span', 'cbpic-face-name', l.card.name_ko));
         b.addEventListener('click', () => select(l.card.id, { from: img, via: true }));
         row.append(b);
@@ -415,7 +422,7 @@ function renderPic(c) {
     const [area, view, img] = scratchArea;
     box.classList.add('scratch');
     const sc = createScratch(area, view, {
-      place: c.type === 'place' ? { fit: 'contain', pad: 0.06 } : { fit: 'contain', ay: 1 }, // cardbook.css .cbpic-main img와 같은 자리
+      place: cutOut(im) ? { fit: 'contain', pad: 0.06 } : { fit: 'contain', ay: 1 }, // cardbook.css .cbpic-main img와 같은 자리
       onProgress: (t) => box.style.setProperty('--ph-color', t.toFixed(2)),
       onDone() {
         const s2 = loadCardState(c.id);
