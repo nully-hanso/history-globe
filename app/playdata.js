@@ -115,9 +115,9 @@ function periodOf(b, lookup) {
 const PAIR = { painters: 'musicians', musicians: 'painters' }; // 화가↔음악가는 때가 아니라 하는 일로 가른다
 /** 때가 아니라 하는 일로 가르는 오답(사람 카드만). 나라를 세운 사람 ↔ 나라를 이어받은 임금, 장군 ↔ 칼을 들지 않은 사람(스님·의병은 싸운 사람도 있어 뺌) */
 const WRONG_OF = {
-  founders: (c) => c.role === '임금' && !['p-taejong', 'p-jeongjong'].includes(c.id), // 태조의 아들들은 조선을 세울 때 함께해 헷갈림
+  founders: (c) => c.role === '임금' && !['p-taejong', 'p-jeongjong', 'p-gojong'].includes(c.id), // 태조의 아들들은 조선을 세울 때 함께했고, 고종은 대한제국을 세움
   generals: (c) => ['학자', '예술가', '화가', '작가', '시인', '음악가', '작곡가', '과학자', '과학자·발명가', '발명가'].includes(c.role)
-    && !['p-choe-museon', 'p-gim-busik'].includes(c.id), // 화약으로 왜구와 싸운 최무선, 군사를 이끈 김부식
+    && !['p-choe-museon', 'p-gim-busik', 'p-i-cheon'].includes(c.id), // 화약으로 왜구와 싸운 최무선, 군사를 이끈 김부식, 무과에 붙어 여진을 막은 이천
 };
 /** 이름만 보면 맞는 것 같아 맞게 골라도 틀렸다고 나오는 오답(2026-12-23). 고려 판의 조선 임금 '경종'은 고려에도 있던 이름 */
 const LOOKALIKE = {

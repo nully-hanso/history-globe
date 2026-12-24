@@ -187,6 +187,6 @@
   .bd-play .t { display: none; }
   .bd-play .pl-art { width: 54px; height: 54px; margin: 0; }
   .bd-play.locked .pl-art { width: 34px; height: 34px; }
-  .bd-pips { grid-template-columns: repeat(var(--c), 6px); gap: 2px; } .bd-pips i { width: 6px; height: 8px; border-radius: 1.5px; }
+  .bd-pips { grid-template-columns: repeat(var(--cp), 6px); gap: 2px; } .bd-pips i { width: 6px; height: 8px; border-radius: 1.5px; }
 }
 @media (prefers-reduced-motion: reduce) { .pl *, .bd-card.want .bd-pic { animation: none !important; transition: none !important; } }

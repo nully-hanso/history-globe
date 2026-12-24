@@ -70,7 +70,7 @@ export const BUNDLES = [
   },
   // 나라를 세운 사람들: 나라를 세운 해의 차례(『삼국사기』 신라 기원전 57년, 고구려 기원전 37년, 백제 기원전 18년, 금관가야 42년). 견훤·궁예는 인물 카드가 없음
   {
-    id: 'founders', kind: 'theme', name: '나라를 세운 사람들', sub: '고조선의 단군부터 조선의 태조까지', face: ['p-jumong', 'p-dangun', 'p-wang-geon'],
+    id: 'founders', kind: 'theme', name: '나라를 세운 사람들', sub: '고조선의 단군부터 조선의 태조까지', face: ['p-jumong', 'p-dae-joyeong', 'p-dangun'], // 셋째가 가운데 맨 앞
     cards: ['p-dangun', 'p-bak-hyeokgeose', 'p-jumong', 'p-onjo', 'p-gimsuro', 'p-dae-joyeong', 'p-wang-geon', 'p-taejo'],
   },
   // 우리나라의 장군: 시대 차례(같은 때는 태어난 해, 카드 아래 해가 차례로 읽히게). 관창(어린 화랑)·정중부(난을 일으킴)는 뺌.

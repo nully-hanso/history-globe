@@ -148,8 +148,10 @@ for (let k = 0; k < 30; k++) for (const x of pickRounds(B('sejong-time'), lookup
   const f = pickWrongPool(B('founders'), lookup, everything, BUNDLES);
   assert.ok(f.length >= 2 && f.every((id) => by.get(id).role === '임금' && !cardsOf(B('founders')).includes(id)));
   assert.ok(!f.includes('p-taejong'), '조선을 세울 때 함께한 태종은 오답으로 헷갈림');
+  assert.ok(!f.includes('p-gojong'), '대한제국을 세운 고종');
   const g = pickWrongPool(B('generals'), lookup, everything, BUNDLES);
   assert.ok(g.length >= 2 && g.every((id) => !['장군', '스님', '의병·독립운동가'].includes(by.get(id).role)));
   assert.ok(!g.includes('p-choe-museon'));
+  assert.ok(!g.includes('p-i-cheon'), '무과에 붙은 장군이자 과학자 이천');
 }
 console.log('playdata ok');

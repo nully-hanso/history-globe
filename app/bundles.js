@@ -431,6 +431,7 @@ function paintPlay() {
   if (!open2) {
     const pips = el('span', 'bd-pips');
     pips.style.setProperty('--c', need.length > 7 ? Math.ceil(need.length / 2) : need.length);
+    pips.style.setProperty('--cp', Math.ceil(need.length / Math.ceil(need.length / 6))); // 폰의 64px 단추: 한 줄에 6칸까지, 줄마다 고르게
     pips.append(...need.map((id) => el('i', colored.has(id) ? 'got' : '')));
     n.append(pips);
     n.setAttribute('aria-label', `${word}, 카드 ${miss.length || lock}장 더 모으면 열려요`);
