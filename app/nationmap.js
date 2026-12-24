@@ -119,7 +119,10 @@ export function placeNation(m) {
   return { globe, at, back, w: x1 - x0, h: y1 - y0, cx: (x0 + x1) / 2, cy: (y0 + y1) / 2 };
 }
 
-/** 바탕 그림을 놓는 법(p)대로 펴서 W×H 캔버스로. 텍스처는 필요한 만큼만 떼어 쓴다 */
+// 그릴 때마다 쓰고 버리는 캔버스 둘은 하나씩만 두고 다시 쓴다(화면을 빨리 여러 번 돌리면 쌓여 메모리가 모자랐다)
+let srcC = null;
+let outC = null;
+/** 바탕 그림을 놓는 법(p)대로 펴서 W×H 캔버스로. 텍스처는 필요한 만큼만 떼어 쓴다. 돌려준 캔버스는 다음 그리기 전에 바로 써야 한다 */
 function reliefOf(p, k, W, H) {
   const lls = new Float32Array(W * H * 2);
   let a0 = Infinity; let a1 = -Infinity; let b0 = Infinity; let b1 = -Infinity;
@@ -138,8 +141,8 @@ function reliefOf(p, k, W, H) {
   // 떼어 낼 조각의 크기: 텍스처보다도, 나올 그림의 2배보다도 크지 않게(작은 지도에서 자글거리지 않게 줄여 뗀다)
   const sw = Math.max(2, Math.round(Math.min(((a1 - a0) / 360) * tw, W * 2)));
   const sh = Math.max(2, Math.round(Math.min(((b1 - b0) / 180) * th, H * 2)));
-  const src = document.createElement('canvas');
-  src.width = sw; src.height = sh;
+  const src = (srcC ||= document.createElement('canvas'));
+  src.width = sw; src.height = sh; // 크기를 다시 주면 비워진다
   const sc = src.getContext('2d', { willReadFrequently: true });
   for (let off = Math.floor((a0 + 180) / 360) * 360; off - 180 < a1; off += 360) {
     const a = Math.max(a0, off - 180);
@@ -148,7 +151,7 @@ function reliefOf(p, k, W, H) {
     sc.drawImage(tex, ((a - off + 180) / 360) * tw, ((90 - b1) / 180) * th, ((b - a) / 360) * tw, ((b1 - b0) / 180) * th, ((a - a0) / (a1 - a0)) * sw, 0, ((b - a) / (a1 - a0)) * sw, sh);
   }
   const s = sc.getImageData(0, 0, sw, sh).data;
-  const out = document.createElement('canvas');
+  const out = (outC ||= document.createElement('canvas'));
   out.width = W; out.height = H;
   const oc = out.getContext('2d');
   const d = oc.createImageData(W, H);

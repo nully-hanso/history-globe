@@ -118,25 +118,6 @@
 .mini.on .bd-pic { border-color: var(--hg-ju); box-shadow: 0 0 0 5px var(--hg-ju-wash); }
 .mini.on .bd-name { color: var(--hg-ju); }
 .bd-card.here .bd-pic { border-color: var(--hg-ju); box-shadow: 0 0 0 5px var(--hg-ju-wash); } /* ?card=로 열었을 때 그 카드 */
-/* ---- 같은 때 ---- */
-.bd-same { height: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: var(--tt-s2) var(--tt-s4); }
-.bd-samehome { display: grid; grid-template-columns: repeat(2, auto); align-content: center; gap: var(--tt-s3) var(--tt-s2); }
-.bd-samehome .bd-card { --cw: clamp(88px, 15vh, 132px); }
-.bd-sameside { min-height: 0; overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; gap: var(--tt-s3); }
-.bd-samemap { --mh: clamp(110px, 28vh, 240px); flex: none; position: sticky; top: 0; z-index: 2; background: var(--hg-night-0); align-self: center; height: var(--mh); width: min(100%, calc(var(--mh) * var(--asp))); border-radius: var(--tt-r-cell); overflow: hidden; }
-.bd-world { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .85; }
-.bd-samedot, .bd-samehere { position: absolute; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--hg-paper); box-shadow: 0 0 0 2.5px var(--hg-night-0); transition: opacity .2s; }
-.bd-samehere { width: 16px; height: 16px; margin: -8px 0 0 -8px; background: var(--hg-ju); }
-.bd-samemap.picking .bd-samedot:not(.on), .bd-samemap.picking .bd-samehere:not(.on) { opacity: .3; }
-.bd-samedot.on, .bd-samehere.on { background: var(--hg-ju); box-shadow: 0 0 0 2.5px var(--hg-night-0), 0 0 0 8px var(--hg-ju-wash); z-index: 1; }
-.bd-regions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--tt-s3) var(--tt-s5); }
-.bd-regionname { margin: 0 0 var(--tt-s1); font-size: var(--tt-t1); font-weight: 400; color: var(--hg-on-night-soft); }
-.bd-regionrow { display: flex; flex-wrap: wrap; gap: var(--tt-s2); }
-.bd-region .bd-card { --cw: clamp(76px, 11vh, 104px); }
-.bd-card.same .bd-name { text-align: center; word-break: keep-all; line-height: 1.25; }
-.bd-card.same.on .bd-pic { border-color: var(--hg-ju); box-shadow: 0 0 0 5px var(--hg-ju-wash); }
-.bd-card.same.on .bd-name { color: var(--hg-ju); }
-.bd-same .bd-say { grid-column: 1 / -1; }
 .bd-say { flex: none; display: flex; align-items: center; justify-content: space-between; gap: var(--tt-s3); min-height: 104px; border-top: 2px solid var(--hg-night-line-strong); padding-top: var(--tt-s2); }
 .bd-words p { margin: 0; font: 400 var(--tt-t1)/1.5 var(--tt-body); word-break: keep-all; }
 .bd-words b { font: 400 var(--tt-t1)/1.5 var(--tt-ko); margin-right: var(--tt-s2); }
@@ -168,16 +149,6 @@
   .bd-grid.many { grid-template-columns: repeat(auto-fill, minmax(106px, 1fr)); }
   .bd-grid { grid-template-columns: repeat(var(--cols, auto-fill), minmax(150px, 1fr)); }
 }
-/* 가로: 왼쪽 = 지도와 그 아래 우리나라 카드 넷, 오른쪽 = 세계 카드를 크게 */
-@media (orientation: landscape) {
-  .bd-same { grid-template-columns: 34% minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; }
-  .bd-sameside { display: contents; }
-  .bd-samemap { grid-area: 1 / 1; position: relative; justify-self: center; --mh: 22vh; height: auto; width: min(100%, calc(var(--mh) * var(--asp))); aspect-ratio: var(--asp); }
-  .bd-samehome { grid-area: 2 / 1; justify-content: center; align-content: start; gap: var(--tt-s2) var(--tt-s4); }
-  .bd-samehome .bd-card { --cw: min(112px, 13vh); width: 132px; }
-  .bd-regions { grid-area: 1 / 2 / 3 / 3; min-height: 0; overflow-y: auto; scrollbar-width: none; align-content: space-evenly; justify-content: flex-start; padding: var(--tt-s1); }
-  .bd-region .bd-card { --cw: min(122px, 15.5vh); }
-}
 /* 세로(iPad 세로·폰): 지도는 위, 계보는 위에서 아래로, 사람들은 가운데 사람 아래로 */
 @media (orientation: portrait) {
   .bd-flow { grid-template: minmax(150px, 34%) minmax(0, 1fr) auto auto / minmax(0, 1fr); }
@@ -196,10 +167,6 @@
   .bd-people .hub { --cw: min(240px, 44vw); flex: none; }
   .bd-mate, .bd-mate:nth-of-type(odd) { flex: none; flex-direction: row; box-sizing: border-box; width: min(100%, 540px); margin: 0 auto; padding-left: var(--tt-s4); justify-content: flex-start; } /* 왼쪽 줄을 맞추고 실 자리를 안에 */
   .bd-mateside { flex: 1; min-width: 0; }
-  .bd-same { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; }
-  .bd-samehome { grid-template-columns: repeat(4, auto); justify-content: center; }
-  .bd-samehome .bd-card { --cw: clamp(76px, 10vh, 120px); }
-  .bd-samemap { --mh: 20vh; }
   .bd-grid.few { --cw: min(220px, 21vw); }
   .bd-grid:not(.many, .few) { grid-template-columns: repeat(3, minmax(0, 1fr)); --cw: min(200px, 18vh); } /* 아홉 장은 3+3+3 */
 }
@@ -230,13 +197,32 @@
   .bd-say { flex-direction: column; align-items: stretch; gap: var(--tt-s2); min-height: 0; padding-top: var(--tt-s1); }
   .bd-words p + p { margin-top: var(--tt-s1); }
   .bd-line .bd-words b { display: none; } /* 까닭 글에 나라 이름이 이미 있다 */
-  .bd-same { display: block; margin: 0 calc(-1 * var(--tt-s1)); padding: var(--tt-s2) var(--tt-s1) 0; overflow-x: hidden; overflow-y: auto; scrollbar-width: none; } /* 한 번에 굴리고, 고른 카드 글만 아래에 붙는다 */
-  .bd-samehome { display: flex; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; margin: 0 calc(-1 * var(--tt-s1)) var(--tt-s3); padding: var(--tt-s1); }
-  .bd-samehome .bd-card { --cw: 25vw; flex: none; } /* 넷째 카드가 3분의 1쯤 보이게(더 있다는 표시) */
-  .bd-sameside { overflow: visible; }
-  .bd-same .bd-say { position: sticky; bottom: 0; z-index: 3; margin-top: var(--tt-s3); background: var(--hg-night-0); }
-  .bd-card.same { scroll-margin: var(--tt-s2) 0 190px; } /* 아래에 붙는 글 칸 */
-  .bd-region .bd-card { --cw: 25vw; }
-  .bd-samemap { --mh: 120px; position: relative; } /* 폰은 붙지 않고 카드와 같이 밀린다(붙으면 밀 때 카드가 지도 밑으로 들어갔다) */
 }
 @media (prefers-reduced-motion: reduce) { .bd-here, .bd-track .bd-card, .bd-fan .bd-pic { transition: none; } }
+
+/* ---- 같은 때: 밤하늘에 가라앉은 세계지도 ---- */
+.bd-same { height: 100%; display: flex; flex-direction: column; gap: var(--tt-s2); }
+.bd-around { position: relative; flex: 1; min-height: 0; margin: 0 calc(-16px - var(--safe-r)) 0 calc(-16px - var(--safe-l)); }
+.bd-samemap { position: absolute; inset: 0; -webkit-mask: linear-gradient(transparent, #000 8%, #000 92%, transparent); mask: linear-gradient(transparent, #000 8%, #000 92%, transparent); }
+.bd-world { width: 100%; height: 100%; display: block; }
+.bd-samedot { position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; border-radius: 50%; background: var(--hg-on-night-soft); pointer-events: none; }
+.bd-samedot.on { background: var(--hg-ju); box-shadow: 0 0 0 4px var(--hg-ju); z-index: 1; }
+.bd-same .bd-say { min-height: 72px; border: 0; padding: 0; }
+.bd-card.same.on .bd-pic { border-color: var(--hg-ju); }
+.bd-same .bd-say { justify-content: center; text-align: center; min-height: 84px; align-items: flex-start; }
+.bd-same .bd-words b { font-size: var(--tt-t3); }
+.bd-card.hero { --cw: min(200px, 26vh, 38vw); position: absolute; z-index: 2; }
+.hero .bd-name { display: none; } /* 이름은 아래에 한 번만 */
+.hero .bd-pic { border-color: var(--hg-ju); }
+.bd-samerow { flex: none; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: var(--tt-s2); }
+.bd-samerow .bd-card { --cw: 100%; min-width: 0; }
+.bd-samerow .bd-pic { border: 0; }
+.bd-samerow .bd-card.on .bd-pic { box-shadow: 0 0 0 4px var(--hg-ju); }
+.bd-samerow .bd-name { display: none; }
+@media (orientation: portrait) { .bd-samerow { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+@media (max-width: 600px) and (orientation: portrait) {
+  .bd-samerow { display: flex; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 4px 16px; }
+  .bd-same .bd-say { flex-direction: column; align-items: center; justify-content: flex-start; min-height: 112px; }
+  .bd-samerow .bd-card { flex: none; width: 76px; }
+}
+@media (max-height: 500px) { .bd-same { overflow-y: auto; scrollbar-width: none; } .bd-around { flex: none; height: 240px; } .bd-card.hero { --cw: 130px; } } /* 누인 폰: 세로로 민다 */
