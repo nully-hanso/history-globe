@@ -13942,7 +13942,7 @@
         "credit": "본인 저서 소장",
         "face": [
           0.5,
-          0
+          0.0
         ],
         "use": [
           "gallery"
@@ -15034,8 +15034,30 @@
     ],
     "images": [
       {
-        "src": "app/img/p-tokugawa-ieyasu/main.webp",
+        "src": "app/korea/people/p-tokugawa-ieyasu.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 3), 옛 초상을 보고 그림"
+        },
+        "after": true,
+        "caption": "도쿠가와 이에야스",
+        "license": "own",
+        "face": [
+          0.389,
+          0.309,
+          0.202
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      },
+      {
+        "src": "app/img/p-tokugawa-ieyasu/main.webp",
+        "main": false,
         "kind": "portrait",
         "made": {
           "year": null,
@@ -15313,8 +15335,30 @@
     ],
     "images": [
       {
-        "src": "app/img/p-shah-jahan/main.webp",
+        "src": "app/korea/people/p-shah-jahan.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 3), 옛 초상을 보고 그림"
+        },
+        "after": true,
+        "caption": "샤 자한",
+        "license": "own",
+        "face": [
+          0.38,
+          0.36,
+          0.19
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      },
+      {
+        "src": "app/img/p-shah-jahan/main.webp",
+        "main": false,
         "kind": "portrait",
         "made": {
           "year": null,
@@ -16159,8 +16203,30 @@
     ],
     "images": [
       {
-        "src": "app/img/p-suleiman-1/main.webp",
+        "src": "app/korea/people/p-suleiman-1.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 3), 옛 초상을 보고 그림"
+        },
+        "after": true,
+        "caption": "술레이만 1세",
+        "license": "own",
+        "face": [
+          0.666,
+          0.397,
+          0.148
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      },
+      {
+        "src": "app/img/p-suleiman-1/main.webp",
+        "main": false,
         "kind": "portrait",
         "made": {
           "year": null,
@@ -17450,8 +17516,30 @@
     ],
     "images": [
       {
-        "src": "app/img/p-isabella-1/main.webp",
+        "src": "app/korea/people/p-isabella-1.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 3), 옛 초상을 보고 그림"
+        },
+        "after": true,
+        "caption": "이사벨 1세",
+        "license": "own",
+        "face": [
+          0.367,
+          0.279,
+          0.22
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      },
+      {
+        "src": "app/img/p-isabella-1/main.webp",
+        "main": false,
         "kind": "portrait",
         "made": {
           "year": null,
@@ -17536,8 +17624,30 @@
     ],
     "images": [
       {
-        "src": "app/img/p-columbus/main.webp",
+        "src": "app/korea/people/p-columbus.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 3), 옛 초상을 보고 그림"
+        },
+        "after": true,
+        "caption": "크리스토퍼 콜럼버스",
+        "license": "own",
+        "face": [
+          0.388,
+          0.322,
+          0.183
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      },
+      {
+        "src": "app/img/p-columbus/main.webp",
+        "main": false,
         "kind": "portrait",
         "made": {
           "year": null,
@@ -17630,8 +17740,30 @@
     ],
     "images": [
       {
-        "src": "app/img/p-magellan/main.webp",
+        "src": "app/korea/people/p-magellan.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 3), 옛 초상을 보고 그림"
+        },
+        "after": true,
+        "caption": "마젤란",
+        "license": "own",
+        "face": [
+          0.678,
+          0.309,
+          0.202
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      },
+      {
+        "src": "app/img/p-magellan/main.webp",
+        "main": false,
         "kind": "portrait",
         "made": {
           "year": null,
@@ -17814,8 +17946,30 @@
     ],
     "images": [
       {
-        "src": "app/img/p-james-watt/main.webp",
+        "src": "app/korea/people/p-james-watt.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 3), 옛 초상을 보고 그림"
+        },
+        "after": true,
+        "caption": "제임스 와트",
+        "license": "own",
+        "face": [
+          0.344,
+          0.344,
+          0.302
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      },
+      {
+        "src": "app/img/p-james-watt/main.webp",
+        "main": false,
         "kind": "portrait",
         "made": {
           "year": null,
@@ -17892,8 +18046,30 @@
     ],
     "images": [
       {
-        "src": "app/img/p-eiffel/main.webp",
+        "src": "app/korea/people/p-eiffel.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 3), 옛 초상을 보고 그림"
+        },
+        "after": true,
+        "caption": "귀스타브 에펠",
+        "license": "own",
+        "face": [
+          0.369,
+          0.313,
+          0.205
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      },
+      {
+        "src": "app/img/p-eiffel/main.webp",
+        "main": false,
         "kind": "photo",
         "made": {
           "year": null,
@@ -18068,8 +18244,30 @@
     ],
     "images": [
       {
-        "src": "app/img/p-george-washington/main.webp",
+        "src": "app/korea/people/p-george-washington.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 3), 옛 초상을 보고 그림"
+        },
+        "after": true,
+        "caption": "조지 워싱턴",
+        "license": "own",
+        "face": [
+          0.664,
+          0.257,
+          0.178
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      },
+      {
+        "src": "app/img/p-george-washington/main.webp",
+        "main": false,
         "kind": "portrait",
         "made": {
           "year": null,
