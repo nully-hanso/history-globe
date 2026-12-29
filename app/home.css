@@ -155,6 +155,7 @@
   .hsub { font-size: var(--tt-t1); }
   .hgrid { gap: var(--tt-s3) var(--tt-s2); }
   .hcard { padding: var(--tt-s2) var(--tt-s1) var(--tt-s2); }
+  .hart-cards { --fan-pad: var(--tt-s1); }
   .hart { height: clamp(100px, 18vh, 160px); }
   .hname { font-size: var(--tt-t2); }
 }
@@ -167,6 +168,7 @@
   .hsub { font-size: var(--tt-t1); }
   .hart { height: clamp(70px, 26vh, 110px); }
   .hcard { padding: var(--tt-s2) var(--tt-s1) var(--tt-s2); }
+  .hart-cards { --fan-pad: var(--tt-s1); }
   .hname { font-size: var(--tt-t2); }
 }
 
@@ -175,10 +177,12 @@
 }
 
 /* ---------- 카드 모아보기 그림(임시): 진짜 카드 그림 세 장을 부채처럼 ---------- */
-.hart-cards { position: relative; }
+.hart-cards { position: relative; container-type: size; --fan-pad: var(--tt-s2); /* = .hcard 옆 안쪽 여백 */ }
+/* 크기: 칸 높이의 74%, 다만 기울인 세 장(가로로 약 1.42 × 높이)이 그림자까지 카드 안에 들도록 카드 폭으로도 줄인다.
+   1.42 = 가운데 두 장의 어긋남(0.64w) + 기운 카드 한 장 폭(w·cos12° + h·sin12°), w = 0.75h. 12px = 양쪽 그림자 */
 .hart-cards > img.fan {
   position: absolute; left: 50%; top: 50%;
-  height: 74%; width: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 15%;
+  height: min(74%, calc((100cqw + 2 * var(--fan-pad) - 12px) / 1.42)); width: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 15%;
   border-radius: var(--hg-r-s); border: 4px solid #fff; background: var(--hg-paper-2);
   box-shadow: 0 4px 10px rgba(42, 36, 25, 0.22); filter: none;
 }
