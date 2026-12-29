@@ -22,6 +22,11 @@
   /* iOS 새 판은 시계·배터리 줄 아래에 그라데이션을 깔아 화면 맨 위를 가린다. 안전 영역 위에 여유를 더 둔다 */
   --top-gap: 16px;
 }
+/* iPad 가로: iPadOS 27은 시계 줄 아래 64px쯤까지 흐리게 덮는다. 맨 위 줄을 화면 위 76px(=틈틈 --tt-sys 68 + 8)까지 내린다.
+   hub의 --tt-sys 값에 기대지 않게 숫자로 둔다(배포 순서와 상관없이 같은 자리) */
+@media (orientation: landscape) and (min-height: 501px) {
+  :root { --top-gap: max(16px, calc(76px - var(--safe-t))); }
+}
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 

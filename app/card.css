@@ -245,7 +245,10 @@
 .hbig::before { content: ""; position: absolute; inset: 0; background: var(--hg-night-0); opacity: 0; transition: opacity 0.24s; }
 .hbig.on::before { opacity: 1; }
 .hbig { touch-action: none; }
-.hbig-deck { position: absolute; inset: 0; padding: env(safe-area-inset-top) 0 max(var(--tt-s1), env(safe-area-inset-bottom)); overflow: hidden; }
+/* 위: 안전 영역 바로 아래. iPad 가로는 시계 줄 흐림(iPadOS 27, 64px쯤) 아래 76px로(style.css --top-gap과 같은 자리) */
+.hbig { --hbig-t: env(safe-area-inset-top); }
+@media (orientation: landscape) and (min-height: 501px) { .hbig { --hbig-t: max(env(safe-area-inset-top), 76px); } }
+.hbig-deck { position: absolute; inset: 0; padding: var(--hbig-t) 0 max(var(--tt-s1), env(safe-area-inset-bottom)); overflow: hidden; }
 .hbig:focus { outline: none; }
 .hbig-pic { position: absolute; left: 0; top: 0; border-radius: var(--tt-r-cell); }
 .hbig-pic.gray { filter: var(--hg-locked); }
@@ -259,7 +262,7 @@
 .hbig-dots:empty { display: none; }
 .hbig-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--hg-on-night); opacity: 0.35; }
 .hbig-dots .on { opacity: 1; }
-.hbig-x { position: absolute; z-index: 2; right: var(--tt-s1); top: max(var(--tt-s1), env(safe-area-inset-top)); color: #fff; opacity: 0; transition: opacity 0.24s; }
+.hbig-x { position: absolute; z-index: 2; right: var(--tt-s1); top: max(var(--tt-s1), var(--hbig-t)); color: #fff; opacity: 0; transition: opacity 0.24s; }
 .hbig .hbig-x { background: rgba(10, 16, 44, 0.6); } /* 그림 위에 놓여도 보이게 */
 .hbig.on .hbig-x { opacity: 1; }
 .hbig:not(.on) :is(.hbig-text, .hbig-dots, .pic-who), .hbig.zoomed :is(.hbig-text, .hbig-dots) { visibility: hidden; }

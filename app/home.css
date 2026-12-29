@@ -138,7 +138,7 @@
 /* 가로 화면(iPad 가로, 넓은 화면): 다섯 장을 한 줄로 */
 @media (orientation: landscape) and (min-width: 640px) {
   .hgrid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .hart { height: clamp(100px, 31vh, 250px); }
+  .hart { height: clamp(100px, min(31vh, 100dvh - 536px), 250px); } /* 낮은 가로(1133×660)에서도 아래 단추까지 한 화면에: 위 줄을 76px로 내린 만큼 그림을 줄인다 */
   .hcard { padding-top: var(--tt-s3); }
 }
 
