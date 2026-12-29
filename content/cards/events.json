@@ -102,8 +102,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-gwanggaeto-stele-414/main.webp",
+        "src": "app/img/e-gwanggaeto-stele-414/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "광개토대왕릉비를 세우다",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-gwanggaeto-stele-414/main.webp",
+        "main": false,
         "kind": "photo",
         "made": {
           "year": 2023,
@@ -934,8 +950,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-apollo11-1969/main.webp",
+        "src": "app/img/e-apollo11-1969/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "아폴로 11호 달 착륙",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-apollo11-1969/main.webp",
+        "main": false,
         "kind": "photo",
         "made": {
           "year": 1969,
@@ -1001,8 +1033,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-seoul-olympics-1988/main.webp",
+        "src": "app/img/e-seoul-olympics-1988/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "서울 올림픽",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-seoul-olympics-1988/main.webp",
+        "main": false,
         "kind": "photo",
         "made": {
           "year": 1988,
@@ -1088,8 +1136,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-cheomseongdae-632/main.webp",
+        "src": "app/img/e-cheomseongdae-632/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "첨성대를 쌓다",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-cheomseongdae-632/main.webp",
+        "main": false,
         "kind": "photo",
         "made": {
           "year": 2022,
@@ -1168,8 +1232,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-cheonghaejin-828/main.webp",
+        "src": "app/img/e-cheonghaejin-828/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "장보고, 청해진을 세우다",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-cheonghaejin-828/main.webp",
+        "main": false,
         "kind": "photo",
         "made": {
           "year": 2016,
@@ -1302,8 +1382,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-daedongyeojido-1861/main.webp",
+        "src": "app/img/e-daedongyeojido-1861/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "김정호, 대동여지도를 펴내다",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-daedongyeojido-1861/main.webp",
+        "main": false,
         "kind": "map",
         "made": {
           "year": 1861,
@@ -1371,8 +1467,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-gyeonginseon-1899/main.webp",
+        "src": "app/img/e-gyeonginseon-1899/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "경인선, 첫 기차가 달리다",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-gyeonginseon-1899/main.webp",
+        "main": false,
         "kind": "photo",
         "made": {
           "year": 1899,
@@ -2190,8 +2302,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-wright-flyer-1903/main.webp",
+        "src": "app/img/e-wright-flyer-1903/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "라이트 형제의 첫 비행",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-wright-flyer-1903/main.webp",
+        "main": false,
         "kind": "photo",
         "made": {
           "year": 1903,
@@ -2401,8 +2529,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-gukchae-bosang-1907/main.webp",
+        "src": "app/img/e-gukchae-bosang-1907/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "국채 보상 운동",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-gukchae-bosang-1907/main.webp",
+        "main": false,
         "kind": "photo",
         "made": {
           "year": 2023,
@@ -2565,8 +2709,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-provisional-government-1919/main.webp",
+        "src": "app/img/e-provisional-government-1919/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "대한민국 임시정부 수립",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-provisional-government-1919/main.webp",
+        "main": false,
         "kind": "photo",
         "made": {
           "year": 1919,
@@ -2667,8 +2827,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-cheongsanri-1920/main.webp",
+        "src": "app/img/e-cheongsanri-1920/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "청산리 대첩",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-cheongsanri-1920/main.webp",
+        "main": false,
         "kind": "photo",
         "made": {
           "year": 1920,
@@ -2739,8 +2915,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-yuksip-1926/main.webp",
+        "src": "app/img/e-yuksip-1926/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "6·10 만세 운동",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-yuksip-1926/main.webp",
+        "main": false,
         "kind": "photo",
         "made": {
           "year": 1926,
@@ -2822,8 +3014,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-gwangju-students-1929/main.webp",
+        "src": "app/img/e-gwangju-students-1929/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "광주 학생 항일 운동",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-gwangju-students-1929/main.webp",
+        "main": false,
         "kind": "photo",
         "made": {
           "year": 2019,
@@ -2917,8 +3125,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-yun-bonggil-1932/main.webp",
+        "src": "app/img/e-yun-bonggil-1932/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "윤봉길 의거",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-yun-bonggil-1932/main.webp",
+        "main": false,
         "kind": "photo",
         "made": {
           "year": 1932,
@@ -2990,8 +3214,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-liberation-army-1940/main.webp",
+        "src": "app/img/e-liberation-army-1940/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "한국광복군 창설",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-liberation-army-1940/main.webp",
+        "main": false,
         "kind": "photo",
         "made": {
           "year": 1940,
@@ -3051,8 +3291,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-liberation-1945/main.webp",
+        "src": "app/img/e-liberation-1945/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "8·15 광복",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-liberation-1945/main.webp",
+        "main": false,
         "kind": "photo",
         "made": {
           "year": 1945,
@@ -3146,8 +3402,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-moscow-conference-1945/main.webp",
+        "src": "app/img/e-moscow-conference-1945/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "모스크바 3국 외상 회의",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-moscow-conference-1945/main.webp",
+        "main": false,
         "kind": "photo",
         "made": {
           "year": 1945,
@@ -3232,8 +3504,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-joint-commission-1946/main.webp",
+        "src": "app/img/e-joint-commission-1946/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "미·소 공동 위원회",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-joint-commission-1946/main.webp",
+        "main": false,
         "kind": "photo",
         "made": {
           "year": 1946,
@@ -3305,8 +3593,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-north-south-talks-1948/main.webp",
+        "src": "app/img/e-north-south-talks-1948/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "남북 협상",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-north-south-talks-1948/main.webp",
+        "main": false,
         "kind": "photo",
         "made": {
           "year": 1948,
@@ -3454,8 +3758,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-rok-government-1948/main.webp",
+        "src": "app/img/e-rok-government-1948/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "대한민국 정부 수립",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-rok-government-1948/main.webp",
+        "main": false,
         "kind": "photo",
         "made": {
           "year": 1948,
@@ -3655,8 +3975,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-gojoseon-founding-2333/main.webp",
+        "src": "app/img/e-gojoseon-founding-2333/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "고조선 건국",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-gojoseon-founding-2333/main.webp",
+        "main": false,
         "kind": "photo",
         "made": {
           "year": 2016,
@@ -3721,8 +4057,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-silla-founding-57bc/main.webp",
+        "src": "app/img/e-silla-founding-57bc/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "신라 건국",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-silla-founding-57bc/main.webp",
+        "main": false,
         "kind": "photo",
         "made": {
           "year": 2015,
@@ -3787,8 +4139,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-goguryeo-founding-37bc/main.webp",
+        "src": "app/img/e-goguryeo-founding-37bc/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "고구려 건국",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-goguryeo-founding-37bc/main.webp",
+        "main": false,
         "kind": "photo",
         "made": {
           "year": 2014,
@@ -3875,8 +4243,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-baekje-founding-18bc/main.webp",
+        "src": "app/img/e-baekje-founding-18bc/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "백제 건국",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-baekje-founding-18bc/main.webp",
+        "main": false,
         "kind": "photo",
         "made": {
           "year": 2015,
@@ -3959,8 +4343,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-gaya-founding-42/main.webp",
+        "src": "app/img/e-gaya-founding-42/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "금관가야 건국",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-gaya-founding-42/main.webp",
+        "main": false,
         "kind": "photo",
         "made": {
           "year": 2008,
@@ -4335,8 +4735,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-daegaya-562/main.webp",
+        "src": "app/img/e-daegaya-562/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "대가야 합병",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-daegaya-562/main.webp",
+        "main": false,
         "kind": "photo",
         "made": {
           "year": 2017,
@@ -4674,8 +5090,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-goryeo-unification-936/main.webp",
+        "src": "app/img/e-goryeo-unification-936/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "후삼국 통일",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-goryeo-unification-936/main.webp",
+        "main": false,
         "kind": "photo",
         "made": {
           "year": 2022,
@@ -4900,8 +5332,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-cheontae-1097/main.webp",
+        "src": "app/img/e-cheontae-1097/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "천태종의 시작",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-cheontae-1097/main.webp",
+        "main": false,
         "kind": "photo",
         "made": {
           "year": 2015,
@@ -5200,8 +5648,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-gongmin-reform-1356/main.webp",
+        "src": "app/img/e-gongmin-reform-1356/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "공민왕의 개혁",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-gongmin-reform-1356/main.webp",
+        "main": false,
         "kind": "portrait",
         "made": {
           "year": null,
@@ -5266,8 +5730,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-cotton-1363/main.webp",
+        "src": "app/img/e-cotton-1363/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "목화씨 도입",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-cotton-1363/main.webp",
+        "main": false,
         "kind": "photo",
         "made": {
           "year": 2014,
@@ -6048,8 +6528,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-danjong-restoration-1456/main.webp",
+        "src": "app/img/e-danjong-restoration-1456/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "단종 복위 시도",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-danjong-restoration-1456/main.webp",
+        "main": false,
         "kind": "photo",
         "made": {
           "year": 2012,
@@ -6114,8 +6610,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-danjong-yeongwol-1457/main.webp",
+        "src": "app/img/e-danjong-yeongwol-1457/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "단종의 영월 유배",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-danjong-yeongwol-1457/main.webp",
+        "main": false,
         "kind": "photo",
         "made": {
           "year": 2012,
@@ -6198,8 +6710,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-jinju-1592/main.webp",
+        "src": "app/img/e-jinju-1592/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "진주 대첩",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-jinju-1592/main.webp",
+        "main": false,
         "kind": "photo",
         "made": {
           "year": 2022,
@@ -6264,8 +6792,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-geumsan-1592/main.webp",
+        "src": "app/img/e-geumsan-1592/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "금산 전투",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-geumsan-1592/main.webp",
+        "main": false,
         "kind": "photo",
         "made": {
           "year": 2020,
@@ -6326,8 +6870,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-jinju-1593/main.webp",
+        "src": "app/img/e-jinju-1593/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "2차 진주성 전투",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-jinju-1593/main.webp",
+        "main": false,
         "kind": "photo",
         "made": {
           "year": null,
@@ -6414,8 +6974,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-haengju-1593/main.webp",
+        "src": "app/img/e-haengju-1593/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "행주 대첩",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-haengju-1593/main.webp",
+        "main": false,
         "kind": "photo",
         "made": {
           "year": 2016,
@@ -6672,8 +7248,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-byeongja-1636/main.webp",
+        "src": "app/img/e-byeongja-1636/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "병자호란",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-byeongja-1636/main.webp",
+        "main": false,
         "kind": "photo",
         "made": {
           "year": 2010,
@@ -6770,8 +7362,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-ulleungdo-1693/main.webp",
+        "src": "app/img/e-ulleungdo-1693/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "안용복의 울릉도·독도 지킴",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-ulleungdo-1693/main.webp",
+        "main": false,
         "kind": "photo",
         "made": {
           "year": 1981,
@@ -7224,8 +7832,24 @@
     ],
     "images": [
       {
-        "src": "app/img/p-ji-seogyeong/main.webp",
+        "src": "app/img/e-jongdu-1879/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "우두법 보급",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/p-ji-seogyeong/main.webp",
+        "main": false,
         "kind": "photo",
         "made": {
           "year": null,
@@ -7287,8 +7911,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-gapsin-1884/main.webp",
+        "src": "app/img/e-gapsin-1884/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "갑신정변",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-gapsin-1884/main.webp",
+        "main": false,
         "kind": "photo",
         "made": {
           "year": 2018,
@@ -7525,8 +8165,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-daehan-empire-1897/main.webp",
+        "src": "app/img/e-daehan-empire-1897/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "대한제국 선포",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-daehan-empire-1897/main.webp",
+        "main": false,
         "kind": "photo",
         "made": {
           "year": 1925,
@@ -7699,8 +8355,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-hague-1907/main.webp",
+        "src": "app/img/e-hague-1907/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "헤이그 특사",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-hague-1907/main.webp",
+        "main": false,
         "kind": "photo",
         "made": {
           "year": 1907,
@@ -7806,8 +8478,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-sinminhoe-1907/main.webp",
+        "src": "app/img/e-sinminhoe-1907/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "신민회",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-sinminhoe-1907/main.webp",
+        "main": false,
         "kind": "photo",
         "made": {
           "year": null,
@@ -7956,8 +8644,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-harbin-1909/main.webp",
+        "src": "app/img/e-harbin-1909/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "안중근 하얼빈 의거",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-harbin-1909/main.webp",
+        "main": false,
         "kind": "photo",
         "made": {
           "year": null,
@@ -8128,8 +8832,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-sinheung-1911/main.webp",
+        "src": "app/img/e-sinheung-1911/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "신흥 강습소",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-sinheung-1911/main.webp",
+        "main": false,
         "kind": "portrait",
         "made": {
           "year": null,
@@ -8194,8 +8914,24 @@
     ],
     "images": [
       {
-        "src": "app/img/p-yu-gwansun/main.webp",
+        "src": "app/img/e-ainae-1919/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "아우내 장터 만세 운동",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/p-yu-gwansun/main.webp",
+        "main": false,
         "kind": "photo",
         "made": {
           "year": null,
@@ -8265,8 +9001,24 @@
     ],
     "images": [
       {
-        "src": "app/img/p-hong-beomdo/main.webp",
+        "src": "app/img/e-bongodong-1920/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "봉오동 전투",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/p-hong-beomdo/main.webp",
+        "main": false,
         "kind": "photo",
         "made": {
           "year": null,
@@ -8328,8 +9080,24 @@
     ],
     "images": [
       {
-        "src": "app/img/p-bang-jeonghwan/main.webp",
+        "src": "app/img/e-eorinal-1922/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "어린이날 제정",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/p-bang-jeonghwan/main.webp",
+        "main": false,
         "kind": "photo",
         "made": {
           "year": null,
@@ -8391,8 +9159,24 @@
     ],
     "images": [
       {
-        "src": "app/img/p-yu-ilhan/main.webp",
+        "src": "app/img/e-yuhan-1926/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "유한양행 설립",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/p-yu-ilhan/main.webp",
+        "main": false,
         "kind": "photo",
         "made": {
           "year": null,
@@ -8461,8 +9245,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-dongyang-1926/main.webp",
+        "src": "app/img/e-dongyang-1926/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "동양 척식 주식회사 의거",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-dongyang-1926/main.webp",
+        "main": false,
         "kind": "photo",
         "made": {
           "year": null,
@@ -8611,8 +9411,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-ibongchang-1932/main.webp",
+        "src": "app/img/e-ibongchang-1932/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "이봉창 의거",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-ibongchang-1932/main.webp",
+        "main": false,
         "kind": "photo",
         "made": {
           "year": 1931,
@@ -8677,8 +9493,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-berlin-marathon-1936/main.webp",
+        "src": "app/img/e-berlin-marathon-1936/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "베를린 올림픽 마라톤 우승",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-berlin-marathon-1936/main.webp",
+        "main": false,
         "kind": "photo",
         "made": {
           "year": 1936,
@@ -8827,8 +9659,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-korean-war-1950/main.webp",
+        "src": "app/img/e-korean-war-1950/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "6·25 전쟁 시작",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-korean-war-1950/main.webp",
+        "main": false,
         "kind": "photo",
         "made": {
           "year": 1950,
@@ -8915,8 +9763,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-incheon-landing-1950/main.webp",
+        "src": "app/img/e-incheon-landing-1950/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "인천 상륙 작전",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-incheon-landing-1950/main.webp",
+        "main": false,
         "kind": "photo",
         "made": {
           "year": 1950,
@@ -8977,8 +9841,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-bokeum-hospital-1951/main.webp",
+        "src": "app/img/e-bokeum-hospital-1951/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "복음병원 설립",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-bokeum-hospital-1951/main.webp",
+        "main": false,
         "kind": "photo",
         "made": {
           "year": 2022,
@@ -9043,8 +9923,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-armistice-1953/main.webp",
+        "src": "app/img/e-armistice-1953/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "정전 협정",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-armistice-1953/main.webp",
+        "main": false,
         "kind": "photo",
         "made": {
           "year": 1953,
@@ -9194,8 +10090,24 @@
     ],
     "images": [
       {
-        "src": "app/img/e-salt-march-1930/main.webp",
+        "src": "app/img/e-salt-march-1930/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "소금 행진",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/e-salt-march-1930/main.webp",
+        "main": false,
         "kind": "photo",
         "made": {
           "year": 1930,
