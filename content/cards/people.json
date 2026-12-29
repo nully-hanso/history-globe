@@ -13942,7 +13942,7 @@
         "credit": "본인 저서 소장",
         "face": [
           0.5,
-          0
+          0.0
         ],
         "use": [
           "gallery"
@@ -14251,8 +14251,24 @@
     ],
     "images": [
       {
-        "src": "app/img/p-qin-shi-huang/main.webp",
+        "src": "app/img/p-qin-shi-huang/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "진시황",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/p-qin-shi-huang/main.webp",
+        "main": false,
         "kind": "relic",
         "made": {
           "year": null,
@@ -15034,8 +15050,30 @@
     ],
     "images": [
       {
-        "src": "app/img/p-tokugawa-ieyasu/main.webp",
+        "src": "app/korea/people/p-tokugawa-ieyasu.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 3), 옛 초상을 보고 그림"
+        },
+        "after": true,
+        "caption": "도쿠가와 이에야스",
+        "license": "own",
+        "face": [
+          0.389,
+          0.309,
+          0.202
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      },
+      {
+        "src": "app/img/p-tokugawa-ieyasu/main.webp",
+        "main": false,
         "kind": "portrait",
         "made": {
           "year": null,
@@ -15125,8 +15163,24 @@
     ],
     "images": [
       {
-        "src": "app/img/p-buddha/main.webp",
+        "src": "app/img/p-buddha/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "석가모니",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/p-buddha/main.webp",
+        "main": false,
         "kind": "artwork",
         "made": {
           "year": null,
@@ -15219,8 +15273,24 @@
     ],
     "images": [
       {
-        "src": "app/img/p-ashoka/main.webp",
+        "src": "app/img/p-ashoka/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "아소카 왕",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/p-ashoka/main.webp",
+        "main": false,
         "kind": "relic",
         "made": {
           "year": null,
@@ -15313,8 +15383,30 @@
     ],
     "images": [
       {
-        "src": "app/img/p-shah-jahan/main.webp",
+        "src": "app/korea/people/p-shah-jahan.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 3), 옛 초상을 보고 그림"
+        },
+        "after": true,
+        "caption": "샤 자한",
+        "license": "own",
+        "face": [
+          0.38,
+          0.36,
+          0.19
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      },
+      {
+        "src": "app/img/p-shah-jahan/main.webp",
+        "main": false,
         "kind": "portrait",
         "made": {
           "year": null,
@@ -15580,8 +15672,24 @@
     ],
     "images": [
       {
-        "src": "app/img/p-suryavarman-2/main.webp",
+        "src": "app/img/p-suryavarman-2/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "수리야바르만 2세",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/p-suryavarman-2/main.webp",
+        "main": false,
         "kind": "relic",
         "made": {
           "year": null,
@@ -15748,8 +15856,24 @@
     ],
     "images": [
       {
-        "src": "app/img/p-hammurabi/main.webp",
+        "src": "app/img/p-hammurabi/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "함무라비 왕",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/p-hammurabi/main.webp",
+        "main": false,
         "kind": "relic",
         "made": {
           "year": null,
@@ -15993,8 +16117,24 @@
     ],
     "images": [
       {
-        "src": "app/img/p-justinian-1/main.webp",
+        "src": "app/img/p-justinian-1/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "유스티니아누스 1세",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/p-justinian-1/main.webp",
+        "main": false,
         "kind": "artwork",
         "made": {
           "year": null,
@@ -16159,8 +16299,30 @@
     ],
     "images": [
       {
-        "src": "app/img/p-suleiman-1/main.webp",
+        "src": "app/korea/people/p-suleiman-1.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 3), 옛 초상을 보고 그림"
+        },
+        "after": true,
+        "caption": "술레이만 1세",
+        "license": "own",
+        "face": [
+          0.666,
+          0.397,
+          0.148
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      },
+      {
+        "src": "app/img/p-suleiman-1/main.webp",
+        "main": false,
         "kind": "portrait",
         "made": {
           "year": null,
@@ -16238,8 +16400,24 @@
     ],
     "images": [
       {
-        "src": "app/img/p-khufu/main.webp",
+        "src": "app/img/p-khufu/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "쿠푸 왕",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/p-khufu/main.webp",
+        "main": false,
         "kind": "artwork",
         "made": {
           "year": null,
@@ -16401,8 +16579,24 @@
     ],
     "images": [
       {
-        "src": "app/img/p-cleopatra-7/main.webp",
+        "src": "app/img/p-cleopatra-7/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "클레오파트라 7세",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/p-cleopatra-7/main.webp",
+        "main": false,
         "kind": "relic",
         "made": {
           "year": null,
@@ -16683,8 +16877,24 @@
     ],
     "images": [
       {
-        "src": "app/img/p-pericles/main.webp",
+        "src": "app/img/p-pericles/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "페리클레스",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/p-pericles/main.webp",
+        "main": false,
         "kind": "artwork",
         "made": {
           "year": null,
@@ -16771,8 +16981,24 @@
     ],
     "images": [
       {
-        "src": "app/img/p-aristotle/main.webp",
+        "src": "app/img/p-aristotle/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "아리스토텔레스",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/p-aristotle/main.webp",
+        "main": false,
         "kind": "artwork",
         "made": {
           "year": null,
@@ -16854,8 +17080,24 @@
     ],
     "images": [
       {
-        "src": "app/img/p-alexander/main.webp",
+        "src": "app/img/p-alexander/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "알렉산드로스 대왕",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/p-alexander/main.webp",
+        "main": false,
         "kind": "artwork",
         "made": {
           "year": null,
@@ -16945,8 +17187,24 @@
     ],
     "images": [
       {
-        "src": "app/img/p-augustus/main.webp",
+        "src": "app/img/p-augustus/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "아우구스투스",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/p-augustus/main.webp",
+        "main": false,
         "kind": "artwork",
         "made": {
           "year": null,
@@ -17032,8 +17290,24 @@
     ],
     "images": [
       {
-        "src": "app/img/p-vespasian/main.webp",
+        "src": "app/img/p-vespasian/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "베스파시아누스",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/p-vespasian/main.webp",
+        "main": false,
         "kind": "artwork",
         "made": {
           "year": null,
@@ -17113,8 +17387,24 @@
     ],
     "images": [
       {
-        "src": "app/img/p-jesus/main.webp",
+        "src": "app/img/p-jesus/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "예수",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/p-jesus/main.webp",
+        "main": false,
         "kind": "artwork",
         "made": {
           "year": null,
@@ -17197,8 +17487,24 @@
     ],
     "images": [
       {
-        "src": "app/img/p-constantine-1/main.webp",
+        "src": "app/img/p-constantine-1/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "콘스탄티누스 1세",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/p-constantine-1/main.webp",
+        "main": false,
         "kind": "artwork",
         "made": {
           "year": null,
@@ -17363,8 +17669,24 @@
     ],
     "images": [
       {
-        "src": "app/img/p-gutenberg/main.webp",
+        "src": "app/img/p-gutenberg/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "구텐베르크",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/p-gutenberg/main.webp",
+        "main": false,
         "kind": "relic",
         "made": {
           "year": null,
@@ -17450,8 +17772,30 @@
     ],
     "images": [
       {
-        "src": "app/img/p-isabella-1/main.webp",
+        "src": "app/korea/people/p-isabella-1.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 3), 옛 초상을 보고 그림"
+        },
+        "after": true,
+        "caption": "이사벨 1세",
+        "license": "own",
+        "face": [
+          0.367,
+          0.279,
+          0.22
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      },
+      {
+        "src": "app/img/p-isabella-1/main.webp",
+        "main": false,
         "kind": "portrait",
         "made": {
           "year": null,
@@ -17536,8 +17880,30 @@
     ],
     "images": [
       {
-        "src": "app/img/p-columbus/main.webp",
+        "src": "app/korea/people/p-columbus.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 3), 옛 초상을 보고 그림"
+        },
+        "after": true,
+        "caption": "크리스토퍼 콜럼버스",
+        "license": "own",
+        "face": [
+          0.388,
+          0.322,
+          0.183
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      },
+      {
+        "src": "app/img/p-columbus/main.webp",
+        "main": false,
         "kind": "portrait",
         "made": {
           "year": null,
@@ -17630,8 +17996,30 @@
     ],
     "images": [
       {
-        "src": "app/img/p-magellan/main.webp",
+        "src": "app/korea/people/p-magellan.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 3), 옛 초상을 보고 그림"
+        },
+        "after": true,
+        "caption": "마젤란",
+        "license": "own",
+        "face": [
+          0.678,
+          0.309,
+          0.202
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      },
+      {
+        "src": "app/img/p-magellan/main.webp",
+        "main": false,
         "kind": "portrait",
         "made": {
           "year": null,
@@ -17814,8 +18202,30 @@
     ],
     "images": [
       {
-        "src": "app/img/p-james-watt/main.webp",
+        "src": "app/korea/people/p-james-watt.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 3), 옛 초상을 보고 그림"
+        },
+        "after": true,
+        "caption": "제임스 와트",
+        "license": "own",
+        "face": [
+          0.345,
+          0.345,
+          0.303
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      },
+      {
+        "src": "app/img/p-james-watt/main.webp",
+        "main": false,
         "kind": "portrait",
         "made": {
           "year": null,
@@ -17892,8 +18302,30 @@
     ],
     "images": [
       {
-        "src": "app/img/p-eiffel/main.webp",
+        "src": "app/korea/people/p-eiffel.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 3), 옛 초상을 보고 그림"
+        },
+        "after": true,
+        "caption": "귀스타브 에펠",
+        "license": "own",
+        "face": [
+          0.369,
+          0.313,
+          0.205
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      },
+      {
+        "src": "app/img/p-eiffel/main.webp",
+        "main": false,
         "kind": "photo",
         "made": {
           "year": null,
@@ -17978,8 +18410,24 @@
     ],
     "images": [
       {
-        "src": "app/img/p-pachacuti/main.webp",
+        "src": "app/img/p-pachacuti/clay.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 2.1), 옛 자료를 보고 그림"
+        },
+        "after": true,
+        "caption": "파차쿠티",
+        "license": "own",
+        "face": null,
+        "use": [
+          "gallery"
+        ]
+      },
+      {
+        "src": "app/img/p-pachacuti/main.webp",
+        "main": false,
         "kind": "artwork",
         "made": {
           "year": null,
@@ -18068,8 +18516,30 @@
     ],
     "images": [
       {
-        "src": "app/img/p-george-washington/main.webp",
+        "src": "app/korea/people/p-george-washington.webp",
         "main": true,
+        "kind": "illustration",
+        "made": {
+          "year": 2026,
+          "text": "Flow로 만든 클레이 그림(나노바나나 3), 옛 초상을 보고 그림"
+        },
+        "after": true,
+        "caption": "조지 워싱턴",
+        "license": "own",
+        "face": [
+          0.664,
+          0.257,
+          0.178
+        ],
+        "use": [
+          "gallery",
+          "coloring",
+          "sticker"
+        ]
+      },
+      {
+        "src": "app/img/p-george-washington/main.webp",
+        "main": false,
         "kind": "portrait",
         "made": {
           "year": null,
